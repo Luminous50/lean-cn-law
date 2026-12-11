@@ -160,6 +160,24 @@ For example, Company Law Article 2 yields the term for “company”, and Crimin
 
 ---
 
+#### Looking up incoming citations offline (M3.2)
+
+```sh
+python scripts/citation_index.py consumer_protection_law 55 --paragraph 1
+```
+
+This command looks up citations to Consumer Protection Law Article 55, paragraph 1. It returns paragraphs 1 and 2 of Article 49 of its implementing regulation, starting at lines 167 and 169 in the corpus. The UTF-8 JSON includes each source's corpus ID, article, paragraph, repository-relative file, paragraph start line, citation excerpt and parser diagnostic. For citations inside an item, the line still locates the start of its enclosing paragraph. [Source text](../../corpus/consumer_protection_impl.md#L167-L169)
+
+Use a corpus ID as the target. Civil Code books retain their individual IDs, such as `civil_code_general`, and share the `law_id` of `civil_code`. The Criminal Law General Part and the Insurance Law excerpt likewise retain their corpus IDs, with law IDs `criminal_law` and `insurance_law`. Use `base_suffix` for inserted articles, as in `criminal_law_general 37_1 --paragraph 1`. Omit `--paragraph` to match whole-article citations exactly. For `unnumbered` text, `paragraph` gives the section ordinal. Diagnostic targets use `missing` for an unlocated preceding article and paragraph `0` for an invalid paragraph number retained by the parser.
+
+A known target with no incoming citations returns `known: true` and an empty `references` list. The `known` flag describes whether the queried address exists in the corpus. A target outside coverage or unresolved by the parser is queryable when a citation record names that address. An unknown address with no recorded citations or malformed arguments produce an error with exit code 2.
+
+The `status` field records the parser outcome (`resolved`, `external`, or `unresolved`). The `source_historical` and `target_historical` fields mark each endpoint independently using registered archived editions and exact paragraph-level repeals. The flags reflect recorded metadata, with `null` when the target cannot be established. For example, an invalid “preceding paragraph” reference in paragraph 1 stays under the parser's diagnostic address of paragraph 1, with `target_historical` set to `null`. A whole-article target does not inherit the flag from one of its paragraphs. The index covers citations extracted from current corpus entries. Locations in archived editions can be queried by their own corpus IDs. Renumbering and potentially obsolete citations require separate review.
+
+Run `python scripts/build_skeleton.py` to generate `reports/citation_index.json`. Add `--check` to compare the generated output with the file on disk. The index groups records by target address and follows the parser's deduplication rules, retaining distinct diagnoses at the same endpoint.
+
+---
+
 ### Compiling one part of the Contracts Book
 
 Articles 463–988 occupy five Lean source files with up to 120 articles each. Run `lake build CnLaw.Generated.CivilCodeContracts.Part001` to compile the first part and its dependencies. Run `lake build CnLaw.Generated.CivilCodeContracts` to compile all five parts and the established aggregation module. Existing imports expose `sec_463`, `sec_988` and `sections` in the original namespace.
