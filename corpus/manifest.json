@@ -120,6 +120,25 @@
       "document_number": "中华人民共和国国务院令第258号"
     },
     {
+      "id": "work_injury_regulation_article_35",
+      "local_file": "corpus/work_injury_regulation_article_35.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=610",
+      "title_zh": "工伤保险条例（第三十五条节录）",
+      "title_en": "Work Injury Insurance Regulations (Article 35 excerpt)",
+      "norm_level": "adminRegulation",
+      "enacted_date": "2003-04-27",
+      "amended_date": "2010-12-20",
+      "effective_date": "2011-01-01",
+      "expected_start_article": 35,
+      "parent_law_id": null,
+      "sha256": "3c7e8c23e29633d1bac89b48a0173ff1a1c7221e3439a772f3a90ac51b6b4014",
+      "bytes": 1327,
+      "lines": 17,
+      "document_number": "中华人民共和国国务院令第586号（修改决定）"
+    },
+    {
       "id": "unemployment_benefit_measures",
       "local_file": "corpus/unemployment_benefit_measures.md",
       "lawrefbook_path": "",
