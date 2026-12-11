@@ -1,0 +1,24 @@
+# Code Ownership & Automated Review Routing for lean-cn-law
+# See GOVERNANCE.md and docs/maintainer-playbook.md for review standards.
+
+# Default repository maintainers
+* @YinkaiYu @LianghongMo @crazywoola
+
+# Constitutional & Governance files
+/AGENTS.md @YinkaiYu @LianghongMo @RichardHuang0001
+/GOVERNANCE.md @YinkaiYu @LianghongMo @RichardHuang0001
+/docs/decisions.md @YinkaiYu @LianghongMo @RichardHuang0001
+
+# Core Lean 4 kernel, compiler tooling, and CI infrastructure
+/CnLaw/Kernel/ @YinkaiYu @crazywoola @Penryn-wu
+/scripts/ @YinkaiYu @crazywoola
+/.github/ @YinkaiYu @crazywoola
+
+# Statutory corpora, legal semantics, and doctrinal reviews
+/corpus/ @YinkaiYu @Penryn-wu @RichardHuang0001
+/CnLaw/Semantics/ @YinkaiYu @LianghongMo @Penryn-wu
+/docs/ @YinkaiYu @LianghongMo @Penryn-wu
+
+# Bilingual web portal & research publications
+/site/ @YinkaiYu @LianghongMo
+/paper/ @YinkaiYu @LianghongMo @Penryn-wu

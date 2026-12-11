@@ -1,0 +1,65 @@
+"""Unit tests for scripts/sync_registry.py."""
+
+from __future__ import annotations
+
+import pathlib
+import sys
+import tempfile
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import sync_registry  # noqa: E402
+
+
+class SyncRegistryTests(unittest.TestCase):
+    def test_discover_cnlaw_modules_excludes_axiom_audit_and_part_shards(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = pathlib.Path(tmp)
+            for rel in (
+                "CnLaw/Kernel/Basic.lean",
+                "CnLaw/Kernel/Norm.lean",
+                "CnLaw/Generated/CompanyLaw.lean",
+                "CnLaw/Generated/CompanyLaw/Part001.lean",
+                "CnLaw/CivilCode.lean",
+                "CnLaw/Semantics/Bankruptcy.lean",
+                "CnLaw/AxiomAudit.lean",
+            ):
+                p = base / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text("-- stub\n", encoding="utf-8")
+
+            mods = sync_registry.discover_cnlaw_modules(base)
+            self.assertEqual(
+                mods,
+                [
+                    "CnLaw.Kernel.Basic",
+                    "CnLaw.Kernel.Norm",
+                    "CnLaw.Generated.CompanyLaw",
+                    "CnLaw.CivilCode",
+                    "CnLaw.Semantics.Bankruptcy",
+                ],
+            )
+
+    def test_replace_marker_block_is_idempotent(self) -> None:
+        doc = "Intro\n<!-- status:start -->\nold\n<!-- status:end -->\nOutro\n"
+        out1 = sync_registry.replace_marker_block(
+            doc, sync_registry.STATUS_START, sync_registry.STATUS_END, "new table", "test.md"
+        )
+        out2 = sync_registry.replace_marker_block(
+            out1, sync_registry.STATUS_START, sync_registry.STATUS_END, "new table", "test.md"
+        )
+        self.assertEqual(out1, out2)
+        self.assertIn("new table", out1)
+        self.assertNotIn("old", out1)
+
+    def test_live_repository_metrics_parse_cleanly(self) -> None:
+        metrics = sync_registry.collect_live_metrics(ROOT)
+        self.assertGreaterEqual(metrics["corpora_count"], 70)
+        self.assertGreaterEqual(metrics["numbered_articles"], 3500)
+        self.assertGreaterEqual(metrics["audited_theorems"], 1700)
+
+
+if __name__ == "__main__":
+    unittest.main()

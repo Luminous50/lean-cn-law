@@ -1,19 +1,22 @@
 # 项目状态与文档分工
 
-**快照日期**：2026 年 12 月 11 日 · **当前阶段**：第三阶段，第二阶段已完成 · [第二阶段里程碑](https://github.com/lean-cn-law/lean-cn-law/milestone/1) · [已核验主干快照 `dbb68f9`](https://github.com/lean-cn-law/lean-cn-law/tree/dbb68f9c6253caa1d966506c0b6b54d8a5a8d85e) · [English](en/STATUS.md)
+**当前阶段**：第三阶段（自动化批量编译与全网体检进行中，第二阶段已完成） · [第二阶段里程碑](https://github.com/lean-cn-law/lean-cn-law/milestone/1) · [文档总导航](README.md) · [English](en/STATUS.md)
+
+> 本页「主干核验快照」由 `python scripts/sync_registry.py --sync-status` 自动计算生成，请勿手工修改数字。
 
 ---
 
 ## 一、主干核验快照
 
+<!-- status:start -->
 | 指标 | 数值 | 数据源 |
 |---|---:|---|
-| 现行语料条目（民法典分编、附则分列）/ 另存历史版本 | **52 份 / 1 个历史版本** | [语料清单](../corpus/manifest.json) |
-| 现行编号条文 / 无条号批复 | **3,054 条 + 1 份批复** | [结构核验](../reports/skeleton_audit.json) |
-| 库内已解析条号互引 / 历史定位 / 库外 | **915 / 1 / 1**（库外目标为刑法分则第 313 条） | [引用证明](../CnLaw/Generated/SkeletonProofs.lean) |
-| 民法典编号编、章、节引用 | **正文 15 个目标，5 份司法解释的 12 处原文展开为 23 个目标** | [层级引用明细](../reports/civil_structure_refs.json) |
-| Lean 源文件 / 公开定理 | **118 个 / 878 条** | [公理审计](../CnLaw/AxiomAudit.lean) |
-| 登记发现与法学定性 | **22 项，18 项沿用定性，4 项待复核** | [现行分类统计](../results/summary.json)，沿用定性的发现中有 **5 项**立法技术瑕疵 |
+| 现行语料条目（民法典分编、附则分列）/ 另存历史版本 | **72 份 / 2 个历史版本** | [语料清单](../corpus/manifest.json) |
+| 现行编号条文 / 款 / 项 | **3,919 条 + 2 处无条号正文节点 / 5,969 款 / 1,895 项** | [结构核验](../reports/skeleton_audit.json) |
+| 库内已解析条号互引 / 历史定位 / 库外 | **1,117 / 0 / 1**（0 编号错误、0 括号失衡、0 未解析体内互引） | [引用证明](../CnLaw/Generated/SkeletonProofs.lean) |
+| Lean 源文件 / 公开定理（零 `sorry` / 零自定义公理） | **207 个 / 1,790 条** | [公理审计](../CnLaw/AxiomAudit.lean) |
+| 登记发现与法学定性 | **16 项（0 项沿用定性、0 项待复核；沿用定性中含 4 项立法技术瑕疵）** | [现行分类统计](../results/summary.json) |
+<!-- status:end -->
 
 ## 二、近期交付
 
