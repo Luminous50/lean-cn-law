@@ -76,7 +76,7 @@ class RepealSkeletonTests(unittest.TestCase):
             (True, "CivilCodeContracts/Part001.lean"),
         ):
             with self.subTest(split=split):
-                source = render_statute_files(self.meta, self.articles, split_contracts=split)[filename]
+                source = render_statute_files(self.meta, self.articles, split_shards=split)[filename]
                 self.assertEqual(
                     re.findall(
                         r"articleNo := (\d+)\n    status := Status\.(\w+)\n    subs := (.*)",
