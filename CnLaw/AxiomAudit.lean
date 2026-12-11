@@ -128,6 +128,8 @@ import CnLaw
 #print axioms CnLaw.Generated.labor_dispute_interp1_increasing_ok
 #print axioms CnLaw.Generated.labor_dispute_interp2_numbering_ok
 #print axioms CnLaw.Generated.labor_dispute_interp2_increasing_ok
+#print axioms CnLaw.Generated.labor_arbitration_law_numbering_ok
+#print axioms CnLaw.Generated.labor_arbitration_law_increasing_ok
 #print axioms CnLaw.Generated.public_institution_service_reply_numbering_ok
 #print axioms CnLaw.Generated.public_institution_service_reply_increasing_ok
 #print axioms CnLaw.Generated.trade_union_law_interp_numbering_ok
@@ -423,6 +425,24 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborDispute.limitation_new_evidence_always_supported_in_trial
 #print axioms CnLaw.Semantics.LaborDispute.limitation_new_evidence_changes_trial_rule
 #print axioms CnLaw.Semantics.LaborDispute.limitation_retrial_has_no_automatic_new_evidence_exception
+#print axioms CnLaw.Semantics.LaborArbitrationLimitation.ordinary_without_events
+#print axioms CnLaw.Semantics.LaborArbitrationLimitation.no_initial_year
+#print axioms CnLaw.Semantics.LaborArbitrationLimitation.wage_exception_iff
+#print axioms CnLaw.Semantics.LaborArbitrationLimitation.wage_termination_starts_clock
+#print axioms CnLaw.Semantics.LaborArbitrationLimitation.wage_arrears_after_termination
+#print axioms CnLaw.Semantics.LaborArbitrationLimitation.last_day_and_next
+#print axioms CnLaw.Semantics.LaborArbitrationLimitation.bad_cutoff_inputs
+#print axioms CnLaw.Semantics.LaborArbitrationLimitation.timely_interruption_restarts
+#print axioms CnLaw.Semantics.LaborArbitrationLimitation.late_interruption_cannot_restart
+#print axioms CnLaw.Semantics.LaborArbitrationLimitation.known_expiry_never_becomes_timely
+#print axioms CnLaw.Semantics.LaborArbitrationLimitation.missing_or_invalid_new_year
+#print axioms CnLaw.Semantics.LaborArbitrationLimitation.suspension_preserves_remaining
+#print axioms CnLaw.Semantics.LaborArbitrationLimitation.suspension_on_nominal_end_resumes_with_zero_days
+#print axioms CnLaw.Semantics.LaborArbitrationLimitation.invalid_suspension
+#print axioms CnLaw.Semantics.LaborArbitrationLimitation.suspension_cannot_follow_event_on_same_day
+#print axioms CnLaw.Semantics.LaborArbitrationLimitation.wage_example
+#print axioms CnLaw.Semantics.LaborArbitrationLimitation.adjustment_example
+#print axioms CnLaw.Semantics.LaborArbitrationLimitation.leap_year_example
 #print axioms CnLaw.Semantics.LaborDispute.education_service_outside_scope_all
 #print axioms CnLaw.Semantics.LaborDispute.education_service_keeps_scope_and_discretion
 #print axioms CnLaw.Semantics.LaborDispute.work_injury_recovery_membership
@@ -1364,6 +1384,32 @@ import CnLaw
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.outside_notice_window_stays_open
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.substantive_conditions_unconfirmed_stay_open
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.audit_entry_closed_in_two_steps
+
+-- 《公司法》第 68、73、120、124、125、139 条董事会双过半与上市公司关联董事回避
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_none_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_approved_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_quorum_not_met_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_rejected_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_approval_implies_quorum
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_attending_majority_insufficient
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_even_board_split_deadlock
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_none_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_refer_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_quorum_not_met_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_approved_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_rejected_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_unrelated_total_lt_three_always_refers
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_zero_related_agrees_with_ordinary
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_three_to_two_recusal_organ_shift
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_three_unrelated_attendance_three_to_two_shift
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_four_unrelated_three_present_requires_unanimous
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_related_nonrecusal_rejected
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.related_absence_agrees_with_recusal
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.related_absence_does_not_shift_decision_organ
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_related_proxy_rejected
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_counts_consistent
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.tallySeats_produces_valid_tally
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_level_fifth_director_four_way_contrast
 
 #print axioms CnLaw.Semantics.NonresidentEquityInstallments.account_eq
 #print axioms CnLaw.Semantics.NonresidentEquityInstallments.installment_partition_invariant

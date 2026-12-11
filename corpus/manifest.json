@@ -40,6 +40,25 @@
       "lines": 163
     },
     {
+      "id": "labor_arbitration_law",
+      "local_file": "corpus/labor_arbitration_law.md",
+      "lawrefbook_path": "",
+      "china_law_path": "法律/劳动争议调解仲裁法",
+      "source_url": "https://chinajob.mohrss.gov.cn/c/2022-07-15/356212.shtml",
+      "title_zh": "中华人民共和国劳动争议调解仲裁法",
+      "title_en": "Labor Dispute Mediation and Arbitration Law of the PRC",
+      "norm_level": "nationalLaw",
+      "enacted_date": "2007-12-29",
+      "amended_date": "2007-12-29",
+      "effective_date": "2008-05-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "2501af39ba4bfc9402123cd3f5143043cc155da3c5aa4febe15e7e0e3f2a5e12",
+      "bytes": 16753,
+      "lines": 251,
+      "document_number": "中华人民共和国主席令第八十号"
+    },
+    {
       "id": "annual_leave_regulation",
       "local_file": "corpus/annual_leave_regulation.md",
       "lawrefbook_path": "",
