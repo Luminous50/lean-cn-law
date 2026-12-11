@@ -19,6 +19,11 @@ import CnLaw
 #print axioms CnLaw.Generated.legislation_law_numbering_ok
 #print axioms CnLaw.Generated.legislation_law_increasing_ok
 
+#print axioms CnLaw.Generated.road_traffic_safety_law_numbering_ok
+#print axioms CnLaw.Generated.road_traffic_safety_law_increasing_ok
+#print axioms CnLaw.Generated.road_traffic_safety_law_impl_numbering_ok
+#print axioms CnLaw.Generated.road_traffic_safety_law_impl_increasing_ok
+
 -- 2023 Legislation Law: authority, structure, applicability and statutory referrals.
 #print axioms CnLaw.Semantics.Legislation.trial_outcomes
 #print axioms CnLaw.Semantics.Legislation.npc_partial_amendment
@@ -1410,6 +1415,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_counts_consistent
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.tallySeats_produces_valid_tally
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_level_fifth_director_four_way_contrast
+
+-- Quarterly land appreciation tax for ordinary-standard residential tail sales.
+#print axioms CnLaw.Semantics.LandAppreciationTail.quarter_exempt_iff
+#print axioms CnLaw.Semantics.LandAppreciationTail.quarter_first_band
+#print axioms CnLaw.Semantics.LandAppreciationTail.old_notice_outside
+#print axioms CnLaw.Semantics.LandAppreciationTail.pre_conclusion_sale_outside
+#print axioms CnLaw.Semantics.LandAppreciationTail.unverified_bucket_outside
+#print axioms CnLaw.Semantics.LandAppreciationTail.official_exemption_example
+#print axioms CnLaw.Semantics.LandAppreciationTail.split_quarter_example
+#print axioms CnLaw.Semantics.LandAppreciationTail.equal_sales_control
+
+#print axioms CnLaw.Semantics.VatCreditCarryforward.nonnegative_rows
+#print axioms CnLaw.Semantics.VatCreditCarryforward.negative_available
+#print axioms CnLaw.Semantics.VatCreditCarryforward.secondOpening_nonnegative
+#print axioms CnLaw.Semantics.VatCreditCarryforward.two_period_formula_balance
+#print axioms CnLaw.Semantics.VatCreditCarryforward.acceptance_signed_and_ordinary
 
 -- Residence and household registration for motorized wheelchair registration.
 #print axioms CnLaw.Semantics.WheelchairRegistration.office_independent_of_hukou
