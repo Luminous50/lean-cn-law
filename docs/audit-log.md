@@ -242,3 +242,7 @@
 核对业主身份归并、面积证据顺位、东莞明示弃权与沉默、上海已采用的示范选项及第278条双重门槛。百户原始名册按三种口径得到60人参与35人同意、100人参与75人同意、100人参与35人同意。人数、面积与原始票张数的多数分歧时，随多数的结果留待核实。任意位置缺少身份、面积、票据或沉默票的送达证据，整份名册计票均返回待核。 [议题 #174](https://github.com/lean-cn-law/lean-cn-law/issues/174) · [第三阶段条文映射](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#业主名册与未回票的计票边界) · [Lean 证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/OwnersBallots.lean)
 
 独立复核核对了三份法源、纸票2比3与其余两个多数方向相反的算例，以及任意位置证据缺失的全称证明。复算全部31项归档指标，并逐字节对照两期中英报告后，结论为 `VERDICT: CONVERGED`。
+
+## 离职竞业限制补偿
+
+上海案例11个月的竞业补偿差额为120,010元。模型分别核验全国默认标准、深圳特区门槛及欠付后可请求解除的条件。 [#175](https://github.com/lean-cn-law/lean-cn-law/issues/175) · [解释（一）第36至38条](https://www.court.gov.cn/zixun/xiangqing/282121.html) · [解释（二）第13条](https://www.court.gov.cn/fabu/xiangqing/472691.html) · [上海二中院案例](https://m.thepaper.cn/newsDetail_forward_27013295) · [深圳条例第2、24条](https://www.sz.gov.cn/zfgb/2020/gb1164/content/post_8047987.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#离职竞业限制补偿)
