@@ -186,6 +186,10 @@
 
 根据[法学复核 #160](https://github.com/lean-cn-law/lean-cn-law/issues/160)与[多解释架构建议 #169](https://github.com/lean-cn-law/lean-cn-law/issues/169)，复核并修正《公司法》第 52 条第 2 款与第 66 条第 3 款登记项（`98879a7ec5f6`）：国家市场监督管理总局国市监注发〔2026〕5号附件 2《经营主体登记提交材料规范（2026年版）》第 9 页第 3 项（7）③已明确自 2026 年 5 月 1 日起，有限责任公司因股东失权减少注册资本的决议扣除失权股权、以剩余有效表决权计三分之二（章程另有规定的从其规定）。经人类维护者决定（见[项目决策记录](decisions.md)）：（1）保留原未扣减分母定理作条件对照，将 `98879a7ec5f6` 移入 `underReview`（移出已确认统计）；（2）新增通用多解释内核 `CnLaw/Kernel/Interpretation.lean`（12 条通用定理，含适用域隔离 `out_of_scope_branch_isolated`），并在 `CompanyLaw.lean` 第十二节新增 13 条定理，补齐计票良构性、零剩余与不足三分之二反面边界，区分表决权权重与注册资本、2026 年 5 月 1 日施行界点及章程例外，证明单分支字面死锁在现行登记口径下不具稳健性（`art52_art66_deadlock_not_robust`）；（3）更新维护者手册强制联核行政规范性文件与登记规范，并将首页示范案例更换为《企业破产法》第 59 条第 3 款与第 64 条第 1 款逻辑错位及 2026 年二审稿第 81 条对照。[条文与证明映射](legal-mapping.md)
 
+## 合同提存的成立、领取与取回
+
+欠100件且依法提存40件时，视为已交付40件。核验原物与变价路径、领取时的担保以及五年未行使领取权时的法定例外。 [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187) · [《民法典》第570至574条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#合同提存的成立领取与取回)
+
 ## 离职竞业限制补偿
 
 上海案例11个月的竞业补偿差额为120,010元。模型分别核验全国默认标准、深圳特区门槛及欠付后可请求解除的条件。 [#175](https://github.com/lean-cn-law/lean-cn-law/issues/175) · [解释（一）第36至38条](https://www.court.gov.cn/zixun/xiangqing/282121.html) · [解释（二）第13条](https://www.court.gov.cn/fabu/xiangqing/472691.html) · [上海二中院案例](https://m.thepaper.cn/newsDetail_forward_27013295) · [深圳条例第2、24条](https://www.sz.gov.cn/zfgb/2020/gb1164/content/post_8047987.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#离职竞业限制补偿)

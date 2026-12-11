@@ -55,6 +55,7 @@
      python scripts/sync_contributors.py --check
      python scripts/verify.py
      ```
+   - 判例回放放在 `scripts/judgments/` 目录直属的 `.lean` 文件中，注明裁判来源和要核对的争点。每个脚本提供 `main : IO UInt32`，以非零退出码表示核对失败。回放可用匿名 `example` 或私有定理；可复用的公开定理放在 `CnLaw/` 并登记到公理审计。统一核验在完成公理审计后按文件名运行回放，报告首个失败文件并停止。单独复测时，在仓库根目录执行 `lake build`，再执行 `lake env lean --run scripts/judgments/<文件名>.lean`。
 4. **PR 审查流程与文档体系**
    - 先在关联 issue 写下认领范围和验收例。PR 就绪后，由一名独立审查者覆盖法条、形式化与工程、立法技术与双语表达三个维度，作者按反馈修订；维护者完整审阅外部 Fork 的差异后核准 CI。
    - 项目最高准则见 [`AGENTS.md`](AGENTS.md)；完整目录架构、单部法规 5 步指南与第三阶段批量流水线规范见 [`docs/developer-guide.md`](docs/developer-guide.md)；维护者审查规范见 [`docs/maintainer-playbook.md`](docs/maintainer-playbook.md)；阶段状态与决策记录见 [`docs/STATUS.md`](docs/STATUS.md) 与 [`docs/decisions.md`](docs/decisions.md)；PR 清单见 [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md)。

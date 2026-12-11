@@ -3,6 +3,7 @@ import CnLaw
 open CnLaw
 open CnLaw.Generated
 open CnLaw.Semantics.LaborContract
+open CnLaw.Semantics.AnnualLeave
 open CnLaw.Semantics.IncomeTax
 open CnLaw.Semantics.Succession
 open CnLaw.Semantics.OwnersVoting
@@ -250,6 +251,11 @@ def main : IO Unit := do
   let excess := CnLaw.Semantics.ContractDebtAllocation.allocationFor true .designatedSecond false ⟨0, 0, 0⟩ ⟨1, 0, 0⟩ 101 100 100
   IO.println s!"    - 合法指定第二债优先: {repr designated}；顺位未确认: {repr unknown}；指定超额: {repr excess}（none 表示待判断）"
   IO.println ""
+  IO.println "《民法典》第570至574条 法定提存"
+  let deposited := CnLaw.Semantics.StatutoryDeposit.effects true true .missingCreditor (.original 40) 100 (some .creditor)
+  if let some delivery := deposited then
+    IO.println s!"    - 第571条：欠100件，合法提存后视为交付 {delivery.delivered} 件，剩余 {delivery.outstanding} 件"
+  IO.println ""
   IO.println "[12] 《民法典》第278条业主共同决定的数量门槛"
   let ownersVote := uniformBallot 120 80 45
   IO.println "    - 已依法计数的120名等面积业主，80名有效参与、45名同意:"
@@ -332,4 +338,10 @@ def main : IO Unit := do
   let timelyActions : EnforcementHistory := ⟨.first 179, .first 180⟩
   IO.println s!"    - 两种保证都及时行权，第260日一般保证拒绝权消灭：时效起算日分别为 {repr (art694StartDay .general 152 deadline timelyActions (some 260))} 与 {repr (art694StartDay .jointAndSeveral 152 deadline timelyActions (some 260))}"
   IO.println s!"    - 解释第18条：第三人承担40万元赔偿责任并追回10万元，债务人对同一债务所设物保仍有效：{repr (art18DebtorRecourse (.compensation 40_000_000) 10_000_000 true)}"
+  IO.println ""
+  IO.println "《企业职工带薪年休假实施办法》第5、12条：同年度换单位的年休假折算"
+  let oldArranged := 2
+  let newLeave := proratedDays 214 .five
+  let oldPay := terminationPayDays 151 .five oldArranged
+  IO.println s!"    - 平年连续就业，5天档，原单位151个日历日已安排{oldArranged}天，离职未休假计薪{oldPay}天；新单位214个日历日可休{newLeave}天。新单位按折算数安排时，两单位共安排{oldArranged + newLeave}天。"
   IO.println "======================================================================"

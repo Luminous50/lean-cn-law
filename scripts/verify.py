@@ -5,11 +5,12 @@ Runs:
 1. Corpus SHA-256 checksum verification against `corpus/manifest.json`
 2. Skeleton & results/ synchronization check (`build_skeleton.py --check`)
 3. Balanced lexer scan for zero `sorry` / `admit` / custom `axiom` declarations
-4. Completeness check: every SEMANTIC_FAULTS `lean_decl` & every public theorem in `CnLaw/`
-   appears in `CnLaw/AxiomAudit.lean`
-5. Full Lean 4.36.0 build (`lake build`)
+4. Build every enumerated source module with Lean 4.36.0
+5. Use Lean's parser and compiled declaration metadata to inventory explicit public theorems;
+   check their active audit commands and every SEMANTIC_FAULTS `lean_decl`
 6. Executable audit run (`lake exe cnlaw-audit`)
-7. Kernel axiom audit (`lake env lean CnLaw/AxiomAudit.lean`) asserting no `sorryAx` or errors
+7. Kernel axiom audit with complete per-declaration results and the standard axiom allowlist
+8. Run standalone judgment replays in filename order
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ import json
 import os
 import pathlib
 import re
+import shlex
 import subprocess
 import sys
 
@@ -26,7 +28,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 
-def run_cmd(cmd: list[str], cwd: pathlib.Path = ROOT, *, input_text: str | None = None) -> str:
+def run_cmd(
+    cmd: list[str],
+    cwd: pathlib.Path = ROOT,
+    *,
+    input_text: str | None = None,
+    display_output: bool = True,
+) -> str:
     print(f"+ {' '.join(cmd)}")
     proc = subprocess.run(
         cmd,
@@ -38,7 +46,8 @@ def run_cmd(cmd: list[str], cwd: pathlib.Path = ROOT, *, input_text: str | None 
         encoding="utf-8",
         errors="replace",
     )
-    print(proc.stdout, end="" if proc.stdout.endswith("\n") else "\n")
+    if display_output or proc.returncode != 0:
+        print(proc.stdout, end="" if proc.stdout.endswith("\n") else "\n")
     if proc.returncode != 0:
         raise RuntimeError(f"Command failed with exit code {proc.returncode}: {' '.join(cmd)}")
     return proc.stdout
@@ -54,6 +63,16 @@ def lean_cmd(inner: str) -> list[str]:
             f'export PATH="$HOME/.elan/bin:$PATH"; cd "{wsl_root}" && {inner}',
         ]
     return ["bash", "-lc", f'export PATH="$HOME/.elan/bin:$PATH"; {inner}']
+
+
+def lean_file_path(path: pathlib.PurePath, *, platform: str | None = None) -> str:
+    """Translate host paths for the existing Windows-to-WSL Lean runner."""
+    if (os.name if platform is None else platform) != "nt":
+        return str(path)
+    windows_path = pathlib.PureWindowsPath(path)
+    if not re.fullmatch(r"[A-Za-z]:", windows_path.drive) or not windows_path.is_absolute():
+        raise RuntimeError(f"Unsupported path for WSL Lean runner: {path}")
+    return "/mnt/" + windows_path.drive[0].lower() + windows_path.as_posix()[2:]
 
 
 def strip_lean_comments_and_strings(text: str) -> str:
@@ -137,69 +156,109 @@ def verify_corpus_checksums() -> None:
                 f"Checksum mismatch for {c['local_file']}: expected {expected}, got {actual}"
             )
     print(f"Verified SHA-256 checksums for {len(texts)} current and historical corpus files.")
+    from corpus_sources import verify_official_corpus
     from civil_sources import verify_civil_corpus
 
+    pinned = verify_official_corpus(ROOT, manifest)
+    print(f"Verified independent body pins and edition metadata for {pinned} registered official sources.")
     verify_civil_corpus(ROOT, corpora)
 
 
-def collect_public_theorems(lean_file: pathlib.Path) -> list[str]:
-    stripped = strip_lean_comments_and_strings(lean_file.read_text(encoding="utf-8"))
-    block_stack: list[tuple[str, str]] = []
-    public_thms: list[str] = []
+def project_lean_modules() -> list[str]:
+    """Enumerate source modules independently of the root library's imports."""
+    paths = sorted((ROOT / "CnLaw").rglob("*.lean")) + [ROOT / "CnLaw.lean", ROOT / "Main.lean"]
+    modules = []
+    for path in paths:
+        if path == ROOT / "CnLaw" / "AxiomAudit.lean":
+            continue
+        parts = path.relative_to(ROOT).with_suffix("").parts
+        if any(not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", part) for part in parts):
+            raise RuntimeError(f"Unsupported Lean module path: {path.relative_to(ROOT)}")
+        modules.append(".".join(parts))
+    return modules
 
-    ns_re = re.compile(r"^\s*namespace\s+([A-Za-z0-9_.']+)\s*$")
-    sec_re = re.compile(r"^\s*section(?:\s+([A-Za-z0-9_.']+))?\s*$")
-    mutual_re = re.compile(r"^\s*mutual\s*$")
-    end_re = re.compile(r"^\s*end(?:\s+([A-Za-z0-9_.']+))?\s*$")
-    thm_re = re.compile(
-        r"^\s*(?:(?:protected|noncomputable|unsafe|partial)\s+|@\[[^\]]*\]\s+)*(?:theorem)\s+([A-Za-z0-9_.']+)"
+
+def run_native_inventory_query(command: str, modules: list[str] | None = None) -> object:
+    """Run the pinned Lean parser/metadata helper and require machine-readable output."""
+    helper = (pathlib.Path(__file__).resolve().parent / "lean_inventory.lean").read_text(encoding="utf-8")
+    imports = "\n".join(f"import {module}" for module in modules or [])
+    source = imports + "\n" + helper + "\nopen Lean Elab Command\n" + command + "\n"
+    output = run_cmd(
+        lean_cmd("lake env lean --stdin"), input_text=source, display_output=False,
     )
-    priv_thm_re = re.compile(
-        r"^\s*(?:@\[[^\]]*\]\s+)*private\s+(?:(?:protected|noncomputable)\s+)*theorem\s+"
+    try:
+        return json.loads(output)
+    except json.JSONDecodeError as error:
+        raise RuntimeError("Native Lean inventory returned malformed JSON.") from error
+
+
+def read_active_audit_declarations(audit_path: pathlib.Path) -> set[str]:
+    path_literal = json.dumps(lean_file_path(audit_path), ensure_ascii=False)
+    result = run_native_inventory_query(
+        "run_cmd do\n"
+        f"  let names ← liftIO <| CnLawAudit.parseAudit (← Lean.getEnv) {path_literal}\n"
+        "  liftIO <| IO.println <| Lean.Json.compress <| Lean.toJson (names.map Lean.Name.toString)"
     )
-
-    for line in stripped.splitlines():
-        m_ns = ns_re.match(line)
-        if m_ns:
-            block_stack.append(("ns", m_ns.group(1)))
-            continue
-        m_sec = sec_re.match(line)
-        if m_sec:
-            block_stack.append(("sec", m_sec.group(1) or ""))
-            continue
-        if mutual_re.match(line):
-            block_stack.append(("mutual", ""))
-            continue
-        m_end = end_re.match(line)
-        if m_end:
-            end_name = m_end.group(1)
-            if block_stack:
-                if end_name is None:
-                    block_stack.pop()
-                else:
-                    for idx in range(len(block_stack) - 1, -1, -1):
-                        _, bname = block_stack[idx]
-                        if bname == end_name or (bname and bname.endswith("." + end_name)):
-                            del block_stack[idx:]
-                            break
-            continue
-        if priv_thm_re.match(line):
-            continue
-        m_thm = thm_re.match(line)
-        if m_thm:
-            name = m_thm.group(1)
-            prefix = ".".join(bname for bkind, bname in block_stack if bkind == "ns" and bname)
-            full_name = f"{prefix}.{name}" if prefix else name
-            public_thms.append(full_name)
-
-    return public_thms
+    if not isinstance(result, list) or any(not isinstance(name, str) or not name for name in result):
+        raise RuntimeError("Native Lean audit parser returned invalid declaration names.")
+    return set(result)
 
 
-def check_no_sorry_or_custom_axiom() -> tuple[list[str], dict[str, set[str]]]:
+def collect_native_theorems(
+    modules: list[str], replays: list[pathlib.Path] | None = None,
+) -> tuple[list[str], dict[str, set[str]], set[str]]:
+    module_names = "#[" + ", ".join(f"`{module}" for module in modules) + "]"
+    root_literal = json.dumps(lean_file_path(ROOT), ensure_ascii=False)
+    audit_literal = json.dumps(lean_file_path(ROOT / "CnLaw" / "AxiomAudit.lean"), ensure_ascii=False)
+    replay_paths = ", ".join(json.dumps(lean_file_path(p), ensure_ascii=False) for p in replays or [])
+    result = run_native_inventory_query(
+        f"run_cmd CnLawAudit.collectInventory {root_literal} {module_names} {audit_literal} #[{replay_paths}]",
+        modules,
+    )
+    if not isinstance(result, dict) or not isinstance(result.get("theorems"), list):
+        raise RuntimeError("Native Lean inventory returned invalid theorem records.")
+    by_file: dict[str, set[str]] = {module.replace(".", "/") + ".lean": set() for module in modules}
+    public: list[str] = []
+    for record in result["theorems"]:
+        if (
+            not isinstance(record, dict)
+            or not isinstance(record.get("name"), str)
+            or not record["name"]
+            or record.get("module") not in modules
+        ):
+            raise RuntimeError(f"Invalid native theorem record: {record!r}")
+        name = record["name"]
+        if name in public:
+            raise RuntimeError(f"Duplicate native theorem record: {name}")
+        public.append(name)
+        by_file[record["module"].replace(".", "/") + ".lean"].add(name)
+    audited = result.get("audited")
+    if not isinstance(audited, list) or any(not isinstance(name, str) or not name for name in audited):
+        raise RuntimeError("Native Lean inventory returned invalid audit declarations.")
+    if not public:
+        raise RuntimeError("Native Lean inventory found no public theorems.")
+    print(f"Verified native inventory: {len(public)} explicit public theorems in {len(modules)} source modules.")
+    return sorted(public), by_file, set(audited)
+
+
+def judgment_replays() -> list[pathlib.Path]:
+    directory = ROOT / "scripts" / "judgments"
+    return sorted((p for p in directory.glob("*.lean") if p.is_file()), key=lambda p: p.name)
+
+
+def run_judgment_replays(replays: list[pathlib.Path]) -> None:
+    for path in replays:
+        relative = path.relative_to(ROOT).as_posix()
+        try:
+            run_cmd(lean_cmd(f"lake env lean --run {shlex.quote(relative)}"), cwd=ROOT)
+        except RuntimeError as error:
+            raise RuntimeError(f"Judgment replay failed: {relative}") from error
+
+
+def check_no_sorry_or_custom_axiom(replays: list[pathlib.Path] | None = None) -> None:
     lean_files = sorted((ROOT / "CnLaw").rglob("*.lean")) + [ROOT / "CnLaw.lean", ROOT / "Main.lean"]
+    lean_files.extend(replays or [])
     bad_hits: list[str] = []
-    all_public_theorems: list[str] = []
-    file_to_theorems: dict[str, set[str]] = {}
     sorry_pat = re.compile(r"\b(sorry|admit|native_decide)\b")
     axiom_pat = re.compile(r"(?:^|\s)(?:(?:private|protected|noncomputable|@\[[^\]]*\])\s+)*axiom\s+")
 
@@ -210,23 +269,19 @@ def check_no_sorry_or_custom_axiom() -> tuple[list[str], dict[str, set[str]]]:
             bad_hits.append(f"{f.relative_to(ROOT)}: contains sorry/admit/native_decide")
         if axiom_pat.search(cleaned):
             bad_hits.append(f"{f.relative_to(ROOT)}: contains custom axiom declaration")
-        if f != ROOT / "CnLaw" / "AxiomAudit.lean":
-            thms = collect_public_theorems(f)
-            all_public_theorems.extend(thms)
-            file_to_theorems[f.relative_to(ROOT).as_posix()] = set(thms)
 
     if bad_hits:
         raise RuntimeError("Forbidden proof placeholders found:\n  " + "\n  ".join(bad_hits))
     print(f"Verified {len(lean_files)} Lean files: 0 sorry/admit, 0 custom axiom declarations.")
-    return all_public_theorems, file_to_theorems
 
 
 def verify_axiom_audit_and_fault_decls(
     public_theorems: list[str],
     file_to_theorems: dict[str, set[str]],
-) -> None:
-    audit_text = (ROOT / "CnLaw" / "AxiomAudit.lean").read_text(encoding="utf-8")
-    audited = set(re.findall(r"^\s*#print axioms\s+([A-Za-z0-9_.']+)", audit_text, flags=re.MULTILINE))
+    audited: set[str] | None = None,
+) -> set[str]:
+    if audited is None:
+        audited = read_active_audit_declarations(ROOT / "CnLaw" / "AxiomAudit.lean")
 
     missing_audit = [thm for thm in public_theorems if thm not in audited]
     if missing_audit:
@@ -251,16 +306,61 @@ def verify_axiom_audit_and_fault_decls(
         f"Verified AxiomAudit.lean coverage ({len(public_theorems)} public theorems) "
         f"and {len(SEMANTIC_FAULTS)} SEMANTIC_FAULTS declarations."
     )
+    return audited
 
 
-def verify_axiom_output_allowlist(audit_out: str) -> None:
+def verify_axiom_output_allowlist(audit_out: str, expected_decls: set[str]) -> None:
+    """Require a complete Lean audit record for every active ``#print axioms``.
+
+    Lean emits either a possibly wrapped axiom list or an explicit axiom-free
+    record. Parse the entire output so an empty, truncated or changed output
+    format cannot silently pass the allowlist check.
+    """
+    if not expected_decls:
+        raise RuntimeError("Axiom audit has no expected declarations.")
+
     allowed_axioms = {"propext", "Classical.choice", "Quot.sound"}
-    # Collapse multi-line "depends on axioms: [...]" blocks from Lean output
-    for match in re.finditer(r"depends on axioms:\s*\[([^\]]*)\]", audit_out, flags=re.DOTALL):
-        items = [x.strip() for x in match.group(1).split(",") if x.strip()]
+    # Match canonical names obtained from Lean, including Unicode and escaped
+    # identifiers. Do not reconstruct Lean's identifier grammar in Python.
+    names_pattern = "|".join(re.escape(name) for name in sorted(expected_decls, key=len, reverse=True))
+    record_re = re.compile(
+        rf"'(?P<decl>{names_pattern})'[ \t]+(?:"
+        r"does not depend on any axioms|"
+        r"depends on axioms:\s*\[(?P<axioms>[^\[\]]*)\])(?=\s|$)"
+    )
+    seen: set[str] = set()
+    pos = 0
+    while pos < len(audit_out):
+        if audit_out[pos].isspace():
+            pos += 1
+            continue
+        match = record_re.match(audit_out, pos)
+        if match is None:
+            unknown = re.match(r"'([^'\n]+)'[ \t]+(?:depends on axioms:|does not depend on any axioms)", audit_out[pos:])
+            if unknown and unknown.group(1) not in expected_decls:
+                raise RuntimeError(f"Unexpected declaration in axiom audit output: {unknown.group(1)}")
+            excerpt = audit_out[pos:pos + 160]
+            raise RuntimeError(f"Malformed or unexpected axiom audit output: {excerpt!r}")
+
+        decl = match.group("decl")
+        if decl not in expected_decls:
+            raise RuntimeError(f"Unexpected declaration in axiom audit output: {decl}")
+        if decl in seen:
+            raise RuntimeError(f"Duplicate declaration in axiom audit output: {decl}")
+        seen.add(decl)
+
+        axioms = match.group("axioms")
+        items = [x.strip() for x in axioms.split(",")] if axioms and axioms.strip() else []
+        if any(not item for item in items):
+            raise RuntimeError(f"Malformed axiom list for {decl}: {axioms!r}")
         disallowed = [x for x in items if x not in allowed_axioms]
         if disallowed:
-            raise RuntimeError(f"Disallowed axioms detected: {disallowed}")
+            raise RuntimeError(f"Disallowed axioms detected for {decl}: {disallowed}")
+        pos = match.end()
+
+    missing = expected_decls - seen
+    if missing:
+        raise RuntimeError("Declarations missing from axiom audit output:\n  " + "\n  ".join(sorted(missing)))
 
 
 def main() -> int:
@@ -271,9 +371,12 @@ def main() -> int:
     run_cmd([sys.executable, "scripts/build_skeleton.py", "--check"])
     run_cmd([sys.executable, "scripts/sync_contributors.py", "--check"])
     run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"])
-    public_theorems, file_to_theorems = check_no_sorry_or_custom_axiom()
-    verify_axiom_audit_and_fault_decls(public_theorems, file_to_theorems)
-    run_cmd(lean_cmd("lake build"))
+    replays = judgment_replays()
+    check_no_sorry_or_custom_axiom(replays)
+    modules = project_lean_modules()
+    run_cmd(lean_cmd("lake build cnlaw-audit " + " ".join(modules)))
+    public_theorems, file_to_theorems, audited_decls = collect_native_theorems(modules, replays)
+    verify_axiom_audit_and_fault_decls(public_theorems, file_to_theorems, audited_decls)
     corpus = (ROOT / "corpus" / "income_tax_law.md").read_text(encoding="utf-8")
     run_cmd(lean_cmd("lake env lean --stdin"), input_text=comprehensive_schedule_check(corpus))
     print("Verified both income-tax schedules and the Lean comprehensive-income formula.")
@@ -283,7 +386,8 @@ def main() -> int:
         raise RuntimeError("Axiom audit detected sorryAx!")
     if "error:" in audit_out:
         raise RuntimeError("Axiom audit reported errors!")
-    verify_axiom_output_allowlist(audit_out)
+    verify_axiom_output_allowlist(audit_out, audited_decls)
+    run_judgment_replays(replays)
     print("\nALL VERIFICATION CHECKS PASSED SUCCESSFULLY.")
     return 0
 

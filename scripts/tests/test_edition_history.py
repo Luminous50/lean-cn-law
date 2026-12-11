@@ -16,6 +16,7 @@ class EditionHistoryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         manifest = json.loads((ROOT / "corpus/manifest.json").read_text(encoding="utf8"))
+        cls.manifest = manifest
         cls.old = next(row for row in manifest["historical_editions"] if row["id"] == "labor_contract_law_2007")
         cls.current = next(row for row in manifest["corpora"] if row["id"] == "labor_contract_law")
         cls.texts = {
@@ -148,3 +149,56 @@ class EditionHistoryTests(unittest.TestCase):
             for line in module.read_text(encoding="utf8").splitlines():
                 if line.startswith("import CnLaw."):
                     self.assertTrue(line.startswith("import CnLaw.Kernel."), f"{module}: {line}")
+
+    @staticmethod
+    def version_rows(rendered):
+        block = rendered.split("def versions : List Version := [\n", 1)[1].split("]\n\ndef events", 1)[0]
+        return [line for line in block.splitlines() if line.strip()]
+
+    def test_current_edition_without_event_has_commencement_and_digest(self):
+        company = next(row for row in self.manifest["corpora"] if row["id"] == "company_law")
+        rendered = render_history([company], [], {}, [], {})
+        self.assertEqual(self.version_rows(rendered), [
+            f'  ⟨"company_law", "company_law", "{company["sha256"]}", 20240701, none⟩',
+        ])
+        self.assertIn("def events : List Event := [\n]", rendered)
+
+    def test_unlinked_archive_is_not_assumed_in_force_indefinitely(self):
+        rendered = render_history([self.old, self.current], [self.old], self.texts, [],
+                                  {self.old["id"]: "LaborContractLaw2007"})
+        rows = self.version_rows(rendered)
+        self.assertEqual(len(rows), 1)
+        self.assertIn(f'"{self.current["id"]}", "{self.current["id"]}"', rows[0])
+        self.assertNotIn(self.old["id"], rows[0])
+
+    def test_every_current_edition_registered_once_alongside_recorded_history(self):
+        current = self.manifest["corpora"]
+        archived = self.manifest["historical_editions"]
+        args = (archived, self.texts, [self.event], {self.old["id"]: "LaborContractLaw2007"})
+        rendered = render_history(current + archived, *args)
+        rows = self.version_rows(rendered)
+        self.assertEqual(len(rows), len(current) + 1)
+        for entry in current:
+            with self.subTest(corpus=entry["id"]):
+                prefix = f'  ⟨"{entry["id"]}", "{entry["id"]}", "{entry["sha256"]}", '
+                self.assertEqual(sum(row.startswith(prefix) for row in rows), 1)
+        self.assertIn("20080101, some (20130701, .superseded)", rendered)
+        self.assertEqual(rendered, render_history(list(reversed(current + archived)), *args))
+
+    def test_current_registration_preserves_explicit_repeal_and_expiry(self):
+        for kind, reason in (("repeal", "repealed"), ("expiry", "expired")):
+            with self.subTest(kind=kind):
+                event = dict(self.event, kind=kind, decided="2020-01-01", effective="2020-02-01",
+                             old_editions=[self.current["id"]], new_editions=[], changes=[])
+                rows = self.version_rows(render_history([self.current], [], {}, [event], {}))
+                self.assertEqual(len(rows), 1)
+                self.assertIn(f"20130701, some (20200201, .{reason})", rows[0])
+
+    def test_current_edition_metadata_guards_apply_without_events(self):
+        with self.assertRaisesRegex(ValueError, "IDs must be unique"):
+            render_history([self.current, self.current], [], {}, [], {})
+        for effective in ("2024-02-30", "unknown", ""):
+            with self.subTest(effective=effective), self.assertRaises(ValueError):
+                render_history([dict(self.current, effective_date=effective)], [], {}, [], {})
+        with self.assertRaisesRegex(ValueError, "Unknown instrument"):
+            render_history([dict(self.current, historical_edition_of="missing_law")], [], {}, [], {})
