@@ -62,9 +62,11 @@ def versions : List Version := [
   ⟨"labor_dispatch_interim_rules", "labor_dispatch_interim_rules", "43274183740f705652605473c741b0d3f00d252931e4a5a9461f8052cec6b4ee", 20140301, none⟩,
   ⟨"labor_dispute_interp1", "labor_dispute_interp1", "db612c418a0359ef1b28521be10a03a2569c999e89940246b1a89cd69b4d21d9", 20210101, none⟩,
   ⟨"labor_dispute_interp2", "labor_dispute_interp2", "4ccd4c85abdb96c41183004340b8fae6e4ccf683e21a5b96d09c7263df6b2540", 20250901, none⟩,
+  ⟨"labor_law", "labor_law", "f2c2cc4726d184f41ca1568102969fe1713d20e916048acc4795fba6ac3848c0", 20181229, none⟩,
   ⟨"legal_aid_law", "legal_aid_law", "6cbd9fe995b5060e06d3d867d180efb5578600af03072cb8227d6cd94721ea6d", 20220101, none⟩,
   ⟨"legislation_law", "legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", 20230315, none⟩,
   ⟨"legislation_law", "legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", 20150315, some (20230315, .superseded)⟩,
+  ⟨"medical_leave_regulation", "medical_leave_regulation", "11e0f1a2f57b07b22e2dc4f6a606659d12888f94e48b5cba9958e5d5c7448bb5", 19950101, none⟩,
   ⟨"migrant_worker_wage_payment_regulation", "migrant_worker_wage_payment_regulation", "90a68184ecd110661fad81bbf472e0375eb0f3520f008afd6b16ce46dac734a1", 20200501, none⟩,
   ⟨"mineral_resources_interp", "mineral_resources_interp", "04a399788b506e07d37b96a09001e407d2556050babe70f0f76820b450695de8", 20260201, none⟩,
   ⟨"occupational_annuity_measures", "occupational_annuity_measures", "d2e198a14ea17c5bf74330f0e8a9bff44d4925c252830150dda97144391ae5c8", 20141001, none⟩,
@@ -81,8 +83,10 @@ def versions : List Version := [
   ⟨"road_traffic_safety_law", "road_traffic_safety_law", "11e91bdb5e06c449a1ba092e9b855503cda0551fdc3b146b4f1ec05993e65d0d", 20210429, none⟩,
   ⟨"road_traffic_safety_law_impl", "road_traffic_safety_law_impl", "a5d54cbc2fcf44e0c3050cc645a048188090b53f78dacdfe08258e9c1b4fd17d", 20171007, none⟩,
   ⟨"sale_contract_interp", "sale_contract_interp", "7f4d49926b5999ad00a140e751f2c1dedf047555ce658b18e09fb47b57df01d4", 20210101, none⟩,
+  ⟨"shanghai_enterprise_pension_notice", "shanghai_enterprise_pension_notice", "a14d6a97857d23a6f05310f3750f25408001aef473387b6537edc40d51eb6ef0", 20260816, some (20310816, .expired)⟩,
   ⟨"shanghai_resident_pension_implementation", "shanghai_resident_pension_implementation", "44cddf39f07f9b5a03f1c639e7737b578262e0ddfebe1c7307e2c1b8d356b791", 20240501, some (20290501, .expired)⟩,
   ⟨"shanghai_resident_pension_subsidy", "shanghai_resident_pension_subsidy", "527cf7c5fc213f573ab709dff2700518adca6b2ad1759a00d4d9862d5334f65e", 20240501, some (20290501, .expired)⟩,
+  ⟨"social_insurance_fund_advance_measures", "social_insurance_fund_advance_measures", "ae6e24bacbdee72f6e56125c519718d2329c1d7cb549e873e29d81d7b81fbe0d", 20181214, none⟩,
   ⟨"social_insurance_law", "social_insurance_law", "c783f211b630497a43254a13369dd9e84867b83adbbd415dee10ef15b9874e26", 20181229, none⟩,
   ⟨"social_insurance_law_implementation", "social_insurance_law_implementation", "d3e7d7ddc863ddfa22369f7b346391fc6ad8fd129311381de464d5aa98b67933", 20110701, none⟩,
   ⟨"trade_union_law_interp", "trade_union_law_interp", "7ccf5462b5964e7374cde5b35b90a166bc32fd0b022a8f50529c97120b0a35ff", 20210101, none⟩,
@@ -90,8 +94,11 @@ def versions : List Version := [
   ⟨"traffic_accident_interp2", "traffic_accident_interp2", "5e693cd99ec3688b851c5ff0b175fe66437e2a9f3d847a519e9951eaf9fa984a", 20260630, none⟩,
   ⟨"unemployment_benefit_measures", "unemployment_benefit_measures", "69494bc6afaa9b5800f9a3f082b5a49095ac4abbb61331c82f6974af4bfef7db", 20240614, none⟩,
   ⟨"unemployment_insurance_regulation", "unemployment_insurance_regulation", "c431739a5aa7714ad7cc0897ef3bdd0d87c6898573a0c14008a3561f1fe01630", 19990122, none⟩,
+  ⟨"women_workers_protection", "women_workers_protection", "7f576b888c1ff7594d547043c0e8a9a37baf5a4884ee60e9aa4333ce1ff07f34", 20120428, none⟩,
   ⟨"work_injury_admin_interp", "work_injury_admin_interp", "5895c4733255e95ea4e446be3c3ec1d8eb16f35c201e1295e144551b6bed5e84", 20140901, none⟩,
-  ⟨"work_injury_regulation_article_17", "work_injury_regulation_article_17", "429ea1612e91e36ef1640ccafe7b6c4853ccb7cdda99d01c43abf32590cd87d3", 20110101, none⟩]
+  ⟨"work_injury_regulation_article_17", "work_injury_regulation_article_17", "429ea1612e91e36ef1640ccafe7b6c4853ccb7cdda99d01c43abf32590cd87d3", 20110101, none⟩,
+  ⟨"work_injury_regulation_article_35", "work_injury_regulation_article_35", "3c7e8c23e29633d1bac89b48a0173ff1a1c7221e3439a772f3a90ac51b6b4014", 20110101, none⟩,
+  ⟨"work_time_wage_conversion_2025", "work_time_wage_conversion_2025", "57330dc59d69d9a3829dc7d749a323770a9c8d73c2df36a1a613c57049970b93", 20250101, none⟩]
 
 def events : List Event := [
   { id := "labor_contract_law_2012_amendment", kind := .amendment, decided := 20121228, effective := 20130701,
@@ -109,6 +116,10 @@ def events : List Event := [
   { id := "shanghai_resident_pension_subsidy_2029_expiry", kind := .expiry, decided := 20240320, effective := 20290501,
     source := "https://www.shanghai.gov.cn/gwk/search/content/t0035_1423726", authority := some ⟨"shanghai_resident_pension_subsidy", "527cf7c5fc213f573ab709dff2700518adca6b2ad1759a00d4d9862d5334f65e", ⟨0, 0⟩, [3]⟩,
     oldEditions := ["shanghai_resident_pension_subsidy"], newEditions := [],
+    changes := [] },
+  { id := "shanghai_enterprise_pension_notice_expiry", kind := .expiry, decided := 20260724, effective := 20310816,
+    source := "https://www.shanghai.gov.cn/gwk/search/content/t0035_1443100", authority := some ⟨"shanghai_enterprise_pension_notice", "a14d6a97857d23a6f05310f3750f25408001aef473387b6537edc40d51eb6ef0", ⟨0, 0⟩, [5]⟩,
+    oldEditions := ["shanghai_enterprise_pension_notice"], newEditions := [],
     changes := [] }]
 
 def archivedStatutes : List Statute :=

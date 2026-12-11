@@ -150,7 +150,7 @@ class LaborSnapshotTests(unittest.TestCase):
             else:
                 (body_section,) = UNNUMBERED_PARSERS[record["format"]](id_, local, record["local_file"])
                 self.assertEqual(body_section.article_no, 0)
-                expected_parts = ["一", "二", "三"] if record["format"] == "unnumbered_notice" else ["一", "二"]
+                expected_parts = ["一", "二", "三"] if record["format"] in {"unnumbered_notice", "unnumbered_signed_notice"} else ["一", "二"]
                 self.assertEqual([p.text.partition("、")[0] for p in body_section.paragraphs],
                                  expected_parts)
         self.assertEqual(ids, set(self.counts))
@@ -177,7 +177,7 @@ class LaborSnapshotTests(unittest.TestCase):
                        for r in resolved if r.source_law_id == notice and r.resolved])
 
     def test_notice_parser_rejects_bad_parts_and_missing_signature(self):
-        parse = UNNUMBERED_PARSERS["unnumbered_notice"]
+        parse = UNNUMBERED_PARSERS["unnumbered_signed_notice"]
         footer = "\n人力资源社会保障部\n2025年1月1日\n"
         with tempfile.TemporaryDirectory() as tmp:
             path = pathlib.Path(tmp) / "notice.md"

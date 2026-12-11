@@ -77,6 +77,67 @@ private def showLaborOvertime : IO Unit := do
   IO.println s!"    - 加班 2 小时并安排补休（休息日补休已核定符合条件）：延长工作时间最低 {pay .extendedWorkday .qualifying}，休息日第 44 条加班费 {pay .restDay .qualifying}，法定休假日最低 {pay .statutoryHoliday .qualifying}"
   IO.println s!"    - 如休息日不能安排补休：最低 {pay .restDay .cannotArrange}"
 
+open CnLaw.Semantics.LaborArbitrationFinality in
+private def showArbitrationFinality : IO Unit := do
+  let minimum := 200_000
+  let wages : AwardItem := ⟨.laborRemuneration, 2_400_000⟩
+  let compensation : AwardItem := ⟨.economicCompensation, 1_800_000⟩
+  let showCheck := fun (result : Option Bool) => match result with
+    | some true => "满足"
+    | some false => "不满足"
+    | none => "输入无效"
+  IO.println s!"    - 调解仲裁法第47条第（一）项：月最低工资 {formatFen minimum}，单项门槛 {formatFen (thresholdFen minimum)}"
+  IO.println s!"      工资 {formatFen wages.awardedFen}、经济补偿 {formatFen compensation.awardedFen}，合计 {formatFen (wages.awardedFen + compensation.awardedFen)}，全项终局金额条件：{showCheck (allItemsWithinCap minimum [wages, compensation])}"
+  for extra in [1, 100] do
+    let above := { wages with awardedFen := wages.awardedFen + extra }
+    IO.println s!"      工资增至 {formatFen above.awardedFen}，该项金额条件：{showCheck (itemWithinCap minimum above)}；经济补偿项仍{showCheck (itemWithinCap minimum compensation)}"
+
+open CnLaw.Semantics.ConstructionWageAdvance in
+private def showConstructionWageAdvance : IO Unit := do
+  let wages := some 10_000_000
+  IO.println "《保障农民工工资支付条例》第29条第2款、第30条第3款（欠薪100,000元）"
+  for balance in [6_000_000, 12_000_000] do
+    let .advance due uncovered := assessArt29 (some true) wages (some balance)
+      | throw (IO.userError "已核定的建设单位垫付算例应可计算")
+    IO.println s!"    - 未按约及时拨款导致欠薪，未结清工程款 {formatFen balance}：应垫 {formatFen due}，足额垫付后仍未覆盖 {formatFen uncovered}"
+  let .clearThenSeekRecourse due := assessArt30 (some true) wages
+    | throw (IO.userError "已核定的分包欠薪算例应可计算")
+  IO.println s!"    - 如查明为分包单位拖欠其招用的农民工工资：总包先行清偿 {formatFen due}，再依法追偿。"
+
+open CnLaw.Semantics.MedicalLeave in
+private def showMedicalLeave : IO Unit := do
+  let audit := assess (some true) (some exampleService) (some exampleWindow)
+  let some before := audit (some (exampleSpans.take 1))
+    | throw (IO.userError "首次病休算例应可核定")
+  let some after := audit (some exampleSpans)
+    | throw (IO.userError "分段病休累计算例应可核定")
+  IO.println "《企业职工患病或非因工负伤医疗期规定》第3、4条：实际工龄8年，本单位工龄2年"
+  IO.println s!"    - 医疗期{after.band.quotaMonths}个月，观察窗口{after.band.windowMonths}个月。"
+  IO.println s!"    - 首次病休{before.creditedUnits}个月，返岗后再休{after.creditedUnits - before.creditedUnits}个月，累计{after.creditedUnits}个月，医疗期额度已用满：{after.exhausted}"
+
+open CnLaw.Semantics.ShanghaiTransitionalPension in
+private def showShanghaiTransitionalPension : IO Unit := do
+  let .assessed pension := assess exampleClaim
+    | throw (IO.userError "上海企业职工过渡性养老金验收例应得到计发结果")
+  IO.println s!"    - 上海企业职工过渡性养老金：视同缴费年限段 {formatExactFen pension.deemedNum unitsPerFen}，虚账实记段 {formatExactFen pension.bookedNum unitsPerFen}，合计 {formatExactFen pension.totalNum unitsPerFen}，见分进角后 {formatFen pension.payableFen}/月。"
+
+open CnLaw.Semantics.BreastfeedingProtection in
+private def showBreastfeedingProtection : IO Unit := do
+  let describe := fun (result : Assessment) => match result with
+    | .requiresReview true => "哺乳时间待核；禁止延长劳动时间和安排夜班"
+    | .requiresReview false => "待核"
+    | .notApplicable => "第9条保护未触发"
+    | .applies duties =>
+      s!"每天劳动时间内安排{duties.breastfeedingHoursWithinWorkday}小时；" ++
+      s!"禁止延长劳动时间={duties.prohibitsExtendedWorkingTime}，禁止安排夜班={duties.prohibitsNightWork}"
+  IO.println "《女职工劳动保护特别规定》第9条"
+  IO.println s!"    - 哺乳10个月双胞胎：{describe (assess (some true) (some [10, 10]) (some true))}"
+  IO.println s!"    - 哺乳10个月单胎：{describe (assess (some true) (some [10]) (some false))}"
+  IO.println s!"    - 哺乳恰满1周岁单胎：{describe (assess (some true) (some [12]) (some false))}"
+  IO.println s!"    - 婴儿年龄或哺乳事实缺失：{describe (assess (some true) none (some false))}"
+  IO.println s!"    - 已知哺乳两名10个月婴儿，未确认同次多胞胎生育：{describe (assess (some true) (some [10, 10]) none)}"
+  IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -609,4 +670,48 @@ def main : IO Unit := do
   IO.println s!"    - 第三人造成损害且经营者未尽安全保障义务: {repr (CnLaw.Semantics.TortLiabilityBoundaries.safetyObligationOutcome true true true true true)}"
   IO.println s!"    - 非营运、无偿搭乘、机动车一方责任且无故意/重大过失: {repr (CnLaw.Semantics.TortLiabilityBoundaries.goodSamaritanRideOutcome true true true true false false)}"
   IO.println s!"    - 同上但机动车使用人有重大过失: {repr (CnLaw.Semantics.TortLiabilityBoundaries.goodSamaritanRideOutcome true true true true false true)}"
+  IO.println "企业职工基本养老保险病残津贴：距法定退休年龄五年的计发边界"
+  let c := CnLaw.Semantics.DisabilityAllowance.boundaryExample
+  let describeBasis : Option CnLaw.Semantics.DisabilityAllowance.Basis → String
+    | some .foundationPension => "基础养老金办法"
+    | some .basicPension => "基本养老金办法"
+    | none => "不在核验范围"
+  for remaining in [61, 60, 59] do
+    let d := CnLaw.Semantics.DisabilityAllowance.continued c true remaining
+    let calculation := describeBasis (d.map (·.calculationBasis))
+    let payment := describeBasis (d.map (·.paymentBasisThisMonth))
+    let note := if d == some .recalculateAtFiveYears then "（本月重新核算）" else ""
+    IO.println s!"    - 剩余 {remaining} 月：核算依据 {calculation}{note}，当月发放依据 {payment}"
+  IO.println "《企业职工基本养老保险遗属待遇暂行办法》第4–6条（在职、因病或非因工死亡）"
+  for months in [59, 60] do
+    let c := CnLaw.Semantics.NonWorkDeathSurvivorBenefits.thresholdExample months
+    let some award := CnLaw.Semantics.NonWorkDeathSurvivorBenefits.assess c
+      | throw (IO.userError "已核实非因工死亡遗属待遇算例应得到结果")
+    IO.println s!"    - 月基数4,000元，个人累计缴费12,000元，缴费{months}个月：名义合计 {formatExactFen award.nominalTotalNumerator 12}，核验合计 {formatExactFen award.payableTotalNumerator 12}"
+  IO.println "个人养老金医保费用领取事由（人社部发〔2025〕39号第一条第（四）项，金额单位：分）"
+  let pensionCase (covered outside : Nat) :=
+    CnLaw.Semantics.PersonalPensionMedicalExpenses.exampleClaim covered outside
+  let assessMedical := CnLaw.Semantics.PersonalPensionMedicalExpenses.assess
+  let describeMedical : CnLaw.Semantics.PersonalPensionMedicalExpenses.Outcome → String
+    | .needsReview => "待核"
+    | .notInForce => "通知尚未实施"
+    | .notTriggered => "本项未触发"
+    | .triggered => "本项触发"
+  for (covered, outside) in [(4_000_000, 0), (4_000_001, 0), (3_999_999, 2)] do
+    IO.println s!"    - 基准 4000000，目录内自付 {covered}、目录外 {outside}：{describeMedical (assessMedical (pensionCase covered outside))}"
+  IO.println s!"    - 省级收入基准缺失：{describeMedical (assessMedical { pensionCase 4_000_001 0 with income := none })}"
+  IO.println ""
+  showLaborOvertime
+  showArbitrationFinality
+  showConstructionWageAdvance
+  let allowance := 500_000
+  for pension in [420_000, 500_000, 550_000] do
+    let .applies payment := CnLaw.Semantics.WorkInjuryRetirementSupplement.assess
+        ⟨some .one, some true, some allowance, some pension⟩
+      | throw (IO.userError "已核实工伤伤残等级和退休待遇的算例应适用第三十五条第（三）项")
+    IO.println s!"    - 工伤保险条例第35条第（三）项：原月伤残津贴 {formatFen allowance}，月基本养老金 {formatFen payment.basicPensionFen}。原津贴停发后支付 {formatFen payment.continuingAllowanceFen}，基金补差 {formatFen payment.fundSupplementFen}，合计 {formatFen payment.totalFen}。"
+  showMedicalLeave
+  showShanghaiTransitionalPension
+  showEmployeePensionPaymentMonths
+  showBreastfeedingProtection
   IO.println "======================================================================"

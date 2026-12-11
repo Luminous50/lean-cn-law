@@ -5,13 +5,85 @@
     "decided": "2012-12-28",
     "effective": "2013-07-01",
     "source_url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html",
-    "old_editions": ["labor_contract_law_2007"],
-    "new_editions": ["labor_contract_law"],
+    "old_editions": [
+      "labor_contract_law_2007"
+    ],
+    "new_editions": [
+      "labor_contract_law"
+    ],
     "changes": [
-      {"from": [["labor_contract_law_2007", 57, 0, []]], "to": [["labor_contract_law", 57, 0, []]]},
-      {"from": [["labor_contract_law_2007", 63, 0, []]], "to": [["labor_contract_law", 63, 0, []]]},
-      {"from": [["labor_contract_law_2007", 66, 0, []]], "to": [["labor_contract_law", 66, 0, []]]},
-      {"from": [["labor_contract_law_2007", 92, 0, []]], "to": [["labor_contract_law", 92, 0, []]]}
+      {
+        "from": [
+          [
+            "labor_contract_law_2007",
+            57,
+            0,
+            []
+          ]
+        ],
+        "to": [
+          [
+            "labor_contract_law",
+            57,
+            0,
+            []
+          ]
+        ]
+      },
+      {
+        "from": [
+          [
+            "labor_contract_law_2007",
+            63,
+            0,
+            []
+          ]
+        ],
+        "to": [
+          [
+            "labor_contract_law",
+            63,
+            0,
+            []
+          ]
+        ]
+      },
+      {
+        "from": [
+          [
+            "labor_contract_law_2007",
+            66,
+            0,
+            []
+          ]
+        ],
+        "to": [
+          [
+            "labor_contract_law",
+            66,
+            0,
+            []
+          ]
+        ]
+      },
+      {
+        "from": [
+          [
+            "labor_contract_law_2007",
+            92,
+            0,
+            []
+          ]
+        ],
+        "to": [
+          [
+            "labor_contract_law",
+            92,
+            0,
+            []
+          ]
+        ]
+      }
     ]
   },
   {
@@ -27,19 +99,281 @@
       "legislation_law"
     ],
     "changes": [
-      {"from": [["legislation_law_2015", 3, 0, []]], "to": [["legislation_law", 3, 0, []], ["legislation_law", 4, 0, []]]},
-      {"from": [["legislation_law_2015", 61, 0, []]], "to": [["legislation_law", 65, 0, []]]},
-      {"from": [["legislation_law_2015", 61, 0, [1]]], "to": [["legislation_law", 65, 0, [1]]]},
-      {"from": [["legislation_law_2015", 61, 0, [2]]], "to": [["legislation_law", 65, 0, [2]]]},
-      {"from": [["legislation_law_2015", 61, 0, [3]]], "to": [["legislation_law", 65, 0, [3]]]},
-      {"from": [], "to": [["legislation_law", 65, 0, [4]]]},
-      {"from": [["legislation_law_2015", 72, 0, []]], "to": [["legislation_law", 80, 0, []], ["legislation_law", 81, 0, []]]},
-      {"from": [["legislation_law_2015", 72, 0, [1]]], "to": [["legislation_law", 80, 0, []]]},
-      {"from": [["legislation_law_2015", 72, 0, [2]]], "to": [["legislation_law", 81, 0, [1]]]},
-      {"from": [["legislation_law_2015", 72, 0, [3]]], "to": [["legislation_law", 81, 0, [2]]]},
-      {"from": [["legislation_law_2015", 72, 0, [4]]], "to": [["legislation_law", 81, 0, [3]]]},
-      {"from": [["legislation_law_2015", 72, 0, [5]]], "to": [["legislation_law", 81, 0, [4]]]},
-      {"from": [["legislation_law_2015", 72, 0, [6]]], "to": [["legislation_law", 81, 0, [5]]]}
+      {
+        "from": [
+          [
+            "legislation_law_2015",
+            3,
+            0,
+            []
+          ]
+        ],
+        "to": [
+          [
+            "legislation_law",
+            3,
+            0,
+            []
+          ],
+          [
+            "legislation_law",
+            4,
+            0,
+            []
+          ]
+        ]
+      },
+      {
+        "from": [
+          [
+            "legislation_law_2015",
+            61,
+            0,
+            []
+          ]
+        ],
+        "to": [
+          [
+            "legislation_law",
+            65,
+            0,
+            []
+          ]
+        ]
+      },
+      {
+        "from": [
+          [
+            "legislation_law_2015",
+            61,
+            0,
+            [
+              1
+            ]
+          ]
+        ],
+        "to": [
+          [
+            "legislation_law",
+            65,
+            0,
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "from": [
+          [
+            "legislation_law_2015",
+            61,
+            0,
+            [
+              2
+            ]
+          ]
+        ],
+        "to": [
+          [
+            "legislation_law",
+            65,
+            0,
+            [
+              2
+            ]
+          ]
+        ]
+      },
+      {
+        "from": [
+          [
+            "legislation_law_2015",
+            61,
+            0,
+            [
+              3
+            ]
+          ]
+        ],
+        "to": [
+          [
+            "legislation_law",
+            65,
+            0,
+            [
+              3
+            ]
+          ]
+        ]
+      },
+      {
+        "from": [],
+        "to": [
+          [
+            "legislation_law",
+            65,
+            0,
+            [
+              4
+            ]
+          ]
+        ]
+      },
+      {
+        "from": [
+          [
+            "legislation_law_2015",
+            72,
+            0,
+            []
+          ]
+        ],
+        "to": [
+          [
+            "legislation_law",
+            80,
+            0,
+            []
+          ],
+          [
+            "legislation_law",
+            81,
+            0,
+            []
+          ]
+        ]
+      },
+      {
+        "from": [
+          [
+            "legislation_law_2015",
+            72,
+            0,
+            [
+              1
+            ]
+          ]
+        ],
+        "to": [
+          [
+            "legislation_law",
+            80,
+            0,
+            []
+          ]
+        ]
+      },
+      {
+        "from": [
+          [
+            "legislation_law_2015",
+            72,
+            0,
+            [
+              2
+            ]
+          ]
+        ],
+        "to": [
+          [
+            "legislation_law",
+            81,
+            0,
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "from": [
+          [
+            "legislation_law_2015",
+            72,
+            0,
+            [
+              3
+            ]
+          ]
+        ],
+        "to": [
+          [
+            "legislation_law",
+            81,
+            0,
+            [
+              2
+            ]
+          ]
+        ]
+      },
+      {
+        "from": [
+          [
+            "legislation_law_2015",
+            72,
+            0,
+            [
+              4
+            ]
+          ]
+        ],
+        "to": [
+          [
+            "legislation_law",
+            81,
+            0,
+            [
+              3
+            ]
+          ]
+        ]
+      },
+      {
+        "from": [
+          [
+            "legislation_law_2015",
+            72,
+            0,
+            [
+              5
+            ]
+          ]
+        ],
+        "to": [
+          [
+            "legislation_law",
+            81,
+            0,
+            [
+              4
+            ]
+          ]
+        ]
+      },
+      {
+        "from": [
+          [
+            "legislation_law_2015",
+            72,
+            0,
+            [
+              6
+            ]
+          ]
+        ],
+        "to": [
+          [
+            "legislation_law",
+            81,
+            0,
+            [
+              5
+            ]
+          ]
+        ]
+      }
     ]
   },
   {
@@ -48,8 +382,17 @@
     "decided": "2024-03-20",
     "effective": "2029-05-01",
     "source_url": "https://rsj.sh.gov.cn/tshbx_17729/20240424/t0035_1423725.html",
-    "authority_position": ["shanghai_resident_pension_implementation", 0, 0, [13]],
-    "old_editions": ["shanghai_resident_pension_implementation"],
+    "authority_position": [
+      "shanghai_resident_pension_implementation",
+      0,
+      0,
+      [
+        13
+      ]
+    ],
+    "old_editions": [
+      "shanghai_resident_pension_implementation"
+    ],
     "new_editions": [],
     "changes": []
   },
@@ -59,8 +402,37 @@
     "decided": "2024-03-20",
     "effective": "2029-05-01",
     "source_url": "https://www.shanghai.gov.cn/gwk/search/content/t0035_1423726",
-    "authority_position": ["shanghai_resident_pension_subsidy", 0, 0, [3]],
-    "old_editions": ["shanghai_resident_pension_subsidy"],
+    "authority_position": [
+      "shanghai_resident_pension_subsidy",
+      0,
+      0,
+      [
+        3
+      ]
+    ],
+    "old_editions": [
+      "shanghai_resident_pension_subsidy"
+    ],
+    "new_editions": [],
+    "changes": []
+  },
+  {
+    "event_id": "shanghai_enterprise_pension_notice_expiry",
+    "kind": "expiry",
+    "decided": "2026-07-24",
+    "effective": "2031-08-16",
+    "source_url": "https://www.shanghai.gov.cn/gwk/search/content/t0035_1443100",
+    "authority_position": [
+      "shanghai_enterprise_pension_notice",
+      0,
+      0,
+      [
+        5
+      ]
+    ],
+    "old_editions": [
+      "shanghai_enterprise_pension_notice"
+    ],
     "new_editions": [],
     "changes": []
   }

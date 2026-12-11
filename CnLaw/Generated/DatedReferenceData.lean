@@ -69,9 +69,11 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "labor_dispute_interp1", 20210101, none⟩,
   ⟨.provision "labor_dispute_interp1" ⟨32, 0⟩ [1], 20210101, some (20250901, .repealed)⟩,
   ⟨.corpus "labor_dispute_interp2", 20250901, none⟩,
+  ⟨.corpus "labor_law", 20181229, none⟩,
   ⟨.corpus "legal_aid_law", 20220101, none⟩,
   ⟨.corpus "legislation_law", 20230315, none⟩,
   ⟨.corpus "legislation_law_2015", 20150315, some (20230315, .superseded)⟩,
+  ⟨.corpus "medical_leave_regulation", 19950101, none⟩,
   ⟨.corpus "migrant_worker_wage_payment_regulation", 20200501, none⟩,
   ⟨.corpus "mineral_resources_interp", 20260201, none⟩,
   ⟨.corpus "occupational_annuity_measures", 20141001, none⟩,
@@ -88,8 +90,10 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "road_traffic_safety_law", 20210429, none⟩,
   ⟨.corpus "road_traffic_safety_law_impl", 20171007, none⟩,
   ⟨.corpus "sale_contract_interp", 20210101, none⟩,
+  ⟨.corpus "shanghai_enterprise_pension_notice", 20260816, some (20310816, .expired)⟩,
   ⟨.corpus "shanghai_resident_pension_implementation", 20240501, some (20290501, .expired)⟩,
   ⟨.corpus "shanghai_resident_pension_subsidy", 20240501, some (20290501, .expired)⟩,
+  ⟨.corpus "social_insurance_fund_advance_measures", 20181214, none⟩,
   ⟨.corpus "social_insurance_law", 20181229, none⟩,
   ⟨.corpus "social_insurance_law_implementation", 20110701, none⟩,
   ⟨.corpus "trade_union_law_interp", 20210101, none⟩,
@@ -100,6 +104,8 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "women_workers_protection", 20120428, none⟩,
   ⟨.corpus "work_injury_admin_interp", 20140901, none⟩,
   ⟨.corpus "work_injury_regulation_article_17", 20110101, none⟩,
+  ⟨.corpus "work_injury_regulation_article_35", 20110101, none⟩,
+  ⟨.corpus "work_time_wage_conversion_2025", 20250101, none⟩,
 ]
 
 end CnLaw.DatedReference.Generated

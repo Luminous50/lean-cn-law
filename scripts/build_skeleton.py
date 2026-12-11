@@ -551,8 +551,7 @@ def statute_repealed_locations(meta: Dict[str, Any], articles: List[Article]) ->
 
 def render_statute_files(meta: Dict[str, Any], articles: List[Article],
                          *, split_shards: bool = True,
-                         repealed: set[StatuteLocation] | None = None) -> dict[str, str]:
-                         *, split_contracts: bool = True,
+                         repealed: set[StatuteLocation] | None = None,
                          supplementary_decls: List[str] | None = None) -> dict[str, str]:
     mod = MODULE_NAMES[meta["id"]]
     sharded = split_shards and meta["id"] in SHARDED_STATUTES and bool(articles)
@@ -1141,49 +1140,22 @@ def main() -> int:
     for c in corpora:
         path, _ = inspect_corpus_paths(ROOT, c)
         corpus_format = c.get("format", "single_md")
-        unnumbered = corpus_format in {"unnumbered_reply", "unnumbered_sections"}
-        if corpus_format == "per_article_dir":
-            arts = parse_china_law_dir(c["id"], path, rel_root=ROOT)
-        elif unnumbered:
-            arts = parse_unnumbered_reply(
-                c["id"], path, c["local_file"], multiline=corpus_format == "unnumbered_sections",
-            )
-        elif c.get("format") == "unnumbered_reply":
-            arts = parse_unnumbered_reply(c["id"], path, c["local_file"])
-        elif c.get("format") == "unnumbered_notice":
-            arts = parse_unnumbered_notice(c["id"], path, c["local_file"])
-        unnumbered = corpus_format in {"unnumbered_reply", "unnumbered_notice"}
-        if corpus_format == "per_article_dir":
-            arts = parse_china_law_dir(c["id"], path, rel_root=ROOT)
-        elif unnumbered:
-            arts = parse_unnumbered_sections(
-                c["id"], path, c["local_file"], notice=corpus_format == "unnumbered_notice",
-            )
-        kind = c.get("format", "single_md")
-        if kind == "per_article_dir":
-            arts = parse_china_law_dir(c["id"], path, rel_root=ROOT)
-        elif kind == "unnumbered_reply":
-            arts = parse_unnumbered_reply(c["id"], path, c["local_file"])
-        elif kind == "unnumbered_decision":
-            arts = parse_unnumbered_decision(c["id"], path, c["local_file"])
-        else:
-            source_bytes = path.read_bytes() if c["id"] in registered_authorities else None
-            if source_bytes is not None:
-                authority_digests[c["id"]] = hashlib.sha256(source_bytes).hexdigest()
-            arts = parse_single_markdown(c["id"], path, c["local_file"], source_bytes=source_bytes)
-            arts = parse_single_markdown(
-                c["id"], path, c["local_file"], enumerated=c.get("format") == "enumerated_md",
-            )
         unnumbered = corpus_format in UNNUMBERED_PARSERS
         if corpus_format == "per_article_dir":
             arts = parse_china_law_dir(c["id"], path, rel_root=ROOT)
         elif unnumbered:
             arts = UNNUMBERED_PARSERS[corpus_format](c["id"], path, c["local_file"])
-        elif corpus_format == "single_md":
-            arts = parse_single_markdown(c["id"], path, c["local_file"])
+        elif corpus_format in ("single_md", "enumerated_md"):
+            source_bytes = path.read_bytes() if c["id"] in registered_authorities else None
+            if source_bytes is not None:
+                authority_digests[c["id"]] = hashlib.sha256(source_bytes).hexdigest()
+            arts = parse_single_markdown(
+                c["id"], path, c["local_file"],
+                source_bytes=source_bytes,
+                enumerated=corpus_format == "enumerated_md",
+            )
         else:
             raise ValueError(f"Unsupported corpus format for {c['id']}: {corpus_format}")
-        unnumbered = kind in {"unnumbered_reply", "unnumbered_decision"}
         if c["id"] in civil_counts and len(arts) != civil_counts[c["id"]]:
             raise ValueError(f"{c['id']}: expected {civil_counts[c['id']]} official numbered articles, got {len(arts)}")
         if c["id"] == "criminal_law_general":
@@ -1211,13 +1183,11 @@ def main() -> int:
                 "china_law_path": c["china_law_path"],
                 "articles": sum(a.article_no != 0 for a in arts),
                 **({"unnumbered_sections": len(arts)} if unnumbered else {}),
-                **({"unnumbered_sections": len(arts)} if c.get("format") in {"unnumbered_reply", "unnumbered_notice"} else {}),
                 "paragraphs": sum(len(a.paragraphs) for a in arts),
                 "items": sum(sum(len(p.items) for p in a.paragraphs) for a in arts),
                 "open_texture_articles": sum(a.article_no != 0 and bool(a.open_texture) for a in arts),
                 **({"open_texture_unnumbered_sections": sum(bool(a.open_texture) for a in arts)}
                    if unnumbered else {}),
-                   if c.get("format") in {"unnumbered_reply", "unnumbered_notice"} else {}),
                 "open_texture_breakdown": ot_counts,
                 "parenthesis_issues": len(p_issues),
             }
@@ -1324,13 +1294,12 @@ def main() -> int:
     generated_dir = ROOT / "CnLaw" / "Generated"
     for c in editions:
         law = c["id"]
-        for relative, source in render_statute_files(c, parsed_articles[law], repealed=repealed_by_statute[law]).items():
         supplementary_decls = None
-        if c["id"] == pension_payment_schedule.CORPUS_ID:
+        if law == pension_payment_schedule.CORPUS_ID:
             body = (ROOT / c["local_file"]).read_text(encoding="utf-8")
             supplementary_decls = pension_payment_schedule.lean_schedule(body)
         for relative, source in render_statute_files(
-            c, parsed_articles[c["id"]], supplementary_decls=supplementary_decls,
+            c, parsed_articles[law], repealed=repealed_by_statute[law], supplementary_decls=supplementary_decls,
         ).items():
             outputs[generated_dir / relative] = source
 

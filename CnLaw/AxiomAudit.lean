@@ -2420,3 +2420,211 @@ import CnLaw
 #print axioms CnLaw.Semantics.VatMonthlySmallPolicy.full_base_iff
 #print axioms CnLaw.Semantics.VatMonthlySmallPolicy.reduced_exact_iff
 #print axioms CnLaw.Semantics.VatMonthlySmallPolicy.reduced_fractional_iff
+
+-- Integrated from PR #346
+#print axioms CnLaw.Semantics.TrainingServicePeriod.provisions_pinned
+#print axioms CnLaw.Semantics.TrainingServicePeriod.agreement_scope_gates
+#print axioms CnLaw.Semantics.TrainingServicePeriod.agreement_evidence_gates
+#print axioms CnLaw.Semantics.TrainingServicePeriod.agreement_checks_iff
+#print axioms CnLaw.Semantics.TrainingServicePeriod.scope_gates
+#print axioms CnLaw.Semantics.TrainingServicePeriod.departure_gates
+#print axioms CnLaw.Semantics.TrainingServicePeriod.employer_art26_same_caps
+#print axioms CnLaw.Semantics.TrainingServicePeriod.trigger_needs_agreement
+#print axioms CnLaw.Semantics.TrainingServicePeriod.trigger_without_agreed_penalty
+#print axioms CnLaw.Semantics.TrainingServicePeriod.stipulated_needs_fees_and_allocation
+#print axioms CnLaw.Semantics.TrainingServicePeriod.invalid_duration_iff
+#print axioms CnLaw.Semantics.TrainingServicePeriod.assessed_bounds
+#print axioms CnLaw.Semantics.TrainingServicePeriod.claim_cap_iff
+#print axioms CnLaw.Semantics.TrainingServicePeriod.assessed_claim_iff
+#print axioms CnLaw.Semantics.TrainingServicePeriod.no_service_yet
+#print axioms CnLaw.Semantics.TrainingServicePeriod.service_completed
+#print axioms CnLaw.Semantics.TrainingServicePeriod.zero_money
+#print axioms CnLaw.Semantics.TrainingServicePeriod.one_fen_threshold
+#print axioms CnLaw.Semantics.TrainingServicePeriod.claim_cap_nonincreasing
+#print axioms CnLaw.Semantics.TrainingServicePeriod.half_served_examples
+#print axioms CnLaw.Semantics.TrainingServicePeriod.over_fee_agreement_example
+
+-- Integrated from PR #372
+#print axioms CnLaw.Semantics.CrossLocalMinimumWage.registration_iff
+#print axioms CnLaw.Semantics.CrossLocalMinimumWage.performance_iff
+#print axioms CnLaw.Semantics.CrossLocalMinimumWage.pending_iff
+#print axioms CnLaw.Semantics.CrossLocalMinimumWage.zero_rates_pending
+#print axioms CnLaw.Semantics.CrossLocalMinimumWage.one_fen_boundary
+
+-- Integrated from PR #316
+#print axioms CnLaw.Generated.disability_allowance_measures_numbering_ok
+#print axioms CnLaw.Generated.disability_allowance_measures_increasing_ok
+#print axioms CnLaw.Semantics.DisabilityAllowance.initialRoute_none_iff
+#print axioms CnLaw.Semantics.DisabilityAllowance.initialRoute_article3_iff
+#print axioms CnLaw.Semantics.DisabilityAllowance.initialRoute_article4_iff
+#print axioms CnLaw.Semantics.DisabilityAllowance.initialRoute_article5_iff
+#print axioms CnLaw.Semantics.DisabilityAllowance.continued_none_iff
+#print axioms CnLaw.Semantics.DisabilityAllowance.continued_recalculate_iff
+#print axioms CnLaw.Semantics.DisabilityAllowance.continued_article4_before_boundary
+#print axioms CnLaw.Semantics.DisabilityAllowance.continued_article4_after_boundary
+#print axioms CnLaw.Semantics.DisabilityAllowance.continued_article5_no_switch
+#print axioms CnLaw.Semantics.DisabilityAllowance.target_provisions_pinned
+#print axioms CnLaw.Semantics.DisabilityAllowance.acceptance_examples
+
+-- Integrated from PR #327
+#print axioms CnLaw.Generated.occupational_annuity_measures_numbering_ok
+#print axioms CnLaw.Generated.occupational_annuity_measures_increasing_ok
+#print axioms CnLaw.Semantics.OccupationalAnnuity.contribution_rates_exact
+#print axioms CnLaw.Semantics.OccupationalAnnuity.post_fully_fiscal
+#print axioms CnLaw.Semantics.OccupationalAnnuity.post_not_fully_fiscal
+#print axioms CnLaw.Semantics.OccupationalAnnuity.post_personal_always_cash
+#print axioms CnLaw.Semantics.OccupationalAnnuity.post_total
+#print axioms CnLaw.Semantics.OccupationalAnnuity.post_zero
+#print axioms CnLaw.Semantics.OccupationalAnnuity.post_one_fen
+#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_none_iff
+#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_some_iff
+#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_last_day
+#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_retirement_day
+#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_conserves
+#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_cannot_repeat
+#print axioms CnLaw.Semantics.OccupationalAnnuity.ten_thousand_yuan_postings
+
+-- Integrated from PR #328
+#print axioms CnLaw.Generated.shanghai_resident_pension_implementation_numbering_ok
+#print axioms CnLaw.Generated.shanghai_resident_pension_implementation_increasing_ok
+#print axioms CnLaw.Generated.shanghai_resident_pension_subsidy_numbering_ok
+#print axioms CnLaw.Generated.shanghai_resident_pension_subsidy_increasing_ok
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.subsidy_none_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.annual_tier_positive
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.same_tier_boundary
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.zero_subsidy_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.zero_and_one_fen_rejected
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.same_1700_yuan
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.version_endpoints
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.version_endpoints_match_corpus
+
+-- Integrated from PR #331
+#print axioms CnLaw.Generated.personal_pension_withdrawal_notice_numbering_ok
+#print axioms CnLaw.Generated.personal_pension_withdrawal_notice_increasing_ok
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.includes_iff
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.window_endpoints
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.aligned_iff
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.contribution_excluded
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.contribution_covered
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.contribution_missing
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.total_missing_iff
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.outside_catalogue_cannot_close_gap
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.compare_triggered_iff
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.compare_not_triggered_iff
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.equality_and_one_fen
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.missing_window
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.before_effective_day
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.assess_needs_review_iff
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.assess_verified
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.verified_empty_ledger
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.provision_pinned
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.acceptance_examples
+
+-- Integrated from PR #347
+#print axioms CnLaw.Generated.migrant_worker_wage_payment_regulation_numbering_ok
+#print axioms CnLaw.Generated.migrant_worker_wage_payment_regulation_increasing_ok
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_no_wages
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_cause_ruled_out
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_needs_review_iff
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_calculation
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_bounded_and_conserves
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_balance_shortfall
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_balance_covers
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_zero_balance
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_one_fen_boundary
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art30_no_wages
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art30_default_ruled_out
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art30_needs_review_iff
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art30_clears_full_wages
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.acceptance
+
+-- Integrated from PR #353
+#print axioms CnLaw.Generated.work_injury_regulation_article_35_numbering_ok
+#print axioms CnLaw.Generated.work_injury_regulation_article_35_increasing_ok
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.source_item_path
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.assessment_applies_iff
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.assessment_outside_iff
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.assessment_pending_iff
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.supplement_zero_iff
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.supplement_shortfall
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.supplement_one_fen_boundary
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.supplement_zero_amounts
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.assessed_payment_total
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.monthly_examples
+
+-- Integrated from PR #358
+#print axioms CnLaw.Generated.medical_leave_regulation_numbering_ok
+#print axioms CnLaw.Generated.medical_leave_regulation_increasing_ok
+#print axioms CnLaw.Semantics.MedicalLeave.quota_lt_window
+#print axioms CnLaw.Semantics.MedicalLeave.all_quota_window_pairs
+#print axioms CnLaw.Semantics.MedicalLeave.art3_rejects_bad_service
+#print axioms CnLaw.Semantics.MedicalLeave.art3_under_ten
+#print axioms CnLaw.Semantics.MedicalLeave.art3_over_ten
+#print axioms CnLaw.Semantics.MedicalLeave.art3_exact_total_ten
+#print axioms CnLaw.Semantics.MedicalLeave.art3_exact_employer_five
+#print axioms CnLaw.Semantics.MedicalLeave.art3_other_employer_endpoints
+#print axioms CnLaw.Semantics.MedicalLeave.used_append
+#print axioms CnLaw.Semantics.MedicalLeave.return_to_work_keeps_credit
+#print axioms CnLaw.Semantics.MedicalLeave.ledger_rejects_outside_or_overlap
+#print axioms CnLaw.Semantics.MedicalLeave.ledger_rejects_empty_span
+#print axioms CnLaw.Semantics.MedicalLeave.ledger_rejects_zero_sick_credit
+#print axioms CnLaw.Semantics.MedicalLeave.ledger_accepts_last_span_at_end
+#print axioms CnLaw.Semantics.MedicalLeave.threshold_reached_iff
+#print axioms CnLaw.Semantics.MedicalLeave.threshold_exact_and_one_unit_short
+#print axioms CnLaw.Semantics.MedicalLeave.assess_unconfirmed_scope
+#print axioms CnLaw.Semantics.MedicalLeave.assess_missing_service
+#print axioms CnLaw.Semantics.MedicalLeave.assess_missing_window
+#print axioms CnLaw.Semantics.MedicalLeave.assess_missing_ledger
+#print axioms CnLaw.Semantics.MedicalLeave.assess_result
+#print axioms CnLaw.Semantics.MedicalLeave.assess_return_to_work_keeps_balance
+#print axioms CnLaw.Semantics.MedicalLeave.assess_invalid_window_or_ledger
+#print axioms CnLaw.Semantics.MedicalLeave.assess_confirmed_no_credit
+#print axioms CnLaw.Semantics.MedicalLeave.example_eight_and_two
+
+-- Integrated from PR #373
+#print axioms CnLaw.Generated.employee_pension_decision_numbering_ok
+#print axioms CnLaw.Generated.employee_pension_decision_increasing_ok
+#print axioms CnLaw.Semantics.EmployeePensionPaymentMonths.scheduleMonths_none_iff
+#print axioms CnLaw.Semantics.EmployeePensionPaymentMonths.scheduleMonths_pos
+#print axioms CnLaw.Semantics.EmployeePensionPaymentMonths.monthlyStandard_none_iff
+#print axioms CnLaw.Semantics.EmployeePensionPaymentMonths.monthlyStandard_of_schedule
+#print axioms CnLaw.Semantics.EmployeePensionPaymentMonths.monthlyStandard_zero_and_one_fen
+#print axioms CnLaw.Semantics.EmployeePensionPaymentMonths.schedule_endpoints
+#print axioms CnLaw.Semantics.EmployeePensionPaymentMonths.same_balance_examples
+
+-- Integrated from PR #380
+#print axioms CnLaw.Generated.social_insurance_fund_advance_measures_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_fund_advance_measures_increasing_ok
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.employer_duty_iff
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.scope_boundaries
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.application_boundaries
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.notice_boundaries
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.missing_fund_items
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.overpayment_record_needs_review
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.no_duplicate_or_zero_advance
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.missing_deadline_needs_review
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.payment_window_boundary
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.advance_due_iff
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.one_fen_shortfall
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.disbursement_unconfirmed_or_zero
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.repayment_principal_iff
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.unverified_disbursement_needs_review
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.target_provisions_pinned
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.acceptance_examples
+
+-- Integrated from PR #381
+#print axioms CnLaw.Generated.women_workers_protection_numbering_ok
+#print axioms CnLaw.Generated.women_workers_protection_increasing_ok
+#print axioms CnLaw.Semantics.BreastfeedingProtection.unknown_worker_needs_review
+#print axioms CnLaw.Semantics.BreastfeedingProtection.unknown_nursing_facts_need_review
+#print axioms CnLaw.Semantics.BreastfeedingProtection.outside_scope
+#print axioms CnLaw.Semantics.BreastfeedingProtection.known_no_nursing
+#print axioms CnLaw.Semantics.BreastfeedingProtection.one_infant_under_one
+#print axioms CnLaw.Semantics.BreastfeedingProtection.one_infant_at_or_above_one
+#print axioms CnLaw.Semantics.BreastfeedingProtection.multiple_birth_hours
+#print axioms CnLaw.Semantics.BreastfeedingProtection.all_at_or_above_one
+#print axioms CnLaw.Semantics.BreastfeedingProtection.no_multiple_birth_base_hour
+#print axioms CnLaw.Semantics.BreastfeedingProtection.unconfirmed_multiple_birth_needs_review
+#print axioms CnLaw.Semantics.BreastfeedingProtection.mixed_age_bands_need_review
+#print axioms CnLaw.Semantics.BreastfeedingProtection.applied_duties
+#print axioms CnLaw.Semantics.BreastfeedingProtection.acceptance

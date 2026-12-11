@@ -286,13 +286,10 @@ def parse_single_markdown(
     rel_source: str,
     *,
     source_bytes: bytes | None = None,
-) -> List[Article]:
-    """Parse a LawRefBook/Laws single markdown file into structured Articles."""
-    raw = path.read_text(encoding="utf-8") if source_bytes is None else source_bytes.decode("utf-8")
     enumerated: bool = False,
 ) -> List[Article]:
     """Parse numbered provisions, retaining labels like 一、 on enumerated notices."""
-    raw = path.read_text(encoding="utf-8")
+    raw = path.read_text(encoding="utf-8") if source_bytes is None else source_bytes.decode("utf-8")
     lines = raw.splitlines()
     section_headings = _section_heading_lines(law_id, [(path, lines)], require_all=True)
     start_idx = 0
@@ -395,83 +392,15 @@ def parse_unnumbered_reply(
     law_id: str, path: pathlib.Path, rel_source: str, *, multiline: bool = False,
 ) -> List[Article]:
     """Keep explicit 一、二、 blocks without fabricating an official article number."""
-    return _parse_unnumbered_sections(law_id, path, rel_source, notice=False)
+    return parse_unnumbered_sections(law_id, path, rel_source, notice=False, multiline=multiline)
 
 
 def parse_unnumbered_notice(law_id: str, path: pathlib.Path, rel_source: str) -> List[Article]:
-    """Keep numbered sections and their items under the unnumbered document body."""
-    return _parse_unnumbered_sections(law_id, path, rel_source, notice=True)
+    """Keep numbered sections and their （一） items under an unnumbered notice body."""
+    return parse_unnumbered_sections(law_id, path, rel_source, notice=True, multiline=True)
 
 
-def _parse_unnumbered_sections(
-    law_id: str, path: pathlib.Path, rel_source: str, *, notice: bool,
-) -> List[Article]:
-def parse_unnumbered_sections(
-    law_id: str, path: pathlib.Path, rel_source: str, *, notice: bool = False,
-) -> List[Article]:
-    """Keep explicit 一、二、 blocks without fabricating an official article number.
-
-    Notices can span multiple prose blocks per section. Preserve them in order at
-    the section address rather than inventing additional numbered positions.
-    """
-    lines = path.read_text(encoding="utf-8").splitlines()
-    markers = [i for i, line in enumerate(lines) if line.strip() == "<!-- INFO END -->"]
-    if len(markers) != 1:
-        raise ValueError(f"Expected one metadata end marker in {path}")
-    paras: List[Paragraph] = []
-    for i, raw in enumerate(lines[markers[0] + 1:], markers[0] + 2):
-        line = raw.strip()
-        if not line:
-            continue
-        m = re.match(r"^([一二三四五六七八九十]+)、", line.strip())
-        if not m:
-            if paras:
-                if multiline:
-                    paras[-1].text += "\n" + line.strip()
-                    continue
-        m = re.match(r"^([一二三四五六七八九十]+)、", line)
-        if m:
-            number = parse_cn_numeral(m.group(1))
-            if number != len(paras) + 1:
-                raise ValueError(f"Nonconsecutive document section in {path}:{i}")
-            paras.append(Paragraph(number, line, line_no=i))
-        elif paras:
-            if not notice:
-                raise ValueError(f"Unscoped text after reply sections in {path}:{i}")
-            section = paras[-1]
-            item = ITEM_RE.match(line)
-            if item:
-                number = parse_cn_numeral(item[1] or item[2])
-                if number != len(section.items) + 1:
-                    raise ValueError(f"Nonconsecutive notice item in {path}:{i}")
-                section.items.append(line)
-            elif section.items:
-                section.items[-1] += "\n" + line
-            else:
-                section.text += "\n" + line
-        # The named addressee and preamble remain in the source text.
-    if not paras:
-        raise ValueError(f"No reply sections in {path}")
-    title = "规范正文（无条号）" if multiline else "批复正文（无条号）"
-    article = Article(law_id, 0, title, paras, [], rel_source, paras[0].line_no)
-        raise ValueError(f"No numbered sections in {path}")
-                if not notice:
-                    raise ValueError(f"Unscoped text after reply sections in {path}:{i}")
-                paras[-1].text += "\n" + line.strip()
-            continue  # Pre-section text remains in the corpus without a section address.
-        number = parse_cn_numeral(m.group(1))
-        if number != len(paras) + 1:
-            raise ValueError(f"Nonconsecutive unnumbered-document section in {path}:{i}")
-        paras.append(Paragraph(len(paras) + 1, line.strip(), line_no=i))
-    if not paras:
-        raise ValueError(f"No numbered sections in unnumbered document {path}")
-    header = "通知正文（无条号）" if notice else "批复正文（无条号）"
-    article = Article(law_id, 0, header, paras, [], rel_source, paras[0].line_no)
-    article.open_texture = detect_open_texture(article.full_text)
-    return [article]
-
-
-def parse_unnumbered_notice(law_id: str, path: pathlib.Path, rel_source: str) -> List[Article]:
+def parse_unnumbered_signed_notice(law_id: str, path: pathlib.Path, rel_source: str) -> List[Article]:
     """Index numbered parts of a signed notice without assigning statutory article numbers."""
     lines = path.read_text(encoding="utf-8").splitlines()
     markers = [i for i, line in enumerate(lines) if line.strip() == "<!-- INFO END -->"]
@@ -495,6 +424,61 @@ def parse_unnumbered_notice(law_id: str, path: pathlib.Path, rel_source: str) ->
     if not paras or any("\n" not in p.text for p in paras):
         raise ValueError(f"Missing notice part or body in {path}")
     article = Article(law_id, 0, "通知正文（无条号）", paras, [], rel_source, paras[0].line_no)
+    article.open_texture = detect_open_texture(article.full_text)
+    return [article]
+
+
+def parse_unnumbered_sections(
+    law_id: str, path: pathlib.Path, rel_source: str, *, notice: bool = False, multiline: bool = False,
+) -> List[Article]:
+    """Keep explicit 一、二、 blocks without fabricating an official article number.
+
+    Notices can span multiple prose blocks and optional （一） items per section.
+    Trailing issuer + date lines (when both match) are omitted from section text.
+    """
+    lines = path.read_text(encoding="utf-8").splitlines()
+    markers = [i for i, line in enumerate(lines) if line.strip() == "<!-- INFO END -->"]
+    if len(markers) != 1:
+        raise ValueError(f"Expected one metadata end marker in {path}")
+    body = [(i, raw.strip()) for i, raw in enumerate(lines[markers[0] + 1:], markers[0] + 2) if raw.strip()]
+    if (
+        notice
+        and len(body) >= 4
+        and re.fullmatch(r"[0-9]{4}年[0-9]{1,2}月[0-9]{1,2}日", body[-1][1])
+        and re.fullmatch(r"[\u4e00-\u9fff]+", body[-2][1])
+    ):
+        body = body[:-2]
+    paras: List[Paragraph] = []
+    for i, line in body:
+        m = re.match(r"^([一二三四五六七八九十]+)、", line)
+        if m:
+            number = parse_cn_numeral(m.group(1))
+            if number != len(paras) + 1:
+                raise ValueError(f"Nonconsecutive document section in {path}:{i}")
+            paras.append(Paragraph(number, line, line_no=i))
+        elif paras:
+            if not (notice or multiline):
+                raise ValueError(f"Unscoped text after reply sections in {path}:{i}")
+            section = paras[-1]
+            item = ITEM_RE.match(line) if notice else None
+            if item:
+                number = parse_cn_numeral(item[1] or item[2])
+                if number != len(section.items) + 1:
+                    raise ValueError(f"Nonconsecutive notice item in {path}:{i}")
+                section.items.append(line)
+            elif section.items:
+                section.items[-1] += "\n" + line
+            else:
+                section.text += "\n" + line
+        # The named addressee and preamble remain in the source text.
+    if not paras:
+        raise ValueError(f"No numbered sections in {path}")
+    header = "通知正文（无条号）" if notice else ("规范正文（无条号）" if multiline else "批复正文（无条号）")
+    article = Article(law_id, 0, header, paras, [], rel_source, paras[0].line_no)
+    article.open_texture = detect_open_texture(article.full_text)
+    return [article]
+
+
 def parse_unnumbered_decision(law_id: str, path: pathlib.Path, rel_source: str) -> List[Article]:
     """Index unnumbered decision prose as one body, not invented 第…条 labels."""
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -516,10 +500,11 @@ def parse_unnumbered_decision(law_id: str, path: pathlib.Path, rel_source: str) 
 
 UNNUMBERED_PARSERS = {
     "unnumbered_reply": parse_unnumbered_reply,
+    "unnumbered_sections": lambda lid, p, rel: parse_unnumbered_reply(lid, p, rel, multiline=True),
     "unnumbered_notice": parse_unnumbered_notice,
+    "unnumbered_signed_notice": parse_unnumbered_signed_notice,
+    "unnumbered_decision": parse_unnumbered_decision,
 }
-def parse_unnumbered_reply(law_id: str, path: pathlib.Path, rel_source: str) -> List[Article]:
-    return parse_unnumbered_sections(law_id, path, rel_source)
 
 
 def china_law_article_paths(dir_path: pathlib.Path) -> List[pathlib.Path]:

@@ -125,6 +125,9 @@ SPECS: List[CorpusSpec] = [
             end_marker="三、本通知自",
             expected_text_sha256="ed87107d8c1136df5398e6cef57a7dfef42dbaff63910502b9024b37dc86fc9f",
             mark_headings=False,
+        ),
+    ),
+    CorpusSpec(
         id="migrant_worker_wage_payment_regulation",
         local_file="migrant_worker_wage_payment_regulation.md",
         lawrefbook_path="",
@@ -143,6 +146,9 @@ SPECS: List[CorpusSpec] = [
             start_marker="第一章 总则",
             end_marker="第六十四条 本条例自2020年5月1日起施行。",
             expected_text_sha256="2a56d4c50686de1adcbf528186647fe3bed286e2bcd8f99ea35721c3bf2d1fd9",
+        ),
+    ),
+    CorpusSpec(
         id="medical_leave_regulation",
         local_file="medical_leave_regulation.md",
         lawrefbook_path="",
@@ -161,6 +167,9 @@ SPECS: List[CorpusSpec] = [
             end_marker="第九条",
             expected_text_sha256="c9939b9055ad84b1e840122da60f86853b2ffc99e6c98687dd73599ce3335715",
             pdf_running_lines=("人力资源社会保障部规章", "人力资源社会保障部发布"),
+        ),
+    ),
+    CorpusSpec(
         id="shanghai_enterprise_pension_notice",
         local_file="shanghai_enterprise_pension_notice.md",
         lawrefbook_path="",
@@ -181,6 +190,9 @@ SPECS: List[CorpusSpec] = [
             end_marker="五、本通知自2026年8月16日起实施",
             mark_headings=False,
             expected_text_sha256="b72a6604ac6c480e82da145a411c926db68c8a54a70aa63034ac6b8d83967069",
+        ),
+    ),
+    CorpusSpec(
         id=pension_payment_schedule.CORPUS_ID,
         local_file="employee_pension_decision.md",
         lawrefbook_path="",
@@ -267,6 +279,8 @@ SPECS: List[CorpusSpec] = [
             expected_text_sha256="df092b8cb803c286cf80f77d4a5ec83e57ed4f15dfaabb93779c3d059d3731bc",
         ),
         document_number="人社部发〔2021〕18号",
+    ),
+    CorpusSpec(
         id="occupational_annuity_measures",
         local_file="occupational_annuity_measures.md",
         lawrefbook_path="",
@@ -285,6 +299,9 @@ SPECS: List[CorpusSpec] = [
             start_marker="第一条",
             end_marker="第十七条",
             expected_text_sha256="b4ca614b114883db9208e6dbd352d23c87e9b8ce58e3de4ff3e2d7aa69510035",
+        ),
+    ),
+    CorpusSpec(
         id="social_insurance_law_implementation",
         local_file="social_insurance_law_implementation.md",
         lawrefbook_path="",
@@ -304,6 +321,9 @@ SPECS: List[CorpusSpec] = [
             start_marker="为了实施《中华人民共和国社会保险法》",
             end_marker="第三十条",
             expected_text_sha256="48647249fa41a67be88b513e51381733b47bf7175ef2de80b7079362ace7132a",
+        ),
+    ),
+    CorpusSpec(
         id="social_insurance_fund_advance_measures",
         local_file="social_insurance_fund_advance_measures.md",
         lawrefbook_path="",
@@ -409,6 +429,9 @@ SPECS: List[CorpusSpec] = [
             start_marker="第一条",
             end_marker="第十四条",
             expected_text_sha256="295d0044c2a4a00690f9919359e7f2422bc1f66723a105e6f7cce3d103821960",
+        ),
+    ),
+    CorpusSpec(
         id="personal_pension_withdrawal_notice",
         local_file="personal_pension_withdrawal_notice.md",
         lawrefbook_path="",
@@ -429,6 +452,9 @@ SPECS: List[CorpusSpec] = [
             end_marker="七、本通知自2025年9月1日起实施。",
             mark_headings=False,
             expected_text_sha256="933c6d65d5965ba6fdd402c1c32bd2b57fcb80cc29d5c10f12983c471b6dbaec",
+        ),
+    ),
+    CorpusSpec(
         id="labor_law",
         local_file="labor_law.md",
         lawrefbook_path="",
@@ -462,7 +488,7 @@ SPECS: List[CorpusSpec] = [
         expected_start_article=0,
         parent_law_id="labor_law",
         document_number="人社部发〔2025〕2号",
-        corpus_format="unnumbered_notice",
+        corpus_format="unnumbered_signed_notice",
         official_source=OfficialSource(
             url="https://app.www.gov.cn/govdata/gov/202501/02/523227/article.html",
             body_selector="id:articleins",
@@ -1379,12 +1405,11 @@ def main() -> None:
     parser.add_argument("--only", nargs="+", choices=[s.id for s in SPECS],
                         help="Refresh these entries, verifying SHA-256 of all other entries.")
     parser.add_argument("--official-html-dir", type=pathlib.Path,
-                        help="Read <corpus-id>.html snapshots (plus income_tax_schedules.html or "
-                             "retirement_appendices.html for the respective appendices).")
-    parser.add_argument("--official-pdf-text-dir", type=pathlib.Path,
-                        help="Read <corpus-id>.txt from official PDFs instead of downloading and extracting them.")
+                        help="Read <corpus-id>.html snapshots (plus income_tax_schedules.html, "
                              "retirement_appendices.html or pension_payment_schedule.html "
                              "for the respective appendices).")
+    parser.add_argument("--official-pdf-text-dir", type=pathlib.Path,
+                        help="Read <corpus-id>.txt from official PDFs instead of downloading and extracting them.")
     args = parser.parse_args()
     selected = args.only
     manifest_path = CORPUS_DIR / "manifest.json"

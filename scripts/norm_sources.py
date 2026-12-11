@@ -7,13 +7,8 @@ import re
 
 from corpus_checksums import read_verified_corpus
 from dated_references import collect_dated_reference_data, collect_repeal_rows
-from parsers import (HEADING_RE, ITEM_RE, SUBITEM_RE, article_parts,
-                     parse_china_law_dir, parse_cn_numeral, parse_single_markdown,
-                     parse_unnumbered_notice, parse_unnumbered_reply)
 from parsers import (HEADING_RE, ITEM_RE, SUBITEM_RE, UNNUMBERED_PARSERS, article_parts,
                      parse_china_law_dir, parse_cn_numeral, parse_single_markdown)
-                     parse_unnumbered_sections)
-                     parse_unnumbered_decision, parse_unnumbered_reply)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -103,26 +98,10 @@ class CorpusIndex:
             kind = entry.get("format", "single_md")
             if kind == "per_article_dir":
                 articles = parse_china_law_dir(law, path, rel_root=root)
-            elif kind == "single_md":
-                articles = parse_single_markdown(law, path, entry["local_file"])
-            elif kind in {"unnumbered_reply", "unnumbered_sections"}:
-                articles = parse_unnumbered_reply(
-                    law, path, entry["local_file"], multiline=kind == "unnumbered_sections",
-                )
             elif kind in ("single_md", "enumerated_md"):
                 articles = parse_single_markdown(law, path, entry["local_file"], enumerated=kind == "enumerated_md")
-            elif kind == "unnumbered_reply":
-                articles = parse_unnumbered_reply(law, path, entry["local_file"])
-            elif kind == "unnumbered_notice":
-                articles = parse_unnumbered_notice(law, path, entry["local_file"])
             elif kind in UNNUMBERED_PARSERS:
                 articles = UNNUMBERED_PARSERS[kind](law, path, entry["local_file"])
-            elif kind in {"unnumbered_reply", "unnumbered_notice"}:
-                articles = parse_unnumbered_sections(
-                    law, path, entry["local_file"], notice=kind == "unnumbered_notice",
-                )
-            elif kind == "unnumbered_decision":
-                articles = parse_unnumbered_decision(law, path, entry["local_file"])
             else:
                 raise ValueError(f"Unsupported pinned corpus format: {kind}")
             self.parsed[law] = {a.article_no: a for a in articles}
