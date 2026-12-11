@@ -785,3 +785,13 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 深圳条例第2条限定于特区内企业技术秘密保护，第21条列明适用人员。在第24条范围内，未约定或约定低于离职前十二个月平均工资一半，采用一半；约定恰好达到或高于该标准时保留约定。在约定限制和补偿、离职后因用人单位原因三个月未付款的情形，解释（一）第38条支持劳动者的解除请求。本项函数只判定全国解释第38条的请求条件。深圳条例第25条另规定未按月支付后，劳动者在违反约定之日起30日内可要求一次付清未付补偿并继续履行；未在30日内作该要求的，可通知解除。实际请求、通知和解除日期须另行确定。 [解释（一）第36至38条](https://www.court.gov.cn/zixun/xiangqing/282121.html) · [解释（二）第13条](https://www.court.gov.cn/fabu/xiangqing/472691.html) · [上海二中院案例](https://m.thepaper.cn/newsDetail_forward_27013295) · [深圳条例第2、24条](https://www.sz.gov.cn/zfgb/2020/gb1164/content/post_8047987.html)
 
 [NoncompeteCompensation](../CnLaw/Semantics/NoncompeteCompensation.lean) · [#175](https://github.com/lean-cn-law/lean-cn-law/issues/175)
+
+## 《公司法》董事会双过半与上市公司关联董事回避（`CnLaw/Semantics/CompanyBoardRecusal.lean`，共 24 条公开语义定理）
+
+| 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
+|---|---|---|---|
+| 《公司法》第68条第1款、第73条第2–3款、第120条第2款、第124条第1–2款 | 普通董事会过半出席与全体过半通过充要条件、4 人董事会出席过半非全体过半反例、偶数董事会 `k:k` 对半僵局 | `OrdinaryBoardTally`, `OrdinaryBoardResult`, `ordinaryBoardVote` | `ordinary_none_iff`, `ordinary_approved_iff`, `ordinary_quorum_not_met_iff`, `ordinary_rejected_iff`, `ordinary_approval_implies_quorum`, `ordinary_attending_majority_insufficient`, `ordinary_even_board_split_deadlock` |
+| 《公司法》第139条（对照第124条） | 上市公司关联董事回避双门槛、零关联等价性、无关联董事不足三人强制移交股东会，以及从三人减至两人时决策机关切换的两组对偶定理 | `ListedRecusalTally`, `DecisionOrgan`, `Art139Outcome`, `art139BoardVote` | `art139_none_iff`, `art139_refer_iff`, `art139_quorum_not_met_iff`, `art139_approved_iff`, `art139_rejected_iff`, `art139_unrelated_total_lt_three_always_refers`, `art139_zero_related_agrees_with_ordinary`, `art139_three_to_two_recusal_organ_shift`, `art139_three_unrelated_attendance_three_to_two_shift`, `art139_four_unrelated_three_present_requires_unanimous` |
+| 《公司法》第125条第1款、第139条第2句 | 按已核实的参会和书面委托计票、关联董事投票和代理禁令，以及关联董事缺席与回避的计票等价 | `SeatAction`, `DirectorSeat`, `tallySeats`, `evalListedBoardSeats` | `seat_related_nonrecusal_rejected`, `seat_related_proxy_rejected`, `seat_counts_consistent`, `tallySeats_produces_valid_tally`, `seat_level_fifth_director_four_way_contrast` |
+
+适用边界：以公司依法设三人以上董事会（不含第 75、128 条单名董事公司）、会议经合法召集通知、关联关系、代理人为实际出席的其他董事、书面授权范围及席位未重复代理均已经核实为前提；不涉及第 135 条重大资产/担保及第 162 条股份回购等特别门槛，不新增 `SEMANTIC_FAULTS`。
