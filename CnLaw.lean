@@ -56,6 +56,7 @@ import CnLaw.Semantics.LaborDispute
 import CnLaw.Semantics.LaborArbitrationLimitation
 import CnLaw.Semantics.EnterpriseAnnuity
 import CnLaw.Semantics.ThirdPartyWorkInjury
+import CnLaw.Semantics.WorkInjuryFundAdvance
 
 import CnLaw.Semantics.NoncompeteCompensation
 import CnLaw.Semantics.CivilTimeLimits

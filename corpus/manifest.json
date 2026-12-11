@@ -42,6 +42,25 @@
       "document_number": "中华人民共和国主席令第25号（2018年修法决定）"
     },
     {
+      "id": "social_insurance_fund_advance_measures",
+      "local_file": "corpus/social_insurance_fund_advance_measures.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://fgk.chinatax.gov.cn/zcfgk/c100013/c5192939/content.html",
+      "title_zh": "社会保险基金先行支付暂行办法",
+      "title_en": "Interim Measures for Advance Payment by Social Insurance Funds",
+      "norm_level": "departmentalRule",
+      "enacted_date": "2011-06-29",
+      "amended_date": "2018-12-14",
+      "effective_date": "2018-12-14",
+      "expected_start_article": 1,
+      "parent_law_id": "social_insurance_law",
+      "sha256": "ae6e24bacbdee72f6e56125c519718d2329c1d7cb549e873e29d81d7b81fbe0d",
+      "bytes": 8743,
+      "lines": 75,
+      "document_number": "人力资源和社会保障部令第15号（第38号令修订）"
+    },
+    {
       "id": "unemployment_insurance_regulation",
       "local_file": "corpus/unemployment_insurance_regulation.md",
       "lawrefbook_path": "",

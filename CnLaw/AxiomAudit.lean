@@ -1874,3 +1874,23 @@ import CnLaw
 #print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_exclusion_period_immune_to_suspension
 #print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_none_claim_not_alive
 #print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_vs_art235_one_year_cliff_concrete
+
+-- 《社会保险法》第 41 条、先行支付办法第 6–8 条：工伤基金先行支付及单位偿还
+#print axioms CnLaw.Generated.social_insurance_fund_advance_measures_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_fund_advance_measures_increasing_ok
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.employer_duty_iff
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.scope_boundaries
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.application_boundaries
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.notice_boundaries
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.missing_fund_items
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.overpayment_record_needs_review
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.no_duplicate_or_zero_advance
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.missing_deadline_needs_review
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.payment_window_boundary
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.advance_due_iff
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.one_fen_shortfall
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.disbursement_unconfirmed_or_zero
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.repayment_principal_iff
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.unverified_disbursement_needs_review
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.target_provisions_pinned
+#print axioms CnLaw.Semantics.WorkInjuryFundAdvance.acceptance_examples

@@ -33,6 +33,22 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "social_insurance_fund_advance_measures",
+      "title_zh": "社会保险基金先行支付暂行办法",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 18,
+      "paragraphs": 26,
+      "items": 8,
+      "open_texture_articles": 9,
+      "open_texture_breakdown": {
+        "discretionaryMay": 8,
+        "indeterminateStandard": 1,
+        "reasonableScope": 3
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "unemployment_insurance_regulation",
       "title_zh": "失业保险条例",
       "norm_level": "adminRegulation",
@@ -1090,15 +1106,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 68,
-    "articles": 3749,
+    "corpora_count": 69,
+    "articles": 3767,
     "unnumbered_sections": 1,
-    "paragraphs": 5710,
-    "items": 1762,
-    "open_texture_articles": 1296,
+    "paragraphs": 5736,
+    "items": 1770,
+    "open_texture_articles": 1305,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 1094,
-    "in_scope_resolved_refs": 1094,
+    "resolved_refs": 1100,
+    "in_scope_resolved_refs": 1100,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,
