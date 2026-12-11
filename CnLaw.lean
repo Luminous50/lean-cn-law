@@ -208,6 +208,7 @@ import CnLaw.Semantics.OwnersVoting
 import CnLaw.Semantics.PensionAccountAbroad
 import CnLaw.Semantics.PensionBenefitLocation
 import CnLaw.Semantics.PensionSystemTransition
+import CnLaw.Semantics.PersonalInjuryDamages
 import CnLaw.Semantics.PersonalNotice
 import CnLaw.Semantics.PersonalPensionMedicalExpenses
 import CnLaw.Semantics.PortraitLicence

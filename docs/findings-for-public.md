@@ -737,6 +737,17 @@
 - **第 642 条取回权三类事由、协商路径与买卖合同解释第 26 条 75% 悬崖**：逐项核验未按约定支付价款经催告后合理期限内仍未支付、未按约定完成特定条件、不当处分三类事由与损害、另有约定要件的充要条件及协商/参照路径分流；以精确整数比较核验“买受人已经支付标的物总价款的百分之七十五以上（包括本数）取回不予支持”的双向悬崖（总价 1,000,000 元时已付 749,999 元取回权仍行使、750,000 元起被阻断），并全称给出 4 倍已付价款对 3 倍总价款的代数等价刻画（[`art642_retrieval_right_iff`](../CnLaw/Semantics/RetentionOfTitleSale.lean)、[`art642_effective_right_and_route_concrete`](../CnLaw/Semantics/RetentionOfTitleSale.lean)、[`interp26_75_percent_cliff_concrete`](../CnLaw/Semantics/RetentionOfTitleSale.lean)、[`interp26_75_cliff_iff_quarter_ratio`](../CnLaw/Semantics/RetentionOfTitleSale.lean)）。
 - **第 643 条回赎期限纪律与再出卖清算守恒**：按第 201 条当日不计入口径核验回赎期限内（含末日当日）消除取回事由可回赎、逾期不能、期限未定回赎机会存续，并全称证明回赎成功后不得再依第 643 条第 2 款再出卖；清算端核验再卖 800,000/未付 300,000/费用 20,000 → 返还 480,000 与不足清偿分支再卖 300,000/未付 400,000/费用 20,000 → 不足 120,000，并全称证明“再出卖价款 + 买受人清偿的不足部分 = 返还买受人 + 未付价款 + 必要费用”的金额守恒（[`art643_1_redemption_period_discipline`](../CnLaw/Semantics/RetentionOfTitleSale.lean)、[`art643_2_redemption_blocks_resale`](../CnLaw/Semantics/RetentionOfTitleSale.lean)、[`art643_2_liquidation_conserved`](../CnLaw/Semantics/RetentionOfTitleSale.lean)）。
 
+
+---
+
+### 《人身损害赔偿解释》增补核验：残疾赔偿金、死亡赔偿金、丧葬费与被扶养人生活费计算（第 12、14、15、17 条）
+
+本专题在 `CnLaw/Semantics/PersonalInjuryDamages.lean` 中对《最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释》（2022 修正）第 12、14、15、17 条进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；全库此前无人身损害赔偿计算模块，查重干净）。
+
+- **赔偿年限二十年分段与年龄递减**：第 12 条第 1 款、第 15 条与第 17 条第 1 款后段共用同一梯度——不足六十周岁按二十年、六十周岁以上每增加一岁减少一年、七十五周岁以上按五年；以统一分段函数核验全部年龄悬崖双向边界（五十九/六十/六十一/七十四/七十五周岁精确取值），并全称证明年限恒介于五年与二十年之间、死亡赔偿金恒不超过收入标准二十倍（[`interp12_15_17_years_age_cliffs_concrete`](../CnLaw/Semantics/PersonalInjuryDamages.lean)、[`interp12_15_17_years_bounded_5_to_20`](../CnLaw/Semantics/PersonalInjuryDamages.lean)、[`interp15_death_compensation_capped_at_20_year_income`](../CnLaw/Semantics/PersonalInjuryDamages.lean)）。
+- **丧葬费六个月总额与未成年人十八周岁截断**：核验丧葬费为职工月平均工资的整六个月总额（含零工资）及被扶养人为未成年人时计算至十八周岁的年限截断（[`interp14_funeral_expenses_six_months_concrete`](../CnLaw/Semantics/PersonalInjuryDamages.lean)、[`interp17_dependent_minor_years_to_eighteen`](../CnLaw/Semantics/PersonalInjuryDamages.lean)）。
+- **被扶养人范围要件与残疾赔偿金分支完备性**：成年近亲属以无劳动能力且无其他生活来源为被扶养人要件，符合者与赔偿金年限同构分段，不符合者显式返回空值不静默计零；残疾赔偿金未定残时本项金额尚不发生（[`interp12_disability_compensation_both_branches`](../CnLaw/Semantics/PersonalInjuryDamages.lean)、[`interp17_dependent_adult_qualified_years`](../CnLaw/Semantics/PersonalInjuryDamages.lean)、[`interp17_dependent_adult_unqualified_none`](../CnLaw/Semantics/PersonalInjuryDamages.lean)、[`interp17_dependent_amounts_concrete`](../CnLaw/Semantics/PersonalInjuryDamages.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
