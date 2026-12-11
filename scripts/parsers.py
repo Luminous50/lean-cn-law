@@ -385,6 +385,40 @@ def parse_unnumbered_reply(law_id: str, path: pathlib.Path, rel_source: str) -> 
     return [article]
 
 
+def parse_unnumbered_notice(law_id: str, path: pathlib.Path, rel_source: str) -> List[Article]:
+    """Index numbered parts of a signed notice without assigning statutory article numbers."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    markers = [i for i, line in enumerate(lines) if line.strip() == "<!-- INFO END -->"]
+    if len(markers) != 1:
+        raise ValueError(f"Expected one metadata end marker in {path}")
+    body = [(i, line.strip()) for i, line in enumerate(lines, 1)
+            if i > markers[0] + 1 and line.strip()]
+    if (len(body) < 4 or not re.fullmatch(r"[0-9]{4}年[0-9]{1,2}月[0-9]{1,2}日", body[-1][1])
+            or not re.fullmatch(r"[\u4e00-\u9fff]+", body[-2][1])):
+        raise ValueError(f"Missing issuer and date at end of notice in {path}")
+    paras: List[Paragraph] = []
+    for i, line in body[:-2]:
+        heading = re.match(r"^([一二三四五六七八九十]+)、", line)
+        if heading:
+            number = parse_cn_numeral(heading.group(1))
+            if number != len(paras) + 1:
+                raise ValueError(f"Nonconsecutive notice part in {path}:{i}")
+            paras.append(Paragraph(number, line, line_no=i))
+        elif paras:
+            paras[-1].text += "\n" + line
+    if not paras or any("\n" not in p.text for p in paras):
+        raise ValueError(f"Missing notice part or body in {path}")
+    article = Article(law_id, 0, "通知正文（无条号）", paras, [], rel_source, paras[0].line_no)
+    article.open_texture = detect_open_texture(article.full_text)
+    return [article]
+
+
+UNNUMBERED_PARSERS = {
+    "unnumbered_reply": parse_unnumbered_reply,
+    "unnumbered_notice": parse_unnumbered_notice,
+}
+
+
 def china_law_article_paths(dir_path: pathlib.Path) -> List[pathlib.Path]:
     """List the article files consumed from a lexifina/china-law directory."""
     return sorted(
@@ -492,6 +526,7 @@ SELF_SCOPE_MAP = {
     "consumer_protection_law": "本法",
     "consumer_protection_impl": "本条例",
     "legislation_law": "本法",
+    "labor_law": "本法",
     "labor_contract_law": "本法",
     "labor_contract_law_impl": "本条例",
     "labor_dispatch_interim_rules": "本规定",
@@ -521,6 +556,7 @@ SELF_SCOPE_WORDS = {"本法", "本条例", "本编", "本解释", "本规定", "
 CROSS_STATUTE_PREFIXES = {
     "消费者权益保护法": "consumer_protection_law",
     "企业破产法": "enterprise_bankruptcy_law",
+    "劳动法": "labor_law",
     "劳动合同法实施条例": "labor_contract_law_impl",
     "劳动合同法": "labor_contract_law",
     "劳务派遣暂行规定": "labor_dispatch_interim_rules",

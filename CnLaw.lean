@@ -5,6 +5,8 @@ import CnLaw.Kernel.Norm
 import CnLaw.Kernel.Index
 import CnLaw.Kernel.DatedReference
 import CnLaw.Kernel.Organization
+import CnLaw.Generated.LaborLaw
+import CnLaw.Generated.WorkTimeWageConversion2025
 import CnLaw.Generated.LaborContractLaw
 import CnLaw.Generated.LaborContractLawImpl
 import CnLaw.Generated.LaborDispatchInterimRules
@@ -32,6 +34,7 @@ import CnLaw.Generated.SkeletonProofs
 import CnLaw.Generated.DatedReferenceData
 import CnLaw.Semantics.SmallLowProfitCIT
 import CnLaw.Semantics.LaborContract
+import CnLaw.Semantics.LaborOvertime
 import CnLaw.Semantics.NonFullTimeWork
 
 import CnLaw.Semantics.LaborDispatchRatio

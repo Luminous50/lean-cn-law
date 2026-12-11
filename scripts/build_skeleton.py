@@ -33,7 +33,7 @@ from parsers import (  # noqa: E402
     extract_refs_for_corpus,
     parse_china_law_dir,
     parse_single_markdown,
-    parse_unnumbered_reply,
+    UNNUMBERED_PARSERS,
 )
 
 
@@ -48,6 +48,8 @@ MODULE_NAMES: Dict[str, str] = {
     "consumer_protection_impl": "ConsumerProtectionImpl",
     "legislation_law": "LegislationLaw",
     "legislation_law_2015": "LegislationLaw2015",
+    "labor_law": "LaborLaw",
+    "work_time_wage_conversion_2025": "WorkTimeWageConversion2025",
     "labor_contract_law": "LaborContractLaw",
     "labor_contract_law_2007": "LaborContractLaw2007",
     "labor_contract_law_impl": "LaborContractLawImpl",
@@ -1031,12 +1033,16 @@ def main() -> int:
     civil_counts = civil_article_counts()
     for c in corpora:
         path, _ = inspect_corpus_paths(ROOT, c)
-        if c.get("format", "single_md") == "per_article_dir":
+        corpus_format = c.get("format", "single_md")
+        unnumbered = corpus_format in UNNUMBERED_PARSERS
+        if corpus_format == "per_article_dir":
             arts = parse_china_law_dir(c["id"], path, rel_root=ROOT)
-        elif c.get("format") == "unnumbered_reply":
-            arts = parse_unnumbered_reply(c["id"], path, c["local_file"])
-        else:
+        elif unnumbered:
+            arts = UNNUMBERED_PARSERS[corpus_format](c["id"], path, c["local_file"])
+        elif corpus_format == "single_md":
             arts = parse_single_markdown(c["id"], path, c["local_file"])
+        else:
+            raise ValueError(f"Unsupported corpus format for {c['id']}: {corpus_format}")
         if c["id"] in civil_counts and len(arts) != civil_counts[c["id"]]:
             raise ValueError(f"{c['id']}: expected {civil_counts[c['id']]} official numbered articles, got {len(arts)}")
         if c["id"] == "criminal_law_general":
@@ -1063,12 +1069,12 @@ def main() -> int:
                 "norm_level": c["norm_level"],
                 "china_law_path": c["china_law_path"],
                 "articles": sum(a.article_no != 0 for a in arts),
-                **({"unnumbered_sections": len(arts)} if c.get("format") == "unnumbered_reply" else {}),
+                **({"unnumbered_sections": len(arts)} if unnumbered else {}),
                 "paragraphs": sum(len(a.paragraphs) for a in arts),
                 "items": sum(sum(len(p.items) for p in a.paragraphs) for a in arts),
                 "open_texture_articles": sum(a.article_no != 0 and bool(a.open_texture) for a in arts),
                 **({"open_texture_unnumbered_sections": sum(bool(a.open_texture) for a in arts)}
-                   if c.get("format") == "unnumbered_reply" else {}),
+                   if unnumbered else {}),
                 "open_texture_breakdown": ot_counts,
                 "parenthesis_issues": len(p_issues),
             }

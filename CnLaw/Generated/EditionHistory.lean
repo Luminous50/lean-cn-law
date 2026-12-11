@@ -57,6 +57,7 @@ def versions : List Version := [
   ⟨"labor_dispatch_interim_rules", "labor_dispatch_interim_rules", "43274183740f705652605473c741b0d3f00d252931e4a5a9461f8052cec6b4ee", 20140301, none⟩,
   ⟨"labor_dispute_interp1", "labor_dispute_interp1", "db612c418a0359ef1b28521be10a03a2569c999e89940246b1a89cd69b4d21d9", 20210101, none⟩,
   ⟨"labor_dispute_interp2", "labor_dispute_interp2", "4ccd4c85abdb96c41183004340b8fae6e4ccf683e21a5b96d09c7263df6b2540", 20250901, none⟩,
+  ⟨"labor_law", "labor_law", "f2c2cc4726d184f41ca1568102969fe1713d20e916048acc4795fba6ac3848c0", 20181229, none⟩,
   ⟨"legislation_law", "legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", 20230315, none⟩,
   ⟨"legislation_law", "legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", 20150315, some (20230315, .superseded)⟩,
   ⟨"mineral_resources_interp", "mineral_resources_interp", "04a399788b506e07d37b96a09001e407d2556050babe70f0f76820b450695de8", 20260201, none⟩,
@@ -76,7 +77,8 @@ def versions : List Version := [
   ⟨"traffic_accident_interp2", "traffic_accident_interp2", "5e693cd99ec3688b851c5ff0b175fe66437e2a9f3d847a519e9951eaf9fa984a", 20260630, none⟩,
   ⟨"unemployment_benefit_measures", "unemployment_benefit_measures", "69494bc6afaa9b5800f9a3f082b5a49095ac4abbb61331c82f6974af4bfef7db", 20240614, none⟩,
   ⟨"unemployment_insurance_regulation", "unemployment_insurance_regulation", "c431739a5aa7714ad7cc0897ef3bdd0d87c6898573a0c14008a3561f1fe01630", 19990122, none⟩,
-  ⟨"work_injury_admin_interp", "work_injury_admin_interp", "5895c4733255e95ea4e446be3c3ec1d8eb16f35c201e1295e144551b6bed5e84", 20140901, none⟩]
+  ⟨"work_injury_admin_interp", "work_injury_admin_interp", "5895c4733255e95ea4e446be3c3ec1d8eb16f35c201e1295e144551b6bed5e84", 20140901, none⟩,
+  ⟨"work_time_wage_conversion_2025", "work_time_wage_conversion_2025", "57330dc59d69d9a3829dc7d749a323770a9c8d73c2df36a1a613c57049970b93", 20250101, none⟩]
 
 def events : List Event := [
   { id := "labor_contract_law_2012_amendment", kind := .amendment, decided := 20121228, effective := 20130701,

@@ -54,6 +54,19 @@ private def showDispatchRatio : IO Unit := do
   IO.println s!"    - 另有1名真正外包人员：{ordinary { atCap with genuineOutsourcing := 1 }}；如果查明实为派遣：{ordinary { atCap with confirmedAsDispatch := 1 }}"
   IO.println s!"    - 已核定为外国企业常驻代表机构的派遣使用：{describe (assess (.exempt .foreignEnterpriseResidentRepresentativeOffice) none)}"
 
+open CnLaw.Semantics.LaborOvertime in
+private def showLaborOvertime : IO Unit := do
+  let base : Nat := 1740000
+  let hourly := hourlyBaseFen base
+  let pay := fun kind rest =>
+    match minimumFen base 120 kind rest with
+    | some amount => formatExactFen amount.num amount.den
+    | none => "待核定"
+  IO.println "《劳动法》第44条：标准工时下补休只替代休息日加班报酬"
+  IO.println s!"    - 月工资基数 {formatFen base}，按 21.75 天、每日 8 小时折合 {formatExactFen hourly.num hourly.den}/小时"
+  IO.println s!"    - 加班 2 小时并安排补休（休息日补休已核定符合条件）：延长工作时间最低 {pay .extendedWorkday .qualifying}，休息日第 44 条加班费 {pay .restDay .qualifying}，法定休假日最低 {pay .statutoryHoliday .qualifying}"
+  IO.println s!"    - 如休息日不能安排补休：最低 {pay .restDay .cannotArrange}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -467,4 +480,5 @@ def main : IO Unit := do
   IO.println s!"    - 两向均退还居民个人缴费{formatExactFen toResident.personalRefundTwelfths 12}、集体补助{formatExactFen toResident.collectiveRefundTwelfths 12}；清退后转入方账户为{formatExactFen toResident.destinationAfterTwelfths 12}。"
 
   showDispatchRatio
+  showLaborOvertime
   IO.println "======================================================================"

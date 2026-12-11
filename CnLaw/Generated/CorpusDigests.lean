@@ -6,6 +6,8 @@ def corpusDigest? : String → Option String
   | "social_insurance_law" => some "c783f211b630497a43254a13369dd9e84867b83adbbd415dee10ef15b9874e26"
   | "unemployment_insurance_regulation" => some "c431739a5aa7714ad7cc0897ef3bdd0d87c6898573a0c14008a3561f1fe01630"
   | "unemployment_benefit_measures" => some "69494bc6afaa9b5800f9a3f082b5a49095ac4abbb61331c82f6974af4bfef7db"
+  | "labor_law" => some "f2c2cc4726d184f41ca1568102969fe1713d20e916048acc4795fba6ac3848c0"
+  | "work_time_wage_conversion_2025" => some "57330dc59d69d9a3829dc7d749a323770a9c8d73c2df36a1a613c57049970b93"
   | "labor_contract_law" => some "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428"
   | "labor_contract_law_impl" => some "fa82debe3041fe1265755258280c5403cdcbba8b40bcb6b162655a714c0aeed0"
   | "labor_dispatch_interim_rules" => some "43274183740f705652605473c741b0d3f00d252931e4a5a9461f8052cec6b4ee"
