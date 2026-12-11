@@ -84,3 +84,27 @@ For each counterexample, state the edition, interpretation and factual assumptio
 - **Decision**: Yinkai Yu confirmed that `5a5903d5a125` should be marked under review. The example, proof and published archives remain available. Classification awaits case evidence or authoritative guidance.
 - **理由 / Rationale**：第 24 条的规定覆盖返还工资性收入形成的特定债权，普通欠薪的字面替换证明没有确定实际债权如何核定。 / Article 24 addresses a specific claim arising from returned wage income. The literal-substitution proof does not establish how ordinary arrears would be recognized.
 - **出处 / Source**：[Penryn-wu 的法学复核 #239](https://github.com/lean-cn-law/lean-cn-law/issues/239) · [最高法规定（二）第 24 条](https://www.court.gov.cn/fabu/xiangqing/282631.html)
+
+## 2026-12-12 · 证据三层分层、版权红线与原语编码约定 / Three-Tier Evidence Hierarchy, Copyright Firewall & Bilingual Norm Encoding
+
+- **决定（ZH）**：
+  1. **证据三层分层**：核心验证层严格锚定具有法律拘束力的官方成文规范（宪法、法律、行政法规、司法解释、部门规章与地方性法规）；最高法/最高检指导性案例与人民法院案例库案例作为**垂直实务佐证与建模校准依据**（不视作制定法或平行冲突判据）；商业出版专著（如《理解与适用》系列）、教科书与法答网问答属**无权解释/学理参考**，仅限研究者本地线下核查，严禁上传公开仓库（由 `.gitignore` 强制隔离 `local_refs/`）。
+  2. **标识符与语义原语约定**：Lean 模块名、函数名与结构键统一采用 ASCII 英文以保持跨平台与国际互操作；批量 `Norm` IR 中的实质规则字段（主体、行为、条件、例外与引文）100% 保留原始中文，不做强行意译（与 `lexifina/lean-romania-law` 一致）。
+  3. **核心内核与衍生应用分离**：主仓库 `lean-cn-law/lean-cn-law` 聚焦成文法形式化验证内核、大规模漏洞筛查与立法研究；面向律所或大众的 Skill、MCP 与文书工具等产品化探索一律以独立衍生仓库孵化，不改变核心仓库的非商业研究定位。
+- **Decision (EN)**:
+  1. **Three-tier evidence hierarchy**: Core formal models anchor strictly to binding statutory/regulatory texts and official judicial interpretations; SPC/SPP Guiding Cases and Case Library entries serve strictly as vertical calibration evidence (not parallel statutory sources); commercial treatises and non-binding Q&As are excluded from public Git (`local_refs/` gitignored) and used only for offline doctrinal context.
+  2. **Encoding convention**: Keep Lean module/symbol identifiers and schema keys in ASCII English for portability while preserving 100% verbatim Chinese prose in substantive `Norm` IR fields (`who`, `what`, `cond`, `exc`, `quote`), matching `lexifina/lean-romania-law`.
+  3. **Core kernel vs. derivative tools**: Keep `lean-cn-law/lean-cn-law` strictly focused on statutory verification and legislative research; incubate lawyer-facing skills, MCP servers, or drafting tools in separate repositories.
+- **出处 / Source**：2026-12-11 社区群与核心维护团队共识 · [PR #318 (`InterpretiveAuthority`)](https://github.com/lean-cn-law/lean-cn-law/pull/318) · [GOVERNANCE.md](../GOVERNANCE.md)
+
+## 2026-12-12 · 法学/工程移交边界、公众报告极简审美与内部技术报告定位 / Reviewer Discipline, Editorial Aesthetic & Internal Tech Reports
+
+- **决定（ZH）**：
+  1. **按专业背景精准分工**：涉及实质法学口径裁断的疑难 PR 与漏洞复核，统一移交具备法学专业背景的维护者与法学专家（如 `@Penryn-wu`、`@taohuang1998th-droid` 及各部门法专家），不向物理/工程背景的维护者（如 `@LianghongMo` 等）派发法学裁断任务；纯软件工程与条文清晰、经官方司法解释佐证且通过独立审查的 PR 由工程维护者直接加速合入。
+  2. **公众报告与网站极简书卷规范**：公众报告与在线站点严格保持简约、克制、优雅的书卷风格——禁止堆砌 AIGC 大字宣传卡片、禁止把图标题画进图片内部、禁止在图片和正文里塞入密密麻麻的小字说明书；写作零内部代码黑话，假设读者仅阅读单篇报告即可完整理解前因后果，以自信克制的语言展示铁板钉钉的实证成果，剔除多余的防御性免责话术。
+  3. **暂撤不成熟学术论文初稿**：移除仓促撰写的 `paper/` 初稿，将 310 部全国性法律静态体检、立法史回测与全量多模型扫雷沉淀为清晰的内部技术报告（`reports/`），待全量 300 部扫描与专家法学复核充分扎实后再另行独立起草公开学术论文。
+- **Decision (EN)**:
+  1. **Domain-matched review routing**: Route doctrinal legal adjudication exclusively to legally trained maintainers and scholars (e.g., `@Penryn-wu`, `@taohuang1998th-droid`), never to physics/engineering maintainers; allow engineering maintainers to merge clean infrastructure and unambiguous, officially corroborated PRs after independent review.
+  2. **Minimalist editorial & chart standard**: Public reports and `site/` follow restrained book-like editorial typography—no AIGC stat-card clutter, no titles baked inside chart SVGs, no dense fine-print captions inside figures or prose, zero internal code jargon, self-contained narrative context, and confident direct prose free of redundant defensive disclaimers.
+  3. **Defer academic manuscript**: Remove premature `paper/` draft and retain Stage III empirical benchmarks strictly as internal technical reports under `reports/` until full-scale semantic auditing and expert legal review mature.
+- **出处 / Source**：2026-12-12 维护者复盘决策 · [`docs/maintainer-playbook.md`](maintainer-playbook.md)
