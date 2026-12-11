@@ -33,6 +33,8 @@ import CnLaw.Semantics.AnnualLeave
 import CnLaw.Semantics.AnnualLeaveTransfer
 import CnLaw.Semantics.FlexibleRetirement
 import CnLaw.Semantics.VatRateEdges
+
+import CnLaw.Semantics.VatDomesticOutput
 import CnLaw.Semantics.IncomeTax
 import CnLaw.Semantics.TaxRecovery
 import CnLaw.Semantics.Succession
