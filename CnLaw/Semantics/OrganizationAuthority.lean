@@ -1239,6 +1239,44 @@ def ftzAccounting2017Adj : TempAdjustment :=
         citation := "2021年4月29日第十三届全国人大常委会第二十八次会议依据2015年《立法法》第13条（2023年修正后为第16条）通过，2021年7月1日起施行，期限三年（至2024年6月30日届满）" }
     postExpiry := .amended 20240701 "2024年6月28日《关于修改〈中华人民共和国会计法〉的决定》（2024年7月1日施行，原第36条改为第34条）" }
 
+/-- 联合查询回归：沿用上海试点及两版《会计法》的外部地址，核对全国效力依据与地域结论。
+追加缺少、冲突的效力记录和日期不一致的案件作为受控输入。 -/
+theorem ftz_2021_joint_provision_evaluation :
+    let refArea : TerritoryRefMode := .referenceArea shanghaiFtzId shPudongId
+    let ctx : CaseContext := ⟨20220501, "bookkeeping_agency_approval", .established, []⟩
+    let oldWindow : ProvisionWindow :=
+      ⟨.corpus "accounting_law_2017", 20171105, some (20240701, .superseded)⟩
+    let newWindow : ProvisionWindow := ⟨.corpus "accounting_law_2024", 20240701, none⟩
+    let query := fun rows addr day localCase =>
+      evaluateProvisionValidityAndApplicabilityWithOrgCerts empiricalOrgs empiricalTerritories
+        empiricalTerritoryRelations [] [] [] [] rows [(ftzAccounting2017Adj, localCase)] addr day
+    let duringPilot := query accountingLawEmpiricalWindows accounting2017Art36P1Addr 20220501
+    let effective : ValidityAnswer := .determined .inForce (.inherited oldWindow)
+    duringPilot ctx = ⟨effective, .temporarilyAdjusted ftzAccounting2017Adj false⟩ ∧
+    duringPilot { ctx with inPrimaryTerritory := .negated } = ⟨effective, .inForceUnmodified⟩ ∧
+    duringPilot { ctx with
+      inPrimaryTerritory := .negated
+      referenceCases := [⟨refArea, .established, .established⟩] } =
+      ⟨effective, .temporarilyAdjusted ftzAccounting2017Adj true⟩ ∧
+    duringPilot { ctx with inPrimaryTerritory := .undetermined } =
+      ⟨effective, .undetermined .territoryMembershipUndetermined⟩ ∧
+    duringPilot { ctx with day := 20220502 } = ⟨effective, .conflict⟩ ∧
+    query accountingLawEmpiricalWindows accounting2017Art36P1Addr 20240630
+      { ctx with day := 20240630 } =
+      ⟨effective, .temporarilyAdjusted ftzAccounting2017Adj false⟩ ∧
+    query accountingLawEmpiricalWindows accounting2017Art36P1Addr 20240701
+      { ctx with day := 20240701 } =
+      ⟨.determined .superseded (.inherited oldWindow), .textNotInForce .superseded⟩ ∧
+    query accountingLawEmpiricalWindows accounting2024Art34P1Addr 20240701
+      { ctx with day := 20240701 } =
+      ⟨.determined .inForce (.inherited newWindow), .inForceUnmodified⟩ ∧
+    query [] accounting2017Art36P1Addr 20220501 ctx =
+      ⟨.unknown .missingValidityData, .textValidityUnknown .missingValidityData⟩ ∧
+    query ({ oldWindow with ending := some (20210101, .repealed) } :: accountingLawEmpiricalWindows)
+      accounting2017Art36P1Addr 20220501 ctx = ⟨.conflict, .textValidityConflict⟩ := by
+  dsimp only
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
 /-- **官方实证回归**：2021 年上海自贸试验区授权决定（中国（上海）自贸试验区及浦东、奉贤其他区域）+
 《会计法》2017→2024 双版本沿革（`ProvisionAddr`，零伪造摘要）+ 财办会〔2021〕20 号／〔2025〕6 号
 五阶段全时间轴边界 + 多参照区同区配对回归 + 无关地域档案冲突隔离：
@@ -1450,6 +1488,52 @@ theorem hypothetical_code_and_post_expiry_branches_regression :
 
 /-! ## 8. 与 `DatedReference.resolveProvisionWith` 的单日期同源全要素授权桥接验证 -/
 
+/- 既有单日期授权桥接夹具中由两组回归共享的记录。 -/
+namespace BoundaryExceptionBridgeFixture
+
+private def lawWin : ProvisionWindow :=
+  { scope := .corpus "sample_statute", begins := 20240701, ending := none }
+
+private def earlyArtWin : ProvisionWindow :=
+  { scope := .provision "sample_statute" ⟨10, 0⟩ [], begins := 20240315, ending := none }
+
+private def ex : BoundaryException :=
+  { kind := .earlyCommencement
+    ancestorScope := .corpus "sample_statute"
+    targetScope := .provision "sample_statute" ⟨10, 0⟩ []
+    begins := 20240315
+    ending := some 20240701
+    authorityRef := "npcsc-statute-commencement-power" }
+
+private def validGrant : AuthorityGrant :=
+  { grantId := "npcsc-statute-commencement-power"
+    source := .inherent
+    grantor := none
+    grantee := npcscOrgId
+    allowedGranteeTypes := [orgTypeStandingCommittee]
+    matters := ["early_commencement_clause", "other_matter_in_same_grant"]
+    territory := .dynamicDivision cnNationalTerritoryId
+    begins := 20240315
+    ending := some (20240701, .expired)
+    redelegationAllowed := false
+    authorizedExceptions :=
+      [ ⟨"early_commencement_clause", .earlyCommencement,
+          .corpus "sample_statute", .provision "sample_statute" ⟨10, 0⟩ []⟩
+      , ⟨"other_matter_in_same_grant", .retainedValidity,
+          .provision "sample_statute" ⟨20, 0⟩ [], .provision "sample_statute" ⟨20, 0⟩ [1]⟩ ]
+    basis :=
+      { sourceKind := "npc_sc_decision"
+        title := "全国人大常委会提前施行附则条款"
+        citation := "2024-03-15 至 2024-07-01" } }
+
+private def reqApr01 : AuthorityRequest :=
+  ⟨npcscOrgId, "early_commencement_clause", 20240401, .established, .established, .negated, false⟩
+
+private def validCerts : List BoundaryExceptionCert := [⟨ex, "npcsc-statute-commencement-power", reqApr01⟩]
+
+end BoundaryExceptionBridgeFixture
+
+open BoundaryExceptionBridgeFixture in
 /-- 端到端单日期同源桥接复算夹具回归（使用 `resolveProvisionWithOrgCerts` 与
 `evaluateProvisionWithOrgCertsAndAdjustments`，以合成法条 `sample_statute` / `other_statute`
 与合成证书夹具验证由同一日期 `d` 驱动证书核验与条款效力解析，并由已核实 `grants` 清单按 `grantId` 唯一解析授权）：
@@ -1464,21 +1548,10 @@ theorem hypothetical_code_and_post_expiry_branches_regression :
 6. **禁止转授权、已撤销机关冒用与 `DelegationLink` 授权链条桥接正反回归**。 -/
 theorem dated_reference_boundary_exception_org_bridge_regression :
     let testOrgs := empiricalOrgs ++ HypotheticalFixtures.controlOrgs
-    let lawWin : ProvisionWindow :=
-      { scope := .corpus "sample_statute", begins := 20240701, ending := none }
-    let earlyArtWin : ProvisionWindow :=
-      { scope := .provision "sample_statute" ⟨10, 0⟩ [], begins := 20240315, ending := none }
     let otherLawWin : ProvisionWindow :=
       { scope := .corpus "other_statute", begins := 20240701, ending := none }
     let otherEarlyArtWin : ProvisionWindow :=
       { scope := .provision "other_statute" ⟨10, 0⟩ [], begins := 20240315, ending := none }
-    let ex : BoundaryException :=
-      { kind := .earlyCommencement
-        ancestorScope := .corpus "sample_statute"
-        targetScope := .provision "sample_statute" ⟨10, 0⟩ []
-        begins := 20240315
-        ending := some 20240701
-        authorityRef := "npcsc-statute-commencement-power" }
     let otherStatuteEx : BoundaryException :=
       { kind := .earlyCommencement
         ancestorScope := .corpus "other_statute"
@@ -1500,26 +1573,6 @@ theorem dated_reference_boundary_exception_org_bridge_regression :
         begins := 20240315
         ending := some 20240701
         authorityRef := "npcsc-statute-commencement-power" }
-    let validGrant : AuthorityGrant :=
-      { grantId := "npcsc-statute-commencement-power"
-        source := .inherent
-        grantor := none
-        grantee := npcscOrgId
-        allowedGranteeTypes := [orgTypeStandingCommittee]
-        matters := ["early_commencement_clause", "other_matter_in_same_grant"]
-        territory := .dynamicDivision cnNationalTerritoryId
-        begins := 20240315
-        ending := some (20240701, .expired)
-        redelegationAllowed := false
-        authorizedExceptions :=
-          [ ⟨"early_commencement_clause", .earlyCommencement,
-              .corpus "sample_statute", .provision "sample_statute" ⟨10, 0⟩ []⟩
-          , ⟨"other_matter_in_same_grant", .retainedValidity,
-              .provision "sample_statute" ⟨20, 0⟩ [], .provision "sample_statute" ⟨20, 0⟩ [1]⟩ ]
-        basis :=
-          { sourceKind := "npc_sc_decision"
-            title := "全国人大常委会提前施行附则条款"
-            citation := "2024-03-15 至 2024-07-01" } }
     let staleDissolvedGrant : AuthorityGrant :=
       { validGrant with
         grantId := "stale-dissolved-grant"
@@ -1550,8 +1603,6 @@ theorem dated_reference_boundary_exception_org_bridge_regression :
         basisRef := "受控假设对照：边界例外桥接转委托链条" }
     let verifiedGrants : List AuthorityGrant := [validGrant, staleDissolvedGrant, delegableBridgeGrant]
     let duplicateGrants : List AuthorityGrant := [validGrant, validGrant]
-    let reqApr01 : AuthorityRequest :=
-      ⟨npcscOrgId, "early_commencement_clause", 20240401, .established, .established, .negated, false⟩
     let wrongMatterReq : AuthorityRequest :=
       ⟨npcscOrgId, "other_matter_in_same_grant", 20240401, .established, .established, .negated, false⟩
     let redelegReq : AuthorityRequest :=
@@ -1560,7 +1611,6 @@ theorem dated_reference_boundary_exception_org_bridge_regression :
       ⟨shZhabeiGovOrgId, "early_commencement_clause", 20140101, .established, .established, .negated, false⟩
     let delegateReq : AuthorityRequest :=
       ⟨HypotheticalFixtures.sampleEligibleDelegateOrgId, "early_commencement_clause", 20240401, .established, .established, .negated, false⟩
-    let validCerts : List BoundaryExceptionCert := [⟨ex, "npcsc-statute-commencement-power", reqApr01⟩]
     let wrongMatterCerts : List BoundaryExceptionCert := [⟨ex, "npcsc-statute-commencement-power", wrongMatterReq⟩]
     let otherStatuteCerts : List BoundaryExceptionCert := [⟨otherStatuteEx, "npcsc-statute-commencement-power", reqApr01⟩]
     let forgedAncestorCerts : List BoundaryExceptionCert := [⟨forgedAncestorEx, "npcsc-statute-commencement-power", wrongMatterReq⟩]
@@ -1621,5 +1671,14 @@ theorem dated_reference_boundary_exception_org_bridge_regression :
       [] "sample_statute" ⟨10, 0⟩ [] 20240501 = .textValidityConflict := by
   dsimp only
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+open BoundaryExceptionBridgeFixture in
+/-- 联合查询保留凭证支持的直接依据，凭证与查询日期失配时效力和适用均报告冲突。 -/
+theorem dated_reference_boundary_exception_joint_evaluation :
+    let query := evaluateProvisionValidityAndApplicabilityWithOrgCerts
+      empiricalOrgs empiricalTerritories empiricalTerritoryRelations [] [validGrant]
+      validCerts [ex] [lawWin, earlyArtWin] [] ⟨"sample_statute", ⟨10, 0⟩, []⟩
+    query 20240401 = ⟨.determined .inForce (.direct earlyArtWin), .inForceUnmodified⟩ ∧
+    query 20240501 = ⟨.conflict, .textValidityConflict⟩ := ⟨rfl, rfl⟩
 
 end CnLaw.Semantics.OrganizationAuthority

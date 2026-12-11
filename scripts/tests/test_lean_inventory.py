@@ -59,21 +59,20 @@ end InventoryOuter
             "\n".join(f"#print axioms {name}" for name in sorted(cls.expected)) + "\n",
             encoding="utf-8",
         )
+        cls.compile_source(cls.source)
+        cls.orphan = cls.root / "CnLaw" / "Orphan.lean"
+        cls.orphan.write_text("theorem Orphan.required : True := True.intro\n", encoding="utf-8")
+        cls.compile_source(cls.orphan)
+
+    @classmethod
+    def compile_source(cls, path: Path) -> None:
         command = (
             f"lake env lean -R {shlex.quote(verify.lean_file_path(cls.root))} "
-            f"-o {shlex.quote(verify.lean_file_path(cls.source.with_suffix('.olean')))} "
-            f"{shlex.quote(verify.lean_file_path(cls.source))}"
+            f"-o {shlex.quote(verify.lean_file_path(path.with_suffix('.olean')))} "
+            f"{shlex.quote(verify.lean_file_path(path))}"
         )
         with contextlib.redirect_stdout(io.StringIO()):
             verify.run_cmd(verify.lean_cmd(command))
-        cls.orphan = cls.root / "CnLaw" / "Orphan.lean"
-        cls.orphan.write_text("theorem Orphan.required : True := True.intro\n", encoding="utf-8")
-        with contextlib.redirect_stdout(io.StringIO()):
-            verify.run_cmd(verify.lean_cmd(
-                f"lake env lean -R {shlex.quote(verify.lean_file_path(cls.root))} "
-                f"-o {shlex.quote(verify.lean_file_path(cls.orphan.with_suffix('.olean')))} "
-                f"{shlex.quote(verify.lean_file_path(cls.orphan))}"
-            ))
 
     @classmethod
     def tearDownClass(cls) -> None:
@@ -86,16 +85,98 @@ end InventoryOuter
             "lake env env LEAN_PATH=" + shlex.quote(verify.lean_file_path(self.root)) + " lean --stdin"
         )
 
-    def collect(self, modules=None):
+    def collect(self, modules=None, *, replays=None, output=None):
         search_path = str(self.root) + os.pathsep + os.environ.get("LEAN_PATH", "")
         command = self.fixture_runner()
         with (
             patch.object(verify, "ROOT", self.root),
             patch.dict(os.environ, {"LEAN_PATH": search_path}),
             patch.object(verify, "lean_cmd", return_value=command),
-            contextlib.redirect_stdout(io.StringIO()),
+            contextlib.redirect_stdout(io.StringIO() if output is None else output),
         ):
-            return verify.collect_native_theorems(modules or [self.module])
+            return verify.collect_native_theorems(modules or [self.module], replays)
+
+    def test_scoped_recursion_depth_and_other_options_are_allowed(self) -> None:
+        path = self.root / "ScopedOptions.lean"
+        path.write_text("""module
+
+set_option pp.universes true
+/- set_option maxRecDepth 4096 /- nested comment -/ -/
+-- set_option maxRecDepth 4096
+def optionText := "set_option maxRecDepth 4096"
+
+set_option pp.universes false in
+set_option maxRecDepth 4096 in
+example : True := True.intro
+
+section Outer.Inner
+set_option maxRecDepth 4096
+end Inner
+set_option maxRecDepth 4096
+end Outer
+
+namespace Outer.Inner
+set_option maxRecDepth 4096
+end Outer.Inner
+
+set_option pp.universes true in
+section
+set_option maxRecDepth 4096
+end
+
+mutual
+  set_option maxRecDepth 4096
+  def localValue : Nat := 0
+end
+""", encoding="utf-8")
+        self.compile_source(path)
+        public, _, _ = self.collect([self.module, path.stem])
+        self.assertEqual(set(public), self.expected)
+
+    def test_module_level_recursion_depth_is_rejected_with_its_source_position(self) -> None:
+        cases = {
+            "FirstOption": ("set_option maxRecDepth 4096\nexample : True := True.intro\n", 1),
+            "LateOption": (
+                "def validBeforeOption : Nat := 0\n\nset_option /- comment -/ «maxRecDepth» 4096\n",
+                3,
+            ),
+            "AfterDottedEnd": ("namespace Outer.Inner\nend Outer.Inner\nset_option maxRecDepth 4096\n", 3),
+            "AfterInEnd": ("section\nset_option pp.universes true in\nend\nset_option maxRecDepth 4096\n", 4),
+        }
+        for module, (source, line) in cases.items():
+            with self.subTest(module=module):
+                path = self.root / f"{module}.lean"
+                path.write_text(source, encoding="utf-8", newline="\r\n")
+                self.compile_source(path)
+                output = io.StringIO()
+                with self.assertRaises(RuntimeError):
+                    self.collect([self.module, module], output=output)
+                self.assertIn(f"{path.name}:{line}:1: module-level set_option maxRecDepth", output.getvalue())
+
+    def test_replay_recursion_depth_is_checked_by_native_inventory(self) -> None:
+        path = self.root / "ReplayOption.lean"
+        path.write_text(
+            "def main : IO UInt32 := pure 0\nset_option maxRecDepth 4096\n", encoding="utf-8",
+        )
+        self.compile_source(path)
+        output = io.StringIO()
+        with self.assertRaises(RuntimeError):
+            self.collect(replays=[path], output=output)
+        self.assertIn(f"{path.name}:2:1: module-level set_option maxRecDepth", output.getvalue())
+
+    def test_audit_manifest_recursion_depth_is_checked_by_native_inventory(self) -> None:
+        original = self.audit.read_text(encoding="utf-8")
+        try:
+            source = "set_option maxRecDepth 4096\n" + original
+            self.audit.write_text(source, encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                verify.run_cmd(self.fixture_runner(), input_text="import InventoryFixture\n" + source)
+            output = io.StringIO()
+            with self.assertRaises(RuntimeError):
+                self.collect(output=output)
+            self.assertIn("AxiomAudit.lean:1:1: module-level set_option maxRecDepth", output.getvalue())
+        finally:
+            self.audit.write_text(original, encoding="utf-8")
 
     def test_real_compiled_names_match_explicit_public_theorems(self) -> None:
         public, by_file, audited = self.collect()

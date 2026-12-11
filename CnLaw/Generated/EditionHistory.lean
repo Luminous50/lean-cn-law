@@ -7,6 +7,7 @@ namespace CnLaw.Generated.EditionHistory
 open CnLaw.Edition
 
 def versions : List Version := [
+  ⟨"administrative_penalty_law", "administrative_penalty_law", "9df1b80f67efb88beac162d8139b3f5be3bd8f98a0011de41154c39e4e89adcf", 20210715, none⟩,
   ⟨"annual_leave_measures", "annual_leave_measures", "bdc74b0217748d7210c6f760f387cc5649a0185a1f0b0b276373e3790e068805", 20080918, none⟩,
   ⟨"annual_leave_regulation", "annual_leave_regulation", "4cc0cfd3e36c8208337d08351c728eea9c614f0747173bede0f714fb0c5474e0", 20080101, none⟩,
   ⟨"bankruptcy_interp2", "bankruptcy_interp2", "6926b99a0a09c27bf3aa5f3271c9602a1e9fcedff53d61ff7c9b02bd264a0b23", 20210101, none⟩,
@@ -57,6 +58,7 @@ def versions : List Version := [
   ⟨"labor_dispatch_interim_rules", "labor_dispatch_interim_rules", "43274183740f705652605473c741b0d3f00d252931e4a5a9461f8052cec6b4ee", 20140301, none⟩,
   ⟨"labor_dispute_interp1", "labor_dispute_interp1", "db612c418a0359ef1b28521be10a03a2569c999e89940246b1a89cd69b4d21d9", 20210101, none⟩,
   ⟨"labor_dispute_interp2", "labor_dispute_interp2", "4ccd4c85abdb96c41183004340b8fae6e4ccf683e21a5b96d09c7263df6b2540", 20250901, none⟩,
+  ⟨"legal_aid_law", "legal_aid_law", "6cbd9fe995b5060e06d3d867d180efb5578600af03072cb8227d6cd94721ea6d", 20220101, none⟩,
   ⟨"legislation_law", "legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", 20230315, none⟩,
   ⟨"legislation_law", "legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", 20150315, some (20230315, .superseded)⟩,
   ⟨"mineral_resources_interp", "mineral_resources_interp", "04a399788b506e07d37b96a09001e407d2556050babe70f0f76820b450695de8", 20260201, none⟩,

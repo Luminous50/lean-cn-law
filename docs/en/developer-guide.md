@@ -70,9 +70,27 @@ Subsection headings that resemble item labels are recorded explicitly in the sou
 
 Every current text is registered from its recorded edition effective date, even when no amendment event has been collected. For example, the 2023 Company Law edition starts on 1 July 2024, rather than its original enactment or amendment publication date. Explicit events still determine the end of an old edition; an archived text without an event is not presumed to remain in force. Edition selection locates a recorded snapshot, without inventing missing history or deciding provision-level validity or temporal application to a case.
 
+`DatedReference.resolveProvision` and `resolveProvisionWith` accept multiple half-open windows `[start, stop)` for one scope. A consecutive window takes effect on the preceding stop day. A gap carries the most recent recorded end reason. A day before the first window of a multi-window scope returns `.unknown .unrecordedValidityPeriod`. Simultaneously active records agree on status, and direct or inherited evidence points to a consistently selected original record. An overlapping claim of continued validity conflicts with a recorded termination until a restart, and incompatible reasons for the latest stop also conflict.
+
+The resolver checks the selected evidence at each child scope and every window active on the query day. Each finite child window it checks needs full coverage from each ancestor scope's windows and independently verified exceptions. Consecutive ancestor windows can cover the child continuously. Any intervening gap requires authorization. An early-commencement exception can cover days before the first ancestor window, and a retained-validity exception can take effect from a recorded stop day. Verification uses the original exception records, so duplicates cannot extend authorization. An open-ended child can inherit an ancestor's termination. An in-force answer requires active evidence or an authorized exception on the query day at every covering scope.
+
+Multiple windows can be passed in a `List ProvisionWindow` to the Lean resolver. The current manifest workflow generates one window per scope, and `CorpusPosition` provides per-window ancestor validity theorems for that snapshot.
+
 The generic time and position modules depend only on `Kernel`. `Generated.EditionHistory` is built from corpus metadata and legislative events. Domain semantics import these modules as needed. To add an edition, record its text, effective date and links, then regenerate with `build_skeleton.py`. Unrelated laws need no semantic changes.
 
 The history generator rejects duplicate source or target positions within a change, and duplicate source-to-target links within an event, including repeated insertions or deletions. Distinct links may still share endpoints to support splits, mergers and many-to-many changes; errors identify the event and change entry. This check only ensures that recorded links are not repeated. It does not prove completeness or fidelity to the official amending decision, and an empty event change list is not treated as deletion.
+
+#### Querying ordinary citations for review on a given day
+
+```sh
+python scripts/citation_candidates.py --as-of 2025-09-01
+```
+
+The offline query verifies corpus SHA-256 pins and uses the existing citation resolver over the manifest's `corpora` entries and their registered validity windows. A candidate's source must be in force on that day, and an express partial repeal registration must cover the cited article or paragraph. Windows include the effective day and exclude the end day. A partial repeal covers its own scope and descendants.
+
+Source citations must be uniquely locatable in a single Markdown file. The query recognizes direct application in a single-paragraph article without items, such as “handle this in accordance with” a provision. It also recognizes the opening paragraph of an article that grants a right to demand or request an action under a cited provision. That form allows a specified condition based on conduct and an exception. It is skipped when the same article explicitly describes the opening paragraph as reported text or a historical example. Article 49(1) of the Consumer Protection Implementing Regulations is an example of the rights form. The simulated repeal test uses its original text. The query skips reported, negative and historical uses, contexts with open or misordered delimiters, and item or subitem citations where the parser only locates a broader target. The target edition must have taken effect when the source edition took effect. An explicit document number must match the manifest. Citations from the registered repeal authority article to the corresponding target are excluded, which can also omit ordinary citations in that article.
+
+The UTF-8 JSON result contains the date in `as_of` and a stable list in `candidates`. Each entry includes the citation wording, snapshot digests, article numbers and insertion suffixes, structural paths, files and one-based lines, as well as the repeal scope, effective date and authority location. The repeal statement in Article 21 of Labor Disputes Interpretation II is excluded in the current corpus. Candidates are leads for manual review of the text and its validity. Case-specific application is a separate question. An empty list means the query found no candidates within its coverage.
 
 ### Temporal Organizations, Territories, and Cross-Norm Authority (Issue #138)
 
@@ -83,6 +101,14 @@ The law-agnostic kernel [`CnLaw/Kernel/Organization.lean`](../../CnLaw/Kernel/Or
 - **Authority evaluation, delegation chains & regional temporary adjustment/suspension**: distinguishes inherent authority, substantive-law statutory authority, specific delegation, entrustment, and prohibited redelegation, enforcing an explicit `DelegationLink` chain whenever a distinct actor exercises a delegable grant; `evaluateAdjustmentWithTerritories` pairs each reference-execution area in `ReferenceAreaCase` strictly with its own territory anchor and applicability facts (preventing an unanchored area from borrowing a sibling area's relation basis) while matching target provision, matter, and date before consulting territory archives, separating nationwide text validity from case applicability, and keeping unknown boundaries or unrecorded post-expiry dispositions undetermined; and `resolveProvisionWithOrgCerts`, `resolveValidityWithOrgCerts`, and `evaluateProvisionWithOrgCertsAndAdjustments` unify the query date `d` and `BoundaryExceptionCert` verification under one entrypoint, resolving `grantId` uniquely via `resolveGrantById` from a verified `grants` registry and atomically binding `(matter, kind, ancestorScope, targetScope)` inside `AuthorizedExceptionScope`.
 
 Versioned PRC statutory rules and regression suites live in [`CnLaw/Semantics/OrganizationAuthority.lean`](../../CnLaw/Semantics/OrganizationAuthority.lean), strictly separating **officially sourced empirical records** from **explicitly labeled replay fixtures**: bridging cleanly with `Legislation.Body`, `Legislation.Authority`, `Legislation.Grant` (preserving reserved matters, statutory exclusions, `governedByLaw`, and exact Gregorian next-day boundaries via `nextYmdDay`), and `Legislation.Rules.Department`; verifying Shanghai's `2015-10-13` State Council merger approval vs. `2016-03-30` formal New Jing'an government inauguration, CSRC's six-stage 2023 institutional reform (separating general securities supervision from corporate bond registration across `2023-04-21` transition, `2023-10-20` cutoff, `2023-10-23` regular exchange handover, and `2023-10-29` "San Ding" charter so pre-`2023-04-21` dates cannot certify corporate bond registration) + 2024 *State Council Organic Law* Art. 14, the 2021-04-29 NPCSC Pilot FTZ Decision (2015 *Legislation Law* Art. 13, renumbered Art. 16 in 2023) anchored to officially sourced China (Shanghai) Pilot FTZ (`国发〔2013〕38号`) and to the 2021 Shanghai implementation plan covering the remaining areas of both Pudong and Fengxian, linked with the two-edition *Accounting Law* (`2017` Art. 36 → `2024` Art. 34 via digest-free `ProvisionAddr` and `ExternalEdition` without placeholder corpus SHA-256 digests) and five-window `财办会〔2021〕20号` / `财办会〔2025〕6号` transition rules (explicitly separating pre-`2021-07-01` pre-pilot status), plus explicitly labeled hypothetical replay fixtures and single-date-source `DatedReference` bridge regressions.
+
+Use `evaluateProvisionValidityAndApplicabilityWithOrgCerts` with an edition-local `ProvisionAddr` and query day to retrieve nationwide validity and territorial applicability together. It verifies certificates and resolves validity on the same day. `ProvisionEvaluation.textValidity` carries the full `ValidityAnswer`, including the direct or inherited window, and the same answer feeds `caseApplicability`. Unknown, conflicting, or out-of-force text validity determines the corresponding case result. The national answer remains available when territorial facts are unresolved or a case date conflicts with the query day. Callers with an independent exception verifier can use `evaluateProvisionValidityAndApplicability`. The two existing adjustment queries continue to return `caseApplicability`. The address queries the registered validity data. Use the `TextPosition` entry point `resolveValidityWithOrgCerts` to verify the text structure and corpus digest.
+
+### Repeal authority in historical references
+
+The optional `authority_evidence` on a `ParagraphRepeal` in `scripts/fetch_corpus.py` records the paragraph number within the authority article (`paragraph`), the complete direct repeal statement verified by a reviewer (`sentence`), and the SHA-256 of the entire single Markdown source file reviewed (`source_sha256`). The digest pins the source version and context in which a reviewer confirmed that the sentence directly repeals the target. Review the statement in context, including the surrounding paragraphs. Refresh the manifest with `scripts/fetch_corpus.py --only <target corpus ID>`, then run `scripts/build_skeleton.py`.
+
+The generator verifies that the registered evidence can be located in the original corpus. It checks the evidence digest against the same bytes it parses. It also checks the registered paragraph addresses, that the paragraph cites the target once, and that the complete sentence occurs on the paragraph's first line. The supported form is a complete “同时废止。” sentence whose subject is a single paragraph citation. Matching entries in `reports/skeleton_audit.json` include `repeal_authority` under `historical_ref_details`, with the corpus path, one-based line number, original sentence, and registered effective date. If any part of the authority file changes, the entry retains its original fields. Review the context again before updating the evidence digest.
 
 ## 2. Development Environment & Verification Pipeline
 
@@ -106,10 +132,12 @@ python scripts/verify.py
 4. Runs `scripts/test_*.py` extraction regression tests;
 5. Strips Lean comments and string literals and asserts zero `sorry`, `admit`, `native_decide`, or custom `axiom` declarations across all `.lean` files;
 6. Enumerates every source module under `CnLaw/` plus root `CnLaw.lean` and `Main.lean`, then builds explicit Lake targets so files absent from the root module's imports cannot be missed;
-7. Uses `scripts/lean_inventory.lean`, Lean's native parser, and compiled declaration metadata to check explicit public theorems, active `#print axioms` commands, and `SEMANTIC_FAULTS`, then runs `lake exe cnlaw-audit`;
+7. Uses `scripts/lean_inventory.lean`, Lean's native parser, and compiled declaration metadata to check for module-level `set_option maxRecDepth` commands and verify explicit public theorems, active `#print axioms` commands, and `SEMANTIC_FAULTS`, then runs `lake exe cnlaw-audit`;
 8. Runs `lake env lean CnLaw/AxiomAudit.lean` and checks that every registered declaration actually produces an audit result, including declarations with no axioms. Empty output, missing results, and malformed records fail verification; dependencies must remain strictly within `{propext, Classical.choice, Quot.sound}` with zero `sorryAx` or `Lean.ofReduceBool`.
 
 The theorem inventory uses canonical names supplied by Lean and supports multiline declarations, Unicode and `«escaped names»`, namespaces, and `_root_`. Private theorems, structure proof-field projections, and compiler-generated auxiliary theorems are excluded from the explicit public inventory. Every explicit public source declaration must match its compiled declaration location; missing matches fail verification. Supported commands include standard declarations and the listed namespace, section, mutual, and `in` forms. Custom command macros, `run_cmd`, and other unsupported commands fail explicitly instead of being skipped. This check does not claim to support arbitrary Lean metaprogramming.
+
+The recursion-limit check covers these source modules, the audit manifest, and judgment replays. A standalone `set_option maxRecDepth` in the module's root scope is reported with its file, line, and column, including when it follows earlier declarations. Source modules and replays may still set the option within a `section`, `namespace`, or command-local `in` scope. Comments, strings, and other options do not trigger this check.
 
 `CnLaw/AxiomAudit.lean` is a manifest containing only imports, comments, and `#print axioms` commands. Definitions, string containers, and other commands are rejected. Register fully qualified declaration names; Lean's parser performs canonicalization, so `Example.«plain»` and `Example.plain` denote the same name, whereas `Example.«a.b»` and `Example.a.b` are distinct. Runtime results are matched against these canonical names.
 
@@ -120,6 +148,32 @@ For a per-article corpus, set `format` to `per_article_dir` and `local_file` to 
 Use a repository-relative `local_file` for both formats and paths relative to the corpus directory in `files_sha256`. Use forward slashes and omit `.`, `..`, and drive prefixes. Symbolic links and Windows reparse points are rejected at the corpus entry, in its parent directories inside the repository, and among per-article directory members.
 
 Citation deduplication distinguishes the source, target, resolution status and diagnostic. Valid and invalid references to the same endpoint are retained separately, and distinct errors receive distinct mechanical finding IDs. Repeated references with the same diagnostic still collapse, so reordering citations cannot hide an error behind a valid reference.
+
+### Import per-article corpora from the pinned mirror
+
+Run the following commands in an existing project checkout. A sparse mirror checkout works if the specified commit and the selected laws' Git objects are available locally.
+
+    git clone https://github.com/lexifina/china-law.git /path/to/china-law
+    git -C /path/to/china-law checkout --detach 8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f
+    python scripts/fetch_corpus.py --mirror /path/to/china-law --only administrative_penalty_law legal_aid_law
+    python scripts/build_skeleton.py
+    python scripts/build_site.py
+    lake build
+    python scripts/verify.py
+
+The importer checks the unique candidate and effective date in the locked catalogue and compares each article with the independent official text pins. It reuses the file digests to check the mirror text fingerprint from #225. The [pinned source registry](../../scripts/pinned_mirror_specs.json) records official publication details and article pins. The corpus and manifest are published after the entire batch passes. Repeating the import leaves identical corpus files untouched. A full refresh with `--mirror` reimports the pilots. A full refresh without it, or a selective refresh of other laws, verifies and retains their on-disk directories. Selecting a pilot for refresh requires `--mirror`.
+
+| Pilot | Official edition | Independent comparison |
+| --- | --- | --- |
+| Administrative Penalty Law | Revised 2021-01-22, Presidential Order No. 70, effective 2021-07-15 | 86 articles and 202 text blocks. National Bureau of Statistics official text (`.detail-text-content .trs_editor_view p`) and NPC Standing Committee Gazette 2021 No. 2, pp. 261–270. [Official text](https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250310_1958918.html) |
+| Legal Aid Law | Promulgated 2021-08-20, Presidential Order No. 93, effective 2022-01-01 | 71 articles and 151 text blocks. Beijing Municipal Government official text (`#mainText .view p`) and NPC Standing Committee Gazette 2021 No. 6, pp. 1149–1155. [Official text](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202504/t20250402_4053713.html) |
+
+The downloaded files used for the comparison have these SHA-256 digests.
+
+- Administrative Penalty Law official HTML `802bbaa31be4af4eead7f39002d1888378b447a8d6f945d99a4bc930a6758101`. Gazette PDF `f751b15da816b032ebd9546b03482e0b5355cdc3dee5cceb572626390fd09549`. [Gazette scan hosted by Jilin provincial government disclosure portal](https://xxgk.jl.gov.cn/zcbm/fgw_97987/zcfg/202208/P020220809564267670220.pdf)
+- Legal Aid Law official HTML `d3da4a1777d7a842b897c2edada2a20999b9ceeeea5e64db80adbeaaac1548f6`. Gazette PDF `6732b6d99aba525805c929aa3184c205225fdd62afbf0049d7ab565a0b5781d8`. [Gazette scan hosted by NPC Observer](https://npcobserver.com/wp-content/uploads/2023/10/2021-Legal-Aid-Law_Gazette.pdf)
+
+Extract nonempty paragraphs from the official body container and group them by article number. Remove the article number and the following layout whitespace from the first block, retaining the rest. Review the table of contents and chapter and section headings separately. Trim the edges of each body block, join the blocks with a single LF, and hash the UTF-8 bytes with no final LF. Interior whitespace, punctuation and item labels participate in comparison. On the mirror side, check the Markdown heading against the official article number and split the body at blank lines. The manifest also hashes the complete bytes of every file, including `README.md`, `目录.md` and the article files with their original whitespace and line endings. The unified verifier checks the edition metadata and official body pins from the repository copies offline.
 
 ---
 
@@ -160,11 +214,55 @@ For example, Company Law Article 2 yields the term for “company”, and Crimin
 
 ---
 
-### Compiling one part of the Contracts Book
+#### Looking up incoming citations offline (M3.2)
+
+```sh
+python scripts/citation_index.py consumer_protection_law 55 --paragraph 1
+```
+
+This command looks up citations to Consumer Protection Law Article 55, paragraph 1. It returns paragraphs 1 and 2 of Article 49 of its implementing regulation, starting at lines 167 and 169 in the corpus. The UTF-8 JSON includes each source's corpus ID, article, paragraph, repository-relative file, paragraph start line, citation excerpt and parser diagnostic. For citations inside an item, the line still locates the start of its enclosing paragraph. [Source text](../../corpus/consumer_protection_impl.md#L167-L169)
+
+Use a corpus ID as the target. Civil Code books retain their individual IDs, such as `civil_code_general`, and share the `law_id` of `civil_code`. The Criminal Law General Part and the Insurance Law excerpt likewise retain their corpus IDs, with law IDs `criminal_law` and `insurance_law`. Use `base_suffix` for inserted articles, as in `criminal_law_general 37_1 --paragraph 1`. Omit `--paragraph` to match whole-article citations exactly. For `unnumbered` text, `paragraph` gives the section ordinal. Diagnostic targets use `missing` for an unlocated preceding article and paragraph `0` for an invalid paragraph number retained by the parser.
+
+A known target with no incoming citations returns `known: true` and an empty `references` list. The `known` flag describes whether the queried address exists in the corpus. A target outside coverage or unresolved by the parser is queryable when a citation record names that address. An unknown address with no recorded citations or malformed arguments produce an error with exit code 2.
+
+The `status` field records the parser outcome (`resolved`, `external`, or `unresolved`). The `source_historical` and `target_historical` fields mark each endpoint independently using registered archived editions and exact paragraph-level repeals. The flags reflect recorded metadata, with `null` when the target cannot be established. For example, an invalid “preceding paragraph” reference in paragraph 1 stays under the parser's diagnostic address of paragraph 1, with `target_historical` set to `null`. A whole-article target does not inherit the flag from one of its paragraphs. The index covers citations extracted from current corpus entries. Locations in archived editions can be queried by their own corpus IDs. Renumbering and potentially obsolete citations require separate review.
+
+Run `python scripts/build_skeleton.py` to generate `reports/citation_index.json`. Add `--check` to compare the generated output with the file on disk. The index groups records by target address and follows the parser's deduplication rules, retaining distinct diagnoses at the same endpoint.
+
+---
+
+### Building individual parts of the Contracts Book and Company Law
 
 Articles 463–988 occupy five Lean source files with up to 120 articles each. Run `lake build CnLaw.Generated.CivilCodeContracts.Part001` to compile the first part and its dependencies. Run `lake build CnLaw.Generated.CivilCodeContracts` to compile all five parts and the established aggregation module. Existing imports expose `sec_463`, `sec_988` and `sections` in the original namespace.
 
-`python3 scripts/build_skeleton.py --check` checks both file contents and obsolete generated parts. Running it without `--check` regenerates changed files. Article 602 cites Article 510 across a part boundary. The numbering and reference proofs retain their 64-entry proof chunks.
+Company Law has three parts covering Articles 1–120, 121–240 and 241–266. Run `lake build CnLaw.Generated.CompanyLaw.Part001` to build the first part and its dependencies, or `lake build CnLaw.Generated.CompanyLaw` to build all three parts and the established aggregation module. The existing import still exposes `sec_1` through `sec_266`, `sections` and `statute`. Article 120 cites Article 128 and Article 251 cites Article 40 across part boundaries.
+
+Run the following commands in separate temporary copies of the source, each with a fresh `.lake/build`, to verify the single-part and aggregate builds.
+
+```sh
+LAKE_ARTIFACT_CACHE=false lake -v build --no-cache CnLaw.Generated.CompanyLaw.Part001
+LAKE_ARTIFACT_CACHE=false lake -v build --no-cache CnLaw.Generated.CompanyLaw
+```
+
+The first copy should contain only `Part001.olean` for Company Law. The second should contain an `.olean` for each of the three parts and the aggregation module. Record their modification times under `.lake/build/lib/lean/CnLaw/Generated/` in the second copy. In that copy's root, run the following commands to move the blank line preceding Article 121 to after its first paragraph. This preserves the article text and changes only `sec_121.lineNo` in the generated Part002. Compare the build log and modification times to verify that Lake rebuilt Part002 and the aggregation module and reused the other two parts.
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+
+path = Path("corpus/company_law.md")
+lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+i = next(i for i, line in enumerate(lines) if line.startswith("第一百二十一条 "))
+assert lines[i - 1] == lines[i + 1] == "\n"
+lines[i - 1], lines[i] = lines[i], lines[i - 1]
+path.write_bytes("".join(lines).encode("utf-8"))
+PY
+python3 scripts/build_skeleton.py
+LAKE_ARTIFACT_CACHE=false lake -v build --no-cache CnLaw.Generated.CompanyLaw
+```
+
+`python3 scripts/build_skeleton.py --check` checks file contents and flags obsolete generated parts. Running it without `--check` rewrites changed files and removes obsolete generated parts. Contracts Book Article 602 cites Article 510 across a part boundary. The numbering and reference proofs for both statutes retain their 64-entry proof chunks.
 
 ## 4. Common Engineering Conventions & Pitfalls
 

@@ -146,16 +146,19 @@ def verify_corpus_checksums() -> None:
     manifest = json.loads((ROOT / "corpus" / "manifest.json").read_text(encoding="utf-8"))
     corpora = manifest.get("corpora", [])
     texts = corpora + manifest.get("historical_editions", [])
+    verified_directories = {}
     for entry in texts:
         try:
-            read_verified_corpus(ROOT, entry)
+            verified = read_verified_corpus(ROOT, entry)
+            if entry.get("format") == "per_article_dir":
+                verified_directories[entry["id"]] = verified
         except ValueError as error:
             raise RuntimeError(str(error)) from error
     print(f"Verified SHA-256 checksums for {len(texts)} current and historical corpus entries.")
     from corpus_sources import verify_official_corpus
     from civil_sources import verify_civil_corpus
 
-    pinned = verify_official_corpus(ROOT, manifest)
+    pinned = verify_official_corpus(ROOT, manifest, verified_directories=verified_directories)
     print(f"Verified independent body pins and edition metadata for {pinned} registered official sources.")
     verify_civil_corpus(ROOT, corpora)
 

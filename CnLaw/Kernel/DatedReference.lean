@@ -418,6 +418,7 @@ inductive UnknownReason where
   | unverifiedDigest
   | nonexistentPosition
   | missingValidityData
+  | unrecordedValidityPeriod
   deriving DecidableEq, Repr, Inhabited
 
 /-- Result of querying text validity at an arbitrary-depth position on a calendar day. -/
@@ -427,9 +428,103 @@ inductive ValidityAnswer where
   | conflict
   deriving DecidableEq, Repr
 
+/-- Detect repeated scopes. A repeated scope needs timeline resolution to decide
+whether its evidence conflicts on the query day. -/
 def hasScopeConflict : List ProvisionWindow → Bool
   | [] => false
   | w :: ws => ws.any (fun u => u.scope == w.scope) || hasScopeConflict ws
+
+private def distinctWindows : List ProvisionWindow → List ProvisionWindow
+  | [] => []
+  | w :: ws => if ws.contains w then distinctWindows ws else w :: distinctWindows ws
+
+@[simp] private theorem mem_distinctWindows {w : ProvisionWindow} {rows : List ProvisionWindow} :
+    w ∈ distinctWindows rows ↔ w ∈ rows := by
+  induction rows with
+  | nil => simp [distinctWindows]
+  | cons u us ih =>
+    by_cases h : u ∈ us
+    · have hcontains : us.contains u = true := by simpa using h
+      simp only [distinctWindows, hcontains, ↓reduceIte, ih, List.mem_cons]
+      exact ⟨Or.inr, fun hw => hw.elim (fun he => he ▸ h) id⟩
+    · have hcontains : us.contains u = false := by simpa using h
+      simp only [distinctWindows, hcontains, Bool.false_eq_true, ↓reduceIte, List.mem_cons, ih]
+
+private def effectiveOn (d : Day) (w : ProvisionWindow) : Bool :=
+  w.statusAt d == .inForce
+
+private def stopOf (w : ProvisionWindow) : Day :=
+  (w.ending.map Prod.fst).getD 0
+
+private def reasonOrder : Option (Day × EndReason) → Nat
+  | none => 0
+  | some (_, .expired) => 1
+  | some (_, .repealed) => 2
+  | some (_, .superseded) => 3
+
+/-- Choose evidence in one scope: active windows, then the latest recorded stop,
+then the earliest future start. The final comparisons pick a stable original row
+when multiple records support the same conclusion. -/
+private def evidenceOrder (d : Day) (a b : ProvisionWindow) : Ordering :=
+  let phase (w : ProvisionWindow) : Nat :=
+    if effectiveOn d w then 0 else if w.isEndedAt d then 1 else 2
+  (compare (phase a) (phase b)).then
+    (if a.isEndedAt d && b.isEndedAt d then compare (stopOf b) (stopOf a) else .eq) |>.then
+    (if effectiveOn d a && effectiveOn d b then compare b.begins a.begins
+      else compare a.begins b.begins) |>.then
+    (compare (stopOf a) (stopOf b)) |>.then
+    (compare (reasonOrder a.ending) (reasonOrder b.ending))
+
+private def bestEvidence (d : Day) : List ProvisionWindow → Option ProvisionWindow
+  | [] => none
+  | w :: ws =>
+    match bestEvidence d ws with
+    | none => some w
+    | some a => some (if evidenceOrder d w a == .gt then a else w)
+
+private theorem bestEvidence_mem {d : Day} {rows : List ProvisionWindow} {w : ProvisionWindow}
+    (h : bestEvidence d rows = some w) : w ∈ rows := by
+  induction rows with
+  | nil => cases h
+  | cons a as ih =>
+    cases he : bestEvidence d as with
+    | none => simpa [bestEvidence, he] using (show w = a ∨ w ∈ as from by
+        simp [bestEvidence, he] at h; exact Or.inl h.symm)
+    | some u =>
+      simp only [bestEvidence, he, Option.some.injEq] at h
+      split at h
+      · subst w; exact List.mem_cons_of_mem _ (ih he)
+      · subst w; exact List.mem_cons_self
+
+private def evidenceAt (d : Day) (rows : List ProvisionWindow) (scope : ValidityScope) :
+    Option ProvisionWindow :=
+  bestEvidence d (rows.filter (fun w => w.scope == scope))
+
+private theorem evidenceAt_sound {d : Day} {rows : List ProvisionWindow}
+    {scope : ValidityScope} {w : ProvisionWindow}
+    (h : evidenceAt d rows scope = some w) : w ∈ rows ∧ w.scope = scope := by
+  have hm := bestEvidence_mem h
+  exact ⟨(List.mem_filter.mp hm).1, beq_iff_eq.mp (List.mem_filter.mp hm).2⟩
+
+private theorem evidenceAt_exists {d : Day} {rows : List ProvisionWindow}
+    {w : ProvisionWindow} (hw : w ∈ rows) : ∃ a, evidenceAt d rows w.scope = some a := by
+  have hm : w ∈ rows.filter (fun u => u.scope == w.scope) := by simp [hw]
+  unfold evidenceAt
+  cases he : rows.filter (fun u => u.scope == w.scope) with
+  | nil => rw [he] at hm; cases hm
+  | cons a as => cases h : bestEvidence d as <;> simp [bestEvidence, h]
+
+/-- End evidence from the latest stop persists until a recorded restart. At an
+overlap two active rows agree. A continuing row that started before the latest stop
+disagrees with that stop on the days it claims continued validity. -/
+private def scopeDisagreesOn (d : Day) (rows : List ProvisionWindow)
+    (w : ProvisionWindow) : Bool :=
+  let peers := rows.filter (fun u => u.scope == w.scope)
+  w.isEndedAt d &&
+  !(peers.any (fun u => (u.isEndedAt d && decide (stopOf w < stopOf u)) ||
+    (effectiveOn d u && decide (stopOf w ≤ u.begins)))) &&
+  peers.any (fun u => effectiveOn d u || (u.isEndedAt d && stopOf u == stopOf w &&
+    u.statusAt d != w.statusAt d))
 
 def maxSpecificity : List ProvisionWindow → Nat
   | [] => 0
@@ -531,7 +626,7 @@ def hasBoundaryConflict (verify : BoundaryException → Bool)
 
 /-- Internal resolver on an already-filtered list of matching windows, enforcing
 parent-child interval containment unless backed by a verified `BoundaryException`. -/
-private def resolveMatchedWith (verify : BoundaryException → Bool)
+private def resolveSingleMatchedWith (verify : BoundaryException → Bool)
     (exceptions : List BoundaryException) (matched : List ProvisionWindow)
     (corpusId : String) (article : ArticleId) (path : StructuralPath) (d : Day) : ValidityAnswer :=
   if matched.isEmpty then
@@ -571,6 +666,156 @@ private def resolveMatchedWith (verify : BoundaryException → Bool)
         .determined st (basisFor w corpusId article path)
     | _ => .conflict
 
+private def scopeEvidenceAt (d : Day) (rows : List ProvisionWindow) : List ProvisionWindow :=
+  (rows.map ProvisionWindow.scope).eraseDups.filterMap (evidenceAt d rows)
+
+private theorem scopeEvidenceAt_mem {d : Day} {rows : List ProvisionWindow}
+    {w : ProvisionWindow} (h : w ∈ scopeEvidenceAt d rows) : w ∈ rows := by
+  obtain ⟨_, _, he⟩ := List.mem_filterMap.mp h
+  exact (evidenceAt_sound he).1
+
+private theorem scopeEvidenceAt_covers_scope {d : Day} {rows : List ProvisionWindow}
+    {w : ProvisionWindow} (h : w ∈ rows) :
+    ∃ a ∈ scopeEvidenceAt d rows, a.scope = w.scope := by
+  obtain ⟨a, ha⟩ := evidenceAt_exists (d := d) h
+  have hs : w.scope ∈ (rows.map ProvisionWindow.scope).eraseDups :=
+    List.mem_eraseDups.mpr (List.mem_map.mpr ⟨w, h, rfl⟩)
+  exact ⟨a, List.mem_filterMap.mpr ⟨w.scope, hs, ha⟩, (evidenceAt_sound ha).2⟩
+
+private def blockingAncestors (verify : BoundaryException → Bool)
+    (exceptions : List BoundaryException) (selected : List ProvisionWindow)
+    (cid : String) (art : ArticleId) (path : StructuralPath) (d : Day)
+    (child : ProvisionWindow) : List ProvisionWindow :=
+  selected.filter (fun anc =>
+    decide (anc.scope.specificity < child.scope.specificity) &&
+    !effectiveOn d anc &&
+    !(exceptions.any (fun ex => decide (ex.targetScope.specificity ≤ child.scope.specificity) &&
+      ex.authorizes verify anc cid art path d)))
+
+private def highestScope (rows : List ProvisionWindow) : List ProvisionWindow :=
+  rows.filter (fun w => w.scope.specificity == maxSpecificity rows)
+
+private def asInterval (w : ProvisionWindow) : Day × Option Day :=
+  (w.begins, w.ending.map Prod.fst)
+
+private def intervalActive (iv : Day × Option Day) (d : Day) : Bool :=
+  decide (iv.1 ≤ d) && (iv.2.isNone || decide (d < iv.2.getD 0))
+
+private def earliestStart (anc : ProvisionWindow) (peers : List ProvisionWindow) : Day :=
+  peers.foldl (fun lo w => min lo w.begins) anc.begins
+
+private def earliestStop (peers : List ProvisionWindow) : Option Day :=
+  peers.foldl (fun lo w => match w.ending with
+    | none => lo
+    | some (stop, _) => some (min stop (lo.getD stop))) none
+
+/-- Put each verified exception on the corresponding side of the ancestor timeline.
+The recorded parent periods and these clipped intervals cover a child's claim by union. -/
+private def ancestorCoverage (verify : BoundaryException → Bool)
+    (exceptions : List BoundaryException) (rows : List ProvisionWindow)
+    (cid : String) (art : ArticleId) (path : StructuralPath)
+    (anc child : ProvisionWindow) : List (Day × Option Day) :=
+  let peers := rows.filter (fun u => u.scope == anc.scope)
+  let firstStart := earliestStart anc peers
+  let firstStop := earliestStop peers
+  peers.map asInterval ++ exceptions.filterMap (fun ex =>
+    if ex.applicable verify ex.kind anc cid art path &&
+        decide (ex.targetScope.specificity ≤ child.scope.specificity) then
+      match ex.kind with
+      | .earlyCommencement => some (ex.begins, some (min firstStart (ex.ending.getD firstStart)))
+      | .retainedValidity => firstStop.map (fun stop => (max stop ex.begins, ex.ending))
+    else none)
+
+/-- First uncovered end of an intermediate ancestor's continuous coverage from
+`start`. A covered endpoint can lead into a consecutive window. -/
+private def capByCoverage (start cap : Day) (ivs : List (Day × Option Day)) : Day :=
+  if ivs.any (fun iv => intervalActive iv start) then
+    ivs.foldl (fun hi iv => match iv.2 with
+      | some stop =>
+        if start ≤ stop && !(ivs.any (fun u => intervalActive u stop)) then min hi stop else hi
+      | none => hi) cap
+  else cap
+
+private def timelineBoundaryConflict (verify : BoundaryException → Bool)
+    (exceptions : List BoundaryException) (rows selected : List ProvisionWindow)
+    (cid : String) (art : ArticleId) (path : StructuralPath)
+    (anc child : ProvisionWindow) : Bool :=
+  if anc.scope.specificity < child.scope.specificity then
+    let coverage := ancestorCoverage verify exceptions rows cid art path
+    let ivs := coverage anc child
+    match child.ending with
+    | some (stop, _) => !(intervalsCoverRange (ivs.length + 1) child.begins stop ivs)
+    | none =>
+      let firstStart := earliestStart anc (rows.filter (fun u => u.scope == anc.scope))
+      if child.begins < firstStart then
+        let cap := selected.foldl (fun hi m =>
+          if anc.scope.specificity < m.scope.specificity && m.scope.specificity < child.scope.specificity then
+            capByCoverage child.begins hi (coverage m child)
+          else hi) firstStart
+        !(intervalsCoverRange (ivs.length + 1) child.begins cap ivs)
+      else
+        !(ivs.any (fun iv => intervalActive iv child.begins))
+  else false
+
+private theorem highestScope_nonempty {rows : List ProvisionWindow} (h : rows ≠ []) :
+    ∃ a ∈ highestScope rows, True := by
+  induction rows with
+  | nil => exact False.elim (h rfl)
+  | cons u us ih =>
+    by_cases hu : maxSpecificity us ≤ u.scope.specificity
+    · exact ⟨u, List.mem_filter.mpr ⟨by simp,
+        by simp [maxSpecificity, Nat.max_eq_left hu]⟩, trivial⟩
+    · have htail : us ≠ [] := by rintro rfl; simp [maxSpecificity] at hu
+      obtain ⟨t, ht, _⟩ := ih htail
+      obtain ⟨htm, hte⟩ := List.mem_filter.mp ht
+      exact ⟨t, List.mem_filter.mpr ⟨List.mem_cons_of_mem u htm,
+        by simpa [maxSpecificity, Nat.max_eq_right (Nat.le_of_lt (Nat.lt_of_not_ge hu))]
+          using hte⟩, trivial⟩
+
+private def resolveMultipleMatchedWith (verify : BoundaryException → Bool)
+    (exceptions : List BoundaryException) (rows : List ProvisionWindow)
+    (cid : String) (art : ArticleId) (path : StructuralPath) (d : Day) : ValidityAnswer :=
+  let selected := scopeEvidenceAt d rows
+  let violates := timelineBoundaryConflict verify exceptions rows selected cid art path
+  if !(rows.all ProvisionWindow.validInterval) || rows.any (scopeDisagreesOn d rows) ||
+      selected.any (fun anc => selected.any (violates anc) ||
+        rows.any (fun child => effectiveOn d child && violates anc child)) then
+    .conflict
+  else
+    let blockers := blockingAncestors verify exceptions selected cid art path d
+    let answer (w : ProvisionWindow) := .determined (w.statusAt d) (basisFor w cid art path)
+    match highestScope selected with
+    | [w] =>
+      if w.statusAt d == .notYetInForce &&
+          (rows.filter (fun u => u.scope == w.scope)).length > 1 then
+        .unknown .unrecordedValidityPeriod
+      else if effectiveOn d w then
+        -- An open-ended child may inherit the end of its ancestor's active period.
+        if selected.any (fun child => effectiveOn d child && (blockers child).any (fun anc =>
+            child.ending.isSome || !anc.isEndedAt d)) then
+          .conflict
+        else
+          match highestScope (blockers w) with
+          | [] => answer w
+          | [a] => answer a
+          | _ => .conflict
+      else
+        answer w
+    | [] => .unknown .unrecordedValidityPeriod
+    | _ => .conflict
+
+private def resolveMatchedWith (verify : BoundaryException → Bool)
+    (exceptions : List BoundaryException) (matched : List ProvisionWindow)
+    (cid : String) (art : ArticleId) (path : StructuralPath) (d : Day) : ValidityAnswer :=
+  if hasScopeConflict matched then
+    let rows := distinctWindows matched
+    if hasScopeConflict rows then
+      resolveMultipleMatchedWith verify exceptions rows cid art path d
+    else
+      resolveSingleMatchedWith verify exceptions rows cid art path d
+  else
+    resolveSingleMatchedWith verify exceptions matched cid art path d
+
 /-- Resolve text validity for `(corpusId, article, path)` on `d` with an explicit,
 independently verified boundary-exception layer (`verify`, `exceptions`). -/
 def resolveProvisionWith (verify : BoundaryException → Bool)
@@ -580,8 +825,8 @@ def resolveProvisionWith (verify : BoundaryException → Bool)
     (rows.filter (fun w => w.scope.covers corpusId article path))
     corpusId article path d
 
-/-- Default text-validity resolution with no boundary exceptions: child validity intervals
-are strictly contained within their enclosing ancestors' intervals. -/
+/-- Default text-validity resolution with no boundary exceptions. Finite child windows
+must be covered by each enclosing ancestor's recorded windows. -/
 def resolveProvision (rows : List ProvisionWindow) (corpusId : String)
     (article : ArticleId) (path : StructuralPath) (d : Day) : ValidityAnswer :=
   resolveProvisionWith (fun _ => false) [] rows corpusId article path d
@@ -597,16 +842,16 @@ private theorem basisFor_isDirect (w : ProvisionWindow) (cid : String) (art : Ar
   unfold basisFor
   cases h : w.scope.isExact cid art path <;> simp [ValidityBasis.isDirect]
 
-private theorem resolveMatchedWith_determined_sound
+private theorem resolveSingleMatchedWith_determined_sound
     {verify : BoundaryException → Bool} {exceptions : List BoundaryException}
     {matched : List ProvisionWindow} {cid : String} {art : ArticleId}
     {path : StructuralPath} {d : Day} {st : ValidityStatus} {basis : ValidityBasis}
     (hall : ∀ w ∈ matched, w.scope.covers cid art path = true)
-    (h : resolveMatchedWith verify exceptions matched cid art path d = .determined st basis) :
+    (h : resolveSingleMatchedWith verify exceptions matched cid art path d = .determined st basis) :
     basis.window ∈ matched ∧
     basis.window.statusAt d = st ∧
     basis.isDirect = basis.window.scope.isExact cid art path := by
-  unfold resolveMatchedWith at h
+  unfold resolveSingleMatchedWith at h
   dsimp only at h
   split at h
   · cases h
@@ -663,6 +908,66 @@ private theorem resolveMatchedWith_determined_sound
                 by simp [basisFor_isDirect, basisFor_window]⟩
           · cases h
 
+private theorem resolveMultipleMatchedWith_determined_sound
+    {verify : BoundaryException → Bool} {exceptions : List BoundaryException}
+    {rows : List ProvisionWindow} {cid : String} {art : ArticleId}
+    {path : StructuralPath} {d : Day} {st : ValidityStatus} {basis : ValidityBasis}
+    (h : resolveMultipleMatchedWith verify exceptions rows cid art path d = .determined st basis) :
+    basis.window ∈ rows ∧ basis.window.statusAt d = st ∧
+      basis.isDirect = basis.window.scope.isExact cid art path := by
+  have onRow (w : ProvisionWindow) (hw : w ∈ scopeEvidenceAt d rows) :
+      (basisFor w cid art path).window ∈ rows ∧
+      (basisFor w cid art path).window.statusAt d = w.statusAt d ∧
+      (basisFor w cid art path).isDirect =
+        (basisFor w cid art path).window.scope.isExact cid art path := by
+    simp [basisFor_window, basisFor_isDirect, scopeEvidenceAt_mem hw]
+  unfold resolveMultipleMatchedWith at h
+  dsimp only at h
+  split at h
+  · cases h
+  · split at h
+    · rename_i w hw
+      have hwTop : w ∈ highestScope (scopeEvidenceAt d rows) := by simp [hw]
+      have hwSelected : w ∈ scopeEvidenceAt d rows := (List.mem_filter.mp hwTop).1
+      split at h
+      · cases h
+      · split at h
+        · split at h
+          · cases h
+          · split at h
+            · cases h
+              exact onRow w hwSelected
+            · rename_i a ha
+              have haTop : a ∈ highestScope
+                  (blockingAncestors verify exceptions (scopeEvidenceAt d rows) cid art path d w) := by
+                simp [ha]
+              have haSelected : a ∈ scopeEvidenceAt d rows :=
+                (List.mem_filter.mp (List.mem_filter.mp haTop).1).1
+              cases h
+              exact onRow a haSelected
+            · cases h
+        · cases h
+          exact onRow w hwSelected
+    · cases h
+    · cases h
+
+private theorem resolveMatchedWith_determined_sound
+    {verify : BoundaryException → Bool} {exceptions : List BoundaryException}
+    {matched : List ProvisionWindow} {cid : String} {art : ArticleId}
+    {path : StructuralPath} {d : Day} {st : ValidityStatus} {basis : ValidityBasis}
+    (hall : ∀ w ∈ matched, w.scope.covers cid art path = true)
+    (h : resolveMatchedWith verify exceptions matched cid art path d = .determined st basis) :
+    basis.window ∈ matched ∧ basis.window.statusAt d = st ∧
+      basis.isDirect = basis.window.scope.isExact cid art path := by
+  unfold resolveMatchedWith at h
+  dsimp only at h
+  split at h
+  · split at h
+    · simpa only [mem_distinctWindows] using resolveMultipleMatchedWith_determined_sound h
+    · simpa only [mem_distinctWindows] using
+        resolveSingleMatchedWith_determined_sound (fun w hw => hall w (mem_distinctWindows.mp hw)) h
+  · exact resolveSingleMatchedWith_determined_sound hall h
+
 theorem resolveProvisionWith_determined_sound
     {verify : BoundaryException → Bool} {exceptions : List BoundaryException}
     {rows : List ProvisionWindow} {cid : String} {art : ArticleId}
@@ -689,14 +994,14 @@ theorem resolveProvision_determined_sound
     basis.isDirect = basis.window.scope.isExact cid art path :=
   resolveProvisionWith_determined_sound h
 
-private theorem resolveMatchedWith_inForce_ancestors_authorized
+private theorem resolveSingleMatchedWith_inForce_ancestors_authorized
     {verify : BoundaryException → Bool} {exceptions : List BoundaryException}
     {matched : List ProvisionWindow} {cid : String} {art : ArticleId}
     {path : StructuralPath} {d : Day} {basis : ValidityBasis}
-    (h : resolveMatchedWith verify exceptions matched cid art path d = .determined .inForce basis) :
+    (h : resolveSingleMatchedWith verify exceptions matched cid art path d = .determined .inForce basis) :
     ∀ anc ∈ matched, anc.statusAt d ≠ .inForce →
       ∃ ex ∈ exceptions, ex.authorizes verify anc cid art path d = true := by
-  unfold resolveMatchedWith at h
+  unfold resolveSingleMatchedWith at h
   dsimp only at h
   split at h
   · cases h
@@ -815,45 +1120,137 @@ private theorem resolveMatchedWith_inForce_ancestors_authorized
               exact absurd hst_eq (by simpa using hw_not_inForce)
           · cases h
 
-/-- Substantive cross-window invariant: whenever resolution returns a determined `inForce`,
-every covering ancestor window in `rows` that is not itself `inForce` on day `d`
-(whether not yet in force or already ended) MUST have a verified `BoundaryException`
-in `exceptions` authorizing this exact position and day. -/
+private theorem resolveMultipleMatchedWith_inForce_ancestors_authorized
+    {verify : BoundaryException → Bool} {exceptions : List BoundaryException}
+    {rows : List ProvisionWindow} {cid : String} {art : ArticleId}
+    {path : StructuralPath} {d : Day} {basis : ValidityBasis}
+    (h : resolveMultipleMatchedWith verify exceptions rows cid art path d = .determined .inForce basis) :
+    ∀ a ∈ scopeEvidenceAt d rows, a.statusAt d ≠ .inForce →
+      ∃ ex ∈ exceptions, ex.authorizes verify a cid art path d = true := by
+  unfold resolveMultipleMatchedWith at h
+  dsimp only at h
+  split at h
+  · cases h
+  · split at h
+    · rename_i w hw
+      split at h
+      · cases h
+      · split at h
+        · rename_i hwActive
+          split at h
+          · cases h
+          · split at h
+            · rename_i hTopEmpty
+              intro a ha hInactive
+              have hSpec (x : ProvisionWindow) (hx : x ∈ highestScope (scopeEvidenceAt d rows)) :
+                  x.scope.specificity = maxSpecificity (scopeEvidenceAt d rows) :=
+                beq_iff_eq.mp (List.mem_filter.mp hx).2
+              have hwSpec := hSpec w (by simp [hw])
+              have haSpec : a.scope.specificity < w.scope.specificity := by
+                rw [hwSpec]
+                refine Nat.lt_of_le_of_ne (specificity_le_maxSpecificity ha) ?_
+                intro he
+                have haTop : a ∈ highestScope (scopeEvidenceAt d rows) :=
+                  List.mem_filter.mpr ⟨ha, beq_iff_eq.mpr he⟩
+                rw [hw] at haTop
+                have heq : a = w := by simpa using haTop
+                subst a
+                exact hInactive (beq_iff_eq.mp hwActive)
+              cases hEx : exceptions.any (fun ex => ex.authorizes verify a cid art path d) with
+              | true => exact List.any_eq_true.mp hEx
+              | false =>
+                exfalso
+                have hn : ∀ ex ∈ exceptions, ex.authorizes verify a cid art path d = false := by
+                  simpa [List.any_eq_false] using hEx
+                have haBlock : a ∈ blockingAncestors verify exceptions (scopeEvidenceAt d rows)
+                    cid art path d w := by
+                  apply List.mem_filter.mpr
+                  refine ⟨ha, ?_⟩
+                  simp [effectiveOn, hInactive, haSpec, List.any_eq_false]
+                  exact fun ex hex _ => hn ex hex
+                obtain ⟨t, ht, _⟩ := highestScope_nonempty (List.ne_nil_of_mem haBlock)
+                rw [hTopEmpty] at ht
+                cases ht
+            · rename_i a ha
+              have ht : a ∈ highestScope (blockingAncestors verify exceptions
+                  (scopeEvidenceAt d rows) cid art path d w) := by simp [ha]
+              have hInactive := (List.mem_filter.mp (List.mem_filter.mp ht).1).2
+              have hst : a.statusAt d = .inForce := by injection h
+              simp [effectiveOn, hst] at hInactive
+            · cases h
+        · rename_i hn
+          have hst : w.statusAt d = .inForce := by injection h
+          simp [effectiveOn, hst] at hn
+    · cases h
+    · cases h
+
+/-- Every covering scope has current active evidence or an independently certified
+exception against a recorded boundary of that scope on the query day. -/
 theorem resolveProvisionWith_inForce_ancestors_authorized
     {verify : BoundaryException → Bool} {exceptions : List BoundaryException}
     {rows : List ProvisionWindow} {cid : String} {art : ArticleId}
     {path : StructuralPath} {d : Day} {basis : ValidityBasis}
     (h : resolveProvisionWith verify exceptions rows cid art path d = .determined .inForce basis) :
     ∀ anc ∈ rows, anc.scope.covers cid art path = true →
-      anc.statusAt d ≠ .inForce →
-      ∃ ex ∈ exceptions, ex.authorizes verify anc cid art path d = true := by
-  unfold resolveProvisionWith at h
-  intro anc hrow hcov hne
-  exact resolveMatchedWith_inForce_ancestors_authorized h anc (List.mem_filter.mpr ⟨hrow, hcov⟩) hne
+      ∃ a ∈ rows, a.scope = anc.scope ∧ (a.statusAt d = .inForce ∨
+        ∃ ex ∈ exceptions, ex.authorizes verify a cid art path d = true) := by
+  let matched := rows.filter (fun u => u.scope.covers cid art path)
+  change resolveMatchedWith verify exceptions matched cid art path d = _ at h
+  intro anc hrow hcov
+  have hm : anc ∈ matched := List.mem_filter.mpr ⟨hrow, hcov⟩
+  have single {ws : List ProvisionWindow} (ha : anc ∈ ws)
+      (hs : resolveSingleMatchedWith verify exceptions ws cid art path d = .determined .inForce basis) :
+      anc.statusAt d = .inForce ∨
+        ∃ ex ∈ exceptions, ex.authorizes verify anc cid art path d = true := by
+    by_cases hst : anc.statusAt d = .inForce
+    · exact Or.inl hst
+    · exact Or.inr (resolveSingleMatchedWith_inForce_ancestors_authorized hs anc ha hst)
+  unfold resolveMatchedWith at h
+  dsimp only at h
+  split at h
+  · split at h
+    · obtain ⟨a, ha, hscope⟩ := scopeEvidenceAt_covers_scope (d := d) (mem_distinctWindows.mpr hm)
+      refine ⟨a, (List.mem_filter.mp (mem_distinctWindows.mp (scopeEvidenceAt_mem ha))).1, hscope, ?_⟩
+      by_cases hst : a.statusAt d = .inForce
+      · exact Or.inl hst
+      · exact Or.inr (resolveMultipleMatchedWith_inForce_ancestors_authorized h a ha hst)
+    · exact ⟨anc, hrow, rfl, single (mem_distinctWindows.mpr hm) h⟩
+  · exact ⟨anc, hrow, rfl, single hm h⟩
 
-/-- Default cross-window containment invariant: without verified boundary exceptions,
-a provision can be determined `inForce` on day `d` ONLY if every covering ancestor
-window in `rows` is also `inForce` on day `d`. -/
+/-- Without exceptions, every covering scope has a window in force on the query day. -/
 theorem resolveProvision_inForce_all_ancestors_inForce
     {rows : List ProvisionWindow} {cid : String} {art : ArticleId}
     {path : StructuralPath} {d : Day} {basis : ValidityBasis}
     (h : resolveProvision rows cid art path d = .determined .inForce basis) :
-    ∀ anc ∈ rows, anc.scope.covers cid art path = true → anc.statusAt d = .inForce := by
+    ∀ anc ∈ rows, anc.scope.covers cid art path = true →
+      ∃ a ∈ rows, a.scope = anc.scope ∧ a.statusAt d = .inForce := by
   intro anc hrow hcov
-  by_cases hst : anc.statusAt d = .inForce
-  · exact hst
-  · exfalso
-    obtain ⟨ex, hmem, _⟩ :=
-      resolveProvisionWith_inForce_ancestors_authorized h anc hrow hcov hst
-    cases hmem
+  obtain ⟨a, ha, hscope, hst | ⟨ex, hmem, _⟩⟩ :=
+    resolveProvisionWith_inForce_ancestors_authorized h anc hrow hcov
+  · exact ⟨a, ha, hscope, hst⟩
+  · cases hmem
 
-private theorem resolveMatchedWith_unknown_iff_nil
+/-- A sole record at a covering scope must itself be active or have a certified exception. -/
+theorem resolveProvisionWith_inForce_unique_ancestor_authorized
+    {verify : BoundaryException → Bool} {exceptions : List BoundaryException}
+    {rows : List ProvisionWindow} {cid : String} {art : ArticleId}
+    {path : StructuralPath} {d : Day} {basis : ValidityBasis} {anc : ProvisionWindow}
+    (h : resolveProvisionWith verify exceptions rows cid art path d = .determined .inForce basis)
+    (hmem : anc ∈ rows) (hcov : anc.scope.covers cid art path = true)
+    (hunique : ∀ a ∈ rows, a.scope = anc.scope → a = anc)
+    (hinactive : anc.statusAt d ≠ .inForce) :
+    ∃ ex ∈ exceptions, ex.authorizes verify anc cid art path d = true := by
+  obtain ⟨a, ha, hscope, hst⟩ := resolveProvisionWith_inForce_ancestors_authorized h anc hmem hcov
+  rw [hunique a ha hscope] at hst
+  exact hst.resolve_left hinactive
+
+private theorem resolveSingleMatchedWith_unknown_iff_nil
     {verify : BoundaryException → Bool} {exceptions : List BoundaryException}
     {matched : List ProvisionWindow} {cid : String} {art : ArticleId}
     {path : StructuralPath} {d : Day} :
-    resolveMatchedWith verify exceptions matched cid art path d = .unknown .missingValidityData ↔
+    resolveSingleMatchedWith verify exceptions matched cid art path d = .unknown .missingValidityData ↔
       matched = [] := by
-  unfold resolveMatchedWith
+  unfold resolveSingleMatchedWith
   cases matched with
   | nil => simp
   | cons w ws =>
@@ -878,6 +1275,39 @@ private theorem resolveMatchedWith_unknown_iff_nil
               · cases h
             · cases h
     · intro h; cases h
+
+private theorem resolveMatchedWith_unknown_iff_nil
+    {verify : BoundaryException → Bool} {exceptions : List BoundaryException}
+    {matched : List ProvisionWindow} {cid : String} {art : ArticleId}
+    {path : StructuralPath} {d : Day} :
+    resolveMatchedWith verify exceptions matched cid art path d = .unknown .missingValidityData ↔
+      matched = [] := by
+  unfold resolveMatchedWith
+  dsimp only
+  split
+  · rename_i hmultiple
+    have hne : matched ≠ [] := by rintro rfl; simp [hasScopeConflict] at hmultiple
+    split
+    · suffices resolveMultipleMatchedWith verify exceptions (distinctWindows matched) cid art path d ≠
+          .unknown .missingValidityData by simp [this, hne]
+      unfold resolveMultipleMatchedWith
+      dsimp only
+      split <;> try (intro h; cases h)
+      split <;> try (intro h; cases h)
+      split <;> try (intro h; cases h)
+      split <;> try (intro h; cases h)
+      split <;> try (intro h; cases h)
+      split <;> intro h <;> cases h
+    · rw [resolveSingleMatchedWith_unknown_iff_nil]
+      constructor
+      · intro h
+        apply List.eq_nil_iff_forall_not_mem.mpr
+        intro w hw
+        have hm := mem_distinctWindows.mpr hw
+        rw [h] at hm
+        cases hm
+      · intro h; simp [h, distinctWindows]
+  · exact resolveSingleMatchedWith_unknown_iff_nil
 
 theorem resolveProvision_unknown_iff_no_match
     {rows : List ProvisionWindow} {cid : String} {art : ArticleId}
@@ -914,7 +1344,7 @@ theorem resolveProvision_sibling_isolation
   intro cw
   have hcm : cw.scope.covers cid art path = true := by simp [cw, ValidityScope.covers]
   have hce : cw.scope.isExact cid art path = false := by simp [cw, ValidityScope.isExact]
-  unfold resolveProvision resolveProvisionWith resolveMatchedWith
+  unfold resolveProvision resolveProvisionWith resolveMatchedWith resolveSingleMatchedWith
   simp [hcm, hno, hvalid, hasScopeConflict, hasBoundaryConflict, pairBoundaryConflictWith,
     maxSpecificity, basisFor, hce, cw]
 
@@ -970,7 +1400,7 @@ theorem resolveProvision_direct_overrides_corpus
   have hnoBound : hasBoundaryConflict (fun _ => false) [] cid art path [cw, ow] = false := by
     simp only [hasBoundaryConflict, List.any_cons, List.any_nil,
       hnoPairSelfC, hnoPair, hnoPairRev, hnoPairSelfO, Bool.or_false]
-  unfold resolveProvision resolveProvisionWith resolveMatchedWith
+  unfold resolveProvision resolveProvisionWith resolveMatchedWith resolveSingleMatchedWith
   simp only [List.filter, hcm, hom, List.isEmpty, Bool.false_eq_true, ↓reduceIte,
     List.all_cons, List.all_nil, hcValid, hoValid, Bool.and_true, Bool.not_true,
     hasScopeConflict, List.any, Bool.or_self, hnoBound,
@@ -1002,8 +1432,11 @@ theorem resolveProvision_conflict_of_late_child_end
   have hcm : cw.scope.covers cid art path = true := by simp [cw, ValidityScope.covers]
   have hom : ow.scope.covers cid art path = true := by
     simp [ow, ValidityScope.covers, pathPrefix_refl]
-  unfold resolveProvision resolveProvisionWith resolveMatchedWith
-  simp only [List.filter, hcm, hom, List.isEmpty, Bool.false_eq_true, ↓reduceIte]
+  have hsc : hasScopeConflict [cw, ow] = false := by simp [hasScopeConflict, cw, ow]
+  unfold resolveProvision resolveProvisionWith
+  simp only [List.filter, hcm, hom, resolveMatchedWith, hsc, Bool.false_eq_true, ↓reduceIte]
+  unfold resolveSingleMatchedWith
+  simp only [List.isEmpty, Bool.false_eq_true, ↓reduceIte]
   cases hv : ([cw, ow].all ProvisionWindow.validInterval) with
   | false => simp
   | true =>
@@ -1038,8 +1471,11 @@ theorem resolveProvision_conflict_of_early_child_start
   have hcm : cw.scope.covers cid art path = true := by simp [cw, ValidityScope.covers]
   have hom : ow.scope.covers cid art path = true := by
     simp [ow, ValidityScope.covers, pathPrefix_refl]
-  unfold resolveProvision resolveProvisionWith resolveMatchedWith
-  simp only [List.filter, hcm, hom, List.isEmpty, Bool.false_eq_true, ↓reduceIte]
+  have hsc : hasScopeConflict [cw, ow] = false := by simp [hasScopeConflict, cw, ow]
+  unfold resolveProvision resolveProvisionWith
+  simp only [List.filter, hcm, hom, resolveMatchedWith, hsc, Bool.false_eq_true, ↓reduceIte]
+  unfold resolveSingleMatchedWith
+  simp only [List.isEmpty, Bool.false_eq_true, ↓reduceIte]
   cases hv : ([cw, ow].all ProvisionWindow.validInterval) with
   | false => simp
   | true =>
@@ -1093,7 +1529,7 @@ theorem resolveProvision_inherits_corpus_end
     ProvisionWindow.statusAt_ended cw d cStop cReason hcStart rfl hcStop
   have hnoEarly : ¬ oBegins < cBegins := Nat.not_lt.mpr hOrder
   have hnoLate : ¬ cStop ≤ oBegins := Nat.not_le.mpr hBeforeStop
-  unfold resolveProvision resolveProvisionWith resolveMatchedWith
+  unfold resolveProvision resolveProvisionWith resolveMatchedWith resolveSingleMatchedWith
   simp [List.filter, hcm, hom, ProvisionWindow.validInterval, hcLtStop,
     hasScopeConflict, hasBoundaryConflict, pairBoundaryConflictWith,
     finiteRetainedProtrusion, hnoEarly, hnoLate, maxSpecificity,
@@ -1261,7 +1697,7 @@ theorem resolveProvisionWith_authorized_child_inForce
     cases hend : anc.isEndedAt d with
     | false => simp
     | true => simp [hSpec, hEndedAuth hend]
-  unfold resolveProvisionWith resolveMatchedWith
+  unfold resolveProvisionWith resolveMatchedWith resolveSingleMatchedWith
   simp only [List.filter, hAncCov, hChildCov, List.isEmpty, Bool.false_eq_true, ↓reduceIte,
     List.all_cons, List.all_nil, hAncValid, hChildValid, Bool.and_true, Bool.not_true,
     hasScopeConflict, List.any, Bool.or_self, hNoBound, hMax, hSpecNe, beq_self_eq_true,

@@ -98,7 +98,17 @@ theorem resolveAt_determined_sound
     basis.isDirect = basis.window.scope.isExact p.corpusId p.article p.path :=
   TextPosition.resolveValidity_determined_sound h
 
-/-- Cross-window invariant for `resolveAtWith`: whenever a query determines `inForce`,
+private theorem generatedWindow_unique {a b : DatedReference.ProvisionWindow}
+    (ha : a ∈ DatedReference.Generated.provisionWindows)
+    (hb : b ∈ DatedReference.Generated.provisionWindows) (hs : a.scope = b.scope) : a = b := by
+  have checked : DatedReference.Generated.provisionWindows.all (fun a =>
+      DatedReference.Generated.provisionWindows.all (fun b => a.scope != b.scope || a == b)) = true :=
+    by decide
+  have hab := (List.all_eq_true.mp ((List.all_eq_true.mp checked) a ha)) b hb
+  simpa [hs] using hab
+
+/-- Cross-window invariant for `resolveAtWith` on this checkout's registered windows:
+whenever a query determines `inForce`,
 every covering ancestor window that is not itself `inForce` on day `d` must have a
 verified `BoundaryException` authorizing that position and day. -/
 theorem resolveAtWith_inForce_ancestors_authorized
@@ -109,8 +119,11 @@ theorem resolveAtWith_inForce_ancestors_authorized
     ∀ anc ∈ DatedReference.Generated.provisionWindows,
       anc.scope.covers p.corpusId p.article p.path = true →
       anc.statusAt d ≠ .inForce →
-      ∃ ex ∈ exceptions, ex.authorizes verify anc p.corpusId p.article p.path d = true :=
-  TextPosition.resolveValidityWith_inForce_ancestors_authorized h
+      ∃ ex ∈ exceptions, ex.authorizes verify anc p.corpusId p.article p.path d = true := by
+  intro anc ha hcov hne
+  obtain ⟨a, hb, hs, hst⟩ := TextPosition.resolveValidityWith_inForce_ancestors_authorized h anc ha hcov
+  rw [generatedWindow_unique hb ha hs] at hst
+  exact hst.resolve_left hne
 
 /-- Cross-window containment invariant for default `resolveAt`: without verified boundary
 exceptions, `resolveAt` returns `inForce` only if every covering ancestor window is also `inForce`. -/
@@ -119,8 +132,10 @@ theorem resolveAt_inForce_all_ancestors_inForce
     (h : resolveAt p d = .determined .inForce basis) :
     ∀ anc ∈ DatedReference.Generated.provisionWindows,
       anc.scope.covers p.corpusId p.article p.path = true →
-      anc.statusAt d = .inForce :=
-  TextPosition.resolveValidity_inForce_all_ancestors_inForce h
+      anc.statusAt d = .inForce := by
+  intro anc ha hcov
+  obtain ⟨a, hb, hs, hst⟩ := TextPosition.resolveValidity_inForce_all_ancestors_inForce h anc ha hcov
+  simpa only [generatedWindow_unique hb ha hs] using hst
 
 /-- Article 17-1 is an article in its own right; Article 17 paragraph 1 has a
 different article identifier and a one-step paragraph path. -/
@@ -235,7 +250,90 @@ theorem provision_validity_cases :
     DatedReference.resolveProvision rows "unknown_law" ⟨1, 0⟩ [] 20240701 =
       .unknown .missingValidityData ∧
     DatedReference.resolveProvision [corpus, corpus] "demo_law" ⟨1, 0⟩ [] 20240701 =
-      .conflict := by decide
+      .determined .inForce (.inherited corpus) := by decide
+
+/-! Synthetic windows exercise the resolver independently of corpus enrollment. -/
+open DatedReference in
+example :
+    let first : ProvisionWindow := ⟨.corpus "timeline", 20100101, some (20110101, .expired)⟩
+    let later : ProvisionWindow := ⟨first.scope, 20120101, none⟩
+    let adjacent : ProvisionWindow := ⟨first.scope, 20110101, none⟩
+    let query := fun rows day => resolveProvision rows "timeline" ⟨1, 0⟩ [] day
+    query [first, later] 20091231 = .unknown .unrecordedValidityPeriod ∧
+    query [first, later] 20100101 = .determined .inForce (.inherited first) ∧
+    query [first, later] 20100601 = .determined .inForce (.inherited first) ∧
+    query [first, later] 20110101 = .determined .expired (.inherited first) ∧
+    query [later, first] 20110601 = .determined .expired (.inherited first) ∧
+    query [first, later] 20120101 = .determined .inForce (.inherited later) ∧
+    query [later, first] 20130101 = .determined .inForce (.inherited later) ∧
+    query [first, adjacent] 20110101 = .determined .inForce (.inherited adjacent) := by decide
+
+open DatedReference in
+example :
+    let first : ProvisionWindow := ⟨.corpus "overlap", 20200101, some (20220101, .expired)⟩
+    let overlap : ProvisionWindow := ⟨first.scope, 20210101, some (20230101, .repealed)⟩
+    let sameStop : ProvisionWindow := ⟨first.scope, 20200101, some (20220101, .superseded)⟩
+    let restart : ProvisionWindow := ⟨first.scope, 20220101, none⟩
+    let query := fun rows day => resolveProvision rows "overlap" ⟨1, 0⟩ [] day
+    query [first, overlap] 20210101 = .determined .inForce (.inherited overlap) ∧
+    query [overlap, first] 20210101 = .determined .inForce (.inherited overlap) ∧
+    query [first, first, overlap] 20220101 = .conflict ∧
+    query [overlap, first] 20220101 = .conflict ∧
+    query [first, overlap] 20230101 = .determined .repealed (.inherited overlap) ∧
+    query [first, sameStop] 20210101 = query [sameStop, first] 20210101 ∧
+    query [first, sameStop] 20220101 = .conflict ∧
+    query [sameStop, restart, first] 20220101 = .determined .inForce (.inherited restart) := by decide
+
+open DatedReference in
+example :
+    let first : ProvisionWindow := ⟨.corpus "parent", 20200101, some (20210101, .expired)⟩
+    let later : ProvisionWindow := ⟨first.scope, 20220101, none⟩
+    let adjacent : ProvisionWindow := ⟨first.scope, 20210101, none⟩
+    let childScope : ValidityScope := .provision "parent" ⟨1, 0⟩ [1]
+    let child : ProvisionWindow := ⟨childScope, 20200601, some (20230101, .expired)⟩
+    let childLater : ProvisionWindow := ⟨childScope, 20220601, none⟩
+    let childEarly : ProvisionWindow := ⟨childScope, 20200601, some (20201201, .expired)⟩
+    let openChild : ProvisionWindow := ⟨childScope, 20200601, none⟩
+    let exception : BoundaryException :=
+      ⟨.retainedValidity, first.scope, childScope, 20210101, some 20220101, "fixture"⟩
+    let narrower : BoundaryException :=
+      ⟨.retainedValidity, first.scope, .provision "parent" ⟨1, 0⟩ [1, 1],
+        20210101, some 20220101, "fixture-item"⟩
+    let query := fun rows day => resolveProvision rows "parent" ⟨1, 0⟩ [1] day
+    query [first, child, later] 20200601 = .conflict ∧
+    query [child, later, first] 20210101 = .conflict ∧
+    query [later, first, child] 20220101 = .conflict ∧
+    query [first, child, adjacent] 20210101 = .determined .inForce (.direct child) ∧
+    query [first, later, childEarly, childLater] 20210101 = .determined .expired (.direct childEarly) ∧
+    query [childLater, childEarly, later, first] 20220601 = .determined .inForce (.direct childLater) ∧
+    query [first, later, openChild] 20210601 = .determined .expired (.inherited first) ∧
+    resolveProvisionWith (· == exception) [exception, exception] [later, child, child, first]
+      "parent" ⟨1, 0⟩ [1] 20210101 = .determined .inForce (.direct child) ∧
+    resolveProvisionWith (· == exception) [exception] [later, child, first]
+      "parent" ⟨1, 0⟩ [1] 20220101 = .determined .inForce (.direct child) ∧
+    resolveProvisionWith (fun _ => false) [exception] [later, child, first]
+      "parent" ⟨1, 0⟩ [1] 20210101 = .conflict ∧
+    resolveProvisionWith (· == narrower) [narrower] [later, child, first]
+      "parent" ⟨1, 0⟩ [1, 1] 20210101 = .conflict := by decide
+
+open DatedReference in
+example :
+    let parent : ProvisionWindow := ⟨.corpus "distant", 20100101, some (20110101, .expired)⟩
+    let distant : ProvisionWindow := ⟨parent.scope, 20130101, some (20140101, .repealed)⟩
+    let scope : ValidityScope := .provision "distant" ⟨1, 0⟩ []
+    let early : ProvisionWindow := ⟨scope, 20091201, some (20100201, .expired)⟩
+    let late : ProvisionWindow := ⟨scope, 20101201, some (20110201, .expired)⟩
+    let half : BoundaryException := ⟨.earlyCommencement, parent.scope, scope,
+      20091201, some 20091215, "first-part"⟩
+    let rest : BoundaryException := ⟨.earlyCommencement, parent.scope, scope,
+      20091215, some 20100101, "second-part"⟩
+    let verify := fun ex => ex == half || ex == rest
+    resolveProvision [parent, early, distant] "distant" ⟨1, 0⟩ [] 20100115 = .conflict ∧
+    resolveProvisionWith verify [half, half] [parent, early, distant]
+      "distant" ⟨1, 0⟩ [] 20100115 = .conflict ∧
+    resolveProvisionWith verify [rest, half, half] [distant, early, parent]
+      "distant" ⟨1, 0⟩ [] 20100115 = .determined .inForce (.direct early) ∧
+    resolveProvision [parent, distant, late] "distant" ⟨1, 0⟩ [] 20101215 = .conflict := by decide
 
 /-- Regression checks for ancestor-boundary containment and independently verified exceptions:
 1. Whole-law repeal is consistent with or without an independent end date on a child;
@@ -473,8 +571,15 @@ theorem security_section_headings_not_item_paths (item : Nat) (rest : List Nat) 
       (3 :: item :: rest) = none ∧
     TextPosition.ofPath? Generated.corpusDigest? Generated.CivilCodeSecurityInterp.sec_52
       (2 :: item :: rest) = none
-  simp [TextPosition.ofPath?, Generated.corpusDigest?, Generated.CivilCodeSecurityInterp.sec_36,
-    Generated.CivilCodeSecurityInterp.sec_45, Generated.CivilCodeSecurityInterp.sec_52, Sec.hasPath]
+  have missing (s : Sec) (a : Nat) (hm : a :: item :: rest ∉ s.childPaths) :
+      s.hasPath (a :: item :: rest) = false := by
+    cases h : s.hasPath (a :: item :: rest) with
+    | false => rfl
+    | true => exact False.elim (hm (Sec.hasPath_deep_mem h))
+  have h36 := missing Generated.CivilCodeSecurityInterp.sec_36 4 (by simp [Generated.CivilCodeSecurityInterp.sec_36])
+  have h45 := missing Generated.CivilCodeSecurityInterp.sec_45 3 (by simp [Generated.CivilCodeSecurityInterp.sec_45])
+  have h52 := missing Generated.CivilCodeSecurityInterp.sec_52 2 (by simp [Generated.CivilCodeSecurityInterp.sec_52])
+  simp [TextPosition.ofPath?, h36, h45, h52]
 
 /-- The affected paragraphs and nearby genuine items remain addressable after
 subdivision headings are removed from the item inventory. -/
@@ -507,6 +612,17 @@ theorem legislation_edition_switch :
       some "legislation_law_2015" ∧
     (pinAt "legislation_law" 20230315 ⟨65, 0⟩ []).map TextPosition.corpusId =
       some "legislation_law" := by decide
+
+-- The two genuine edition scopes stay separately addressable across the 2023 cutover.
+example :
+    let old : DatedReference.ProvisionWindow :=
+      ⟨.corpus "legislation_law_2015", 20150315, some (20230315, .superseded)⟩
+    let current : DatedReference.ProvisionWindow := ⟨.corpus "legislation_law", 20230315, none⟩
+    let query := fun corpus article day => (pinPath corpus ⟨article, 0⟩ []).map (resolveAt · day)
+    query "legislation_law_2015" 61 20230314 = some (.determined .inForce (.inherited old)) ∧
+    query "legislation_law_2015" 61 20230315 = some (.determined .superseded (.inherited old)) ∧
+    query "legislation_law" 65 20230314 = some (.determined .notYetInForce (.inherited current)) ∧
+    query "legislation_law" 65 20230315 = some (.determined .inForce (.inherited current)) := by decide
 
 theorem legislation_renumbering_and_split :
     successorsInLegislationAmendment (pinPath "legislation_law_2015" ⟨61, 0⟩ []) =

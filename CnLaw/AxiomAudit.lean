@@ -1380,6 +1380,9 @@ import CnLaw
 -- Unified structural paths and provision-level validity (Issue #136)
 #print axioms CnLaw.Sec.hasPath_nil
 #print axioms CnLaw.Sec.hasPath_paragraph
+#print axioms CnLaw.Sec.hasPath_positive
+#print axioms CnLaw.Sec.hasPath_take
+#print axioms CnLaw.Sec.hasPath_deep_mem
 #print axioms CnLaw.Loc.structuralPath_hasPath
 #print axioms CnLaw.DatedReference.pathPrefix_refl
 #print axioms CnLaw.DatedReference.pathPrefix_length_le
@@ -1397,6 +1400,7 @@ import CnLaw
 #print axioms CnLaw.DatedReference.resolveProvision_determined_sound
 #print axioms CnLaw.DatedReference.resolveProvisionWith_inForce_ancestors_authorized
 #print axioms CnLaw.DatedReference.resolveProvision_inForce_all_ancestors_inForce
+#print axioms CnLaw.DatedReference.resolveProvisionWith_inForce_unique_ancestor_authorized
 #print axioms CnLaw.DatedReference.resolveProvision_unknown_iff_no_match
 #print axioms CnLaw.DatedReference.resolveProvision_sibling_isolation
 #print axioms CnLaw.DatedReference.resolveProvision_direct_overrides_corpus
@@ -1583,6 +1587,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConsumerFraud.acceptance_examples
 #print axioms CnLaw.Generated.consumer_protection_law_numbering_ok
 #print axioms CnLaw.Generated.consumer_protection_law_increasing_ok
+#print axioms CnLaw.Generated.administrative_penalty_law_numbering_ok
+#print axioms CnLaw.Generated.administrative_penalty_law_increasing_ok
+#print axioms CnLaw.Generated.legal_aid_law_numbering_ok
+#print axioms CnLaw.Generated.legal_aid_law_increasing_ok
 #print axioms CnLaw.Generated.consumer_protection_impl_numbering_ok
 #print axioms CnLaw.Generated.consumer_protection_impl_increasing_ok
 
@@ -1810,6 +1818,11 @@ import CnLaw
 #print axioms CnLaw.Organization.verifyBoundaryExceptionAt_sound
 #print axioms CnLaw.Organization.resolveProvisionWithOrgCerts_inForce_ancestors_certified
 #print axioms CnLaw.Organization.evaluateProvisionApplicability_two_distinct_active_conflict
+#print axioms CnLaw.Organization.evaluateProvisionValidityAndApplicability_textValidity
+#print axioms CnLaw.Organization.evaluateProvisionValidityAndApplicability_caseApplicability
+#print axioms CnLaw.Organization.evaluateProvisionValidityAndApplicability_textFailures
+#print axioms CnLaw.Organization.evaluateProvisionValidityAndApplicabilityWithOrgCerts_textValidity
+#print axioms CnLaw.Organization.evaluateProvisionValidityAndApplicabilityWithOrgCerts_caseApplicability
 #print axioms CnLaw.Semantics.OrganizationAuthority.nextYmdDay_exact_bound
 #print axioms CnLaw.Semantics.OrganizationAuthority.orgTypeOfDepartment_agrees_with_legislation_art91
 #print axioms CnLaw.Semantics.OrganizationAuthority.matterKeyOfReserved_injective
@@ -1822,8 +1835,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.OrganizationAuthority.substantive_entrustment_and_art12_adapter_regression
 #print axioms CnLaw.Semantics.OrganizationAuthority.externalAmendment_predecessor_iff_successor
 #print axioms CnLaw.Semantics.OrganizationAuthority.ftz_2021_empirical_accounting_two_editions_and_isolation
+#print axioms CnLaw.Semantics.OrganizationAuthority.ftz_2021_joint_provision_evaluation
 #print axioms CnLaw.Semantics.OrganizationAuthority.hypothetical_code_and_post_expiry_branches_regression
 #print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_org_bridge_regression
+#print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_joint_evaluation
 
 -- Enterprise annuity vesting and account treatment under Articles 19–22.
 #print axioms CnLaw.Generated.enterprise_annuity_measures_numbering_ok
@@ -1944,3 +1959,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_early_cert_apply_during_cooling_rejected
 #print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_late_cert_apply_after_60_rejected
 #print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_windows_strictly_disjoint
+
+
+-- Interpretive authority layer (有权/无权解释判定).
+#print axioms CnLaw.InterpretiveAuthority.local_court_never_authorized
+#print axioms CnLaw.InterpretiveAuthority.draft_carrier_not_authorized
+#print axioms CnLaw.InterpretiveAuthority.wrong_document_number_not_authorized
+#print axioms CnLaw.InterpretiveAuthority.pending_filing_is_not_incompetent
+#print axioms CnLaw.InterpretiveAuthority.pending_filing_keeps_binding_effect
+#print axioms CnLaw.InterpretiveAuthority.guidingPoint_not_forceOfLaw
+#print axioms CnLaw.InterpretiveAuthority.unauthorized_has_no_binding
+#print axioms CnLaw.InterpretiveAuthority.eligible_requires_basis_binding

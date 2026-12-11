@@ -71,7 +71,7 @@ class OfficialCorpusTests(unittest.TestCase):
 
     def test_all_registered_official_sources_pass_offline(self):
         manifest = json.loads((ROOT / "corpus/manifest.json").read_text(encoding="utf-8"))
-        expected = sum(spec.official_source is not None for spec in SPECS)
+        expected = sum(spec.official_source is not None or spec.pinned_source is not None for spec in SPECS)
         self.assertGreater(expected, 0)
         self.assertEqual(verify_official_corpus(ROOT, manifest), expected)
 
