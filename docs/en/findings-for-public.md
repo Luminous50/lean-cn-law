@@ -601,11 +601,25 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 - **2-Year (730-Day) Recovery Cliff & Reimbursement-Recourse Equality**: Contrasts immediate acquisition for entrusted movables against lost property where an owner who learns of the transferee on day 100 can recover on day 830 (reimbursing 50,000 RMB with an equal 50,000 RMB recourse claim if bought at auction/licensed dealer, or 0 RMB via private sale) but loses recovery on day 831 ([`art311_art312_cliff_and_reimbursement_concrete`](../../CnLaw/Semantics/LostPropertyAcquisition.lean), [`art312_reimbursement_equals_recourse`](../../CnLaw/Semantics/LostPropertyAcquisition.lean)).
 - **Embezzlement Forfeiture & 1-Year (365-Day) Escheat Cliff**: Proves that finder embezzlement zeroes both custody expenses and promised rewards ([`art317_embezzlement_forfeits_all_claims`](../../CnLaw/Semantics/LostPropertyAcquisition.lean)), and that unclaimed lost property escheats to the State on day 366 (never on day 365 or when `noticePublishedDay = none`) ([`art318_one_year_escheat_cliff_concrete`](../../CnLaw/Semantics/LostPropertyAcquisition.lean)).
 
+
+---
+
+### Civil Code Property Book Verification: Forfeiture-Clause Conversion, 60-Day Lien Grace, Mortgage Limitation & Max-Amount Crystallization (Arts. 401, 413, 419, 423, 428, 453, 455)
+
+`CnLaw/Semantics/SecurityLiquidationAndLimits.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) of forfeiture-clause liquidation conversion and double conservation, the 60-day lien grace period with its perishable exception, mortgage main-claim limitation protection, and 2-year maximum-amount mortgage crystallization.
+
+- **Forfeiture-Clause Invariance & Double Conservation**: Proves that pre-maturity forfeiture clauses (Arts. 401, 428) neither transfer direct title nor extinguish statutory priority, and universally preserve both `payout + surplus = proceeds` and `payout + deficiency = debt` (e.g., 600,000 RMB debt on 1,000,000 RMB collateral returns 400,000 RMB surplus to the owner, [`art401_art428_forfeiture_clause_invariance`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean), [`art413_art455_liquidation_double_conservation`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)).
+- **60-Day Lien Grace, Art. 419 Limitation & Art. 423 2-Year Crystallization Cliffs**: Verifies day-59 vs. day-60 lien realization and day-0 perishable waiver ([`art453_lien_60day_and_perishable_cliff_concrete`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)), Art. 419 limitation expiry ([`art419_mortgage_limitation_protection`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)), and Art. 423 day-729 vs. day-730 crystallization with immediate statutory-event override ([`art423_max_mortgage_2year_cliff_concrete`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.
 
 <!-- phase:v0.3 -->
+
+## Accumulating sick leave for illness or non-work injury
+
+Verification of the existing rule. With 8 years of total service and 2 years with the current employer, the quota is 3 months and the observation window is 6 months. Confirmed spells of 1 and 2 months within that window exhaust the quota. Returning to work in between does not reset the total. [Provisions, proofs and scope](legal-mapping.md#medical-leave-quotas-and-accumulation-for-illness-or-non-work-injury)
 
 ### A two-period VAT general method check
 
@@ -762,7 +776,3 @@ In the hypothetical 75-day delay, the same 27 March declaration has opposite out
 ## Labor Dispatch 10% Cap
 
 This verifies the existing rule. With 90 direct hires and 10 dispatched workers, the ratio is exactly 10%. Adding one dispatched worker raises it to 11/101, above the cap. Nominally outsourced staff found to be dispatched count in both numerator and denominator. Genuine outsourcing is excluded, and statutory ratio exemptions are treated separately. [Provisions, proofs and scope](legal-mapping.md#labor-dispatch-10-cap-and-article-25-exemptions)
-
-## Accumulating sick leave for illness or non-work injury
-
-Verification of the existing rule. With 8 years of total service and 2 years with the current employer, the quota is 3 months and the observation window is 6 months. Confirmed spells of 1 and 2 months within that window exhaust the quota. Returning to work in between does not reset the total. [Provisions, proofs and scope](legal-mapping.md#medical-leave-quotas-and-accumulation-for-illness-or-non-work-injury)

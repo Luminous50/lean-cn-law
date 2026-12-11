@@ -494,4 +494,7 @@ def main : IO Unit := do
       knownTransfereeDay := some 100, recoveryClaimDay := some 830 }
   IO.println s!"    - 拍卖行购得遗失物第830日 vs 第831日追回: {repr (CnLaw.Semantics.LostPropertyAcquisition.evaluateMovableTransfer lpBase)} vs {repr (CnLaw.Semantics.LostPropertyAcquisition.evaluateMovableTransfer { lpBase with recoveryClaimDay := some 831 })}"
   IO.println s!"    - 招领公告第100日发布，第465日 vs 第466日归属: {repr (CnLaw.Semantics.LostPropertyAcquisition.evaluatePublicNoticeEscheat (some 100) 465 false)} vs {repr (CnLaw.Semantics.LostPropertyAcquisition.evaluatePublicNoticeEscheat (some 100) 466 false)}"
+  IO.println "《民法典》第401/413/419/423/428/453条流押流质清算、留置60日与最高额确定"
+  IO.println s!"    - 60万债权/100万担保物含流押条款清算: {repr (CnLaw.Semantics.SecurityLiquidationAndLimits.settleWithForfeitureRule .mortgage true 60_000_000 100_000_000)}"
+  IO.println s!"    - 留置权无约定非易腐第59日 vs 第60日变现: {CnLaw.Semantics.SecurityLiquidationAndLimits.canRealizeLien ⟨false, none, 59, true⟩} vs {CnLaw.Semantics.SecurityLiquidationAndLimits.canRealizeLien ⟨false, none, 60, true⟩}"
   IO.println "======================================================================"

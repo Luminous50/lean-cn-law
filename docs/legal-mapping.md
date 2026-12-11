@@ -528,6 +528,19 @@
 
 <!-- phase:v0.3 -->
 
+## 非因工病休的医疗期额度与累计窗口
+
+《企业职工患病或非因工负伤医疗期规定》（劳部发〔1994〕479 号，1994 年 12 月 1 日公布，1995 年 1 月 1 日起施行）全文九条以人社部规章 PDF 为准。入库时只移除页眉页脚并合并视觉换行，保留原文字词、标点与第 3 条的两项结构。 [人社部原文](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229611332535578.pdf#page=1) · [语料快照](../corpus/medical_leave_regulation.md)
+
+| 法条 | 核验规则 | Lean 声明 |
+|---|---|---|
+| 第 3 条第（一）、（二）项 | 实际工作年限与在本单位工作年限分别输入，共决定六档医疗期。用精确年数比较，不向下取整。相邻档次的“以上／以下”用到同一数值，本模型不代替适用机关选定相等点的口径。恰满总工龄 10 年、恰满本单位 5 年，以及在适用第（二）项时恰满本单位 10、15、20 年，均转人工核定。 | `art3Band`、`art3_under_ten`、`art3_over_ten`、`art3_exact_total_ten` |
+| 第 4 条 | 额度与观察窗口分别为 3／6、6／12、9／15、12／18、18／24、24／30 个月。同一窗口内多段已核定的病休时长精确相加。中途返岗的时段不计入，也不清零。累计达到额度即用满，少一个记账单位则未用满。 | `all_quota_window_pairs`、`assess_result`、`assess_return_to_work_keeps_balance`、`threshold_exact_and_one_unit_short` |
+
+劳部发〔1995〕236 号第一部分说明从首次病休的第一天起累计，病休期间包含公休、假日和法定节日。核验器接受已据适用规则核定的窗口起止、病休记录和精确时长，不把自然月换成固定天数。跨边界病休须先核定窗口内部分再传入。按先后排列且不重叠的记录才能进入累计，缺少适用范围、工龄、窗口或完整台账均不视为零病休。地区特别规则、特殊疾病延长、跨窗口重启、病假待遇及解除劳动合同均不在模型判定范围。 [劳部发〔1995〕236 号全文](https://www.lg.gov.cn/zwfw/zdfw/sb/zcfg/content/post_2837855.html) · [广州市人社局对实施通知的说明](https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_10319021.html)
+
+验收算例中，实际工作 8 年、本单位工作 2 年，适用医疗期 3 个月、观察窗口 6 个月。窗口内先病休 1 个月，返岗后再病休 2 个月，累计 3 个月恰好用满额度。这是现行一般规则的核验，不新增缺陷或修法建议。 [Lean 模型与证明](../CnLaw/Semantics/MedicalLeave.lean) · [议题 #351](https://github.com/lean-cn-law/lean-cn-law/issues/351)
+
 ### 增值税正式新表一般计税主线
 
 实现：`CnLaw.Semantics.VatGeneralMainline`。依据[国家税务总局公告 2026 年第 24 号及附件 1、2](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)，限已核定的一般项目、一般计税、0B10 整栏为零的切片；附列资料（一）仅校验完整的 6%、9%、13% 普通内销无差额扣除、整分行。
@@ -1067,16 +1080,17 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 318 条：招领公告 365 日 vs 366 日归国家断崖、未公告 `none` 分支与 1 年内全称保护 | `evaluatePublicNoticeEscheat` | `art318_one_year_escheat_cliff_concrete`, `art318_no_notice_never_escheats`, `art318_within_365_days_never_escheats` |
 
 **建模边界：**“合理的价格”与交易习惯重大过失认定、平年 730/365 日与闰年自然日历差异、动产原有担保物权消灭例外（第 313 条）及漂流物/埋藏物特别规则（第 319 条）不在本模块内。
+---
 
-## 非因工病休的医疗期额度与累计窗口
+## 《民法典》流押流质清算、留置宽限期与最高额抵押确定（`CnLaw/Semantics/SecurityLiquidationAndLimits.lean`）
 
-《企业职工患病或非因工负伤医疗期规定》（劳部发〔1994〕479 号，1994 年 12 月 1 日公布，1995 年 1 月 1 日起施行）全文九条以人社部规章 PDF 为准。入库时只移除页眉页脚并合并视觉换行，保留原文字词、标点与第 3 条的两项结构。 [人社部原文](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229611332535578.pdf#page=1) · [语料快照](../corpus/medical_leave_regulation.md)
+语料依据：`corpus/civil_code_property.md`（第 401、413、419、423、428、453、455 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
-| 法条 | 核验规则 | Lean 声明 |
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
 |---|---|---|
-| 第 3 条第（一）、（二）项 | 实际工作年限与在本单位工作年限分别输入，共决定六档医疗期。用精确年数比较，不向下取整。相邻档次的“以上／以下”用到同一数值，本模型不代替适用机关选定相等点的口径。恰满总工龄 10 年、恰满本单位 5 年，以及在适用第（二）项时恰满本单位 10、15、20 年，均转人工核定。 | `art3Band`、`art3_under_ten`、`art3_over_ten`、`art3_exact_total_ten` |
-| 第 4 条 | 额度与观察窗口分别为 3／6、6／12、9／15、12／18、18／24、24／30 个月。同一窗口内多段已核定的病休时长精确相加。中途返岗的时段不计入，也不清零。累计达到额度即用满，少一个记账单位则未用满。 | `all_quota_window_pairs`、`assess_result`、`assess_return_to_work_keeps_balance`、`threshold_exact_and_one_unit_short` |
+| 第 401、413、428、455 条：流押/流质条款零影响不变性、多退少补双守恒与具体清算算例 | `settleWithForfeitureRule` | `art401_art428_forfeiture_clause_invariance`, `art413_art455_liquidation_double_conservation`, `art401_art413_liquidation_concrete` |
+| 第 453 条：留置权 60 日宽限期断崖、未满 60 日全称禁变现与鲜活易腐豁免 | `requiredLienGraceDays`, `canRealizeLien` | `art453_lien_60day_and_perishable_cliff_concrete`, `art453_non_perishable_none_blocked_before_60`, `art453_perishable_waives_grace` |
+| 第 419 条：抵押权主债权诉讼时效边界与未行使 `none` 分支 | `isMortgageProtectedByCourt` | `art419_mortgage_limitation_protection` |
+| 第 423 条：最高额抵押满 2 年（730 日）确定断崖、双 `none` 未确定分支与法定事由即时确定 | `isMaxMortgageCrystallized` | `art423_max_mortgage_2year_cliff_concrete`, `art423_none_period_none_request_uncrystallized`, `art423_statutory_event_immediately_crystallizes` |
 
-劳部发〔1995〕236 号第一部分说明从首次病休的第一天起累计，病休期间包含公休、假日和法定节日。核验器接受已据适用规则核定的窗口起止、病休记录和精确时长，不把自然月换成固定天数。跨边界病休须先核定窗口内部分再传入。按先后排列且不重叠的记录才能进入累计，缺少适用范围、工龄、窗口或完整台账均不视为零病休。地区特别规则、特殊疾病延长、跨窗口重启、病假待遇及解除劳动合同均不在模型判定范围。 [劳部发〔1995〕236 号全文](https://www.lg.gov.cn/zwfw/zdfw/sb/zcfg/content/post_2837855.html) · [广州市人社局对实施通知的说明](https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_10319021.html)
-
-验收算例中，实际工作 8 年、本单位工作 2 年，适用医疗期 3 个月、观察窗口 6 个月。窗口内先病休 1 个月，返岗后再病休 2 个月，累计 3 个月恰好用满额度。这是现行一般规则的核验，不新增缺陷或修法建议。 [Lean 模型与证明](../CnLaw/Semantics/MedicalLeave.lean) · [议题 #351](https://github.com/lean-cn-law/lean-cn-law/issues/351)
+**建模边界：**履行期届满后以物抵债协议、主债权诉讼时效中止中断、2 年平年 730 日与闰年差异以及拍卖变卖程序费用由外部审查。

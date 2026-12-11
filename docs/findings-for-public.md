@@ -605,11 +605,25 @@
 - **遗失物二年（730 日）回复断崖与有偿回复守恒**：以 5 万元动产为例，若为委托物则善意受让人即时取得所有权；若为遗失物，权利人第 100 日知情后于第 830 日（恰满 730 日）追回仍可取回原物——若受让人经拍卖行或持证经营者购得，权利人须支付 5 万元并享有对无权处分人的等额 5 万元追偿权，私下渠道购得则支付 0 元；晚 1 天至第 831 日追回则超期由受让人确定取得（[`art311_art312_cliff_and_reimbursement_concrete`](../CnLaw/Semantics/LostPropertyAcquisition.lean)、[`art312_reimbursement_equals_recourse`](../CnLaw/Semantics/LostPropertyAcquisition.lean)）。
 - **拾得人侵占失权与一年（365 日）归国家断崖**：证明拾得人侵占遗失物时保管费与悬赏报酬请求权全部归零（[`art317_embezzlement_forfeits_all_claims`](../CnLaw/Semantics/LostPropertyAcquisition.lean)）；招领公告发布后第 365 日仍可认领、第 366 日无人认领即归国家所有，未发布公告（`none`）恒不归国家（[`art318_one_year_escheat_cliff_concrete`](../CnLaw/Semantics/LostPropertyAcquisition.lean)）。
 
+
+---
+
+### 《民法典》物权编增补核验：流押/流质清算转化、留置权 60 日宽限期与最高额抵押确定（第 401、413、419、423、428、453、455 条）
+
+本专题在 `CnLaw/Semantics/SecurityLiquidationAndLimits.lean` 中对担保物权实现阶段的流押/流质条款转化与多退少补双守恒、留置权 60 日宽限期及鲜活易腐例外、抵押权主债权诉讼时效边界以及最高额抵押 2 年确定规则进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录）。
+
+- **流押/流质条款零影响不变性与清算双守恒**：全称证明履行期届满前订立流押（第 401 条）或流质（第 428 条）条款既不能直接取得所有权、亦不消灭优先受偿权，且严格满足“受偿额 + 退还余额 = 变价款”与“受偿额 + 债务人补足额 = 债权额”双守恒（如 60 万元债权对应 100 万元担保物，债权人仅得 60 万元、须退还 40 万元，[`art401_art428_forfeiture_clause_invariance`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)、[`art413_art455_liquidation_double_conservation`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)）。
+- **留置权 60 日宽限期、抵押权时效与最高额抵押 2 年确定断崖**：验证非易腐动产无约定时第 59 日禁变现、第 60 日可变现而鲜活易腐动产豁免宽限期（[`art453_lien_60day_and_perishable_cliff_concrete`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)）；抵押权逾主债权时效不予保护（[`art419_mortgage_limitation_protection`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)）；最高额抵押无约定期限时第 729 日请求不确定、第 730 日（满 2 年）请求确定，发生查封/破产等法定事由则即时确定（[`art423_max_mortgage_2year_cliff_concrete`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
 
 <!-- phase:v0.3 -->
+
+## 非因工病休的医疗期累计
+
+现行规则核验。实际工作 8 年、本单位工作 2 年，医疗期额度 3 个月，观察窗口 6 个月。窗口内两次经核定的病休 1 个月和 2 个月相加恰好用满，中途返岗不清零。 [法条、证明与适用范围](legal-mapping.md#非因工病休的医疗期额度与累计窗口)
 
 ### 增值税两期一般计税校验
 
@@ -766,7 +780,3 @@
 ## 劳务派遣 10% 上限
 
 现行规则核验。90 名直签加 10 名派遣恰为 10%，再增 1 名派遣即为 11/101，超过上限。已查明实为派遣的名义外包同时计入分子和分母。真正外包不计入，法定比例豁免另列。 [法条、证明与适用范围](legal-mapping.md#劳务派遣-10-上限与第-25-条豁免)
-
-## 非因工病休的医疗期累计
-
-现行规则核验。实际工作 8 年、本单位工作 2 年，医疗期额度 3 个月，观察窗口 6 个月。窗口内两次经核定的病休 1 个月和 2 个月相加恰好用满，中途返岗不清零。 [法条、证明与适用范围](legal-mapping.md#非因工病休的医疗期额度与累计窗口)

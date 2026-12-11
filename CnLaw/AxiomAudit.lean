@@ -372,6 +372,33 @@ import CnLaw
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.no_clawback
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.two_employer_examples
 
+-- 《企业职工患病或非因工负伤医疗期规定》第 3、4 条
+#print axioms CnLaw.Semantics.MedicalLeave.quota_lt_window
+#print axioms CnLaw.Semantics.MedicalLeave.all_quota_window_pairs
+#print axioms CnLaw.Semantics.MedicalLeave.art3_rejects_bad_service
+#print axioms CnLaw.Semantics.MedicalLeave.art3_under_ten
+#print axioms CnLaw.Semantics.MedicalLeave.art3_over_ten
+#print axioms CnLaw.Semantics.MedicalLeave.art3_exact_total_ten
+#print axioms CnLaw.Semantics.MedicalLeave.art3_exact_employer_five
+#print axioms CnLaw.Semantics.MedicalLeave.art3_other_employer_endpoints
+#print axioms CnLaw.Semantics.MedicalLeave.used_append
+#print axioms CnLaw.Semantics.MedicalLeave.return_to_work_keeps_credit
+#print axioms CnLaw.Semantics.MedicalLeave.ledger_rejects_outside_or_overlap
+#print axioms CnLaw.Semantics.MedicalLeave.ledger_rejects_empty_span
+#print axioms CnLaw.Semantics.MedicalLeave.ledger_rejects_zero_sick_credit
+#print axioms CnLaw.Semantics.MedicalLeave.ledger_accepts_last_span_at_end
+#print axioms CnLaw.Semantics.MedicalLeave.threshold_reached_iff
+#print axioms CnLaw.Semantics.MedicalLeave.threshold_exact_and_one_unit_short
+#print axioms CnLaw.Semantics.MedicalLeave.assess_unconfirmed_scope
+#print axioms CnLaw.Semantics.MedicalLeave.assess_missing_service
+#print axioms CnLaw.Semantics.MedicalLeave.assess_missing_window
+#print axioms CnLaw.Semantics.MedicalLeave.assess_missing_ledger
+#print axioms CnLaw.Semantics.MedicalLeave.assess_result
+#print axioms CnLaw.Semantics.MedicalLeave.assess_return_to_work_keeps_balance
+#print axioms CnLaw.Semantics.MedicalLeave.assess_invalid_window_or_ledger
+#print axioms CnLaw.Semantics.MedicalLeave.assess_confirmed_no_credit
+#print axioms CnLaw.Semantics.MedicalLeave.example_eight_and_two
+
 -- Gradual statutory retirement schedules and flexible pension thresholds.
 #print axioms CnLaw.Generated.gradual_retirement_decision_numbering_ok
 #print axioms CnLaw.Generated.gradual_retirement_decision_increasing_ok
@@ -1853,29 +1880,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.LostPropertyAcquisition.art318_no_notice_never_escheats
 #print axioms CnLaw.Semantics.LostPropertyAcquisition.art318_within_365_days_never_escheats
 
--- 《企业职工患病或非因工负伤医疗期规定》第 3、4 条
-#print axioms CnLaw.Semantics.MedicalLeave.quota_lt_window
-#print axioms CnLaw.Semantics.MedicalLeave.all_quota_window_pairs
-#print axioms CnLaw.Semantics.MedicalLeave.art3_rejects_bad_service
-#print axioms CnLaw.Semantics.MedicalLeave.art3_under_ten
-#print axioms CnLaw.Semantics.MedicalLeave.art3_over_ten
-#print axioms CnLaw.Semantics.MedicalLeave.art3_exact_total_ten
-#print axioms CnLaw.Semantics.MedicalLeave.art3_exact_employer_five
-#print axioms CnLaw.Semantics.MedicalLeave.art3_other_employer_endpoints
-#print axioms CnLaw.Semantics.MedicalLeave.used_append
-#print axioms CnLaw.Semantics.MedicalLeave.return_to_work_keeps_credit
-#print axioms CnLaw.Semantics.MedicalLeave.ledger_rejects_outside_or_overlap
-#print axioms CnLaw.Semantics.MedicalLeave.ledger_rejects_empty_span
-#print axioms CnLaw.Semantics.MedicalLeave.ledger_rejects_zero_sick_credit
-#print axioms CnLaw.Semantics.MedicalLeave.ledger_accepts_last_span_at_end
-#print axioms CnLaw.Semantics.MedicalLeave.threshold_reached_iff
-#print axioms CnLaw.Semantics.MedicalLeave.threshold_exact_and_one_unit_short
-#print axioms CnLaw.Semantics.MedicalLeave.assess_unconfirmed_scope
-#print axioms CnLaw.Semantics.MedicalLeave.assess_missing_service
-#print axioms CnLaw.Semantics.MedicalLeave.assess_missing_window
-#print axioms CnLaw.Semantics.MedicalLeave.assess_missing_ledger
-#print axioms CnLaw.Semantics.MedicalLeave.assess_result
-#print axioms CnLaw.Semantics.MedicalLeave.assess_return_to_work_keeps_balance
-#print axioms CnLaw.Semantics.MedicalLeave.assess_invalid_window_or_ledger
-#print axioms CnLaw.Semantics.MedicalLeave.assess_confirmed_no_credit
-#print axioms CnLaw.Semantics.MedicalLeave.example_eight_and_two
+-- 《民法典》第 401、413、419、423、428、453、455 条流押流质清算、留置宽限期与最高额抵押确定
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art401_art428_forfeiture_clause_invariance
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art413_art455_liquidation_double_conservation
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art401_art413_liquidation_concrete
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art453_lien_60day_and_perishable_cliff_concrete
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art453_non_perishable_none_blocked_before_60
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art453_perishable_waives_grace
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art419_mortgage_limitation_protection
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art423_max_mortgage_2year_cliff_concrete
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art423_none_period_none_request_uncrystallized
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art423_statutory_event_immediately_crystallizes
