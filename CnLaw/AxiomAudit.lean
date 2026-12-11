@@ -1970,3 +1970,11 @@ import CnLaw
 #print axioms CnLaw.InterpretiveAuthority.guidingPoint_not_forceOfLaw
 #print axioms CnLaw.InterpretiveAuthority.unauthorized_has_no_binding
 #print axioms CnLaw.InterpretiveAuthority.eligible_requires_basis_binding
+
+-- National 310-statute static audit kernel proofs (Scheme A, lexifina/china-law@8cfb75c)
+#print axioms CnLaw.Generated.NationalAudit310.catalog_partition_sound
+#print axioms CnLaw.Generated.NationalAudit310.repealed_registry_dates_valid
+#print axioms CnLaw.Generated.NationalAudit310.all_repealed_citations_verified
+#print axioms CnLaw.Generated.NationalAudit310.all_dangling_out_of_range_verified
+#print axioms CnLaw.Generated.NationalAudit310.all_numbering_gaps_verified
+#print axioms CnLaw.Generated.NationalAudit310.all_punctuation_imbalances_verified

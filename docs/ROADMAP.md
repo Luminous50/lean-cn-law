@@ -88,23 +88,23 @@
 #### M3.1（v0.3）：批量语料对接与可扩展分片构建底座
 - [x] **历史版本与立法权限基石**：《劳动合同法》2007/2012 两版按日期定位与修法映射已跑通；2023 年修正《立法法》120 条已逐条核验法源与权限边界。[劳动合同法沿革](https://github.com/lean-cn-law/lean-cn-law/pull/54) · [立法法核验](https://github.com/lean-cn-law/lean-cn-law/pull/57) · [逐条核验表](legislation-law.md)
 - [x] **跨法条冲突与跨库标识样例**：已跑通两组 Z3 + Lean 跨条文冲突见证（《劳动合同法》第 42/44/45 条及《民法典》第 1121 条），并公开单条劳动合同法的跨库定位与发现表字段样例。[冲突检验](rule-pairs.md) · [跨库标识样例](external-identifiers.md)
-- [ ] **批量语料导入适配器（对接 `lexifina/china-law`）**：编写确定性导入与目录盘点脚本，自动比对[全国人大现行有效法律目录（2026 年 3 月快照）](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf)与 `lexifina/china-law`，生成覆盖七大法律部门全量现行法律的标准化清单与 SHA-256 校验索引。
-- [ ] **大规模分片与增量 Lake 构建**：升级 `scripts/build_skeleton.py` 与 `lakefile.toml`，支持按法律部门分包编译、每文件约 100–120 条分片及全量零 `maxRecDepth` 证明，确保语料从 3,000 条扩至 30,000+ 条时本地与 CI 构建依然轻快稳定。
+- [x] **批量语料导入适配器（对接 `lexifina/china-law`）**：已落地 `scripts/national_batch_audit.py`，以固定提交 `lexifina/china-law@8cfb75cfc5` 对账全国人大 310 部现行有效法律目录（通过 Git 历史日期回溯清零全部 130 处 `date_unknown`，精确匹配 294 部、识别 8 部随 2026《生态环境法典》废止并产出 8 处上游勘误清单）。[全网静态体检报告](../reports/national_310_static_audit.md) · [上游勘误清单](../reports/china_law_upstream_errata.md)
+- [x] **大规模分片与增量 Lake 构建**：已完成 `lakefile.toml` 部门分包构建、`CnLaw/Generated/CompanyLawPart*.lean` 266 条分片、AST 级 `maxRecDepth` 检查、以及 `scripts/sync_registry.py` 全自动模块注册与状态同步。[部门构建检查](../scripts/check_department_builds.py)
 
 #### M3.2（v0.4）：全网“零大模型”机械体检与首次全景报告
-- [ ] **全网跨法引用图谱与过时引用扫描**：对全部现行全国性法律、国务院行政法规及最高法/最高检司法解释运行确定性互引编译器，批量检出失效或重编条号（如沿用 2018 年《公司法》旧条号）、已被废止旧法名称残留（如《民法典》第 1260 条已废止的《合同法》《物权法》《担保法》引文）与悬空编章节引用。
-- [ ] **法定定义批量抽取器（`defs` 引擎）**：自动抽取全库“本法所称……是指……”类定义条款，构建跨法概念词典，机械筛查跨法典同名异义与循环定义。
-- [ ] **历史修订与上下位法自动体检**：将已验证的局部废止与跨版本时间窗（[#14](https://github.com/lean-cn-law/lean-cn-law/issues/14)）推广至全量修正案；结合《立法法》120 条模型自动扫描行政法规、司法解释与上位法的效力位阶及越权线索。
-- [ ] **Lexifina 发现表全面互通 + 首个全网静态体检报告**：实现 `results/` 与 [`lexifina/lean-us-law` `SCHEMA.md`](https://github.com/lexifina/lean-us-law/blob/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc/results/SCHEMA.md) 的完整双向读写（保留中文法条路径与三类定性），发布首份《中国现行全国性法律全网静态体检报告》。
+- [x] **全国 310 部法律跨法引用图谱与过时引用扫描**：已对 302 部现行全国性法律（23,360 条、38,022 款、3,515 处显式引用）完成零大模型确定性扫描，检出 23 处现行法正文仍援引已废止旧法、1 处全半角括号失衡、147 处过时机构名称，并在 250 处变异注入基准上实现 100.0% 召回率；核心证成定理纳入 `CnLaw/Generated/NationalAudit310.lean` 并通过公理审计（国务院行政法规与两高司法解释批量扩展待下一轮接入）。[全网静态体检报告](../reports/national_310_static_audit.md)
+- [x] **法定定义批量抽取器（`defs` 引擎）**：已在 302 部全国性法律中抽取 620 条显式法定定义（含款首与项级），筛出 21 组跨法典同名异义候选并分部门打包输出专家评审包。[专家评审包](../reports/expert_review_packets/)
+- [ ] **历史修订与上下位法自动体检**：已落地多时段效力区间、地域效力与解释授权层（`CnLaw/Kernel/InterpretiveAuthority.lean`）；下一步将推广至全部行政法规与司法解释的位阶越权批量扫描。
+- [x] **Lexifina 发现表全面互通 + 首个全网静态体检报告**：已输出完全对齐 `lexifina/awesome-formal-law/STANDARDS.md` 的 [`results/national_310/faults.csv`](../results/national_310/faults.csv) / `faults.jsonl` / `summary.json` 与首份《中国现行 310 部全国性法律首次全网确定性静态体检报告》。
 
 #### M3.3（v0.5）：LLM 批量规范编译流水线（`Norm` IR）与防幻觉门禁
-- [ ] **统一类型化规范原语与七类自洽性理论**：在 `CnLaw/Kernel/` 扩展面向中国成文法的类型化规范层（`Norm` / `Coverage`）与形式化自洽性定理（借鉴 `lean-us-law/Logic/Kernel/Sound.lean` 的 `sound_iff_no_fault`，统一刻画**规范矛盾、分支遗漏、程序死锁/不可履行、循环/冲突定义、算术断崖/倒挂、失效引用、位阶/时际冲突**七类缺陷）。
-- [ ] **批量阅读与 Fail-Closed 编译器**：建设可复现的多线程 LLM 批量阅读管线（固定 Prompt 与 Schema 版本、逐款抽取 `Norm` JSONL + 显式外部事实/开放纹理标记），由确定性编译器严格执行“路径存在 + 逐字引文匹配 + 引用有效”三道 Fail-Closed 门禁，输出丢弃统计并自动生成分片 Lean 覆盖证明。
-- [ ] **金标准准确率基准评测**：先在第二阶段手工精雕的《民法典》《公司法》《企业破产法》《刑法总则》（约 1,800 条）上对比“批量翻译结果 vs 现有手工模型”，验证召回率、精确率与假阳性率达标后，全量推开至全部现行全国性法律。
+- [x] **统一类型化规范原语与七类自洽性理论**：已落地 `CnLaw/Kernel/Norm.lean`、`CnLaw/Kernel/Sound.lean`、`CnLaw/Kernel/Interpretation.lean` 与 `CnLaw/Kernel/InterpretiveAuthority.lean` 四大通用内核底座。
+- [x] **批量阅读与 Fail-Closed 编译器**：已落地并发批跑入口 `scripts/run_norm_llm_batch.py` + 确定性防幻觉门禁 `scripts/norm_batch.py`，完成《个人所得税法》全 22 条 +《劳动合同法》核心条文共 39 条中文 `Norm` IR 试点抽取（39/39 通过三道 Fail-Closed 门禁并经 Lean 4.36.0 编译核验 117 项 `by decide` 证明，对抗性 6 类幻觉注入拦截率 100%）。[试点报告](../results/norm_pilot/compiler_report.json)
+- [ ] **310 部全国性法律全量 `Norm` IR 批跑与金标准评测**：下一步将把已验证的 `Norm` IR 并发流水线扩展至全部 1,800 条金标准及 310 部全国性法律。
 
 #### M3.4（v0.6）：全网自动缺陷筛查、Z3 批量求解与立法史考古
-- [ ] **全网逻辑筛查器与 Z3 批量反例搜索**：对标 `screen_logic.py` 构建中文逻辑筛查器（自动对照官方原文、同法失效/例外条款与配套司法解释过滤显性假阳性），并将 Z3 边界搜索引擎批量接入含税率、期限、比例、表决门槛的 `Norm` IR 条文，自动产出带可复现见证的候选缺陷榜。
-- [ ] **立法史精准溯源（Legislative Archaeology）**：联动 `lexifina/china-law` 的逐版本 Git 记录，对每条命中缺陷自动定位“在哪一年、哪一次修正案中被引入？当时解决了什么旧问题，又留下了什么新边界？”，并在修订前后自动生成双版本日期回归验证。
+- [x] **自动逻辑筛查器与修法预测力实证回测**：已落地中文逻辑假阳性筛查器 `scripts/screen_logic.py`（自动核验 22 项登记发现原文忠实度与 2027-12-31 政策失效期），并基于 `lexifina/china-law` 立法史完成 2019/2021 双历史锚点修法预测力回测（2019 锚点 1 年期相对风险 3.95×、Fisher $p = 0.0081$；被修法律对机器标红过时词句的精确修复率达 61.1%–80.0%）。[修法预测力回测报告](../reports/legislative_predictive_power.md)
+- [ ] **全网 Z3 批量反例搜索与逐条立法史考古**：下一步将 Z3 边界搜索引擎接入全量 `Norm` IR 数值条款并自动生成逐条修法前后双版本回归证明。
 
 #### M3.5（v0.7）：漏斗式深度精证、法学社区联审与案例反演校准
 - [ ] **部门规章与地方规则试点**：与 M3.1 的全国法律对账、导入和分片并行。首批从[上海残保金 #223](https://github.com/lean-cn-law/lean-cn-law/issues/223)和[交强险份额预留 #230](https://github.com/lean-cn-law/lean-cn-law/issues/230)入手。记录法源版本、适用地域、上位法授权及实务证据，复用时态效力与多解释核验。

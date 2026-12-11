@@ -14,8 +14,9 @@
 | Current corpus entries (Civil Code books and supplement counted separately) / historical editions | **72 / 2 historical editions** | [Corpus manifest](../../corpus/manifest.json) |
 | Current numbered articles / paragraphs / items | **3,919 + 2 unnumbered sections / 5,969 / 1,895** | [Structural audit](../../reports/skeleton_audit.json) |
 | Resolved in-corpus article references / historical locations / external targets | **1,117 / 0 / 1** (0 numbering errors, 0 parenthesis mismatches, 0 unresolved in-corpus refs) | [Reference proofs](../../CnLaw/Generated/SkeletonProofs.lean) |
-| Lean source files / public theorems (zero `sorry` / zero custom axioms) | **207 / 1,790** | [Axiom audit](../../CnLaw/AxiomAudit.lean) |
-| Registered findings and legal assessments | **16 total (0 classifications retained, 0 under review; 4 retained legislative technical defects)** | [Current summary](../../results/summary.json) |
+| Lean source files / public theorems (zero `sorry` / zero custom axioms) | **208 / 1,796** | [Axiom audit](../../CnLaw/AxiomAudit.lean) |
+| Registered findings and legal assessments | **22 total (16 classifications retained, 6 under review; 4 retained legislative technical defects)** | [Current summary](../../results/summary.json) |
+| 310-statute national deterministic static audit | **302/310 live laws · 23,360 articles · 192 high-signal findings (24 Lean-proved)** | [National static audit](../../reports/national_310_static_audit.md) |
 <!-- status:end -->
 
 ## 2. Recent results
