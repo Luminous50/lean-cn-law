@@ -160,3 +160,4 @@ import CnLaw.Semantics.SecurityLiquidationAndLimits
 import CnLaw.Semantics.UsufructHabitationPossession
 import CnLaw.Semantics.WillFormalityRequirements
 import CnLaw.Semantics.SuretyshipContract
+import CnLaw.Semantics.DivorceCoolingOff

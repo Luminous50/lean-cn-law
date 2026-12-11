@@ -1150,3 +1150,16 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 699、701、702 条：按份/连带共同保证份额、债务人放弃抗辩后保证人仍可援引与抵销/撤销扣减 | `evaluateCoSuretyAndDefenses` | `art699_701_702_defenses_and_cosurety_concrete` |
 
 **建模边界：**6 个月按 180 日平年整日算术近似；保证合同效力（如越权担保）、宽限期合理长度（第 692 条第 3 款）、第 698 条财产举证估值及第 700 条内部追偿份额由外部审查。
+---
+
+## 《民法典》离婚冷静期全 `Option Nat` 日期状态机（`CnLaw/Semantics/DivorceCoolingOff.lean`）
+
+语料依据：`corpus/civil_code_family.md`（第 1077 条）与 `corpus/civil_code_general.md`（第 201 条第 1 款）。本专题为现行规则正面实现核验（10 条公开定理，与采用相对天数并含节假日顺延的 `DivorceRegistration.lean` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1077 条：全 `none` 未申请兜底与两段 30 日窗口严格互斥 | `evaluateDivorceCoolingOff`, `isValidUnilateralWithdrawal`, `isValidJointCertApplication` | `art1077_all_none_no_application`, `art1077_windows_strictly_disjoint` |
+| 第 1077 条第 1 款、第 201 条第 1 款：受理当日（第 100 日）不计入、第 101–130 日撤回有效与第 131 日失效断崖、有效撤回阻断发证 | `isValidUnilateralWithdrawal`, `evaluateDivorceCoolingOff` | `art1077_phase1_30day_withdrawal_cliff_concrete`, `art1077_valid_withdrawal_blocks_certificate`, `art1077_late_withdrawal_ignored_under_para1` |
+| 第 1077 条第 2 款：第二段 30 日（第 131–160 日 vs 第 161 日）领证断崖、未申请视为撤回、过早/逾期拒绝及双方亲自到场要件 | `isValidJointCertApplication`, `evaluateDivorceCoolingOff` | `art1077_phase2_30day_cert_cliff_concrete`, `art1077_no_joint_apply_after_60_deemed_withdrawn`, `art1077_single_party_cannot_apply_for_cert`, `art1077_early_cert_apply_during_cooling_rejected`, `art1077_late_cert_apply_after_60_rejected` |
+
+**建模边界：**法定节假日顺延（《民法典》第 203 条，见 `DivorceRegistration.lean`）、第 1076 条书面离婚协议内容审查及第 1078 条婚姻登记机关实质审查由外部处理。

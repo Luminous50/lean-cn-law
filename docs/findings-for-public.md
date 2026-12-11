@@ -646,6 +646,16 @@
 - **第 692–694 条及解释第 32 条保证期间 180 日断崖与双分支失效**：证明“直至主债务本息还清时为止”与早于/等于主债务履行期届满的约定均重置为主债务届满日起 180 日（6 个月平年整日近似），核验第 280 日受支持 vs 第 281 日消灭、一般保证仅请求未诉仲或连带保证仅诉仲未请求均导致保证责任消灭，以及全 `none` 未行权恒消灭（[`interp32_until_paid_off_falls_back_180`](../CnLaw/Semantics/SuretyshipContract.lean)、[`art692_art693_180day_cliff_and_dual_branch_concrete`](../CnLaw/Semantics/SuretyshipContract.lean)）。
 - **第 690/695/697/699/701/702 条责任边界全称证明**：全称证明未经书面同意加重债务不担责而减轻债务自动惠及、未经同意债务转移免责而第三人加入债务不受影响、最高额保证不超过限额、债务人放弃抗辩不影响保证人援引归零及抵销/撤销权相应扣减（[`art695_unconsented_increase_capped_reduction_passes`](../CnLaw/Semantics/SuretyshipContract.lean)、[`art699_701_702_defenses_and_cosurety_concrete`](../CnLaw/Semantics/SuretyshipContract.lean)）。
 
+
+---
+
+### 《民法典》婚姻家庭编增补核验：离婚冷静期全 `Option Nat` 日期状态机（第 1077 条及第 201 条第 1 款）
+
+本专题在 `CnLaw/Semantics/DivorceCoolingOff.lean` 中以全 `Option Nat` 绝对日期参数建模《民法典》第 1077 条两段 30 日期间（第一段 `[appDay + 1, appDay + 30]` 单方撤回、第二段 `[appDay + 31, appDay + 60]` 双方亲自申请发证与未申请视为撤回），与既有 `DivorceRegistration.lean` 分工互补：两者均建模第 1077 条，既有模块采用相对天数并含第 203 条法定节假日顺延，本模块则采用绝对日期全 `Option Nat` 输入覆盖全 `none` 与逾期撤回/提前领证分支（10 条公开定理，不新增立法缺陷记录）。
+
+- **双 30 日精确起止断崖与窗口严格互斥**：依《民法典》第 201 条第 1 款（开始的当日不计入，自下一日开始计算），以第 100 日受理申请为例，核验第一段受理当日（第 100 日）单方撤回不成立（`false`）、第 101 日至第 130 日撤回有效并阻断后续领证、第 131 日起不再适用第 1 款单方撤回；第二段第 130 日过早申请仍在冷静期、第 131–160 日双方亲自到场可发证、第 161 日逾期或未申请（`none`）视为撤回，并全称证明两窗口严格互斥（[`art1077_phase1_30day_withdrawal_cliff_concrete`](../CnLaw/Semantics/DivorceCoolingOff.lean)、[`art1077_phase2_30day_cert_cliff_concrete`](../CnLaw/Semantics/DivorceCoolingOff.lean)、[`art1077_windows_strictly_disjoint`](../CnLaw/Semantics/DivorceCoolingOff.lean)）。
+- **全 `Option Nat` 兜底与亲自到场要件**：全称证明未收到申请（`applicationReceivedDay = none`）恒返回未申请、非双方亲自到场（`bothInPerson = false`）恒不能有效申请发证、冷静期内有效单方撤回恒优先阻断发证（[`art1077_all_none_no_application`](../CnLaw/Semantics/DivorceCoolingOff.lean)、[`art1077_valid_withdrawal_blocks_certificate`](../CnLaw/Semantics/DivorceCoolingOff.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
