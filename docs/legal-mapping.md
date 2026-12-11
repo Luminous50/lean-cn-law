@@ -528,6 +528,10 @@
 
 <!-- phase:v0.3 -->
 
+### 小规模月度起征点与减按征收：增值税法第 23 条
+
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 23 条、[财政部和税务总局公告 2026 年第 10 号](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html)第一条和第三条第（三）项第 6 点、[税务总局公告 2026 年第 4 号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5247426/content.html)第一、四条。本模型要求 2026–2027 年同一个已核定为小规模且适用简易计税的纳税人的完整月份，只含符合减按条件的普通境内货物销售，无其他政策或调整，未全部或部分放弃这两项优惠。不含税月销售额不足 10 万元免税，达到则按符合条件的全额乘 1%。结果不自行舍入。季度、按次、不动产及土地使用权、预缴和其他情形不纳入；不替代资格或申报核定。[Lean](../CnLaw/Semantics/VatMonthlySmallPolicy.lean)
+
 ### 增值税正式新表一般计税主线
 
 实现：`CnLaw.Semantics.VatGeneralMainline`。依据[国家税务总局公告 2026 年第 24 号及附件 1、2](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)，限已核定的一般项目、一般计税、0B10 整栏为零的切片；附列资料（一）仅校验完整的 6%、9%、13% 普通内销无差额扣除、整分行。

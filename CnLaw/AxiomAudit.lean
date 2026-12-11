@@ -411,6 +411,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.VatDomesticOutput.rejects_iff
 #print axioms CnLaw.Semantics.VatDomesticOutput.zero
 #print axioms CnLaw.Semantics.VatDomesticOutput.checkedTotal_append
+#print axioms CnLaw.Semantics.VatMonthlySmallPolicy.select_none_iff
+#print axioms CnLaw.Semantics.VatMonthlySmallPolicy.below_exempt_iff
+#print axioms CnLaw.Semantics.VatMonthlySmallPolicy.full_base_iff
+#print axioms CnLaw.Semantics.VatMonthlySmallPolicy.reduced_exact_iff
+#print axioms CnLaw.Semantics.VatMonthlySmallPolicy.reduced_fractional_iff
 
 #print axioms CnLaw.Semantics.IncomeTax.child_deduction_exact
 #print axioms CnLaw.Semantics.IncomeTax.child_deduction_annual_bound

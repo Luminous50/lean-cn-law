@@ -617,6 +617,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+### What if monthly small-scale sales exactly reach the VAT threshold?
+
+For confirmed monthly 2026–27 ordinary domestic goods sales with eligibility confirmed and no waiver, tax-exclusive monthly sales of RMB 99,999.99 are below the exemption threshold. At RMB 100,000 the 1% rate applies to the full qualifying base, yielding RMB 1,000. Unresolved evidence gives no decision; fractional fen are not rounded. [Lean](../../CnLaw/Semantics/VatMonthlySmallPolicy.lean)
+
 ### A two-period VAT general method check
 
 Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input credit and additional credit remain separate; the synthetic second period yields 40 fen payable. The check does not validate eligibility, rounding or filing.

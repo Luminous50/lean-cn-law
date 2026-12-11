@@ -44,6 +44,7 @@ import CnLaw.Semantics.FlexibleRetirement
 
 import CnLaw.Semantics.UnemploymentBenefitDuration
 import CnLaw.Semantics.VatRateEdges
+import CnLaw.Semantics.VatMonthlySmallPolicy
 
 import CnLaw.Semantics.VatDomesticOutput
 import CnLaw.Semantics.IncomeTax

@@ -528,6 +528,10 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+### Small-scale monthly threshold and reduction: VAT Law art. 23
+
+[VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 23; [MOF/SAT Announcement No. 10 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html), art. 1 and art. 3(3)(6); [SAT Announcement No. 4 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5247426/content.html), arts. 1 and 4. Requires one confirmed small-scale simplified-method taxpayer's complete month in 2026–27, solely qualifying ordinary domestic goods sales with a confirmed tax-exclusive RMB base, no other policies or adjustments, and no full or partial waiver of either benefit. Below RMB 100,000 the model gives exemption; at or above it exact 1% is computed on the full base, without rounding. Quarterly and transaction-based cases, immovable property, land-use rights, prepayment and adjustments are outside scope. The model does not determine eligibility or a return from raw facts. [Lean](../../CnLaw/Semantics/VatMonthlySmallPolicy.lean)
+
 ### VAT general method workflow on the new return
 
 Implementation: `CnLaw.Semantics.VatGeneralMainline`. [SAT Announcement 2026 No. 24, attachments 1 and 2](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html). Scope: confirmed general items under the general method with the whole 0B10 cell zero; Annex I reconciliation is limited to complete ordinary domestic 6%, 9%, and 13% rows with no deductions and exact fen.
