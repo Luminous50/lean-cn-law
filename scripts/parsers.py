@@ -141,7 +141,7 @@ def parse_article_label(label: str) -> ArticleNumber:
 ITEM_RE = re.compile(r"^(?:（([一二三四五六七八九十百零]+)）|\(([一二三四五六七八九十百零]+)\))")
 SUBITEM_RE = re.compile(r"^(?:\d+[．.](?!\d)|\d+、|（\d+）)")
 HEADING_RE = re.compile(r"^#{1,6}\s+")
-APPENDIX_STOP_RE = re.compile(r"^(?:#{1,6}\s*)?(?:个人所得税税率表[一二]|附表|附件|附录)(?:[一二三四五六七八九十0-9\s（(]|$)")
+APPENDIX_STOP_RE = re.compile(r"^(?:#{1,6}\s*)?(?:个人所得税税率表[一二]|附表|附件|附录)(?:[一二三四五六七八九十0-9\s（(：:]|$)")
 NOT_XIANGDANG_YU_RE = re.compile(r"相当(?!于)")
 SECTION_HEADINGS = civil_section_headings()
 

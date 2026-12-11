@@ -862,3 +862,18 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 期间从次日计数，依法确定的首个工作日承接落在法定休假日的末日。末日接受与次日接受分列；最后一日依《民法典》第203条确定适用截止时刻。`proceduralStep` 分别核验最后一日的声明和程序审查时点。时刻待证时保留待核。解释（一）第44条适用于诉讼开始后。已及时接受遗赠，或者尚在期内且没有放弃权利的人，不愿参诉时应追加为共同原告。声明本身或其日期待证时保留待核。受遗赠人及时放弃或届满沉默则不再列为当事人。 [《民法典》第201、203、1121、1124、1133条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [解释（一）第44条](https://www.court.gov.cn/zixun/xiangqing/282091.html) · [石景山法院案例](https://sjsqfy.bjcourt.gov.cn/article/detail/2024/02/id/7818576.shtml) · [解释（二）征求意见稿第12条](https://www.court.gov.cn/hudong/xiangqing/516691.html)
 
 [LegacyAcceptance](../CnLaw/Semantics/LegacyAcceptance.lean) · [#172](https://github.com/lean-cn-law/lean-cn-law/issues/172)
+
+## 跨年弹性退休的最低缴费年限核验
+
+全国人大常委会《决定》于 2024 年 9 月 13 日通过，第四项批准国务院《办法》，第五项自 2025 年 1 月 1 日起施行，并停止施行两份旧暂行办法中有关退休年龄的规定。人社部发〔2024〕94 号于 2024 年 12 月 31 日印发，自 2025 年 1 月 1 日起施行。语料保留《决定》全文、国务院《办法》第 1–9 条及四份附件，以及人社部发〔2024〕94 号印发通知正文及《暂行办法》第 1–14 条。骨架在《决定》语料中索引国务院《办法》的条、款，不把《决定》的五项改写成条。附件按出生年月展开合并单元格，不改变单元格文字，核验覆盖 408 个出生月和 15 个年度门槛。[《决定》及四份附件](../corpus/gradual_retirement_decision.md) · [中国政府网正式发布](https://www.gov.cn/yaowen/liebiao/202409/content_6974294.htm) · [附件表格的政府转载](https://www.guide.gov.cn/zwgk/fdzdgknr/flfg/gjfg/content_400014140) · [《暂行办法》语料](../corpus/flexible_retirement_interim_measures.md) · [北京市政府转载](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202509/t20250929_4213668.html)
+
+| 法源 | 核验规则 | Lean 定义或定理 |
+| --- | --- | --- |
+| 《决定》第一、四、五项，国务院《办法》第 1 条、附件 1–3，《暂行办法》第 14 条 | 按已核定的原法定年龄组（男 60 周岁、女 55 或 50 周岁）从出生年月计算法定退休年月。以原法定退休月是否在 2025 年 1 月及以后判断改革边界，逐步加月并封顶。改革前已达到原退休年龄者不进入核验。 | `statutoryMonth`、`statutory_before_reform`、`statutory_first_step`、`statutory_capped`、`assess_none_iff` |
+| 国务院《办法》第 2 条、附件 4 | 2025–2029 年为 180 月，2030 年起每年增 6 月，2039 年及以后为 240 月。 | `minimum_baseline`、`minimum_ramp`、`minimum_cap` |
+| 国务院《办法》第 3 条，《暂行办法》第 1、2、4 条 | 日历窗口最多提前或延迟 36 月，提前不得早于原法定退休月。恰好 36 月仍在窗口内，但提前仍须满足原年龄下限。第 2 条的提前至少 3 个月书面告知及第 4 条的协商一致、提前 1 个月书面约定、不再延长和有关人员按龄办理，须独立核实。 | `DateAllowed`、`date_allowed_early_iff`、`date_allowed_at_or_after_iff`、`early_limit_iff`、`delayed_limit_iff` |
+| 《暂行办法》第 7、9 条及国务院《办法》第 2 条 | 提前退休取所选退休年，按龄或延迟取法定退休年。经办机构核准的退休月次月开始领养老金，首领月及其年份不参与取档。 | `assess_early`、`assess_at_or_after`、`delayed_across_rising_year`、`early_december_threshold` |
+
+**复算。** 1969 年 9 月出生的男职工法定退休月为 2030 年 12 月。选 2029 年 12 月提前退休，门槛为 180 月。179 月不达标，180 月恰好达标。若退休月获核准，2030 年 1 月开始领养老金，门槛仍是 180 月，不是 186 月。延迟至 2031 年 1 月退休，185 月不达标，186 月恰好达标，不改用 2031 年的 192 月。`acceptance` 核对上述数值，`assess_credited_boundary` 核对任一有效窗口的零缴费、少一个月和达到门槛的情形。[模型与定理](../CnLaw/Semantics/FlexibleRetirement.lean) · [认领 #289](https://github.com/lean-cn-law/lean-cn-law/issues/289)
+
+本模型核验普通职工的日期和已核定缴费月数。`none` 表示日期不在模型适用范围，`some` 中的 `false` 表示日期有效而缴费不足。不认定职工年龄组、缴费记录、特殊工种或其他特别规定、延长缴费或一次性补缴资格、书面手续及经办审批结果。第 7 条已明确跨年取档，此处不登记为漏洞。[三部门有关司局答记者问](https://chinajob.mohrss.gov.cn/h5/c/2025-01-02/421886.shtml)
