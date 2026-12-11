@@ -459,6 +459,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.VatDomesticOutput.rejects_iff
 #print axioms CnLaw.Semantics.VatDomesticOutput.zero
 #print axioms CnLaw.Semantics.VatDomesticOutput.checkedTotal_append
+#print axioms CnLaw.Semantics.VatGrossNet.split_spec
+#print axioms CnLaw.Semantics.VatGrossNet.unique
+#print axioms CnLaw.Semantics.VatGrossNet.rejects_iff
+#print axioms CnLaw.Semantics.VatGrossNet.rejects_unknown
+#print axioms CnLaw.Semantics.VatGrossNet.known_zero
 
 #print axioms CnLaw.Semantics.IncomeTax.child_deduction_exact
 #print axioms CnLaw.Semantics.IncomeTax.child_deduction_annual_bound
