@@ -473,8 +473,15 @@ theorem security_section_headings_not_item_paths (item : Nat) (rest : List Nat) 
       (3 :: item :: rest) = none ∧
     TextPosition.ofPath? Generated.corpusDigest? Generated.CivilCodeSecurityInterp.sec_52
       (2 :: item :: rest) = none
-  simp [TextPosition.ofPath?, Generated.corpusDigest?, Generated.CivilCodeSecurityInterp.sec_36,
-    Generated.CivilCodeSecurityInterp.sec_45, Generated.CivilCodeSecurityInterp.sec_52, Sec.hasPath]
+  have missing (s : Sec) (a : Nat) (hm : a :: item :: rest ∉ s.childPaths) :
+      s.hasPath (a :: item :: rest) = false := by
+    cases h : s.hasPath (a :: item :: rest) with
+    | false => rfl
+    | true => exact False.elim (hm (Sec.hasPath_deep_mem h))
+  have h36 := missing Generated.CivilCodeSecurityInterp.sec_36 4 (by simp [Generated.CivilCodeSecurityInterp.sec_36])
+  have h45 := missing Generated.CivilCodeSecurityInterp.sec_45 3 (by simp [Generated.CivilCodeSecurityInterp.sec_45])
+  have h52 := missing Generated.CivilCodeSecurityInterp.sec_52 2 (by simp [Generated.CivilCodeSecurityInterp.sec_52])
+  simp [TextPosition.ofPath?, h36, h45, h52]
 
 /-- The affected paragraphs and nearby genuine items remain addressable after
 subdivision headings are removed from the item inventory. -/
