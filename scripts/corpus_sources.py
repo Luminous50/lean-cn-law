@@ -9,6 +9,7 @@ from pathlib import Path
 from corpus_checksums import read_verified_corpus
 from fetch_corpus import CorpusSpec, SPECS, verify_pinned_entry
 from pinned_mirror import catalog_matches
+import retirement_appendices
 
 
 BODY_MARKER = b"<!-- INFO END -->"
@@ -86,6 +87,13 @@ def verify_official_corpus(
         # Require that token to occur exactly once, on its own canonical line.
         if not separator or raw.count(BODY_MARKER) != 1 or (metadata and not metadata.endswith(b"\n")):
             raise ValueError(f"{spec.id}: expected exactly one official body separator")
+        if spec.id == retirement_appendices.CORPUS_ID:
+            if entry.get("appendix_source_url") != retirement_appendices.SOURCE_URL:
+                raise ValueError(f"{spec.id}: manifest does not match registered appendix_source_url")
+            body, marker, tail = body.partition(("\n" + retirement_appendices.APPENDIX_START).encode("utf-8"))
+            if not marker:
+                raise ValueError(f"{spec.id}: missing pinned official appendices")
+            retirement_appendices.verify_appendix_pin(marker[1:].decode("utf-8") + tail.decode("utf-8"))
         if hashlib.sha256(body).hexdigest() != pin.lower():
             raise ValueError(f"{spec.id}: pinned official body does not match")
         checked += 1

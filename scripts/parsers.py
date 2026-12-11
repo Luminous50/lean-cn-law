@@ -141,7 +141,7 @@ def parse_article_label(label: str) -> ArticleNumber:
 ITEM_RE = re.compile(r"^(?:（([一二三四五六七八九十百零]+)）|\(([一二三四五六七八九十百零]+)\))")
 SUBITEM_RE = re.compile(r"^(?:\d+[．.](?!\d)|\d+、|（\d+）)")
 HEADING_RE = re.compile(r"^#{1,6}\s+")
-APPENDIX_STOP_RE = re.compile(r"^(?:#{1,6}\s*)?(?:个人所得税税率表[一二]|附表|附件|附录)(?:[一二三四五六七八九十0-9\s（(]|$)")
+APPENDIX_STOP_RE = re.compile(r"^(?:#{1,6}\s*)?(?:个人所得税税率表[一二]|附表|附件|附录)(?:[一二三四五六七八九十0-9\s（(：:]|$)")
 NOT_XIANGDANG_YU_RE = re.compile(r"相当(?!于)")
 SECTION_HEADINGS = civil_section_headings()
 
@@ -496,6 +496,7 @@ SELF_SCOPE_MAP = {
     "legislation_law": "本法",
     "labor_contract_law": "本法",
     "labor_contract_law_impl": "本条例",
+    "labor_dispatch_interim_rules": "本规定",
     "labor_arbitration_law": "本法",
     "income_tax_law": "本法",
     "income_tax_impl": "本条例",
@@ -513,6 +514,7 @@ SELF_SCOPE_MAP = {
     "work_injury_admin_interp": "本规定",
     "public_institution_personnel_interp": "本规定",
     "beneficial_ownership_measures": "本办法",
+    "enterprise_annuity_measures": "本办法",
 }
 
 SELF_SCOPE_MAP.update(civil_self_scopes())
@@ -525,6 +527,7 @@ CROSS_STATUTE_PREFIXES = {
     "企业破产法": "enterprise_bankruptcy_law",
     "劳动合同法实施条例": "labor_contract_law_impl",
     "劳动合同法": "labor_contract_law",
+    "劳务派遣暂行规定": "labor_dispatch_interim_rules",
     "劳动争议调解仲裁法": "labor_arbitration_law",
     "调解仲裁法": "labor_arbitration_law",
     "个人所得税法": "income_tax_law",

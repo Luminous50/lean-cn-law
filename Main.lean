@@ -38,6 +38,22 @@ private def formatExactFen (num den : Nat) : String :=
     let g := Nat.gcd num den
     s!"{num / g}/{den / g} 分"
 
+open CnLaw.Semantics.LaborDispatchRatio in
+private def showDispatchRatio : IO Unit := do
+  let atCap : Counts := ⟨90, 10, 0, 0⟩
+  let describe := fun (result : CnLaw.Semantics.LaborDispatchRatio.Result) => match result with
+    | .withinCap r => s!"{r.numerator}/{r.denominator} 未超限"
+    | .aboveCap r => s!"{r.numerator}/{r.denominator} 超限"
+    | .exempt _ => "比例限制不适用"
+    | .noWorkforce => "用工总量为零，不计算比例"
+    | .requiresReview => "待核定"
+    | .outsideModel => "不在模型范围内"
+  let ordinary := fun c => describe (assess .ordinary (some c))
+  IO.println "《劳务派遣暂行规定》第4、25、27条：同一已核定用工单位的比例"
+  IO.println s!"    - 90名直签加10名派遣：{ordinary atCap}；另增1名派遣：{ordinary { atCap with declaredDispatch := 11 }}"
+  IO.println s!"    - 另有1名真正外包人员：{ordinary { atCap with genuineOutsourcing := 1 }}；如果查明实为派遣：{ordinary { atCap with confirmedAsDispatch := 1 }}"
+  IO.println s!"    - 已核定为外国企业常驻代表机构的派遣使用：{describe (assess (.exempt .foreignEnterpriseResidentRepresentativeOffice) none)}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -78,6 +94,14 @@ def main : IO Unit := do
   let adjustments := CnLaw.Semantics.LaborArbitrationLimitation.adjustmentExample
   IO.println s!"    - 调解仲裁法第27条欠薪算例（在职、终止满一年截止前、次日）：{repr wages}"
   IO.println s!"    - 同条普通争议算例（期内中断、中止92天、届满后才主张）：{repr adjustments}"
+
+  let plan := CnLaw.Semantics.EnterpriseAnnuity.VestingPlan.exampleEightYears
+  let annuity := CnLaw.Semantics.EnterpriseAnnuity.exampleBalances
+  let resigned := CnLaw.Semantics.EnterpriseAnnuity.settle plan 72 [] annuity
+  let dismissed := CnLaw.Semantics.EnterpriseAnnuity.settle plan 72 [.employerTerminationWithoutWorkerFault] annuity
+  let employerShare := fun w : CnLaw.Semantics.EnterpriseAnnuity.WorkerEquity =>
+    formatExactFen w.employerNum w.den
+  IO.println s!"    - 企业年金第19–22条：示例方案每满一年归属八分之一。满6年普通主动离职，企业缴费及收益归属 {employerShare resigned.worker}；非因职工过错由企业解除，归属 {employerShare dismissed.worker}。"
 
   for months in [60, 120, 240] do
     let some x := CnLaw.Semantics.AnnualLeaveTransfer.compareForService ⟨12, months, some false⟩ (months + 11) 151 2
@@ -122,6 +146,10 @@ def main : IO Unit := do
 
   IO.println ""
   IO.println "[4] 专题三：《民法典》继承编（第1119–1163条）漏洞与守恒验证"
+  let notice := CnLaw.Semantics.LegacyAcceptance.Knowledge.beforeDeath (some 75)
+  let underCase := CnLaw.Semantics.LegacyAcceptance.assess some .caseDeath 0 notice 76
+  let underDraft := CnLaw.Semantics.LegacyAcceptance.assess some .draftNotice 0 notice 76
+  IO.println s!"    - 迟75天知死讯时次日接受：案例口径 {repr underCase}，草案口径 {repr underDraft}"
   let pA : DisasterPerson := { id := "甲", hasOtherHeirs := false, generation := 1 }
   let pB : DisasterPerson := { id := "乙", hasOtherHeirs := false, generation := 1 }
   IO.println s!"    - 第1121条第2款“均无其他继承人”字面死锁: coveredByClause2={coveredByClause2 pA pB}, 甲先死={diesBeforeLiteral pA pB}, 乙先死={diesBeforeLiteral pB pA}"
@@ -413,4 +441,30 @@ def main : IO Unit := do
   IO.println s!"    - 价款166.66元：{repr (consumerResult (some 16666))}；166.67元：{repr (consumerResult (some 16667))}（金额单位：分，仅增加赔偿）"
   IO.println s!"    - 1分钱交易：{repr (consumerResult (some 1))}；零基数：{repr (consumerResult (some 0))}；基数待核：{repr (consumerResult none)}"
   IO.println s!"    - 仅以无误导且不影响质量的材料瑕疵为据：{repr (CnLaw.Semantics.ConsumerFraud.evaluate (some { consumerFacts with soleMaterialDefectBasis := true }) (some 16667))}；退款与其他法律救济另核。"
+
+  IO.println "重新就业后再次失业的失业保险金期限（单位：月）"
+  let assessDuration := CnLaw.Semantics.UnemploymentBenefitDuration.assess
+  let describeDuration : CnLaw.Semantics.UnemploymentBenefitDuration.Outcome → String
+    | .resumePrior months => s!"新增 0，可续领 {months}"
+    | .combined added total => s!"核定新增 {added}，合并可领 {total}"
+    | .needsReview => "待核"
+    | .noCurrentPayment => "当前不支付"
+  let short := CnLaw.Semantics.UnemploymentBenefitDuration.shortExample
+  IO.println s!"    - 原核定 12、已领 5，再就业和重新缴费均为 11，再次非自愿失业且已登记求职：{describeDuration (assessDuration short)}"
+  for old in [6, 7] do
+    let c := CnLaw.Semantics.UnemploymentBenefitDuration.capExample old
+    IO.println s!"    - 本轮缴费满 60，旧余额 {old}：{describeDuration (assessDuration c)}"
+
+  IO.println "《城乡养老保险制度衔接暂行办法》第5–7条：个人账户、缴费月归属和重复缴费清退"
+  let l := CnLaw.Semantics.PensionSystemTransition.sixMonthLedger
+  let some toResident := CnLaw.Semantics.PensionSystemTransition.settle .toResident l
+    | throw (IO.userError "职保转居保算例的台账应可对账")
+  let some toEmployee := CnLaw.Semantics.PensionSystemTransition.settle .toEmployee l
+    | throw (IO.userError "居保转职保算例的台账应可对账")
+  IO.println s!"    - 居保{l.residentMonths.length}个月，职保{l.employee.length}个月，重叠{l.residentMonths.length - l.residentOnly.length}个月。"
+  IO.println s!"    - 职保转居保：职保账户全额划转{formatFen toResident.transferredFen}；合计{toResident.credited.length}个月，其中居保来源{l.residentOnly.length}个月。"
+  IO.println s!"    - 居保转职保：居保账户全额划转{formatFen toEmployee.transferredFen}；仅计职保{toEmployee.credited.length}个月。"
+  IO.println s!"    - 两向均退还居民个人缴费{formatExactFen toResident.personalRefundTwelfths 12}、集体补助{formatExactFen toResident.collectiveRefundTwelfths 12}；清退后转入方账户为{formatExactFen toResident.destinationAfterTwelfths 12}。"
+
+  showDispatchRatio
   IO.println "======================================================================"
