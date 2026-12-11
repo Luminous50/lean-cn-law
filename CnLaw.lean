@@ -30,6 +30,7 @@ import CnLaw.Semantics.LaborContract
 import CnLaw.Semantics.FirstHireDoubleWage
 import CnLaw.Semantics.AnnualLeave
 import CnLaw.Semantics.AnnualLeaveTransfer
+import CnLaw.Semantics.VatRateEdges
 import CnLaw.Semantics.IncomeTax
 import CnLaw.Semantics.TaxRecovery
 import CnLaw.Semantics.Succession

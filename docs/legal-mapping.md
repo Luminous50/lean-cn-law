@@ -528,20 +528,9 @@
 
 <!-- phase:v0.3 -->
 
-## 首次用工未签书面劳动合同的二倍工资期间
+## 增值税法第12、13条的税率边界
 
-适用范围是同一用人单位首次用工并连续至补签或满一年边界，且已核定个案适用法释〔2025〕12 号。法源为《劳动合同法》2012 年修正本（2013-07-01 起施行）、国务院令第 535 号（2008-09-18 起施行）和《劳动争议司法解释（二）》（2025-09-01 起施行）。这是现行规则核验，不涉及续签、劳动关系提前终止、工资基数或仲裁时效。[劳动合同法](../corpus/labor_contract_law.md) · [实施条例](../corpus/labor_contract_law_impl.md) · [解释（二）](../corpus/labor_dispute_interp2.md) · [Lean 模块](../CnLaw/Semantics/FirstHireDoubleWage.lean)
-
-| 条款 | 核验规则 | 模型与定理 |
-|---|---|---|
-| 《劳动合同法》第 10 条第 2 款、第 82 条第 1 款，实施条例第 6 条第 2 款、第 7 条 | 从用工满一个月的次日起计，至补签前一日与满一年前一日二者中较早的一日。满一年仍未签的，末日为满一年前一日。若截至起算日已经补签，期间为空。 | `Facts.stop`、`signed_inclusive_bounds`、`unsigned_inclusive_bounds`、`no_period_at_or_before_first_chargeable` |
-| 解释（二）第 6 条 | 已核定的完整计算月按月计。不满月只计算落在起止区间内、且未由整月覆盖的已核定实际工作日；同一日不重复计入。缺少零头考勤时，不把未知计为零。 | `Calendar.completedEnds`、`completed_month_iff`、`partial_workday_iff`、`partial_workdays_pending` |
-| 解释（二）第 7 条 | 分开记录无成立的例外、用人单位已举证证明例外、例外尚待查明。例外按已核定的三类法定事由区分：不可抗力、劳动者本人故意或重大过失、法律或行政法规规定的其他情形。用人单位须证明该事由导致未订立。例外只涉及部分期间或范围尚未核定时，本模型不对整个期间作豁免或应付认定。 | `Art7Evidence`、`Art7Ground`、`art7_proved`、`art7_pending` |
-| 《劳动合同法》第 14 条第 3 款、实施条例第 7 条、解释（二）第 9 条 | 满一年仍未签，当日起视为已订立无固定期限合同，用人单位应当立即补订书面合同。劳动者的补订请求仍可支持，但不因未及时补订而续计拟制期间的二倍工资。若仅知补签与满一年是同一天，期间仍止于前一日，模型不从日粒度数据推断当日二者的先后。 | `YearResult`、`unsigned_at_year`、`signed_on_year`、`signed_after_year`、`no_wages_on_or_after_anniversary` |
-
-输入采用连续公历日序号。首个计付日、满一年日及二者之间所有完整计算月的分段由外部核定，Lean 检查日期顺序和分段约束，不用固定天数代替月或年，也不预断个案应采用哪种月度划分。签约日是核定的首份书面合同实际订立日，不是追溯生效日。只有查明截至核验日确未订立时，才能输入未签。签约状态不明不作判定。整月对齐且无成立的例外时，`legacy_aligned_grace` 和 `legacy_aligned_cutoff` 证明结果与保留的 `doubleWagePenaltyMonths` 一致，包括 11 个月封顶。
-
-两个验收例均于 2026-06-01 入职且无例外。2026-08-05 补签的，计算 2026-07-01 至 2026-08-04，8 月 1–2 日未工作、3–4 日工作，得到 1 整月和 2 个实际工作日（`august_fifth_example`）。至 2027-06-01 仍未签的，计算 2026 年 7 月至 2027 年 5 月共 11 整月，自 2027-06-01 起适用合同拟制、可请求补订且不续计二倍工资（`anniversary_example`）。
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第10、12、13条与[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第10条；只处理两个已核定且不同的普通正税率。分别核算指不同适用税率的销售额，不是分开发票；主要业务由外部事实认定。 [模型边界 / Scope](vat-rate-edges.md)
 
 ## 民间借贷的借期内利息与逾期责任（第 24、28 条）
 
@@ -814,6 +803,21 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 《公司法》第125条第1款、第139条第2句 | 按已核实的参会和书面委托计票、关联董事投票和代理禁令，以及关联董事缺席与回避的计票等价 | `SeatAction`, `DirectorSeat`, `tallySeats`, `evalListedBoardSeats` | `seat_related_nonrecusal_rejected`, `seat_related_proxy_rejected`, `seat_counts_consistent`, `tallySeats_produces_valid_tally`, `seat_level_fifth_director_four_way_contrast` |
 
 适用边界：以公司依法设三人以上董事会（不含第 75、128 条单名董事公司）、会议经合法召集通知、关联关系、代理人为实际出席的其他董事、书面授权范围及席位未重复代理均已经核实为前提；不涉及第 135 条重大资产/担保及第 162 条股份回购等特别门槛，不新增 `SEMANTIC_FAULTS`。
+
+## 首次用工未签书面劳动合同的二倍工资期间
+
+适用范围是同一用人单位首次用工并连续至补签或满一年边界，且已核定个案适用法释〔2025〕12 号。法源为《劳动合同法》2012 年修正本（2013-07-01 起施行）、国务院令第 535 号（2008-09-18 起施行）和《劳动争议司法解释（二）》（2025-09-01 起施行）。这是现行规则核验，不涉及续签、劳动关系提前终止、工资基数或仲裁时效。[劳动合同法](../corpus/labor_contract_law.md) · [实施条例](../corpus/labor_contract_law_impl.md) · [解释（二）](../corpus/labor_dispute_interp2.md) · [Lean 模块](../CnLaw/Semantics/FirstHireDoubleWage.lean)
+
+| 条款 | 核验规则 | 模型与定理 |
+|---|---|---|
+| 《劳动合同法》第 10 条第 2 款、第 82 条第 1 款，实施条例第 6 条第 2 款、第 7 条 | 从用工满一个月的次日起计，至补签前一日与满一年前一日二者中较早的一日。满一年仍未签的，末日为满一年前一日。若截至起算日已经补签，期间为空。 | `Facts.stop`、`signed_inclusive_bounds`、`unsigned_inclusive_bounds`、`no_period_at_or_before_first_chargeable` |
+| 解释（二）第 6 条 | 已核定的完整计算月按月计。不满月只计算落在起止区间内、且未由整月覆盖的已核定实际工作日；同一日不重复计入。缺少零头考勤时，不把未知计为零。 | `Calendar.completedEnds`、`completed_month_iff`、`partial_workday_iff`、`partial_workdays_pending` |
+| 解释（二）第 7 条 | 分开记录无成立的例外、用人单位已举证证明例外、例外尚待查明。例外按已核定的三类法定事由区分：不可抗力、劳动者本人故意或重大过失、法律或行政法规规定的其他情形。用人单位须证明该事由导致未订立。例外只涉及部分期间或范围尚未核定时，本模型不对整个期间作豁免或应付认定。 | `Art7Evidence`、`Art7Ground`、`art7_proved`、`art7_pending` |
+| 《劳动合同法》第 14 条第 3 款、实施条例第 7 条、解释（二）第 9 条 | 满一年仍未签，当日起视为已订立无固定期限合同，用人单位应当立即补订书面合同。劳动者的补订请求仍可支持，但不因未及时补订而续计拟制期间的二倍工资。若仅知补签与满一年是同一天，期间仍止于前一日，模型不从日粒度数据推断当日二者的先后。 | `YearResult`、`unsigned_at_year`、`signed_on_year`、`signed_after_year`、`no_wages_on_or_after_anniversary` |
+
+输入采用连续公历日序号。首个计付日、满一年日及二者之间所有完整计算月的分段由外部核定，Lean 检查日期顺序和分段约束，不用固定天数代替月或年，也不预断个案应采用哪种月度划分。签约日是核定的首份书面合同实际订立日，不是追溯生效日。只有查明截至核验日确未订立时，才能输入未签。签约状态不明不作判定。整月对齐且无成立的例外时，`legacy_aligned_grace` 和 `legacy_aligned_cutoff` 证明结果与保留的 `doubleWagePenaltyMonths` 一致，包括 11 个月封顶。
+
+两个验收例均于 2026-06-01 入职且无例外。2026-08-05 补签的，计算 2026-07-01 至 2026-08-04，8 月 1–2 日未工作、3–4 日工作，得到 1 整月和 2 个实际工作日（`august_fifth_example`）。至 2027-06-01 仍未签的，计算 2026 年 7 月至 2027 年 5 月共 11 整月，自 2027-06-01 起适用合同拟制、可请求补订且不续计二倍工资（`anniversary_example`）。
 
 ## 《劳动争议调解仲裁法》第 27 条：申请仲裁时效
 
