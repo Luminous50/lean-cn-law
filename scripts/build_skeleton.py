@@ -24,6 +24,7 @@ from civil_sources import civil_article_counts, civil_modules  # noqa: E402
 from civil_structure import structural_references  # noqa: E402
 from corpus_checksums import inspect_corpus_paths  # noqa: E402
 from dated_references import repeal_path  # noqa: E402
+import pension_payment_schedule  # noqa: E402
 from parsers import (  # noqa: E402
     Article,
     ArticleNumber,
@@ -36,6 +37,7 @@ from parsers import (  # noqa: E402
     parse_china_law_dir,
     parse_single_markdown,
     parse_unnumbered_notice,
+    parse_unnumbered_decision,
     parse_unnumbered_reply,
     UNNUMBERED_PARSERS,
     parse_unnumbered_sections,
@@ -46,6 +48,7 @@ MODULE_NAMES: Dict[str, str] = {
     "administrative_penalty_law": "AdministrativePenaltyLaw",
     "legal_aid_law": "LegalAidLaw",
     "shanghai_enterprise_pension_notice": "ShanghaiEnterprisePensionNotice",
+    pension_payment_schedule.CORPUS_ID: "EmployeePensionDecision",
     "pension_system_transition": "PensionSystemTransition",
     "shanghai_resident_pension_implementation": "ShanghaiResidentPensionImplementation",
     "shanghai_resident_pension_subsidy": "ShanghaiResidentPensionSubsidy",
@@ -547,6 +550,8 @@ def statute_repealed_locations(meta: Dict[str, Any], articles: List[Article]) ->
 def render_statute_files(meta: Dict[str, Any], articles: List[Article],
                          *, split_shards: bool = True,
                          repealed: set[StatuteLocation] | None = None) -> dict[str, str]:
+                         *, split_contracts: bool = True,
+                         supplementary_decls: List[str] | None = None) -> dict[str, str]:
     mod = MODULE_NAMES[meta["id"]]
     sharded = split_shards and meta["id"] in SHARDED_STATUTES and bool(articles)
     files: dict[str, str] = {}
@@ -667,6 +672,7 @@ def render_statute_files(meta: Dict[str, Any], articles: List[Article],
             f'    expectedStartArticle := {meta["expected_start_article"]}',
             "    sections := sections }",
             "",
+            *(supplementary_decls or []),
             f"end CnLaw.Generated.{mod}",
         ]
     )
@@ -1151,6 +1157,13 @@ def main() -> int:
             arts = parse_unnumbered_sections(
                 c["id"], path, c["local_file"], notice=corpus_format == "unnumbered_notice",
             )
+        kind = c.get("format", "single_md")
+        if kind == "per_article_dir":
+            arts = parse_china_law_dir(c["id"], path, rel_root=ROOT)
+        elif kind == "unnumbered_reply":
+            arts = parse_unnumbered_reply(c["id"], path, c["local_file"])
+        elif kind == "unnumbered_decision":
+            arts = parse_unnumbered_decision(c["id"], path, c["local_file"])
         else:
             source_bytes = path.read_bytes() if c["id"] in registered_authorities else None
             if source_bytes is not None:
@@ -1168,6 +1181,7 @@ def main() -> int:
             arts = parse_single_markdown(c["id"], path, c["local_file"])
         else:
             raise ValueError(f"Unsupported corpus format for {c['id']}: {corpus_format}")
+        unnumbered = kind in {"unnumbered_reply", "unnumbered_decision"}
         if c["id"] in civil_counts and len(arts) != civil_counts[c["id"]]:
             raise ValueError(f"{c['id']}: expected {civil_counts[c['id']]} official numbered articles, got {len(arts)}")
         if c["id"] == "criminal_law_general":
@@ -1309,6 +1323,13 @@ def main() -> int:
     for c in editions:
         law = c["id"]
         for relative, source in render_statute_files(c, parsed_articles[law], repealed=repealed_by_statute[law]).items():
+        supplementary_decls = None
+        if c["id"] == pension_payment_schedule.CORPUS_ID:
+            body = (ROOT / c["local_file"]).read_text(encoding="utf-8")
+            supplementary_decls = pension_payment_schedule.lean_schedule(body)
+        for relative, source in render_statute_files(
+            c, parsed_articles[c["id"]], supplementary_decls=supplementary_decls,
+        ).items():
             outputs[generated_dir / relative] = source
 
     outputs[ROOT / "CnLaw" / "Generated" / "SkeletonProofs.lean"] = render_skeleton_proofs(

@@ -495,6 +495,21 @@ def parse_unnumbered_notice(law_id: str, path: pathlib.Path, rel_source: str) ->
     if not paras or any("\n" not in p.text for p in paras):
         raise ValueError(f"Missing notice part or body in {path}")
     article = Article(law_id, 0, "通知正文（无条号）", paras, [], rel_source, paras[0].line_no)
+def parse_unnumbered_decision(law_id: str, path: pathlib.Path, rel_source: str) -> List[Article]:
+    """Index unnumbered decision prose as one body, not invented 第…条 labels."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    markers = [i for i, line in enumerate(lines) if line == "<!-- INFO END -->"]
+    if len(markers) != 1:
+        raise ValueError(f"Expected one metadata end marker in {path}")
+    paras = []
+    for i, line in enumerate(lines[markers[0] + 1:], markers[0] + 2):
+        if APPENDIX_STOP_RE.match(line):
+            break
+        if line.strip():
+            paras.append(Paragraph(len(paras) + 1, line, line_no=i))
+    if not paras:
+        raise ValueError(f"No decision body in {path}")
+    article = Article(law_id, 0, "决定正文（无条号）", paras, [], rel_source, paras[0].line_no)
     article.open_texture = detect_open_texture(article.full_text)
     return [article]
 

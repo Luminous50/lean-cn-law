@@ -27,6 +27,7 @@ from pinned_mirror import (
     validate_candidate, verify_mirror_files,
 )
 from tax_schedules import SCHEDULE_SOURCE, with_official_schedules
+import pension_payment_schedule
 import retirement_appendices
 from civil_sources import civil_specs
 from court_sources import (
@@ -180,6 +181,26 @@ SPECS: List[CorpusSpec] = [
             end_marker="五、本通知自2026年8月16日起实施",
             mark_headings=False,
             expected_text_sha256="b72a6604ac6c480e82da145a411c926db68c8a54a70aa63034ac6b8d83967069",
+        id=pension_payment_schedule.CORPUS_ID,
+        local_file="employee_pension_decision.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="国务院关于完善企业职工基本养老保险制度的决定",
+        title_en="State Council Decision on Improving the Basic Pension Insurance System for Enterprise Employees",
+        norm_level="normativeDocument",
+        enacted_date="2005-12-03",
+        amended_date="2005-12-03",
+        effective_date="2005-12-03",
+        expected_start_article=0,
+        document_number="国发〔2005〕38号",
+        corpus_format="unnumbered_decision",
+        official_source=OfficialSource(
+            url="https://www.gov.cn/zhengce/zhengceku/2008-03/28/content_7376.htm",
+            body_selector="id:Zoom",
+            start_marker="各省、自治区、直辖市人民政府，国务院各部委、各直属机构：",
+            end_marker="二○○五年十二月三日",
+            mark_headings=False,
+            expected_text_sha256="64772aa05fff1debc363cc67e9be303fb32b091a01e54de99cf0470ea40b2453",
         ),
     ),
     CorpusSpec(
@@ -1322,6 +1343,8 @@ def main() -> None:
                              "retirement_appendices.html for the respective appendices).")
     parser.add_argument("--official-pdf-text-dir", type=pathlib.Path,
                         help="Read <corpus-id>.txt from official PDFs instead of downloading and extracting them.")
+                             "retirement_appendices.html or pension_payment_schedule.html "
+                             "for the respective appendices).")
     args = parser.parse_args()
     selected = args.only
     manifest_path = CORPUS_DIR / "manifest.json"
@@ -1377,6 +1400,12 @@ def main() -> None:
                 if args.official_html_dir else fetch_official_html(retirement_appendices.SOURCE_URL)
             )
             text += "\n" + retirement_appendices.extract_appendices(appendix_html)
+        if spec.id == pension_payment_schedule.CORPUS_ID:
+            appendix_html = (
+                (args.official_html_dir / "pension_payment_schedule.html").read_text(encoding="utf-8-sig")
+                if args.official_html_dir else fetch_official_html(pension_payment_schedule.SOURCE_URL)
+            )
+            text += "\n" + pension_payment_schedule.extract_appendix(appendix_html)
         normalized = text.replace("\r\n", "\n").replace("\r", "\n")
         if not normalized.endswith("\n"):
             normalized += "\n"
@@ -1406,6 +1435,8 @@ def main() -> None:
             entry["schedule_source_url"] = SCHEDULE_SOURCE.url
         if spec.id == retirement_appendices.CORPUS_ID:
             entry["appendix_source_url"] = retirement_appendices.SOURCE_URL
+        if spec.id == pension_payment_schedule.CORPUS_ID:
+            entry["appendix_source_url"] = pension_payment_schedule.SOURCE_URL
         if spec.document_number:
             entry["document_number"] = spec.document_number
         if spec.historical_edition_of:
