@@ -726,6 +726,17 @@
 - **第 1213 条三层赔偿顺位与全称金额守恒**：以 `compulsoryLimit`（因现行监管限额未收录于 `corpus/`，作为显式参数输入，算例以 200,000 元说明）与 `commercialLimit : Option Nat` 核验交强险限额内外、商业险上限内外及未投保商业险（`none`）五组边界，并全称证明凡属机动车一方责任，三层赔付之和恒等于总损害额且均不超限额（[`art1213_three_tier_boundaries_concrete`](../CnLaw/Semantics/TrafficCompensationOrder.lean)、[`art1213_allocation_conserved`](../CnLaw/Semantics/TrafficCompensationOrder.lean)）。
 - **第 1217 条好意同乘减责充要条件**：完整核验非营运机动车 × 无偿搭乘 × 属于本方责任 × 无故意或重大过失四维组合分支，全称证明营运车辆及使用人故意/重大过失恒不适用减责（[`art1217_gratuitous_ride_all_branches_concrete`](../CnLaw/Semantics/TrafficCompensationOrder.lean)、[`art1217_reduction_iff`](../CnLaw/Semantics/TrafficCompensationOrder.lean)）。
 
+
+---
+
+### 《民法典》合同编增补核验：所有权保留买卖取回权、75% 已付价款悬崖与再出卖清算（第 641–643 条及买卖合同解释第 26 条）
+
+本专题在 `CnLaw/Semantics/RetentionOfTitleSale.lean` 中对《民法典》第 641、642、643 条及《最高人民法院关于审理买卖合同纠纷案件适用法律问题的解释》（法释〔2020〕17号，2021-01-01 生效）第 26 条进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；与第 620–623 条检验期间模块 `SaleInspectionPeriod.lean`、定金模块 `ContractDeposit.lean`/`StatutoryDeposit.lean` 及担保物权编模块分工互补、条文不重叠）。
+
+- **第 641 条所有权保留的登记对抗规则**：以登记状态 × 第三人善意的完整真值表核验“未经登记，不得对抗善意第三人”——未登记 × 善意不可对抗、已登记可对抗任意第三人、未登记仍可对抗恶意第三人，并全称证明对抗善意第三人以登记为充要前提（[`art641_opposition_truth_table_concrete`](../CnLaw/Semantics/RetentionOfTitleSale.lean)、[`art641_unregistered_good_faith_requires_registration`](../CnLaw/Semantics/RetentionOfTitleSale.lean)）。
+- **第 642 条取回权三类事由、协商路径与买卖合同解释第 26 条 75% 悬崖**：逐项核验未按约定支付价款经催告后合理期限内仍未支付、未按约定完成特定条件、不当处分三类事由与损害、另有约定要件的充要条件及协商/参照路径分流；以精确整数比较核验“买受人已经支付标的物总价款的百分之七十五以上（包括本数）取回不予支持”的双向悬崖（总价 1,000,000 元时已付 749,999 元取回权仍行使、750,000 元起被阻断），并全称给出 4 倍已付价款对 3 倍总价款的代数等价刻画（[`art642_retrieval_right_iff`](../CnLaw/Semantics/RetentionOfTitleSale.lean)、[`art642_effective_right_and_route_concrete`](../CnLaw/Semantics/RetentionOfTitleSale.lean)、[`interp26_75_percent_cliff_concrete`](../CnLaw/Semantics/RetentionOfTitleSale.lean)、[`interp26_75_cliff_iff_quarter_ratio`](../CnLaw/Semantics/RetentionOfTitleSale.lean)）。
+- **第 643 条回赎期限纪律与再出卖清算守恒**：按第 201 条当日不计入口径核验回赎期限内（含末日当日）消除取回事由可回赎、逾期不能、期限未定回赎机会存续，并全称证明回赎成功后不得再依第 643 条第 2 款再出卖；清算端核验再卖 800,000/未付 300,000/费用 20,000 → 返还 480,000 与不足清偿分支再卖 300,000/未付 400,000/费用 20,000 → 不足 120,000，并全称证明“再出卖价款 + 买受人清偿的不足部分 = 返还买受人 + 未付价款 + 必要费用”的金额守恒（[`art643_1_redemption_period_discipline`](../CnLaw/Semantics/RetentionOfTitleSale.lean)、[`art643_2_redemption_blocks_resale`](../CnLaw/Semantics/RetentionOfTitleSale.lean)、[`art643_2_liquidation_conserved`](../CnLaw/Semantics/RetentionOfTitleSale.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

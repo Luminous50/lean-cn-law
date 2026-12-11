@@ -1631,3 +1631,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 两款适用边界 | 单名婴儿恰满周岁即不再触发。身份、实际哺乳对象或年龄未核实，以及需核实的多胞胎事实，不能当作不适用。 | `one_infant_at_or_above_one`、`all_at_or_above_one`、`unknown_worker_needs_review`、`unknown_nursing_facts_need_review`、`unconfirmed_multiple_birth_needs_review`、`mixed_age_bands_need_review` |
 
 `assess` 接收已经核实的用人单位及女职工身份，以及实际哺乳婴儿的完整且不重复的已满月龄清单。12 从第一个周岁生日算起，不用固定天数近似。空清单表示确认没有哺乳，缺失清单则待核。多名未满周岁婴儿的同次多胞胎生育事实未核实，或清单横跨周岁边界且不能排除多胞胎加时时，哺乳时间待核，但保留第 1 款的两项排班禁令。同次生育与年龄是外部核实事实。算例中哺乳两名 10 个月大的双胞胎为 2 小时、哺乳一名 10 个月大的婴儿为 1 小时，两例均禁止延长劳动时间和安排夜班。模型不认定个案排班是否合规，不涉及产假、生育津贴或其他条款的保护。
+---
+
+## 《民法典》所有权保留买卖取回权、75% 悬崖与再出卖清算（`CnLaw/Semantics/RetentionOfTitleSale.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 641、642、643 条）与 `corpus/sale_contract_interp.md`（法释〔2020〕17号第 26 条，2021-01-01 生效）。本专题为现行规则正面实现核验（10 条公开定理，与 `SaleInspectionPeriod.lean`、定金模块及担保物权编模块分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 641 条：所有权保留约定与登记对抗——未经登记不得对抗善意第三人，登记状态 × 第三人善意 → 对抗效力 | `canOpposeThirdParty`, `canOpposeGoodFaithThirdParty` | `art641_opposition_truth_table_concrete`, `art641_unregistered_good_faith_requires_registration` |
+| 第 642 条第 1 款：取回权三类事由（未按约定付款经催告后合理期限内仍未支付／未按约定完成特定条件／不当处分）+ 造成损害 + 另有约定排除；第 2 款：协商取回与参照担保物权实现程序分流 | `RetrievalInput`, `hasRetrievalRight`, `RetrievalChoice`, `retrievalChoice` | `art642_retrieval_right_iff`, `art642_retrieval_grounds_concrete`, `art642_effective_right_and_route_concrete` |
+| 买卖合同解释第 26 条第 1 款：已支付总价款 75% 以上（含本数）取回不予支持——精确整数双向悬崖 | `retrievalBarredBy75Percent`, `effectiveRetrievalRight` | `interp26_75_percent_cliff_concrete`, `interp26_75_cliff_iff_quarter_ratio` |
+| 第 643 条第 1 款：回赎期限内消除取回事由可请求回赎（第 201 条次日起算口径，期限未定回赎存续）；第 2 款：到期未回赎可再出卖、回赎成功阻断再出卖，清算返还剩余与不足清偿分支及金额守恒 | `RedemptionInput`, `redemptionPossible`, `mayResellToThirdParty`, `ResaleLiquidation`, `liquidateResale` | `art643_1_redemption_period_discipline`, `art643_2_redemption_blocks_resale`, `art643_2_liquidation_conserved` |
+
+**建模边界：**催告效力与“合理期限”长短、合理回赎期限的具体约定或指定（以 `Option Nat` 参数承载）、再出卖“合理价格”认定、买卖合同解释第 26 条第 2 款第三人善意取得阻断取回的个案认定以及“参照适用担保物权的实现程序”的具体程序规则均属外部范围；金额以非负整数元计量，回赎期限按自然日序数整日近似。
