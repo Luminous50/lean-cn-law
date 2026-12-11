@@ -36,6 +36,8 @@ def versions : List Version := [
   ⟨"condominium_ownership_interp", "condominium_ownership_interp", "4b2dbee689e84c6254e16eea2b50b01093fac7c99a71d315fa013637e9098474", 20210101, none⟩,
   ⟨"construction_contract_interp1", "construction_contract_interp1", "f931bdc3dea05a5df7cd33adf525a679a7fe77bcb280df835502595cda9a2060", 20210101, none⟩,
   ⟨"construction_contract_interp2", "construction_contract_interp2", "fe236bbf8ee16b72054937e93dc93fa8721e4e0cbe58bc28bf1db2caaf005243", 20260630, none⟩,
+  ⟨"consumer_protection_impl", "consumer_protection_impl", "8d99e00519e06e7c542f6208e321d5be4f8681457dbd1f2a57bb0cff3dc54e58", 20240701, none⟩,
+  ⟨"consumer_protection_law", "consumer_protection_law", "88373eb7ee5cd3e3f156b20b2e192f3dd3601a035a3e4591ec56500498e151b9", 20140315, none⟩,
   ⟨"criminal_law_general", "criminal_law_general", "0128ce021a6855201cf43d80729eecd80dd25be0210b4a8afc84df6e5f310527", 20240301, none⟩,
   ⟨"ecological_punitive_interp", "ecological_punitive_interp", "c08b96845875f2b417069feec124525dae9005f472412931c05aceee18bce633", 20260815, none⟩,
   ⟨"ecological_tort_interp", "ecological_tort_interp", "83a825a10a3574030d37295d97e0da71e4f6de586ffaeca7da09e5a67a5b223a", 20260815, none⟩,
