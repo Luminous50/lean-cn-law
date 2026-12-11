@@ -584,6 +584,10 @@
 
 同样涉及 9% 和 13%，已核实为一项交易且 9% 业务为主时用 9%；核实为多项且销售额未分别核算时用 13%。只缺核算证据时不自动从高。 [Lean](../CnLaw/Semantics/VatRateEdges.lean) · [模型边界 / Scope](vat-rate-edges.md)
 
+## 普通正税率境内销项额的精确复算
+
+销售额 100 元、税率 13%，数学销项额为 13 元。对不能整分的逐行结果不作舍入。实际 0B01 仍取附表扣除后栏目。 [Lean](../CnLaw/Semantics/VatDomesticOutput.lean) · [模型边界 / Scope](vat-domestic-output.md)
+
 ## 民间借贷的利息怎样确定？
 
 **只约定借期内免息，还款逾期后怎样处理？** 在已经确认无息仅限借期、双方没有另行约定逾期利息时，模型支持出借人自逾期首日起主张参照当日一年期 LPR 的逾期责任。若明确约定逾期也免息，逾期利息为零。若连借期内是否付息也无法从补充协议和其他证据确定，已知双方均为自然人的，模型仍走逾期首日 LPR 分支；有一方不是自然人或身份待查的，须进一步认定。已经约定付息，但计息单位不清的，须先查明对应利率。[司法解释第24、28条](https://cicc.court.gov.cn/html/1/380/385/12844.html) · [法答网问题一](https://www.court.gov.cn/zixun/xiangqing/428772.html) · [东阿法院案例说明](https://www.sdcourt.gov.cn/lcdafy/370795/370801/44565375/index.html)
@@ -661,6 +665,10 @@
 ## 增值税正式新表加计抵减明细衔接
 
 可抵减额 8 分、抵减前应纳税额 6 分，实际抵减 6 分、结余 2 分。调减额若录入为 −12 分，不会反向增加可抵减额；输入转人工核实。 [Lean](../CnLaw/Semantics/VatAdditionalCredit.lean) · [模型边界 / Scope](vat-additional-credit.md)
+
+## 增值税正式新表一般项目的应补税额
+
+抵减前税额 10 元，实际加计抵减 1 元、减征 2 元、本期实际抵减预缴 3 元：应纳税额合计 7 元，应补 4 元。预缴抵减超出上限时返回无结果，不取零。 [Lean](../CnLaw/Semantics/VatCurrentSettlement.lean) · [模型边界 / Scope](vat-current-settlement.md)
 
 ## 公诉后补清工资，法院仍可免除刑罚吗？
 

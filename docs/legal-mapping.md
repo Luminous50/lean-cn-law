@@ -532,6 +532,10 @@
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第10、12、13条与[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第10条；只处理两个已核定且不同的普通正税率。分别核算指不同适用税率的销售额，不是分开发票；主要业务由外部事实认定。 [模型边界 / Scope](vat-rate-edges.md)
 
+## 普通正税率境内销项额的精确复算
+
+在税率已核定、无附表额外扣除的正向一般项目中，精确复算人民币不含税销售额乘 6%、9% 或 13%。不核定商品归类、不规定舍入，也不把乘法结果直接写入 0B01。 [Lean](../CnLaw/Semantics/VatDomesticOutput.lean) · [模型边界 / Scope](vat-domestic-output.md)
+
 ## 民间借贷的借期内利息与逾期责任（第 24、28 条）
 
 | 条款 | 核验规则 | Lean 模型 | 定理 |
@@ -736,6 +740,10 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 ## 增值税正式新表加计抵减明细衔接
 
 [国家税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件1、2：一般项目 2D01 第7列进入主表 0B09。已确认的 0B07、扣减项及计算后可抵减额须非负；起始余额可有符号。不判定主体资格。 [模型边界 / Scope](vat-additional-credit.md)
+
+## 增值税正式新表一般项目的应补税额
+
+核验主表一般项目本期数 0B07、0B09、0B11、0B20、0C01 至 0C02，仅适用于 0B10 整栏为零且金额已核定的非负切片。拒绝超过可用税额的抵减行，不判资格或退税。 [Lean](../CnLaw/Semantics/VatCurrentSettlement.lean) · [模型边界 / Scope](vat-current-settlement.md)
 
 ### 增值税一般计税与留抵换表
 

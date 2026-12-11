@@ -299,6 +299,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.VatRateEdges.same_outside
 #print axioms CnLaw.Semantics.VatRateEdges.lower_main_not_high
 
+#print axioms CnLaw.Semantics.VatDomesticOutput.sameRate_add
+#print axioms CnLaw.Semantics.VatDomesticOutput.amount_mono
+#print axioms CnLaw.Semantics.VatDomesticOutput.exactFen_iff
+#print axioms CnLaw.Semantics.VatDomesticOutput.rejects_iff
+#print axioms CnLaw.Semantics.VatDomesticOutput.zero
+#print axioms CnLaw.Semantics.VatDomesticOutput.checkedTotal_append
+
 #print axioms CnLaw.Semantics.IncomeTax.child_deduction_exact
 #print axioms CnLaw.Semantics.IncomeTax.child_deduction_annual_bound
 #print axioms CnLaw.Semantics.IncomeTax.shared_elderly_valid_cap
@@ -1391,6 +1398,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.VatAdditionalCredit.when_credit_is_small
 #print axioms CnLaw.Semantics.VatAdditionalCredit.when_due_is_small
 #print axioms CnLaw.Semantics.VatAdditionalCredit.verified_cases
+
+#print axioms CnLaw.Semantics.VatCurrentSettlement.accepted_iff
+#print axioms CnLaw.Semantics.VatCurrentSettlement.rejected_iff
+#print axioms CnLaw.Semantics.VatCurrentSettlement.zero_offsets
+#print axioms CnLaw.Semantics.VatCurrentSettlement.full_additional
+#print axioms CnLaw.Semantics.VatCurrentSettlement.full_reduction
+#print axioms CnLaw.Semantics.VatCurrentSettlement.full_prepayment
 
 #print axioms CnLaw.Semantics.VatCreditTransition.used_le_both
 #print axioms CnLaw.Semantics.VatCreditTransition.split_conserves

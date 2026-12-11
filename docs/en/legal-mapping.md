@@ -532,6 +532,10 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), Arts. 10, 12 and 13, and [implementing regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), Art. 10. Covers two distinct verified ordinary positive rates. Separate accounting concerns sales amounts by applicable rate, not separate invoicing. The principal activity is established externally. [模型边界 / Scope](../vat-rate-edges.md)
 
+## Exact output-tax calculation at ordinary positive rates
+
+Independently recomputes tax-exclusive RMB sales times a verified 6%, 9% or 13% ordinary rate in the positive general-method slice without schedule deductions. Does not classify activity, prescribe rounding or populate 0B01. [Lean](../../CnLaw/Semantics/VatDomesticOutput.lean) · [模型边界 / Scope](../vat-domestic-output.md)
+
 ## Private lending: interest during the term and after default (Articles 24 and 28)
 
 | Provision | Rule | Lean model | Theorems |
@@ -736,6 +740,10 @@ Article 67(1) requires a finding of voluntary surrender and a comparatively mino
 ## Additional VAT credit: detail-to-main return
 
 [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annexes 1 and 2: general-item cell 2D01 column 7 maps to main-return row 0B09. The validated 0B07, deduction magnitudes and computed available credit must be nonnegative; opening balances are signed. Eligibility is not determined. [模型边界 / Scope](../vat-additional-credit.md)
+
+## Current VAT due for the general-items column
+
+Checks the general-items current-period rows 0B07, 0B09, 0B11, 0B20 and 0C01 through 0C02, restricted to confirmed nonnegative figures with row 0B10 equal to zero. Rejects credits exceeding the applicable amount, without deciding eligibility or refunds. [Lean](../../CnLaw/Semantics/VatCurrentSettlement.lean) · [模型边界 / Scope](../vat-current-settlement.md)
 
 ### VAT general method and credit rollover across return forms
 
