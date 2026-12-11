@@ -7,6 +7,7 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from fetch_corpus import CorpusSpec, SPECS
+import pension_payment_schedule
 import retirement_appendices
 
 
@@ -82,6 +83,12 @@ def verify_official_corpus(
             if not marker:
                 raise ValueError(f"{spec.id}: missing pinned official appendices")
             retirement_appendices.verify_appendix_pin(marker[1:].decode("utf-8") + tail.decode("utf-8"))
+        if spec.id == pension_payment_schedule.CORPUS_ID:
+            if entry.get("appendix_source_url") != pension_payment_schedule.SOURCE_URL:
+                raise ValueError(f"{spec.id}: manifest does not match registered appendix_source_url")
+            main_text, appendix = pension_payment_schedule.split_appendix(body.decode("utf-8"))
+            pension_payment_schedule.verify_appendix(appendix)
+            body = main_text.encode("utf-8")
         if hashlib.sha256(body).hexdigest() != pin.lower():
             raise ValueError(f"{spec.id}: pinned official body does not match")
         checked += 1

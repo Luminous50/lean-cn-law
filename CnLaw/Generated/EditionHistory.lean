@@ -41,6 +41,7 @@ def versions : List Version := [
   ⟨"criminal_law_general", "criminal_law_general", "0128ce021a6855201cf43d80729eecd80dd25be0210b4a8afc84df6e5f310527", 20240301, none⟩,
   ⟨"ecological_punitive_interp", "ecological_punitive_interp", "c08b96845875f2b417069feec124525dae9005f472412931c05aceee18bce633", 20260815, none⟩,
   ⟨"ecological_tort_interp", "ecological_tort_interp", "83a825a10a3574030d37295d97e0da71e4f6de586ffaeca7da09e5a67a5b223a", 20260815, none⟩,
+  ⟨"employee_pension_decision", "employee_pension_decision", "5bdec477a7154195ccf2c3184946189b1a3079247fa6124a322d072f4e2c9e1b", 20051203, none⟩,
   ⟨"enterprise_annuity_measures", "enterprise_annuity_measures", "5aef772159c52fc9be30725616c6ddd8f9e4ca46db5a91dd8feb5be499cec99f", 20180201, none⟩,
   ⟨"enterprise_bankruptcy_law", "enterprise_bankruptcy_law", "1f33e8f164cb67787f6cde3f2912a32db50b60db7425ea087b74a4ea1214a485", 20070601, none⟩,
   ⟨"facial_recognition_rules", "facial_recognition_rules", "09a1b4e7faf1ee8541eba152061c26905964fd9ce53aaa0414dc4c559dde650b", 20210801, none⟩,

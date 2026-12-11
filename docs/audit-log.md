@@ -250,3 +250,9 @@
 ## 遗赠接受期限与诉讼当事人
 
 假设受遗赠人迟75天得知死讯，3月27日的同一表示在两种起算依据下结果相反。生前已知遗赠且仅缺获悉死讯日期时，案例口径仍采用死亡日，草案口径保留待认定。 [#172](https://github.com/lean-cn-law/lean-cn-law/issues/172) · [《民法典》第201、203、1121、1124、1133条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [解释（一）第44条](https://www.court.gov.cn/zixun/xiangqing/282091.html) · [石景山法院案例](https://sjsqfy.bjcourt.gov.cn/article/detail/2024/02/id/7818576.shtml) · [解释（二）征求意见稿第12条](https://www.court.gov.cn/hudong/xiangqing/516691.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#遗赠接受期限与诉讼当事人)
+
+## 职工个人账户养老金的计发月数
+
+国发〔2005〕38号第六部分第二段与附件的规则复算。国务院原附表与政府转载表格的 31 组数据逐项核对，正文和附表分别锁定 SHA-256。模型核验整岁范围、正除数、缺少事实、精确金额及两组算例，不增加漏洞定性或修法建议。 [议题 #361](https://github.com/lean-cn-law/lean-cn-law/issues/361) · [第三阶段条文映射](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#职工个人账户养老金的计发月数)
+
+独立复核另用精确分数对照，交由 Lean 内核复查全表 31 项除数、93 项金额和 6 项边界算例。初审发现两项生成骨架定理未登记，已补入公理审计。

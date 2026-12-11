@@ -1095,3 +1095,15 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 462 条第 2 款 vs 第 235 条：1 年除斥期间免疫中止延长、`none` 未主张分支与第 365 vs 366 日断崖 | `isPossessionRecoveryAlive`, `isOwnerVindicationBarredByArt462` | `art462_exclusion_period_immune_to_suspension`, `art462_none_claim_not_alive`, `art462_vs_art235_one_year_cliff_concrete` |
 
 **建模边界：**住宅续期费用减免细则、非住宅续期审批、遗嘱设立居住权（第 371 条）效力审查、平年 365 日与闰年差异及妨害排除/损害赔偿请求权不在本模块内。
+
+## 职工个人账户养老金的计发月数
+
+国发〔2005〕38号《国务院关于完善企业职工基本养老保险制度的决定》2005 年 12 月 3 日发布实施。模型只复算第六部分第二段的个人账户养老金月标准。正文取自中国政府网，附件中的 31 组数据逐项对照国务院原附表与中山市人社局转载的广东实施文件附表。骨架把无条号正文登记为一个节点，目标段落为正文的第 10 段。Lean 的查表数据由锁定的 Markdown 附表生成。 [中国政府网原文](https://www.gov.cn/zhengce/zhengceku/2008-03/28/content_7376.htm) · [国务院原附表](https://www.gov.cn/zhengce/zhengceku/2008-03/28/W020230524580341594488.jpg) · [中山市人社局转载](https://hrss.zs.gov.cn/zcfg/shbx/content/post_1192715.html) · [语料](../corpus/employee_pension_decision.md)
+
+| 法条与核验范围 | Lean 接口与证明 |
+|---|---|
+| 附件《个人账户养老金计发月数表》。查到计发月数当且仅当整岁年龄在 40 至 70 周岁内，查到的除数恒为正。首末行分别为 233、56 个月。 | `scheduleMonths?`、`scheduleMonths_none_iff`、`scheduleMonths_pos`、`schedule_endpoints` |
+| 第六部分第二段。月标准是已核定的储存额（整数分）除以查到的计发月数，保留精确有理数。零元与一分钱储存额均是数值事实，不等同于缺失。 | `monthlyStandard`、`monthlyStandard_of_schedule`、`monthlyStandard_zero_and_one_fen` |
+| 缺少已核定的年龄或储存额、非整岁及超出范围时返回待核。不作截断、舍入、插值或外推。 | `monthlyStandard_none_iff` |
+
+同为 139,000 元储存额，60 周岁对应 139 个月、1,000 元/月，62 周岁对应 125 个月、1,112 元/月。由 `same_balance_examples` 复核。适用该表与退休年龄由调用方先核实，2025 年 1 月 1 日起施行的渐进式延迟退休及其弹性安排不由本模型推算。不计算基础养老金、过渡性养老金或发放期限，也不将待核归为漏洞。 [渐进式延迟退休决定](../corpus/gradual_retirement_decision.md) · [计发月数不等于领取期限](https://www.cqspb.gov.cn/bm/qrlsbj_63800/bmzn_63827/sbfw_63828/202112/t20211201_10058898.html) · [Lean 模型](../CnLaw/Semantics/EmployeePensionPaymentMonths.lean)

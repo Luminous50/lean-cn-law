@@ -1874,3 +1874,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_exclusion_period_immune_to_suspension
 #print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_none_claim_not_alive
 #print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_vs_art235_one_year_cliff_concrete
+
+-- 国发〔2005〕38号：职工个人账户养老金计发月数
+#print axioms CnLaw.Generated.employee_pension_decision_numbering_ok
+#print axioms CnLaw.Generated.employee_pension_decision_increasing_ok
+#print axioms CnLaw.Semantics.EmployeePensionPaymentMonths.scheduleMonths_none_iff
+#print axioms CnLaw.Semantics.EmployeePensionPaymentMonths.scheduleMonths_pos
+#print axioms CnLaw.Semantics.EmployeePensionPaymentMonths.monthlyStandard_none_iff
+#print axioms CnLaw.Semantics.EmployeePensionPaymentMonths.monthlyStandard_of_schedule
+#print axioms CnLaw.Semantics.EmployeePensionPaymentMonths.monthlyStandard_zero_and_one_fen
+#print axioms CnLaw.Semantics.EmployeePensionPaymentMonths.schedule_endpoints
+#print axioms CnLaw.Semantics.EmployeePensionPaymentMonths.same_balance_examples

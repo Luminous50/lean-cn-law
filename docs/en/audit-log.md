@@ -249,3 +249,9 @@ The Shanghai case yields an eleven-month shortfall of 120,010 yuan. The model se
 ## Legacy acceptance and parties to proceedings
 
 In the hypothetical 75-day delay, the same 27 March declaration has opposite outcomes under the two anchor readings. If the gift was known before death but the notice-of-death date is missing, the case reading still uses death and the draft reading remains unresolved. [#172](https://github.com/lean-cn-law/lean-cn-law/issues/172) · [Civil Code, Arts. 201, 203, 1121, 1124 and 1133](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [Interpretation I, Art. 44](https://www.court.gov.cn/zixun/xiangqing/282091.html) · [Shijingshan case](https://sjsqfy.bjcourt.gov.cn/article/detail/2024/02/id/7818576.shtml) · [consultation draft, Art. 12](https://www.court.gov.cn/hudong/xiangqing/516691.html) · [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#legacy-acceptance-and-parties-to-proceedings)
+
+## Employee personal-account pension payment months
+
+Rule verification for the second paragraph of Section VI and the appendix of State Council Document Guo Fa [2005] No. 38. All 31 pairs in the original schedule were checked against a government reprint. The body and table have separate SHA-256 pins. The model verifies the whole-age range, positive divisors, missing facts, exact amounts and two worked examples. It adds no defect classification or amendment proposal. [Issue #361](https://github.com/lean-cn-law/lean-cn-law/issues/361) · [Phase 3 provision mapping](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#employee-personal-account-pension-payment-months)
+
+The independent reviewer used exact fractions as a separate oracle and checked all 31 divisors, 93 amounts and six boundary cases with the Lean kernel. The initial review found two generated skeleton theorems missing from the audit list. Both are now registered.

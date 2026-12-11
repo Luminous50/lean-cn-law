@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from civil_sources import civil_article_counts, civil_modules  # noqa: E402
 from civil_structure import structural_references  # noqa: E402
 from corpus_checksums import inspect_corpus_paths  # noqa: E402
+import pension_payment_schedule  # noqa: E402
 from parsers import (  # noqa: E402
     Article,
     ArticleNumber,
@@ -33,11 +34,13 @@ from parsers import (  # noqa: E402
     extract_refs_for_corpus,
     parse_china_law_dir,
     parse_single_markdown,
+    parse_unnumbered_decision,
     parse_unnumbered_reply,
 )
 
 
 MODULE_NAMES: Dict[str, str] = {
+    pension_payment_schedule.CORPUS_ID: "EmployeePensionDecision",
     "pension_system_transition": "PensionSystemTransition",
     "social_insurance_law": "SocialInsuranceLaw",
     "unemployment_insurance_regulation": "UnemploymentInsuranceRegulation",
@@ -500,7 +503,8 @@ def write_if_changed(path: pathlib.Path, content: str, check: bool) -> bool:
 CONTRACT_SHARD_SIZE = 120
 
 def render_statute_files(meta: Dict[str, Any], articles: List[Article],
-                         *, split_contracts: bool = True) -> dict[str, str]:
+                         *, split_contracts: bool = True,
+                         supplementary_decls: List[str] | None = None) -> dict[str, str]:
     mod = MODULE_NAMES[meta["id"]]
     sharded = split_contracts and meta["id"] == "civil_code_contracts" and bool(articles)
     files: dict[str, str] = {}
@@ -616,6 +620,7 @@ def render_statute_files(meta: Dict[str, Any], articles: List[Article],
             f'    expectedStartArticle := {meta["expected_start_article"]}',
             "    sections := sections }",
             "",
+            *(supplementary_decls or []),
             f"end CnLaw.Generated.{mod}",
         ]
     )
@@ -1031,12 +1036,16 @@ def main() -> int:
     civil_counts = civil_article_counts()
     for c in corpora:
         path, _ = inspect_corpus_paths(ROOT, c)
-        if c.get("format", "single_md") == "per_article_dir":
+        kind = c.get("format", "single_md")
+        if kind == "per_article_dir":
             arts = parse_china_law_dir(c["id"], path, rel_root=ROOT)
-        elif c.get("format") == "unnumbered_reply":
+        elif kind == "unnumbered_reply":
             arts = parse_unnumbered_reply(c["id"], path, c["local_file"])
+        elif kind == "unnumbered_decision":
+            arts = parse_unnumbered_decision(c["id"], path, c["local_file"])
         else:
             arts = parse_single_markdown(c["id"], path, c["local_file"])
+        unnumbered = kind in {"unnumbered_reply", "unnumbered_decision"}
         if c["id"] in civil_counts and len(arts) != civil_counts[c["id"]]:
             raise ValueError(f"{c['id']}: expected {civil_counts[c['id']]} official numbered articles, got {len(arts)}")
         if c["id"] == "criminal_law_general":
@@ -1063,12 +1072,12 @@ def main() -> int:
                 "norm_level": c["norm_level"],
                 "china_law_path": c["china_law_path"],
                 "articles": sum(a.article_no != 0 for a in arts),
-                **({"unnumbered_sections": len(arts)} if c.get("format") == "unnumbered_reply" else {}),
+                **({"unnumbered_sections": len(arts)} if unnumbered else {}),
                 "paragraphs": sum(len(a.paragraphs) for a in arts),
                 "items": sum(sum(len(p.items) for p in a.paragraphs) for a in arts),
                 "open_texture_articles": sum(a.article_no != 0 and bool(a.open_texture) for a in arts),
                 **({"open_texture_unnumbered_sections": sum(bool(a.open_texture) for a in arts)}
-                   if c.get("format") == "unnumbered_reply" else {}),
+                   if unnumbered else {}),
                 "open_texture_breakdown": ot_counts,
                 "parenthesis_issues": len(p_issues),
             }
@@ -1173,7 +1182,13 @@ def main() -> int:
     outputs[ROOT / "CnLaw" / "Generated" / "CorpusDigests.lean"] = "\n".join(digest_lines)
     generated_dir = ROOT / "CnLaw" / "Generated"
     for c in editions:
-        for relative, source in render_statute_files(c, parsed_articles[c["id"]]).items():
+        supplementary_decls = None
+        if c["id"] == pension_payment_schedule.CORPUS_ID:
+            body = (ROOT / c["local_file"]).read_text(encoding="utf-8")
+            supplementary_decls = pension_payment_schedule.lean_schedule(body)
+        for relative, source in render_statute_files(
+            c, parsed_articles[c["id"]], supplementary_decls=supplementary_decls,
+        ).items():
             outputs[generated_dir / relative] = source
 
     outputs[ROOT / "CnLaw" / "Generated" / "SkeletonProofs.lean"] = render_skeleton_proofs(

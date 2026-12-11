@@ -4,6 +4,27 @@
   "lexifina_alignment": "lexifina/china-law",
   "corpora": [
     {
+      "id": "employee_pension_decision",
+      "local_file": "corpus/employee_pension_decision.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.gov.cn/zhengce/zhengceku/2008-03/28/content_7376.htm",
+      "title_zh": "国务院关于完善企业职工基本养老保险制度的决定",
+      "title_en": "State Council Decision on Improving the Basic Pension Insurance System for Enterprise Employees",
+      "norm_level": "normativeDocument",
+      "enacted_date": "2005-12-03",
+      "amended_date": "2005-12-03",
+      "effective_date": "2005-12-03",
+      "expected_start_article": 0,
+      "parent_law_id": null,
+      "sha256": "5bdec477a7154195ccf2c3184946189b1a3079247fa6124a322d072f4e2c9e1b",
+      "bytes": 10215,
+      "lines": 91,
+      "appendix_source_url": "https://hrss.zs.gov.cn/zcfg/shbx/content/post_1192715.html",
+      "document_number": "国发〔2005〕38号",
+      "format": "unnumbered_decision"
+    },
+    {
       "id": "pension_system_transition",
       "local_file": "corpus/pension_system_transition.md",
       "lawrefbook_path": "",

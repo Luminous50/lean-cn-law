@@ -385,6 +385,25 @@ def parse_unnumbered_reply(law_id: str, path: pathlib.Path, rel_source: str) -> 
     return [article]
 
 
+def parse_unnumbered_decision(law_id: str, path: pathlib.Path, rel_source: str) -> List[Article]:
+    """Index unnumbered decision prose as one body, not invented 第…条 labels."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    markers = [i for i, line in enumerate(lines) if line == "<!-- INFO END -->"]
+    if len(markers) != 1:
+        raise ValueError(f"Expected one metadata end marker in {path}")
+    paras = []
+    for i, line in enumerate(lines[markers[0] + 1:], markers[0] + 2):
+        if APPENDIX_STOP_RE.match(line):
+            break
+        if line.strip():
+            paras.append(Paragraph(len(paras) + 1, line, line_no=i))
+    if not paras:
+        raise ValueError(f"No decision body in {path}")
+    article = Article(law_id, 0, "决定正文（无条号）", paras, [], rel_source, paras[0].line_no)
+    article.open_texture = detect_open_texture(article.full_text)
+    return [article]
+
+
 def china_law_article_paths(dir_path: pathlib.Path) -> List[pathlib.Path]:
     """List the article files consumed from a lexifina/china-law directory."""
     return sorted(

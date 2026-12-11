@@ -154,3 +154,4 @@ import CnLaw.Semantics.RegistryProtectionBonaFide
 import CnLaw.Semantics.LostPropertyAcquisition
 import CnLaw.Semantics.SecurityLiquidationAndLimits
 import CnLaw.Semantics.UsufructHabitationPossession
+import CnLaw.Semantics.EmployeePensionPaymentMonths
