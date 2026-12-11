@@ -577,6 +577,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+### A two-period VAT general method check
+
+Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input credit and additional credit remain separate; the synthetic second period yields 40 fen payable. The check does not validate eligibility, rounding or filing.
+
 ## VAT rate treatment under Articles 12 and 13
 
 For 9% and 13%, a verified single transaction with the 9% activity principal uses 9%. Verified multiple transactions with sales amounts not separately accounted for use 13%. Merely missing evidence does not trigger the higher rate. [Lean](../../CnLaw/Semantics/VatRateEdges.lean) · [模型边界 / Scope](../vat-rate-edges.md)

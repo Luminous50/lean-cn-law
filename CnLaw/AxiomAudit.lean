@@ -1639,6 +1639,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_unlock_does_not_waive_art210_statutory_extraction
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_full_lifecycle_concrete
 
+#print axioms CnLaw.Semantics.VatGeneralMainline.Annex1A.accepted_report_is_col12
+#print axioms CnLaw.Semantics.VatGeneralMainline.outside_b10
+#print axioms CnLaw.Semantics.VatGeneralMainline.convert_exact
+#print axioms CnLaw.Semantics.VatGeneralMainline.used_exact
+#print axioms CnLaw.Semantics.VatGeneralMainline.runWithAnnex_eq
+
 -- 城乡养老保险制度衔接暂行办法第5–7条
 #print axioms CnLaw.Generated.pension_system_transition_numbering_ok
 #print axioms CnLaw.Generated.pension_system_transition_increasing_ok
