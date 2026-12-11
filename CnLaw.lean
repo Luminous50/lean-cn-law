@@ -9,6 +9,7 @@ import CnLaw.Generated.LaborContractLaw
 import CnLaw.Generated.LaborContractLawImpl
 import CnLaw.Generated.LaborDispatchInterimRules
 import CnLaw.Generated.LaborArbitrationLaw
+import CnLaw.Generated.LaborArbitrationCaseRules
 import CnLaw.Generated.EnterpriseAnnuityMeasures
 import CnLaw.Generated.AnnualLeaveRegulation
 import CnLaw.Generated.AnnualLeaveMeasures
@@ -54,6 +55,7 @@ import CnLaw.Semantics.Bankruptcy
 import CnLaw.Semantics.ReorganizationPlan
 import CnLaw.Semantics.LaborDispute
 import CnLaw.Semantics.LaborArbitrationLimitation
+import CnLaw.Semantics.LaborArbitrationFinality
 import CnLaw.Semantics.EnterpriseAnnuity
 import CnLaw.Semantics.ThirdPartyWorkInjury
 

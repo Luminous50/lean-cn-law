@@ -250,3 +250,7 @@
 ## 遗赠接受期限与诉讼当事人
 
 假设受遗赠人迟75天得知死讯，3月27日的同一表示在两种起算依据下结果相反。生前已知遗赠且仅缺获悉死讯日期时，案例口径仍采用死亡日，草案口径保留待认定。 [#172](https://github.com/lean-cn-law/lean-cn-law/issues/172) · [《民法典》第201、203、1121、1124、1133条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [解释（一）第44条](https://www.court.gov.cn/zixun/xiangqing/282091.html) · [石景山法院案例](https://sjsqfy.bjcourt.gov.cn/article/detail/2024/02/id/7818576.shtml) · [解释（二）征求意见稿第12条](https://www.court.gov.cn/hudong/xiangqing/516691.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#遗赠接受期限与诉讼当事人)
+
+## 劳动仲裁终局裁决的单项金额门槛
+
+独立只读审查对照调解仲裁法第 47 条第（一）项、第 33 号令第 50 条、衔接意见（一）第 10–12 条和司法解释（一）第 19、20 条，核对了 81 条官方正文、十项语义定理的审计登记与双语生成差异。根据反馈，模型采用「劳动报酬」而非「工资」作为事项类别，限定为劳动者追索，双语映射明确区分仲裁庭分别制书与法院按非终局裁决处理同一混合裁决。 [认领 #337](https://github.com/lean-cn-law/lean-cn-law/issues/337) · [法条与证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#劳动仲裁终局裁决的单项金额门槛)

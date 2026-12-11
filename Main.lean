@@ -54,6 +54,21 @@ private def showDispatchRatio : IO Unit := do
   IO.println s!"    - 另有1名真正外包人员：{ordinary { atCap with genuineOutsourcing := 1 }}；如果查明实为派遣：{ordinary { atCap with confirmedAsDispatch := 1 }}"
   IO.println s!"    - 已核定为外国企业常驻代表机构的派遣使用：{describe (assess (.exempt .foreignEnterpriseResidentRepresentativeOffice) none)}"
 
+open CnLaw.Semantics.LaborArbitrationFinality in
+private def showArbitrationFinality : IO Unit := do
+  let minimum := 200_000
+  let wages : AwardItem := ⟨.laborRemuneration, 2_400_000⟩
+  let compensation : AwardItem := ⟨.economicCompensation, 1_800_000⟩
+  let showCheck := fun (result : Option Bool) => match result with
+    | some true => "满足"
+    | some false => "不满足"
+    | none => "输入无效"
+  IO.println s!"    - 调解仲裁法第47条第（一）项：月最低工资 {formatFen minimum}，单项门槛 {formatFen (thresholdFen minimum)}"
+  IO.println s!"      工资 {formatFen wages.awardedFen}、经济补偿 {formatFen compensation.awardedFen}，合计 {formatFen (wages.awardedFen + compensation.awardedFen)}，全项终局金额条件：{showCheck (allItemsWithinCap minimum [wages, compensation])}"
+  for extra in [1, 100] do
+    let above := { wages with awardedFen := wages.awardedFen + extra }
+    IO.println s!"      工资增至 {formatFen above.awardedFen}，该项金额条件：{showCheck (itemWithinCap minimum above)}；经济补偿项仍{showCheck (itemWithinCap minimum compensation)}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -94,6 +109,7 @@ def main : IO Unit := do
   let adjustments := CnLaw.Semantics.LaborArbitrationLimitation.adjustmentExample
   IO.println s!"    - 调解仲裁法第27条欠薪算例（在职、终止满一年截止前、次日）：{repr wages}"
   IO.println s!"    - 同条普通争议算例（期内中断、中止92天、届满后才主张）：{repr adjustments}"
+  showArbitrationFinality
 
   let plan := CnLaw.Semantics.EnterpriseAnnuity.VestingPlan.exampleEightYears
   let annuity := CnLaw.Semantics.EnterpriseAnnuity.exampleBalances

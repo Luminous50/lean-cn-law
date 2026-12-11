@@ -10,6 +10,7 @@ def corpusDigest? : String → Option String
   | "labor_contract_law_impl" => some "fa82debe3041fe1265755258280c5403cdcbba8b40bcb6b162655a714c0aeed0"
   | "labor_dispatch_interim_rules" => some "43274183740f705652605473c741b0d3f00d252931e4a5a9461f8052cec6b4ee"
   | "labor_arbitration_law" => some "2501af39ba4bfc9402123cd3f5143043cc155da3c5aa4febe15e7e0e3f2a5e12"
+  | "labor_arbitration_case_rules" => some "4a01ab37913f0d6900b029b496a1242d97d0925ad805d623512cfa8318748cec"
   | "annual_leave_regulation" => some "4cc0cfd3e36c8208337d08351c728eea9c614f0747173bede0f714fb0c5474e0"
   | "annual_leave_measures" => some "bdc74b0217748d7210c6f760f387cc5649a0185a1f0b0b276373e3790e068805"
   | "enterprise_annuity_measures" => some "5aef772159c52fc9be30725616c6ddd8f9e4ca46db5a91dd8feb5be499cec99f"

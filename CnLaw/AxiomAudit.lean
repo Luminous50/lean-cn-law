@@ -137,6 +137,8 @@ import CnLaw
 #print axioms CnLaw.Generated.labor_dispute_interp2_increasing_ok
 #print axioms CnLaw.Generated.labor_arbitration_law_numbering_ok
 #print axioms CnLaw.Generated.labor_arbitration_law_increasing_ok
+#print axioms CnLaw.Generated.labor_arbitration_case_rules_numbering_ok
+#print axioms CnLaw.Generated.labor_arbitration_case_rules_increasing_ok
 #print axioms CnLaw.Generated.public_institution_service_reply_numbering_ok
 #print axioms CnLaw.Generated.public_institution_service_reply_increasing_ok
 #print axioms CnLaw.Generated.trade_union_law_interp_numbering_ok
@@ -613,6 +615,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborArbitrationLimitation.wage_example
 #print axioms CnLaw.Semantics.LaborArbitrationLimitation.adjustment_example
 #print axioms CnLaw.Semantics.LaborArbitrationLimitation.leap_year_example
+
+#print axioms CnLaw.Semantics.LaborArbitrationFinality.item_none_iff
+#print axioms CnLaw.Semantics.LaborArbitrationFinality.item_within_iff
+#print axioms CnLaw.Semantics.LaborArbitrationFinality.item_above_iff
+#print axioms CnLaw.Semantics.LaborArbitrationFinality.zero_award_within
+#print axioms CnLaw.Semantics.LaborArbitrationFinality.at_cap_and_one_fen_above
+#print axioms CnLaw.Semantics.LaborArbitrationFinality.group_none_iff
+#print axioms CnLaw.Semantics.LaborArbitrationFinality.group_within_iff
+#print axioms CnLaw.Semantics.LaborArbitrationFinality.group_above_iff
+#print axioms CnLaw.Semantics.LaborArbitrationFinality.sum_above_but_items_within
+#print axioms CnLaw.Semantics.LaborArbitrationFinality.wages_and_compensation_example
 #print axioms CnLaw.Semantics.LaborDispute.education_service_outside_scope_all
 #print axioms CnLaw.Semantics.LaborDispute.education_service_keeps_scope_and_discretion
 #print axioms CnLaw.Semantics.LaborDispute.work_injury_recovery_membership

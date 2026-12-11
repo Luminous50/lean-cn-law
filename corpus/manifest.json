@@ -154,6 +154,25 @@
       "document_number": "中华人民共和国主席令第八十号"
     },
     {
+      "id": "labor_arbitration_case_rules",
+      "local_file": "corpus/labor_arbitration_case_rules.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388307.html",
+      "title_zh": "劳动人事争议仲裁办案规则",
+      "title_en": "Rules for Handling Labor and Personnel Dispute Arbitration Cases",
+      "norm_level": "departmentalRule",
+      "enacted_date": "2017-04-24",
+      "amended_date": "2017-05-08",
+      "effective_date": "2017-07-01",
+      "expected_start_article": 1,
+      "parent_law_id": "labor_arbitration_law",
+      "sha256": "4a01ab37913f0d6900b029b496a1242d97d0925ad805d623512cfa8318748cec",
+      "bytes": 29465,
+      "lines": 409,
+      "document_number": "中华人民共和国人力资源和社会保障部令第33号"
+    },
+    {
       "id": "annual_leave_regulation",
       "local_file": "corpus/annual_leave_regulation.md",
       "lawrefbook_path": "",
