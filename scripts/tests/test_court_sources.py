@@ -129,6 +129,19 @@ class CourtSourcesTest(unittest.TestCase):
         self.assertEqual(hashlib.sha256(body.encode()).hexdigest(),
                          spec.official_source.expected_text_sha256)
 
+    def test_fund_advance_measures_are_complete_and_keep_article_6_items(self):
+        from parsers import child_paths, parse_single_markdown
+
+        spec = next(s for s in SPECS if s.id == "social_insurance_fund_advance_measures")
+        path = Path(__file__).resolve().parents[2] / "corpus" / spec.local_file
+        body = path.read_text(encoding="utf-8").split("<!-- INFO END -->\n\n", 1)[1]
+        self.assertEqual(hashlib.sha256(body.encode()).hexdigest(),
+                         spec.official_source.expected_text_sha256)
+        articles = parse_single_markdown(spec.id, path, spec.local_file)
+        self.assertEqual([a.article_no for a in articles], list(range(1, 19)))
+        self.assertEqual([len(a.paragraphs) for a in articles[5:8]], [2, 1, 1])
+        self.assertEqual(child_paths(articles[5]), [[2, 1], [2, 2], [2, 3], [2, 4]])
+
     def test_insurance_article_56_excerpt_is_complete_and_pinned(self):
         from parsers import parse_single_markdown
 

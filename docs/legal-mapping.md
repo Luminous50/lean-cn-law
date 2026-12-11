@@ -597,6 +597,20 @@
 
 首个实际回归来自公司法 #160、#169。模型按登记机关办理变更登记的日期选取材料规范。该日期与股东会作出决议的日期可以不同。对 2026 年 5 月 1 日前办理的登记，这组候选保留待查。自该日起，用同一组候选可复验扣除失权股权后的表决结果，章程另有规定时沿用已核实的章程输入。核验的是给定依据与事实下的表决条件。[公司法证明](../CnLaw/Semantics/CompanyLaw.lean) · [通用比较](../CnLaw/Kernel/Interpretation.lean) [总局通知第二部分第（一）项](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/djzcj/art/2026/art_3321d681741f48cfa3a8e6ef4b15cccd.html) · [附件二第 9 页](https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/b16a7109d54e4cf6aff0a2b893ef6fc7.pdf#page=9)
 
+## 单位未依法缴纳工伤保险费时的基金先行支付
+
+| 条款 | 核验规则 | Lean 定义与定理 |
+|---|---|---|
+| 《社会保险法》第 41 条第 1 款、办法第 6 条 | 已认定工伤且单位未依法缴费，单位先依法支付待遇，不以书面申请或催告为前提。先行支付申请由职工或其近亲属持认定决定书及有关材料书面提出，并符合第 6 条第 2 款四项情形之一。是否符合由经办核实，不把仲裁或诉讼设为共同前提。 | `employerDuty`、`employer_duty_iff`、`application_boundaries` |
+| 办法第 7–8 条 | 经办机构收到合格申请后应在 3 个工作日内发书面催告，要求单位在 5 个工作日内核实并依法支付，并告知先行支付后的偿还责任。期限届满未按时足额支付，基金仅先行支付核定基金项目中仍未支付的金额，不垫付单位专属项目。 | `notice_boundaries`、`payment_window_boundary`、`advance_due_iff`、`no_duplicate_or_zero_advance` |
+| 《社会保险法》第 41 条第 2 款、办法第 7 条与第 13 条 | 实际先行支付后，单位负偿还义务，经办机构应责令其在 10 日内偿还。单位逾期未偿的，可依法按第 63 条追偿。模型输出责令单位在 10 日内偿还实际先行支付金额的分支，不表示已经责令、执行或追回。 | `assessRepayment`、`disbursement_unconfirmed_or_zero`、`repayment_principal_iff` |
+
+复用 2018 年 12 月 29 日修正生效的《社会保险法》。办法原自 2011 年 7 月 1 日施行，本库收录人社部令第 38 号自 2018 年 12 月 14 日修订生效的第 1–18 条正文。该决定改动办法第 4 条，未改动第 6–8 条。第 8 条所涉项目以依法核定结果为输入，参照《社会保险法》第 38、39 条及《工伤保险条例》的待遇规则，不由模型自行分类或计价。[法律语料](../corpus/social_insurance_law.md) · [办法语料](../corpus/social_insurance_fund_advance_measures.md) · [国家税务总局修订文本](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5192939/content.html) · [人社部第 38 号令](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201901/t20190103_780736.html) · [《工伤保险条例》](https://www.court.gov.cn/shenpan/xiangqing/2182.html)
+
+模型在同批基金项目尚未先行支付时，按整数分记录原核定额及单位实付中逐项目核实可冲抵该项待遇的金额合计。同批内一项的超付不得径行抵另一项欠付，实付归属或单项超付的处理未核实则待核。其他所需事实缺失或合计冲抵额超过核定额时也待核。催告以经核实可据以计算期限的书面催告为前提，只比较已完整届满的付款工作日，不自行推算送达、节假日或催告迟发的后果。模型不处理第三人致伤、工伤认定期限、补缴后的新发生费用、跨基金结算、迟延受偿后的退款或实际追偿执行。[模型与定理](../CnLaw/Semantics/WorkInjuryFundAdvance.lean) · [认领 #374](https://github.com/lean-cn-law/lean-cn-law/issues/374)
+
+验收例中，已认定工伤、已收到合格申请，核定基金项目为 6,000 元。单位在催告期限内足额支付，基金不重复支付。到期且在首次先行支付前仍分文未付，基金应先行支付 6,000 元。实际支付后，经办机构才应责令单位在 10 日内偿还 6,000 元。若只差 1 分，且该差额已归入同一批基金项目，到期仅先行支付 1 分。`acceptance_examples` 和 `one_fen_shortfall` 核验这些边界。
+
 ## 重新就业后再次失业的失业保险金期限
 
 | 条款 | 核验规则 | Lean 定义与定理 |
