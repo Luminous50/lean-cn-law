@@ -16,7 +16,8 @@ namespace CnLawAudit
 open Lean Elab Command
 
 /-- The supported command subset contains no user-defined command elaborators. -/
-private partial def theoremSpans (cmd : Syntax) : Except String (Array (Nat × Nat)) := do
+private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) :
+    Except String (Array (Nat × Nat)) := do
   let kind := cmd.getKind
   if kind == ``Parser.Command.declaration then
     let decl := cmd[1]
@@ -32,16 +33,33 @@ private partial def theoremSpans (cmd : Syntax) : Except String (Array (Nat × N
     return #[]
   if kind == ``Parser.Command.mutual then
     let mut result := #[]
-    for child in cmd[1].getArgs do result := result ++ (← theoremSpans child)
+    for child in cmd[1].getArgs do result := result ++ (← theoremSpans child replay)
     return result
   if kind == ``Parser.Command.in then
-    return (← theoremSpans cmd[0]) ++ (← theoremSpans cmd[2])
+    return (← theoremSpans cmd[0] replay) ++ (← theoremSpans cmd[2] replay)
+  if replay && #[``Parser.Command.eval, ``Parser.Command.evalBang, ``Parser.Command.check,
+      ``Parser.Command.guardCmd].contains kind then
+    return #[]
   unless #[``Parser.Command.moduleDoc, ``Parser.Command.namespace, ``Parser.Command.section,
       ``Parser.Command.end, ``Parser.Command.eoi, ``Parser.Command.open,
       ``Parser.Command.variable, ``Parser.Command.universe, ``Parser.Command.set_option,
       ``Parser.Command.attribute, ``Parser.Command.include, ``Parser.Command.omit].contains kind do
     throw s!"Unsupported source command for theorem inventory: {kind}"
   return #[]
+
+/-- Replays may use anonymous assertions and private helpers. Public theorems must be audited. -/
+def checkReplayDeclarations (env : Environment) (paths : Array System.FilePath) : IO Unit := do
+  for path in paths do
+    let source := (← IO.FS.readFile path).replace "\r\n" "\n"
+    let parsed ← Parser.testParseModule env path.toString source
+    for cmd in parsed[1].getArgs do
+      match theoremSpans cmd (replay := true) with
+      | .error message => throw <| IO.userError s!"{path}: {message}"
+      | .ok spans =>
+        if let some (start, _) := spans[0]? then
+          let pos := source.toFileMap.toPosition ⟨start⟩
+          throw <| IO.userError <| s!"{path}:{pos.line}:{pos.column + 1}: public theorem in judgment replay. " ++
+            "Move it to an audited module or use an anonymous example."
 
 /-- Read an audit manifest using Lean's parser, without executing its commands. -/
 def parseAudit (env : Environment) (auditPath : System.FilePath) : IO (Array Name) := do
@@ -58,8 +76,9 @@ def parseAudit (env : Environment) (auditPath : System.FilePath) : IO (Array Nam
 
 /-- Emit one JSON inventory of explicit public theorems and active audit commands. -/
 def collectInventory (root : System.FilePath) (modules : Array Name)
-    (auditPath : System.FilePath) : CommandElabM Unit := do
+    (auditPath : System.FilePath) (replayPaths : Array System.FilePath := #[]) : CommandElabM Unit := do
   let env ← getEnv
+  liftIO <| checkReplayDeclarations env replayPaths
   let mut sources : Std.HashMap Name String := {}
   let mut expectedSpans : Std.HashMap Name (Array (Nat × Nat)) := {}
   for mod in modules do

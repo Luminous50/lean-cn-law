@@ -55,6 +55,26 @@ As our contributor base and statutory corpus grow, please follow these standards
      python scripts/sync_contributors.py --check
      python scripts/verify.py
      ```
+   - Place judgment replays directly under `scripts/judgments/` as `.lean` files. Cite the decision and the issue being checked. Each script provides `main : IO UInt32` and returns a nonzero exit code on disagreement. Use anonymous `example` declarations or private theorems in replays. Put reusable public theorems in `CnLaw/` and register them in the axiom audit. After the axiom audit, the verifier runs replays in filename order, reports the first failing file, and stops. To rerun one from the repository root, run `lake build` followed by `lake env lean --run scripts/judgments/<filename>.lean`.
 4. **Review Process & Documentation System**
    - Claim a scope and acceptance example in the linked issue. Once ready, one independent reviewer covers statutory fidelity, formal and engineering quality, and legislative technique and bilingual communication. The author addresses findings. Maintainers inspect the entire external fork diff before approving CI.
    - Read [`AGENTS.md`](AGENTS.md) for supreme principles, [`docs/en/developer-guide.md`](docs/en/developer-guide.md) for architecture, the 5-step statute recipe, and Stage III batch-pipeline rules, [`docs/en/maintainer-playbook.md`](docs/en/maintainer-playbook.md) for maintainer protocols, [`docs/en/STATUS.md`](docs/en/STATUS.md) and [`docs/decisions.md`](docs/decisions.md) for current status and recorded choices, and [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) for the PR checklist.
+
+### Build the pilot modules by legal department
+
+Run any of the following Lake targets from the repository root. The table lists the current pilot module for each legal department. Each target builds the shared `CnLaw.Kernel.Basic` dependency and uses the existing Lean import paths.
+
+| Command | Pilot module |
+|---|---|
+| `lake build CnLawSocialLaw` | `CnLaw.Generated.LaborContractLaw` (Labor Contract Law) |
+| `lake build CnLawCivilCommercialLaw` | `CnLaw.Generated.CivilCodeContracts` (Civil Code, Book on Contracts) |
+| `lake build CnLawCriminalLaw` | `CnLaw.Generated.CriminalLawGeneral` (Criminal Law, General Provisions) |
+| `lake build CnLawEconomicLaw` | `CnLaw.Generated.IncomeTaxLaw` (Individual Income Tax Law) |
+
+Run the same build isolation check as CI from the repository root. The script uses the current working tree's sources and starts each target in its own empty build directory. It checks that the target module and shared kernel produce `.olean` files and that no `.olean` files were produced for the other three pilot modules or their submodules, such as the Civil Code contracts shards.
+
+```sh
+python scripts/check_department_builds.py
+```
+
+Before submitting a change, still run the default `lake build`, `lake exe cnlaw-audit`, and the four checks above.

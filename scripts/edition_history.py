@@ -55,7 +55,11 @@ def render_history(editions, archived, articles, events, modules):
         return list(seen), lean_list(rendered)
 
     old_ends = {}
-    histories = set()
+    # Current editions already have a recorded commencement date, even when
+    # their legislative history has not been ingested. Archived editions still
+    # need an explicit event; do not guess an open-ended historical interval.
+    archived_ids = {entry["id"] for entry in archived}
+    histories = set(meta) - archived_ids
     seen_events = set()
     introduced = set()
     event_rows = []
@@ -107,6 +111,11 @@ def render_history(editions, archived, articles, events, modules):
                         )
                     seen_links[link] = change_index
             changes.append(f"⟨{before}, {after}⟩")
+        insertions = {target for source, target in seen_links if source is None}
+        removals = {source for source, target in seen_links if target is None}
+        for source, target in seen_links:
+            if source is not None and target is not None and (source in removals or target in insertions):
+                raise ValueError(f"Conflicting insertion or removal in {ident}: {source} -> {target}")
         authority = "none"
         if event.get("authority_position"):
             authority = "some " + render_position(event["authority_position"], meta)

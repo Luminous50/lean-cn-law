@@ -2,6 +2,55 @@
   "schema_version": "0.1.0",
   "corpora": [
     {
+      "id": "social_insurance_law",
+      "title_zh": "中华人民共和国社会保险法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/社会保险法",
+      "articles": 98,
+      "paragraphs": 156,
+      "items": 45,
+      "open_texture_articles": 21,
+      "open_texture_breakdown": {
+        "discretionaryMay": 16,
+        "reasonableScope": 6,
+        "indeterminateStandard": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "unemployment_insurance_regulation",
+      "title_zh": "失业保险条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 33,
+      "paragraphs": 43,
+      "items": 28,
+      "open_texture_articles": 10,
+      "open_texture_breakdown": {
+        "discretionaryMay": 6,
+        "reasonableScope": 2,
+        "indeterminateStandard": 1,
+        "severityThreshold": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "unemployment_benefit_measures",
+      "title_zh": "失业保险金申领发放办法",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 30,
+      "paragraphs": 31,
+      "items": 11,
+      "open_texture_articles": 9,
+      "open_texture_breakdown": {
+        "reasonableScope": 1,
+        "discretionaryMay": 7,
+        "severityThreshold": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "labor_contract_law",
       "title_zh": "中华人民共和国劳动合同法",
       "norm_level": "nationalLaw",
@@ -34,6 +83,50 @@
         "indeterminateStandard": 2,
         "reasonableScope": 1,
         "severityThreshold": 3
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "labor_arbitration_law",
+      "title_zh": "中华人民共和国劳动争议调解仲裁法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/劳动争议调解仲裁法",
+      "articles": 54,
+      "paragraphs": 81,
+      "items": 34,
+      "open_texture_articles": 31,
+      "open_texture_breakdown": {
+        "reasonableScope": 5,
+        "discretionaryMay": 27,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "annual_leave_regulation",
+      "title_zh": "职工带薪年休假条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 10,
+      "paragraphs": 15,
+      "items": 5,
+      "open_texture_articles": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "annual_leave_measures",
+      "title_zh": "企业职工带薪年休假实施办法",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 19,
+      "paragraphs": 28,
+      "items": 0,
+      "open_texture_articles": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1
       },
       "parenthesis_issues": 0
     },
@@ -342,7 +435,7 @@
       "china_law_path": "",
       "articles": 71,
       "paragraphs": 151,
-      "items": 38,
+      "items": 35,
       "open_texture_articles": 18,
       "open_texture_breakdown": {
         "indeterminateStandard": 5,
@@ -357,8 +450,8 @@
       "norm_level": "judicialInterpretation",
       "china_law_path": "",
       "articles": 69,
-      "paragraphs": 157,
-      "items": 23,
+      "paragraphs": 152,
+      "items": 28,
       "open_texture_articles": 40,
       "open_texture_breakdown": {
         "discretionaryMay": 32,
@@ -838,18 +931,128 @@
       "open_texture_articles": 0,
       "open_texture_breakdown": {},
       "parenthesis_issues": 0
+    },
+    {
+      "id": "insurance_law_2015_article_56",
+      "title_zh": "中华人民共和国保险法（第五十六条节录）",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/保险法",
+      "articles": 1,
+      "paragraphs": 4,
+      "items": 0,
+      "open_texture_articles": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "consumer_protection_law",
+      "title_zh": "中华人民共和国消费者权益保护法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "",
+      "articles": 63,
+      "paragraphs": 103,
+      "items": 36,
+      "open_texture_articles": 24,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 4,
+        "reasonableScope": 10,
+        "discretionaryMay": 13,
+        "indeterminateStandard": 1,
+        "severityThreshold": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "consumer_protection_impl",
+      "title_zh": "中华人民共和国消费者权益保护法实施条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 53,
+      "paragraphs": 82,
+      "items": 0,
+      "open_texture_articles": 21,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 2,
+        "reasonableScope": 13,
+        "discretionaryMay": 9,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "road_traffic_safety_law",
+      "title_zh": "中华人民共和国道路交通安全法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/道路交通安全法",
+      "articles": 124,
+      "paragraphs": 225,
+      "items": 52,
+      "open_texture_articles": 36,
+      "open_texture_breakdown": {
+        "indeterminateStandard": 1,
+        "reasonableScope": 14,
+        "discretionaryMay": 24,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "road_traffic_safety_law_impl",
+      "title_zh": "中华人民共和国道路交通安全法实施条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "行政法规/道路交通安全法实施条例",
+      "articles": 115,
+      "paragraphs": 169,
+      "items": 133,
+      "open_texture_articles": 23,
+      "open_texture_breakdown": {
+        "reasonableScope": 6,
+        "discretionaryMay": 19
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "gradual_retirement_decision",
+      "title_zh": "全国人民代表大会常务委员会关于实施渐进式延迟法定退休年龄的决定",
+      "norm_level": "nationalLaw",
+      "china_law_path": "",
+      "articles": 9,
+      "paragraphs": 11,
+      "items": 0,
+      "open_texture_articles": 3,
+      "open_texture_breakdown": {
+        "discretionaryMay": 3
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "flexible_retirement_interim_measures",
+      "title_zh": "实施弹性退休制度暂行办法",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 14,
+      "paragraphs": 15,
+      "items": 0,
+      "open_texture_articles": 5,
+      "open_texture_breakdown": {
+        "discretionaryMay": 3,
+        "reasonableScope": 3
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 52,
-    "articles": 3054,
+    "corpora_count": 65,
+    "articles": 3677,
     "unnumbered_sections": 1,
-    "paragraphs": 4656,
-    "items": 1365,
-    "open_texture_articles": 1089,
+    "paragraphs": 5614,
+    "items": 1711,
+    "open_texture_articles": 1275,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 915,
-    "in_scope_resolved_refs": 915,
+    "resolved_refs": 1073,
+    "in_scope_resolved_refs": 1073,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,
@@ -858,12 +1061,12 @@
   },
   "repealed_paragraphs": [
     {
-      "law_id": "labor_dispute_interp1",
       "article": 32,
       "paragraph": 1,
       "effective_date": "2025-09-01",
       "authority_id": "labor_dispute_interp2",
-      "authority_article": 21
+      "authority_article": 21,
+      "law_id": "labor_dispute_interp1"
     }
   ],
   "historical_ref_details": [
