@@ -1177,3 +1177,82 @@ Corpus source: `corpus/civil_code_contracts.md` (Arts. 563–566). Positive rule
 | Art. 566: termination of unperformed obligations, remedies/damages, breach liability, and guarantor liability survival defaults | `evaluateTerminationConsequences` | `art566_not_terminated_yields_none`, `art566_breach_and_guarantor_default_rules` |
 
 **Scope boundaries:** One year is modeled as 365 days (common-year arithmetic approximation, without leap-year/holiday adjustments); substantive breach findings, reasonableness of grace/advance periods, objection proceedings, and damage quantification remain external determinations.
+---
+
+## Civil Code Litigation Divorce Separation Periods, Refiling & Filing Bars (`CnLaw/Semantics/DivorceLitigation.lean`)
+
+Corpus source: `corpus/civil_code_family.md` (Arts. 1079–1082). Positive rule verification (10 public theorems, complementary to `DivorceRegistration.lean` and `DivorceCoolingOff.lean`, which cover consensual registration divorce); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1079: two-year separation (730-day approx.), one-year post-denial refiling (365-day approx.), missing spouse, and mediation-failure gate | `hasFullTwoYearSeparation`, `hasFullOneYearPostDenialSeparation`, `shouldGrantLitigationDivorce` | `art1079_separation_2yr_and_refiling_1yr_concrete`, `art1079_declared_missing_grants_divorce`, `art1079_post_denial_one_year_grants_divorce`, `art1079_general_breakdown_requires_failed_mediation` |
+| Art. 1080: marriage dissolution upon registration or effective judgment/mediation | `isMarriageDissolved` | `art1080_dissolution_triggers_iff` |
+| Art. 1081: active-military spouse consent requirement and major-fault exception | `militarySpouseDivorceAllowed` | `art1081_military_consent_or_major_fault` |
+| Art. 1082: pregnancy, one-year post-childbirth (365-day approx.), six-month post-termination (180-day approx.) bars, exceptions, and all-`none` fallback | `isHusbandDivorceFilingBarred` | `art1082_bar_and_exceptions_concrete`, `art1082_wife_filing_or_court_necessity_lifts_bar`, `art1082_pregnancy_always_bars_husband_without_exception`, `art1082_all_none_not_pregnant_not_barred` |
+
+**Scope boundaries:** Two years (730 days), one year (365 days), and six months (180 days) are common-year arithmetic approximations; substantive emotional breakdown, military major fault, and judicial necessity are supplied as boolean findings.
+---
+
+## Civil Code Creditor Revocation Right, 1yr/5yr Periods & Scope (`CnLaw/Semantics/CreditorRevocation.lean`)
+
+Corpus sources: `corpus/civil_code_contracts.md` (Arts. 538–542) and `corpus/civil_code_contract_general_interp.md` (Arts. 42, 45). Positive rule verification (10 public theorems, paired with `CreditorSubrogation.lean` and aligned with `CivilTimeLimits.lean`); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 538–539 & Interp. Art. 42: gratuitous/onerous grounds, counterparty knowledge, 70%/130% exact cross-multiplication, and related-party exemption | `isUnreasonablyLowPrice`, `isUnreasonablyHighPrice`, `hasSubstantiveRevocationRight` | `interp42_price_threshold_cross_mul_concrete`, `art538_gratuitous_no_counterparty_knowledge_needed`, `art539_onerous_requires_counterparty_knowledge`, `interp42_related_party_not_bound_by_70_130_threshold` |
+| Art. 540 & Interp. Art. 45: divisible claim-capped revocation and indivisible full revocation | `revocableAmount` | `art540_divisible_revocable_le_claim`, `interp45_indivisible_revokes_full_act` |
+| Art. 541: one-year (365-day approx.) and five-year (1825-day approx.) dual cutoffs and `none` fallback | `evaluateRevocationPeriod` | `art541_one_year_and_five_year_cliff_concrete`, `art541_five_year_absolute_cap_extinguishes`, `art541_unexercised_none_is_unexercised` |
+| Art. 542: ab initio invalidity upon revocation | `isBindingAfterRevocation` | `art542_revoked_act_void_ab_initio` |
+
+**Scope boundaries:** One year (365 days) and five years (1825 days) are common-year arithmetic approximations; impairment of claim, counterparty knowledge, necessary expense quantification, and jurisdiction/joinder rules (Interp. Arts. 44, 46) remain external determinations.
+---
+
+## Civil Code Insecurity Defense Suspension, Notice & Resumption (`CnLaw/Semantics/InsecurityDefense.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Arts. 527–528). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 527: first-performer requirement, four statutory grounds, conclusive-evidence gate, and wrongful-suspension breach liability | `InsecurityGround`, `evaluateInsecurityDefense` | `art527_four_grounds_all_valid_with_evidence`, `art527_no_evidence_suspension_is_breach`, `art527_no_ground_suspension_is_breach`, `art527_not_first_performer_not_applicable` |
+| Art. 528: timely notice, resumption on appropriate security or restored capacity, grace-period expiry (day 130 vs. 131) termination transition, and `none` conservative fallback | `evaluateInsecurityDefense` | `art527_528_state_machine_concrete`, `art528_must_notify_after_valid_suspension`, `art528_appropriate_security_requires_resumption`, `art528_restored_capacity_prevents_termination`, `art528_missing_grace_or_dates_never_auto_terminates`, `art528_grace_expired_without_cure_allows_termination` |
+
+**Scope boundaries:** Evidentiary sufficiency, deterioration facts, appropriateness of security, and grace-period length remain external factual determinations; post-termination notice and consequences connect to Arts. 565–566.
+---
+
+## Civil Code Sale Inspection Periods, Quality Warranty & Two-Year Notice Limit (`CnLaw/Semantics/SaleInspectionPeriod.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Arts. 620–623). Positive rule verification (10 public theorems, without citing `corpus/sale_contract_interp.md`); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 620–621: agreed-period default, two-year cap (730-day approx.), quality-warranty override, seller bad-faith exemption, and `deliveryDay = none` fallback | `evaluateInspectionNotice` | `art621_two_year_and_warranty_switch_concrete`, `art621_seller_bad_faith_always_unrestricted`, `art621_missing_delivery_day_undetermined`, `art621_agreed_period_no_notice_deemed_conforming`, `art621_warranty_overrides_two_year_cap` |
+| Art. 622: overly short agreed period restricted to apparent defects; statutory floor never shortened | `effectivePeriodWithStatutoryFloor`, `evaluateInspectionNotice` | `art622_art623_short_period_and_receipt_concrete`, `art622_statutory_floor_never_shortened`, `art622_too_short_agreed_period_only_binds_apparent` |
+| Art. 623: signed receipt presumption when no inspection period is agreed and rebuttal by contrary evidence | `receiptPresumesApparentInspection` | `art623_contrary_evidence_rebuts_presumption`, `art623_presumption_requires_no_agreed_period_and_listed_specs` |
+
+**Scope boundaries:** Two years is modeled as 730 days (common-year arithmetic approximation); reasonableness of periods, trade usage, seller knowledge, and rebuttal proof remain external determinations.
+---
+
+## Civil Code Construction Price Priority Period, Ranking & Waiver Limits (`CnLaw/Semantics/ConstructionPricePriority.lean`)
+
+Corpus sources: `corpus/civil_code_contracts.md` (Art. 807) and `corpus/construction_contract_interp1.md` (Arts. 35–37, 41–42). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 807 & Interp. I Arts. 35, 37: contracting contractor eligibility, suitability for discount/auction, and decoration projects | `evaluateConstructionPriority` | `art807_unsuitable_project_denied`, `interp35_non_contractor_denied`, `interp37_decoration_suitable_supported` |
+| Interp. I Art. 36: priority over mortgages and ordinary claims and exact three-tier proceeds conservation | `claimantRank`, `allocateConstructionProceeds` | `interp36_contractor_outranks_mortgage_and_ordinary`, `interp36_allocation_conservation_concrete`, `interp36_proceeds_conserved` |
+| Interp. I Art. 41: 18-month (540-day common-month approx.) statutory cap, reasonable-period cutoff, and `none` fallback | `effectivePriorityDeadline`, `evaluateConstructionPriority` | `interp41_18month_and_reasonable_cliff_concrete`, `interp41_effective_deadline_never_exceeds_540` |
+| Interp. I Art. 42: waiver/restriction invalid when harming construction workers vs. effective otherwise | `evaluateConstructionPriority` | `interp42_waiver_harming_workers_invalid`, `interp42_waiver_not_harming_workers_denies` |
+
+**Scope boundaries:** 18 months is modeled as 540 days (`18 × 30` common-month arithmetic approximation); quality qualification (Art. 38), exclusion of liquidated damages (Art. 40), consumer homebuyer super-priority, and worker-harm proof remain external determinations.
+---
+
+## Civil Code Traffic Three-Tier Compensation Order & Gratuitous Ride Reduction (`CnLaw/Semantics/TrafficCompensationOrder.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Arts. 1213, 1217). Positive rule verification (10 public theorems, complementary to `TrafficVictimReservation.lean`); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1213: compulsory→commercial→tortfeasor three-tier order, monetary conservation, cap bounds, non-fault `none`, and uninsured (`none`) remainder | `TierAllocation`, `allocateThreeTierCompensation` | `art1213_three_tier_boundaries_concrete`, `art1213_allocation_conserved`, `art1213_not_at_fault_returns_none`, `art1213_within_compulsory_limit_zero_commercial_and_tortfeasor`, `art1213_no_commercial_insurance_tortfeasor_pays_remainder`, `art1213_tier_caps_respected` |
+| Art. 1217: non-operating gratuitous-ride reduction biconditional, operating-vehicle exclusion, and intentional/gross-negligence bar | `GratuitousRideInput`, `shouldReduceGratuitousRideLiability` | `art1217_gratuitous_ride_all_branches_concrete`, `art1217_operating_vehicle_no_reduction`, `art1217_intentional_or_gross_negligence_bars_reduction`, `art1217_reduction_iff` |
+
+**Scope boundaries:** Regulatory compulsory-insurance limits are not in `corpus/` and are supplied as explicit parameters; sub-limit splits (medical/death/property), commercial policy exclusions, exact reduction percentages, and uninsured-obligor liability remain external determinations.

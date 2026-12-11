@@ -1177,3 +1177,82 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 566 条：终止履行、恢复原状/赔偿、违约解除违约责任与主合同解除后担保人责任延续默认规则 | `evaluateTerminationConsequences` | `art566_not_terminated_yields_none`, `art566_breach_and_guarantor_default_rules` |
 
 **建模边界：**一年按 365 日平年整日算术近似（不替代闰年/节假日顺延核算）；法定解除事由的实体认定、“合理期限”长短、解除异议确认程序与恢复原状/损失具体数额由外部裁量。
+---
+
+## 《民法典》诉讼离婚分居期间、再次起诉与离婚请求权限制（`CnLaw/Semantics/DivorceLitigation.lean`）
+
+语料依据：`corpus/civil_code_family.md`（第 1079–1082 条）。本专题为现行规则正面实现核验（10 条公开定理，与建模协议登记离婚的 `DivorceRegistration.lean`、`DivorceCoolingOff.lean` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1079 条：分居满二年（730 日近似）、判后又分居满一年（365 日近似）、宣告失踪与调解无效要件 | `hasFullTwoYearSeparation`, `hasFullOneYearPostDenialSeparation`, `shouldGrantLitigationDivorce` | `art1079_separation_2yr_and_refiling_1yr_concrete`, `art1079_declared_missing_grants_divorce`, `art1079_post_denial_one_year_grants_divorce`, `art1079_general_breakdown_requires_failed_mediation` |
+| 第 1080 条：离婚登记完成或判决书/调解书生效即解除婚姻关系 | `isMarriageDissolved` | `art1080_dissolution_triggers_iff` |
+| 第 1081 条：现役军人配偶离婚同意要件及军人重大过错例外 | `militarySpouseDivorceAllowed` | `art1081_military_consent_or_major_fault` |
+| 第 1082 条：怀孕期间、分娩后一年（365 日近似）、终止妊娠后六个月（180 日近似）男方起诉限制、两项例外及全 `none` 兜底 | `isHusbandDivorceFilingBarred` | `art1082_bar_and_exceptions_concrete`, `art1082_wife_filing_or_court_necessity_lifts_bar`, `art1082_pregnancy_always_bars_husband_without_exception`, `art1082_all_none_not_pregnant_not_barred` |
+
+**建模边界：**二年（730 日）、一年（365 日）、六个月（180 日）均为平年整日算术近似；感情确已破裂、军人重大过错及法院认为确有必要受理男方离婚请求均以布尔事实承载，属外部司法裁量。
+---
+
+## 《民法典》债权人撤销权成立、一年/五年期间与行使范围（`CnLaw/Semantics/CreditorRevocation.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 538–542 条）与 `corpus/civil_code_contract_general_interp.md`（第 42、45 条）。本专题为现行规则正面实现核验（10 条公开定理，与 `CreditorSubrogation.lean` 互补并与 `CivilTimeLimits.lean` 口径一致），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 538–539 条、解释第 42 条：无偿/有偿处分要件、相对人恶意、70%/130% 精确交叉乘法与亲属/关联关系例外 | `isUnreasonablyLowPrice`, `isUnreasonablyHighPrice`, `hasSubstantiveRevocationRight` | `interp42_price_threshold_cross_mul_concrete`, `art538_gratuitous_no_counterparty_knowledge_needed`, `art539_onerous_requires_counterparty_knowledge`, `interp42_related_party_not_bound_by_70_130_threshold` |
+| 第 540 条、解释第 45 条：可分标的全称以债权额为限截断、不可分标的全部撤销 | `revocableAmount` | `art540_divisible_revocable_le_claim`, `interp45_indivisible_revokes_full_act` |
+| 第 541 条：一年（365 日近似）与五年（1825 日近似）双除斥期间截断及 `none` 未行使兜底 | `evaluateRevocationPeriod` | `art541_one_year_and_five_year_cliff_concrete`, `art541_five_year_absolute_cap_extinguishes`, `art541_unexercised_none_is_unexercised` |
+| 第 542 条：行为被撤销后自始没有法律约束力 | `isBindingAfterRevocation` | `art542_revoked_act_void_ab_initio` |
+
+**建模边界：**一年（365 日）与五年（1825 日）为平年整日算术近似；影响债权实现、相对人明知/应知、必要费用数额核定及诉讼管辖合并审理（解释第 44、46 条）由外部裁量。
+---
+
+## 《民法典》不安抗辩权中止履行、通知与恢复履行（`CnLaw/Semantics/InsecurityDefense.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 527、528 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 527 条：先履行主体限定、四类法定事由与确切证据门禁、无确切证据/无事由中止违约责任 | `InsecurityGround`, `evaluateInsecurityDefense` | `art527_four_grounds_all_valid_with_evidence`, `art527_no_evidence_suspension_is_breach`, `art527_no_ground_suspension_is_breach`, `art527_not_first_performer_not_applicable` |
+| 第 528 条：及时通知、提供适当担保或恢复履行能力恢复履行、宽限期届满（第 130 vs 131 日）视为表明不履行可解除及 `none` 保守兜底 | `evaluateInsecurityDefense` | `art527_528_state_machine_concrete`, `art528_must_notify_after_valid_suspension`, `art528_appropriate_security_requires_resumption`, `art528_restored_capacity_prevents_termination`, `art528_missing_grace_or_dates_never_auto_terminates`, `art528_grace_expired_without_cure_allows_termination` |
+
+**建模边界：**确切证据证明标准、四类经营/信用恶化事实、适当担保与合理期限长短均由外部事实认定；解除生效时点与解除后果衔接第 565、566 条。
+---
+
+## 《民法典》买卖合同检验期间、质量保证期与二年通知期限（`CnLaw/Semantics/SaleInspectionPeriod.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 620–623 条）。本专题为现行规则正面实现核验（10 条公开定理，未引用 `corpus/sale_contract_interp.md`），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 620–621 条：约定检验期怠于通知、二年上限（730 日近似）、质保期替代二年、出卖人恶意豁免与收货日 `none` 兜底 | `evaluateInspectionNotice` | `art621_two_year_and_warranty_switch_concrete`, `art621_seller_bad_faith_always_unrestricted`, `art621_missing_delivery_day_undetermined`, `art621_agreed_period_no_notice_deemed_conforming`, `art621_warranty_overrides_two_year_cap` |
+| 第 622 条：约定检验期过短仅限外观瑕疵、法定最低期限底线不可缩短 | `effectivePeriodWithStatutoryFloor`, `evaluateInspectionNotice` | `art622_art623_short_period_and_receipt_concrete`, `art622_statutory_floor_never_shortened`, `art622_too_short_agreed_period_only_binds_apparent` |
+| 第 623 条：未约定检验期限时签收单载明数量型号规格的推定与相反证据推翻 | `receiptPresumesApparentInspection` | `art623_contrary_evidence_rebuts_presumption`, `art623_presumption_requires_no_agreed_period_and_listed_specs` |
+
+**建模边界：**二年按 730 日平年整日算术近似；合理期限长短、约定过短与交易习惯、出卖人明知/应知及相反证据推翻标准由外部事实认定。
+---
+
+## 《民法典》建设工程价款优先受偿权行使期限、顺位与放弃限制（`CnLaw/Semantics/ConstructionPricePriority.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 807 条）与 `corpus/construction_contract_interp1.md`（第 35、36、37、41、42 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 807 条、解释一第 35、37 条：承包人主体资格、工程适宜折价拍卖与装饰装修工程适用 | `evaluateConstructionPriority` | `art807_unsuitable_project_denied`, `interp35_non_contractor_denied`, `interp37_decoration_suitable_supported` |
+| 解释一第 36 条：优先于抵押权和其他债权顺位及工程变价款三层分配严格守恒 | `claimantRank`, `allocateConstructionProceeds` | `interp36_contractor_outranks_mortgage_and_ordinary`, `interp36_allocation_conservation_concrete`, `interp36_proceeds_conserved` |
+| 解释一第 41 条：18 个月（540 日平年整日近似）法定上限与合理期限双边界及 `none` 兜底 | `effectivePriorityDeadline`, `evaluateConstructionPriority` | `interp41_18month_and_reasonable_cliff_concrete`, `interp41_effective_deadline_never_exceeds_540` |
+| 解释一第 42 条：放弃/限制约定在损害建筑工人利益时不予支持 vs 未损害时阻断 | `evaluateConstructionPriority` | `interp42_waiver_harming_workers_invalid`, `interp42_waiver_not_harming_workers_denies` |
+
+**建模边界：**十八个月按 540 日（`18 × 30` 平年整日算术近似）计；工程质量合格（解释一第 38 条）、价款排除违约金（第 40 条）、商品房消费者超级优先权竞合及损害工人利益举证由外部认定。
+---
+
+## 《民法典》机动车交通事故三层赔偿顺位与好意同乘减责（`CnLaw/Semantics/TrafficCompensationOrder.lean`）
+
+语料依据：`corpus/civil_code_tort.md`（第 1213、1217 条）。本专题为现行规则正面实现核验（10 条公开定理，与 `TrafficVictimReservation.lean` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1213 条：交强险→商业险→侵权人三层赔偿顺位、金额守恒、限额约束、非本方责任 `none` 及无商业险（`none`）由侵权人补足 | `TierAllocation`, `allocateThreeTierCompensation` | `art1213_three_tier_boundaries_concrete`, `art1213_allocation_conserved`, `art1213_not_at_fault_returns_none`, `art1213_within_compulsory_limit_zero_commercial_and_tortfeasor`, `art1213_no_commercial_insurance_tortfeasor_pays_remainder`, `art1213_tier_caps_respected` |
+| 第 1217 条：非营运无偿搭乘减责充要条件、营运车辆排除与故意/重大过失除外 | `GratuitousRideInput`, `shouldReduceGratuitousRideLiability` | `art1217_gratuitous_ride_all_branches_concrete`, `art1217_operating_vehicle_no_reduction`, `art1217_intentional_or_gross_negligence_bars_reduction`, `art1217_reduction_iff` |
+
+**建模边界：**现行交强险责任限额未收录于 `corpus/`，作为显式参数输入；交强险三分项限额拆算、商业险免赔条款审查、好意同乘具体减责比例裁量及未投保交强险时投保义务人责任由外部处理。

@@ -666,6 +666,66 @@
 - **第 564 条一年期间与催告合理期限双截断**：以第 100 日知道解除事由为例，核验第 465 日行使有效 vs 第 466 日消灭；经对方第 200 日催告并给 30 日合理期限时，第 230 日有效 vs 第 231 日提前消灭，并全称证明催告后合理期限早于一年届满时逾期即消灭、未行使（`none`）恒返回 `.unexercised`（[`art564_one_year_and_demand_cliff_concrete`](../CnLaw/Semantics/ContractTermination.lean)、[`art564_demand_grace_shortens_one_year`](../CnLaw/Semantics/ContractTermination.lean)）。
 - **第 563、565、566 条不定期合同、通知/诉讼生效日与解除后果**：核验不定期持续性合同须合理期限前通知、普通通知到达日解除、附宽限期通知未履行按届满日解除而宽限期内履行阻断解除、直接起诉/仲裁经确认按副本送达日解除，以及违约解除后的违约责任与主合同解除后担保人责任延续默认规则（[`art565_notice_cure_and_litigation_concrete`](../CnLaw/Semantics/ContractTermination.lean)、[`art566_breach_and_guarantor_default_rules`](../CnLaw/Semantics/ContractTermination.lean)）。
 
+
+---
+
+### 《民法典》婚姻家庭编增补核验：诉讼离婚分居期间、再次起诉与离婚请求权限制（第 1079–1082 条）
+
+本专题在 `CnLaw/Semantics/DivorceLitigation.lean` 中对《民法典》第 1079–1082 条进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；与已合入的 `DivorceRegistration.lean`、`DivorceCoolingOff.lean` 分工互补，本模块仅涉诉讼离婚）。
+
+- **第 1079 条分居满二年与判不准离婚后又分居满一年再诉断崖**：以平年整日算术近似（730 日 / 365 日）核验第 729 日不满二年（`false`）vs 第 730 日满二年（`true`）、判后再分居第 364 日（`false`）vs 第 365 日（`true`），并全称证明一方被宣告失踪及判后满一年再诉应当准予离婚、一般感情破裂须调解无效（[`art1079_separation_2yr_and_refiling_1yr_concrete`](../CnLaw/Semantics/DivorceLitigation.lean)、[`art1079_post_denial_one_year_grants_divorce`](../CnLaw/Semantics/DivorceLitigation.lean)）。
+- **第 1080–1082 条婚姻解除时点、军人配偶同意与男方起诉限制**：核验登记/判决生效/调解书生效解除婚姻关系、现役军人配偶离婚须征得同意或军人有重大过错，以及分娩后一年（第 365/366 日）、终止妊娠后六个月（第 180/181 日）、怀孕全程限制与女方起诉/法院认为确有必要两项例外（[`art1082_bar_and_exceptions_concrete`](../CnLaw/Semantics/DivorceLitigation.lean)、[`art1081_military_consent_or_major_fault`](../CnLaw/Semantics/DivorceLitigation.lean)）。
+
+
+---
+
+### 《民法典》合同编增补核验：债权人撤销权成立要件、一年/五年期间与行使范围（第 538–542 条及《合同编通则解释》第 42、45 条）
+
+本专题在 `CnLaw/Semantics/CreditorRevocation.lean` 中对债权人撤销权进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；与 `CreditorSubrogation.lean` 合为“合同的保全”一组，并与 `CivilTimeLimits.lean` 在 `min (known + 1yr) (act + 5yr)` 双期限截断及闭区间口径上保持一致）。
+
+- **第 541 条一年与五年双除斥期间截断**：按 365 日 / 1825 日平年整日算术近似，核验行为日第 100 日、知道日第 200 日时第 565 日有效 vs 第 566 日消灭；晚至第 1800 日知道时受五年上限截断于第 1925 日有效 vs 第 1926 日消灭，并全称证明超过五年上限恒消灭（[`art541_one_year_and_five_year_cliff_concrete`](../CnLaw/Semantics/CreditorRevocation.lean)、[`art541_five_year_absolute_cap_extinguishes`](../CnLaw/Semantics/CreditorRevocation.lean)）。
+- **第 538–540、542 条及解释第 42、45 条**：采用精确整数交叉乘法核验 70% 低价（699 vs 700）与 130% 高价（1300 vs 1301）边界、亲属/关联关系不受比例限制、无偿与有偿相对人主观要件分流、可分标的以债权额为上限截断与不可分标的全部撤销，以及撤销后自始无约束力（[`interp42_price_threshold_cross_mul_concrete`](../CnLaw/Semantics/CreditorRevocation.lean)、[`art540_divisible_revocable_le_claim`](../CnLaw/Semantics/CreditorRevocation.lean)）。
+
+
+---
+
+### 《民法典》合同编增补核验：不安抗辩权中止履行、通知、恢复履行与解除转换（第 527–528 条）
+
+本专题在 `CnLaw/Semantics/InsecurityDefense.lean` 中对《民法典》第 527、528 条不安抗辩权完整状态机进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；解除后的通知生效与后果衔接第 565、566 条）。
+
+- **第 527 条四类法定事由与确切证据门禁**：核验四类法定事由在具备确切证据并及时通知时均有效中止，而无确切证据或无法定事由（`none`）擅自中止履行恒承担违约责任，且仅先履行一方适用（[`art527_four_grounds_all_valid_with_evidence`](../CnLaw/Semantics/InsecurityDefense.lean)、[`art527_no_evidence_suspension_is_breach`](../CnLaw/Semantics/InsecurityDefense.lean)）。
+- **第 528 条通知、恢复履行与宽限期届满解除转换**：以中止日第 100 日、30 日合理期限为例，核验未通知待通知、提供适当担保或恢复履行能力须恢复履行、第 130 日仍在宽限期内 vs 第 131 日届满视为表明不履行主要债务并可解除合同，且宽限期参数为 `none` 时绝不静默触发解除（[`art527_528_state_machine_concrete`](../CnLaw/Semantics/InsecurityDefense.lean)、[`art528_missing_grace_or_dates_never_auto_terminates`](../CnLaw/Semantics/InsecurityDefense.lean)）。
+
+
+---
+
+### 《民法典》合同编增补核验：买卖合同检验期间、质量保证期与二年通知期限（第 620–623 条）
+
+本专题在 `CnLaw/Semantics/SaleInspectionPeriod.lean` 中对《民法典》第 620–623 条进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；仅涉民法典第 620–623 条，未引用买卖合同司法解释）。
+
+- **第 621 条二年上限与质量保证期优先切换**：以第 100 日收货为例，按 730 日平年整日算术近似核验无约定时第 829、830 日有效 vs 第 831 日视为符合约定；存在 3 年（1095 日）或 1 年（365 日）质量保证期时均适用质保期而不适用二年规则；出卖人恶意时恒不受时间限制（[`art621_two_year_and_warranty_switch_concrete`](../CnLaw/Semantics/SaleInspectionPeriod.lean)、[`art621_seller_bad_faith_always_unrestricted`](../CnLaw/Semantics/SaleInspectionPeriod.lean)）。
+- **第 622–623 条过短约定限缩、法定底线与签收单推定**：核验过短约定仅限外观瑕疵而隐蔽瑕疵回落二年规则、约定/质保期短于法定期间时以法定底线为准，以及未约定检验期限且签收单载明数量型号规格时的外观检验推定与相反证据推翻（[`art622_art623_short_period_and_receipt_concrete`](../CnLaw/Semantics/SaleInspectionPeriod.lean)、[`art623_contrary_evidence_rebuts_presumption`](../CnLaw/Semantics/SaleInspectionPeriod.lean)）。
+
+
+---
+
+### 《民法典》合同编增补核验：建设工程价款优先受偿权行使期限、顺位与放弃限制（第 807 条及《施工合同司法解释（一）》第 35–37、41–42 条）
+
+本专题在 `CnLaw/Semantics/ConstructionPricePriority.lean` 中对建设工程价款优先受偿权进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；与工程项目欠薪垫付专题 #341 依据不同、互不重叠）。
+
+- **解释一第 41 条 18 个月上限与合理期限双边界**：以 540 日（`18 × 30` 平年整日算术近似）核验应付日第 100 日时第 640 日受支持 vs 第 641 日逾期；存在 200 日合理期限时第 300 日受支持 vs 第 301 日逾期；合理期限 700 日仍受 540 日上限截断（[`interp41_18month_and_reasonable_cliff_concrete`](../CnLaw/Semantics/ConstructionPricePriority.lean)、[`interp41_effective_deadline_never_exceeds_540`](../CnLaw/Semantics/ConstructionPricePriority.lean)）。
+- **第 807 条及解释一第 35–37、42 条主体、顺位守恒与放弃限制**：全称证明建设工程价款优先受偿权严格优于抵押权和普通债权且变价款分配严格守恒；核验装饰装修工程适用条件、非签约承包人/不宜折价拍卖工程排除，以及损害建筑工人利益的放弃约定不阻断优先受偿权（[`interp36_proceeds_conserved`](../CnLaw/Semantics/ConstructionPricePriority.lean)、[`interp42_waiver_harming_workers_invalid`](../CnLaw/Semantics/ConstructionPricePriority.lean)）。
+
+
+---
+
+### 《民法典》侵权责任编增补核验：机动车交通事故三层赔偿顺位与好意同乘减责（第 1213、1217 条）
+
+本专题在 `CnLaw/Semantics/TrafficCompensationOrder.lean` 中对《民法典》第 1213、1217 条进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；与聚焦多被侵权人交强险先诉分流的既有 `TrafficVictimReservation.lean` 分工互补）。
+
+- **第 1213 条三层赔偿顺位与全称金额守恒**：以 `compulsoryLimit`（因现行监管限额未收录于 `corpus/`，作为显式参数输入，算例以 200,000 元说明）与 `commercialLimit : Option Nat` 核验交强险限额内外、商业险上限内外及未投保商业险（`none`）五组边界，并全称证明凡属机动车一方责任，三层赔付之和恒等于总损害额且均不超限额（[`art1213_three_tier_boundaries_concrete`](../CnLaw/Semantics/TrafficCompensationOrder.lean)、[`art1213_allocation_conserved`](../CnLaw/Semantics/TrafficCompensationOrder.lean)）。
+- **第 1217 条好意同乘减责充要条件**：完整核验非营运机动车 × 无偿搭乘 × 属于本方责任 × 无故意或重大过失四维组合分支，全称证明营运车辆及使用人故意/重大过失恒不适用减责（[`art1217_gratuitous_ride_all_branches_concrete`](../CnLaw/Semantics/TrafficCompensationOrder.lean)、[`art1217_reduction_iff`](../CnLaw/Semantics/TrafficCompensationOrder.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

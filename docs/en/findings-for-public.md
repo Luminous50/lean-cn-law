@@ -661,6 +661,66 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 - **Art. 564 One-Year & Demand-Grace Cutoffs**: Anchors knowledge on day 100 to verify day-465 exercise is `.alive` vs. day-466 `.extinguished`, and a day-200 demand with 30-day grace cuts off at day 230 (`.alive`) vs. day 231 (`.extinguished`), universally proving shorter demand grace extinguishes the right earlier and `exerciseDay = none` returns `.unexercised` ([`art564_one_year_and_demand_cliff_concrete`](../../CnLaw/Semantics/ContractTermination.lean), [`art564_demand_grace_shortens_one_year`](../../CnLaw/Semantics/ContractTermination.lean)).
 - **Arts. 563, 565 & 566 Notice/Litigation Effective Dates & Consequences**: Verifies advance-notice requirement for indefinite continuing contracts, plain notice arrival vs. cure-deadline auto-termination (blocked if performed within cure) vs. confirmed lawsuit/arbitration copy service date, and default breach-liability and guarantor-liability survival rules ([`art565_notice_cure_and_litigation_concrete`](../../CnLaw/Semantics/ContractTermination.lean), [`art566_breach_and_guarantor_default_rules`](../../CnLaw/Semantics/ContractTermination.lean)).
 
+
+---
+
+### Civil Code Marriage & Family Book Verification: Litigation Divorce Separation Periods, Refiling & Filing Bars (Arts. 1079–1082)
+
+`CnLaw/Semantics/DivorceLitigation.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries; complementary to `DivorceRegistration.lean` and `DivorceCoolingOff.lean`, covering litigation divorce only).
+
+- **Art. 1079 Two-Year Separation & One-Year Post-Denial Refiling Cliffs**: Uses common-year arithmetic approximations (730 / 365 days) to verify day 729 (`false`) vs. day 730 (`true`) for separation due to discord, and day 364 (`false`) vs. day 365 (`true`) for post-denial separation, while universally proving missing-spouse and post-denial refiling grants as well as the mediation-failure gate ([`art1079_separation_2yr_and_refiling_1yr_concrete`](../../CnLaw/Semantics/DivorceLitigation.lean), [`art1079_post_denial_one_year_grants_divorce`](../../CnLaw/Semantics/DivorceLitigation.lean)).
+- **Arts. 1080–1082 Dissolution Triggers, Military Spouse Consent & Husband Filing Bar**: Verifies marriage dissolution events, active-military consent / major-fault exception, and the husband's filing bar during pregnancy, 365 days post-childbirth (day 365 vs. 366), and 180 days post-termination (day 180 vs. 181), plus both statutory exceptions ([`art1082_bar_and_exceptions_concrete`](../../CnLaw/Semantics/DivorceLitigation.lean), [`art1081_military_consent_or_major_fault`](../../CnLaw/Semantics/DivorceLitigation.lean)).
+
+
+---
+
+### Civil Code Contracts Book Verification: Creditor Revocation Right, 1yr/5yr Periods & Scope (Arts. 538–542; Contract General Interp. Arts. 42 & 45)
+
+`CnLaw/Semantics/CreditorRevocation.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries; paired with `CreditorSubrogation.lean` under Contract Preservation and aligned with `CivilTimeLimits.lean` on `min (known + 1yr) (act + 5yr)` closed-interval truncation).
+
+- **Art. 541 One-Year & Five-Year Dual Extinction Cliffs**: Models 1 year / 5 years as 365 / 1825 days (common-year approximation), verifying day 565 (`.timely`) vs. day 566 (`.extinguished`) for early knowledge, and day 1925 (`.timely`) vs. day 1926 (`.extinguished`) under the 5-year absolute cap for late knowledge, alongside universal 5-year extinguishment ([`art541_one_year_and_five_year_cliff_concrete`](../../CnLaw/Semantics/CreditorRevocation.lean), [`art541_five_year_absolute_cap_extinguishes`](../../CnLaw/Semantics/CreditorRevocation.lean)).
+- **Arts. 538–540, 542 & Interp. Arts. 42, 45**: Verifies exact cross-multiplication boundaries for <70% low price (699 vs. 700) and >130% high price (1300 vs. 1301), related-party exemption from thresholds, gratuitous vs. onerous counterparty-knowledge asymmetry, divisible claim-capped vs. indivisible full revocation, and ab initio invalidity ([`interp42_price_threshold_cross_mul_concrete`](../../CnLaw/Semantics/CreditorRevocation.lean), [`art540_divisible_revocable_le_claim`](../../CnLaw/Semantics/CreditorRevocation.lean)).
+
+
+---
+
+### Civil Code Contracts Book Verification: Insecurity Defense Suspension, Notice & Termination Transition (Arts. 527–528)
+
+`CnLaw/Semantics/InsecurityDefense.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries; post-termination notice and consequences connect to Arts. 565–566).
+
+- **Art. 527 Four Statutory Grounds & Conclusive-Evidence Gate**: Verifies all four statutory grounds validly suspend performance when backed by conclusive evidence and timely notice, whereas suspending without conclusive evidence or a statutory ground (`none`) universally triggers breach liability, and only the first-performing party qualifies ([`art527_four_grounds_all_valid_with_evidence`](../../CnLaw/Semantics/InsecurityDefense.lean), [`art527_no_evidence_suspension_is_breach`](../../CnLaw/Semantics/InsecurityDefense.lean)).
+- **Art. 528 Notice, Resumption & Grace-Expiry Termination**: Anchors suspension on day 100 with a 30-day grace period to verify awaiting-notice, security/restoration resumption, day-130 in-grace vs. day-131 deemed-repudiation/termination transition, and `none` grace never auto-terminating ([`art527_528_state_machine_concrete`](../../CnLaw/Semantics/InsecurityDefense.lean), [`art528_missing_grace_or_dates_never_auto_terminates`](../../CnLaw/Semantics/InsecurityDefense.lean)).
+
+
+---
+
+### Civil Code Contracts Book Verification: Sale Inspection Periods, Quality Warranty & Two-Year Notice Limit (Arts. 620–623)
+
+`CnLaw/Semantics/SaleInspectionPeriod.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries; scoped strictly to Civil Code Arts. 620–623 without citing the Sale Contract Interpretation).
+
+- **Art. 621 Two-Year Limit & Quality-Warranty Switch**: Anchors delivery on day 100 using a 730-day common-year approximation to verify days 829–830 (`.timelyNotice`) vs. day 831 (`.deemedConforming`), switching cleanly to a 3-year (1095-day) or 1-year (365-day) warranty instead of the two-year cap, while seller bad faith universally lifts all time limits ([`art621_two_year_and_warranty_switch_concrete`](../../CnLaw/Semantics/SaleInspectionPeriod.lean), [`art621_seller_bad_faith_always_unrestricted`](../../CnLaw/Semantics/SaleInspectionPeriod.lean)).
+- **Arts. 622–623 Short-Period Restriction, Statutory Floor & Receipt Presumption**: Verifies overly short agreed periods bind only apparent defects (latent defects fall back to Art. 621(2)), statutory floors override shorter terms, and signed delivery receipts presume apparent inspection unless rebutted by contrary evidence ([`art622_art623_short_period_and_receipt_concrete`](../../CnLaw/Semantics/SaleInspectionPeriod.lean), [`art623_contrary_evidence_rebuts_presumption`](../../CnLaw/Semantics/SaleInspectionPeriod.lean)).
+
+
+---
+
+### Civil Code Contracts Book Verification: Construction Price Priority Period, Ranking & Waiver Limits (Art. 807; Construction Interp. I Arts. 35–37, 41–42)
+
+`CnLaw/Semantics/ConstructionPricePriority.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries; distinct from and non-overlapping with wage-advance topic #341).
+
+- **Interp. I Art. 41 18-Month Cap & Reasonable-Period Cliffs**: Uses a 540-day (`18 × 30` common-month approximation) cap from payable day 100 to verify day 640 (`.supported`) vs. day 641 (`.deniedExpired`), a 200-day reasonable period cutting off at day 300 vs. 301, and a 700-day input still capped at 540 days ([`interp41_18month_and_reasonable_cliff_concrete`](../../CnLaw/Semantics/ConstructionPricePriority.lean), [`interp41_effective_deadline_never_exceeds_540`](../../CnLaw/Semantics/ConstructionPricePriority.lean)).
+- **Art. 807 & Interp. I Arts. 35–37, 42 Subject, Ranking Conservation & Waiver Limits**: Universally proves contractor priority outranks mortgages and ordinary claims with exact proceeds conservation, verifies decoration-project eligibility, and proves waivers harming construction workers cannot defeat priority ([`interp36_proceeds_conserved`](../../CnLaw/Semantics/ConstructionPricePriority.lean), [`interp42_waiver_harming_workers_invalid`](../../CnLaw/Semantics/ConstructionPricePriority.lean)).
+
+
+---
+
+### Civil Code Tort Liability Book Verification: Traffic Three-Tier Compensation Order & Gratuitous Ride Reduction (Arts. 1213 & 1217)
+
+`CnLaw/Semantics/TrafficCompensationOrder.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries; complementary to `TrafficVictimReservation.lean`, which models multi-victim compulsory insurance reservation).
+
+- **Art. 1213 Three-Tier Compensation Order & Conservation**: Treats `compulsoryLimit` as an explicit parameter (regulatory limits are not in `corpus/`; 200,000 yuan used as illustrative input) and `commercialLimit : Option Nat`, verifying five boundary cases (within/at/above compulsory and commercial caps plus `none` uninsured) and universally proving exact monetary conservation and cap adherence ([`art1213_three_tier_boundaries_concrete`](../../CnLaw/Semantics/TrafficCompensationOrder.lean), [`art1213_allocation_conserved`](../../CnLaw/Semantics/TrafficCompensationOrder.lean)).
+- **Art. 1217 Gratuitous Ride Reduction Biconditional**: Verifies all four-dimensional combinations of non-operating vehicle, gratuitous passenger, motor-vehicle fault, and intentional/gross-negligence exclusion ([`art1217_gratuitous_ride_all_branches_concrete`](../../CnLaw/Semantics/TrafficCompensationOrder.lean), [`art1217_reduction_iff`](../../CnLaw/Semantics/TrafficCompensationOrder.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.
