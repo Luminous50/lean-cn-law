@@ -625,6 +625,16 @@
 - **用益物权法定年限阶梯与居住权强制边界**：证明耕地 30 年 ⊆ 草地 30–50 年 ⊆ 林地 30–70 年包含阶梯，住宅建设用地届满自动续期、非住宅依法办理（[`art332_art359_usufruct_terms_and_renewal_concrete`](../CnLaw/Semantics/UsufructHabitationPossession.lean)、[`art332_rural_term_inclusion_ladder`](../CnLaw/Semantics/UsufructHabitationPossession.lean)）；证明未登记（`none`）居住权恒未设立、不得转让继承不可意定排除、居住权人死亡恒消灭，且与抵押权严格按登记日先后确定顺位（[`art369_transfer_and_inheritance_always_prohibited`](../CnLaw/Semantics/UsufructHabitationPossession.lean)、[`habitation_mortgage_strict_registration_order`](../CnLaw/Semantics/UsufructHabitationPossession.lean)）。
 - **第 462 条第 2 款占有 1 年除斥期间抗中止不变性**：证明占有返还原物请求权于第 365 日存续、第 366 日起即便主张任意天数中止/中断仍绝对消灭，而所有权人依第 235 条的返还原物请求权不受该 1 年除斥期间消灭（[`art462_exclusion_period_immune_to_suspension`](../CnLaw/Semantics/UsufructHabitationPossession.lean)、[`art462_vs_art235_one_year_cliff_concrete`](../CnLaw/Semantics/UsufructHabitationPossession.lean)）。
 
+
+---
+
+### 《民法典》继承编增补核验：六类遗嘱形式要件与见证人资格排除（第 1134–1140 条）
+
+本专题在 `CnLaw/Semantics/WillFormalityRequirements.lean` 中对自书遗嘱（第 1134 条）、代书遗嘱（第 1135 条）、打印遗嘱逐页签名与日期（第 1136 条）、录音录像遗嘱（第 1137 条）、口头遗嘱危急消除且有能力改立失效（第 1138 条）、公证遗嘱（第 1139 条）以及第 1140 条三类见证人资格排除进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录）。
+
+- **打印遗嘱逐页签名与日期全称守门**：证明打印遗嘱只要任意一页缺少遗嘱人签名、合格见证人不足 2 人签名或年月日不完整（`Option Nat` 为 `none`），整份遗嘱即不满足第 1136 条；具体核验 3 页打印遗嘱第 2 页缺遗嘱人签名或仅 1 名见证人签名均无效（[`art1136_printed_missing_page2_signature_invalid_concrete`](../CnLaw/Semantics/WillFormalityRequirements.lean)、[`art1136_printed_any_invalid_page_invalidates_will`](../CnLaw/Semantics/WillFormalityRequirements.lean)）。
+- **口头遗嘱双条件失效与第 1140 条见证人排除**：证明危急情况消除且遗嘱人能够以书面或录音录像形式立遗嘱时，所立口头遗嘱恒无效，而危急存续或消除后仍无能力改立时继续有效（[`art1138_oral_invalid_when_emergency_ended_and_capable`](../CnLaw/Semantics/WillFormalityRequirements.lean)、[`art1138_oral_survives_if_emergency_ongoing_or_incapable_concrete`](../CnLaw/Semantics/WillFormalityRequirements.lean)）；同时证明无/限制民事行为能力人、继承人/受遗赠人及其利害关系人恒不计入合格见证人人数（[`art1140_disqualified_witness_never_counts`](../CnLaw/Semantics/WillFormalityRequirements.lean)、[`art1139_1140_notarized_and_witness_exclusion_concrete`](../CnLaw/Semantics/WillFormalityRequirements.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

@@ -504,4 +504,11 @@ def main : IO Unit := do
   IO.println "《民法典》第332/359/368-370/462条用益物权期限、居住权及占有1年除斥期间"
   IO.println s!"    - 居住权(第100日) vs 抵押权(第200日/第50日): {repr (CnLaw.Semantics.UsufructHabitationPossession.compareHabitationAndMortgage (some 100) (some 200))} / {repr (CnLaw.Semantics.UsufructHabitationPossession.compareHabitationAndMortgage (some 100) (some 50))}"
   IO.println s!"    - 第462条占有返还第365日 vs 第366日(含100日中止主张): {CnLaw.Semantics.UsufructHabitationPossession.isPossessionRecoveryAlive 100 (some 465) 0} vs {CnLaw.Semantics.UsufructHabitationPossession.isPossessionRecoveryAlive 100 (some 466) 100}"
+  IO.println "《民法典》第1134-1140条六类遗嘱形式要件、打印遗嘱逐页签名与口头遗嘱失效"
+  let wOk : CnLaw.Semantics.WillFormalityRequirements.WitnessCandidate := ⟨false, false, false⟩
+  let dtOk : CnLaw.Semantics.WillFormalityRequirements.WillDate := ⟨some 2026, some 12, some 11⟩
+  let pOk : CnLaw.Semantics.WillFormalityRequirements.PrintedPageRecord := ⟨true, 2, dtOk⟩
+  let pBad : CnLaw.Semantics.WillFormalityRequirements.PrintedPageRecord := ⟨false, 2, dtOk⟩
+  IO.println s!"    - 第1136条打印遗嘱第2页缺签名 vs 全3页齐全: {CnLaw.Semantics.WillFormalityRequirements.isFormallyValidWill (.printed [wOk, wOk] [pOk, pBad, pOk])} vs {CnLaw.Semantics.WillFormalityRequirements.isFormallyValidWill (.printed [wOk, wOk] [pOk, pOk, pOk])}"
+  IO.println s!"    - 第1138条口头遗嘱危急消除且能改立 vs 危急消除仍无能力改立: {CnLaw.Semantics.WillFormalityRequirements.isFormallyValidWill (.oral true [wOk, wOk] true true)} vs {CnLaw.Semantics.WillFormalityRequirements.isFormallyValidWill (.oral true [wOk, wOk] true false)}"
   IO.println "======================================================================"
