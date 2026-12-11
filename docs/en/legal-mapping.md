@@ -528,6 +528,10 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+### Price and VAT splitting for ordinary domestic transactions: VAT Law arts. 7, 16 and 17
+
+[VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), arts. 7, 16 and 17, and [Implementing Regulation](https://szs.mof.gov.cn/zhengcefabu/202512/t20251230_3980881.htm), art. 16. The model checks confirmed domestic transactions with a confirmed 6%, 9% or 13% rate and known inclusive or exclusive RMB prices in whole fen. It conserves gross, net and VAT and returns the unique whole-fen split if it exists without rounding. It does not determine the legal rate, contractual price basis or included consideration, or handle difference deductions, foreign currency, red adjustments, mixed rates or main-return filing. [Lean](../../CnLaw/Semantics/VatGrossNet.lean)
+
 ### VAT general method workflow on the new return
 
 Implementation: `CnLaw.Semantics.VatGeneralMainline`. [SAT Announcement 2026 No. 24, attachments 1 and 2](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html). Scope: confirmed general items under the general method with the whole 0B10 cell zero; Annex I reconciliation is limited to complete ordinary domestic 6%, 9%, and 13% rows with no deductions and exact fen.

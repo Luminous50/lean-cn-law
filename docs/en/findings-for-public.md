@@ -597,6 +597,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+### How does a VAT-inclusive price split into sales and output VAT?
+
+For an independently confirmed ordinary domestic 6% rate, RMB 106 inclusive splits exactly into RMB 100 in sales and RMB 6 in output VAT. Conversely, RMB 100 exclusive gives RMB 106 inclusive. An unknown price basis or a result that is not exact in fen returns no result, rather than rounding. [Lean](../../CnLaw/Semantics/VatGrossNet.lean)
+
 ### A two-period VAT general method check
 
 Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input credit and additional credit remain separate; the synthetic second period yields 40 fen payable. The check does not validate eligibility, rounding or filing.
