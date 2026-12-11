@@ -1364,3 +1364,9 @@ import CnLaw
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.outside_notice_window_stays_open
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.substantive_conditions_unconfirmed_stay_open
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.audit_entry_closed_in_two_steps
+
+#print axioms CnLaw.Semantics.NonresidentEquityInstallments.account_eq
+#print axioms CnLaw.Semantics.NonresidentEquityInstallments.installment_partition_invariant
+#print axioms CnLaw.Semantics.NonresidentEquityInstallments.checked_iff
+#print axioms CnLaw.Semantics.NonresidentEquityInstallments.acceptance
+#print axioms CnLaw.Semantics.NonresidentEquityInstallments.official_example
