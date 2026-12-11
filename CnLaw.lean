@@ -6,6 +6,7 @@ import CnLaw.Kernel.Index
 import CnLaw.Kernel.DatedReference
 import CnLaw.Generated.LaborContractLaw
 import CnLaw.Generated.LaborContractLawImpl
+import CnLaw.Generated.LaborArbitrationLaw
 import CnLaw.Generated.AnnualLeaveRegulation
 import CnLaw.Generated.AnnualLeaveMeasures
 import CnLaw.Generated.IncomeTaxLaw
@@ -32,6 +33,7 @@ import CnLaw.Semantics.Succession
 import CnLaw.Semantics.Bankruptcy
 import CnLaw.Semantics.ReorganizationPlan
 import CnLaw.Semantics.LaborDispute
+import CnLaw.Semantics.LaborArbitrationLimitation
 import CnLaw.Semantics.ThirdPartyWorkInjury
 
 import CnLaw.Semantics.NoncompeteCompensation
