@@ -418,6 +418,19 @@ def main : IO Unit := do
   IO.println s!"    - 1分钱交易：{repr (consumerResult (some 1))}；零基数：{repr (consumerResult (some 0))}；基数待核：{repr (consumerResult none)}"
   IO.println s!"    - 仅以无误导且不影响质量的材料瑕疵为据：{repr (CnLaw.Semantics.ConsumerFraud.evaluate (some { consumerFacts with soleMaterialDefectBasis := true }) (some 16667))}；退款与其他法律救济另核。"
 
+  IO.println "重新就业后再次失业的失业保险金期限（单位：月）"
+  let assessDuration := CnLaw.Semantics.UnemploymentBenefitDuration.assess
+  let describeDuration : CnLaw.Semantics.UnemploymentBenefitDuration.Outcome → String
+    | .resumePrior months => s!"新增 0，可续领 {months}"
+    | .combined added total => s!"核定新增 {added}，合并可领 {total}"
+    | .needsReview => "待核"
+    | .noCurrentPayment => "当前不支付"
+  let short := CnLaw.Semantics.UnemploymentBenefitDuration.shortExample
+  IO.println s!"    - 原核定 12、已领 5，再就业和重新缴费均为 11，再次非自愿失业且已登记求职：{describeDuration (assessDuration short)}"
+  for old in [6, 7] do
+    let c := CnLaw.Semantics.UnemploymentBenefitDuration.capExample old
+    IO.println s!"    - 本轮缴费满 60，旧余额 {old}：{describeDuration (assessDuration c)}"
+
   IO.println "《城乡养老保险制度衔接暂行办法》第5–7条：个人账户、缴费月归属和重复缴费清退"
   let l := CnLaw.Semantics.PensionSystemTransition.sixMonthLedger
   let some toResident := CnLaw.Semantics.PensionSystemTransition.settle .toResident l

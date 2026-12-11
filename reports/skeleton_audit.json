@@ -17,6 +17,55 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "social_insurance_law",
+      "title_zh": "中华人民共和国社会保险法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/社会保险法",
+      "articles": 98,
+      "paragraphs": 156,
+      "items": 45,
+      "open_texture_articles": 21,
+      "open_texture_breakdown": {
+        "discretionaryMay": 16,
+        "reasonableScope": 6,
+        "indeterminateStandard": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "unemployment_insurance_regulation",
+      "title_zh": "失业保险条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 33,
+      "paragraphs": 43,
+      "items": 28,
+      "open_texture_articles": 10,
+      "open_texture_breakdown": {
+        "discretionaryMay": 6,
+        "reasonableScope": 2,
+        "indeterminateStandard": 1,
+        "severityThreshold": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "unemployment_benefit_measures",
+      "title_zh": "失业保险金申领发放办法",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 30,
+      "paragraphs": 31,
+      "items": 11,
+      "open_texture_articles": 9,
+      "open_texture_breakdown": {
+        "reasonableScope": 1,
+        "discretionaryMay": 7,
+        "severityThreshold": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "labor_contract_law",
       "title_zh": "中华人民共和国劳动合同法",
       "norm_level": "nationalLaw",
@@ -1010,15 +1059,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 63,
-    "articles": 3527,
+    "corpora_count": 66,
+    "articles": 3688,
     "unnumbered_sections": 1,
-    "paragraphs": 5396,
-    "items": 1631,
-    "open_texture_articles": 1237,
+    "paragraphs": 5626,
+    "items": 1715,
+    "open_texture_articles": 1277,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 1072,
-    "in_scope_resolved_refs": 1072,
+    "resolved_refs": 1073,
+    "in_scope_resolved_refs": 1073,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,
