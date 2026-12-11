@@ -47,6 +47,8 @@ import CnLaw.Semantics.CivilProcedureAndCompensation
 import CnLaw.Semantics.CompanyLaw
 import CnLaw.Semantics.CompanyTransactions
 import CnLaw.Semantics.CompanyBoardRecusal
+
+import CnLaw.Semantics.CompanyReservesWaterfall
 import CnLaw.Semantics.CriminalLaw
 import CnLaw.Semantics.CriminalApplicability
 import CnLaw.Semantics.CriminalPenaltyCombination
@@ -106,6 +108,8 @@ import CnLaw.Semantics.TrafficVictimReservation
 import CnLaw.Semantics.UnpaidWagesSentencing
 
 import CnLaw.Semantics.VatAdditionalCredit
+
+import CnLaw.Semantics.VatCurrentSettlement
 import CnLaw.Semantics.VatCreditTransition
 
 import CnLaw.Semantics.StateCompensationDiscretion
