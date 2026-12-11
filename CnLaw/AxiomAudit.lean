@@ -909,6 +909,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractPayment.priority_one_cent_boundaries
 #print axioms CnLaw.Semantics.ContractPayment.payoff_one_cent_boundary
 
+-- 不当得利返还与损失赔偿依据（《民法典》第985–987条）
+#print axioms CnLaw.Semantics.UnjustEnrichment.art986_exemption_iff
+#print axioms CnLaw.Semantics.UnjustEnrichment.restitution_available_iff
+#print axioms CnLaw.Semantics.UnjustEnrichment.restitution_pending_iff
+#print axioms CnLaw.Semantics.UnjustEnrichment.art987_loss_grounds
+#print axioms CnLaw.Semantics.UnjustEnrichment.exhausted_benefit_boundary
+#print axioms CnLaw.Semantics.UnjustEnrichment.existing_benefit_pending_knowledge
+
 -- 《民法典》第 278 条业主表决的数量门槛
 #print axioms CnLaw.Semantics.OwnersVoting.enhanced_matters_iff
 #print axioms CnLaw.Semantics.OwnersVoting.numerical_result_true_iff
