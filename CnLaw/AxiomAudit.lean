@@ -397,6 +397,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.art15_scope_iff
 
 -- Labor dispute judicial interpretations: bounded rule cases
+#print axioms CnLaw.Semantics.NoncompeteCompensation.national_fallback
+#print axioms CnLaw.Semantics.NoncompeteCompensation.national_valid_amount
+#print axioms CnLaw.Semantics.NoncompeteCompensation.unresolved_amount
+#print axioms CnLaw.Semantics.NoncompeteCompensation.fallback_after_finding
+#print axioms CnLaw.Semantics.NoncompeteCompensation.shenzhen_floor
+#print axioms CnLaw.Semantics.NoncompeteCompensation.claim_due_iff
+#print axioms CnLaw.Semantics.NoncompeteCompensation.equal_months
+#print axioms CnLaw.Semantics.NoncompeteCompensation.unresolved_or_outside_iff
+#print axioms CnLaw.Semantics.NoncompeteCompensation.release_request_iff
+#print axioms CnLaw.Semantics.NoncompeteCompensation.shanghai_eleven_months
+#print axioms CnLaw.Semantics.NoncompeteCompensation.exact_boundaries
+
 #print axioms CnLaw.Semantics.LaborDispute.repeal_boundary
 #print axioms CnLaw.Semantics.LaborDispute.repeal_preserves_paragraph_two
 #print axioms CnLaw.Semantics.LaborDispute.repeal_paragraph_one_from_20250901

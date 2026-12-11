@@ -65,6 +65,8 @@ def main : IO Unit := do
 
   IO.println ""
   IO.println "[2] 专题一：《劳动合同法》现行计算与修法补丁对比"
+  let arrears := CnLaw.Semantics.NoncompeteCompensation.periodShortfall (1350000 * 120) (List.replicate 11 259000)
+  IO.println s!"    - 离职竞业补偿：11个已付月份的差额 = {arrears / 120 / 100} 元"
   let renewal : Art14RenewalCase :=
     { actualConsecutive := 1, art10Applies := true, events := [⟨.negotiatedExtension 12, true⟩],
       noArt39Or40Exclusion := true, employeeChoice := .proposesRenewal, employerConsentsRenewal := false }
