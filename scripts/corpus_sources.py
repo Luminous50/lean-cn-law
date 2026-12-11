@@ -6,7 +6,9 @@ import re
 from collections.abc import Iterable
 from pathlib import Path
 
-from fetch_corpus import CorpusSpec, SPECS
+from corpus_checksums import read_verified_corpus
+from fetch_corpus import CorpusSpec, SPECS, verify_pinned_entry
+from pinned_mirror import catalog_matches
 
 
 BODY_MARKER = b"<!-- INFO END -->"
@@ -15,6 +17,7 @@ BODY_SEPARATOR = BODY_MARKER + b"\n\n"
 
 def verify_official_corpus(
     root: Path, manifest: dict, specs: Iterable[CorpusSpec] | None = None,
+    *, verified_directories: dict[str, dict[str, bytes]] | None = None,
 ) -> int:
     """Verify independent official-body pins without fetching or rewriting text.
 
@@ -33,14 +36,12 @@ def verify_official_corpus(
                 raise ValueError(f"Duplicate corpus ID in manifest: {corpus_id}")
             by_id[corpus_id] = (group, entry)
 
+    matches = catalog_matches() if any(spec.pinned_source for spec in registered) else {}
     checked = 0
     for spec in registered:
         source = spec.official_source
-        if source is None:
+        if source is None and spec.pinned_source is None:
             continue
-        pin = source.expected_text_sha256
-        if not isinstance(pin, str) or re.fullmatch(r"[0-9a-fA-F]{64}", pin) is None:
-            raise ValueError(f"{spec.id}: official source requires a valid SHA-256 body pin")
         if spec.id not in by_id:
             raise ValueError(f"{spec.id}: missing registered official edition from manifest")
         group, entry = by_id[spec.id]
@@ -48,6 +49,17 @@ def verify_official_corpus(
         if group != expected_group:
             raise ValueError(f"{spec.id}: official edition must be in {expected_group}")
 
+        if spec.pinned_source:
+            verified = (verified_directories or {}).get(spec.id)
+            if verified is None:
+                verified = read_verified_corpus(root, entry)
+            verify_pinned_entry(spec, entry, verified, matches)
+            checked += 1
+            continue
+
+        pin = source.expected_text_sha256
+        if not isinstance(pin, str) or re.fullmatch(r"[0-9a-fA-F]{64}", pin) is None:
+            raise ValueError(f"{spec.id}: official source requires a valid SHA-256 body pin")
         expected = {
             key: getattr(spec, key) for key in (
                 "title_zh", "title_en", "norm_level", "enacted_date", "amended_date",

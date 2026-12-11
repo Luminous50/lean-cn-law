@@ -58,6 +58,8 @@ import CnLaw.Generated.CivilCodeSupplementary
 import CnLaw.Generated.InsuranceLawArticle56
 import CnLaw.Generated.ConsumerProtectionLaw
 import CnLaw.Generated.ConsumerProtectionImpl
+import CnLaw.Generated.AdministrativePenaltyLaw
+import CnLaw.Generated.LegalAidLaw
 
 /-!
 # CnLaw.Generated.SkeletonProofs — 全量语料内核级结构与引用证明
@@ -1147,6 +1149,29 @@ def resolvedRefs_chunk_16 : List Ref := [
   { site := { sec := CnLaw.Generated.ConsumerProtectionImpl.sec_50, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.ConsumerProtectionImpl.sec_21, path := "", idx := none }, words := "本条例第十条至第十四条、第十六条、第十七条、第十九条至第二十一条" },
   { site := { sec := CnLaw.Generated.ConsumerProtectionImpl.sec_50, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.ConsumerProtectionImpl.sec_22, path := "", idx := none }, words := "本条例第二十二条" },
   { site := { sec := CnLaw.Generated.ConsumerProtectionImpl.sec_50, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.ConsumerProtectionLaw.sec_56, path := "", idx := none }, words := "消费者权益保护法第五十六条" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_20, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_21, path := "", idx := none }, words := "本法第二十一条" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_36, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_36, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_52, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_52, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_53, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_67, path := "", idx := none }, words := "本法第六十七条至第六十九条" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_53, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_68, path := "", idx := none }, words := "本法第六十七条至第六十九条" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_53, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_69, path := "", idx := none }, words := "本法第六十七条至第六十九条" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_54, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_51, path := "", idx := none }, words := "本法第五十一条" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_59, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_57, path := "", idx := none }, words := "本法第五十七条" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_62, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_44, path := "", idx := none }, words := "本法第四十四条、第四十五条" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_62, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_45, path := "", idx := none }, words := "本法第四十四条、第四十五条" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_65, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_57, path := "", idx := none }, words := "本法第五十七条" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_67, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_68, path := "", idx := none }, words := "本法第六十八条、第六十九条" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_67, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_69, path := "", idx := none }, words := "本法第六十八条、第六十九条" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_68, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_51, path := "", idx := none }, words := "本法第五十一条" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_69, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_51, path := "", idx := none }, words := "本法第五十一条、第五十七条" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_69, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_57, path := "", idx := none }, words := "本法第五十一条、第五十七条" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_76, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_20, path := "", idx := none }, words := "本法第二十条" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_76, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_76, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_78, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_67, path := "", idx := none }, words := "本法第六十七条" },
+  { site := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_78, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.AdministrativePenaltyLaw.sec_74, path := "", idx := none }, words := "本法第七十四条" },
+  { site := { sec := CnLaw.Generated.LegalAidLaw.sec_36, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LegalAidLaw.sec_25, path := "1", idx := some 0 }, words := "本法第二十五条第一款、第二十八条" },
+  { site := { sec := CnLaw.Generated.LegalAidLaw.sec_36, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.LegalAidLaw.sec_28, path := "", idx := none }, words := "本法第二十五条第一款、第二十八条" },
+  { site := { sec := CnLaw.Generated.LegalAidLaw.sec_48, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.LegalAidLaw.sec_48, path := "1", idx := some 0 }, words := "前款" },
 ]
 
 def resolvedRefs : List Ref := resolvedRefs_chunk_0 ++ (resolvedRefs_chunk_1 ++ (resolvedRefs_chunk_2 ++ (resolvedRefs_chunk_3 ++ (resolvedRefs_chunk_4 ++ (resolvedRefs_chunk_5 ++ (resolvedRefs_chunk_6 ++ (resolvedRefs_chunk_7 ++ (resolvedRefs_chunk_8 ++ (resolvedRefs_chunk_9 ++ (resolvedRefs_chunk_10 ++ (resolvedRefs_chunk_11 ++ (resolvedRefs_chunk_12 ++ (resolvedRefs_chunk_13 ++ (resolvedRefs_chunk_14 ++ (resolvedRefs_chunk_15 ++ resolvedRefs_chunk_16)))))))))))))))
@@ -1156,7 +1181,7 @@ def historicalRefs : List Ref := [
 ]
 
 def allStatutes : List Statute := [
-  CnLaw.Generated.LaborContractLaw.statute, CnLaw.Generated.LaborContractLawImpl.statute, CnLaw.Generated.LaborArbitrationLaw.statute, CnLaw.Generated.AnnualLeaveRegulation.statute, CnLaw.Generated.AnnualLeaveMeasures.statute, CnLaw.Generated.IncomeTaxLaw.statute, CnLaw.Generated.IncomeTaxImpl.statute, CnLaw.Generated.CivilCodeProperty.statute, CnLaw.Generated.CivilCodeContracts.statute, CnLaw.Generated.CivilCodeSuccession.statute, CnLaw.Generated.CivilCodeSuccessionInterp1.statute, CnLaw.Generated.EnterpriseBankruptcyLaw.statute, CnLaw.Generated.CompanyLaw.statute, CnLaw.Generated.LaborDisputeInterp1.statute, CnLaw.Generated.LaborDisputeInterp2.statute, CnLaw.Generated.PublicInstitutionServiceReply.statute, CnLaw.Generated.TradeUnionLawInterp.statute, CnLaw.Generated.WorkInjuryAdminInterp.statute, CnLaw.Generated.PublicInstitutionPersonnelInterp.statute, CnLaw.Generated.LegislationLaw.statute, CnLaw.Generated.CivilCodeTimeEffect.statute, CnLaw.Generated.CivilCodeGeneralInterp.statute, CnLaw.Generated.CivilCodePropertyInterp1.statute, CnLaw.Generated.CivilCodeSecurityInterp.statute, CnLaw.Generated.CivilCodeContractGeneralInterp.statute, CnLaw.Generated.CivilCodeFamilyInterp2.statute, CnLaw.Generated.CivilCodeFamilyInterp1.statute, CnLaw.Generated.CivilCodeTortInterp1.statute, CnLaw.Generated.CivilCriminalOverlap.statute, CnLaw.Generated.EcologicalTortInterp.statute, CnLaw.Generated.EcologicalPunitiveInterp.statute, CnLaw.Generated.ConstructionContractInterp2.statute, CnLaw.Generated.TrafficAccidentInterp2.statute, CnLaw.Generated.IpPunitiveInterp.statute, CnLaw.Generated.MineralResourcesInterp.statute, CnLaw.Generated.BridePriceRules.statute, CnLaw.Generated.PersonalInjuryInterp.statute, CnLaw.Generated.OnlineConsumerInterp1.statute, CnLaw.Generated.FacialRecognitionRules.statute, CnLaw.Generated.ConstructionContractInterp1.statute, CnLaw.Generated.CivilLimitationInterp.statute, CnLaw.Generated.SaleContractInterp.statute, CnLaw.Generated.PrivateLendingInterp.statute, CnLaw.Generated.CondominiumOwnershipInterp.statute, CnLaw.Generated.PropertyServiceInterp.statute, CnLaw.Generated.TrafficAccidentInterp1.statute, CnLaw.Generated.CriminalLawGeneral.statute, CnLaw.Generated.BeneficialOwnershipMeasures.statute, CnLaw.Generated.BankruptcyInterp2.statute, CnLaw.Generated.BankruptcyPendingCases.statute, CnLaw.Generated.CivilCodeGeneral.statute, CnLaw.Generated.CivilCodePersonality.statute, CnLaw.Generated.CivilCodeFamily.statute, CnLaw.Generated.CivilCodeTort.statute, CnLaw.Generated.CivilCodeSupplementary.statute, CnLaw.Generated.InsuranceLawArticle56.statute, CnLaw.Generated.ConsumerProtectionLaw.statute, CnLaw.Generated.ConsumerProtectionImpl.statute
+  CnLaw.Generated.LaborContractLaw.statute, CnLaw.Generated.LaborContractLawImpl.statute, CnLaw.Generated.LaborArbitrationLaw.statute, CnLaw.Generated.AnnualLeaveRegulation.statute, CnLaw.Generated.AnnualLeaveMeasures.statute, CnLaw.Generated.IncomeTaxLaw.statute, CnLaw.Generated.IncomeTaxImpl.statute, CnLaw.Generated.CivilCodeProperty.statute, CnLaw.Generated.CivilCodeContracts.statute, CnLaw.Generated.CivilCodeSuccession.statute, CnLaw.Generated.CivilCodeSuccessionInterp1.statute, CnLaw.Generated.EnterpriseBankruptcyLaw.statute, CnLaw.Generated.CompanyLaw.statute, CnLaw.Generated.LaborDisputeInterp1.statute, CnLaw.Generated.LaborDisputeInterp2.statute, CnLaw.Generated.PublicInstitutionServiceReply.statute, CnLaw.Generated.TradeUnionLawInterp.statute, CnLaw.Generated.WorkInjuryAdminInterp.statute, CnLaw.Generated.PublicInstitutionPersonnelInterp.statute, CnLaw.Generated.LegislationLaw.statute, CnLaw.Generated.CivilCodeTimeEffect.statute, CnLaw.Generated.CivilCodeGeneralInterp.statute, CnLaw.Generated.CivilCodePropertyInterp1.statute, CnLaw.Generated.CivilCodeSecurityInterp.statute, CnLaw.Generated.CivilCodeContractGeneralInterp.statute, CnLaw.Generated.CivilCodeFamilyInterp2.statute, CnLaw.Generated.CivilCodeFamilyInterp1.statute, CnLaw.Generated.CivilCodeTortInterp1.statute, CnLaw.Generated.CivilCriminalOverlap.statute, CnLaw.Generated.EcologicalTortInterp.statute, CnLaw.Generated.EcologicalPunitiveInterp.statute, CnLaw.Generated.ConstructionContractInterp2.statute, CnLaw.Generated.TrafficAccidentInterp2.statute, CnLaw.Generated.IpPunitiveInterp.statute, CnLaw.Generated.MineralResourcesInterp.statute, CnLaw.Generated.BridePriceRules.statute, CnLaw.Generated.PersonalInjuryInterp.statute, CnLaw.Generated.OnlineConsumerInterp1.statute, CnLaw.Generated.FacialRecognitionRules.statute, CnLaw.Generated.ConstructionContractInterp1.statute, CnLaw.Generated.CivilLimitationInterp.statute, CnLaw.Generated.SaleContractInterp.statute, CnLaw.Generated.PrivateLendingInterp.statute, CnLaw.Generated.CondominiumOwnershipInterp.statute, CnLaw.Generated.PropertyServiceInterp.statute, CnLaw.Generated.TrafficAccidentInterp1.statute, CnLaw.Generated.CriminalLawGeneral.statute, CnLaw.Generated.BeneficialOwnershipMeasures.statute, CnLaw.Generated.BankruptcyInterp2.statute, CnLaw.Generated.BankruptcyPendingCases.statute, CnLaw.Generated.CivilCodeGeneral.statute, CnLaw.Generated.CivilCodePersonality.statute, CnLaw.Generated.CivilCodeFamily.statute, CnLaw.Generated.CivilCodeTort.statute, CnLaw.Generated.CivilCodeSupplementary.statute, CnLaw.Generated.InsuranceLawArticle56.statute, CnLaw.Generated.ConsumerProtectionLaw.statute, CnLaw.Generated.ConsumerProtectionImpl.statute, CnLaw.Generated.AdministrativePenaltyLaw.statute, CnLaw.Generated.LegalAidLaw.statute
 ]
 
 theorem labor_contract_law_numbering_ok :
@@ -1608,6 +1633,18 @@ theorem consumer_protection_impl_numbering_ok :
 
 theorem consumer_protection_impl_increasing_ok :
     articlesStrictlyIncreasing CnLaw.Generated.ConsumerProtectionImpl.sections = true := by decide
+
+theorem administrative_penalty_law_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.AdministrativePenaltyLaw.statute = true := by decide
+
+theorem administrative_penalty_law_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.AdministrativePenaltyLaw.sections = true := by decide
+
+theorem legal_aid_law_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.LegalAidLaw.statute = true := by decide
+
+theorem legal_aid_law_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.LegalAidLaw.sections = true := by decide
 
 theorem all_historical_refs_locate :
     historicalRefs.all (fun r => r.site.valid && r.target.valid && !r.ok) = true := by decide

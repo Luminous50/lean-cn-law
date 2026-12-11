@@ -34,6 +34,9 @@ def key(title):
     """Only the conventional PRC prefix and typographical spacing are normalised."""
     return compact(title).removeprefix("中华人民共和国")
 
+def instrument_body_digest(body):
+    return sha256(encode(body)).hexdigest() if body else None
+
 def read_instrument(root, directory, files):
     readme = directory / "README.md"
     body = []
@@ -61,7 +64,7 @@ def read_instrument(root, directory, files):
     else:
         state = "text" if body else "no_text"
     return dict(path=directory.relative_to(root).as_posix(), title=title, effective=effective,
-                articles=num, state=state, sha256=sha256(encode(body)).hexdigest() if body else None)
+                articles=num, state=state, sha256=instrument_body_digest(body))
 
 def read_decision(root, path):
     """Decisions are full texts stored as one Markdown file per instrument."""

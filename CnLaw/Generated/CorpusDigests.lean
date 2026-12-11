@@ -60,6 +60,8 @@ def corpusDigest? : String → Option String
   | "insurance_law_2015_article_56" => some "91e1fc865010654e6286ae163f4b227cc7c94efc6fbf0719b174519ad5015aff"
   | "consumer_protection_law" => some "88373eb7ee5cd3e3f156b20b2e192f3dd3601a035a3e4591ec56500498e151b9"
   | "consumer_protection_impl" => some "8d99e00519e06e7c542f6208e321d5be4f8681457dbd1f2a57bb0cff3dc54e58"
+  | "administrative_penalty_law" => some "9df1b80f67efb88beac162d8139b3f5be3bd8f98a0011de41154c39e4e89adcf"
+  | "legal_aid_law" => some "6cbd9fe995b5060e06d3d867d180efb5578600af03072cb8227d6cd94721ea6d"
   | "legislation_law_2015" => some "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6"
   | "labor_contract_law_2007" => some "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0"
   | _ => none

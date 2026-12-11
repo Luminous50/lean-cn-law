@@ -931,18 +931,55 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "administrative_penalty_law",
+      "title_zh": "中华人民共和国行政处罚法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/行政处罚法",
+      "articles": 86,
+      "paragraphs": 141,
+      "items": 61,
+      "open_texture_articles": 37,
+      "open_texture_breakdown": {
+        "publicOrderGoodMorals": 3,
+        "reasonableScope": 8,
+        "discretionaryMay": 25,
+        "indeterminateStandard": 2,
+        "severityThreshold": 4
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "legal_aid_law",
+      "title_zh": "中华人民共和国法律援助法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/法律援助法",
+      "articles": 71,
+      "paragraphs": 92,
+      "items": 59,
+      "open_texture_articles": 31,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 2,
+        "discretionaryMay": 16,
+        "reasonableScope": 9,
+        "publicOrderGoodMorals": 1,
+        "indeterminateStandard": 10,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 58,
-    "articles": 3254,
+    "corpora_count": 60,
+    "articles": 3411,
     "unnumbered_sections": 1,
-    "paragraphs": 4964,
-    "items": 1442,
-    "open_texture_articles": 1168,
+    "paragraphs": 5197,
+    "items": 1562,
+    "open_texture_articles": 1236,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 1030,
-    "in_scope_resolved_refs": 1030,
+    "resolved_refs": 1053,
+    "in_scope_resolved_refs": 1053,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,
