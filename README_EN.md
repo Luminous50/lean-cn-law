@@ -8,10 +8,14 @@
 [![Pages](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law.github.io/pages.yml?branch=main&label=Pages)](https://lean-cn-law.github.io/en/)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-181830.svg)](lean-toolchain)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-1854C0.svg)](LICENSE)
+[![Awesome Formal Law: #1 CN](https://img.shields.io/badge/awesome--formal--law-Listed_%231_CN-2e7d32.svg)](https://github.com/lexifina/awesome-formal-law)
+[![GitHub Stars](https://img.shields.io/github/stars/lean-cn-law/lean-cn-law?style=flat&color=f59e0b)](https://github.com/lean-cn-law/lean-cn-law/stargazers)
 
 LEAN-CHINA-LAW is **China's first open-source initiative to formalize statutory law in Lean 4 with machine-checked verification**, progressively building executable logical and mathematical models across PRC statutes, administrative regulations, and judicial interpretations to uncover hidden arithmetic cliffs, textual blind spots, and unintended traps, and to test legislative amendments before they take effect.
 
-Following the completed Phase-1 pilot (`v0.1`: 6 texts, 284 articles), Stage II now covers all 1,260 articles in the seven *Civil Code* books and supplementary provisions, selected rules in the *Company Law*, *Enterprise Bankruptcy Law* and *Criminal Law* General Provisions, and 32 labor and civil judicial texts. Cumulative repository coverage now stands at **54 current corpus entries (Civil Code books and supplement counted separately), 3,083 numbered articles plus 1 unnumbered reply, 986 live in-corpus cross-references plus 1 historical location, 129 library and entry-point `.lean` files, 1,024 public theorems, and 22 cataloged findings (16 classifications retained, 6 under review)**. See [Project Status & Active Queue](docs/en/STATUS.md) for the live snapshot, the [Evolution Roadmap](docs/en/ROADMAP.md) for claimable milestones, and the [Phase-2 Research Report](https://lean-cn-law.github.io/en/research/phase-2.html) for full module details.
+Following the completed Phase-1 pilot (`v0.1`: 6 texts, 284 articles) and Stage II (`v0.2`: all 1,260 articles of the *Civil Code* plus commercial and criminal pillars), Stage III is now scaling into automated national batch verification. <!-- status-summary:start -->
+Cumulative repository coverage now stands at **72 current corpus entries (plus 2 historical editions), 3,919 numbered articles plus 2 unnumbered sections, 1,117 live in-corpus cross-references plus 0 historical location(s), 207 `.lean` source files, 1,790 kernel-audited public theorems, and 16 cataloged findings (0 classifications retained, 0 under review)**—ranked #1 in China on [`lexifina/awesome-formal-law`](https://github.com/lexifina/awesome-formal-law).
+<!-- status-summary:end --> See [Project Status Dashboard](docs/en/STATUS.md) for live metrics, the [Documentation Index](docs/en/README.md) for all manuals, the [Evolution Roadmap](docs/en/ROADMAP.md) for milestones, and the [Phase-2 Research Report](https://lean-cn-law.github.io/en/research/phase-2.html) for archived Stage II results.
 
 ---
 
