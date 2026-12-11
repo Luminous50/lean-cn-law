@@ -1272,7 +1272,7 @@ theorem ftz_2021_joint_provision_evaluation :
       ⟨.determined .inForce (.inherited newWindow), .inForceUnmodified⟩ ∧
     query [] accounting2017Art36P1Addr 20220501 ctx =
       ⟨.unknown .missingValidityData, .textValidityUnknown .missingValidityData⟩ ∧
-    query ({ oldWindow with begins := 20200101 } :: accountingLawEmpiricalWindows)
+    query ({ oldWindow with ending := some (20210101, .repealed) } :: accountingLawEmpiricalWindows)
       accounting2017Art36P1Addr 20220501 ctx = ⟨.conflict, .textValidityConflict⟩ := by
   dsimp only
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
