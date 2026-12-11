@@ -1282,3 +1282,91 @@ Corpus source: `corpus/civil_code_tort.md` (Arts. 1213, 1217). Positive rule ver
 | Art. 1217: non-operating gratuitous-ride reduction biconditional, operating-vehicle exclusion, and intentional/gross-negligence bar | `GratuitousRideInput`, `shouldReduceGratuitousRideLiability` | `art1217_gratuitous_ride_all_branches_concrete`, `art1217_operating_vehicle_no_reduction`, `art1217_intentional_or_gross_negligence_bars_reduction`, `art1217_reduction_iff` |
 
 **Scope boundaries:** Regulatory compulsory-insurance limits are not in `corpus/` and are supplied as explicit parameters; sub-limit splits (medical/death/property), commercial policy exclusions, exact reduction percentages, and uninsured-obligor liability remain external determinations.
+## Civil Code Articles 1176, 1198 and 1217: self-risk, safety obligations and good-Samaritan rides (`CnLaw/Semantics/TortLiabilityBoundaries.lean`, Stage III v0.3 Increment)
+
+This topic positively verifies Articles 1176, 1198 and 1217 of the Civil Code. It adds no `SEMANTIC_FAULTS`, asserts no legislative defect and proposes no amendment. Boolean labels represent facts established externally; the concrete proportion of “corresponding supplementary liability” or “mitigation”, fault, causation, whether the activity is a cultural or sporting one involving “a certain risk”, the nature of the premises, whether a vehicle is non-commercial, and whether a ride is free all remain external legal and evidentiary determinations.
+
+### 1. Article 1176: assumption of risk
+
+`selfRiskParticipantOutcome` enters this article only when voluntary participation, a cultural or sporting activity involving a certain risk, and injury caused by another participant are all established; otherwise it returns `otherLawApplies`. Where those premises hold and the other participant has neither intent nor gross negligence with respect to the injury, the outcome is exemption (`noLiability`); where intent or gross negligence exists with respect to the injury, ordinary tort rules apply (`ordinaryLiability`).
+
+| Rule | Lean entry point | Theorem |
+|---|---|---|
+| Complete exemption condition | `selfRiskParticipantOutcome` | `selfRisk_noLiability_iff` |
+| Intent/gross negligence blocks exemption | same | `selfRisk_exception_blocks_exemption` |
+| Organizer governed separately by Articles 1198–1201 | `organizerRoute` | `organizerRoute_iff` |
+
+### 2. Article 1198: safety obligations
+
+`safetyObligationOutcome` distinguishes: outside the covered premises/actors, other rules apply (`otherLawApplies`); where a third party caused the harm and the safety duty was breached, supplementary liability (`supplementaryLiability`); where no third party caused the harm and the duty was breached, direct liability (`ordinaryLiability`); and where the duty was performed, no liability under this article (`noLiability`). `recourseAgainstThirdParty` permits recourse only after supplementary liability has been borne.
+
+| Rule | Lean entry point | Theorem |
+|---|---|---|
+| Direct liability condition | `safetyObligationOutcome` | `safety_direct_iff` |
+| Supplementary liability condition | same | `safety_supplementary_iff` |
+| Performing the duty bars liability under this article | same | `safety_no_liability_iff` |
+| Third-party causation never produces direct liability | same | `third_party_never_direct` |
+| Recourse after supplementary liability | `recourseAgainstThirdParty` | `recourse_iff` |
+
+### 3. Article 1217: good-Samaritan rides
+
+`goodSamaritanRideOutcome` requires all four premises: non-commercial vehicle, traffic accident, free ride, and liability on the vehicle side. Where they hold and there is neither intent nor gross negligence, liability shall be reduced (`reducedLiability`); where intent or gross negligence exists, it is not reduced (`ordinaryLiability`); where the premises fail, this article does not apply (`otherLawApplies`). The article provides only for reduction, not exemption; `ride_never_exempts` proves that no input produces `noLiability`.
+
+| Rule | Lean entry point | Theorem |
+|---|---|---|
+| Complete mitigation condition | `goodSamaritanRideOutcome` | `ride_reduced_iff` |
+| Intent/gross negligence blocks mitigation | same | `ride_exception_blocks_reduction` |
+| This article never exempts | same | `ride_never_exempts` |
+
+### 4. Cross-article boundaries
+
+`fault_blocks_self_risk_and_ride_leniency` proves that intent or gross negligence blocks both the Article 1176 exemption and the Article 1217 mitigation. The organizer route in Article 1176(2), the safety obligation in Article 1198 and the good-Samaritan ride in Article 1217 are three independent entry points and cannot substitute for one another; organizer liability still requires separate analysis under Articles 1198–1201.
+
+This topic does not determine the degree of risk, intent or gross negligence, causation, the nature of the premises, commercial/free status, or the concrete extent of “corresponding” liability or “mitigation”; those facts and assessments remain external. The text is the Civil Code as adopted on 28 May 2020 and effective 1 January 2021; see the [tort liability corpus](../../corpus/civil_code_tort.md).
+## Set-off in enterprise insolvency
+
+Article 40 of the 2006 Enterprise Bankruptcy Law separates a mutual obligation before acceptance from acquisition of another person's claim after acceptance. The knowledge bars for incurring debt and acquiring a claim share exceptions for statutory causes and causes older than one year before the petition. A cause on the exact anniversary requires an established legal assessment. Interpretation II Articles 41–43 and 46 govern initiation, notice, objections and certain shareholder debts. Three calendar months after receipt on 31 January 2025 end on 30 April before a holiday adjustment. A judgment dismissing an invalidity action dates the set-off back to receipt. Separate rules govern pre-acceptance preferences and Article 45 security interests. Knowledge concerns inability to pay due debts or an insolvency petition at the time of incurring the debt or acquiring the claim. The notice procedure concerns a creditor’s request. A beneficial administrator-initiated set-off may proceed under a separate route whose effective date requires its own determination. [Enterprise Bankruptcy Law](../../corpus/enterprise_bankruptcy_law.md) · [SPC Interpretation II](../../corpus/bankruptcy_interp2.md) · [Model](../../CnLaw/Semantics/InsolvencySetoff.lean)
+## Online returns: product scope, notice and refunds
+
+For consumer purchases online, Consumer Protection Law Article 25, Interim Measures Articles 6–11, 13, 17, 18 and 20 and Online Consumer Interpretation (I) Articles 2–3 govern scope and two separate clocks. An express seller promise can cover statutory exclusions. A nature-based exception requires conspicuous confirmation for that purchase. Necessary opening for inspection preserves eligibility where the good remains intact. Count the day after delivery as day one for sending notice. With delivery on day 100, notice on day 107 and seller receipt of the intact return on day 111, refunding the CNY 88 actually paid on day 118 is timely without a holiday extension. Return freight ordinarily falls to the consumer unless the parties agree otherwise. The cash example concerns one product; bundled discounts and mixed payment instruments require separate accounting. Under Article 11 the seller must promptly provide accurate return information, and the consumer must promptly send the goods after obtaining it. The order replay checks the sequence of notice, dispatch and seller receipt. Whether dispatch was prompt depends on the facts. [Consumer Protection Law](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html) · [SAMR consolidated text](https://sjfg.samr.gov.cn/law/file/pdf/3235243/1663578568290.pdf) · [Online Consumer Interpretation (I)](../../corpus/online_consumer_interp1.md) · [Model](../../CnLaw/Semantics/OnlineReturns.lean)
+## Construction Interpretation (II), Articles 10 and 23: proportional pricing after termination of a fixed-total-price contract
+
+| Provision | Rule verified | Lean definitions and theorems |
+|---|---|---|
+| Article 23(1)–(2) | The Interpretation took effect on June 30, 2026 and applies to construction contract disputes newly accepted at first instance from that date. The input is the verified first-instance acceptance date. | `constructionIIArt23`, `art10_before_effective`, `art10_missing_first_instance` |
+| Article 10 | The fixed-total-price contract has been terminated and the completed work meets the quality requirements. Existing terms governing its price, including applicable supplementary agreements, and a price agreed through negotiation are recorded separately. If the parties lack applicable terms and cannot reach agreement, the court may choose proportional pricing. | `art10`, `art10_substantive_barriers`, `art10_agreement_controls`, `art10_court_choice_required` |
+| Article 10 calculation | Once the court selects the method, enter the verified contract total and comparable reference prices. The pricing basis is the standards or methods issued by the construction authority for the project location and applicable when the contract was made, or relevant construction industry norms applicable at that time. | `art10_pricing_path`, `art10_pricing_evidence`, `art10_invalid_ratio_iff`, `priceByRatio_bounds`, `priceByRatio_boundary`, `priceByRatio_invalid_iff` |
+
+The contract total multiplied by the completed-work reference price and divided by the whole-project reference price gives an exact rational amount in fen for use in settlement. A zero denominator or a completed-work reference price above the whole-project reference price is invalid. With the whole-project reference price held fixed, the result is nondecreasing in the completed-work reference price and the contract total. With the contract total and completed-work reference price held fixed, the result is nonincreasing in the whole-project reference price. Quality, the validity and scope of agreements, comparability and the court's choice are established from the case record. [Official text in the corpus](../../corpus/construction_contract_interp2.md) · [Lean model](../../CnLaw/Semantics/ConstructionTerminationPrice.lean)
+## Unjust enrichment when the benefit no longer exists
+
+The model assumes that the general requirements in Civil Code Article 985 are established and that its three exceptions are inapplicable. Article 986 exempts the recipient from restitution if they neither knew nor should have known that the benefit lacked a legal basis and the benefit no longer exists. Under Article 987, actual or constructive knowledge allows the person who suffered loss to seek restitution and compensation for legally recoverable loss. The model records the two grounds separately. Whether a benefit is gone, the form of restitution and any compensable loss require findings outside the model. [Civil Code, Articles 985–987](https://www.court.gov.cn/zixun/xiangqing/233181.html)
+
+`exhausted_benefit_boundary` holds fixed that the benefit is gone. Changing only the finding on knowledge distinguishes exemption from the grounds for restitution and damages under Article 987. `existing_benefit_pending_knowledge` shows that an existing benefit can support restitution while the Article 987 damages ground remains under review. Theorems characterize the supported, excluded and unresolved outcomes of both inquiries. [Lean model](../../CnLaw/Semantics/UnjustEnrichment.lean) · [Issue #387](https://github.com/lean-cn-law/lean-cn-law/issues/387)
+### Annual domestic corporate income tax reconciliation
+
+The model uses the A100000 lines and schedules in [STA Announcement No. 1 of 2025](https://12366.chinatax.gov.cn/bzds/common/common01.html). See the [annual reconciliation acceptance notes](../domestic-annual-tax-acceptance.md) for the policy basis, form version, and scope. The declarations below are in `CnLaw.Semantics.DomesticAnnualTaxPipeline`.
+
+| Filing location | Model coverage | Lean declaration |
+| --- | --- | --- |
+| A105000 and related schedules → A100000 lines 20, 21, and 24 | Reconciles upward and downward adjustments to adjusted income; keeps deemed-sale receipts and costs separate | `tax_base_reconciles`, `deemed_sales_rows_separate` |
+| A100000 lines 24 and 25 | Caps full project-income exemption at positive adjusted income; zero relief does not reject ordinary losses | `full_exemption_limit_iff`, `ordinary_losses_not_rejected` |
+| A106000 → A100000 line 26 and carryforward | Links opening balances, current-year offsets, and next-year balances, with an end-to-end loss example | `balances_and_next_year`, `acceptance_loss_from_one_year_to_next` |
+| A100000 annual settlement | Executable acceptance examples cover tax due, zero balance, and refund; unmodeled matters are not inferred | `acceptance_pay_zero_refund` |
+
+Row 27 of A100000 (the verified current-year A107030 deduction) may not exceed the nonnegative remainder of row 24 less rows 25 and 26. Excess input is rejected, not hidden by the row 28 zero floor. Investment eligibility and carryforward are outside this model. [STA Announcement 2025 No. 1, attachment](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5237968/content.html)
+### Price and VAT splitting for ordinary domestic transactions: VAT Law arts. 7, 16 and 17
+
+[VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), arts. 7, 16 and 17, and [Implementing Regulation](https://szs.mof.gov.cn/zhengcefabu/202512/t20251230_3980881.htm), art. 16. The model checks confirmed domestic transactions with a confirmed 6%, 9% or 13% rate and known inclusive or exclusive RMB prices in whole fen. It conserves gross, net and VAT and returns the unique whole-fen split if it exists without rounding. It does not determine the legal rate, contractual price basis or included consideration, or handle difference deductions, foreign currency, red adjustments, mixed rates or main-return filing. [Lean](../../CnLaw/Semantics/VatGrossNet.lean)
+### Statutory simplified VAT benchmark: VAT Law arts. 11 and 14(2)
+
+The [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) took effect on 1 January 2026. For a confirmed simplified-method base of nonnegative, tax-exclusive RMB sales, the model computes the 3% statutory benchmark in hundredths of a fen. It does not round, infer eligibility from small-scale status (art. 9), determine threshold/exemption (art. 23), apply temporary reductions under [Announcement No. 10 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html) or determine actual prepayments or liability. Gross-price conversions, negative adjustments and return fields are out of scope. [Lean](../../CnLaw/Semantics/VatSimplifiedBaseline.lean) · `wholeFen_iff`, `noWholeFen_iff`, `baseline_add`
+### VAT obligation date for ordinary domestic goods: VAT Law art. 28(1)(1)
+
+[VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 28(1)(1), and [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), art. 39. Accepts one confirmed ordinary domestic goods transaction on a full-price basis without special rules. A qualifying full receipt must occur during or after the taxable transaction. The claim date is the written payment due date, or the verified shipment date when no written contract exists or it has no stated due date. A qualifying invoice issued before the ordinary event determines the date; a same-day tie returns that same date. Unknown evidence is not treated as absence. Receipts before the transaction, instalments, special prepayments, deemed transactions, imports, withholding and amendments are excluded. Does not determine a filing period or deadline. [Lean](../../CnLaw/Semantics/VatGoodsTaxPoint.lean)
+### Small-scale monthly threshold and reduction: VAT Law art. 23
+
+[VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 23; [MOF/SAT Announcement No. 10 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html), art. 1 and art. 3(3)(6); [SAT Announcement No. 4 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5247426/content.html), arts. 1 and 4. Requires one confirmed small-scale simplified-method taxpayer's complete month in 2026–27, solely qualifying ordinary domestic goods sales with a confirmed tax-exclusive RMB base, no other policies or adjustments, and no full or partial waiver of either benefit. Below RMB 100,000 the model gives exemption; at or above it exact 1% is computed on the full base, without rounding. Quarterly and transaction-based cases, immovable property, land-use rights, prepayment and adjustments are outside scope. The model does not determine eligibility or a return from raw facts. [Lean](../../CnLaw/Semantics/VatMonthlySmallPolicy.lean)
+## VAT monthly and quarterly period and filing baseline
+
+Under [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) art. 30 (paras. 1, 2 and 4) and art. 38 and the [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html) art. 43, inputs are a verified domestic liability date from 2026 onward and an applicable full Gregorian month or quarter already determined by the competent authority. Output is the period endpoints and the unadjusted fifteenth day after it. The model does not determine the basis or liability date, and excludes customs, per-transaction and short cycles, unusual transition periods, holiday extensions and actual filing deadlines. [Lean](../../CnLaw/Semantics/VatFilingBaseline.lean)
