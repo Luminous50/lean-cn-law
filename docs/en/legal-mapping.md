@@ -637,6 +637,18 @@ Suppose the third party, or an insurer acting on its behalf, pays the hospital R
 
 Two published cases illustrate the scope of paragraph 3. In Zaozhuang, the court ordered review and payment within 60 days. The report does not allocate actual payments to individual bills. In Jinchuan, the agency reduced disability benefits because civil damages had been paid. Its deduction rested on a different reason. The replay checks those two limits. [Case replay and sources](../../scripts/judgments/third_party_work_injury.lean)
 
+## Probation limits and compensation for time served beyond the cap
+
+The model reuses `maxProbationMonths` for the caps in Article 19(1) of the Labour Contract Law (2012 amendment). Under Article 83, it multiplies the whole months actually served beyond the cap by the post-probation monthly wage in integer fen. It covers full-time fixed-term contracts with one employer where the contract term and first probation period were agreed separately and the observed periods have been established in whole months. The calculation stays open if an observed period exceeds the agreed probation or contract term, or if the contract term or wage base lacks a positive value. [Labour Contract Law, Articles 19 and 83](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html-0)
+
+| Contract term | Agreed probation | Probation served | Statutory cap | Article 83 compensation |
+| --- | ---: | ---: | ---: | ---: |
+| 11 months | 2 months | 2 months | 1 month | CNY 8,000 |
+| 12 months | 2 months | 2 months | 2 months | CNY 0 |
+| 11 months | 2 months | 1 month | 1 month | CNY 0 |
+
+All three examples use a verified post-probation monthly wage of CNY 8,000. `art83_compensation_exact` checks the exact amount. `art83_zero_iff` proves that for valid inputs, time served at or below the cap yields zero compensation. `art83_unperformed_agreement_irrelevant` proves that the compensation is independent of changes in the agreed probation period when the same time was served within each agreement. The term, wage base and time served are supplied as established facts. [Lean model](../../CnLaw/Semantics/ProbationOverrun.lean) · [Issue #330](https://github.com/lean-cn-law/lean-cn-law/issues/330)
+
 ## Annual leave proration when an employee changes employers within a year
 
 Article 3 of the Regulations on Paid Annual Leave for Employees (State Council Order No. 514, effective 1 January 2008) sets annual bands of 5, 10 and 15 days. Article 5 of the Implementing Measures for Paid Annual Leave for Enterprise Employees (Ministry of Human Resources and Social Security Order No. 1, effective 18 September 2008) prorates leave by the calendar days remaining with the new employer. Article 12 uses calendar days elapsed with the former employer and subtracts days already scheduled to calculate the days payable as untaken leave on termination. Both formulas use 365 as the denominator and discard fractions of a day. Article 12(3) preserves any excess leave already scheduled, and Article 13 preserves more favorable terms. `termination_pay_exact` checks the exact formula, and `termination_pay_zero_iff` and `termination_accounted_days` check the zero-payment and excess-leave boundaries. [Regulations](../../corpus/annual_leave_regulation.md) · [Implementing Measures](../../corpus/annual_leave_measures.md) · [Model and theorems](../../CnLaw/Semantics/AnnualLeave.lean)

@@ -171,6 +171,7 @@ import CnLaw.Semantics.PensionSystemTransition
 import CnLaw.Semantics.PersonalNotice
 import CnLaw.Semantics.PortraitLicence
 import CnLaw.Semantics.PrivateLending
+import CnLaw.Semantics.ProbationOverrun
 import CnLaw.Semantics.RegistryProtectionBonaFide
 import CnLaw.Semantics.ReorganizationPlan
 import CnLaw.Semantics.SaleInspectionPeriod
