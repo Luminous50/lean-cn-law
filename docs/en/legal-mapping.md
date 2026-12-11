@@ -1177,3 +1177,17 @@ Corpus source: `corpus/civil_code_contracts.md` (Arts. 563–566). Positive rule
 | Art. 566: termination of unperformed obligations, remedies/damages, breach liability, and guarantor liability survival defaults | `evaluateTerminationConsequences` | `art566_not_terminated_yields_none`, `art566_breach_and_guarantor_default_rules` |
 
 **Scope boundaries:** One year is modeled as 365 days (common-year arithmetic approximation, without leap-year/holiday adjustments); substantive breach findings, reasonableness of grace/advance periods, objection proceedings, and damage quantification remain external determinations.
+---
+
+## Civil Code Litigation Divorce Separation Periods, Refiling & Filing Bars (`CnLaw/Semantics/DivorceLitigation.lean`)
+
+Corpus source: `corpus/civil_code_family.md` (Arts. 1079–1082). Positive rule verification (10 public theorems, complementary to `DivorceRegistration.lean` and `DivorceCoolingOff.lean`, which cover consensual registration divorce); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1079: two-year separation (730-day approx.), one-year post-denial refiling (365-day approx.), missing spouse, and mediation-failure gate | `hasFullTwoYearSeparation`, `hasFullOneYearPostDenialSeparation`, `shouldGrantLitigationDivorce` | `art1079_separation_2yr_and_refiling_1yr_concrete`, `art1079_declared_missing_grants_divorce`, `art1079_post_denial_one_year_grants_divorce`, `art1079_general_breakdown_requires_failed_mediation` |
+| Art. 1080: marriage dissolution upon registration or effective judgment/mediation | `isMarriageDissolved` | `art1080_dissolution_triggers_iff` |
+| Art. 1081: active-military spouse consent requirement and major-fault exception | `militarySpouseDivorceAllowed` | `art1081_military_consent_or_major_fault` |
+| Art. 1082: pregnancy, one-year post-childbirth (365-day approx.), six-month post-termination (180-day approx.) bars, exceptions, and all-`none` fallback | `isHusbandDivorceFilingBarred` | `art1082_bar_and_exceptions_concrete`, `art1082_wife_filing_or_court_necessity_lifts_bar`, `art1082_pregnancy_always_bars_husband_without_exception`, `art1082_all_none_not_pregnant_not_barred` |
+
+**Scope boundaries:** Two years (730 days), one year (365 days), and six months (180 days) are common-year arithmetic approximations; substantive emotional breakdown, military major fault, and judicial necessity are supplied as boolean findings.

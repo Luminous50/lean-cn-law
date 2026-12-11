@@ -666,6 +666,16 @@
 - **第 564 条一年期间与催告合理期限双截断**：以第 100 日知道解除事由为例，核验第 465 日行使有效 vs 第 466 日消灭；经对方第 200 日催告并给 30 日合理期限时，第 230 日有效 vs 第 231 日提前消灭，并全称证明催告后合理期限早于一年届满时逾期即消灭、未行使（`none`）恒返回 `.unexercised`（[`art564_one_year_and_demand_cliff_concrete`](../CnLaw/Semantics/ContractTermination.lean)、[`art564_demand_grace_shortens_one_year`](../CnLaw/Semantics/ContractTermination.lean)）。
 - **第 563、565、566 条不定期合同、通知/诉讼生效日与解除后果**：核验不定期持续性合同须合理期限前通知、普通通知到达日解除、附宽限期通知未履行按届满日解除而宽限期内履行阻断解除、直接起诉/仲裁经确认按副本送达日解除，以及违约解除后的违约责任与主合同解除后担保人责任延续默认规则（[`art565_notice_cure_and_litigation_concrete`](../CnLaw/Semantics/ContractTermination.lean)、[`art566_breach_and_guarantor_default_rules`](../CnLaw/Semantics/ContractTermination.lean)）。
 
+
+---
+
+### 《民法典》婚姻家庭编增补核验：诉讼离婚分居期间、再次起诉与离婚请求权限制（第 1079–1082 条）
+
+本专题在 `CnLaw/Semantics/DivorceLitigation.lean` 中对《民法典》第 1079–1082 条进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；与已合入的 `DivorceRegistration.lean`、`DivorceCoolingOff.lean` 分工互补，本模块仅涉诉讼离婚）。
+
+- **第 1079 条分居满二年与判不准离婚后又分居满一年再诉断崖**：以平年整日算术近似（730 日 / 365 日）核验第 729 日不满二年（`false`）vs 第 730 日满二年（`true`）、判后再分居第 364 日（`false`）vs 第 365 日（`true`），并全称证明一方被宣告失踪及判后满一年再诉应当准予离婚、一般感情破裂须调解无效（[`art1079_separation_2yr_and_refiling_1yr_concrete`](../CnLaw/Semantics/DivorceLitigation.lean)、[`art1079_post_denial_one_year_grants_divorce`](../CnLaw/Semantics/DivorceLitigation.lean)）。
+- **第 1080–1082 条婚姻解除时点、军人配偶同意与男方起诉限制**：核验登记/判决生效/调解书生效解除婚姻关系、现役军人配偶离婚须征得同意或军人有重大过错，以及分娩后一年（第 365/366 日）、终止妊娠后六个月（第 180/181 日）、怀孕全程限制与女方起诉/法院认为确有必要两项例外（[`art1082_bar_and_exceptions_concrete`](../CnLaw/Semantics/DivorceLitigation.lean)、[`art1081_military_consent_or_major_fault`](../CnLaw/Semantics/DivorceLitigation.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

@@ -1990,3 +1990,15 @@ import CnLaw
 #print axioms CnLaw.Generated.NationalAudit310.all_dangling_out_of_range_verified
 #print axioms CnLaw.Generated.NationalAudit310.all_numbering_gaps_verified
 #print axioms CnLaw.Generated.NationalAudit310.all_punctuation_imbalances_verified
+
+-- 《民法典》婚姻家庭编诉讼离婚分居期间、再次起诉与离婚请求权限制（第 1079–1082 条）
+#print axioms CnLaw.Semantics.DivorceLitigation.art1079_separation_2yr_and_refiling_1yr_concrete
+#print axioms CnLaw.Semantics.DivorceLitigation.art1082_bar_and_exceptions_concrete
+#print axioms CnLaw.Semantics.DivorceLitigation.art1079_declared_missing_grants_divorce
+#print axioms CnLaw.Semantics.DivorceLitigation.art1079_post_denial_one_year_grants_divorce
+#print axioms CnLaw.Semantics.DivorceLitigation.art1079_general_breakdown_requires_failed_mediation
+#print axioms CnLaw.Semantics.DivorceLitigation.art1080_dissolution_triggers_iff
+#print axioms CnLaw.Semantics.DivorceLitigation.art1081_military_consent_or_major_fault
+#print axioms CnLaw.Semantics.DivorceLitigation.art1082_wife_filing_or_court_necessity_lifts_bar
+#print axioms CnLaw.Semantics.DivorceLitigation.art1082_pregnancy_always_bars_husband_without_exception
+#print axioms CnLaw.Semantics.DivorceLitigation.art1082_all_none_not_pregnant_not_barred

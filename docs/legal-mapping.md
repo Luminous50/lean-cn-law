@@ -1177,3 +1177,17 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 566 条：终止履行、恢复原状/赔偿、违约解除违约责任与主合同解除后担保人责任延续默认规则 | `evaluateTerminationConsequences` | `art566_not_terminated_yields_none`, `art566_breach_and_guarantor_default_rules` |
 
 **建模边界：**一年按 365 日平年整日算术近似（不替代闰年/节假日顺延核算）；法定解除事由的实体认定、“合理期限”长短、解除异议确认程序与恢复原状/损失具体数额由外部裁量。
+---
+
+## 《民法典》诉讼离婚分居期间、再次起诉与离婚请求权限制（`CnLaw/Semantics/DivorceLitigation.lean`）
+
+语料依据：`corpus/civil_code_family.md`（第 1079–1082 条）。本专题为现行规则正面实现核验（10 条公开定理，与建模协议登记离婚的 `DivorceRegistration.lean`、`DivorceCoolingOff.lean` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1079 条：分居满二年（730 日近似）、判后又分居满一年（365 日近似）、宣告失踪与调解无效要件 | `hasFullTwoYearSeparation`, `hasFullOneYearPostDenialSeparation`, `shouldGrantLitigationDivorce` | `art1079_separation_2yr_and_refiling_1yr_concrete`, `art1079_declared_missing_grants_divorce`, `art1079_post_denial_one_year_grants_divorce`, `art1079_general_breakdown_requires_failed_mediation` |
+| 第 1080 条：离婚登记完成或判决书/调解书生效即解除婚姻关系 | `isMarriageDissolved` | `art1080_dissolution_triggers_iff` |
+| 第 1081 条：现役军人配偶离婚同意要件及军人重大过错例外 | `militarySpouseDivorceAllowed` | `art1081_military_consent_or_major_fault` |
+| 第 1082 条：怀孕期间、分娩后一年（365 日近似）、终止妊娠后六个月（180 日近似）男方起诉限制、两项例外及全 `none` 兜底 | `isHusbandDivorceFilingBarred` | `art1082_bar_and_exceptions_concrete`, `art1082_wife_filing_or_court_necessity_lifts_bar`, `art1082_pregnancy_always_bars_husband_without_exception`, `art1082_all_none_not_pregnant_not_barred` |
+
+**建模边界：**二年（730 日）、一年（365 日）、六个月（180 日）均为平年整日算术近似；感情确已破裂、军人重大过错及法院认为确有必要受理男方离婚请求均以布尔事实承载，属外部司法裁量。
