@@ -671,6 +671,10 @@ An employee supervisor earning RMB 4,000 a month is owed six months of wages, or
 
 The SPC interpretation separately addresses a claim arising after a director, supervisor or senior manager returns wage income obtained while the business owed wages generally. The amount calculated at the enterprise's average employee wage ranks with wage arrears. The excess may rank as ordinary bankruptcy debt. The model selects the result based on how the claim arose and retains both figures for the ordinary arrears comparison. [Doctrinal review #239](https://github.com/lean-cn-law/lean-cn-law/issues/239) · [Sources and model](legal-mapping.md#review-of-bankruptcy-wage-arrears-and-returned-income)
 
+## Why was the first maternity-benefit application returned while a later one was paid?
+
+Zhang Meng's first claim in Shanghai lacked the family-planning certificate required at the time. The social insurance office returned her application and the court upheld that result. She filed a new application after Shanghai stopped accepting new family-planning review requests and received the benefit. The Pudong service portal still displays earlier wording. The model compares the historical documentation requirement, the review-service closure dates, and the current notice's substantive and documentary checks. Actual processing today requires evidence from individual applications. [Issue #252](https://github.com/lean-cn-law/lean-cn-law/issues/252) · [Sources and replay](legal-mapping.md#historical-and-current-evidence-for-shanghai-maternity-benefits)
+
 ## Post-employment non-compete compensation
 
 The Shanghai case yields an eleven-month shortfall of 120,010 yuan. The model separates the national fallback, the Shenzhen floor and eligibility to seek release after nonpayment. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#post-employment-non-compete-compensation)
