@@ -1639,6 +1639,7 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_unlock_does_not_waive_art210_statutory_extraction
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_full_lifecycle_concrete
 
+<<<<<<< HEAD
 #print axioms CnLaw.Semantics.VatGeneralMainline.Annex1A.accepted_report_is_col12
 #print axioms CnLaw.Semantics.VatGeneralMainline.outside_b10
 #print axioms CnLaw.Semantics.VatGeneralMainline.convert_exact
@@ -1666,3 +1667,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.PensionSystemTransition.settlement_conserves
 #print axioms CnLaw.Semantics.PensionSystemTransition.six_months_to_resident
 #print axioms CnLaw.Semantics.PensionSystemTransition.six_months_to_employee
+=======
+-- Interpretive authority layer (有权/无权解释判定).
+#print axioms CnLaw.InterpretiveAuthority.local_court_never_authorized
+#print axioms CnLaw.InterpretiveAuthority.local_procuratorate_never_authorized
+#print axioms CnLaw.InterpretiveAuthority.pending_filing_differs_from_incompetent
+#print axioms CnLaw.InterpretiveAuthority.guidingPoint_not_forceOfLaw
+#print axioms CnLaw.InterpretiveAuthority.inactive_basis_not_authorized
+>>>>>>> 623f463 (feat(kernel): add interpretive authority layer)
