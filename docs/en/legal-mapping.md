@@ -721,6 +721,10 @@ Article 67(1) requires a finding of voluntary surrender and a comparatively mino
 
 [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annexes 1 and 2: general-item cell 2D01 column 7 maps to main-return row 0B09. The validated 0B07, deduction magnitudes and computed available credit must be nonnegative; opening balances are signed. Eligibility is not determined. [模型边界 / Scope](../vat-additional-credit.md)
 
+## Current VAT due for the general-items column
+
+Checks the general-items current-period rows 0B07, 0B09, 0B11, 0B20 and 0C01 through 0C02, restricted to confirmed nonnegative figures with row 0B10 equal to zero. Rejects credits exceeding the applicable amount, without deciding eligibility or refunds. [Lean](../../CnLaw/Semantics/VatCurrentSettlement.lean) · [模型边界 / Scope](../vat-current-settlement.md)
+
 ### VAT general method and credit rollover across return forms
 
 | Authority | Fields and verified boundary | Lean declaration |
