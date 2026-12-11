@@ -544,7 +544,9 @@ def extract_refs_for_corpus(
 ) -> List[ExtractedRef]:
     """Extract and resolve internal and cross-statute citations across all loaded corpora."""
     refs: List[ExtractedRef] = []
-    seen_edges: set[tuple[str, ArticleNumber, int, str, ArticleNumber, Optional[int], bool]] = set()
+    seen_edges: set[
+        tuple[str, ArticleNumber, int, str, ArticleNumber, Optional[int], bool, bool, str]
+    ] = set()
     last_suffix: Dict[str, Dict[int, int]] = {}
     for law_id, art_map in statute_articles.items():
         suffixes = {}
@@ -568,6 +570,11 @@ def extract_refs_for_corpus(
             ref.target_article,
             ref.target_para,
             ref.is_external,
+            # The same endpoints can arise from valid wording and an invalid
+            # self-scope/relative citation. Keep each distinct diagnosis while
+            # still coalescing repeated wording with the same outcome.
+            ref.resolved,
+            ref.resolution_note,
         )
         if key in seen_edges:
             return

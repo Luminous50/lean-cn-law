@@ -782,6 +782,32 @@ def render_skeleton_proofs(
     return "\n".join(lines)
 
 
+def build_reference_fault(ref: ExtractedRef, source_prefix: str) -> Dict[str, Any]:
+    """Keep distinct unresolved diagnoses addressable in the generated findings."""
+    seed = json.dumps(
+        ["ref", ref.source_law_id, str(ref.source_article), ref.source_para,
+         ref.target_law_id, str(ref.target_article), ref.target_para, ref.resolution_note],
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    return {
+        "seed": seed,
+        "family": "reference",
+        "kind": "dangling-ref",
+        "basis": "mechanical",
+        "taxonomy": "legislativeDefect",
+        "citation_zh": f"{ref.source_law_id}{article_label(ref.source_article)}第{ref.source_para}款",
+        "provision_id": f"/cn/{source_prefix}/{ref.source_law_id}/art{ref.source_article}/p{ref.source_para}",
+        "words": ref.words,
+        "target_citation": f"{ref.target_law_id}{article_label(ref.target_article)}",
+        "explanation_zh": ref.resolution_note,
+        "explanation_en": ref.resolution_note,
+        "lean_decl": "CnLaw.Generated.all_resolved_refs_sound",
+        "lean_file": "CnLaw/Generated/SkeletonProofs.lean",
+        "featured": False,
+    }
+
+
 def build_fault_rows(mechanical_faults: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     rows: List[Dict[str, Any]] = []
     for item in mechanical_faults + SEMANTIC_FAULTS:
@@ -1005,24 +1031,7 @@ def main() -> int:
     mechanical_faults: List[Dict[str, Any]] = []
     for ur in unresolved_refs:
         src_prefix = level_path_prefix.get(norm_level_by_id.get(ur.source_law_id, ""), "law")
-        mechanical_faults.append(
-            {
-                "seed": f"ref-{ur.source_law_id}-{ur.source_article}-{ur.source_para}-{ur.target_law_id}-{ur.target_article}-{ur.target_para or 0}",
-                "family": "reference",
-                "kind": "dangling-ref",
-                "basis": "mechanical",
-                "taxonomy": "legislativeDefect",
-                "citation_zh": f"{ur.source_law_id}{article_label(ur.source_article)}第{ur.source_para}款",
-                "provision_id": f"/cn/{src_prefix}/{ur.source_law_id}/art{ur.source_article}/p{ur.source_para}",
-                "words": ur.words,
-                "target_citation": f"{ur.target_law_id}{article_label(ur.target_article)}",
-                "explanation_zh": ur.resolution_note,
-                "explanation_en": ur.resolution_note,
-                "lean_decl": "CnLaw.Generated.all_resolved_refs_sound",
-                "lean_file": "CnLaw/Generated/SkeletonProofs.lean",
-                "featured": False,
-            }
-        )
+        mechanical_faults.append(build_reference_fault(ur, src_prefix))
     for ni in numbering_issues_all:
         lid = ni["law_id"]
         expected_label = label_for_report_key(ni["expected"])

@@ -82,6 +82,8 @@ python scripts/verify.py
 7. Builds the entire project (`lake build`) and executes `lake exe cnlaw-audit`;
 8. Runs `lake env lean CnLaw/AxiomAudit.lean` and asserts axiom dependencies remain strictly within `{propext, Classical.choice, Quot.sound}` with zero `sorryAx` or `Lean.ofReduceBool`.
 
+Citation deduplication distinguishes the source, target, resolution status and diagnostic. Valid and invalid references to the same endpoint are retained separately, and distinct errors receive distinct mechanical finding IDs. Repeated references with the same diagnostic still collapse, so reordering citations cannot hide an error behind a valid reference.
+
 ---
 
 ## 3. Adding Statutes & Stage III Batch Pipeline Development
@@ -112,6 +114,12 @@ For automated batch compilation across national laws, administrative regulations
 4. **Case-Law Calibration Boundary for Layer 3**: Use judicial interpretations, SPC Guiding Cases, the People's Court Case Library, and publicly available anonymized judgments strictly to calibrate statutory models and document judicial splits—never to auto-grade individual court decisions.
 
 `OpenTextureTag` records explicit evaluative language matched by the parser for legal review. An unflagged article may still raise a question such as whether a particular allowance counts as wages. Accept that classification as an input, then prove the rule and consequences that follow. Document the interpretation, factual premises and scope in the legal mapping. [Open-texture discussion #20](https://github.com/lean-cn-law/lean-cn-law/issues/20)
+
+#### Extracting explicit definitions (M3.2)
+
+Run `python scripts/extract_definitions.py` from the repository root to produce UTF-8 JSON offline. The script scans numbered articles under `corpora` in the corpus manifest and recognizes paragraph openings that say a term “as used in this law, instrument or book” means or includes something. Each record retains the paragraph text, its parsed items, the provision locator, the source line and the corpus version. The output carries any paragraph repeal recorded in the manifest and lists unnumbered replies under `skipped_unnumbered`.
+
+For example, Company Law Article 2 yields the term for “company”, and Criminal Law Article 91 retains all three items under the definition of public property. `same_term_candidates` lists identical forms found in at least two corpus entries for manual comparison. This first version covers the explicit paragraph openings above. Implicit definitions across provisions and the meaning of terms require review of the source text. [Company Law](../../corpus/company_law.md) · [Criminal Law, General Provisions](../../corpus/criminal_law_general.md)
 
 ---
 
