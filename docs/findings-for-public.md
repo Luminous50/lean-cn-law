@@ -656,6 +656,16 @@
 - **双 30 日精确起止断崖与窗口严格互斥**：依《民法典》第 201 条第 1 款（开始的当日不计入，自下一日开始计算），以第 100 日受理申请为例，核验第一段受理当日（第 100 日）单方撤回不成立（`false`）、第 101 日至第 130 日撤回有效并阻断后续领证、第 131 日起不再适用第 1 款单方撤回；第二段第 130 日过早申请仍在冷静期、第 131–160 日双方亲自到场可发证、第 161 日逾期或未申请（`none`）视为撤回，并全称证明两窗口严格互斥（[`art1077_phase1_30day_withdrawal_cliff_concrete`](../CnLaw/Semantics/DivorceCoolingOff.lean)、[`art1077_phase2_30day_cert_cliff_concrete`](../CnLaw/Semantics/DivorceCoolingOff.lean)、[`art1077_windows_strictly_disjoint`](../CnLaw/Semantics/DivorceCoolingOff.lean)）。
 - **全 `Option Nat` 兜底与亲自到场要件**：全称证明未收到申请（`applicationReceivedDay = none`）恒返回未申请、非双方亲自到场（`bothInPerson = false`）恒不能有效申请发证、冷静期内有效单方撤回恒优先阻断发证（[`art1077_all_none_no_application`](../CnLaw/Semantics/DivorceCoolingOff.lean)、[`art1077_valid_withdrawal_blocks_certificate`](../CnLaw/Semantics/DivorceCoolingOff.lean)）。
 
+
+---
+
+### 《民法典》合同编增补核验：合同解除权行使期限、通知解除与解除后果（第 563–566 条）
+
+本专题在 `CnLaw/Semantics/ContractTermination.lean` 中对《民法典》第 563–566 条进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；与既有 `CivilTimeLimits.lean` 相邻且条文不重叠，一年期间按 365 日平年整日算术近似并与既有模块闭区间边界保持一致）。
+
+- **第 564 条一年期间与催告合理期限双截断**：以第 100 日知道解除事由为例，核验第 465 日行使有效 vs 第 466 日消灭；经对方第 200 日催告并给 30 日合理期限时，第 230 日有效 vs 第 231 日提前消灭，并全称证明催告后合理期限早于一年届满时逾期即消灭、未行使（`none`）恒返回 `.unexercised`（[`art564_one_year_and_demand_cliff_concrete`](../CnLaw/Semantics/ContractTermination.lean)、[`art564_demand_grace_shortens_one_year`](../CnLaw/Semantics/ContractTermination.lean)）。
+- **第 563、565、566 条不定期合同、通知/诉讼生效日与解除后果**：核验不定期持续性合同须合理期限前通知、普通通知到达日解除、附宽限期通知未履行按届满日解除而宽限期内履行阻断解除、直接起诉/仲裁经确认按副本送达日解除，以及违约解除后的违约责任与主合同解除后担保人责任延续默认规则（[`art565_notice_cure_and_litigation_concrete`](../CnLaw/Semantics/ContractTermination.lean)、[`art566_breach_and_guarantor_default_rules`](../CnLaw/Semantics/ContractTermination.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

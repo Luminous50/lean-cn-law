@@ -1163,3 +1163,17 @@ Corpus sources: `corpus/civil_code_family.md` (Art. 1077) and `corpus/civil_code
 | Art. 1077(2): phase-2 30-day certificate cliff (days 131–160 vs. 161), deemed withdrawal on `none`, early/late rejection, and both-in-person requirement | `isValidJointCertApplication`, `evaluateDivorceCoolingOff` | `art1077_phase2_30day_cert_cliff_concrete`, `art1077_no_joint_apply_after_60_deemed_withdrawn`, `art1077_single_party_cannot_apply_for_cert`, `art1077_early_cert_apply_during_cooling_rejected`, `art1077_late_cert_apply_after_60_rejected` |
 
 **Scope boundaries:** Statutory holiday extensions (Civil Code Art. 203, covered in `DivorceRegistration.lean`), Art. 1076 written agreement review, and Art. 1078 registrar substantive verification remain external determinations.
+---
+
+## Civil Code Contract Termination Periods, Notice Effect & Consequences (`CnLaw/Semantics/ContractTermination.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Arts. 563–566). Positive rule verification (10 public theorems, non-overlapping with `CivilTimeLimits.lean`); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 563: five statutory termination grounds and advance-notice requirement for indefinite continuing contracts | `StatutoryTerminationGround`, `hasTerminationRight` | `art563_indefinite_contract_requires_advance_notice` |
+| Art. 564: statutory/agreed deadline, one-year (365-day common-year approximation) and demand-grace cutoffs, and `none` fallback | `evaluateTerminationRightPeriod` | `art564_one_year_and_demand_cliff_concrete`, `art564_unexercised_none_always_unexercised`, `art564_statutory_or_agreed_deadline_exact_cliff`, `art564_after_one_year_always_extinguished`, `art564_demand_grace_shortens_one_year` |
+| Art. 565: plain notice arrival, cure-deadline auto-termination (blocked by timely cure), and confirmed lawsuit/arbitration service date | `terminationEffectiveDay` | `art565_notice_cure_and_litigation_concrete`, `art565_cure_performance_prevents_auto_termination` |
+| Art. 566: termination of unperformed obligations, remedies/damages, breach liability, and guarantor liability survival defaults | `evaluateTerminationConsequences` | `art566_not_terminated_yields_none`, `art566_breach_and_guarantor_default_rules` |
+
+**Scope boundaries:** One year is modeled as 365 days (common-year arithmetic approximation, without leap-year/holiday adjustments); substantive breach findings, reasonableness of grace/advance periods, objection proceedings, and damage quantification remain external determinations.
