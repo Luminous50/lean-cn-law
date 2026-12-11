@@ -970,6 +970,9 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.loss_waterfall_capital_reserve_priority
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.loss_waterfall_simple_reduction_priority
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.loss_waterfall_scope_bounds
+#print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_missing_reserve_entries
+#print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_prior_reserve_entries_required
+#print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_plan_and_actual_entries_differ
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_request_none_iff
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_request_valid_iff
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_request_rejects_violations

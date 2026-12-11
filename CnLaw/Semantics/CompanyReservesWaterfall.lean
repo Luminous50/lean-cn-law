@@ -11,7 +11,7 @@ import CnLaw.Kernel.Basic
 1. **第210条（法定公积金 10% 提取、50% 停提临界双口径对照与年度利润分配守恒）**：
    - 第210条第2款：先用当年税后利润弥补以前年度亏损；
    - 第210条第1款：按补亏后利润提取不少于 10% 列入法定公积金（累计达注册资本 50% 以上可不再提取），
-     对比“字面条件触发（未满 50% 仍全额提 10%）”与会计实务通行的“差额补足封顶（不超过补足至 50% 所需差额）”两种口径；
+     对比“字面条件触发（未满 50% 仍全额提 10%）”与作为假设对照的“差额补足封顶（不超过补足至 50% 所需差额）”两种口径；
    - 第210条第3–4款：年度利润在补亏、法定公积金、任意公积金、股东分红与未分配结转之间严格守恒，且未弥补以前年度亏损前不得分配利润。
 2. **第214条第2款与第225条第1–2款（严格补亏顺位瀑布与简易减资合规检验）**：
    - 依第214条第2款及财资〔2025〕101号一（一），以期末未分配利润负数弥补至零为限，严格按
@@ -58,9 +58,9 @@ def profitAfterPriorLossFen (currentProfitFen priorLossFen : Nat) : Nat :=
 def remainingPriorLossAfterProfit (currentProfitFen priorLossFen : Nat) : Nat :=
   priorLossFen - min currentProfitFen priorLossFen
 
-/-- 第210条第1款 50% 停提临界点的两种实务/解释口径：
+/-- 第210条第1款 50% 停提临界点的法条字面条件与一项假设：
 - `literalThreshold`：字面条件触发（提取前累计未达 50% 时，按补亏后利润提取不少于 10%）；
-- `cappedTopUp`：会计实务差额补足封顶（提取前未达 50% 时，仅提取“补足至 50% 所需差额”与“利润 10%”之较小值）。 -/
+- `cappedTopUp`：假设的差额补足封顶（提取前未达 50% 时，仅提取“补足至 50% 所需差额”与“利润 10%”之较小值）。 -/
 inductive ReserveCapMode where
   | literalThreshold
   | cappedTopUp
@@ -253,7 +253,7 @@ theorem art210_literal_vs_capped_concrete :
   decide
 
 /-- 定理 1.10（差额补足封顶口径的全局单调性）：
-在正注册资本下，采用会计实务差额补足封顶口径时，提取前法定公积金余额 `s₁ ≤ s₂`
+在正注册资本下，采用假设的差额补足封顶口径时，提取前法定公积金余额 `s₁ ≤ s₂`
 必使最低法定提取额单调不增、最大剩余可分配利润单调不减，彻底消除 50% 临界跳变。 -/
 theorem art210_capped_monotone_distributable (regCap s₁ s₂ profit priorLoss : Nat)
     (hcap : 0 < regCap) (hle : s₁ ≤ s₂) :
@@ -477,7 +477,7 @@ def coverLossWaterfall (inp : LossCoverInput) (scope : LossCoverScope) : Option 
         remRegCap := inp.regCapitalFen - cRed
         remLoss := l4 }
 
-/-- 第225条第1–2款简易减资方案独立合规申报（单位：分、日）。 -/
+/-- 第225条第1–2款简易减资金额与公告条件（单位：分、日）。 -/
 structure Art225ReductionRequest where
   input : LossCoverInput
   /-- 拟减少注册资本用于补亏的数额。 -/
@@ -490,13 +490,13 @@ structure Art225ReductionRequest where
   announcementDaysFromResolution : Nat
   deriving DecidableEq, Repr
 
-/-- 检验第225条第1–2款简易减资方案的实质与公告门槛：
+/-- 检验第225条第1–2款简易减资方案的金额与公告门槛。第 2 项按账面金额模拟先补亏，实际冲减由凭证另核。
 1. 注册资本与最低保留底线有效（否则返回 `none`）；
 2. 依第214条第2款动用任意、法定及合规资本公积金后仍有未弥补亏损；
 3. 拟减资额为正、不超过残余亏损且不突破最低注册资本底线；
 4. 不得向股东分配，也不得免除股东缴纳出资或股款义务；
 5. 自股东会决议之日起 30 日内公告（豁免第224条第2款债权人个别通知与清偿/担保请求程序）。 -/
-def art225SimpleReductionRequestValid (req : Art225ReductionRequest) : Option Bool :=
+def art225ReductionPlanChecks (req : Art225ReductionRequest) : Option Bool :=
   if req.input.minRemainingRegCapitalFen = 0 ∨
       req.input.regCapitalFen < req.input.minRemainingRegCapitalFen then
     none
@@ -511,6 +511,47 @@ def art225SimpleReductionRequestValid (req : Art225ReductionRequest) : Option Bo
       req.distributionToShareholdersFen = 0 ∧
       req.waivedContributionFen = 0 ∧
       req.announcementDaysFromResolution ≤ 30))
+
+/-- Actual book entries before the reduction resolution, independently verified
+against the same audited loss and the eligible reserves. Amounts are in fen. -/
+structure AppliedReserves where
+  discretionaryFen : Nat
+  statutoryFen : Nat
+  eligibleCapitalFen : Nat
+  deriving DecidableEq
+
+/-- Check the limited amount and publication conditions once the required
+prior use of eligible reserves is supported by the corresponding book entries.
+The resolution's legal validity is verified separately. -/
+def art225AfterReservesApplied (req : Art225ReductionRequest)
+    (applied : Option AppliedReserves) : Option Bool := do
+  let entries ← applied
+  let plan ← art225ReductionPlanChecks req
+  return plan && decide
+    (entries.discretionaryFen = req.input.discReserveFen ∧
+     entries.statutoryFen = req.input.statReserveFen ∧
+     entries.eligibleCapitalFen = req.input.eligibleCapReserveFen)
+
+theorem art225_missing_reserve_entries (req : Art225ReductionRequest) :
+    art225AfterReservesApplied req none = none := rfl
+
+theorem art225_prior_reserve_entries_required (req : Art225ReductionRequest)
+    (entries : AppliedReserves) :
+    art225AfterReservesApplied req (some entries) = some true ↔
+      art225ReductionPlanChecks req = some true ∧
+      entries.discretionaryFen = req.input.discReserveFen ∧
+      entries.statutoryFen = req.input.statReserveFen ∧
+      entries.eligibleCapitalFen = req.input.eligibleCapReserveFen := by
+  cases h : art225ReductionPlanChecks req with
+  | none => simp [art225AfterReservesApplied, h]
+  | some plan => cases plan <;> simp [art225AfterReservesApplied, h]
+
+theorem art225_plan_and_actual_entries_differ :
+    let req : Art225ReductionRequest := ⟨⟨100, 10, 10, 0, 200, 1⟩, 1, 0, 0, 0⟩
+    art225ReductionPlanChecks req = some true ∧
+    art225AfterReservesApplied req none = none ∧
+    art225AfterReservesApplied req (some ⟨0, 0, 0⟩) = some false ∧
+    art225AfterReservesApplied req (some ⟨10, 10, 0⟩) = some true := by decide
 
 /-- 定理 2.1（补亏瀑布输入防御校验）：
 `coverLossWaterfall` 返回 `none`，当且仅当最低保留注册资本底线为 0 或现注册资本低于该底线。 -/
@@ -601,10 +642,10 @@ theorem loss_waterfall_scope_bounds (inp : LossCoverInput)
 
 /-- 定理 2.7（第225条第1–2款简易减资申报输入防御校验）。 -/
 theorem art225_request_none_iff (req : Art225ReductionRequest) :
-    art225SimpleReductionRequestValid req = none ↔
+    art225ReductionPlanChecks req = none ↔
       req.input.minRemainingRegCapitalFen = 0 ∨
       req.input.regCapitalFen < req.input.minRemainingRegCapitalFen := by
-  unfold art225SimpleReductionRequestValid
+  unfold art225ReductionPlanChecks
   by_cases h : req.input.minRemainingRegCapitalFen = 0 ∨
       req.input.regCapitalFen < req.input.minRemainingRegCapitalFen
   · simp [h]
@@ -614,7 +655,7 @@ theorem art225_request_none_iff (req : Art225ReductionRequest) :
 申报通过，当且仅当底线合法、公积金全部耗尽后仍有残余亏损、减资额为正且不超残余亏损及资本底线、
 零股东分配、零出资免除且 30 日内完成公告。 -/
 theorem art225_request_valid_iff (req : Art225ReductionRequest) :
-    art225SimpleReductionRequestValid req = some true ↔
+    art225ReductionPlanChecks req = some true ↔
       0 < req.input.minRemainingRegCapitalFen ∧
       req.input.minRemainingRegCapitalFen ≤ req.input.regCapitalFen ∧
       req.input.discReserveFen + req.input.statReserveFen + req.input.eligibleCapReserveFen <
@@ -627,7 +668,7 @@ theorem art225_request_valid_iff (req : Art225ReductionRequest) :
       req.distributionToShareholdersFen = 0 ∧
       req.waivedContributionFen = 0 ∧
       req.announcementDaysFromResolution ≤ 30 := by
-  unfold art225SimpleReductionRequestValid
+  unfold art225ReductionPlanChecks
   by_cases hbad : req.input.minRemainingRegCapitalFen = 0 ∨
       req.input.regCapitalFen < req.input.minRemainingRegCapitalFen
   · simp only [hbad, ↓reduceIte, reduceCtorEq, false_iff]
@@ -650,8 +691,8 @@ theorem art225_request_rejects_violations (req : Art225ReductionRequest)
       0 < req.distributionToShareholdersFen ∨
       0 < req.waivedContributionFen ∨
       30 < req.announcementDaysFromResolution) :
-    art225SimpleReductionRequestValid req = some false := by
-  unfold art225SimpleReductionRequestValid
+    art225ReductionPlanChecks req = some false := by
+  unfold art225ReductionPlanChecks
   have hok : ¬ (req.input.minRemainingRegCapitalFen = 0 ∨
       req.input.regCapitalFen < req.input.minRemainingRegCapitalFen) := by
     omega
@@ -663,7 +704,7 @@ theorem art225_request_rejects_violations (req : Art225ReductionRequest)
 /-- 简易减资后的利润分配解禁判定（《公司法》第225条第3款）：
 在法定公积金和任意公积金累计额达到公司注册资本 50% 前，不得分配利润。
 注册资本为 0 时返回 `none`。 -/
-def canDistributeAfterSimpleReduction (statReserveFen discReserveFen newRegCapitalFen : Nat) :
+def art225DividendLockCleared (statReserveFen discReserveFen newRegCapitalFen : Nat) :
     Option Bool :=
   if newRegCapitalFen = 0 then
     none
@@ -680,18 +721,18 @@ def totalCeilTenPct (profits : List Nat) : Nat :=
 
 /-- 定理 3.1（第225条第3款分红解禁输入防御校验）。 -/
 theorem art225_dividend_lock_none_iff (statReserve discReserve newRegCap : Nat) :
-    canDistributeAfterSimpleReduction statReserve discReserve newRegCap = none ↔
+    art225DividendLockCleared statReserve discReserve newRegCap = none ↔
       newRegCap = 0 := by
-  unfold canDistributeAfterSimpleReduction
+  unfold art225DividendLockCleared
   by_cases h : newRegCap = 0
   · simp [h]
   · simp [h]
 
 /-- 定理 3.2（第225条第3款分红解禁充要条件）。 -/
 theorem art225_dividend_lock_pass_iff (statReserve discReserve newRegCap : Nat) :
-    canDistributeAfterSimpleReduction statReserve discReserve newRegCap = some true ↔
+    art225DividendLockCleared statReserve discReserve newRegCap = some true ↔
       0 < newRegCap ∧ 2 * (statReserve + discReserve) ≥ newRegCap := by
-  unfold canDistributeAfterSimpleReduction
+  unfold art225DividendLockCleared
   by_cases h : newRegCap = 0
   · simp [h]
   · simp only [h, ↓reduceIte, Option.some.injEq, decide_eq_true_eq]
@@ -703,11 +744,11 @@ theorem art225_dividend_lock_pass_iff (statReserve discReserve newRegCap : Nat) 
 theorem art225_post_reduction_blocks_immediate_dividend (inp : LossCoverInput) (r : LossCoverResult)
     (h : coverLossWaterfall inp .withSimpleReduction = some r)
     (hred : 0 < r.coveredBySimpleRed) :
-    canDistributeAfterSimpleReduction r.remStat r.remDisc r.remRegCap = some false := by
+    art225DividendLockCleared r.remStat r.remDisc r.remRegCap = some false := by
   have hcons := loss_waterfall_conserved inp .withSimpleReduction r h
   have hpri := loss_waterfall_simple_reduction_priority inp .withSimpleReduction r h hred
   have hne : r.remRegCap ≠ 0 := by omega
-  unfold canDistributeAfterSimpleReduction
+  unfold art225DividendLockCleared
   simp only [hne, ↓reduceIte, Option.some.injEq, decide_eq_false_iff_not]
   omega
 
@@ -716,7 +757,7 @@ theorem art225_post_reduction_blocks_immediate_dividend (inp : LossCoverInput) (
 （`10 * statReserve ≤ cumProfit`），则解除分红禁令至少需要累计实现新注册资本 **5 倍**的税后利润。 -/
 theorem art225_statutory_only_requires_5x_profit (statReserve cumProfit newRegCap : Nat)
     (hrate : 10 * statReserve ≤ cumProfit)
-    (hunlock : canDistributeAfterSimpleReduction statReserve 0 newRegCap = some true) :
+    (hunlock : art225DividendLockCleared statReserve 0 newRegCap = some true) :
     cumProfit ≥ 5 * newRegCap := by
   have hpass := (art225_dividend_lock_pass_iff statReserve 0 newRegCap).mp hunlock
   omega
@@ -737,7 +778,7 @@ theorem totalFloorTenPct_mul_le (profits : List Nat) :
 提取法定公积金（含每年度利润均为 10 分整数倍的精确 10% 情形），则解除第225条第3款分红禁令
 至少需要多年度累计利润达到新注册资本的 5 倍。 -/
 theorem art225_multiyear_statutory_floor_requires_5x_profit (profits : List Nat) (newRegCap : Nat)
-    (hunlock : canDistributeAfterSimpleReduction (totalFloorTenPct profits) 0 newRegCap = some true) :
+    (hunlock : art225DividendLockCleared (totalFloorTenPct profits) 0 newRegCap = some true) :
     profits.sum ≥ 5 * newRegCap :=
   art225_statutory_only_requires_5x_profit
     (totalFloorTenPct profits) profits.sum newRegCap (totalFloorTenPct_mul_le profits) hunlock
@@ -762,7 +803,7 @@ theorem totalCeilTenPct_mul_le (profits : List Nat) :
 衔接第一节 `tenPctCeilFen` 口径：跨 `n` 个盈利年度按 10% 上取整提取法定公积金且不提任意公积金时，
 解除第225条第3款分红禁令必满足 `profits.sum + 9 * profits.length ≥ 5 * newRegCap`。 -/
 theorem art225_multiyear_statutory_ceil_requires_5x_bound (profits : List Nat) (newRegCap : Nat)
-    (hunlock : canDistributeAfterSimpleReduction (totalCeilTenPct profits) 0 newRegCap = some true) :
+    (hunlock : art225DividendLockCleared (totalCeilTenPct profits) 0 newRegCap = some true) :
     profits.sum + 9 * profits.length ≥ 5 * newRegCap := by
   have hpass := (art225_dividend_lock_pass_iff (totalCeilTenPct profits) 0 newRegCap).mp hunlock
   have hbound := totalCeilTenPct_mul_le profits
@@ -776,7 +817,7 @@ theorem art225_discretionary_reserve_accelerates_unlock
     (hcap : 0 < newRegCap)
     (hfull : statReserve + discReserve = cumProfit)
     (hhalf : 2 * cumProfit ≥ newRegCap) :
-    canDistributeAfterSimpleReduction statReserve discReserve newRegCap = some true := by
+    art225DividendLockCleared statReserve discReserve newRegCap = some true := by
   exact (art225_dividend_lock_pass_iff statReserve discReserve newRegCap).mpr ⟨hcap, by omega⟩
 
 /-- 定理 3.10（第225条第3款与第210条第1款的阈值分离效应）：
@@ -788,7 +829,7 @@ theorem art225_unlock_does_not_waive_art210_statutory_extraction
     (hcap : 0 < newRegCap)
     (hcombined : 2 * (statReserve + discReserve) ≥ newRegCap)
     (hstatLow : 2 * statReserve < newRegCap) :
-    canDistributeAfterSimpleReduction statReserve discReserve newRegCap = some true ∧
+    art225DividendLockCleared statReserve discReserve newRegCap = some true ∧
     statReserve50PctReached statReserve newRegCap = false := by
   refine ⟨(art225_dividend_lock_pass_iff statReserve discReserve newRegCap).mpr ⟨hcap, hcombined⟩, ?_⟩
   unfold statReserve50PctReached
@@ -822,10 +863,10 @@ theorem art225_full_lifecycle_concrete :
         remRegCap := 200_000_000
         remLoss := 0 }
     coverLossWaterfall inp .withSimpleReduction = some expected ∧
-    canDistributeAfterSimpleReduction 0 0 200_000_000 = some false ∧
-    canDistributeAfterSimpleReduction (999_990_000 / 10) 0 200_000_000 = some false ∧
-    canDistributeAfterSimpleReduction (1_000_000_000 / 10) 0 200_000_000 = some true ∧
-    canDistributeAfterSimpleReduction 10_000_000 90_000_000 200_000_000 = some true ∧
+    art225DividendLockCleared 0 0 200_000_000 = some false ∧
+    art225DividendLockCleared (999_990_000 / 10) 0 200_000_000 = some false ∧
+    art225DividendLockCleared (1_000_000_000 / 10) 0 200_000_000 = some true ∧
+    art225DividendLockCleared 10_000_000 90_000_000 200_000_000 = some true ∧
     statReserve50PctReached 10_000_000 200_000_000 = false := by
   decide
 
