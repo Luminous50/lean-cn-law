@@ -602,3 +602,6 @@ Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover
 ## When the refund is due after notice on day seven
 
 Counting from the day after delivery, notice on day seven can be timely. After receiving accurate return information the consumer must promptly dispatch the goods. Receipt of the intact return starts the seller’s separate seven-day refund clock. The single-item cash example uses the amount actually paid. [Legal source](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html) · [Interim Measures, Articles 10–13](https://sjfg.samr.gov.cn/law/file/pdf/3235243/1663578568290.pdf) · [#229](https://github.com/lean-cn-law/lean-cn-law/issues/229)
+## Renewal after two fixed-term contracts
+
+The earlier model compared two readings on the same inputs. Following community review, the current model checks the duty to conclude an open-ended contract in a qualifying case governed by the 2025 SPC interpretation. Employer refusal does not change the result in that case. The historical divergence is removed from the current confirmed findings count. [Doctrinal review #239](https://github.com/lean-cn-law/lean-cn-law/issues/239) · [Provisions and model](legal-mapping.md#doctrinal-review-of-open-ended-labor-contract-renewal)

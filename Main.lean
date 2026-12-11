@@ -69,7 +69,8 @@ def main : IO Unit := do
     { actualConsecutive := 1, art10Applies := true, events := [⟨.negotiatedExtension 12, true⟩],
       noArt39Or40Exclusion := true, employeeChoice := .proposesRenewal, employerConsentsRenewal := false }
   IO.println s!"    - 第14条与解释（二）第10条：一次固定期限合同，协商累计延长恰满一年，延长期已届满。次数条件满足={twoFixedTermsEstablished renewal.actualConsecutive renewal.art10Applies renewal.events}"
-  IO.println s!"      劳动者提出续订、单位不同意、无法定排除情形。两种历史解读下应订立无固定期限合同：劳动者单方口径={mustSignOpenEndedWithArt10 .employeeUnilateral renewal}，双方同意口径={mustSignOpenEndedWithArt10 .mutualConsentOnly renewal}"
+  IO.println s!"      已核实解释（二）适用且生效。劳动者请求续订、单位不同意、无法定排除情形，应订立无固定期限合同：{repr (mustSignOpenEndedAt 20250901 (some ⟨renewal, true⟩))}"
+  IO.println s!"      仅作历史对照，双方同意口径在同一事实上的结果：{mustSignOpenEndedWithArt10 .mutualConsentOnly renewal}"
   let t20 : Tenure := { fullYears := 20, extraMonths := 0 }
   let avg := 1_000_000 -- 社平 10,000 元
   let wBefore := 3_000_000 -- 30,000 元

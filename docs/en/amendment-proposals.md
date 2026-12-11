@@ -149,3 +149,7 @@ The new `art81_amount_within_electorate` theorem bounds the yes-vote amount by t
 The PDF SHA-256 is `dbacd80adc947fc81504bd932b45d51f2b87b131f8de456f755e1e8b249bd664`.
 
 <!-- phase:v0.3 -->
+
+## Review of open-ended renewal and the earlier drafting options
+
+The earlier drafting options for labor contract renewal remain available as historical comparisons. An SPC typical case and the 2025 interpretation address the main scenario. The current model selects the rule by its effective date and case applicability. Further textual amendments need a specific unresolved scenario and case evidence. [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239)

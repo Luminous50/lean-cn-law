@@ -63,3 +63,10 @@ For each counterexample, state the edition, interpretation and factual assumptio
   3. Publish the community discussion group in `README` and the portal to welcome legal specialists and open-source maintainers.
 - **理由 / Rationale**：明确归档边界以消除高频并行 PR 的冲突摩擦，夯实第三阶段长期演进所需的统一内核与协作入口。
 - **适用范围 / Scope**：适用于 `v0.2.0` 归档切分、第三阶段全部 PR/Issue 分流与社区共建。
+
+## 2026-12-11 · 无固定期限劳动合同续订勘误 / Open-ended labor contract renewal correction
+
+- **决定**：余荫铠确认，按最高法 2025 年解释与配套案例结构性修正续订模型。旧口径的数学对照保留，现行适用场景改用按日期和适用范围选择的规则。旧口径分歧移出当前已确认缺陷统计，未决边界保留供复核。
+- **Decision**: Yinkai Yu confirmed the renewal model should follow the SPC's 2025 interpretation and supporting case. The historical comparison is retained, and current cases use the rule within its verified date and scope. The historical split is removed from the current confirmed findings count. Unresolved boundaries remain open for review.
+- **理由 / Rationale**：两种假设在模型中得出不同结果，证明的是两种假设的差别。现行结论须结合生效的解释和个案条件。 / A divergence between model assumptions establishes how those assumptions differ. The current conclusion depends on the applicable interpretation and the case facts.
+- **出处 / Source**：[Penryn-wu 的法学复核 #239](https://github.com/lean-cn-law/lean-cn-law/issues/239) · [最高法《劳动争议司法解释（二）》](https://www.court.gov.cn/fabu/xiangqing/472691.html)

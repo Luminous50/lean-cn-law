@@ -595,3 +595,15 @@
 最高法公布的孟丙祥案中，单位人员于 2012 年 10 月 16 日收到文书，羁押中的负责人未收到也不知晓。再审宣告无罪，二审维持。回放核验个人补救机会的这一项事实。梁某尧案的公开转载记载文书复印转交和多次要求配合。对照回放可记录个人知情，法律上是否有充分期限和实际履行条件仍取决于核定事实。补缴、滞纳金、行政处罚履行和既往处罚等条件，应按适用版本另核。法释〔2024〕4 号第 3 条自 2024 年 3 月 20 日施行，用于核对其适用时期的补救规则。两个案例的终局裁判均早于该解释施行。
 
 [最高法再审案例第五案](https://www.mee.gov.cn/home/ztbd/2022/sthjpf/sthjshpcdxal/202311/t20231106_1055113.shtml) · [梁某尧案案例库材料转载](https://www.055110.com/xs/1/24768.html) · [《刑法》](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_976.html) · [孟案送达时的实施细则（2002 年版）](https://xzfg.moj.gov.cn/front/law/detail?LawID=1385) · [梁案送达时的实施细则（2016 年版）](https://xzfg.moj.gov.cn/front/law/detail?LawID=602) · [两高司法解释](https://www.court.gov.cn/fabu/xiangqing/428482.html) · [Lean 回放](../scripts/judgments/tax_notice_opportunity.lean) · [法学复核 #234](https://github.com/lean-cn-law/lean-cn-law/issues/234)
+
+## 《刑法》第 69 条同种并罚与异种吸收的月数边界
+
+两个判决宣告前的罪行分别判拘役 5 个月与 6 个月时，第 69 条第 1 款允许在 6–11 个月内酌定，10 个月是其中一种结果。仅将第一罪的主刑换为有期徒刑 6 个月时，第 2 款规定执行有期徒刑 6 个月。Lean 复用 `principalPlan` 验证两组输入。对第二罪为合法的 1–6 个月拘役的所有情况，第二罪超过 1 个月时，这一转换会使可决定执行的主刑月数上限下降。
+
+上海虹口法院（2024）沪0109刑初448号判决记载过 5 与 6 个月拘役并罚为 10 个月的既往裁判。上面的两组输入是控制同一因素的规则比较。主刑种类和判决月数分别记录。羁押折抵、附加刑和实际执行另按适用规定处理；法答网第三十八批第 1 问讨论的是特定漏罪情形的羁押折抵。[《刑法》第 42、45、69 条](https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250311_1958931.html) · [虹口法院文书](https://www.hshfy.sh.cn/shfy/web/flws_view.jsp?pa=adGFoPaOoMjAyNKOpu6YwMTA50Myz9TQ0OLrFJndzeGg9MQPdcssPdcssz) · [最高法答问](https://www.court.gov.cn/zixun/xiangqing/504661.html) · [讨论 #232](https://github.com/lean-cn-law/lean-cn-law/issues/232)
+
+## 无固定期限劳动合同续订的法学复核
+
+Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对照了最高人民法院 2024 年张某与某公交公司典型案例、法答网第六批第 2 问和自 2025 年 9 月 1 日施行的法释〔2025〕12 号第 10、11 条。典型案例明确，在符合第 14 条续订条件且劳动者作出相应请求的场景，用人单位不能以自己不同意为由拒绝。第 10 条核验连续订约次数，第 11 条规定期满继续用工及符合无固定期限合同条件的续订请求。第 39 条、第 40 条第一、二项排除及劳动者提出固定期限合同的情形仍按法条核对。
+
+`mustSignOpenEndedAt` 复用原次数与请求条件，通过现有多解释内核核验解释的生效日期和个案适用。原先使用“双方同意”得到相反结果的定理留作历史比较。2025 年 8 月 31 日不能调用这项新解释作答，个案是否适用解释未核实也保留待查。施行日与已确认的典型输入组合时，单位不同意不改变结果。违法终止、继续履行与赔偿仍须各查具体依据。[最高法解释](https://www.court.gov.cn/fabu/xiangqing/472691.html) · [2024 年典型案例二](https://www.court.gov.cn/zixun/xiangqing/431252.html) · [法答网第六批](https://www.court.gov.cn/zixun/xiangqing/434921.html) · [Lean 模型](../CnLaw/Semantics/LaborContract.lean)
