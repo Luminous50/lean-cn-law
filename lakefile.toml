@@ -11,6 +11,14 @@ name = "CnLawCivilCommercialLaw"
 roots = ["CnLaw.Generated.CivilCodeContracts"]
 
 [[lean_lib]]
+name = "CnLawCriminalLaw"
+roots = ["CnLaw.Generated.CriminalLawGeneral"]
+
+[[lean_lib]]
+name = "CnLawEconomicLaw"
+roots = ["CnLaw.Generated.IncomeTaxLaw"]
+
+[[lean_lib]]
 name = "CnLaw"
 
 [[lean_exe]]

@@ -1411,6 +1411,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.tallySeats_produces_valid_tally
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_level_fifth_director_four_way_contrast
 
+-- Quarterly land appreciation tax for ordinary-standard residential tail sales.
+#print axioms CnLaw.Semantics.LandAppreciationTail.quarter_exempt_iff
+#print axioms CnLaw.Semantics.LandAppreciationTail.quarter_first_band
+#print axioms CnLaw.Semantics.LandAppreciationTail.old_notice_outside
+#print axioms CnLaw.Semantics.LandAppreciationTail.pre_conclusion_sale_outside
+#print axioms CnLaw.Semantics.LandAppreciationTail.unverified_bucket_outside
+#print axioms CnLaw.Semantics.LandAppreciationTail.official_exemption_example
+#print axioms CnLaw.Semantics.LandAppreciationTail.split_quarter_example
+#print axioms CnLaw.Semantics.LandAppreciationTail.equal_sales_control
+
 #print axioms CnLaw.Semantics.NonresidentEquityInstallments.account_eq
 #print axioms CnLaw.Semantics.NonresidentEquityInstallments.installment_partition_invariant
 #print axioms CnLaw.Semantics.NonresidentEquityInstallments.checked_iff
