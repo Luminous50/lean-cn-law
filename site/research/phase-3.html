@@ -61,9 +61,15 @@
         <p class="article-lead">记录第三阶段的研究发现、法学复核、修法建议和 Lean 证明。 <a href="phase-2.html">第二期研究报告（v0.2.0 归档）</a></p>
       </header>
       <section id="findings"><h2>研究发现与复核</h2><h3>已开始的第三阶段核验</h3>
-<ul><li><strong>跨版本条文定位。</strong> 《劳动合同法》已经用 2007 年原文本和 2012 年修正版验证 2013 年 7 月 1 日的版本切换。<a href="https://github.com/lean-cn-law/lean-cn-law/pull/54" target="_blank" rel="noopener">案例与证明</a></li><li><strong>跨条文冲突与误报复核。</strong> 劳动合同保护性续延用于检验一般规则与例外能否正确衔接。继承模型的对照用例复现了遗漏前提产生的误报，并验证修订后的模型排除了该结果。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/rule-pairs.md" target="_blank" rel="noopener">两组可复现实例</a></li></ul></section>
+<ul><li><strong>跨版本条文定位。</strong> 《劳动合同法》已经用 2007 年原文本和 2012 年修正版验证 2013 年 7 月 1 日的版本切换。<a href="https://github.com/lean-cn-law/lean-cn-law/pull/54" target="_blank" rel="noopener">案例与证明</a></li><li><strong>跨条文冲突与误报复核。</strong> 劳动合同保护性续延用于检验一般规则与例外能否正确衔接。继承模型的对照用例复现了遗漏前提产生的误报，并验证修订后的模型排除了该结果。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/rule-pairs.md" target="_blank" rel="noopener">两组可复现实例</a></li></ul>
+<h3>离职竞业限制补偿</h3>
+<p>上海案例11个月的竞业补偿差额为120,010元。模型分别核验全国默认标准、深圳特区门槛及欠付后可请求解除的条件。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#离职竞业限制补偿" target="_blank" rel="noopener">条文、算例与适用前提</a></p></section>
 <section id="amendments"><h2>修法建议</h2><p>本分区暂无条目。</p></section>
-<section id="mapping"><h2>法条与证明映射</h2><p>本分区暂无条目。</p></section>
+<section id="mapping"><h2>法条与证明映射</h2><h3>离职竞业限制补偿</h3>
+<p>离职竞业义务的效力、已履行的月份及劳动者的支付请求由事实认定。全国解释（一）第36条适用于约定竞业而未约定离职补偿的情形，月额取离职前十二个月平均工资的30%与履行地最低工资中的较高者。第37条下有效的金额约定经核定后按约执行，另有约定需先审查。仅有低额比例时可保留待裁判状态。只有补偿条款被认定无效且裁判采纳第36条补充计算时，才进入该金额分支。已约定补偿但金额待查时，仍须查明约定。解释（二）第13条自2025年9月1日施行，现行审查所需的秘密接触和限制相称性判断作为前提，上海案例的裁判早于该解释。</p>
+<p>上海二中院（2023）沪02民终6942号中，法院结合统一预拟且反复使用的格式条款、24个月的期限、100万元违约金及每月2,590元补偿，认定补偿标准条款无效。约定金额约为工资的5.8%，这一案件事实本身不足以确定条款效力。2021年8月至2022年6月的11个月，按45,000元的30%得每月13,500元，减已付2,590元，补差共120,010元。后来完全未付的期间另计。模型逐月计算已证明的正差额，实际结算舍入、跨月冲账和不足整月的金额须另有依据。</p>
+<p>深圳条例第2条限定于特区内企业技术秘密保护，第21条列明适用人员。在第24条范围内，未约定或约定低于离职前十二个月平均工资一半，采用一半；约定恰好达到或高于该标准时保留约定。在约定限制和补偿、离职后因用人单位原因三个月未付款的情形，解释（一）第38条支持劳动者的解除请求。本项函数只判定全国解释第38条的请求条件。深圳条例第25条另规定未按月支付后，劳动者在违反约定之日起30日内可要求一次付清未付补偿并继续履行；未在30日内作该要求的，可通知解除。实际请求、通知和解除日期须另行确定。 <a href="https://www.court.gov.cn/zixun/xiangqing/282121.html" target="_blank" rel="noopener">解释（一）第36至38条</a> · <a href="https://www.court.gov.cn/fabu/xiangqing/472691.html" target="_blank" rel="noopener">解释（二）第13条</a> · <a href="https://m.thepaper.cn/newsDetail_forward_27013295" target="_blank" rel="noopener">上海二中院案例</a> · <a href="https://www.sz.gov.cn/zfgb/2020/gb1164/content/post_8047987.html" target="_blank" rel="noopener">深圳条例第2、24条</a></p>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/NoncompeteCompensation.lean" target="_blank" rel="noopener">NoncompeteCompensation</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/175" target="_blank" rel="noopener">#175</a></p></section>
     </article>
   </main>
 

@@ -581,3 +581,7 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 - **Dated provision lookup.** The 2007 Labor Contract Law text and its 2012 amendment verify the edition switch on July 1, 2013. [Example and proofs](https://github.com/lean-cn-law/lean-cn-law/pull/54)
 - **Cross-provision conflicts and false positives.** A protective extension of an employment contract tests how a general rule interacts with its exception. A succession example reproduces a false positive caused by a missing assumption and verifies that the corrected model rules it out. [Reproducible examples](rule-pairs.md)
+
+## Post-employment non-compete compensation
+
+The Shanghai case yields an eleven-month shortfall of 120,010 yuan. The model separates the national fallback, the Shenzhen floor and eligibility to seek release after nonpayment. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#post-employment-non-compete-compensation)
