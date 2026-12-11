@@ -4,25 +4,6 @@
   "lexifina_alignment": "lexifina/china-law",
   "corpora": [
     {
-      "id": "occupational_annuity_measures",
-      "local_file": "corpus/occupational_annuity_measures.md",
-      "lawrefbook_path": "",
-      "china_law_path": "",
-      "source_url": "https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201504/t20150406_1213145.htm",
-      "title_zh": "机关事业单位职业年金办法",
-      "title_en": "Measures on Occupational Annuities for Government Agencies and Public Institutions",
-      "norm_level": "normativeDocument",
-      "enacted_date": "2015-03-27",
-      "amended_date": "2015-03-27",
-      "effective_date": "2014-10-01",
-      "expected_start_article": 1,
-      "parent_law_id": null,
-      "sha256": "d2e198a14ea17c5bf74330f0e8a9bff44d4925c252830150dda97144391ae5c8",
-      "bytes": 4905,
-      "lines": 63,
-      "document_number": "国办发〔2015〕18号"
-    },
-    {
       "id": "pension_system_transition",
       "local_file": "corpus/pension_system_transition.md",
       "lawrefbook_path": "",
@@ -59,6 +40,25 @@
       "bytes": 30803,
       "lines": 433,
       "document_number": "中华人民共和国主席令第25号（2018年修法决定）"
+    },
+    {
+      "id": "occupational_annuity_measures",
+      "local_file": "corpus/occupational_annuity_measures.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201504/t20150406_1213145.htm",
+      "title_zh": "机关事业单位职业年金办法",
+      "title_en": "Measures on Occupational Annuities for Government Agencies and Public Institutions",
+      "norm_level": "normativeDocument",
+      "enacted_date": "2015-03-27",
+      "amended_date": "2015-03-27",
+      "effective_date": "2014-10-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "d2e198a14ea17c5bf74330f0e8a9bff44d4925c252830150dda97144391ae5c8",
+      "bytes": 4905,
+      "lines": 63,
+      "document_number": "国办发〔2015〕18号"
     },
     {
       "id": "unemployment_insurance_regulation",
@@ -133,6 +133,25 @@
       "sha256": "fa82debe3041fe1265755258280c5403cdcbba8b40bcb6b162655a714c0aeed0",
       "bytes": 12990,
       "lines": 163
+    },
+    {
+      "id": "labor_dispatch_interim_rules",
+      "local_file": "corpus/labor_dispatch_interim_rules.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20240813/t0035_1427021.html",
+      "title_zh": "劳务派遣暂行规定",
+      "title_en": "Interim Provisions on Labor Dispatch",
+      "norm_level": "departmentalRule",
+      "enacted_date": "2013-12-20",
+      "amended_date": "2014-01-24",
+      "effective_date": "2014-03-01",
+      "expected_start_article": 1,
+      "parent_law_id": "labor_contract_law",
+      "sha256": "43274183740f705652605473c741b0d3f00d252931e4a5a9461f8052cec6b4ee",
+      "bytes": 10232,
+      "lines": 149,
+      "document_number": "中华人民共和国人力资源和社会保障部令第22号"
     },
     {
       "id": "labor_arbitration_law",

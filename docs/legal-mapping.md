@@ -966,6 +966,22 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 适用边界：与既有 `CompanyLaw.lean` 第 214 条第 3 款转增资本 25% 留存底线互不重叠；以注册资本为正、经审计财务数据及财资〔2025〕101 号可补亏资本公积金净额范围经外部核实为前提；决议程序、债权人公告/附注披露、第 210 条第 4 款分红比例约定及第 211、226 条违规责任另行核定，不新增 `SEMANTIC_FAULTS`。
 
+## 机关事业单位职业年金办法第 4、6、7 条
+
+国办发〔2015〕18 号于 2015 年 3 月 27 日印发，财政部于 2015 年 4 月 6 日公布。依第 16 条，自 2014 年 10 月 1 日起实施。锁定语料收录 17 条正文，生成骨架为 `CnLaw.Generated.OccupationalAnnuityMeasures`。[财政部原文](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201504/t20150406_1213145.htm) · [锁定语料](../corpus/occupational_annuity_measures.md) · [Lean 模型](../CnLaw/Semantics/OccupationalAnnuity.lean) · [认领 #322](https://github.com/lean-cn-law/lean-cn-law/issues/322)
+
+| 条款 | 核验规则 | Lean 定理 |
+|---|---|---|
+| 第 4 条第 1 款、第 7 条第 1 款 | 单位按工资总额缴费 8%，个人按本人缴费工资缴费 4%（由单位代扣）。单位和个人缴费基数与机关事业单位工作人员基本养老保险缴费基数一致。计入该个人账户的单位份额另按个人缴费基数乘 8%，个人缴费直接计入。 | `contribution_rates_exact`、`post_total` |
+| 第 6 条第 1 款 | 个人缴费均为实账。财政全额供款单位的单位缴费先记账，非财政全额供款单位的单位缴费直接实行实账积累。 | `post_fully_fiscal`、`post_not_fully_fiscal`、`post_personal_always_cash`、`post_zero`、`post_one_fen` |
+| 第 6 条第 1 款，退休前记实 | 在财政全额供款单位的退休路径上，以核实的同级财政实际拨付为依据，将尚未记实的单位余额转为实账。按日核验时，退休日前一日符合时间条件。同日凭证不能证明先于退休，不据此判断迟延或不合规。已经实账积累的部分不重复计入。 | `fund_some_iff`、`fund_none_iff`、`fund_last_day`、`fund_retirement_day`、`fund_conserves`、`fund_cannot_repeat` |
+
+个人缴费基数为 10,000 元时，个人 400 元在两类单位都进入实账。单位计入本人账户的 800 元，在财政全额供款单位先记账、待退休前由同级财政按规定拨付记实，在非财政全额供款单位直接进入实账（`ten_thousand_yuan_postings`）。这是缴费本金算例，仅凭此例不能确定退休前实际应拨金额。
+
+模型输入已核定的缴费基数和供款类别，以二十五分之一分保留精确结果，不推定舍入。第 6 条规定按国家统一公布的记账利率每年计息，模型不计算利息。退休前记实以外部核定的尚未记实本息余额，以及已核对归属于该个人账户的实际到账凭证为输入。未足额拨付或凭证不符时，模型不确认已全额记实，不判断部分实收如何入账、补拨程序或退休资格。第 4 条第 2 款的费率调整机制、第 6 条的利息和投资运营、第 7 条第 2 款的收益入账，以及其他记实路径、年金转移和待遇均不在模型内。本题是规则核验，不登记缺陷。
+
+财会〔2021〕19 号自 2022 年 1 月 1 日起施行。附件第三（一）区分未记实前备查登记本息与记实时按实收金额确认缴费收入。附件明细科目 40010202、40010203 另涵盖政策调整以及退休以外的记实情形，本模型不处理这些路径。[财政部印发通知](https://kjs.mof.gov.cn/zt/zfkjzz/fylkj/202109/t20210910_3752030.htm) · [会计处理规定附件](https://kjs.mof.gov.cn/zt/zfkjzz/fylkj/202109/P020210910543309722538.pdf)
+
 ## 城乡养老保险制度衔接暂行办法第 5–7 条
 
 [财政部发布的办法](https://www.mof.gov.cn/gp/xxgkml/shbzs/201403/t20140304_2512271.htm)为人社部发〔2014〕17 号，2014 年 2 月 24 日印发，第 11 条规定自 2014 年 7 月 1 日起施行。[锁定语料](../corpus/pension_system_transition.md)收录正文 11 条，生成骨架为 `CnLaw.Generated.PensionSystemTransition`，条号检查见 `pension_system_transition_numbering_ok`。语义见 [PensionSystemTransition.lean](../CnLaw/Semantics/PensionSystemTransition.lean)。
@@ -994,18 +1010,14 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 第 51 条的催缴义务独立于第 52 条失权所需的宽限期。失权通知与股东异议分别使用核定的截止日期和时刻。处置模型接收已核实依法完成的事件，其他股东补缴须查明两种处置均未按期完成。2026 年登记材料规范适用时，公告第 45 日若恰为六个月末日，期限内已无申请日。
 
-## 机关事业单位职业年金办法第 4、6、7 条
+## 劳务派遣 10% 上限与第 25 条豁免
 
-国办发〔2015〕18 号于 2015 年 3 月 27 日印发，财政部于 2015 年 4 月 6 日公布。依第 16 条，自 2014 年 10 月 1 日起实施。锁定语料收录 17 条正文，生成骨架为 `CnLaw.Generated.OccupationalAnnuityMeasures`。[财政部原文](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201504/t20150406_1213145.htm) · [锁定语料](../corpus/occupational_annuity_measures.md) · [Lean 模型](../CnLaw/Semantics/OccupationalAnnuity.lean) · [认领 #322](https://github.com/lean-cn-law/lean-cn-law/issues/322)
+《劳动合同法》2012 年修正本自 2013 年 7 月 1 日起施行。第 66 条第 3 款授权国务院劳动行政部门规定比例。《劳务派遣暂行规定》为人社部令第 22 号，2014 年 1 月 24 日公布，3 月 1 日起施行。入库正文共 29 条，以上海市人社局官方转载为来源，与税务总局法规库全文交叉核对。仅在常态比例规则经核定适用时才计算比例，经核定的第 25 条豁免单独输出。模型不计算第 28 条的过渡调整或既有协议继续履行。第 26 条所列排除情形也不作比例判定。 [第 66 条官方文本](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) · [上海市人社局全文](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20240813/t0035_1427021.html) · [税务总局法规库](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5195227/content.html) · [语料快照](../corpus/labor_dispatch_interim_rules.md)
 
-| 条款 | 核验规则 | Lean 定理 |
+| 法条 | 规则及输入边界 | Lean 声明 |
 |---|---|---|
-| 第 4 条第 1 款、第 7 条第 1 款 | 单位按工资总额缴费 8%，个人按本人缴费工资缴费 4%（由单位代扣）。单位和个人缴费基数与机关事业单位工作人员基本养老保险缴费基数一致。计入该个人账户的单位份额另按个人缴费基数乘 8%，个人缴费直接计入。 | `contribution_rates_exact`、`post_total` |
-| 第 6 条第 1 款 | 个人缴费均为实账。财政全额供款单位的单位缴费先记账，非财政全额供款单位的单位缴费直接实行实账积累。 | `post_fully_fiscal`、`post_not_fully_fiscal`、`post_personal_always_cash`、`post_zero`、`post_one_fen` |
-| 第 6 条第 1 款，退休前记实 | 在财政全额供款单位的退休路径上，以核实的同级财政实际拨付为依据，将尚未记实的单位余额转为实账。按日核验时，退休日前一日符合时间条件。同日凭证不能证明先于退休，不据此判断迟延或不合规。已经实账积累的部分不重复计入。 | `fund_some_iff`、`fund_none_iff`、`fund_last_day`、`fund_retirement_day`、`fund_conserves`、`fund_cannot_repeat` |
+| 《劳动合同法》第 66 条第 3 款、暂行规定第 4 条第 1–3 款 | 以依法可以与劳动者订立劳动合同的用人单位为核算主体。采用同一主体、同一时点、去重后的人数，分母为单位订立劳动合同人数加使用的被派遣劳动者人数。分母为正时，精确比较 `10 × 派遣人数 ≤ 用工总量`。零用工总量不计算比例。 | `Counts.workforce`、`ExactRatio`、`ordinary_within_cap_iff`、`ordinary_above_cap_iff`、`ordinary_no_workforce_iff` |
+| 暂行规定第 25 条 | 明列外国企业常驻代表机构、外国金融机构驻华代表机构，以及船员用人单位以派遣形式使用国际远洋海员。豁免仅覆盖依法核定的派遣使用范围，不是比例达标或整体合法。其他情形不能仅凭条文中的“等”推定为豁免。普通与豁免派遣并存而核算口径未定时，保留待复核，不推定全单位豁免，也不自行从分子或分母扣人。 | `Article25Basis`、`Scope`、`art25_exemption`、`unconfirmed_scope_requires_review` |
+| 暂行规定第 27 条 | 以承揽、外包等名义但已查明按派遣用工形式使用的人员，同时计入分子和分母。真正外包人员不计入。模型不认定外包性质，证据或人数未核定时不把未知人数当作零。 | `Counts.dispatched`、`art27_counts_both`、`genuine_outsourcing_irrelevant`、`ordinary_needs_counts` |
 
-个人缴费基数为 10,000 元时，个人 400 元在两类单位都进入实账。单位计入本人账户的 800 元，在财政全额供款单位先记账、待退休前由同级财政按规定拨付记实，在非财政全额供款单位直接进入实账（`ten_thousand_yuan_postings`）。这是缴费本金算例，仅凭此例不能确定退休前实际应拨金额。
-
-模型输入已核定的缴费基数和供款类别，以二十五分之一分保留精确结果，不推定舍入。第 6 条规定按国家统一公布的记账利率每年计息，模型不计算利息。退休前记实以外部核定的尚未记实本息余额，以及已核对归属于该个人账户的实际到账凭证为输入。未足额拨付或凭证不符时，模型不确认已全额记实，不判断部分实收如何入账、补拨程序或退休资格。第 4 条第 2 款的费率调整机制、第 6 条的利息和投资运营、第 7 条第 2 款的收益入账，以及其他记实路径、年金转移和待遇均不在模型内。本题是规则核验，不登记缺陷。
-
-财会〔2021〕19 号自 2022 年 1 月 1 日起施行。附件第三（一）区分未记实前备查登记本息与记实时按实收金额确认缴费收入。附件明细科目 40010202、40010203 另涵盖政策调整以及退休以外的记实情形，本模型不处理这些路径。[财政部印发通知](https://kjs.mof.gov.cn/zt/zfkjzz/fylkj/202109/t20210910_3752030.htm) · [会计处理规定附件](https://kjs.mof.gov.cn/zt/zfkjzz/fylkj/202109/P020210910543309722538.pdf)
+90 名直签加 10 名派遣为 `10/100 = 10%`，未超限。增 1 名派遣（包括另 1 名已查明实为派遣的名义外包人员）是 `11/101 > 10%`。如额外 1 人属于真正外包，仍为 `10/100`。`at_cap_then_one_more` 证明任何正用工总量恰达上限时，同一单位直签人数不变，增加 1 名按第 27 条计入的派遣人员即超限。第 25 条也涉及岗位“三性”限制，但模型仅核验比例，不判断岗位、合同、处罚或个案责任。这是现行规则核验，不新增缺陷或修法建议。 [Lean 模型](../CnLaw/Semantics/LaborDispatchRatio.lean) · [人社部劳动关系司答记者问](https://rst.ln.gov.cn/rst/zxzx/ldgx/2C16CCA86098493D85AE5710378542C6/index.shtml) · [议题 #304](https://github.com/lean-cn-law/lean-cn-law/issues/304)

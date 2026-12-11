@@ -7,6 +7,24 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- 机关事业单位职业年金办法第4、6、7条
+#print axioms CnLaw.Generated.occupational_annuity_measures_numbering_ok
+#print axioms CnLaw.Generated.occupational_annuity_measures_increasing_ok
+#print axioms CnLaw.Semantics.OccupationalAnnuity.contribution_rates_exact
+#print axioms CnLaw.Semantics.OccupationalAnnuity.post_fully_fiscal
+#print axioms CnLaw.Semantics.OccupationalAnnuity.post_not_fully_fiscal
+#print axioms CnLaw.Semantics.OccupationalAnnuity.post_personal_always_cash
+#print axioms CnLaw.Semantics.OccupationalAnnuity.post_total
+#print axioms CnLaw.Semantics.OccupationalAnnuity.post_zero
+#print axioms CnLaw.Semantics.OccupationalAnnuity.post_one_fen
+#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_none_iff
+#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_some_iff
+#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_last_day
+#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_retirement_day
+#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_conserves
+#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_cannot_repeat
+#print axioms CnLaw.Semantics.OccupationalAnnuity.ten_thousand_yuan_postings
+
 -- Small low-profit enterprise income tax.
 #print axioms CnLaw.Semantics.SmallLowProfitCIT.unavailable_iff
 #print axioms CnLaw.Semantics.SmallLowProfitCIT.discounted
@@ -107,6 +125,8 @@ import CnLaw
 #print axioms CnLaw.Generated.labor_contract_law_increasing_ok
 #print axioms CnLaw.Generated.labor_contract_law_impl_numbering_ok
 #print axioms CnLaw.Generated.labor_contract_law_impl_increasing_ok
+#print axioms CnLaw.Generated.labor_dispatch_interim_rules_numbering_ok
+#print axioms CnLaw.Generated.labor_dispatch_interim_rules_increasing_ok
 #print axioms CnLaw.Generated.annual_leave_regulation_numbering_ok
 #print axioms CnLaw.Generated.annual_leave_regulation_increasing_ok
 #print axioms CnLaw.Generated.annual_leave_measures_numbering_ok
@@ -288,6 +308,21 @@ import CnLaw
 #print axioms CnLaw.Semantics.NonFullTimeWork.weekly_boundary
 #print axioms CnLaw.Semantics.NonFullTimeWork.payment_cycle_boundary
 #print axioms CnLaw.Semantics.NonFullTimeWork.independent_checks_example
+
+-- Labor dispatch ratio (Interim Provisions Arts. 4, 25 and 27)
+#print axioms CnLaw.Semantics.LaborDispatchRatio.ordinary_needs_counts
+#print axioms CnLaw.Semantics.LaborDispatchRatio.unconfirmed_scope_requires_review
+#print axioms CnLaw.Semantics.LaborDispatchRatio.outside_scope_not_assessed
+#print axioms CnLaw.Semantics.LaborDispatchRatio.art25_exemption
+#print axioms CnLaw.Semantics.LaborDispatchRatio.ordinary_no_workforce_iff
+#print axioms CnLaw.Semantics.LaborDispatchRatio.ordinary_within_cap_iff
+#print axioms CnLaw.Semantics.LaborDispatchRatio.ordinary_above_cap_iff
+#print axioms CnLaw.Semantics.LaborDispatchRatio.genuine_outsourcing_irrelevant
+#print axioms CnLaw.Semantics.LaborDispatchRatio.art27_counts_both
+#print axioms CnLaw.Semantics.LaborDispatchRatio.no_dispatch_with_positive_direct
+#print axioms CnLaw.Semantics.LaborDispatchRatio.dispatch_only_above_cap
+#print axioms CnLaw.Semantics.LaborDispatchRatio.at_cap_then_one_more
+#print axioms CnLaw.Semantics.LaborDispatchRatio.acceptance
 
 -- First-hire double-wage period (including Interpretation (II) Arts. 6, 7, 9)
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.assess_none_iff
@@ -1719,20 +1754,57 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_art224_max_announce_delay_squeeze
 #print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_full_lifecycle_concrete
 
--- 机关事业单位职业年金办法第4、6、7条
-#print axioms CnLaw.Generated.occupational_annuity_measures_numbering_ok
-#print axioms CnLaw.Generated.occupational_annuity_measures_increasing_ok
-#print axioms CnLaw.Semantics.OccupationalAnnuity.contribution_rates_exact
-#print axioms CnLaw.Semantics.OccupationalAnnuity.post_fully_fiscal
-#print axioms CnLaw.Semantics.OccupationalAnnuity.post_not_fully_fiscal
-#print axioms CnLaw.Semantics.OccupationalAnnuity.post_personal_always_cash
-#print axioms CnLaw.Semantics.OccupationalAnnuity.post_total
-#print axioms CnLaw.Semantics.OccupationalAnnuity.post_zero
-#print axioms CnLaw.Semantics.OccupationalAnnuity.post_one_fen
-#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_none_iff
-#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_some_iff
-#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_last_day
-#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_retirement_day
-#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_conserves
-#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_cannot_repeat
-#print axioms CnLaw.Semantics.OccupationalAnnuity.ten_thousand_yuan_postings
+-- Organization, temporal territory, and cross-norm authority model (Issue #138)
+#print axioms CnLaw.Organization.FactStatus.and_eq_established_iff
+#print axioms CnLaw.Organization.FactStatus.and_undetermined_not_established
+#print axioms CnLaw.Organization.FactStatus.or_eq_negated_iff
+#print axioms CnLaw.Organization.FactStatus.all_eq_established_iff
+#print axioms CnLaw.Organization.intervalContains_end_excluded
+#print axioms CnLaw.Organization.intervalsOverlap_adjacent_false
+#print axioms CnLaw.Organization.intervalsOverlap_of_common_day
+#print axioms CnLaw.Organization.resolveTerritoryAt_active_sound
+#print axioms CnLaw.Organization.resolveTerritoryAt_malformed_conflict
+#print axioms CnLaw.Organization.referenceArea_without_relation_unanchored
+#print axioms CnLaw.Organization.resolveCodeAt_active_sound
+#print axioms CnLaw.Organization.noRetiredCodeReuseSince_rejects_post_cutover_reuse
+#print axioms CnLaw.Organization.resolveOrgAt_active_sound
+#print axioms CnLaw.Organization.resolveOrgAt_malformed_conflict
+#print axioms CnLaw.Organization.resolveOrgAt_overlap_conflict
+#print axioms CnLaw.Organization.hasActiveRelationAt_sound
+#print axioms CnLaw.Organization.evaluateAuthority_authorized_sound
+#print axioms CnLaw.Organization.distinct_actor_without_chain_never_authorized
+#print axioms CnLaw.Organization.specific_delegation_no_redelegation
+#print axioms CnLaw.Organization.undetermined_facts_never_authorized
+#print axioms CnLaw.Organization.inactive_grantee_never_authorized
+#print axioms CnLaw.Organization.unanchored_territory_never_authorized
+#print axioms CnLaw.Organization.evaluateAuthorityWithTerritories_territory_conflict
+#print axioms CnLaw.Organization.dynamicDivision_ended_not_anchored
+#print axioms CnLaw.Organization.fixedHistorical_before_begins_unanchored
+#print axioms CnLaw.Organization.resolveGrantById_unique_sound
+#print axioms CnLaw.Organization.tempAdjustment_outside_territory_unmodified
+#print axioms CnLaw.Organization.tempAdjustment_conflicting_duplicate_ref_case
+#print axioms CnLaw.Organization.tempAdjustment_unanchored_ref_area_not_saved_by_sibling
+#print axioms CnLaw.Organization.tempAdjustment_before_begins_unmodified
+#print axioms CnLaw.Organization.tempAdjustment_respects_text_notInForce
+#print axioms CnLaw.Organization.tempAdjustment_post_expiry_not_presumed
+#print axioms CnLaw.Organization.tempAdjustment_restored_unmodified_even_if_territory_unknown
+#print axioms CnLaw.Organization.tempAdjustment_unknown_territory_stays_undetermined
+#print axioms CnLaw.Organization.evaluateAdjustmentWithTerritories_unrelated_unmodified
+#print axioms CnLaw.Organization.evaluateAdjustmentWithTerritories_territory_conflict
+#print axioms CnLaw.Organization.verifyBoundaryExceptionAt_sound
+#print axioms CnLaw.Organization.resolveProvisionWithOrgCerts_inForce_ancestors_certified
+#print axioms CnLaw.Organization.evaluateProvisionApplicability_two_distinct_active_conflict
+#print axioms CnLaw.Semantics.OrganizationAuthority.nextYmdDay_exact_bound
+#print axioms CnLaw.Semantics.OrganizationAuthority.orgTypeOfDepartment_agrees_with_legislation_art91
+#print axioms CnLaw.Semantics.OrganizationAuthority.matterKeyOfReserved_injective
+#print axioms CnLaw.Semantics.OrganizationAuthority.bridged_art12_authorized_implies_legislation_art12
+#print axioms CnLaw.Semantics.OrganizationAuthority.bridged_art12_prohibits_redelegation
+#print axioms CnLaw.Semantics.OrganizationAuthority.adminDivisionCodeAction2025_art6_iff
+#print axioms CnLaw.Semantics.OrganizationAuthority.recommended_standard_not_authority_source
+#print axioms CnLaw.Semantics.OrganizationAuthority.shanghai_2015_2016_merger_empirical_regression
+#print axioms CnLaw.Semantics.OrganizationAuthority.csrc_2023_reform_and_2024_organic_law_regression
+#print axioms CnLaw.Semantics.OrganizationAuthority.substantive_entrustment_and_art12_adapter_regression
+#print axioms CnLaw.Semantics.OrganizationAuthority.externalAmendment_predecessor_iff_successor
+#print axioms CnLaw.Semantics.OrganizationAuthority.ftz_2021_empirical_accounting_two_editions_and_isolation
+#print axioms CnLaw.Semantics.OrganizationAuthority.hypothetical_code_and_post_expiry_branches_regression
+#print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_org_bridge_regression

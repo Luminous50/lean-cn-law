@@ -717,6 +717,10 @@ The Shanghai case yields an eleven-month shortfall of 120,010 yuan. The model se
 
 With output tax of RMB 100 and row 0B05 of −RMB 15, row 0B06 is −RMB 15, row 0B07 is RMB 115 and row 0B08 is zero. The next period therefore opens with zero credit. Row 0B07 is not the final amount payable. [Lean](../../CnLaw/Semantics/VatCreditCarryforward.lean) · [模型边界 / Model scope](../vat-credit-carryforward.md)
 
+## Book credits and cash funding in public-sector occupational annuities
+
+On an individual contribution base of CNY 10,000, the CNY 400 employee contribution is cash-backed in both kinds of unit. The CNY 800 unit credit is initially booked and funded before retirement as prescribed for a fully fiscally funded unit. It is cash-backed directly for other units. These are two posting paths, not a defect. [Provisions and scope](legal-mapping.md)
+
 ## Cost recovery for nonresident equity-transfer installments
 
 For one transfer with basis 100, a first receipt of 40 leaves basis 60 and no taxable gain. A second receipt of 60 still creates none; a receipt of 61 creates taxable gain 1. Once the cost-first method has been elected and the same transfer’s total receipts are unchanged, Lean verifies that changing the installment partition does not change the cumulative gain. The entry rejects mismatched identifiers after external verification of transaction identity. [Lean](../../CnLaw/Semantics/NonresidentEquityInstallments.lean) · [模型边界 / Model scope](../nonresident-equity-installments.md)
@@ -725,6 +729,6 @@ For one transfer with basis 100, a first receipt of 40 leaves basis 60 and no ta
 
 In the hypothetical 75-day delay, the same 27 March declaration has opposite outcomes under the two anchor readings. If the gift was known before death but the notice-of-death date is missing, the case reading still uses death and the draft reading remains unresolved. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#legacy-acceptance-and-parties-to-proceedings)
 
-## Book credits and cash funding in public-sector occupational annuities
+## Labor Dispatch 10% Cap
 
-On an individual contribution base of CNY 10,000, the CNY 400 employee contribution is cash-backed in both kinds of unit. The CNY 800 unit credit is initially booked and funded before retirement as prescribed for a fully fiscally funded unit. It is cash-backed directly for other units. These are two posting paths, not a defect. [Provisions and scope](legal-mapping.md)
+This verifies the existing rule. With 90 direct hires and 10 dispatched workers, the ratio is exactly 10%. Adding one dispatched worker raises it to 11/101, above the cap. Nominally outsourced staff found to be dispatched count in both numerator and denominator. Genuine outsourcing is excluded, and statutory ratio exemptions are treated separately. [Provisions, proofs and scope](legal-mapping.md#labor-dispatch-10-cap-and-article-25-exemptions)

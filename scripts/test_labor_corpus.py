@@ -6,7 +6,7 @@ import unittest
 
 from court_sources import OfficialSource, _OfficialRedirectHandler, _validate_url, extract_official_text
 from fetch_corpus import SPECS
-from parsers import parse_single_markdown, parse_unnumbered_reply
+from parsers import extract_refs_for_corpus, parse_single_markdown, parse_unnumbered_reply
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -78,14 +78,29 @@ class CourtSourceTests(unittest.TestCase):
 
 class LaborSnapshotTests(unittest.TestCase):
     counts = {
+        "labor_dispatch_interim_rules": 29,
         "labor_dispute_interp1": 54,
         "labor_dispute_interp2": 21,
         "public_institution_service_reply": 0,
         "trade_union_law_interp": 8,
         "work_injury_admin_interp": 10,
-        "public_institution_personnel_interp": 3,
         "occupational_annuity_measures": 17,
+        "public_institution_personnel_interp": 3,
     }
+
+    def test_occupational_annuity_paragraph_boundaries_and_dates(self):
+        id_ = "occupational_annuity_measures"
+        relpath = f"corpus/{id_}.md"
+        articles = {a.article_no: a for a in parse_single_markdown(id_, ROOT / relpath, relpath)}
+        for number in (4, 6, 7):
+            with self.subTest(article=number):
+                self.assertEqual([p.para_no for p in articles[number].paragraphs], [1, 2])
+        self.assertIn("2014年10月1日起实施", articles[16].paragraphs[0].text)
+        manifest = json.loads((ROOT / "corpus/manifest.json").read_text(encoding="utf-8"))
+        record = next(c for c in manifest["corpora"] if c["id"] == id_)
+        self.assertEqual(record["enacted_date"], "2015-03-27")
+        self.assertEqual(record["effective_date"], "2014-10-01")
+        self.assertEqual(record["document_number"], "国办发〔2015〕18号")
 
     def test_pinned_official_bodies_and_numbering(self):
         manifest = json.loads((ROOT / "corpus/manifest.json").read_text(encoding="utf-8"))
@@ -112,19 +127,28 @@ class LaborSnapshotTests(unittest.TestCase):
                                  ["一", "二"])
         self.assertEqual(ids, set(self.counts))
 
-    def test_occupational_annuity_paragraph_boundaries_and_dates(self):
-        id_ = "occupational_annuity_measures"
-        relpath = f"corpus/{id_}.md"
-        articles = {a.article_no: a for a in parse_single_markdown(id_, ROOT / relpath, relpath)}
-        for number in (4, 6, 7):
-            with self.subTest(article=number):
-                self.assertEqual([p.para_no for p in articles[number].paragraphs], [1, 2])
-        self.assertIn("2014年10月1日起实施", articles[16].paragraphs[0].text)
-        manifest = json.loads((ROOT / "corpus/manifest.json").read_text(encoding="utf-8"))
-        record = next(c for c in manifest["corpora"] if c["id"] == id_)
-        self.assertEqual(record["enacted_date"], "2015-03-27")
-        self.assertEqual(record["effective_date"], "2014-10-01")
-        self.assertEqual(record["document_number"], "国办发〔2015〕18号")
+    def test_dispatch_quota_paragraphs_and_references(self):
+        statute_ids = ("labor_dispatch_interim_rules", "labor_contract_law")
+        articles = {
+            statute_id: {
+                article.article_no: article
+                for article in parse_single_markdown(
+                    statute_id, ROOT / "corpus" / f"{statute_id}.md", f"corpus/{statute_id}.md",
+                )
+            }
+            for statute_id in statute_ids
+        }
+        dispatch, labor = statute_ids
+        self.assertEqual(
+            [len(articles[dispatch][n].paragraphs) for n in (4, 25, 27, 28, 29)], [3, 1, 1, 3, 1],
+        )
+        self.assertEqual(len(articles[labor][66].paragraphs), 3)
+        resolved = {(r.source_article, r.source_para, r.target_law_id, r.target_article, r.target_para)
+                    for r in extract_refs_for_corpus(articles)
+                    if r.source_law_id == dispatch and r.resolved and not r.is_external}
+        self.assertIn((4, 2, dispatch, 4, 1), resolved)
+        self.assertIn((13, 1, dispatch, 12, 1), resolved)
+        self.assertIn((24, 1, labor, 92, 2), resolved)
 
     def test_partial_repeal_is_structural_and_historical(self):
         snapshot = json.loads((ROOT / "reports/skeleton_audit.json").read_text(encoding="utf-8"))

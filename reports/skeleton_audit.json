@@ -2,21 +2,6 @@
   "schema_version": "0.1.0",
   "corpora": [
     {
-      "id": "occupational_annuity_measures",
-      "title_zh": "机关事业单位职业年金办法",
-      "norm_level": "normativeDocument",
-      "china_law_path": "",
-      "articles": 17,
-      "paragraphs": 21,
-      "items": 7,
-      "open_texture_articles": 3,
-      "open_texture_breakdown": {
-        "reasonableScope": 1,
-        "discretionaryMay": 2
-      },
-      "parenthesis_issues": 0
-    },
-    {
       "id": "pension_system_transition",
       "title_zh": "城乡养老保险制度衔接暂行办法",
       "norm_level": "normativeDocument",
@@ -44,6 +29,21 @@
         "discretionaryMay": 16,
         "reasonableScope": 6,
         "indeterminateStandard": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "occupational_annuity_measures",
+      "title_zh": "机关事业单位职业年金办法",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 17,
+      "paragraphs": 21,
+      "items": 7,
+      "open_texture_articles": 3,
+      "open_texture_breakdown": {
+        "reasonableScope": 1,
+        "discretionaryMay": 2
       },
       "parenthesis_issues": 0
     },
@@ -113,6 +113,21 @@
         "indeterminateStandard": 2,
         "reasonableScope": 1,
         "severityThreshold": 3
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "labor_dispatch_interim_rules",
+      "title_zh": "劳务派遣暂行规定",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 29,
+      "paragraphs": 40,
+      "items": 24,
+      "open_texture_articles": 9,
+      "open_texture_breakdown": {
+        "discretionaryMay": 9,
+        "reasonableScope": 1
       },
       "parenthesis_issues": 0
     },
@@ -1074,15 +1089,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 67,
-    "articles": 3705,
+    "corpora_count": 68,
+    "articles": 3734,
     "unnumbered_sections": 1,
-    "paragraphs": 5647,
-    "items": 1722,
-    "open_texture_articles": 1280,
+    "paragraphs": 5687,
+    "items": 1746,
+    "open_texture_articles": 1289,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 1073,
-    "in_scope_resolved_refs": 1073,
+    "resolved_refs": 1093,
+    "in_scope_resolved_refs": 1093,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,
