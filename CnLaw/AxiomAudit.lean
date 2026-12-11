@@ -1921,6 +1921,7 @@ import CnLaw
 #print axioms CnLaw.Semantics.WillFormalityRequirements.art1138_oral_survives_if_emergency_ongoing_or_incapable_concrete
 #print axioms CnLaw.Semantics.WillFormalityRequirements.art1139_1140_notarized_and_witness_exclusion_concrete
 
+
 -- Interpretive authority layer (有权/无权解释判定).
 #print axioms CnLaw.InterpretiveAuthority.local_court_never_authorized
 #print axioms CnLaw.InterpretiveAuthority.draft_carrier_not_authorized
@@ -1930,3 +1931,4 @@ import CnLaw
 #print axioms CnLaw.InterpretiveAuthority.guidingPoint_not_forceOfLaw
 #print axioms CnLaw.InterpretiveAuthority.unauthorized_has_no_binding
 #print axioms CnLaw.InterpretiveAuthority.eligible_requires_basis_binding
+
