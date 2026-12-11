@@ -4,6 +4,7 @@ import CnLaw.Kernel.Interpretation
 import CnLaw.Kernel.Norm
 import CnLaw.Kernel.Index
 import CnLaw.Kernel.DatedReference
+import CnLaw.Kernel.Organization
 import CnLaw.Generated.LaborContractLaw
 import CnLaw.Generated.LaborContractLawImpl
 import CnLaw.Generated.AnnualLeaveRegulation
@@ -98,3 +99,4 @@ import CnLaw.Semantics.VatCreditTransition
 import CnLaw.Semantics.StateCompensationDiscretion
 
 import CnLaw.Semantics.ConsumerFraud
+import CnLaw.Semantics.OrganizationAuthority

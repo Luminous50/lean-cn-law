@@ -74,6 +74,16 @@ lean-cn-law/
 
 沿革生成器会拒绝同一变化条目内重复的来源或目标位置，以及同一事件内重复的来源→目标关联（包括重复插入或删除）。不同关联仍可共享来源或目标，以支持拆分、合并及多对多变化；错误信息定位到事件和变化条目。此检查只保证已登记关联不重复，不证明映射完整或忠实于正式修改决定；空的事件变化列表也不被当作删除。
 
+### 组织沿革、地域时态与跨规范权限／授权（Issue #138）
+
+通用内核 [`CnLaw/Kernel/Organization.lean`](../CnLaw/Kernel/Organization.lean)（仅依赖 `CnLaw.Kernel.*`，不硬编码任何中国特定机关枚举或法定权限）提供四组可复用原语：
+- **三值认识状态（`FactStatus`）**：以 `established` / `negated` / `undetermined` 及强 Kleene 逻辑表达事实与裁决前提，确保未查明事实或需有权机关裁决的情形永不静默塌缩为布尔值；
+- **时态地域、边界与代码模型**：将地域逻辑身份（`TerritoryId`）、地理边界版本（`BoundaryId`）、外部编码（`TerritoryCode`，仅作元数据而非设立地域或授权利源）、隶属关系与有效区间分离；以四值 `TerritoryAnchor`（`anchored` / `unanchored` / `undetermined` / `conflict`）锚定固定历史边界、动态行政区划、功能区域及参照执行区域（保留档案冲突而不掩蔽），并永久留存已废止历史代码及校验施行后废码永不复用；
+- **时态组织与关系模型**：将组织身份（`OrgId`）与可变名称、法定类型标签（`OrgType`）、上级/成员/监督/承继关系（`OrgRelation`）及职能变迁分离，按日期解析并拦截非法或重叠时间窗；
+- **权限评估与地域性暂时调整／暂停适用**：区分固有职权、实体法职权、特定授权决定、行政委托与被禁止的转授权；通过同日耦合的 `evaluateProvisionWithAdjustments` 严格分离全国文本效力（`DatedReference.ValidityStatus`）与地域/期限个案适用（`CaseApplicability`），功能区归属未知或期满无后续决定时显式返回未决而不推定延续或恢复；并通过 `verifyBoundaryExceptionWith` 为 `DatedReference.resolveProvisionWith` 提供校验授权标识绑定、区间覆盖、起止日存续与地域锚定的 `BoundaryException` 验证器。
+
+版本化中国法源与回归样例位于 [`CnLaw/Semantics/OrganizationAuthority.lean`](../CnLaw/Semantics/OrganizationAuthority.lean)，平滑衔接 `Legislation.Body`、`Legislation.Authority`、`Legislation.Grant` 与 `Legislation.Rules.Department`（避免并行机构模型），并包含上海 2015 年闸北／静安合并与变界保码／改隶换码、2023 年国务院机构改革与 2024 年《国务院组织法》第 14 条（中国证监会跨日期身份与部门规章权限）、2021 年 4 月 29 日全国人大常委会自贸试验区暂时调整适用有关法律规定决定（2015 年《立法法》第 13 条，2023 年修正后为第 16 条）以及 `DatedReference` 边界例外桥接回归证明。
+
 ## 二、开发环境与一键校验流水线
 
 - **锁定 Lean 工具链**：参见根目录 [`lean-toolchain`](../lean-toolchain)（纯 Lean 4 `v4.36.0`，无 Mathlib 外部包依赖；必须保持 UTF-8 无 BOM + LF `\n` 换行）。
