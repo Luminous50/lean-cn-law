@@ -15,6 +15,41 @@ namespace CnLawAudit
 
 open Lean Elab Command
 
+/-- Track the option scope of supported commands. A `mutual` block handles its own options. -/
+private partial def checkRecDepthCommand (path : System.FilePath) (fileMap : FileMap)
+    (depth : Nat) (cmd : Syntax) : IO Nat := do
+  match cmd.getKind with
+  | ``Parser.Command.set_option =>
+    if depth == 0 && cmd[1].getId == `maxRecDepth then
+      let some start := cmd.getPos?
+        | throw <| IO.userError s!"{path}: module-level set_option maxRecDepth has no source position"
+      let pos := fileMap.toPosition start
+      throw <| IO.userError
+        s!"{path}:{pos.line}:{pos.column + 1}: module-level set_option maxRecDepth is forbidden"
+    return depth
+  | ``Parser.Command.namespace => return depth + cmd[1].getId.getNumParts
+  | ``Parser.Command.section => return depth + max 1 cmd[2][0].getId.getNumParts
+  | ``Parser.Command.end => return depth - max 1 cmd[1][0].getId.getNumParts
+  | ``Parser.Command.in =>
+    -- Lean expands `a in b` to an unnamed section containing both commands.
+    let depth ← checkRecDepthCommand path fileMap (depth + 1) cmd[0]
+    let depth ← checkRecDepthCommand path fileMap depth cmd[2]
+    return depth - 1
+  | _ => return depth
+
+/-- Parse commands and check that none overrides the module's recursion limit. -/
+private def parseCheckedFile (env : Environment) (path : System.FilePath) :
+    IO (String × Array Syntax) := do
+  -- Match the source positions used by compiled declarations.
+  let source := (← IO.FS.readFile path).replace "\r\n" "\n"
+  let parsed ← Parser.testParseModule env path.toString source
+  let commands := parsed[1].getArgs
+  let fileMap := source.toFileMap
+  let mut depth := 0
+  for cmd in commands do
+    depth ← checkRecDepthCommand path fileMap depth cmd
+  return (source, commands)
+
 /-- The supported command subset contains no user-defined command elaborators. -/
 private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) :
     Except String (Array (Nat × Nat)) := do
@@ -50,9 +85,8 @@ private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) :
 /-- Replays may use anonymous assertions and private helpers. Public theorems must be audited. -/
 def checkReplayDeclarations (env : Environment) (paths : Array System.FilePath) : IO Unit := do
   for path in paths do
-    let source := (← IO.FS.readFile path).replace "\r\n" "\n"
-    let parsed ← Parser.testParseModule env path.toString source
-    for cmd in parsed[1].getArgs do
+    let (source, commands) ← parseCheckedFile env path
+    for cmd in commands do
       match theoremSpans cmd (replay := true) with
       | .error message => throw <| IO.userError s!"{path}: {message}"
       | .ok spans =>
@@ -63,9 +97,9 @@ def checkReplayDeclarations (env : Environment) (paths : Array System.FilePath) 
 
 /-- Read an audit manifest using Lean's parser, without executing its commands. -/
 def parseAudit (env : Environment) (auditPath : System.FilePath) : IO (Array Name) := do
-  let stx ← Parser.testParseFile env auditPath
+  let (_, commands) ← parseCheckedFile env auditPath
   let mut audited := #[]
-  for cmd in stx[1].getArgs do
+  for cmd in commands do
     if cmd.isOfKind ``Parser.Command.moduleDoc || cmd.isOfKind ``Parser.Command.eoi then
       continue
     unless cmd.isOfKind ``Parser.Command.printAxioms do
@@ -84,14 +118,11 @@ def collectInventory (root : System.FilePath) (modules : Array Name)
   for mod in modules do
     unless env.header.moduleNames.contains mod do
       throwError "Project source module was not imported for inventory: {mod}"
-    let path := mod.components.foldl (fun path part => path / part.getString!) root
-    let raw ← liftIO <| IO.FS.readFile (path.addExtension "lean")
-    -- Use the same newline positions as the compiled declarations.
-    let source := raw.replace "\r\n" "\n"
+    let path := (mod.components.foldl (fun path part => path / part.getString!) root).addExtension "lean"
+    let (source, commands) ← liftIO <| parseCheckedFile env path
     sources := sources.insert mod source
-    let parsed ← liftIO <| Parser.testParseModule env path.toString source
     let mut spans := #[]
-    for cmd in parsed[1].getArgs do
+    for cmd in commands do
       match theoremSpans cmd with
       | .error message => throwError "{mod}: {message}"
       | .ok found => spans := spans ++ found
