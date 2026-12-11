@@ -1397,6 +1397,7 @@ import CnLaw
 #print axioms CnLaw.DatedReference.resolveProvision_determined_sound
 #print axioms CnLaw.DatedReference.resolveProvisionWith_inForce_ancestors_authorized
 #print axioms CnLaw.DatedReference.resolveProvision_inForce_all_ancestors_inForce
+#print axioms CnLaw.DatedReference.resolveProvisionWith_inForce_unique_ancestor_authorized
 #print axioms CnLaw.DatedReference.resolveProvision_unknown_iff_no_match
 #print axioms CnLaw.DatedReference.resolveProvision_sibling_isolation
 #print axioms CnLaw.DatedReference.resolveProvision_direct_overrides_corpus

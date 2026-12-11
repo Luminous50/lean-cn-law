@@ -2364,11 +2364,8 @@ theorem verifyBoundaryExceptionAt_sound {orgs : List OrgRecord}
     | undetermined _ => simp [ha1] at heval1
     | conflict => simp [ha1] at heval1
 
-/-- End-to-end single-date-source soundness of `resolveProvisionWithOrgCerts`:
-whenever a provision resolves to `.inForce` on day `d` despite an enclosing ancestor `anc`
-not being `.inForce` on `d`, there exists a uniquely resolved `grant ∈ grants` and certificate
-`c ∈ certs` whose `c.request.day = d` (identical to the query date!), atomic 4-tuple
-`(matter, kind, ancestorScope, targetScope)` matches `ex`, and full authorization holds on `d`. -/
+/-- Every covering scope has active evidence or an exception against one of its
+recorded boundaries, with a uniquely resolved grant and its certificate on the query day. -/
 theorem resolveProvisionWithOrgCerts_inForce_ancestors_certified
     {orgs : List OrgRecord} {territories : List TerritoryRecord}
     {terrRels : List TerritoryRelation} {delegations : List DelegationLink}
@@ -2377,19 +2374,24 @@ theorem resolveProvisionWithOrgCerts_inForce_ancestors_certified
     {cid : String} {art : ArticleId} {path : StructuralPath} {d : Day} {basis : ValidityBasis}
     (h : resolveProvisionWithOrgCerts orgs territories terrRels delegations grants certs
       exceptions rows cid art path d = .determined .inForce basis) :
-    ∀ anc ∈ rows, anc.scope.covers cid art path = true → anc.statusAt d ≠ .inForce →
-      ∃ ex ∈ exceptions, ∃ c ∈ certs, ∃ grant,
+    ∀ anc ∈ rows, anc.scope.covers cid art path = true →
+      ∃ a ∈ rows, a.scope = anc.scope ∧ (a.statusAt d = .inForce ∨
+      ∃ ex ∈ exceptions, ex.authorizes
+          (verifyBoundaryExceptionAt orgs territories terrRels delegations grants certs d)
+          a cid art path d = true ∧ ∃ c ∈ certs, ∃ grant,
         resolveGrantById grants c.grantId = some grant ∧
         c.exception = ex ∧
         c.request.day = d ∧
         grant.authorizedExceptions.contains
           ⟨c.request.matter, ex.kind, ex.ancestorScope, ex.targetScope⟩ = true ∧
         ∃ rec, evaluateAuthorityWithTerritories orgs territories terrRels grant c.request delegations =
-          .authorized grant rec := by
-  intro anc hanc_mem hanc_cov hanc_ne
+          .authorized grant rec) := by
+  intro anc hanc_mem hanc_cov
   unfold resolveProvisionWithOrgCerts at h
-  obtain ⟨ex, hex_mem, hex_auth⟩ :=
-    resolveProvisionWith_inForce_ancestors_authorized h anc hanc_mem hanc_cov hanc_ne
+  obtain ⟨a, ha, hscope, hst | ⟨ex, hex_mem, hex_auth⟩⟩ :=
+    resolveProvisionWith_inForce_ancestors_authorized h anc hanc_mem hanc_cov
+  · exact ⟨a, ha, hscope, Or.inl hst⟩
+  refine ⟨a, ha, hscope, Or.inr ⟨ex, hex_mem, hex_auth, ?_⟩⟩
   unfold BoundaryException.authorizes BoundaryException.applicable at hex_auth
   simp only [Bool.and_eq_true] at hex_auth
   have hver : verifyBoundaryExceptionAt orgs territories terrRels delegations grants certs d ex = true :=
@@ -2406,7 +2408,7 @@ theorem resolveProvisionWithOrgCerts_inForce_ancestors_certified
       exact decide_eq_true hlt
   obtain ⟨c, hc_mem, grant, hres, heq, _, hquad, _, _, _, hqday, ⟨rec, ha1⟩, _⟩ :=
     verifyBoundaryExceptionAt_sound hver
-  exact ⟨ex, hex_mem, c, hc_mem, grant, hres, heq, hqday hin, hquad, rec, ha1⟩
+  exact ⟨c, hc_mem, grant, hres, heq, hqday hin, hquad, rec, ha1⟩
 
 /-- Two distinct concurrently engaging `TempAdjustment`s on the same provision and case yield `.conflict`. -/
 theorem evaluateProvisionApplicability_two_distinct_active_conflict

@@ -227,8 +227,8 @@ theorem resolveValidityWith_inForce_ancestors_authorized
     {d : DatedReference.Day} {basis : DatedReference.ValidityBasis}
     (h : p.resolveValidityWith digestFor statutes verify exceptions rows d = .determined .inForce basis) :
     ∀ anc ∈ rows, anc.scope.covers p.corpusId p.article p.path = true →
-      anc.statusAt d ≠ .inForce →
-      ∃ ex ∈ exceptions, ex.authorizes verify anc p.corpusId p.article p.path d = true := by
+      ∃ a ∈ rows, a.scope = anc.scope ∧ (a.statusAt d = .inForce ∨
+        ∃ ex ∈ exceptions, ex.authorizes verify a p.corpusId p.article p.path d = true) := by
   unfold resolveValidityWith at h
   cases hdig : (digestFor p.corpusId != some p.sha256) with
   | true => simp [hdig] at h
@@ -245,13 +245,12 @@ theorem resolveValidity_inForce_all_ancestors_inForce
     {d : DatedReference.Day} {basis : DatedReference.ValidityBasis}
     (h : p.resolveValidity digestFor statutes rows d = .determined .inForce basis) :
     ∀ anc ∈ rows, anc.scope.covers p.corpusId p.article p.path = true →
-      anc.statusAt d = .inForce := by
+      ∃ a ∈ rows, a.scope = anc.scope ∧ a.statusAt d = .inForce := by
   intro anc hrow hcov
-  by_cases hst : anc.statusAt d = .inForce
-  · exact hst
-  · exfalso
-    obtain ⟨ex, hmem, _⟩ := resolveValidityWith_inForce_ancestors_authorized h anc hrow hcov hst
-    cases hmem
+  obtain ⟨a, ha, hscope, hst | ⟨ex, hmem, _⟩⟩ :=
+    resolveValidityWith_inForce_ancestors_authorized h anc hrow hcov
+  · exact ⟨a, ha, hscope, hst⟩
+  · cases hmem
 
 end TextPosition
 
