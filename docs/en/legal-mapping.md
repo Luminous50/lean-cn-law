@@ -1673,3 +1673,16 @@ Corpus source: `corpus/administrative_penalty_law` (Arts. 29, 36, 37; 2021 revis
 | Art. 37: old rule with new-rule leniency, the new rule applies when lighter or no longer unlawful, the old rule otherwise | `ApplicableRule`, `newRuleLenient`, `applicableRule` | `art37_from_old_plus_lighter_new_concrete`, `art37_apply_new_iff` |
 
 **Scope boundaries:** Periods use flat-year day arithmetic (730 days for two years, 1825 for five), declared in the module header; the next-day-start convention matches `CivilTimeLimits.lean` and `DivorceCoolingOff.lean`; discovery, harmful consequences, and whether the rule was modified or repealed are external factual inputs; competition among more than two norms, severity ordering of non-fine penalty types, and case-filing or investigation procedure remain outside the module.
+---
+
+## Work-Injury Insurance Regulation: 48-Hour Sudden-Illness Deemed Status and Commute Recognition (`CnLaw/Semantics/WorkInjuryFortyEightHours.lean`)
+
+Corpus source: `corpus/work_injury_admin_interp.md` (SPC Interpretation [2014] No. 9, Arts. 1 and 6); the texts of Regulation Arts. 15(1)(i), 14(1)(vi), and 16(1)(i) were checked against the JuFa current-effective database version (not included in `corpus/`). Positive rule verification (10 public theorems, complementary to `ThirdPartyWorkInjury.lean`); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 15(1)(i): sudden illness at work time and post, death on the spot or within 48 hours after failed rescue is deemed work injury; closed 48-hour two-sided cliff and undetermined-death branch | `SuddenIllnessCase`, `withinFortyEightHours`, `deemedSuddenIllness` | `forty_eight_hour_boundary_anchors`, `deemed_within_window_iff`, `sudden_illness_undetermined_death_not_deemed` |
+| Art. 14(1)(vi): commuting on the way (four SPC Art. 6 patterns × reasonable time/route) × traffic accident × not primarily at fault, all three elements indispensable | `CommutePattern`, `CommuteAccidentCase`, `commuteOnWay`, `recognizedCommuteAccident` | `commute_accident_all_branches_concrete`, `commute_pattern_all_four_admissible`, `recognized_commute_iff_three_elements` |
+| Art. 16(1)(i): intentional crime bars recognition and deemed status (exclusion priority); unique and mutually exclusive dual-track conclusions | `WorkInjuryEvent`, `InjuryKind`, `InjuryConclusion`, `concludeWorkInjury` | `conclusion_paths_and_exclusion_anchors`, `intentional_crime_excludes_both_tracks`, `track_predicates_disjoint`, `conclude_mutually_exclusive` |
+
+**Scope boundaries:** The 48-hour window starts at minute 0 (onset/medical presentation) and is modeled as the closed interval [0, 2880] minutes (duration arithmetic, not calendar days; no conflict with the calendar-day conventions of `CivilTimeLimits.lean`/`DivorceCoolingOff.lean`). Reasonable time, reasonable route, non-primary fault, traffic accident, and intentional crime are supplied as external boolean determinations; per SPC Interpretation Art. 1, non-primary fault and intentional crime must be established by legal instruments issued by competent authorities. Benefit amounts and schedules, Arts. 15(1)(ii)(iii) deemed categories, and Arts. 16(1)(ii)(iii) exclusions remain outside this module.

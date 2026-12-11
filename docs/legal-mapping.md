@@ -1673,3 +1673,16 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 37 条：从旧兼从轻、新规定较轻或不认为是违法时适用新规定、规定未变动时适用行为时规定 | `ApplicableRule`, `newRuleLenient`, `applicableRule` | `art37_from_old_plus_lighter_new_concrete`, `art37_apply_new_iff` |
 
 **建模边界：**期间按平年整日近似（二年 730 日、五年 1825 日）建模并在模块说明显式声明；次日起算口径与 `CivilTimeLimits.lean`、`DivorceCoolingOff.lean` 一致；"发现"、危害后果、规定是否已被修改或废止均为外部查明事实输入；两个以上法律规范的竞合、罚款以外处罚种类的轻重排序、立案与调查程序不在本模块建模范围。
+---
+
+## 《工伤保险条例》突发疾病48小时视同工伤与上下班途中工伤认定（`CnLaw/Semantics/WorkInjuryFortyEightHours.lean`）
+
+语料依据：`corpus/work_injury_admin_interp.md`（法释〔2014〕9号第一条、第六条）；《工伤保险条例》第十五条第一款第（一）项、第十四条第一款第（六）项、第十六条第一款第（一）项条文文本经聚法数据库现行有效版本核对（未收录于 `corpus/`）。本专题为现行规则正面实现核验（10 条公开定理，与 `ThirdPartyWorkInjury.lean` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第十五条第一款第（一）项：在工作时间和工作岗位突发疾病死亡或者在48小时之内经抢救无效死亡的视同工伤；48小时闭区间双向悬崖与抢救中未死亡分支 | `SuddenIllnessCase`, `withinFortyEightHours`, `deemedSuddenIllness` | `forty_eight_hour_boundary_anchors`, `deemed_within_window_iff`, `sudden_illness_undetermined_death_not_deemed` |
+| 第十四条第一款第（六）项：上下班途中（法释〔2014〕9号第六条四种情形 × 合理时间/合理路线）× 交通事故 × 非本人主要责任，三要素缺一不可 | `CommutePattern`, `CommuteAccidentCase`, `commuteOnWay`, `recognizedCommuteAccident` | `commute_accident_all_branches_concrete`, `commute_pattern_all_four_admissible`, `recognized_commute_iff_three_elements` |
+| 第十六条第一款第（一）项：故意犯罪的不得认定为工伤或者视同工伤（排除优先）；双轨结论唯一且互斥 | `WorkInjuryEvent`, `InjuryKind`, `InjuryConclusion`, `concludeWorkInjury` | `conclusion_paths_and_exclusion_anchors`, `intentional_crime_excludes_both_tracks`, `track_predicates_disjoint`, `conclude_mutually_exclusive` |
+
+**建模边界：**48小时窗口以发病（送医）时点为第 0 分钟、按闭区间 [0, 2880] 分钟建模（时长算术，非自然历日期间，与 `CivilTimeLimits.lean`/`DivorceCoolingOff.lean` 的历日口径互不冲突）；合理时间、合理路线、非本人主要责任、交通事故、故意犯罪均以布尔参数承载为外部认定结果，其中非本人主要责任与故意犯罪依法释〔2014〕9号第一条应以有权机构出具的事故责任认定书、结论性意见和人民法院生效裁判等法律文书为依据；工伤保险待遇给付数额与项目、第十五条第（二）（三）项视同情形、第十六条第（二）（三）项排除情形均不在本模块建模。

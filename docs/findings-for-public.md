@@ -759,6 +759,17 @@
 - **第 29 条一事不再罚款孰高规则**：同一违法行为违反两个法律规范均应罚款时，只作一次罚款且数额取两规范中较高者，全称证明罚款次数恒为一与数额孰高守恒（[`art29_higher_norm_single_fine_concrete`](../CnLaw/Semantics/AdministrativePenaltyLimitation.lean)、[`art29_single_fine_conservation`](../CnLaw/Semantics/AdministrativePenaltyLimitation.lean)）。
 - **第 37 条从旧兼从轻**：决定时规定已被修改或废止且新规定处罚较轻或不认为是违法的适用新规定，否则适用行为时规定；新规定不认为是违法以无罚款规定的可选输入承载并全称证明适用新规定的充要条件（[`art37_from_old_plus_lighter_new_concrete`](../CnLaw/Semantics/AdministrativePenaltyLimitation.lean)、[`art37_apply_new_iff`](../CnLaw/Semantics/AdministrativePenaltyLimitation.lean)）。
 
+
+---
+
+### 《工伤保险条例》工伤认定双轨核验：突发疾病48小时视同工伤悬崖与上下班途中三要素（第十五条第一款第（一）项、第十四条第一款第（六）项、第十六条第一款第（一）项）
+
+本专题在 `CnLaw/Semantics/WorkInjuryFortyEightHours.lean` 中对《工伤保险条例》第十五条第一款第（一）项、第十四条第一款第（六）项与第十六条第一款第（一）项进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；法释〔2014〕9号第一条、第六条配套建模，与聚焦第三人侵权赔偿衔接的既有 `ThirdPartyWorkInjury.lean` 分工互补）。
+
+- **第十五条第一款第（一）项 48 小时闭区间悬崖**：以自发病（送医）时点起算的分钟数承载死亡时点（`Option Nat`，`none` 表示抢救中尚未死亡），核验 47:59（视同）、48:00 整（视同，含端点）、48:01（不视同）双向断崖，并全称证明视同工伤成立当且仅当死亡时点不超过 2880 分钟（[`forty_eight_hour_boundary_anchors`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`deemed_within_window_iff`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`sudden_illness_undetermined_death_not_deemed`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)）。
+- **第十四条第一款第（六）项三要素缺一不可**：上下班途中（法释〔2014〕9号第六条四种情形枚举 × 合理时间/合理路线外部事实）、交通事故、非本人主要责任（交警等有权机构认定的外部布尔）三项同时成立方认定为工伤，任一不成立即不认定；全称证明四种通勤情形在合理时间与合理路线成立时结论无差异（[`commute_accident_all_branches_concrete`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`commute_pattern_all_four_admissible`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`recognized_commute_iff_three_elements`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)）。
+- **第十六条第一款第（一）项排除优先与双轨互斥**：故意犯罪一经认定即不得认定为工伤或者视同工伤（排除优先于第十四条、第十五条实体要件），并全称证明突发疾病轨与通勤事故轨互斥、同一事件不可能既被视同又被认定（[`conclusion_paths_and_exclusion_anchors`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`intentional_crime_excludes_both_tracks`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`track_predicates_disjoint`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`conclude_mutually_exclusive`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
