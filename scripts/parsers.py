@@ -359,7 +359,9 @@ def parse_single_markdown(
     return articles
 
 
-def parse_unnumbered_reply(law_id: str, path: pathlib.Path, rel_source: str) -> List[Article]:
+def parse_unnumbered_reply(
+    law_id: str, path: pathlib.Path, rel_source: str, *, multiline: bool = False,
+) -> List[Article]:
     """Keep explicit 一、二、 blocks without fabricating an official article number."""
     lines = path.read_text(encoding="utf-8").splitlines()
     markers = [i for i, line in enumerate(lines) if line.strip() == "<!-- INFO END -->"]
@@ -372,6 +374,9 @@ def parse_unnumbered_reply(law_id: str, path: pathlib.Path, rel_source: str) -> 
         m = re.match(r"^([一二三四五六七八九十]+)、", line.strip())
         if not m:
             if paras:
+                if multiline:
+                    paras[-1].text += "\n" + line.strip()
+                    continue
                 raise ValueError(f"Unscoped text after reply sections in {path}:{i}")
             continue  # The named addressee and preamble remain in the corpus.
         number = parse_cn_numeral(m.group(1))
@@ -380,7 +385,8 @@ def parse_unnumbered_reply(law_id: str, path: pathlib.Path, rel_source: str) -> 
         paras.append(Paragraph(len(paras) + 1, line.strip(), line_no=i))
     if not paras:
         raise ValueError(f"No reply sections in {path}")
-    article = Article(law_id, 0, "批复正文（无条号）", paras, [], rel_source, paras[0].line_no)
+    title = "规范正文（无条号）" if multiline else "批复正文（无条号）"
+    article = Article(law_id, 0, title, paras, [], rel_source, paras[0].line_no)
     article.open_texture = detect_open_texture(article.full_text)
     return [article]
 
@@ -494,6 +500,7 @@ SELF_SCOPE_MAP = {
     "legislation_law": "本法",
     "labor_contract_law": "本法",
     "labor_contract_law_impl": "本条例",
+    "labor_dispatch_interim_rules": "本规定",
     "labor_arbitration_law": "本法",
     "income_tax_law": "本法",
     "income_tax_impl": "本条例",
@@ -511,6 +518,7 @@ SELF_SCOPE_MAP = {
     "work_injury_admin_interp": "本规定",
     "public_institution_personnel_interp": "本规定",
     "beneficial_ownership_measures": "本办法",
+    "enterprise_annuity_measures": "本办法",
 }
 
 SELF_SCOPE_MAP.update(civil_self_scopes())
@@ -521,6 +529,7 @@ CROSS_STATUTE_PREFIXES = {
     "企业破产法": "enterprise_bankruptcy_law",
     "劳动合同法实施条例": "labor_contract_law_impl",
     "劳动合同法": "labor_contract_law",
+    "劳务派遣暂行规定": "labor_dispatch_interim_rules",
     "劳动争议调解仲裁法": "labor_arbitration_law",
     "调解仲裁法": "labor_arbitration_law",
     "个人所得税法": "income_tax_law",

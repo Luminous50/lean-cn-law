@@ -2,6 +2,70 @@
   "schema_version": "0.1.0",
   "corpora": [
     {
+      "id": "pension_system_transition",
+      "title_zh": "城乡养老保险制度衔接暂行办法",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 11,
+      "paragraphs": 12,
+      "items": 4,
+      "open_texture_articles": 2,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1,
+        "reasonableScope": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "social_insurance_law",
+      "title_zh": "中华人民共和国社会保险法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/社会保险法",
+      "articles": 98,
+      "paragraphs": 156,
+      "items": 45,
+      "open_texture_articles": 21,
+      "open_texture_breakdown": {
+        "discretionaryMay": 16,
+        "reasonableScope": 6,
+        "indeterminateStandard": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "unemployment_insurance_regulation",
+      "title_zh": "失业保险条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 33,
+      "paragraphs": 43,
+      "items": 28,
+      "open_texture_articles": 10,
+      "open_texture_breakdown": {
+        "discretionaryMay": 6,
+        "reasonableScope": 2,
+        "indeterminateStandard": 1,
+        "severityThreshold": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "unemployment_benefit_measures",
+      "title_zh": "失业保险金申领发放办法",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 30,
+      "paragraphs": 31,
+      "items": 11,
+      "open_texture_articles": 9,
+      "open_texture_breakdown": {
+        "reasonableScope": 1,
+        "discretionaryMay": 7,
+        "severityThreshold": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "labor_contract_law",
       "title_zh": "中华人民共和国劳动合同法",
       "norm_level": "nationalLaw",
@@ -34,6 +98,21 @@
         "indeterminateStandard": 2,
         "reasonableScope": 1,
         "severityThreshold": 3
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "labor_dispatch_interim_rules",
+      "title_zh": "劳务派遣暂行规定",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 29,
+      "paragraphs": 40,
+      "items": 24,
+      "open_texture_articles": 9,
+      "open_texture_breakdown": {
+        "discretionaryMay": 9,
+        "reasonableScope": 1
       },
       "parenthesis_issues": 0
     },
@@ -82,6 +161,22 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "enterprise_annuity_measures",
+      "title_zh": "企业年金办法",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 32,
+      "paragraphs": 44,
+      "items": 23,
+      "open_texture_articles": 10,
+      "open_texture_breakdown": {
+        "discretionaryMay": 8,
+        "reasonableScope": 1,
+        "indeterminateStandard": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "pension_transfer_measures",
       "title_zh": "城镇企业职工基本养老保险关系转移接续暂行办法",
       "norm_level": "normativeDocument",
@@ -93,6 +188,20 @@
       "open_texture_breakdown": {
         "reasonableScope": 3
       },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "pension_transfer_opinions",
+      "title_zh": "关于城镇企业职工基本养老保险关系转移接续若干具体问题的意见",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 0,
+      "unnumbered_sections": 1,
+      "paragraphs": 12,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_unnumbered_sections": 0,
+      "open_texture_breakdown": {},
       "parenthesis_issues": 0
     },
     {
@@ -1009,15 +1118,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 63,
-    "articles": 3529,
-    "unnumbered_sections": 1,
-    "paragraphs": 5398,
-    "items": 1640,
-    "open_texture_articles": 1238,
+    "corpora_count": 70,
+    "articles": 3762,
+    "unnumbered_sections": 2,
+    "paragraphs": 5736,
+    "items": 1775,
+    "open_texture_articles": 1299,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 1072,
-    "in_scope_resolved_refs": 1072,
+    "resolved_refs": 1094,
+    "in_scope_resolved_refs": 1094,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

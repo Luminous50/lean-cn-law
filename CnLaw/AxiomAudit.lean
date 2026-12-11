@@ -107,12 +107,16 @@ import CnLaw
 #print axioms CnLaw.Generated.labor_contract_law_increasing_ok
 #print axioms CnLaw.Generated.labor_contract_law_impl_numbering_ok
 #print axioms CnLaw.Generated.labor_contract_law_impl_increasing_ok
+#print axioms CnLaw.Generated.labor_dispatch_interim_rules_numbering_ok
+#print axioms CnLaw.Generated.labor_dispatch_interim_rules_increasing_ok
 #print axioms CnLaw.Generated.annual_leave_regulation_numbering_ok
 #print axioms CnLaw.Generated.annual_leave_regulation_increasing_ok
 #print axioms CnLaw.Generated.annual_leave_measures_numbering_ok
 #print axioms CnLaw.Generated.annual_leave_measures_increasing_ok
 #print axioms CnLaw.Generated.pension_transfer_measures_numbering_ok
 #print axioms CnLaw.Generated.pension_transfer_measures_increasing_ok
+#print axioms CnLaw.Generated.pension_transfer_opinions_numbering_ok
+#print axioms CnLaw.Generated.pension_transfer_opinions_increasing_ok
 
 #print axioms CnLaw.Semantics.PensionBenefitLocation.placement_at_household
 #print axioms CnLaw.Semantics.PensionBenefitLocation.placement_for_approved_transfer
@@ -128,6 +132,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.PensionBenefitLocation.current_119_120
 #print axioms CnLaw.Semantics.PensionBenefitLocation.resolve_empty_history
 #print axioms CnLaw.Semantics.PensionBenefitLocation.abc_chooses_b_then_c
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolveBenefit_ordinary
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolveBenefit_temporaryOnly
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolveBenefit_unverified_relationship
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolveBenefit_missing_eligibility_household
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolveBenefit_unconfirmed_eligibility
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolveBenefit_ignores_filing_household
+#print axioms CnLaw.Semantics.PensionBenefitLocation.temporaryOnlyExample_chooses_h
+#print axioms CnLaw.Semantics.PensionBenefitLocation.movedHouseholdExample_chooses_b
 #print axioms CnLaw.Generated.income_tax_law_numbering_ok
 #print axioms CnLaw.Generated.income_tax_law_increasing_ok
 #print axioms CnLaw.Generated.income_tax_impl_numbering_ok
@@ -228,6 +240,25 @@ import CnLaw
 #print axioms CnLaw.Generated.tax_hierarchy_ok
 #print axioms CnLaw.Generated.succession_hierarchy_ok
 
+-- Flexible delayed retirement: official corpus and separate termination and pension events.
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.resolve_none_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.delay_length_boundary
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.outside_date_window_rejected
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.unilateral_proposals_do_not_change
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.mutual_end_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.resolved_months_bounded
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.pension_start_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.pension_unscheduled_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.pension_ground_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.terminated_iff_end_reached
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.agreed_period_and_endpoint
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.mutual_endpoint_and_next_month
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.incomplete_conflict_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.complete_continues_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.complete_terminates_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.complete_no_conflict
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.october_2026_examples
+
 -- Labor Contract Law semantics & patch theorems
 #print axioms CnLaw.Semantics.LaborContract.probation_cliff_at_36_months
 #print axioms CnLaw.Semantics.LaborContract.probation_wage_no_same_post
@@ -269,6 +300,39 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborContract.current_renewal_cutover_and_open_questions
 #print axioms CnLaw.Semantics.LaborContract.double_wage_max_11_months
 
+-- Non-full-time work: Labor Contract Law Arts. 68 and 72.
+#print axioms CnLaw.Semantics.NonFullTimeWork.provisions_in_force
+#print axioms CnLaw.Semantics.NonFullTimeWork.daily_pending_iff
+#print axioms CnLaw.Semantics.NonFullTimeWork.daily_threshold
+#print axioms CnLaw.Semantics.NonFullTimeWork.daily_boundary
+#print axioms CnLaw.Semantics.NonFullTimeWork.weekly_pending_iff
+#print axioms CnLaw.Semantics.NonFullTimeWork.weekly_threshold
+#print axioms CnLaw.Semantics.NonFullTimeWork.hourly_wage_pending_iff
+#print axioms CnLaw.Semantics.NonFullTimeWork.hourly_wage_threshold
+#print axioms CnLaw.Semantics.NonFullTimeWork.hourly_wage_boundary
+#print axioms CnLaw.Semantics.NonFullTimeWork.payment_cycle_pending_iff
+#print axioms CnLaw.Semantics.NonFullTimeWork.payment_cycle_threshold
+#print axioms CnLaw.Semantics.NonFullTimeWork.employer_pending
+#print axioms CnLaw.Semantics.NonFullTimeWork.pay_scope_pending
+#print axioms CnLaw.Semantics.NonFullTimeWork.weekly_boundary
+#print axioms CnLaw.Semantics.NonFullTimeWork.payment_cycle_boundary
+#print axioms CnLaw.Semantics.NonFullTimeWork.independent_checks_example
+
+-- Labor dispatch ratio (Interim Provisions Arts. 4, 25 and 27)
+#print axioms CnLaw.Semantics.LaborDispatchRatio.ordinary_needs_counts
+#print axioms CnLaw.Semantics.LaborDispatchRatio.unconfirmed_scope_requires_review
+#print axioms CnLaw.Semantics.LaborDispatchRatio.outside_scope_not_assessed
+#print axioms CnLaw.Semantics.LaborDispatchRatio.art25_exemption
+#print axioms CnLaw.Semantics.LaborDispatchRatio.ordinary_no_workforce_iff
+#print axioms CnLaw.Semantics.LaborDispatchRatio.ordinary_within_cap_iff
+#print axioms CnLaw.Semantics.LaborDispatchRatio.ordinary_above_cap_iff
+#print axioms CnLaw.Semantics.LaborDispatchRatio.genuine_outsourcing_irrelevant
+#print axioms CnLaw.Semantics.LaborDispatchRatio.art27_counts_both
+#print axioms CnLaw.Semantics.LaborDispatchRatio.no_dispatch_with_positive_direct
+#print axioms CnLaw.Semantics.LaborDispatchRatio.dispatch_only_above_cap
+#print axioms CnLaw.Semantics.LaborDispatchRatio.at_cap_then_one_more
+#print axioms CnLaw.Semantics.LaborDispatchRatio.acceptance
+
 -- First-hire double-wage period (including Interpretation (II) Arts. 6, 7, 9)
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.assess_none_iff
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.assessed_window
@@ -293,6 +357,32 @@ import CnLaw
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.august_fifth_example
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.anniversary_example
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.leading_and_trailing_example
+
+-- Unemployment insurance corpus and benefit duration after reemployment.
+#print axioms CnLaw.Generated.social_insurance_law_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_law_increasing_ok
+#print axioms CnLaw.Generated.unemployment_insurance_regulation_numbering_ok
+#print axioms CnLaw.Generated.unemployment_insurance_regulation_increasing_ok
+#print axioms CnLaw.Generated.unemployment_benefit_measures_numbering_ok
+#print axioms CnLaw.Generated.unemployment_benefit_measures_increasing_ok
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.nationalCeiling_tiers
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.nationalCeiling_monotone
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.balanceOnReemployment_some_iff
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.balanceOnReemployment_invalid_iff
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.combinedMonths_bounds
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.combinedMonths_boundary
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.new_award_exact
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.new_award_missing
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.old_balance_invalid
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.short_reemployment_exact
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.short_conflicting_award
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.short_route_needs_review
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.eligibility_missing
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.eligibility_failed
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.month_evidence_missing
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.payable_months_bounded
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.target_provisions_pinned
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.acceptance_examples
 
 -- Annual leave: eligibility and exact whole-year transfer comparison.
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.statutory_days_eligible
@@ -1610,3 +1700,144 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_discretionary_reserve_accelerates_unlock
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_unlock_does_not_waive_art210_statutory_extraction
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_full_lifecycle_concrete
+
+#print axioms CnLaw.Semantics.VatGeneralMainline.Annex1A.accepted_report_is_col12
+#print axioms CnLaw.Semantics.VatGeneralMainline.outside_b10
+#print axioms CnLaw.Semantics.VatGeneralMainline.convert_exact
+#print axioms CnLaw.Semantics.VatGeneralMainline.used_exact
+#print axioms CnLaw.Semantics.VatGeneralMainline.runWithAnnex_eq
+
+-- 城乡养老保险制度衔接暂行办法第5–7条
+#print axioms CnLaw.Generated.pension_system_transition_numbering_ok
+#print axioms CnLaw.Generated.pension_system_transition_increasing_ok
+#print axioms CnLaw.Semantics.PensionSystemTransition.settle_none_iff
+#print axioms CnLaw.Semantics.PensionSystemTransition.settle_some_iff
+#print axioms CnLaw.Semantics.PensionSystemTransition.to_employee_keeps_months_and_transfers_balance
+#print axioms CnLaw.Semantics.PensionSystemTransition.to_resident_combines_months_and_transfers_balance
+#print axioms CnLaw.Semantics.PensionSystemTransition.resident_only_iff
+#print axioms CnLaw.Semantics.PensionSystemTransition.to_resident_month_iff
+#print axioms CnLaw.Semantics.PensionSystemTransition.credited_nodup
+#print axioms CnLaw.Semantics.PensionSystemTransition.overlap_iff
+#print axioms CnLaw.Semantics.PensionSystemTransition.refund_eq_annual_formula
+#print axioms CnLaw.Semantics.PensionSystemTransition.no_overlap_no_refund
+#print axioms CnLaw.Semantics.PensionSystemTransition.insufficient_resident_balance_rejected
+#print axioms CnLaw.Semantics.PensionSystemTransition.exact_resident_balance_accepted
+#print axioms CnLaw.Semantics.PensionSystemTransition.empty_ledgers
+#print axioms CnLaw.Semantics.PensionSystemTransition.one_overlap_exact_twelfths
+#print axioms CnLaw.Semantics.PensionSystemTransition.twelve_overlaps_refund_full_principal
+#print axioms CnLaw.Semantics.PensionSystemTransition.settlement_conserves
+#print axioms CnLaw.Semantics.PensionSystemTransition.six_months_to_resident
+#print axioms CnLaw.Semantics.PensionSystemTransition.six_months_to_employee
+
+-- Company Law Arts. 51–52 capital calls and forfeiture.
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art47_llc_due_day_none_iff
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art47_llc_due_day_valid_iff
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art47_llc_five_year_exact_boundary
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art98_jsc_upfront_none_iff
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art98_jsc_upfront_valid_iff
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.boardApproval_multi_none_iff
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.boardApproval_multi_pass_iff
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_stepPay_conserves_capital
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_stepPay_full_clears_debt
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_stepPay_partial_reduces_unpaid_only
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_pay_after_forfeiture_none
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_call_some_iff
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_call_rejects_defects
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_forfeiture_requires_prior_call
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_forfeiture_some_iff
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_forfeiture_rejects_last_day_of_grace
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_forfeiture_rejects_oral_or_invalid_board
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_forfeiture_preserves_paid_equity
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_disposal_and_liability_exclusive
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_post_forfeiture_preserves_capital
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_backfill_requires_verified_noncompletion
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.disposal_capital_distinguishes_cancellation
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_objection_rejects_impossible_receipt
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_objection_missing_receipt
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_objection_timely_iff
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_dispatch_vs_receipt_asymmetry
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_objection_window_can_outlive_early_disposal
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art224_fits_none_iff
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art224_announcement_window_requires_later_day
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_art224_window_squeeze_universal
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_art224_max_announce_delay_squeeze
+#print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_full_lifecycle_concrete
+
+-- Organization, temporal territory, and cross-norm authority model (Issue #138)
+#print axioms CnLaw.Organization.FactStatus.and_eq_established_iff
+#print axioms CnLaw.Organization.FactStatus.and_undetermined_not_established
+#print axioms CnLaw.Organization.FactStatus.or_eq_negated_iff
+#print axioms CnLaw.Organization.FactStatus.all_eq_established_iff
+#print axioms CnLaw.Organization.intervalContains_end_excluded
+#print axioms CnLaw.Organization.intervalsOverlap_adjacent_false
+#print axioms CnLaw.Organization.intervalsOverlap_of_common_day
+#print axioms CnLaw.Organization.resolveTerritoryAt_active_sound
+#print axioms CnLaw.Organization.resolveTerritoryAt_malformed_conflict
+#print axioms CnLaw.Organization.referenceArea_without_relation_unanchored
+#print axioms CnLaw.Organization.resolveCodeAt_active_sound
+#print axioms CnLaw.Organization.noRetiredCodeReuseSince_rejects_post_cutover_reuse
+#print axioms CnLaw.Organization.resolveOrgAt_active_sound
+#print axioms CnLaw.Organization.resolveOrgAt_malformed_conflict
+#print axioms CnLaw.Organization.resolveOrgAt_overlap_conflict
+#print axioms CnLaw.Organization.hasActiveRelationAt_sound
+#print axioms CnLaw.Organization.evaluateAuthority_authorized_sound
+#print axioms CnLaw.Organization.distinct_actor_without_chain_never_authorized
+#print axioms CnLaw.Organization.specific_delegation_no_redelegation
+#print axioms CnLaw.Organization.undetermined_facts_never_authorized
+#print axioms CnLaw.Organization.inactive_grantee_never_authorized
+#print axioms CnLaw.Organization.unanchored_territory_never_authorized
+#print axioms CnLaw.Organization.evaluateAuthorityWithTerritories_territory_conflict
+#print axioms CnLaw.Organization.dynamicDivision_ended_not_anchored
+#print axioms CnLaw.Organization.fixedHistorical_before_begins_unanchored
+#print axioms CnLaw.Organization.resolveGrantById_unique_sound
+#print axioms CnLaw.Organization.tempAdjustment_outside_territory_unmodified
+#print axioms CnLaw.Organization.tempAdjustment_conflicting_duplicate_ref_case
+#print axioms CnLaw.Organization.tempAdjustment_unanchored_ref_area_not_saved_by_sibling
+#print axioms CnLaw.Organization.tempAdjustment_before_begins_unmodified
+#print axioms CnLaw.Organization.tempAdjustment_respects_text_notInForce
+#print axioms CnLaw.Organization.tempAdjustment_post_expiry_not_presumed
+#print axioms CnLaw.Organization.tempAdjustment_restored_unmodified_even_if_territory_unknown
+#print axioms CnLaw.Organization.tempAdjustment_unknown_territory_stays_undetermined
+#print axioms CnLaw.Organization.evaluateAdjustmentWithTerritories_unrelated_unmodified
+#print axioms CnLaw.Organization.evaluateAdjustmentWithTerritories_territory_conflict
+#print axioms CnLaw.Organization.verifyBoundaryExceptionAt_sound
+#print axioms CnLaw.Organization.resolveProvisionWithOrgCerts_inForce_ancestors_certified
+#print axioms CnLaw.Organization.evaluateProvisionApplicability_two_distinct_active_conflict
+#print axioms CnLaw.Semantics.OrganizationAuthority.nextYmdDay_exact_bound
+#print axioms CnLaw.Semantics.OrganizationAuthority.orgTypeOfDepartment_agrees_with_legislation_art91
+#print axioms CnLaw.Semantics.OrganizationAuthority.matterKeyOfReserved_injective
+#print axioms CnLaw.Semantics.OrganizationAuthority.bridged_art12_authorized_implies_legislation_art12
+#print axioms CnLaw.Semantics.OrganizationAuthority.bridged_art12_prohibits_redelegation
+#print axioms CnLaw.Semantics.OrganizationAuthority.adminDivisionCodeAction2025_art6_iff
+#print axioms CnLaw.Semantics.OrganizationAuthority.recommended_standard_not_authority_source
+#print axioms CnLaw.Semantics.OrganizationAuthority.shanghai_2015_2016_merger_empirical_regression
+#print axioms CnLaw.Semantics.OrganizationAuthority.csrc_2023_reform_and_2024_organic_law_regression
+#print axioms CnLaw.Semantics.OrganizationAuthority.substantive_entrustment_and_art12_adapter_regression
+#print axioms CnLaw.Semantics.OrganizationAuthority.externalAmendment_predecessor_iff_successor
+#print axioms CnLaw.Semantics.OrganizationAuthority.ftz_2021_empirical_accounting_two_editions_and_isolation
+#print axioms CnLaw.Semantics.OrganizationAuthority.hypothetical_code_and_post_expiry_branches_regression
+#print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_org_bridge_regression
+
+-- Enterprise annuity vesting and account treatment under Articles 19–22.
+#print axioms CnLaw.Generated.enterprise_annuity_measures_numbering_ok
+#print axioms CnLaw.Generated.enterprise_annuity_measures_increasing_ok
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.agreed_rate_without_ground
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.agreed_rate_nondecreasing
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.from_outset_full
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.ground_overrides_schedule
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.full_at_or_after_eight_years
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.personal_always_vested
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.settlement_conserves
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.full_rate_vests_only_allocated
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.zero_rate_keeps_employer_in_enterprise
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.zero_balances
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.one_fen_split_exactly
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.credits_rejected_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.credits_conserve
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.credits_exhaust_balance
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.must_transfer_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.corporate_retention_without_receiving_plan
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.council_retention_requires_agreement
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.account_handling_preserves_worker_equity
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.six_year_resignation_vs_employer_termination
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.illustrative_vesting_deadline_boundary
