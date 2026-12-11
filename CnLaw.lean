@@ -21,6 +21,8 @@ import CnLaw.Generated.BankruptcyPendingCases
 import CnLaw.Generated.CompanyLaw
 import CnLaw.Generated.CriminalLawGeneral
 import CnLaw.Generated.BeneficialOwnershipMeasures
+import CnLaw.Generated.RoadTrafficSafetyLaw
+import CnLaw.Generated.RoadTrafficSafetyLawImpl
 import CnLaw.Generated.SkeletonProofs
 import CnLaw.Generated.DatedReferenceData
 import CnLaw.Semantics.SmallLowProfitCIT
