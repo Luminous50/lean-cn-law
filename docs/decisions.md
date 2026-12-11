@@ -70,3 +70,10 @@ For each counterexample, state the edition, interpretation and factual assumptio
 - **Decision**: Yinkai Yu confirmed the renewal model should follow the SPC's 2025 interpretation and supporting case. The historical comparison is retained, and current cases use the rule within its verified date and scope. The historical split is removed from the current confirmed findings count. Unresolved boundaries remain open for review.
 - **理由 / Rationale**：两种假设在模型中得出不同结果，证明的是两种假设的差别。现行结论须结合生效的解释和个案条件。 / A divergence between model assumptions establishes how those assumptions differ. The current conclusion depends on the applicable interpretation and the case facts.
 - **出处 / Source**：[Penryn-wu 的法学复核 #239](https://github.com/lean-cn-law/lean-cn-law/issues/239) · [最高法《劳动争议司法解释（二）》](https://www.court.gov.cn/fabu/xiangqing/472691.html)
+
+## 2026-12-11 · 全国基础与部门规章、地方规则试点并行 / National coverage and parallel departmental and local pilots
+
+- **决定**：余荫铠确认继续优先推进 M3.1 的全国法律目录对账、批量导入和分片构建，同时以 M3.5 并行核验部门规章和地方规则。首批可使用 #223、#230 的现有线索。
+- **Decision**: Yinkai Yu confirmed that M3.1 retains priority for the national catalogue, batch importer and sharded builds. M3.5 will run parallel departmental and local pilots, starting from the existing leads in #223 and #230.
+- **理由 / Rationale**：按明确的地域、版本与授权范围比较同一事实，可检验两级规则衔接，也可在全国基础建成前积累能复用的法学复核案例。 / Comparing identical facts across documented territorial and temporal scopes tests how levels of regulation fit together and gives contributors reusable legal review cases.
+- **出处 / Source**：[Penryn-wu 的专题建议 #239](https://github.com/lean-cn-law/lean-cn-law/issues/239) · [第三阶段路线图](ROADMAP.md)

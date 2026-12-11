@@ -177,7 +177,7 @@ The main agent actually ran the complete `python scripts/verify.py`: SHA-256 che
 
 [Issue #19](https://github.com/YinkaiYu/lean-cn-law/issues/19) identified that the Phase 1 precedence predicate ignored the other person. [PR #25](https://github.com/YinkaiYu/lean-cn-law/pull/25) preserves the earlier theorem to reproduce the error and checks all four paired inputs in the revised model. If neither person has another heir, this textual reading produces no order. Other-heir scopes in a three-decedent family lead to different presumptions for the spouses; the example does not distribute their estates. Finding `a74b04053355` retains its ID and is under legal review. The next review concerns the interpretive basis for the unresolved branch. [Current report](findings-for-public.md) · [Finding registry](../../results/faults.json)
 
-## Stage III review · Who initiated an insolvency set-off matters
+### Stage III review · Who initiated an insolvency set-off matters
 
 Review distinguished the petition and acceptance dates, the objection period, administrator initiation and shareholder debts. The statutory three-month period uses calendar months. `VERDICT: CONVERGED`. [#228](https://github.com/lean-cn-law/lean-cn-law/issues/228)
 
@@ -192,3 +192,7 @@ Following [doctrinal review #160](https://github.com/lean-cn-law/lean-cn-law/iss
 ## Establishing a statutory deposit and recovering it
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187) · [Civil Code, Arts. 570–574](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)
+
+## Five boundaries in lease terms and subletting
+
+An independent reviewer checked Civil Code Articles 705, 707 and 716–718 and Article 3 of the urban house lease interpretation as amended in 2020. The review reproduced a twelve-month sublet with eight months left on the head lease and identified ambiguity between missing objection records and confirmed silence. The revision distinguishes those states and checks an objection at business closing time against one made a minute later on the same day. The reviewer also verified the requirements for extending a temporary building's use period, the audit registration of all 15 public theorems and both language editions. The review concluded with `VERDICT: CONVERGED`. [Issue #165](https://github.com/lean-cn-law/lean-cn-law/issues/165) · [Provision-to-proof mapping](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#lease-terms-and-subletting)

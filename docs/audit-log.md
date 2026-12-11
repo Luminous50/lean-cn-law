@@ -178,7 +178,7 @@
 
 [反馈 #19](https://github.com/YinkaiYu/lean-cn-law/issues/19) 指出，一期“先死亡”谓词忽略了另一方。[PR #25](https://github.com/YinkaiYu/lean-cn-law/pull/25) 保留原定理供重现误报，用新模型核对双方有无其他继承人的四种组合。双方均无时，该读法下的模型不作推定。三人事故算例验证“其他继承人”的两种范围会改变夫妻间的成对推定，遗产分配仍须补充事实。登记项 `a74b04053355` 保留编号，现行定性待复核，后续须核实未决分支的解释依据。[现行报告](findings-for-public.md) · [发现登记](../results/faults.json)
 
-## 第三阶段复核 · 谁发起抵销决定通知如何生效
+### 第三阶段复核 · 谁发起抵销决定通知如何生效
 
 独立复核区分了申请日与受理日、收到通知后的异议期限、管理人主动请求和股东特殊债务。三个月期限按公历月计算。 `VERDICT: CONVERGED`. [#228](https://github.com/lean-cn-law/lean-cn-law/issues/228)
 
@@ -193,3 +193,7 @@
 ## 合同提存的成立、领取与取回
 
 欠100件且依法提存40件时，视为已交付40件。核验原物与变价路径、领取时的担保以及五年未行使领取权时的法定例外。 [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187) · [《民法典》第570至574条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#合同提存的成立领取与取回)
+
+## 租赁期限与转租的五项边界
+
+独立审查对照民法典第705、707、716–718条和2020年修正的城镇房屋租赁司法解释第3条，复现了原租期剩八个月、转租十二个月的算例。首轮发现异议记录缺失与已核实无异议容易混淆。修订后分开记录这两种状态，并支持在同一末日区分营业截止时刻与截止后的一分钟。复核同时检查了临时建筑获准延长使用期的条件、15条公开定理的公理登记及双语报告，结论为 `VERDICT: CONVERGED`。[认领议题 #165](https://github.com/lean-cn-law/lean-cn-law/issues/165) · [条文与证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#租赁期限与转租)

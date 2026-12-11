@@ -59,3 +59,44 @@ As our contributor base and statutory corpus grow, please follow these standards
 4. **Review Process & Documentation System**
    - Claim a scope and acceptance example in the linked issue. Once ready, one independent reviewer covers statutory fidelity, formal and engineering quality, and legislative technique and bilingual communication. The author addresses findings. Maintainers inspect the entire external fork diff before approving CI.
    - Read [`AGENTS.md`](AGENTS.md) for supreme principles, [`docs/en/developer-guide.md`](docs/en/developer-guide.md) for architecture, the 5-step statute recipe, and Stage III batch-pipeline rules, [`docs/en/maintainer-playbook.md`](docs/en/maintainer-playbook.md) for maintainer protocols, [`docs/en/STATUS.md`](docs/en/STATUS.md) and [`docs/decisions.md`](docs/decisions.md) for current status and recorded choices, and [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) for the PR checklist.
+
+### Build the pilot modules by legal department
+
+Run either Lake target from the repository root. Both targets build the shared `CnLaw.Kernel.Basic` dependency, and the existing Lean import paths still apply.
+
+| Command | Initial module |
+|---|---|
+| `lake build CnLawSocialLaw` | `CnLaw.Generated.LaborContractLaw` (Labor Contract Law) |
+| `lake build CnLawCivilCommercialLaw` | `CnLaw.Generated.CivilCodeContracts` (Civil Code, Book on Contracts) |
+
+The department names identify these pilot scopes. Before submitting a change, still run the default `lake build`, `lake exe cnlaw-audit`, and the four checks above.
+
+From the repository root at a commit containing the pilot targets, run these commands in a POSIX shell. Each build starts from a separate clean checkout. The checks verify that the target module and shared kernel produce `.olean` files and that the other target's module is absent.
+
+```sh
+(
+  set -eu
+  scratch=$(mktemp -d)
+  git worktree add --detach "$scratch/social" HEAD
+  git worktree add --detach "$scratch/civil" HEAD
+  (
+    cd "$scratch/social"
+    test ! -e .lake/build
+    lake build CnLawSocialLaw
+    test -f .lake/build/lib/lean/CnLaw/Generated/LaborContractLaw.olean
+    test -f .lake/build/lib/lean/CnLaw/Kernel/Basic.olean
+    test ! -e .lake/build/lib/lean/CnLaw/Generated/CivilCodeContracts.olean
+  )
+  (
+    cd "$scratch/civil"
+    test ! -e .lake/build
+    lake build CnLawCivilCommercialLaw
+    test -f .lake/build/lib/lean/CnLaw/Generated/CivilCodeContracts.olean
+    test -f .lake/build/lib/lean/CnLaw/Kernel/Basic.olean
+    test ! -e .lake/build/lib/lean/CnLaw/Generated/LaborContractLaw.olean
+  )
+  git worktree remove "$scratch/social"
+  git worktree remove "$scratch/civil"
+  rmdir "$scratch"
+)
+```

@@ -1,6 +1,15 @@
 name = "CnLaw"
 defaultTargets = ["CnLaw", "cnlaw-audit"]
 
+# Put the pilots first so the full library retains module lookup precedence.
+[[lean_lib]]
+name = "CnLawSocialLaw"
+roots = ["CnLaw.Generated.LaborContractLaw"]
+
+[[lean_lib]]
+name = "CnLawCivilCommercialLaw"
+roots = ["CnLaw.Generated.CivilCodeContracts"]
+
 [[lean_lib]]
 name = "CnLaw"
 
