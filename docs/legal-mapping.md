@@ -527,3 +527,13 @@
 [附则](../corpus/civil_code_supplementary.md)第1259条规定“以上”“以下”“以内”“届满”包括本数，“不满”“超过”“以外”不包括本数。 `exact_endpoint` 验证端点分类，`within_iff`、`exceeds_iff` 用于具体数量区间。第1260条规定法典施行日期与九部法律同时废止。 `repeal_iff`、`nine_distinct_repeals`、`commencement_boundaries` 检验名单与生效日。具体案件的时间效力另按时间效力司法解释处理。[模型与定理](../CnLaw/Semantics/CivilCodeSupplement.lean) · [时间效力规定](../corpus/civil_code_time_effect.md)
 
 <!-- phase:v0.3 -->
+
+## 《公司法》公积金提取、补亏顺位与简易减资分红限制（`CnLaw/Semantics/CompanyReservesWaterfall.lean`，共 34 条公开语义定理）
+
+| 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
+|---|---|---|---|
+| 《公司法》第210条第1–4款 | 先补以前年度亏损、10% 法定公积金按分上取整精确等价、50% 停提线“字面触发 vs 差额补足”双口径对照及年度利润分配守恒 | `statReserve50PctReached`, `halfRegCapitalCeilFen`, `tenPctCeilFen`, `ReserveCapMode`, `AnnualProfitInput`, `minStatutoryReserveFen`, `maxPostStatutoryProfitFen`, `ProfitAllocationPlan`, `profitAllocationValid` | `halfRegCapitalCeilFen_iff`, `tenPctCeilFen_iff`, `tenPctCeilFen_le_self`, `tenPctCeilFen_eq_div_of_dvd`, `art210_prior_loss_absorption_conserved`, `art210_none_iff`, `art210_no_profit_after_loss_zero_extraction`, `art210_literal_50pct_cliff_universal`, `art210_literal_vs_capped_concrete`, `art210_capped_monotone_distributable`, `art210_capped_never_overshoots_50pct`, `art210_capped_agrees_away_from_cap`, `art210_allocation_conserved`, `art210_no_dividend_when_loss_uncovered` |
+| 《公司法》第214条第2款、第225条第1–2款（联动财政部财资〔2025〕101号一（一）） | 任意公积金 → 法定公积金 → 合规可补亏资本公积金 → 简易减资补亏严格顺位瀑布、全账目守恒与简易减资红线合规检验 | `LossCoverScope`, `LossCoverInput`, `LossCoverResult`, `coverLossWaterfall`, `Art225ReductionRequest`, `art225SimpleReductionRequestValid` | `loss_waterfall_none_iff`, `loss_waterfall_conserved`, `loss_waterfall_stat_priority`, `loss_waterfall_capital_reserve_priority`, `loss_waterfall_simple_reduction_priority`, `loss_waterfall_scope_bounds`, `art225_request_none_iff`, `art225_request_valid_iff`, `art225_request_rejects_violations` |
+| 《公司法》第225条第3款（联动第210条第1、3款） | 简易减资完成瞬间必禁分红、单靠 10% 法定公积金的 5 倍利润解禁下界（单年、多年度整除及上取整尾差界）、任意公积金 0.5 倍加速解禁及第210条提取义务分离效应 | `canDistributeAfterSimpleReduction`, `totalFloorTenPct`, `totalCeilTenPct` | `art225_dividend_lock_none_iff`, `art225_dividend_lock_pass_iff`, `art225_post_reduction_blocks_immediate_dividend`, `art225_statutory_only_requires_5x_profit`, `totalFloorTenPct_mul_le`, `art225_multiyear_statutory_floor_requires_5x_profit`, `totalCeilTenPct_mul_le`, `art225_multiyear_statutory_ceil_requires_5x_bound`, `art225_discretionary_reserve_accelerates_unlock`, `art225_unlock_does_not_waive_art210_statutory_extraction`, `art225_full_lifecycle_concrete` |
+
+适用边界：与既有 `CompanyLaw.lean` 第 214 条第 3 款转增资本 25% 留存底线互不重叠；以注册资本为正、经审计财务数据及财资〔2025〕101 号可补亏资本公积金净额范围经外部核实为前提；决议程序、债权人公告/附注披露、第 210 条第 4 款分红比例约定及第 211、226 条违规责任另行核定，不新增 `SEMANTIC_FAULTS`。
