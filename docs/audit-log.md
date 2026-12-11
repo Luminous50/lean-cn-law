@@ -258,3 +258,7 @@
 ## 遗赠接受期限与诉讼当事人
 
 假设受遗赠人迟75天得知死讯，3月27日的同一表示在两种起算依据下结果相反。生前已知遗赠且仅缺获悉死讯日期时，案例口径仍采用死亡日，草案口径保留待认定。 [#172](https://github.com/lean-cn-law/lean-cn-law/issues/172) · [《民法典》第201、203、1121、1124、1133条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [解释（一）第44条](https://www.court.gov.cn/zixun/xiangqing/282091.html) · [石景山法院案例](https://sjsqfy.bjcourt.gov.cn/article/detail/2024/02/id/7818576.shtml) · [解释（二）征求意见稿第12条](https://www.court.gov.cn/hudong/xiangqing/516691.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#遗赠接受期限与诉讼当事人)
+
+## 第三阶段 · 专项培训服务期违约金
+
+独立审查对读《劳动合同法》第 22 条、《实施条例》第 16、26 条及两份相关最高法文件。初审核对后，将合格培训费对约定额的约束拆成独立检查，并明确第 26 条第 2 款五项仅用于核验因用人单位解除而主张的本项违约金。复核通过 696 项独立生成的 Lean 对照检查及 21 条新增定理的公理审计，确认中英映射一致，一、二期中英研究报告与 v0.2.0 逐字节一致。结论为 `VERDICT: CONVERGED`。[认领 #340](https://github.com/lean-cn-law/lean-cn-law/issues/340) · [法条与证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#专项培训服务期违约金的剩余分摊上限)
