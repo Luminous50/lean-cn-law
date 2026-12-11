@@ -1829,3 +1829,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.EnterpriseAnnuity.account_handling_preserves_worker_equity
 #print axioms CnLaw.Semantics.EnterpriseAnnuity.six_year_resignation_vs_employer_termination
 #print axioms CnLaw.Semantics.EnterpriseAnnuity.illustrative_vesting_deadline_boundary
+
+-- 《民法典》第 301、305–306 条及《物权编解释（一）》第 9、11–13 条按份共有处分与优先购买权
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.art301_two_thirds_and_joint_concrete
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.art301_zero_total_share_rejected
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.interp1_art11_notice_floor_at_least_15
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.interp1_art11_all_none_fallback_180
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.interp1_art11_deadline_cliffs_concrete
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.interp1_art9_inheritance_excluded
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.interp1_art13_internal_transfer_excluded
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.interp1_art12_material_alteration_and_none_claim
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.art306_competing_allocation_conserved
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.art306_competing_allocation_concrete
