@@ -470,4 +470,9 @@ def main : IO Unit := do
   IO.println "《民法典》第301/305-306条按份共有处分门槛与优先购买权分层期限"
   IO.println s!"    - 100份中66份 vs 67份处分: {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 66, 100, 0, 0⟩} vs {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 67, 100, 0, 0⟩}"
   IO.println s!"    - 第306条二人竞合按40:20比例分30份: {repr (CnLaw.Semantics.CoOwnershipPreemption.allocateCompetingPreemption 30 40 20)}"
+  IO.println "《民法典》第220-221/311条异议登记15日与预告登记90日失效及善意取得阻断"
+  let obj100 : CnLaw.Semantics.RegistryProtectionBonaFide.ObjectionReg := ⟨some 100, none⟩
+  let pn100 : CnLaw.Semantics.RegistryProtectionBonaFide.PreNoticeReg := ⟨some 50, false, some 100, none⟩
+  IO.println s!"    - 异议登记(第100日未起诉) 第115日 vs 第116日有效: {CnLaw.Semantics.RegistryProtectionBonaFide.isObjectionValid obj100 115} vs {CnLaw.Semantics.RegistryProtectionBonaFide.isObjectionValid obj100 116}"
+  IO.println s!"    - 预告登记(第100日可本登) 第190日 vs 第191日有效: {CnLaw.Semantics.RegistryProtectionBonaFide.isPreNoticeValid pn100 190} vs {CnLaw.Semantics.RegistryProtectionBonaFide.isPreNoticeValid pn100 191}"
   IO.println "======================================================================"

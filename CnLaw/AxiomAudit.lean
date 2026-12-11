@@ -1826,3 +1826,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.CoOwnershipPreemption.interp1_art12_material_alteration_and_none_claim
 #print axioms CnLaw.Semantics.CoOwnershipPreemption.art306_competing_allocation_conserved
 #print axioms CnLaw.Semantics.CoOwnershipPreemption.art306_competing_allocation_concrete
+
+-- 《民法典》第 220、221、311 条及《物权编解释（一）》第 4、5、14、15、20 条异议/预告登记与善意取得阻断
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.art220_objection_15day_cliff_concrete
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.art221_prenotice_90day_cliff_concrete
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.interp1_art15_valid_objection_blocks_bona_fide
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.art221_valid_prenotice_unconsented_blocks_both
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.interp1_art15_seizure_blocks_bona_fide
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.interp1_art20_invalid_contract_blocks_bona_fide
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.interp1_art5_extinguished_claim_invalidates_prenotice
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.option_none_registry_branches
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.art220_no_lawsuit_after_15_days_expires
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.bona_fide_block_and_release_concrete
