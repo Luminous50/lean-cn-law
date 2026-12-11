@@ -540,6 +540,10 @@ Implementation: `CnLaw.Semantics.VatGeneralMainline`. [SAT Announcement 2026 No.
 
 Independently recomputes tax-exclusive RMB sales times a verified 6%, 9% or 13% ordinary rate in the positive general-method slice without schedule deductions. Does not classify activity, prescribe rounding or populate 0B01. [Lean](../../CnLaw/Semantics/VatDomesticOutput.lean) · [模型边界 / Scope](../vat-domestic-output.md)
 
+## VAT Law arts. 16 and 22: verified special invoices and main form 0B02
+
+[VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), arts. 16 and 22; [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), art. 11 and art. 12(1); [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (6) and Schedule II. For the current period, general-item 0B02 is the tax at 2A00 minus the tax at 2C01. This slice requires positive, fen-exact domestic non-agricultural special invoices for one taxpayer and one applicable period, externally verified for 2A01 routing, current-period deduction, general-item eligibility, no prior deduction and completeness. Other 2A tax amounts and 2C01 must be confirmed zero. Missing data is not zero. Credit notes, mixed-use allocation and separately calculated 0B04 transfers out are excluded. [Lean](../../CnLaw/Semantics/VatInputCredit.lean) · `accepted_matches_form`, `accepted_no_duplicate_ids`, `rejected_iff`
+
 ## Private lending: interest during the term and after default (Articles 24 and 28)
 
 | Provision | Rule | Lean model | Theorems |
@@ -640,6 +644,28 @@ Article 3 of the Regulations on Paid Annual Leave for Employees (State Council O
 `five_day_band_split` covers every switch date in a 365-day year with continuous employment, one employer change, and a constant five-day band. The two whole-day allocations add up to five if the former employment lasted 73, 146, 219 or 292 calendar days. All other splits yield four. If the employee spent 151 calendar days with the former employer and already took two days off, zero days are payable as untaken leave on termination. The remaining 214 days yield two days at the new employer, for four days actually taken if these two days are scheduled and taken. Actual leave depends on the scheduling and leave records. [Acceptance case #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)
 
 Ministry Office Letter No. 149 of 2009 explains continuity of employment across employers and cumulative service. Wuhu's official guidance and the Beilun arbitration example published by China Employment explain eligibility and proration. The materials reviewed on 11 December 2026 did not identify a rule for carrying fractional days between employers in the same year. The proof records the one-day arithmetic difference. Any entitlement to additional leave or payment and the legal classification of the difference remain for review. [Ministry letter republished by Jiangsu](https://jshrss.jiangsu.gov.cn/art/2009/11/19/art_77279_9074962.html) · [Wuhu guidance](https://rsj.wuhu.gov.cn/ztzl/rsfy/8467328.html) · [China Employment example](https://chinajob.mohrss.gov.cn/c/2021-11-09/329686.shtml)
+
+## Basic pension benefit location after cross-province employment
+
+The *Interim Measures for the Transfer and Continuation of Basic Pension Insurance for Urban Enterprise Employees* (State Council General Office No. 66 of 2009) took effect on January 1, 2010. Article 5 distinguishes transferring the basic pension relationship from opening a temporary contribution account. Article 6 determines the province that administers benefits once the person qualifies. [Official text](https://www.beijing.gov.cn/zhengce/gwywj/201001/t20100101_781119.html) · [Pinned corpus](../../corpus/pension_transfer_measures.md) · [Lean model](../../CnLaw/Semantics/PensionBenefitLocation.lean) · [#301](https://github.com/lean-cn-law/lean-cn-law/issues/301)
+
+| Provision | Rule checked | Lean theorems |
+|---|---|---|
+| Art. 5(1)–(3) | The relationship transfers on return to insured employment in the household registration province or when all conditions for the approved reassignment exception are verified. For new enrollment outside that province where the age rule applies, the original province retains the relationship and the destination opens only a temporary account once the worker reaches age 50 for men or 40 for women. Below the corresponding age, the relationship transfers. | `placement_at_household`, `placement_for_approved_transfer`, `placement_retains_iff`, `placement_age_boundary`, `temporary_keeps_original`, `transfer_moves_relationship` |
+| Art. 6(1) | If the current relationship is in the household registration province, that province administers the benefit regardless of its credited months. | `resolve_household` |
+| Art. 6(2) | Otherwise, the province of the current relationship administers the benefit if at least 120 months are credited there. | `resolve_current`, `current_119_120` |
+| Art. 6(3) | If the current relationship is outside the household registration province and falls short of 120 months there, search backward for the most recent former province with at least 120 credited months. | `resolve_former_iff`, `abc_chooses_b_then_c` |
+| Art. 6(4) | If the current relationship is outside the household registration province and no candidate reaches 120 months, consolidate in the household registration province, even without a contribution record there. | `resolve_fallback_iff`, `resolve_empty_history` |
+| 2010 Opinions (Ministry Notice No. 70), IV | If it is verified that there is no ordinary relationship but at least one temporary account, the household registration province consolidates the accounts and registers the person when processing the transfer. An unverified relationship does not qualify for this branch. | `resolveBenefit_temporaryOnly`, `resolveBenefit_unverified_relationship` |
+| 2010 Opinions, V | If household registration changes after eligibility but before filing, use the registration at the age when eligibility was reached. The filing snapshot cannot substitute when that registration is unknown. | `resolveBenefit_ignores_filing_household`, `resolveBenefit_missing_eligibility_household` |
+
+**Inputs and scope.** Article 5 checks the effect of one verified enrollment following a cross-province move on an existing relationship. Use the household registration and age verified for that enrollment. A non-household destination is in scope only for new enrollment without a pre-existing ordinary relationship there. The Article 6 entry point, `resolveBenefit`, accepts a verified current ordinary relationship with a complete former ordinary relationship history, or verified temporary-only status. Use one cumulative total per province and order former provinces most recent first by their last ordinary participation. A province with a temporary account only is not an ordinary-route candidate. Under Part V of the 2010 Opinions, if household registration moves to the account province while the temporary account exists, the account converts to an ordinary relationship from the month after the move. Verify whether conversion has taken effect before supplying the relationship status. Unconfirmed eligibility, unknown household registration at the eligibility age, an unverified relationship or duplicate provinces on the ordinary route produce no result, not a denial of benefits.
+
+Credited totals include deemed periods legally attributed to the province. The model does not allocate those periods, remove duplicate contributions, or calculate benefit amounts. The transition in Part VII of the 2010 Opinions is separate. If the person transferred the relationship before January 1, 2010, and made no later transfer for cross-province employment, the current relationship province handles the claim outside the ordinary priority rules. The model does not determine retirement eligibility, where to continue contributions, or administrative procedures. Part IX of the 2016 ministry notice gives that notice priority where rules conflict. Parts I, III and VIII clarify attribution of deemed periods, temporary accounts and consolidation in the household registration province. [Official 2010 Opinions](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201009/t20100926_781284.html) · [Pinned corpus](../../corpus/pension_transfer_opinions.md) · [2016 ministry notice](https://www.beijing.gov.cn/zhengce/zhengcefagui/201905/t20190522_59694.html)
+
+**Example.** Non-household provinces A, B and C have 180, 120 and 119 credited months in that order, with the current ordinary relationship in C. B is selected as the most recent province to reach 120 months, even though A has more months. One additional month in C brings it to 120 and makes it the benefit location. This verifies the order and statutory threshold without classifying them as a defect.
+
+**Review regressions.** An eligible person with temporary accounts only in B and C consolidates them in household registration province H (`temporaryOnlyExample_chooses_h`). If registration was in H at the eligibility age but moved to C before filing, and the current ordinary relationship is in C with 119 months and former province B has 120, B remains the benefit location (`movedHouseholdExample_chooses_b`).
 
 ## Creditor subrogation and actual receipt
 
@@ -1024,3 +1050,74 @@ The 2012 revision of the Labor Contract Law took effect on July 1, 2013. Article
 | Interim Provisions Art. 27 | Workers presented as contractors or outsourced staff but found to be used in the form of labor dispatch count in both numerator and denominator. Genuine outsourcing counts in neither. The model does not classify the work arrangement. Unverified evidence or headcount is not treated as zero. | `Counts.dispatched`, `art27_counts_both`, `genuine_outsourcing_irrelevant`, `ordinary_needs_counts` |
 
 With 90 direct hires and 10 dispatched workers, `10/100 = 10%` is within the cap. One more dispatched worker, including a nominally outsourced worker found to be dispatched, gives `11/101 > 10%`. One more genuinely outsourced worker leaves the ratio at `10/100`. The theorem `at_cap_then_one_more` proves that at any positive workforce exactly at the cap, one further worker counted under Article 27 breaches it if direct headcount stays fixed. Article 25 also addresses temporary, auxiliary and substitute positions. The model checks only the ratio, not job classification, contracts, sanctions or case-specific liability. This verifies existing rules and adds neither a defect finding nor a proposed amendment. [Lean model](../../CnLaw/Semantics/LaborDispatchRatio.lean) · [MOHRSS Labor Relations Department Q&A](https://rst.ln.gov.cn/rst/zxzx/ldgx/2C16CCA86098493D85AE5710378542C6/index.shtml) · [Issue #304](https://github.com/lean-cn-law/lean-cn-law/issues/304)
+---
+
+## Civil Code Co-Ownership Disposal & Preemptive Right Rules (`CnLaw/Semantics/CoOwnershipPreemption.lean`)
+
+Corpus sources: `corpus/civil_code_property.md` (Arts. 301, 305, 306) and `corpus/civil_code_property_interp1.md` (Arts. 9, 11, 12, 13). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 301: exact 2/3 cross-multiplication threshold, unanimous joint disposal, and zero-total-share guard | `isDisposalApproved` | `art301_two_thirds_and_joint_concrete`, `art301_zero_total_share_rejected` |
+| Interp. I Art. 11(1)–(4): 15-day notice floor, all-`none` 180-day fallback, and four-tier deadline cliffs | `preemptionDeadlineDay`, `evaluatePreemption` | `interp1_art11_notice_floor_at_least_15`, `interp1_art11_all_none_fallback_180`, `interp1_art11_deadline_cliffs_concrete` |
+| Interp. I Arts. 9, 12, 13: inheritance/legacy exclusion, internal transfer exclusion, material-alteration rejection, and `none` claim branch | `evaluatePreemption` | `interp1_art9_inheritance_excluded`, `interp1_art13_internal_transfer_excluded`, `interp1_art12_material_alteration_and_none_claim` |
+| Art. 306(2): competing co-owner proportional allocation conservation and concrete anchors | `allocateCompetingPreemption` | `art306_competing_allocation_conserved`, `art306_competing_allocation_concrete` |
+
+**Scope boundaries:** Holistic "equivalent terms" assessment (Interp. I Art. 10), validity of override agreements, calendar-month variation for 6 months (modeled as 180 days), and Art. 12(2) contract-rescission limits remain external determinations.
+---
+
+## Civil Code Objection/Pre-Notice Registration & Bona Fide Acquisition Bars (`CnLaw/Semantics/RegistryProtectionBonaFide.lean`)
+
+Corpus sources: `corpus/civil_code_property.md` (Arts. 220, 221, 311) and `corpus/civil_code_property_interp1.md` (Arts. 4, 5, 14, 15, 20). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 220(2): 15-day objection registration expiry cliff and universal expiry theorem | `isObjectionValid` | `art220_objection_15day_cliff_concrete`, `art220_no_lawsuit_after_15_days_expires` |
+| Art. 221 & Interp. I Arts. 4–5: 90-day pre-notice expiry cliff, unconsented disposal invalidity, and immediate claim-extinguishment termination | `isPreNoticeValid`, `preNoticeAllowsPropertyEffect` | `art221_prenotice_90day_cliff_concrete`, `art221_valid_prenotice_unconsented_blocks_both`, `interp1_art5_extinguished_claim_invalidates_prenotice` |
+| Interp. I Arts. 15, 20: active objection, judicial seizure, and invalid/revoked contract universally bar bona fide acquisition | `isImmovableTransfereeGoodFaith`, `immovableBonaFideAcquires` | `interp1_art15_valid_objection_blocks_bona_fide`, `interp1_art15_seizure_blocks_bona_fide`, `interp1_art20_invalid_contract_blocks_bona_fide` |
+| `Option.none` unregistered/not-yet-registrable branches and integrated block-and-release anchor | `isObjectionValid`, `isPreNoticeValid`, `immovableBonaFideAcquires` | `option_none_registry_branches`, `bona_fide_block_and_release_concrete` |
+
+**Scope boundaries:** Damages for improper objection registration or unauthorized disposal, "reasonable price" and other subjective bad-faith findings, and factual determination of when final registration becomes possible remain external determinations.
+---
+
+## Civil Code Movable Bona Fide Acquisition & Lost Property Recovery (`CnLaw/Semantics/LostPropertyAcquisition.lean`)
+
+Corpus sources: `corpus/civil_code_property.md` (Arts. 311, 312, 314, 317, 318) and `corpus/civil_code_property_interp1.md` (Arts. 14, 16, 20). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 311, 312: entrusted immediate acquisition vs. lost-property 730-day cliff and auction vs. private reimbursement anchor | `evaluateMovableTransfer` | `art311_art312_cliff_and_reimbursement_concrete` |
+| Art. 312: universal recovery within 2 years, unknown-transferee `none` non-expiry, and reimbursement-recourse equality | `evaluateMovableTransfer` | `art312_lost_property_recoverable_within_2_years`, `art312_unknown_transferee_never_expires`, `art312_reimbursement_equals_recourse` |
+| Art. 311: lack of good faith bars acquisition even beyond 2 years | `evaluateMovableTransfer` | `art311_missing_good_faith_blocks_acquisition` |
+| Art. 317: finder embezzlement forfeiture vs. honest finder preservation of expenses and reward | `evaluateFinderClaim` | `art317_embezzlement_forfeits_all_claims`, `art317_honest_finder_preserves_claims` |
+| Art. 318: 365 vs. 366-day state escheat cliff, `none` no-notice guard, and universal protection within 365 days | `evaluatePublicNoticeEscheat` | `art318_one_year_escheat_cliff_concrete`, `art318_no_notice_never_escheats`, `art318_within_365_days_never_escheats` |
+
+**Scope boundaries:** Factual "reasonable price" and trade-custom negligence assessments, leap-year calendar differences (730/365-day model), Art. 313 prior-encumbrance extinction exceptions, and Art. 319 drift/buried objects remain external.
+---
+
+## Civil Code Forfeiture Conversion, 60-Day Lien Grace & Max-Amount Crystallization (`CnLaw/Semantics/SecurityLiquidationAndLimits.lean`)
+
+Corpus sources: `corpus/civil_code_property.md` (Arts. 401, 413, 419, 423, 428, 453, 455). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 401, 413, 428, 455: forfeiture-clause invariance, surplus/deficiency double conservation, and concrete settlement anchor | `settleWithForfeitureRule` | `art401_art428_forfeiture_clause_invariance`, `art413_art455_liquidation_double_conservation`, `art401_art413_liquidation_concrete` |
+| Art. 453: 60-day lien grace cliff, universal pre-60 block, and perishable-goods waiver | `requiredLienGraceDays`, `canRealizeLien` | `art453_lien_60day_and_perishable_cliff_concrete`, `art453_non_perishable_none_blocked_before_60`, `art453_perishable_waives_grace` |
+| Art. 419: mortgage main-claim limitation cutoff and `none` unexercised branch | `isMortgageProtectedByCourt` | `art419_mortgage_limitation_protection` |
+| Art. 423: 2-year (730-day) crystallization cliff, dual-`none` uncrystallized branch, and immediate statutory-event crystallization | `isMaxMortgageCrystallized` | `art423_max_mortgage_2year_cliff_concrete`, `art423_none_period_none_request_uncrystallized`, `art423_statutory_event_immediately_crystallizes` |
+
+**Scope boundaries:** Post-maturity debt-for-property agreements, main-claim limitation tolling, leap-year calendar differences (730-day model), and auction procedural costs remain external determinations.
+---
+
+## Civil Code Usufruct Terms, Habitation Right & 1-Year Possession Exclusion (`CnLaw/Semantics/UsufructHabitationPossession.lean`)
+
+Corpus sources: `corpus/civil_code_property.md` (Arts. 235, 332, 359, 366–371, 462). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 332, 359: arable/grassland/forest term ladder, inclusion relation, and residential auto-renewal split | `isValidRuralContractTerm`, `evaluateConstructionLandRenewal` | `art332_art359_usufruct_terms_and_renewal_concrete`, `art332_rural_term_inclusion_ladder` |
+| Arts. 368–370: unregistered `none` non-activation, mandatory non-transfer/non-inheritance bar, death extinguishment, and lease proviso anchor | `isHabitationActive`, `habitationDispositionPermissions` | `art368_unregistered_habitation_never_active`, `art369_transfer_and_inheritance_always_prohibited`, `art370_death_always_extinguishes_habitation`, `art368_to_370_habitation_and_mortgage_priority_concrete` |
+| Habitation vs. mortgage registration priority: prior habitation survives mortgage; prior mortgage prevails | `compareHabitationAndMortgage` | `habitation_mortgage_strict_registration_order` |
+| Art. 462(2) vs. Art. 235: 1-year exclusion period immune to suspension, `none` claim branch, and day-365 vs. day-366 cliff | `isPossessionRecoveryAlive`, `isOwnerVindicationBarredByArt462` | `art462_exclusion_period_immune_to_suspension`, `art462_none_claim_not_alive`, `art462_vs_art235_one_year_cliff_concrete` |
+
+**Scope boundaries:** Residential renewal fee rules, non-residential renewal approvals, testamentary habitation validity (Art. 371), leap-year calendar differences (365-day model), and nuisance/damages remedies remain external.
