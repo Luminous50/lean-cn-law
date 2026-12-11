@@ -588,6 +588,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 Item 19 of the 2023 decision added this paragraph. Each of the three paragraphs of former Article 61 has a successor. The reverse lookup distinguishes a recorded insertion from a provision whose history has yet to be recorded. [Item 19 of the amending decision](https://www.shanghai.gov.cn/2023lhdt/20230314/03e15c5216414b09a5e3b9bf2f7674a3.html) · [#137](https://github.com/lean-cn-law/lean-cn-law/issues/137)
 
+## How much would two property insurers each pay?
+
+A transfer-chamber assembly was damaged during a move in Shanghai. The owner and mover had taken out separate policies. Both covered the owner’s interest in that equipment in full when the accident occurred. Six insurers jointly underwrote the owner’s policy. That counted as one contract. The mover took out the second. Counting just the lead insurer on the first policy (30% of the equipment’s value) and the sole insurer on the second (100%) already gives 130% of the value. The court found double insurance and assigned half the cover to each contract. The model checks whether the case qualified. Settlement requires a full accounting by insurer. The court also applied the contractual deductibles and accounted for the payment already made to calculate what one insurer owed the other. A policy covering only the mover’s liability would protect a different interest. If the other conditions could be met, uncertainty about the number of contracts, the interest holder or the basis of the interest calls for evidence. [Shanghai Financial Court appeal judgment](https://www.hshfy.sh.cn/shfy/web/flws_view.jsp?pa=adGFoPaOoMjAyNaOpu6Y3NMPx1tUxNDe6xSZ3c3hoPTIPdcssz)
+
+In a separate example, two insurers cover the same property, interest and event. The insurance value is RMB 1 million. The complete roster shows effective cover of RMB 800,000 and RMB 400,000. With an assessed total indemnity of RMB 600,000 and no other allocation agreement, the shares are RMB 400,000 and RMB 200,000. If a third insurer might cover the risk, the known RMB 1.2 million already establishes strict excess, but the final denominator and shares must wait for the full roster. The insurance value caps the combined indemnity even if a different split was agreed. Each policy’s effective cover must be established under Article 55 and any other applicable rules. Marine insurance requires separate assessment. [Insurance Law Article 56](../../corpus/insurance_law_2015_article_56.md) · [Model and examples](../../CnLaw/Semantics/DoubleInsurance.lean)
+
 ## Initial Stage III verification
 
 - **Dated provision lookup.** The 2007 Labor Contract Law text and its 2012 amendment verify the edition switch on July 1, 2013. [Example and proofs](https://github.com/lean-cn-law/lean-cn-law/pull/54)
@@ -644,6 +650,8 @@ Two people are injured in one collision. One sues. The other receives notice, ha
 ## Can a court exempt an offender from punishment after wages are paid during trial?
 
 A Shenzhen appellate court upheld a conviction for refusing to pay wages and granted an exemption under the Criminal Law's general provisions. The court considered voluntary surrender, repayment, the circumstances of the offence and letters from the workers requesting leniency. In a Shaoxing case with voluntary surrender and full payment before judgment, the court imposed a suspended sentence. The Lean model separates the special routes based on when payment and compensation were completed from the independent grounds for exemption under Articles 37 and 67. [Cases and discussion #237](https://github.com/lean-cn-law/lean-cn-law/issues/237) · [Sources and model](legal-mapping.md#special-leniency-and-general-exemption-in-unpaid-wage-cases)
+
+- **VAT credit is preserved across the applicable return-form transition.** The bounded general-method model verifies the boundary between tax before additional credit and carryforward and the rollover from legacy row 20 to new row 0B03. Carryforward is not a refund determination. See the [scope and worked examples](../vat-credit-transition.md). This verifies the rule rather than alleging a defect.
 
 ## How can the same 35 approvals give different renewal outcomes?
 

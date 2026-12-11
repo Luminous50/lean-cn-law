@@ -286,6 +286,17 @@ def main : IO Unit := do
   IO.println s!"      * 使用维修资金: {repr (numericalResult .useMaintenanceFunds ownersVote)}；筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds ownersVote)}"
   IO.println s!"    - 80名参与、60名同意时，筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds (uniformBallot 120 80 60))}"
   IO.println "    - some true/false 仅表示数量门槛满足/不满足，none 表示数字输入无效；不认定决议整体效力。"
+  let sharedRisk : CnLaw.Semantics.DoubleInsurance.Risk := ⟨1, 1, some ⟨1, .ownership⟩, 1⟩
+  let insured : CnLaw.Semantics.DoubleInsurance.Portfolio :=
+    ⟨[⟨1, sharedRisk, 80_000_000⟩, ⟨2, sharedRisk, 40_000_000⟩], 100_000_000, some 2⟩
+  IO.println "《保险法》第56条第2、4款：普通财产保险，已核实两份独立有效保单及完整保险人名册，保险价值100万元，保额80万元和40万元，应赔60万元"
+  match CnLaw.Semantics.DoubleInsurance.settle .ordinaryProperty .complete
+      (some insured) (some 60_000_000) .statutoryDefault with
+  | .statutory shares =>
+    for (insurer, num) in shares.numerators do
+      IO.println s!"    - 保险人 {insurer} 承担 {formatExactFen num shares.denominator}"
+  | outcome => IO.println s!"    - {repr outcome}"
+  IO.println ""
   IO.println "[13] 专题九：民间借贷司法解释（第24–29条）借期与逾期利息、本金及利率上限"
   let plLpr := 345
   let plCap := lprCapBps plLpr

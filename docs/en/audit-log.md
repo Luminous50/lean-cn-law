@@ -193,6 +193,12 @@ Following [doctrinal review #160](https://github.com/lean-cn-law/lean-cn-law/iss
 
 Review checked decision items 1, 19 and 24. Item 19 adds Article 65(4). Former Article 72(1) has one formal successor. The sole paragraph of new Article 80 can also be addressed directly. `VERDICT: CONVERGED`. [#137](https://github.com/lean-cn-law/lean-cn-law/issues/137)
 
+## Insurance Law Article 56 · double insurance and allocation of indemnity
+
+[PR #199](https://github.com/lean-cn-law/lean-cn-law/pull/199) checks the number of effective contracts, the number of insurers and the interest covered at the time of loss under Article 56(2) and (4). In the Shanghai case, six insurers issued one policy jointly. The known shares of two distinct insurers totaled 130% of the equipment value, establishing excess cover. Calculating each insurer’s payment still requires the complete roster. In Dehui, the replay checks double insurance for the house and separately reproduces RMB 86,708.03 using the court’s multi-item formula.
+
+An independent pre-submission review covered the statutory basis, Lean proofs and bilingual guidance at [c04cacc](https://github.com/zaenzhang/lean-cn-law/commit/c04cacc68d062a7a04cbe072fece79713e92e318). All seven checks across the two cases passed, as did the axiom audit of 882 public theorems.
+
 ## Establishing a statutory deposit and recovering it
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187) · [Civil Code, Arts. 570–574](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)
