@@ -27,6 +27,7 @@ import CnLaw.Generated.SkeletonProofs
 import CnLaw.Generated.DatedReferenceData
 import CnLaw.Semantics.SmallLowProfitCIT
 import CnLaw.Semantics.LaborContract
+import CnLaw.Semantics.FirstHireDoubleWage
 import CnLaw.Semantics.AnnualLeave
 import CnLaw.Semantics.AnnualLeaveTransfer
 import CnLaw.Semantics.IncomeTax
