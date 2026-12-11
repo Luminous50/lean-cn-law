@@ -1380,6 +1380,9 @@ import CnLaw
 -- Unified structural paths and provision-level validity (Issue #136)
 #print axioms CnLaw.Sec.hasPath_nil
 #print axioms CnLaw.Sec.hasPath_paragraph
+#print axioms CnLaw.Sec.hasPath_positive
+#print axioms CnLaw.Sec.hasPath_take
+#print axioms CnLaw.Sec.hasPath_deep_mem
 #print axioms CnLaw.Loc.structuralPath_hasPath
 #print axioms CnLaw.DatedReference.pathPrefix_refl
 #print axioms CnLaw.DatedReference.pathPrefix_length_le
