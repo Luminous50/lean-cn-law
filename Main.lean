@@ -417,4 +417,15 @@ def main : IO Unit := do
   IO.println s!"    - 价款166.66元：{repr (consumerResult (some 16666))}；166.67元：{repr (consumerResult (some 16667))}（金额单位：分，仅增加赔偿）"
   IO.println s!"    - 1分钱交易：{repr (consumerResult (some 1))}；零基数：{repr (consumerResult (some 0))}；基数待核：{repr (consumerResult none)}"
   IO.println s!"    - 仅以无误导且不影响质量的材料瑕疵为据：{repr (CnLaw.Semantics.ConsumerFraud.evaluate (some { consumerFacts with soleMaterialDefectBasis := true }) (some 16667))}；退款与其他法律救济另核。"
+
+  IO.println "《城乡养老保险制度衔接暂行办法》第5–7条：个人账户、缴费月归属和重复缴费清退"
+  let l := CnLaw.Semantics.PensionSystemTransition.sixMonthLedger
+  let some toResident := CnLaw.Semantics.PensionSystemTransition.settle .toResident l
+    | throw (IO.userError "职保转居保算例的台账应可对账")
+  let some toEmployee := CnLaw.Semantics.PensionSystemTransition.settle .toEmployee l
+    | throw (IO.userError "居保转职保算例的台账应可对账")
+  IO.println s!"    - 居保{l.residentMonths.length}个月，职保{l.employee.length}个月，重叠{l.residentMonths.length - l.residentOnly.length}个月。"
+  IO.println s!"    - 职保转居保：职保账户全额划转{formatFen toResident.transferredFen}；合计{toResident.credited.length}个月，其中居保来源{l.residentOnly.length}个月。"
+  IO.println s!"    - 居保转职保：居保账户全额划转{formatFen toEmployee.transferredFen}；仅计职保{toEmployee.credited.length}个月。"
+  IO.println s!"    - 两向均退还居民个人缴费{formatExactFen toResident.personalRefundTwelfths 12}、集体补助{formatExactFen toResident.collectiveRefundTwelfths 12}；清退后转入方账户为{formatExactFen toResident.destinationAfterTwelfths 12}。"
   IO.println "======================================================================"
