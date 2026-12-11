@@ -1123,12 +1123,12 @@ theorem art146_pooling_counterexample :
 有限责任公司因股东失权减少注册资本的表决情形（响应 #160 与 #169 法学复核）：
 - 显式区分**注册资本（`registeredCapitalFen`）**与**表决权权重（`totalVotingRights`、`forfeitedVotingRights`、`yesVotingRights`）**，
   对应第 65 条“按照出资比例行使表决权；但是，公司章程另有规定的除外”及第 66 条以表决权而非注册资本计票；
-- 显式记录决议日期 `date`（`YYYYMMDD`）以区分 2026 年 5 月 1 日国市监注发〔2026〕5号施行日前后；
+- 记录登记机关办理变更登记的日期 `registrationDate`（`YYYYMMDD`），用于核对 2026 年 5 月 1 日起启用的登记材料规范；
 - 显式保留章程另有规定的分支 `charterOverride : Option Bool`；
 - 数值表决门槛满足与否，**不**自动推出通知、债权人公告、变更登记等其余法定程序要件均已满足。
 -/
 structure ForfeitureVoteCase where
-  date : Nat
+  registrationDate : Nat
   registeredCapitalFen : Nat
   totalVotingRights : Nat
   forfeitedVotingRights : Nat
@@ -1199,7 +1199,7 @@ def forfeitureSamr2026Candidate : CnLaw.Interpretation.Candidate ForfeitureVoteC
     methods := [.systematic, .purposive]
     basis := forfeitureSamr2026Basis
     status := .activeAuthoritative
-    applies := fun c => forfeitureSamr2026Basis.activeOn c.date = true
+    applies := fun c => forfeitureSamr2026Basis.activeOn c.registrationDate = true
     holds := art52_66_effectiveHolds }
 
 /-- 挂载在同一法条标识上的双分支候选解释列表。 -/
@@ -1214,7 +1214,7 @@ theorem art52_art66_samr2026_active_boundaries :
 
 /-- 适用域隔离验证：2026年5月1日启用前（如 2026年4月30日），国市监注发〔2026〕5号候选不覆盖该历史域。 -/
 theorem art52_art66_samr2026_not_applicable_before_effective_date :
-    ¬ forfeitureSamr2026Candidate.appliesTo (fun c => c.date = 20260430) := by
+    ¬ forfeitureSamr2026Candidate.appliesTo (fun c => c.registrationDate = 20260430) := by
   intro happ
   have h := happ ⟨20260430, 100_000_000, 100, 40, 60, none⟩ rfl
   simp [forfeitureSamr2026Candidate, forfeitureSamr2026Basis,
@@ -1341,5 +1341,40 @@ theorem art52_art66_deadlock_not_robust :
     have hpass : art52_66_effectiveHolds sample := by
       simp [art52_66_effectiveHolds, ForfeitureVoteCase.consistent, sample]
     exact hdead sample happ rfl (by decide) (by decide) rfl hpass
+
+/-- The same two candidates leave this older registration case unresolved. -/
+theorem art52_art66_older_registration_conclusion_open (c : ForfeitureVoteCase)
+    (hday : c.registrationDate < samr2026EffectiveDate) (outcome : Prop) :
+    ¬ CnLaw.Interpretation.ConclusionAt forfeitureCandidates c.registrationDate c outcome := by
+  intro h
+  obtain ⟨cand, hmem, helig⟩ := h.1
+  simp [forfeitureCandidates] at hmem
+  rcases hmem with rfl | rfl
+  · simp [CnLaw.Interpretation.Candidate.eligibleAt, forfeitureUnadjustedCandidate,
+      CnLaw.Interpretation.Candidate.isCurrent,
+      CnLaw.Interpretation.CandidateStatus.inCurrentRuleSet] at helig
+  · have hinactive : forfeitureSamr2026Basis.activeOn c.registrationDate = false :=
+      CnLaw.Interpretation.authority_activeOn_before_start_false
+        forfeitureSamr2026Basis samr2026EffectiveDate c.registrationDate rfl hday
+    exact CnLaw.Interpretation.inactive_source_not_eligible
+      forfeitureSamr2026Candidate c.registrationDate c hinactive helig
+
+/-- On and after the change, eligible branches give the effective-vote result. -/
+theorem art52_art66_registration_conclusion (c : ForfeitureVoteCase)
+    (hday : samr2026EffectiveDate ≤ c.registrationDate) :
+    CnLaw.Interpretation.ConclusionAt forfeitureCandidates c.registrationDate c
+      (art52_66_effectiveHolds c) := by
+  have helig : forfeitureSamr2026Candidate.eligibleAt c.registrationDate c := by
+    simp [CnLaw.Interpretation.Candidate.eligibleAt, forfeitureSamr2026Candidate,
+      CnLaw.Interpretation.Candidate.isCurrent, CnLaw.Interpretation.CandidateStatus.inCurrentRuleSet,
+      forfeitureSamr2026Basis, CnLaw.Interpretation.AuthorityBasis.activeOn, hday]
+  refine ⟨⟨forfeitureSamr2026Candidate, by simp [forfeitureCandidates], helig⟩, ?_⟩
+  intro cand hmem h
+  simp [forfeitureCandidates] at hmem
+  rcases hmem with rfl | rfl
+  · simp [CnLaw.Interpretation.Candidate.eligibleAt, forfeitureUnadjustedCandidate,
+      CnLaw.Interpretation.Candidate.isCurrent,
+      CnLaw.Interpretation.CandidateStatus.inCurrentRuleSet] at h
+  · exact Iff.rfl
 
 end CnLaw.Semantics.CompanyLaw

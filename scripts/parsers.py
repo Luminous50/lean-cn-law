@@ -8,7 +8,7 @@ Supports:
 Follows PRC 《立法技术规范（试行）》 conventions:
 - 增设条文保留完整条号，例如“第十七条之一”紧接“第十七条”。
 - Paragraphs (款) are top-level prose blocks within an article.
-- Numbered items (项: （一）, （二）, ...) belong to the immediately preceding paragraph (款).
+- Numbered items (项: （一） or (一), ...) belong to the immediately preceding paragraph (款).
 """
 
 from __future__ import annotations
@@ -16,9 +16,10 @@ from __future__ import annotations
 import pathlib
 import re
 from dataclasses import dataclass, field
+from itertools import chain
 from typing import Dict, Iterator, List, Optional, Tuple, Union
 
-from civil_sources import civil_self_scopes
+from civil_sources import civil_section_headings, civil_self_scopes
 
 
 CN_DIGITS = {
@@ -137,11 +138,12 @@ def parse_article_label(label: str) -> ArticleNumber:
     return number if number.suffix else number.base
 
 
-ITEM_RE = re.compile(r"^（([一二三四五六七八九十百零]+)）")
+ITEM_RE = re.compile(r"^(?:（([一二三四五六七八九十百零]+)）|\(([一二三四五六七八九十百零]+)\))")
 SUBITEM_RE = re.compile(r"^(?:\d+[．.](?!\d)|\d+、|（\d+）)")
 HEADING_RE = re.compile(r"^#{1,6}\s+")
 APPENDIX_STOP_RE = re.compile(r"^(?:#{1,6}\s*)?(?:个人所得税税率表[一二]|附表|附件|附录)(?:[一二三四五六七八九十0-9\s（(]|$)")
 NOT_XIANGDANG_YU_RE = re.compile(r"相当(?!于)")
+SECTION_HEADINGS = civil_section_headings()
 
 
 OPEN_TEXTURE_RULES: List[Tuple[str, List[str]]] = [
@@ -202,7 +204,7 @@ def child_paths(article: Article) -> list[list[int]]:
         for item in para.items:
             lines = item.splitlines()
             label = ITEM_RE.match(lines[0])
-            ordinal = parse_cn_numeral(label.group(1)) if label else None
+            ordinal = parse_cn_numeral(label.group(1) or label.group(2)) if label else None
             if ordinal is None or ordinal < 1:
                 raise ValueError(f"Invalid item label in {article.law_id}: {lines[0]}")
             prefix = [para.para_no, ordinal]
@@ -233,6 +235,45 @@ def detect_open_texture(text: str) -> List[str]:
     return tags
 
 
+def _section_heading_lines(
+    law_id: str,
+    documents: List[Tuple[pathlib.Path, List[str]]],
+    *,
+    require_all: bool,
+) -> set[Tuple[pathlib.Path, int]]:
+    """Validate exact headings before excluding them from article structure.
+
+    Whole-source Markdown must contain every configured heading. Per-article
+    exports may omit document divisions, but any included heading must be unique
+    and immediately precede its recorded article, including across file boundaries.
+    """
+    expected = SECTION_HEADINGS.get(law_id, {})
+    if not expected:
+        return set()
+    targets = {text: parse_article_identity(label) for text, label in expected.items()}
+    body = []
+    for path, lines in documents:
+        start = next((i + 1 for i, line in enumerate(lines) if "<!-- INFO END -->" in line), 0)
+        for index in range(start, len(lines)):
+            line = lines[index].strip()
+            if line:
+                printed = line.lstrip("#").strip() if HEADING_RE.match(line) else line
+                body.append((path, index, printed))
+    excluded = set()
+    for text, target in targets.items():
+        matches = [i for i, (_, _, printed) in enumerate(body) if printed == text]
+        if len(matches) != 1:
+            if not matches and not require_all:
+                continue
+            raise ValueError(f"{law_id}: section heading {text!r} occurs {len(matches)} times")
+        at = matches[0]
+        following = ARTICLE_RE.fullmatch(body[at + 1][2]) if at + 1 < len(body) else None
+        if following is None or parse_article_identity(following["label"]) != target:
+            raise ValueError(f"{law_id}: section heading {text!r} must immediately precede {expected[text]}")
+        excluded.add(body[at][:2])
+    return excluded
+
+
 def parse_single_markdown(
     law_id: str,
     path: pathlib.Path,
@@ -241,6 +282,7 @@ def parse_single_markdown(
     """Parse a LawRefBook/Laws single markdown file into structured Articles."""
     raw = path.read_text(encoding="utf-8")
     lines = raw.splitlines()
+    section_headings = _section_heading_lines(law_id, [(path, lines)], require_all=True)
     start_idx = 0
     for i, ln in enumerate(lines):
         if "<!-- INFO END -->" in ln:
@@ -255,6 +297,8 @@ def parse_single_markdown(
         line_no = idx + 1
         stripped = lines[idx].strip()
         if not stripped:
+            continue
+        if (path, idx) in section_headings:
             continue
         if APPENDIX_STOP_RE.match(stripped):
             break
@@ -341,21 +385,35 @@ def parse_unnumbered_reply(law_id: str, path: pathlib.Path, rel_source: str) -> 
     return [article]
 
 
+def china_law_article_paths(dir_path: pathlib.Path) -> List[pathlib.Path]:
+    """List the article files consumed from a lexifina/china-law directory."""
+    return sorted(
+        (p for p in dir_path.glob("第*条*.md")
+         if p.is_file() and (p.stem.endswith("条") or ARTICLE_LABEL_RE.fullmatch(p.stem))),
+        key=lambda p: (0, *article_parts(parse_article_label(p.stem)), "")
+        if ARTICLE_LABEL_RE.fullmatch(p.stem) else (1, 0, 0, p.name),
+    )
+
+
 def parse_china_law_dir(
     law_id: str,
     dir_path: pathlib.Path,
     rel_root: Optional[pathlib.Path] = None,
 ) -> List[Article]:
     """Parse a lexifina/china-law per-article directory (第001条.md, ...)."""
-    candidates = sorted(
-        p for p in dir_path.glob("第*条*.md")
-        if p.stem.endswith("条") or ARTICLE_LABEL_RE.fullmatch(p.stem)
-    )
+    documents = [
+        (p, p.read_text(encoding="utf-8").splitlines())
+        for p in china_law_article_paths(dir_path)
+    ]
+    section_headings = _section_heading_lines(law_id, documents, require_all=False)
 
     articles: List[Article] = []
-    for art_file in candidates:
-        raw = art_file.read_text(encoding="utf-8")
-        lines = raw.splitlines()
+    for art_file, lines in documents:
+        rel_path = (
+            art_file.relative_to(rel_root).as_posix()
+            if rel_root is not None and art_file.is_relative_to(rel_root)
+            else art_file.as_posix()
+        )
         start_idx = 0
         for idx, ln in enumerate(lines):
             if "<!-- INFO END -->" in ln:
@@ -373,23 +431,24 @@ def parse_china_law_dir(
             stripped = lines[idx].strip()
             if not stripped:
                 continue
+            if (art_file, idx) in section_headings:
+                continue
             if APPENDIX_STOP_RE.match(stripped):
                 break
-            if art_no is None:
-                title = stripped.lstrip("#").strip()
-                m = ARTICLE_RE.match(title)
-                if not m:
-                    continue
-                header_raw = m["label"]
+            title = ARTICLE_RE.match(stripped.lstrip("#").strip())
+            if title:
+                if art_no is not None:
+                    raise ValueError(f"{rel_path}:{line_no}: expected one article per Markdown file")
+                header_raw = title["label"]
                 art_no = parse_article_label(header_raw)
                 header_line_no = line_no
-                first_body = (m["body"] or "").strip()
+                first_body = (title["body"] or "").strip()
                 if first_body:
                     cur_para = Paragraph(para_no=1, text=first_body, line_no=line_no)
                     paras.append(cur_para)
                 continue
 
-            if HEADING_RE.match(stripped):
+            if art_no is None or HEADING_RE.match(stripped):
                 continue
 
             if ITEM_RE.match(stripped):
@@ -414,11 +473,6 @@ def parse_china_law_dir(
             raise ValueError(f"文件 {art_file} 中缺少条号")
         if ARTICLE_LABEL_RE.fullmatch(art_file.stem) and parse_article_label(art_file.stem) != art_no:
             raise ValueError(f"正文条号 {header_raw} 与文件名 {art_file.name} 不一致")
-        rel_path = (
-            art_file.relative_to(rel_root).as_posix()
-            if rel_root is not None and art_file.is_relative_to(rel_root)
-            else art_file.as_posix()
-        )
         art = Article(
             law_id=law_id,
             article_no=art_no,
@@ -435,11 +489,16 @@ def parse_china_law_dir(
 
 # Regexes for Chinese statutory cross-references
 SELF_SCOPE_MAP = {
+    "consumer_protection_law": "本法",
+    "consumer_protection_impl": "本条例",
     "legislation_law": "本法",
     "labor_contract_law": "本法",
     "labor_contract_law_impl": "本条例",
+    "labor_arbitration_law": "本法",
     "income_tax_law": "本法",
     "income_tax_impl": "本条例",
+    "road_traffic_safety_law": "本法",
+    "road_traffic_safety_law_impl": "本条例",
     "civil_code_succession_interp1": "本解释",
     "enterprise_bankruptcy_law": "本法",
     "bankruptcy_interp2": "本规定",
@@ -458,10 +517,15 @@ SELF_SCOPE_MAP.update(civil_self_scopes())
 SELF_SCOPE_WORDS = {"本法", "本条例", "本编", "本解释", "本规定", "本办法"}
 
 CROSS_STATUTE_PREFIXES = {
+    "消费者权益保护法": "consumer_protection_law",
     "企业破产法": "enterprise_bankruptcy_law",
     "劳动合同法实施条例": "labor_contract_law_impl",
     "劳动合同法": "labor_contract_law",
+    "劳动争议调解仲裁法": "labor_arbitration_law",
+    "调解仲裁法": "labor_arbitration_law",
     "个人所得税法": "income_tax_law",
+    "道路交通安全法": "road_traffic_safety_law",
+    "道路交通安全法实施条例": "road_traffic_safety_law_impl",
     "公司法": "company_law",
     "民法典": "civil_code",
     "刑法": "criminal_law_general",
@@ -503,24 +567,29 @@ STATUTE_NAMES = "|".join(
     for name in sorted(SELF_SCOPE_WORDS | CROSS_STATUTE_PREFIXES.keys(), key=len, reverse=True)
 )
 PARAGRAPH_LABEL = rf"第{NUMERAL}款"
+CITATION_JOINER = r"(?:、|和|或者|以及|及)"
 # Consume item qualifiers so that a following article in the same statutory citation
 # remains in scope. The generated reference records its article or explicit paragraph.
-ITEM_LABEL = rf"第(?:{NUMERAL}|（{NUMERAL}）)项"
-ITEM_CHAIN = rf"(?:{ITEM_LABEL}(?:(?:、|和|或者|以及){ITEM_LABEL})*)?"
+ITEM_LABEL = rf"第(?:{NUMERAL}|（{NUMERAL}）|\({NUMERAL}\))项"
+ITEM_CHAIN = rf"(?:{ITEM_LABEL}(?:{CITATION_JOINER}{ITEM_LABEL})*)?"
 ARTICLE_CLAUSE = rf"{ARTICLE_LABEL}(?:至{ARTICLE_LABEL})?(?:{PARAGRAPH_LABEL})?{ITEM_CHAIN}"
 CLAUSE_GROUP_RE = re.compile(
     rf"《?(?:中华人民共和国)?(?P<statute>{STATUTE_NAMES})》?(?:（法释〔[0-9]{{4}}〕[0-9]+号）)?"
-    rf"(?P<chain>{ARTICLE_CLAUSE}(?:(?:、|和|或者|以及)(?:{ARTICLE_CLAUSE}|{PARAGRAPH_LABEL}{ITEM_CHAIN}))*)"
+    rf"(?P<chain>{ARTICLE_CLAUSE}(?:{CITATION_JOINER}(?:{ARTICLE_CLAUSE}|{PARAGRAPH_LABEL}{ITEM_CHAIN}))*)"
 )
+# The traffic regulation uses unqualified article numbers after these verbs
+# when referring to its own registration or junction rules.
+TRAFFIC_IMPL_LOCAL_REF_RE = re.compile(rf"(?:按照|遵守)(?P<chain>{ARTICLE_CLAUSE})")
 CHAIN_TOKEN_RE = re.compile(
     rf"(?P<start>{ARTICLE_LABEL})(?:至(?P<end>{ARTICLE_LABEL}))?(?:第(?P<para>{NUMERAL})款)?"
     rf"|第(?P<para_only>{NUMERAL})款"
 )
 THIS_ART_PARA_RE = re.compile(
-    r"本条(第[零〇一二三四五六七八九十]+款(?:(?:、|和|或者|以及)第[零〇一二三四五六七八九十]+款)*)"
+    rf"本条(第[零〇一二三四五六七八九十]+款(?:{CITATION_JOINER}第[零〇一二三四五六七八九十]+款)*)"
 )
 PARA_ONLY_RE = re.compile(r"第([零〇一二三四五六七八九十]+)款")
 PREV_PARA_RE = re.compile(r"前款")
+PREV_PARAS_RE = re.compile(rf"前({NUMERAL})款")
 PREV_ART_RE = re.compile(r"前条(?:第([零〇一二三四五六七八九十]+)款)?")
 
 
@@ -544,7 +613,9 @@ def extract_refs_for_corpus(
 ) -> List[ExtractedRef]:
     """Extract and resolve internal and cross-statute citations across all loaded corpora."""
     refs: List[ExtractedRef] = []
-    seen_edges: set[tuple[str, ArticleNumber, int, str, ArticleNumber, Optional[int], bool]] = set()
+    seen_edges: set[
+        tuple[str, ArticleNumber, int, str, ArticleNumber, Optional[int], bool, bool, str]
+    ] = set()
     last_suffix: Dict[str, Dict[int, int]] = {}
     for law_id, art_map in statute_articles.items():
         suffixes = {}
@@ -568,6 +639,11 @@ def extract_refs_for_corpus(
             ref.target_article,
             ref.target_para,
             ref.is_external,
+            # The same endpoints can arise from valid wording and an invalid
+            # self-scope/relative citation. Keep each distinct diagnosis while
+            # still coalescing repeated wording with the same outcome.
+            ref.resolved,
+            ref.resolution_note,
         )
         if key in seen_edges:
             return
@@ -586,12 +662,17 @@ def extract_refs_for_corpus(
         expected_self_kw = SELF_SCOPE_MAP.get(law_id)
         for art_no in sorted(art_map, key=article_parts):
             art = art_map[art_no]
+            paragraph_numbers = {p.para_no for p in art.paragraphs}
             for para in art.paragraphs:
                 para_text = "\n".join([para.text] + para.items)
 
                 # 1. Explicit statute/self-law article & paragraph chains
-                for m in CLAUSE_GROUP_RE.finditer(para_text):
-                    statute_kw = m.group("statute")
+                implicit_refs = (
+                    TRAFFIC_IMPL_LOCAL_REF_RE.finditer(para_text)
+                    if law_id == "road_traffic_safety_law_impl" else ()
+                )
+                for m in chain(CLAUSE_GROUP_RE.finditer(para_text), implicit_refs):
+                    statute_kw = m.groupdict().get("statute", "本条例")
                     scope_mismatch = False
                     if statute_kw in SELF_SCOPE_WORDS:
                         target_law = law_id
@@ -689,7 +770,40 @@ def extract_refs_for_corpus(
                             )
                         )
 
-                # 3. "前款"
+                # 3. "前两款" / "前三款": the immediately preceding N paragraphs.
+                for m in PREV_PARAS_RE.finditer(para_text):
+                    count = parse_cn_numeral(m.group(1))
+                    targets = []
+                    # Bound enumeration by the actual article size, even when a
+                    # malformed citation asks for an arbitrarily large count.
+                    if count is not None and 0 < count < para.para_no and count <= len(paragraph_numbers):
+                        candidates = list(range(para.para_no - count, para.para_no))
+                        if all(number in paragraph_numbers for number in candidates):
+                            targets = candidates
+                    resolved = bool(targets)
+                    note = "" if resolved else (
+                        f"{m.group(0)} requires {count} consecutive preceding paragraphs "
+                        f"before {law_id}#{art_no}p{para.para_no}"
+                    )
+                    # Zero is an unresolved sentinel, never an alias for a real
+                    # paragraph. An invalid range must not become a valid prefix.
+                    for target_p in targets or [0]:
+                        append_ref(
+                            ExtractedRef(
+                                source_law_id=law_id,
+                                source_article=art_no,
+                                source_para=para.para_no,
+                                target_law_id=law_id,
+                                target_article=art_no,
+                                target_para=target_p,
+                                words=m.group(0),
+                                is_external=False,
+                                resolved=resolved,
+                                resolution_note=note,
+                            )
+                        )
+
+                # 4. "前款" (the existing single-paragraph branch)
                 for m in PREV_PARA_RE.finditer(para_text):
                     target_p = para.para_no - 1
                     resolved = target_p >= 1 and any(p.para_no == target_p for p in art.paragraphs)
@@ -708,7 +822,7 @@ def extract_refs_for_corpus(
                         )
                     )
 
-                # 4. "前条" (optionally "前条第X款")
+                # 5. "前条" (optionally "前条第X款")
                 for m in PREV_ART_RE.finditer(para_text):
                     # The first observed article may start mid-document. Zero is the
                     # legacy missing-target sentinel and must never resolve as a prior article.

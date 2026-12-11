@@ -10,7 +10,7 @@ import CnLaw.Kernel.Basic
 
 1. **第210条（法定公积金 10% 提取、50% 停提临界双口径对照与年度利润分配守恒）**：
    - 第210条第2款：先用当年税后利润弥补以前年度亏损；
-   - 第210条第1款：按补亏后利润提取不少于 10% 列入法定公积金（累计达注册资本 50% 以上可不再提取），
+   - 第210条第1款：按补亏后利润的 10% 提取并列入法定公积金（累计达注册资本 50% 以上可不再提取），
      对比“字面条件触发（未满 50% 仍全额提 10%）”与作为假设对照的“差额补足封顶（不超过补足至 50% 所需差额）”两种口径；
    - 第210条第3–4款：年度利润在补亏、法定公积金、任意公积金、股东分红与未分配结转之间严格守恒，且未弥补以前年度亏损前不得分配利润。
 2. **第214条第2款与第225条第1–2款（严格补亏顺位瀑布与简易减资合规检验）**：
@@ -59,7 +59,7 @@ def remainingPriorLossAfterProfit (currentProfitFen priorLossFen : Nat) : Nat :=
   priorLossFen - min currentProfitFen priorLossFen
 
 /-- 第210条第1款 50% 停提临界点的法条字面条件与一项假设：
-- `literalThreshold`：字面条件触发（提取前累计未达 50% 时，按补亏后利润提取不少于 10%）；
+- `literalThreshold`：字面条件触发（提取前累计未达 50% 时，将补亏后利润的 10% 按分向上取整作为核验基准）；
 - `cappedTopUp`：假设的差额补足封顶（提取前未达 50% 时，仅提取“补足至 50% 所需差额”与“利润 10%”之较小值）。 -/
 inductive ReserveCapMode where
   | literalThreshold
@@ -110,8 +110,8 @@ structure ProfitAllocationPlan where
   deriving DecidableEq, Repr
 
 /-- 检验年度利润分配方案是否符合第210条法定公积金最低提取要求与金额守恒。
-注册资本为 0 时返回 `none`。 -/
-def profitAllocationValid (mode : ReserveCapMode) (inp : AnnualProfitInput)
+注册资本为 0 时返回 `none`。超出法定提取额的部分按任意公积金的法律条件另行核实。 -/
+def profitAllocationFloorAndBalance (mode : ReserveCapMode) (inp : AnnualProfitInput)
     (plan : ProfitAllocationPlan) : Option Bool :=
   (minStatutoryReserveFen mode inp).map fun req =>
     let base := profitAfterPriorLossFen inp.currentProfitFen inp.priorLossFen
@@ -159,7 +159,7 @@ theorem art210_none_iff (mode : ReserveCapMode) (inp : AnnualProfitInput)
     (plan : ProfitAllocationPlan) :
     (minStatutoryReserveFen mode inp = none ↔ inp.regCapitalFen = 0) ∧
     (maxPostStatutoryProfitFen mode inp = none ↔ inp.regCapitalFen = 0) ∧
-    (profitAllocationValid mode inp plan = none ↔ inp.regCapitalFen = 0) := by
+    (profitAllocationFloorAndBalance mode inp plan = none ↔ inp.regCapitalFen = 0) := by
   have hmin : minStatutoryReserveFen mode inp = none ↔ inp.regCapitalFen = 0 := by
     unfold minStatutoryReserveFen
     by_cases h0 : inp.regCapitalFen = 0
@@ -171,7 +171,7 @@ theorem art210_none_iff (mode : ReserveCapMode) (inp : AnnualProfitInput)
   · unfold maxPostStatutoryProfitFen
     rw [Option.map_eq_none_iff]
     exact hmin
-  · unfold profitAllocationValid
+  · unfold profitAllocationFloorAndBalance
     rw [Option.map_eq_none_iff]
     exact hmin
 
@@ -350,13 +350,13 @@ theorem art210_capped_agrees_away_from_cap (inp : AnnualProfitInput)
       simp [h0, h50f, Nat.min_eq_left hle]
 
 /-- 定理 1.13（第210条第1–4款年度利润分配守恒与分红上界）：
-任意通过 `profitAllocationValid` 核验的年度利润分配方案满足：
+任意通过 `profitAllocationFloorAndBalance` 核验的年度利润分配方案满足：
 1. 注册资本为正；
 2. 弥补以前年度亏损、法定公积金、任意公积金、股东分红与未分配结转五项之和恒等于当年税后利润总额；
 3. 股东分红总额不超过扣除法定公积金最低提取额后的剩余可分配利润。 -/
 theorem art210_allocation_conserved (mode : ReserveCapMode) (inp : AnnualProfitInput)
     (plan : ProfitAllocationPlan)
-    (hvalid : profitAllocationValid mode inp plan = some true) :
+    (hvalid : profitAllocationFloorAndBalance mode inp plan = some true) :
     0 < inp.regCapitalFen ∧
     priorLossCoveredByProfit inp.currentProfitFen inp.priorLossFen +
       plan.statutoryReserveFen + plan.discretionaryReserveFen +
@@ -364,7 +364,7 @@ theorem art210_allocation_conserved (mode : ReserveCapMode) (inp : AnnualProfitI
     ∃ req, minStatutoryReserveFen mode inp = some req ∧
       req ≤ plan.statutoryReserveFen ∧
       plan.dividendFen ≤ profitAfterPriorLossFen inp.currentProfitFen inp.priorLossFen - req := by
-  unfold profitAllocationValid at hvalid
+  unfold profitAllocationFloorAndBalance at hvalid
   cases hreq : minStatutoryReserveFen mode inp with
   | none =>
     simp [hreq] at hvalid
@@ -388,12 +388,12 @@ theorem art210_allocation_conserved (mode : ReserveCapMode) (inp : AnnualProfitI
 theorem art210_no_dividend_when_loss_uncovered (mode : ReserveCapMode) (inp : AnnualProfitInput)
     (plan : ProfitAllocationPlan)
     (hloss : inp.currentProfitFen ≤ inp.priorLossFen)
-    (hvalid : profitAllocationValid mode inp plan = some true) :
+    (hvalid : profitAllocationFloorAndBalance mode inp plan = some true) :
     plan.statutoryReserveFen = 0 ∧
     plan.discretionaryReserveFen = 0 ∧
     plan.dividendFen = 0 ∧
     plan.retainedUndistributedFen = 0 := by
-  unfold profitAllocationValid at hvalid
+  unfold profitAllocationFloorAndBalance at hvalid
   cases hreq : minStatutoryReserveFen mode inp with
   | none =>
     simp [hreq] at hvalid
@@ -651,8 +651,8 @@ theorem art225_request_none_iff (req : Art225ReductionRequest) :
   · simp [h]
   · simp [h]
 
-/-- 定理 2.8（第225条第1–2款简易减资合规充要条件）：
-申报通过，当且仅当底线合法、公积金全部耗尽后仍有残余亏损、减资额为正且不超残余亏损及资本底线、
+/-- 定理 2.8（第225条第1–2款简易减资方案金额和公告条件）：
+该检查通过，当且仅当底线有效、模拟使用公积金后仍有残余亏损、减资额为正且不超残余亏损及资本底线、
 零股东分配、零出资免除且 30 日内完成公告。 -/
 theorem art225_request_valid_iff (req : Art225ReductionRequest) :
     art225ReductionPlanChecks req = some true ↔

@@ -64,6 +64,11 @@
     "document_number": "法释〔2020〕28号",
     "expected_articles": 71,
     "self_scope": "本解释",
+    "section_headings": [
+      {"text": "（一）担保合同与担保物权的效力", "before_article": "第三十七条"},
+      {"text": "（二）不动产抵押", "before_article": "第四十六条"},
+      {"text": "（三）动产与权利担保", "before_article": "第五十三条"}
+    ],
     "official_source": {
       "url": "https://www.court.gov.cn/zixun/xiangqing/282721.html",
       "start_marker": "为正确适用《中华人民共和国民法典》有关担保制度的规定，结合民事审判实践，制定本解释。",
