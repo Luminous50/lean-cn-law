@@ -194,6 +194,17 @@ def main : IO Unit := do
   IO.println s!"    - 第31条临界期（行为后第 350 日申请）: 第 360 日受理可撤销={withinAvoidanceWindow 365 0 360}, 第 370 日受理可撤销={withinAvoidanceWindow 365 0 370}"
   IO.println ""
   IO.println "[6] 专题五：劳动与人事争议司法解释适用边界核验"
+  let .needsCivilEvidence := CnLaw.Semantics.ThirdPartyWorkInjury.reviewRecognitionGround
+      true .priorSuit ⟨none, none⟩
+    | throw (IO.userError "应核实是否已向第三人起诉")
+  IO.println "    - 以已向第三人起诉为由拒绝认定，案卷未载明起诉情况：须核实起诉事实。"
+  let reviewMedical := fun paidFen =>
+    CnLaw.Semantics.ThirdPartyWorkInjury.reviewPaymentRefusal true true
+      ⟨some true, none⟩ (.medical 1_000_000 (some paidFen))
+  for paidFen in [400_000, 0] do
+    let .medical excepted balance := reviewMedical paidFen
+      | throw (IO.userError "第八条第三款算例应进入医疗费审查")
+    IO.println s!"    - 第三人致工伤并已被起诉，同一笔医疗费1万元。已付医疗费例外 {formatFen excepted}，待按待遇条件核验 {formatFen balance}。"
   IO.println s!"    - 解释（一）第 32 条（2025-09-01 仅第 1 款废止）: 8 月 31 日第 1 款={repr (interp1Article32ParagraphStatus 1 20250831)}, 9 月 1 日第 1 款={repr (interp1Article32ParagraphStatus 1 20250901)}, 第 2 款={repr (interp1Article32ParagraphStatus 2 20250901)}"
   IO.println s!"    - 解释（二）第 18 条继续履行工资（非双方均有过错 vs 双方均过错）: {repr (continuationWageDecision true true true false [41000, 39000, 42000])} vs {repr (continuationWageDecision true true true true [41000])}"
   IO.println s!"    - 解释（二）第 20 条时效抗辩（一/二审新证据 vs 再审未按前款提出）: {repr (limitationDefense (.firstOrSecondInstance true true))} vs {repr (limitationDefense (.retrial false))}"
@@ -280,6 +291,17 @@ def main : IO Unit := do
   IO.println s!"      * 使用维修资金: {repr (numericalResult .useMaintenanceFunds ownersVote)}；筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds ownersVote)}"
   IO.println s!"    - 80名参与、60名同意时，筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds (uniformBallot 120 80 60))}"
   IO.println "    - some true/false 仅表示数量门槛满足/不满足，none 表示数字输入无效；不认定决议整体效力。"
+  let sharedRisk : CnLaw.Semantics.DoubleInsurance.Risk := ⟨1, 1, some ⟨1, .ownership⟩, 1⟩
+  let insured : CnLaw.Semantics.DoubleInsurance.Portfolio :=
+    ⟨[⟨1, sharedRisk, 80_000_000⟩, ⟨2, sharedRisk, 40_000_000⟩], 100_000_000, some 2⟩
+  IO.println "《保险法》第56条第2、4款：普通财产保险，已核实两份独立有效保单及完整保险人名册，保险价值100万元，保额80万元和40万元，应赔60万元"
+  match CnLaw.Semantics.DoubleInsurance.settle .ordinaryProperty .complete
+      (some insured) (some 60_000_000) .statutoryDefault with
+  | .statutory shares =>
+    for (insurer, num) in shares.numerators do
+      IO.println s!"    - 保险人 {insurer} 承担 {formatExactFen num shares.denominator}"
+  | outcome => IO.println s!"    - {repr outcome}"
+  IO.println ""
   IO.println "[13] 专题九：民间借贷司法解释（第24–29条）借期与逾期利息、本金及利率上限"
   let plLpr := 345
   let plCap := lprCapBps plLpr

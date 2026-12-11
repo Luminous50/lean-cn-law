@@ -424,6 +424,23 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborDispute.education_service_keeps_scope_and_discretion
 #print axioms CnLaw.Semantics.LaborDispute.work_injury_recovery_membership
 #print axioms CnLaw.Semantics.LaborDispute.work_injury_liability_does_not_imply_automatic_recovery
+
+-- Third-party work injuries: distinct administrative decisions and payments under Article 8.
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_returns_only_challenged
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_evidence_examples
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.payment_suit_evidence
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.direct_hospital_payment_example
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_suit_ground
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_compensation_ground
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_other_ground
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.benefit_claim_iff
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.payment_refusal_outside_iff
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.nonmedical_refusal
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.medical_exception_exact
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.medical_evidence_unresolved
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.medical_zero_and_one_fen
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.proceedings_examples
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.medical_bill_examples
 -- Selected civil judicial interpretation rules
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.ordinaryTimeBasis_invalid_order
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.ordinaryTimeBasis_retrial_before_fact_end
@@ -734,6 +751,37 @@ import CnLaw
 #print axioms CnLaw.Semantics.CriminalSentenceMerge.art70_vs_art71_concrete_boundary_and_none
 
 -- 《民法典》第 414 条第 1 款两笔抵押权清偿顺位与精确分配
+-- Insurance Law (2015 edition), Article 56(2), (4).
+#print axioms CnLaw.Generated.insurance_law_2015_article_56_numbering_ok
+#print axioms CnLaw.Generated.insurance_law_2015_article_56_increasing_ok
+#print axioms CnLaw.Semantics.DoubleInsurance.regime_routes
+#print axioms CnLaw.Semantics.DoubleInsurance.roster_routes
+#print axioms CnLaw.Semantics.DoubleInsurance.zero_value_with_cover
+#print axioms CnLaw.Semantics.DoubleInsurance.three_equal_awards
+#print axioms CnLaw.Semantics.DoubleInsurance.three_unequal_awards
+#print axioms CnLaw.Semantics.DoubleInsurance.incomplete_pairs_pending
+#print axioms CnLaw.Semantics.DoubleInsurance.invalid_ledger
+#print axioms CnLaw.Semantics.DoubleInsurance.outside_definition
+#print axioms CnLaw.Semantics.DoubleInsurance.equality_excluded
+#print axioms CnLaw.Semantics.DoubleInsurance.missing_facts
+#print axioms CnLaw.Semantics.DoubleInsurance.missing_indemnity
+#print axioms CnLaw.Semantics.DoubleInsurance.cap_all_terms
+#print axioms CnLaw.Semantics.DoubleInsurance.within_ceiling_routes
+#print axioms CnLaw.Semantics.DoubleInsurance.insurer_share
+#print axioms CnLaw.Semantics.DoubleInsurance.statutory_conserves
+#print axioms CnLaw.Semantics.DoubleInsurance.two_insurer_awards
+#print axioms CnLaw.Semantics.DoubleInsurance.definition_boundaries
+#print axioms CnLaw.Semantics.DoubleInsurance.fractional_fen
+#print axioms CnLaw.Semantics.DoubleInsurance.zero_and_ceiling
+#print axioms CnLaw.Semantics.DoubleInsurance.conflicting_interests
+#print axioms CnLaw.Semantics.DoubleInsurance.missing_interest
+#print axioms CnLaw.Semantics.DoubleInsurance.policyholder_invariant
+#print axioms CnLaw.Semantics.DoubleInsurance.interest_settlement_routes
+#print axioms CnLaw.Semantics.DoubleInsurance.single_contract_excluded
+#print axioms CnLaw.Semantics.DoubleInsurance.missing_policy_count
+#print axioms CnLaw.Semantics.DoubleInsurance.coinsurance_contract_routes
+#print axioms CnLaw.Semantics.DoubleInsurance.contract_count_ledger_boundaries
+
 #print axioms CnLaw.Semantics.MortgagePriority.earlier_registration_first
 #print axioms CnLaw.Semantics.MortgagePriority.later_registration_second
 #print axioms CnLaw.Semantics.MortgagePriority.registered_before_unregistered
@@ -1236,3 +1284,26 @@ import CnLaw
 #print axioms CnLaw.Semantics.UnpaidWagesSentencing.surrender_alone_leaves_exemption_open
 #print axioms CnLaw.Semantics.UnpaidWagesSentencing.serious_unconfirmed_cure_stays_open
 #print axioms CnLaw.Semantics.UnpaidWagesSentencing.distinct_routes_can_coexist
+
+-- VAT general-method credit: legacy return and first new-form rollover.
+#print axioms CnLaw.Semantics.VatCreditTransition.used_le_both
+#print axioms CnLaw.Semantics.VatCreditTransition.split_conserves
+#print axioms CnLaw.Semantics.VatCreditTransition.split_branches
+#print axioms CnLaw.Semantics.VatCreditTransition.computeLegacy_none_iff
+#print axioms CnLaw.Semantics.VatCreditTransition.newOpening_some_iff
+#print axioms CnLaw.Semantics.VatCreditTransition.migrate_preserves_ending
+#print axioms CnLaw.Semantics.VatCreditTransition.migrate_refuses_nonlegacy
+#print axioms CnLaw.Semantics.VatCreditTransition.migrate_refuses_later_filing
+#print axioms CnLaw.Semantics.VatCreditTransition.acceptance_three_cases
+#print axioms CnLaw.Semantics.VatCreditTransition.acceptance_additional_credit_boundary
+#print axioms CnLaw.Semantics.VatCreditTransition.acceptance_bridge
+
+-- Mental-distress awards: applicable edition and the ordinary benchmark.
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.accepted_pending_uses_new_rule
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.unconfirmed_posture_leaves_modern_version_open
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.concluded_case_is_not_a_pending_transition
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.insufficiency_ground_requires_both_findings
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.exactly_half_within_ordinary_band
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.either_exception_suffices
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.above_half_with_missing_evidence_stays_open
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.monetary_relief_unknown
