@@ -761,6 +761,10 @@ Article 67(1) requires a finding of voluntary surrender and a comparatively mino
 
 [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annexes 1 and 2: general-item cell 2D01 column 7 maps to main-return row 0B09. The validated 0B07, deduction magnitudes and computed available credit must be nonnegative; opening balances are signed. Eligibility is not determined. [模型边界 / Scope](../vat-additional-credit.md)
 
+## VAT mixed-use equipment: acquisition and subsequent adjustment boundary
+
+Under the [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html) art. 25 and [2026 Announcement No. 15, attachment](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247500/content.html) arts. 1–4, 6, 9(1), 10 and 11, scope is a complete single item of equipment directly purchased by a general taxpayer, with both purchase and required recognition as an asset under accounting rules from 2026 onward. Require confirmed general-method use and at least one barred use, original accounting value at acquisition and verified corresponding creditable VAT; the asset value is not the invoice total or net carrying amount. Leases, component splitting, use changes, late vouchers, capital improvements and adjustment calculations are outside the model, not determinations of nondeductibility. [Lean](../../CnLaw/Semantics/VatMixedUseEquipment.lean)
+
 ## Current VAT due for the general-items column
 
 Checks the general-items current-period rows 0B07, 0B09, 0B11, 0B20 and 0C01 through 0C02, restricted to confirmed nonnegative figures with row 0B10 equal to zero. Rejects credits exceeding the applicable amount, without deciding eligibility or refunds. [Lean](../../CnLaw/Semantics/VatCurrentSettlement.lean) · [模型边界 / Scope](../vat-current-settlement.md)

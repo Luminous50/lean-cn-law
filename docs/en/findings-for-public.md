@@ -729,6 +729,10 @@ Two people are injured in one collision. One sues. The other receives notice, ha
 
 With 8 fen of available credit and 6 fen of tax before credit, the model applies 6 fen and retains 2. A negative adjustment amount such as −12 fen is routed outside the verified slice, not turned into extra credit. [Lean](../../CnLaw/Semantics/VatAdditionalCredit.lean) · [模型边界 / Scope](../vat-additional-credit.md)
 
+## VAT mixed-use equipment: acquisition and subsequent adjustment boundary
+
+If qualifying single items of mixed-use equipment have original values of RMB 5 million and one fen more respectively and each has RMB 650,000 of verified corresponding input VAT at purchase, both can initially deduct the full amount. Only the latter enters the annual-adjustment regime while in mixed use within the applicable term; the model does not calculate adjustment amounts. [Lean](../../CnLaw/Semantics/VatMixedUseEquipment.lean)
+
 ## Current VAT due for the general-items column
 
 RMB 10 before adjustments, RMB 1 of additional credit, RMB 2 of reduction and RMB 3 of prepayment credit give RMB 7 in row 0B20 and RMB 4 in 0C02. A reported prepayment credit beyond the cap is outside this model, not silently truncated. [Lean](../../CnLaw/Semantics/VatCurrentSettlement.lean) · [模型边界 / Scope](../vat-current-settlement.md)

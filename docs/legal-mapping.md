@@ -761,6 +761,10 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 [国家税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件1、2：一般项目 2D01 第7列进入主表 0B09。已确认的 0B07、扣减项及计算后可抵减额须非负；起始余额可有符号。不判定主体资格。 [模型边界 / Scope](vat-additional-credit.md)
 
+## 增值税混合用途设备购进与后续调整边界
+
+依据[增值税法实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第 25 条及[财政部、税务总局 2026 年第 15 号公告附件](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247500/content.html)第 1–4、6、9（一）、10、11 条，限一般纳税人 2026 年起直接购入且按会计制度应从 2026 年起作为资产核算的完整单项设备。须确认同时用于一般计税与至少一项不得抵扣用途、取得时原值和合格凭证对应的可抵扣进项，原值不是发票总价或账面净值。不处理租赁、资产拆分、用途变更、迟到凭证、资本化改造或调整计算；超范围不等于不准抵扣。 [Lean](../CnLaw/Semantics/VatMixedUseEquipment.lean)
+
 ## 增值税正式新表一般项目的应补税额
 
 核验主表一般项目本期数 0B07、0B09、0B11、0B20、0C01 至 0C02，仅适用于 0B10 整栏为零且金额已核定的非负切片。拒绝超过可用税额的抵减行，不判资格或退税。 [Lean](../CnLaw/Semantics/VatCurrentSettlement.lean) · [模型边界 / Scope](vat-current-settlement.md)

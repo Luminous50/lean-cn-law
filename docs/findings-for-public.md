@@ -733,6 +733,10 @@
 
 可抵减额 8 分、抵减前应纳税额 6 分，实际抵减 6 分、结余 2 分。调减额若录入为 −12 分，不会反向增加可抵减额；输入转人工核实。 [Lean](../CnLaw/Semantics/VatAdditionalCredit.lean) · [模型边界 / Scope](vat-additional-credit.md)
 
+## 增值税混合用途设备购进与后续调整边界
+
+单项混合用途设备原值恰为 500 万元或高 1 分，若两例购进时经核定的对应进项税额都为 65 万元，两例均可先全额抵扣。只有高 1 分的案例进入适用期限内、混合用途期间的逐年调整制度；本模型不计算调整额。 [Lean](../CnLaw/Semantics/VatMixedUseEquipment.lean)
+
 ## 增值税正式新表一般项目的应补税额
 
 抵减前税额 10 元，实际加计抵减 1 元、减征 2 元、本期实际抵减预缴 3 元：应纳税额合计 7 元，应补 4 元。预缴抵减超出上限时返回无结果，不取零。 [Lean](../CnLaw/Semantics/VatCurrentSettlement.lean) · [模型边界 / Scope](vat-current-settlement.md)

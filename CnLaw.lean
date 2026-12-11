@@ -128,6 +128,7 @@ import CnLaw.Semantics.UnpaidWagesSentencing
 import CnLaw.Semantics.VatAdditionalCredit
 
 import CnLaw.Semantics.VatCurrentSettlement
+import CnLaw.Semantics.VatMixedUseEquipment
 import CnLaw.Semantics.VatCreditTransition
 
 import CnLaw.Semantics.StateCompensationDiscretion

@@ -1506,6 +1506,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.VatAdditionalCredit.verified_cases
 
 #print axioms CnLaw.Semantics.VatCurrentSettlement.accepted_iff
+
+#print axioms CnLaw.Semantics.VatMixedUseEquipment.reject_scope
+#print axioms CnLaw.Semantics.VatMixedUseEquipment.reject_unknown_value
+#print axioms CnLaw.Semantics.VatMixedUseEquipment.reject_missing_credit
+#print axioms CnLaw.Semantics.VatMixedUseEquipment.reject_zero_book
+#print axioms CnLaw.Semantics.VatMixedUseEquipment.small
+#print axioms CnLaw.Semantics.VatMixedUseEquipment.large
 #print axioms CnLaw.Semantics.VatCurrentSettlement.rejected_iff
 #print axioms CnLaw.Semantics.VatCurrentSettlement.zero_offsets
 #print axioms CnLaw.Semantics.VatCurrentSettlement.full_additional
