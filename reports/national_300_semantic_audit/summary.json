@@ -1,0 +1,49 @@
+{
+  "as_of": "2026-12-12",
+  "pinned_mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+  "live_statutes_scanned": 300,
+  "coherent_units_scanned": 854,
+  "tracks": [
+    "deepseek-reasoner",
+    "step-5 (t=0.7)"
+  ],
+  "adversarial_skeptics": [
+    "deepseek-reasoner",
+    "step-5"
+  ],
+  "stage2_merge_stats": {
+    "raw_emitted": 1398,
+    "verified_verbatim": 1384,
+    "dropped_quote_mismatch": 14,
+    "unit_errors": 4,
+    "unique_verified_candidates": 1192,
+    "dual_model_consensus_count": 174
+  },
+  "stage3_verdict_counts": {
+    "PLAUSIBLE_NEEDS_EXPERT": 260,
+    "CONFIRMED_HIGH": 146,
+    "DISPROVED_FALSE_POSITIVE": 701,
+    "CONSTRUCTIVE_LEAVE": 85
+  },
+  "survived_for_expert_review": 406,
+  "confirmed_high_priority": 146,
+  "survived_by_department": {
+    "刑法": 12,
+    "宪法相关法": 46,
+    "民法商法": 76,
+    "生态环境法": 48,
+    "社会法": 30,
+    "经济法": 72,
+    "行政法": 95,
+    "诉讼与非诉讼程序法": 26,
+    "宪法": 1
+  },
+  "survived_by_category": {
+    "arithmetic_cliff_or_inversion": 61,
+    "threshold_gap_or_overlap": 19,
+    "obligation_or_remedy_gap": 150,
+    "logical_contradiction_or_deadlock": 69,
+    "substantive_stale_or_broken_link": 26,
+    "procedure_or_limitation_clash": 81
+  }
+}

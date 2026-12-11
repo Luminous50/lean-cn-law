@@ -196,6 +196,7 @@ import CnLaw.Semantics.MedicalLeave
 import CnLaw.Semantics.MixedJointGuarantee
 import CnLaw.Semantics.MortgagePriority
 import CnLaw.Semantics.MultipleTortfeasors
+import CnLaw.Semantics.NationalSweepDiscoveries
 import CnLaw.Semantics.NonFullTimeWork
 import CnLaw.Semantics.NonWorkDeathSurvivorBenefits
 import CnLaw.Semantics.NoncompeteCompensation
