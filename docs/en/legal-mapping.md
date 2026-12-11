@@ -533,3 +533,14 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 Identify the facts, date, jurisdiction and any findings reserved for the competent authority. `Candidate.eligibleAt` checks the interpretation's review status, the source's effective dates and its applicability to the case. `ConclusionAt` requires at least one eligible interpretation and checks that **every** eligible interpretation yields the stated conclusion. A local rule or exception enters the comparison for the cases it covers.
 
 The first real regression comes from Company Law issues #160 and #169. The model selects the registration specification by the date the registration authority processes the change. That date can differ from the date of the shareholders’ resolution. For registrations processed before May 1, 2026, this candidate set leaves the conclusion open. From that date, the same candidates reproduce the voting result after excluding forfeited equity, using the verified articles of association when they provide otherwise. The proof addresses the voting condition under those sources and facts. [Company Law proof](../../CnLaw/Semantics/CompanyLaw.lean) · [Generic comparison](../../CnLaw/Kernel/Interpretation.lean) [SAMR notice, section II(1)](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/djzcj/art/2026/art_3321d681741f48cfa3a8e6ef4b15cccd.html) · [Annex 2, p. 9](https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/b16a7109d54e4cf6aff0a2b893ef6fc7.pdf#page=9)
+
+### Annual domestic corporate income tax reconciliation
+
+The model uses the A100000 lines and schedules in [STA Announcement No. 1 of 2025](https://12366.chinatax.gov.cn/bzds/common/common01.html). See the [annual reconciliation acceptance notes](../domestic-annual-tax-acceptance.md) for the policy basis, form version, and scope. The declarations below are in `CnLaw.Semantics.DomesticAnnualTaxPipeline`.
+
+| Filing location | Model coverage | Lean declaration |
+| --- | --- | --- |
+| A105000 and related schedules → A100000 lines 20, 21, and 24 | Reconciles upward and downward adjustments to adjusted income; keeps deemed-sale receipts and costs separate | `tax_base_reconciles`, `deemed_sales_rows_separate` |
+| A100000 lines 24 and 25 | Caps full project-income exemption at positive adjusted income; zero relief does not reject ordinary losses | `full_exemption_limit_iff`, `ordinary_losses_not_rejected` |
+| A106000 → A100000 line 26 and carryforward | Links opening balances, current-year offsets, and next-year balances, with an end-to-end loss example | `balances_and_next_year`, `acceptance_loss_from_one_year_to_next` |
+| A100000 annual settlement | Executable acceptance examples cover tax due, zero balance, and refund; unmodeled matters are not inferred | `acceptance_pay_zero_refund` |
