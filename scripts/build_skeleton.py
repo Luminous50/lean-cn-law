@@ -19,6 +19,7 @@ from typing import Any, Dict, List
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from citation_index import INDEX_PATH, render_citation_index  # noqa: E402
 from civil_sources import civil_article_counts, civil_modules  # noqa: E402
 from civil_structure import structural_references  # noqa: E402
 from corpus_checksums import inspect_corpus_paths  # noqa: E402
@@ -1206,6 +1207,7 @@ def main() -> int:
         )
 
     outputs: Dict[pathlib.Path, str] = {}
+    outputs[ROOT / INDEX_PATH] = render_citation_index(editions, all_statutes, all_refs, repealed_locations)
     from edition_history import render_history
 
     events = json.loads((ROOT / "corpus" / "edition_events.json").read_text(encoding="utf-8"))

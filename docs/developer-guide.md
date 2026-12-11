@@ -208,6 +208,24 @@ python scripts/verify.py
 
 ---
 
+#### 离线反查条款引用（M3.2）
+
+```sh
+python scripts/citation_index.py consumer_protection_law 55 --paragraph 1
+```
+
+这条命令反查《消费者权益保护法》第 55 条第 1 款，返回《消费者权益保护法实施条例》第 49 条第 1、2 款及其在语料中的起始行（第 167、169 行）。结果为 UTF-8 JSON，包含来源语料 ID、条号、款号、仓库相对文件路径、款起始行，以及解析器保留的引文片段和诊断。若命中发生在款下的项，行号仍指向该款起始处。[来源语料](../corpus/consumer_protection_impl.md#L167-L169)
+
+目标使用语料 ID。民法典各编仍用各自 ID，例如 `civil_code_general`，索引中的 `law_id` 为这些分编记录共同的 `civil_code`。《刑法》总则和《保险法》节录也保留各自的语料 ID，其法律 ID 分别为 `criminal_law` 和 `insurance_law`。增设条号使用 `基本号_后缀`，如 `criminal_law_general 37_1 --paragraph 1`。省略 `--paragraph` 时只匹配整条引用。无编号正文明示为 `unnumbered`，其 `paragraph` 表示正文分节序号。诊断中的 `missing` 表示无法定位的“前条”，款号 `0` 表示解析器保留的无效款号。
+
+已入库目标没有入边时，返回 `known: true` 和空的 `references`。`known` 只描述查询地址是否入库。若解析器记录了范围外或未解析的目标，即使该地址未入库也可反查。目标既未入库也无引用记录，或参数格式错误时，命令报错并返回退出码 2。
+
+`status` 保留解析状态（`resolved`、`external`、`unresolved`）。`source_historical` 和 `target_historical` 分别标明端点是否是登记的历史版本或登记废止的确切款。布尔值反映登记情况，目标无法确认时用 `null`。例如首款中的非法“前款”按解析器的诊断地址保留在第 1 款，但其 `target_historical` 为 `null`。整条查询不会继承某一款的废止标记。索引收录现行语料的已抽取引用，历史版本可按自己的语料 ID 查询已入库位置。新旧条号的承继、引用是否过时，仍须另行核对。
+
+运行 `python scripts/build_skeleton.py` 生成 `reports/citation_index.json`，加上 `--check` 可对照磁盘内容。索引按目标地址分桶，沿用解析器去重口径，同一端点的不同诊断分别保留。
+
+---
+
 ### 单独编译合同编和《公司法》
 
 第 463 至 988 条分为五个 Lean 文件，每片最多 120 条。运行 `lake build CnLaw.Generated.CivilCodeContracts.Part001` 可仅编译第一片及其依赖。运行 `lake build CnLaw.Generated.CivilCodeContracts` 可编译全部五片和原有汇总模块。既有调用仍可导入该汇总模块，通过同一命名空间访问 `sec_463`、`sec_988` 和 `sections`。
