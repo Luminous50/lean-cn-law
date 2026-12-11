@@ -727,6 +727,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## When must previously deducted input tax be transferred out?
+
+Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
+
 ### A two-period VAT general method check
 
 Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input credit and additional credit remain separate; the synthetic second period yields 40 fen payable. The check does not validate eligibility, rounding or filing.
@@ -768,6 +772,10 @@ In a separate example, two insurers cover the same property, interest and event.
 
 - **Dated provision lookup.** The 2007 Labor Contract Law text and its 2012 amendment verify the edition switch on July 1, 2013. [Example and proofs](https://github.com/lean-cn-law/lean-cn-law/pull/54)
 - **Cross-provision conflicts and false positives.** A protective extension of an employment contract tests how a general rule interacts with its exception. A succession example reproduces a false positive caused by a missing assumption and verifies that the corrected model rules it out. [Reproducible examples](rule-pairs.md)
+
+## Who initiated an insolvency set-off matters
+
+When a court dismisses the administrator’s action challenging a creditor-initiated set-off, it takes effect from receipt of the creditor’s notice. An administrator-initiated set-off requires a benefit to the debtor’s estate and has its own procedure. [Legal source](../../corpus/bankruptcy_interp2.md) · [#228](https://github.com/lean-cn-law/lean-cn-law/issues/228)
 
 ## Stage III (v0.3) rule checks
 
@@ -837,6 +845,10 @@ Two people are injured in one collision. One sues. The other receives notice, ha
 
 With 8 fen of available credit and 6 fen of tax before credit, the model applies 6 fen and retains 2. A negative adjustment amount such as −12 fen is routed outside the verified slice, not turned into extra credit. [Lean](../../CnLaw/Semantics/VatAdditionalCredit.lean) · [模型边界 / Scope](../vat-additional-credit.md)
 
+## VAT mixed-use equipment: acquisition and subsequent adjustment boundary
+
+If qualifying single items of mixed-use equipment have original values of RMB 5 million and one fen more respectively and each has RMB 650,000 of verified corresponding input VAT at purchase, both can initially deduct the full amount. Only the latter enters the annual-adjustment regime while in mixed use within the applicable term; the model does not calculate adjustment amounts. [Lean](../../CnLaw/Semantics/VatMixedUseEquipment.lean)
+
 ## Current VAT due for the general-items column
 
 RMB 10 before adjustments, RMB 1 of additional credit, RMB 2 of reduction and RMB 3 of prepayment credit give RMB 7 in row 0B20 and RMB 4 in 0C02. A reported prepayment credit beyond the cap is outside this model, not silently truncated. [Lean](../../CnLaw/Semantics/VatCurrentSettlement.lean) · [模型边界 / Scope](../vat-current-settlement.md)
@@ -890,3 +902,49 @@ In the hypothetical 75-day delay, the same 27 March declaration has opposite out
 ## Labor Dispatch 10% Cap
 
 This verifies the existing rule. With 90 direct hires and 10 dispatched workers, the ratio is exactly 10%. Adding one dispatched worker raises it to 11/101, above the cap. Nominally outsourced staff found to be dispatched count in both numerator and denominator. Genuine outsourcing is excluded, and statutory ratio exemptions are treated separately. [Provisions, proofs and scope](legal-mapping.md#labor-dispatch-10-cap-and-article-25-exemptions)
+
+## Construction Interpretation (II), Article 10: recalculating the price in Typical Case 3
+
+Fa Shi [2026] No. 12 gives the court discretion to use proportional pricing after a fixed-total-price contract is terminated, where the completed work meets the quality requirements and the parties have no applicable pricing terms and have been unable to agree. The Supreme People's Court's summary of Typical Case 3 reports a fixed contract total of RMB 89 million and an adopted ratio of 83.5%, giving a completed-work price of RMB 74.315 million. The appraisal values were published as approximations, so the replay uses the adopted ratio. The public summary gives no first-instance acceptance date or specific amounts for outstanding principal, prior payments or interest. A separate synthetic example checks the effective-date cutoff. [Official Interpretation](https://www.court.gov.cn/fabu/xiangqing/504221.html) · [SPC Typical Case 3](https://www.court.gov.cn/zixun/xiangqing/504211.html) · [Replay script](../../scripts/judgments/construction_termination_price.lean)
+
+- **Corpus–Lean consistency gate for the tax-rate tables (engineering check, not counted as a defect).** Responding to Issue #27 item 1, the official gazette publishes the two rate tables appended to the *Individual Income Tax Law* as images, and the plain-text mirror previously retained only the titles and notes; the table bodies are now present in [`corpus/income_tax_law.md`](../../corpus/income_tax_law.md) (Rate Table I, comprehensive income, 7 brackets: RMB 36,000 / 144,000 / 300,000 / 420,000 / 660,000 / 960,000 at rates 3 / 10 / 20 / 25 / 30 / 35 / 45%; Rate Table II, business income, 5 brackets: RMB 30,000 / 90,000 / 300,000 / 500,000 at rates 5 / 10 / 20 / 30 / 35%). This increment adds a consistency gate in `scripts/verify.py` that parses boundaries and rates independently from the corpus tables and from `comprehensiveTaxQuickFen` in [`IncomeTax.lean`](../../CnLaw/Semantics/IncomeTax.lean), compares them item by item (yuan converted to fen), and fails closed on any drift. Five unit tests cover three drift scenarios (edited corpus boundary, edited Lean rate, deleted table body). It complements the upstream `tax_schedules.py` (which generates Lean code to check Table I) by covering both tables in Python. The statutory tables carry only three columns (bracket, taxable-income range, rate); quick-deduction figures belong to enforcement rules, not the statute. The constants behind existing tax findings are unchanged, so no conclusion is affected. [Gate script](../../scripts/income_tax_tables.py)
+
+### Topic 10: Civil Code Articles 1176, 1198 and 1217 — Self-Risk, Safety Obligations and Good-Samaritan Rides (Positive Verification, Not Listed as a Defect)
+
+This topic provides a positive Lean 4 verification of three liability boundaries in the Civil Code's tort liability book. It adds no `SEMANTIC_FAULTS`, asserts no legislative defect and proposes no amendment. The model only determines the liability label after the factual and legal premises (risk, premises, commercial operation, free ride, fault and causation) have been established externally; the concrete extent of “corresponding supplementary liability” and “mitigation” remains a case-specific assessment.
+
+- **Article 1176 (assumption of risk)**: This article applies only where voluntary participation, a cultural or sporting activity involving a certain risk, and injury caused by another participant are all established. Where the other participant has neither intent nor gross negligence with respect to the injury, that participant is exempt; where intent or gross negligence exists with respect to the injury, ordinary tort rules apply. The organizer's liability is not automatically excluded by the exemption between participants and remains governed by Articles 1198–1201.
+- **Article 1198 (safety obligations)**: Where no third party caused the harm, an operator, manager or mass-activity organizer who breaches the safety duty and causes harm bears direct liability. Where a third party caused the harm and the safety duty was breached, the operator, manager or organizer bears corresponding supplementary liability and may seek recourse against the third party after bearing that liability. Performing the duty bars liability under this article.
+- **Article 1217 (good-Samaritan ride)**: Where a non-commercial vehicle, a traffic accident, a free ride and liability on the vehicle side are all established, liability shall be reduced absent intent or gross negligence, and is not reduced where intent or gross negligence exists. The article provides only for reduction, not exemption; the model proves that no input produces “no liability”.
+
+Examples: a voluntary participant injured by another participant without intent or gross negligence is exempt as against that participant; gross negligence by the other participant blocks the self-risk exemption. A third party causing harm while the operator breaches the safety duty produces supplementary liability. A non-commercial, free ride with vehicle-side liability and no intent or gross negligence is mitigated; gross negligence by the vehicle user blocks mitigation.
+
+The model and its 17 public theorems are in [`TortLiabilityBoundaries.lean`](../../CnLaw/Semantics/TortLiabilityBoundaries.lean), all registered in `CnLaw/AxiomAudit.lean`. The text is the Civil Code as adopted on 28 May 2020 and effective 1 January 2021; see the [tort liability corpus](../../corpus/civil_code_tort.md).
+
+---
+
+## When the refund is due after notice on day seven
+
+Counting from the day after delivery, notice on day seven can be timely. After receiving accurate return information the consumer must promptly dispatch the goods. Receipt of the intact return starts the seller’s separate seven-day refund clock. The single-item cash example uses the amount actually paid. [Legal source](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html) · [Interim Measures, Articles 10–13](https://sjfg.samr.gov.cn/law/file/pdf/3235243/1663578568290.pdf) · [#229](https://github.com/lean-cn-law/lean-cn-law/issues/229)
+
+- **Annual corporate income tax reconciliation boundary.** The bounded model connects adjustments, loss offsets, tax relief, and prepayment credits. For example, the modeled full project-income exemption on line 25 requires sufficient positive income on line 24 and cannot create or increase a loss. See the [policy version, scope, and acceptance examples](../domestic-annual-tax-acceptance.md). This is a formalization of filing rules, not a finding of legislative defect or an individual tax determination.
+
+### How does a VAT-inclusive price split into sales and output VAT?
+
+For an independently confirmed ordinary domestic 6% rate, RMB 106 inclusive splits exactly into RMB 100 in sales and RMB 6 in output VAT. Conversely, RMB 100 exclusive gives RMB 106 inclusive. An unknown price basis or a result that is not exact in fen returns no result, rather than rounding. [Lean](../../CnLaw/Semantics/VatGrossNet.lean)
+
+### The statutory 3% simplified-method benchmark is not the amount payable
+
+For a confirmed tax-exclusive base of RMB 100, the statutory 3% benchmark is RMB 3. The model preserves exact fractions of a fen and does not round to a whole fen. Simplified-method eligibility, exemption and preferential rates require separate determinations. [Lean](../../CnLaw/Semantics/VatSimplifiedBaseline.lean)
+
+### Which day triggers VAT when a domestic goods invoice crosses a calendar year?
+
+For one confirmed full-price ordinary domestic goods transaction, with a qualifying invoice first issued on 31 December 2026, contractual payment due on 1 January 2027, and no earlier qualifying full receipt, the model returns 31 December 2026. Unknown evidence, receipts before the transaction, and special prepayment or instalment cases are not decided here. It returns the obligation date, not a filing period or deadline. [Lean](../../CnLaw/Semantics/VatGoodsTaxPoint.lean)
+
+### What if monthly small-scale sales exactly reach the VAT threshold?
+
+For confirmed monthly 2026–27 ordinary domestic goods sales with eligibility confirmed and no waiver, tax-exclusive monthly sales of RMB 99,999.99 are below the exemption threshold. At RMB 100,000 the 1% rate applies to the full qualifying base, yielding RMB 1,000. Unresolved evidence gives no decision; fractional fen are not rounded. [Lean](../../CnLaw/Semantics/VatMonthlySmallPolicy.lean)
+
+### VAT monthly and quarterly period and filing baseline
+
+For verified domestic quarterly filing, a liability date of 31 March 2026 is in Q1. Its unadjusted baseline is 15 April, while the [official 2026 schedule](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/swzsgl/202512/t478680.html) gives 20 April. The model does not determine the actual deadline or lateness. [Lean](../../CnLaw/Semantics/VatFilingBaseline.lean)

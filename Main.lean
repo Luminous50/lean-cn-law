@@ -248,6 +248,8 @@ def main : IO Unit := do
   IO.println ""
   IO.println "[7] 民事司法解释：过渡与赔偿示例（限定场景）"
   IO.println s!"    - 2026-06-29 已受理的建工一审，建工（二）过渡条款匹配：{constructionIIArt23 20260629}；道交（二）尚未终审的案件匹配：{trafficIIArt12 none}"
+  if let some amount := CnLaw.Semantics.ConstructionTerminationPrice.priceByRatio 8_900_000_000 835 1000 then
+    IO.println s!"    - 建工（二）第10条典型案例三：固定总价 × 已采比例 = {amount.numerator}/{amount.denominator} 分（已完工工程价款）"
   IO.println s!"    - 建工价款优先范围 80 元、抵押 60 元，同一财产可分配 100 元（两项权利均已认定）：{repr (constructionMortgagePayments 10000 8000 6000)} 分"
   let machine : FloatingMortgageCase := ⟨1, .purchase, true⟩
   let seller : PriceClaim := ⟨1, .sellerMortgage, true, some ⟨10, some 102⟩⟩
@@ -321,6 +323,7 @@ def main : IO Unit := do
   if let some delivery := deposited then
     IO.println s!"    - 第571条：欠100件，合法提存后视为交付 {delivery.delivered} 件，剩余 {delivery.outstanding} 件"
   IO.println ""
+  IO.println s!"破产抵销：债权人通知于第 100 日到达，法院第 150 日驳回无效请求，生效日为 {repr (CnLaw.Semantics.InsolvencySetoff.effectiveness 100 (some 190) (.dismissed 150))}。"
   IO.println "[12] 《民法典》第278条业主共同决定的数量门槛"
   let records := CnLaw.Semantics.OwnersBallots.renewalParcels
   for (label, rule) in [("东莞未回票不计参与", CnLaw.Semantics.OwnersBallots.LocalRule.dongguan),
@@ -372,6 +375,7 @@ def main : IO Unit := do
     | throw (IO.userError "第71条35年跨档算例应当适用")
   IO.println s!"    - 原判20年已服1年另判15年(35年跨档边界) | 漏罪(第70条)总刑期 [{o70Inv.totalActualRange.lowerMonths}, {o70Inv.totalActualRange.upperMonths}] 月 vs 新罪(第71条)总刑期 [{o71Inv.totalActualRange.lowerMonths}, {o71Inv.totalActualRange.upperMonths}] 月（按本口径，新罪累计总服刑上限低48个月）"
   IO.println ""
+  IO.println s!"网购退货：第 100 日签收，未顺延时第 107 日与第 108 日通知的结果分别为 {repr (CnLaw.Semantics.OnlineReturns.noticeTiming 100 107 107)}、{repr (CnLaw.Semantics.OnlineReturns.noticeTiming 100 108 107)}。"
   IO.println "[15] 《民法典》第414条第1款：两笔抵押权清偿顺位与精确分配"
   let some earlierRegistered := distribute true 500_000 ⟨600_000, .registered 20⟩ ⟨400_000, .registered 10⟩
     | throw (IO.userError "第414条不同登记时间算例应当确定顺位")
@@ -538,4 +542,10 @@ def main : IO Unit := do
   IO.println "《民法典》第1213/1217条机动车交通事故三层赔偿顺位与好意同乘"
   IO.println s!"    - 第1213条80万损害(交强20万+商业50万) vs 45万无商业险: {repr (CnLaw.Semantics.TrafficCompensationOrder.allocateThreeTierCompensation true 800000 200000 (some 500000))} / {repr (CnLaw.Semantics.TrafficCompensationOrder.allocateThreeTierCompensation true 450000 200000 none)}"
   IO.println s!"    - 第1217条好意同乘减责(一般过失 vs 故意/重大过失 vs 营运): {CnLaw.Semantics.TrafficCompensationOrder.shouldReduceGratuitousRideLiability ⟨true, true, true, false⟩} / {CnLaw.Semantics.TrafficCompensationOrder.shouldReduceGratuitousRideLiability ⟨true, true, true, true⟩} / {CnLaw.Semantics.TrafficCompensationOrder.shouldReduceGratuitousRideLiability ⟨false, true, true, false⟩}"
+  IO.println "《民法典》第1176/1198/1217条：自甘风险、安全保障义务与好意同乘"
+  IO.println s!"    - 自愿参加风险文体活动、因其他参加者受损且无故意/重大过失: {repr (CnLaw.Semantics.TortLiabilityBoundaries.selfRiskParticipantOutcome true true true false false)}"
+  IO.println s!"    - 同上但其他参加者有重大过失: {repr (CnLaw.Semantics.TortLiabilityBoundaries.selfRiskParticipantOutcome true true true false true)}"
+  IO.println s!"    - 第三人造成损害且经营者未尽安全保障义务: {repr (CnLaw.Semantics.TortLiabilityBoundaries.safetyObligationOutcome true true true true true)}"
+  IO.println s!"    - 非营运、无偿搭乘、机动车一方责任且无故意/重大过失: {repr (CnLaw.Semantics.TortLiabilityBoundaries.goodSamaritanRideOutcome true true true true false false)}"
+  IO.println s!"    - 同上但机动车使用人有重大过失: {repr (CnLaw.Semantics.TortLiabilityBoundaries.goodSamaritanRideOutcome true true true true false true)}"
   IO.println "======================================================================"

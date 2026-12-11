@@ -528,6 +528,10 @@
 
 <!-- phase:v0.3 -->
 
+## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
+
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`
+
 ### 增值税正式新表一般计税主线
 
 实现：`CnLaw.Semantics.VatGeneralMainline`。依据[国家税务总局公告 2026 年第 24 号及附件 1、2](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)，限已核定的一般项目、一般计税、0B10 整栏为零的切片；附列资料（一）仅校验完整的 6%、9%、13% 普通内销无差额扣除、整分行。
@@ -608,6 +612,12 @@
 
 三种算法均以精确分数计算，证明一名配偶与至少两名子女的适用场景下总额守恒。只有两名子女时，三地算例均回到 5,200、3,900、3,900 元。用 `ConclusionAt` 比较时，地区未知则保留待查。该结果用于复核经办口径的差异。地方规则的授权范围及分数尾差的实际处理仍是法学复核事项。[广东第 152 条及第 210 条](https://www.shantou.gov.cn/stsshbxjj/zwgk/sbzc/gfxwj/content/post_2455534.html) · [山西第五部分第（三）项](https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/202301/t20230131_7894880.shtml) · [陕西第 80 条](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=34) · [印发日期](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=18) · [施行条款（第 165 条）](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=46) · [Lean 证明](../CnLaw/Semantics/SurvivorPension.lean)
 
+## 债权转让后的抵销依据
+
+《民法典》第 549 条第（一）项同时检查两项事实。债务人接到转让通知时已对让与人享有债权，且该债权先于或同时于转让债权到期，才具备该项依据。第（二）项以两笔债权产生于同一合同为独立依据。模型输入已经核定的有效转让、通知送达及两笔债权的存在，两笔债权的到期时点采用同一时间轴。一般抵销要件及行使抵销通知的效力另按第 568 条和合同编通则解释第 55 条等规定核实。[《民法典》第 549、568 条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [合同编通则解释第 55 条](https://www.court.gov.cn/zixun/xiangqing/419382.html)
+
+在 `maturity_boundary_example` 中，债务人接到转让通知时已持有反向债权，转让债权在第 10 日到期。两笔债权产生于不同合同时，反向债权第 10 日同一时点到期便具备第（一）项依据，第 11 日到期则两项依据均不成立。保持第 11 日，核实两笔债权来自同一合同后即具备第（二）项依据。全称定理验证任一项成立即可支持、两项均被排除才作否定、其余情形留待核验。[Lean 模型](../CnLaw/Semantics/AssignedClaimSetoff.lean) · [认领 #386](https://github.com/lean-cn-law/lean-cn-law/issues/386)
+
 ## 夫妻共同债务的认定与排除
 
 模型核验第三人主张夫妻共同债务时《民法典》第 1064 条两款与《最高人民法院关于适用〈中华人民共和国民法典〉婚姻家庭编的解释（一）》（法释〔2020〕22 号）第 34 条两款的衔接。两份文本均自 2021 年 1 月 1 日施行。[《民法典》第 1064 条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [婚姻家庭编解释（一）第 34 条](https://www.court.gov.cn/fabu/xiangqing/282071.html)
@@ -636,6 +646,18 @@
 例如，第三人或代其付款的保险人直接向医院支付4,000元，凭证能核对到职工的同一笔1万元账单，第三款例外就覆盖4,000元，余下6,000元仍须按待遇条件核验。医院收款本身不能确定职工或近亲属已获民事赔偿。有赔偿判决且查明该账单尚未支付时，例外金额为零。实付或款项归属不明、归入该笔费用的金额超过账单时，须核对证据。其他损失的赔款不计入该笔医疗费。
 
 两件公开裁判说明第三款的适用边界。枣庄案判令经办机构在60日内审核并支付，公开报道未列出实付款如何分配到各笔账单。金川案的经办机构因已获民事赔偿而扣减伤残待遇，该扣减理由须另行审查。判例脚本分别核对这两项边界。[判例回放与来源](../scripts/judgments/third_party_work_injury.lean)
+
+## 固定期限劳动合同的试用期上限与超期赔偿
+
+模型复用 `maxProbationMonths` 核验《劳动合同法》2012 年修正本第 19 条第 1 款的试用期上限。依第 83 条，按实际履行的超期整月数乘以试用期满月工资计算赔偿，金额以整数分表示。适用场景为同一单位的全日制固定期限劳动合同，合同期限与首次试用期均已分别约定，期限和实际履行期间均已核定为整月。实际履行超过约定试用期或合同期限、合同期限或工资基数缺乏正值时，计算结果保留待核。[《劳动合同法》第 19、83 条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html-0)
+
+| 合同期限 | 约定试用期 | 已履行试用期 | 法定上限 | 第 83 条赔偿金 |
+| --- | ---: | ---: | ---: | ---: |
+| 11 个月 | 2 个月 | 2 个月 | 1 个月 | 8,000 元 |
+| 12 个月 | 2 个月 | 2 个月 | 2 个月 | 0 元 |
+| 11 个月 | 2 个月 | 1 个月 | 1 个月 | 0 元 |
+
+三个算例的试用期满月工资均已核定为 8,000 元。`art83_compensation_exact` 核验精确金额，`art83_zero_iff` 证明有效输入下，实际履行恰好达到或低于法定上限时金额为零。`art83_unperformed_agreement_irrelevant` 证明实际履行量相同、均未超出各自约定时，只改变约定的试用期时长不改变赔偿。期限、工资基数和实际履行事实由外部核定。[Lean 模型](../CnLaw/Semantics/ProbationOverrun.lean) · [认领 #330](https://github.com/lean-cn-law/lean-cn-law/issues/330)
 
 ## 企业职工同年度换单位的年休假折算
 
@@ -786,6 +808,10 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 ## 增值税正式新表加计抵减明细衔接
 
 [国家税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件1、2：一般项目 2D01 第7列进入主表 0B09。已确认的 0B07、扣减项及计算后可抵减额须非负；起始余额可有符号。不判定主体资格。 [模型边界 / Scope](vat-additional-credit.md)
+
+## 增值税混合用途设备购进与后续调整边界
+
+依据[增值税法实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第 25 条及[财政部、税务总局 2026 年第 15 号公告附件](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247500/content.html)第 1–4、6、9（一）、10、11 条，限一般纳税人 2026 年起直接购入且按会计制度应从 2026 年起作为资产核算的完整单项设备。须确认同时用于一般计税与至少一项不得抵扣用途、取得时原值和合格凭证对应的可抵扣进项，原值不是发票总价或账面净值。不处理租赁、资产拆分、用途变更、迟到凭证、资本化改造或调整计算；超范围不等于不准抵扣。 [Lean](../CnLaw/Semantics/VatMixedUseEquipment.lean)
 
 ## 增值税正式新表一般项目的应补税额
 
@@ -1256,3 +1282,91 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 1217 条：非营运无偿搭乘减责充要条件、营运车辆排除与故意/重大过失除外 | `GratuitousRideInput`, `shouldReduceGratuitousRideLiability` | `art1217_gratuitous_ride_all_branches_concrete`, `art1217_operating_vehicle_no_reduction`, `art1217_intentional_or_gross_negligence_bars_reduction`, `art1217_reduction_iff` |
 
 **建模边界：**现行交强险责任限额未收录于 `corpus/`，作为显式参数输入；交强险三分项限额拆算、商业险免赔条款审查、好意同乘具体减责比例裁量及未投保交强险时投保义务人责任由外部处理。
+## 《民法典》第1176、1198、1217条：自甘风险、安全保障义务与好意同乘（`CnLaw/Semantics/TortLiabilityBoundaries.lean`，第三阶段 v0.3 增量）
+
+本专题对《民法典》第一千一百七十六条、第一千一百九十八条、第一千二百一十七条作正面核验，不新增 `SEMANTIC_FAULTS`，不主张立法缺陷，也不提出修法方案。模型使用布尔标签表示已经外部认定的事实；“相应补充责任”“减轻”的具体比例、过错与因果关系、活动是否属于“具有一定风险的文体活动”、场所性质、机动车是否营运、搭乘是否无偿等，均由外部法律适用与证据认定提供。
+
+### 1. 第1176条：自甘风险
+
+`selfRiskParticipantOutcome` 只在“自愿参加 + 具有一定风险的文体活动 + 因其他参加者行为受损”三项前提均成立时进入本条；其他情形返回 `otherLawApplies`。前提成立且其他参加者对损害的发生无故意、无重大过失时免责（`noLiability`）；对损害的发生有故意或重大过失时按一般侵权规则处理（`ordinaryLiability`）。
+
+| 规则 | Lean 入口 | 定理 |
+|---|---|---|
+| 免责完整条件 | `selfRiskParticipantOutcome` | `selfRisk_noLiability_iff` |
+| 故意/重大过失阻断免责 | 同上 | `selfRisk_exception_blocks_exemption` |
+| 组织者另依第1198—1201条 | `organizerRoute` | `organizerRoute_iff` |
+
+### 2. 第1198条：安全保障义务
+
+`safetyObligationOutcome` 区分：未覆盖主体/场所时交回其他规则（`otherLawApplies`）；第三人行为造成损害且未尽到安全保障义务时承担补充责任（`supplementaryLiability`）；无第三人行为且未尽到义务时承担直接责任（`ordinaryLiability`）；已尽义务时不承担本条责任（`noLiability`）。`recourseAgainstThirdParty` 仅在补充责任时允许向第三人追偿。
+
+| 规则 | Lean 入口 | 定理 |
+|---|---|---|
+| 直接责任条件 | `safetyObligationOutcome` | `safety_direct_iff` |
+| 补充责任条件 | 同上 | `safety_supplementary_iff` |
+| 已尽义务不承担本条责任 | 同上 | `safety_no_liability_iff` |
+| 第三人原因不产生直接责任 | 同上 | `third_party_never_direct` |
+| 补充责任后的追偿 | `recourseAgainstThirdParty` | `recourse_iff` |
+
+### 3. 第1217条：好意同乘
+
+`goodSamaritanRideOutcome` 要求非营运机动车、交通事故、无偿搭乘、属于机动车一方责任四项前提均成立；前提成立且无故意/重大过失时减轻责任（`reducedLiability`），有故意/重大过失时不减轻（`ordinaryLiability`），前提不成立时本条不适用（`otherLawApplies`）。该条只规定“减轻”，不规定免责，`ride_never_exempts` 证明本条任何输入都不会产生 `noLiability`。
+
+| 规则 | Lean 入口 | 定理 |
+|---|---|---|
+| 减责完整条件 | `goodSamaritanRideOutcome` | `ride_reduced_iff` |
+| 故意/重大过失阻断减责 | 同上 | `ride_exception_blocks_reduction` |
+| 本条不免责 | 同上 | `ride_never_exempts` |
+
+### 4. 跨条边界
+
+`fault_blocks_self_risk_and_ride_leniency` 证明：故意或重大过失同时阻断第1176条免责与第1217条减责。第1176条第2款的组织者责任、第1198条的场所/活动安全保障义务与第1217条的好意同乘是三条独立入口，不能互相替代；组织者是否承担责任仍须另依第1198—1201条判断。
+
+本专题不判断活动风险程度、故意/重大过失、因果关系、场所性质、营运/无偿属性及“相应”“减轻”的具体幅度；上述事实与裁量均由外部认定。原文以2020年5月28日通过、2021年1月1日起施行的《民法典》公布本为准，见[侵权责任编语料](../corpus/civil_code_tort.md)。
+## 企业破产中的债务抵销
+
+按 2006 年《企业破产法》第 40 条，核对受理前是否负有债务、受理后是否取得他人债权，以及明知后负债、取债的两种情形。法定原因和破产申请一年前的原因分别检验；日期按公历，恰在周年界线的法律判断留作已核实输入。解释（二）第 41 条限定管理人主动抵销，第 42 条区分约定期限和收到通知起三个月。2025 年 1 月 31 日收到通知，未顺延时三个月对应 4 月 30 日。管理人起诉后的实体结果由法院决定，驳回抵销无效请求时效力回到通知到达日。第 43 条列出的未届期和标的不同，与第 46 条股东欠缴、抽逃出资等异议有不同后果。受理前已实际清偿的撤销及第 45 条特定优先权需依各自规则另查。 明知指在负债或取债时已知债务人不能清偿到期债务或已有破产申请。对债权人主张核验通知效力。管理人主动抵销须使债务人财产受益；受益已证时进入独立程序，后续效力另行认定。 [企业破产法](../corpus/enterprise_bankruptcy_law.md) · [破产法解释（二）](../corpus/bankruptcy_interp2.md) · [模型](../CnLaw/Semantics/InsolvencySetoff.lean)
+## 网购无理由退货的商品、通知和退款
+
+对生活消费的网购商品，《消费者权益保护法》第 25 条、暂行办法第 6–11、13、17、18、20 条和网络消费解释（一）第 2、3 条分别核验退货范围和两个期限。法定除外的商品仍可有商家自愿退货承诺。依性质排除退货的第 7 条商品须在该次购买中显著确认。必要拆封且商品完好可退，价值贬损程度有争议时待查。签收次日为第一日，发出通知和寄件分别记时。以连续日序号计，第 100 日签收、第 107 日通知，第 111 日商家收到完好退件，未顺延时第 118 日退回实际支付的 88 元仍在期限内。普通退回运费由消费者承担，另有约定从其约定。示例限单件现金实付；组合优惠、积分及原包邮条件另查。 办法第 11 条要求商家及时提供真实、准确的退货信息；消费者获得该信息后应及时退回商品。程序分别核对通知、寄件、商家签收的先后，“及时”仍须结合事实判断。 [消费者权益保护法](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html) · [市场监管总局规章定本](https://sjfg.samr.gov.cn/law/file/pdf/3235243/1663578568290.pdf) · [网络消费解释（一）](../corpus/online_consumer_interp1.md) · [模型](../CnLaw/Semantics/OnlineReturns.lean)
+## 建工解释（二）第10、23条：固定总价合同解除后的比例结算
+
+| 条款 | 核验规则 | Lean 定义与定理 |
+|---|---|---|
+| 第23条第1、2款 | 自2026年6月30日起，对新受理的一审建设工程施工合同纠纷案件适用本解释。输入为已核实的一审受理日。 | `constructionIIArt23`、`art10_before_effective`、`art10_missing_first_instance` |
+| 第10条 | 固定总价合同已解除、已施工部分质量合格。当事人已有适用于该部分价款的约定（含补充协议），或者就该价款协商一致，分别标记。经查明既无约定、也不能协商一致的，由法院决定是否采用比例法。 | `art10`、`art10_substantive_barriers`、`art10_agreement_controls`、`art10_court_choice_required` |
+| 第10条比例计算 | 法院选用比例法后，录入已查明的合同固定总价和可比参考价。参照依据取合同订立时适用的工程所在地建设行政主管部门发布的计价标准、方法或工程建设领域相关规范。 | `art10_pricing_path`、`art10_pricing_evidence`、`art10_invalid_ratio_iff`、`priceByRatio_bounds`、`priceByRatio_boundary`、`priceByRatio_invalid_iff` |
+
+价款按「合同固定总价 × 已施工部分参考价 ÷ 全部工程参考价」计算为以分为单位的精确有理数，供后续结算使用。分母为零或已施工部分参考价超过全部参考价时，比例输入无效。参考总价固定时，已施工部分参考价增加、或合同固定总价增加，结果均不减。固定合同总价和已施工部分参考价时，参考总价增加，结果不增。质量、约定的效力和适用范围、计价口径及法院选择均由案件事实给出。 [条文原文](../corpus/construction_contract_interp2.md) · [Lean 模型](../CnLaw/Semantics/ConstructionTerminationPrice.lean)
+## 不当得利返还与利益已经不存在
+
+模型以《民法典》第 985 条的一般要件已经核定、三项例外均不适用为前提。依第 986 条，得利人不知道且不应当知道缺乏法律依据，且已取得的利益全部不存在时，免除返还义务。依第 987 条，得利人知道或应当知道时，受损失人可以请求返还利益并依法赔偿损失。模型分别输出返还和第 987 条赔偿的请求依据，利益是否确已不存在、返还方式及可赔损失由外部核定。[《民法典》第 985–987 条](https://www.court.gov.cn/zixun/xiangqing/233181.html)
+
+`exhausted_benefit_boundary` 固定利益全部不存在这一事实，仅改变知情认定，分别得出免除返还，以及具备第 987 条返还和损失赔偿的请求依据。`existing_benefit_pending_knowledge` 核验利益仍存且知情事实待查时，返还依据成立，损失赔偿路径仍待核验。全称定理覆盖这两项判断的已确认、已排除和待核状态。[Lean 模型](../CnLaw/Semantics/UnjustEnrichment.lean) · [认领 #387](https://github.com/lean-cn-law/lean-cn-law/issues/387)
+### 居民企业所得税年度汇算
+
+依据[国家税务总局公告2025年第1号](https://12366.chinatax.gov.cn/bzds/common/common01.html)采用的 A100000 行次与相关附表。具体政策依据、表式版本和适用限制见[年度汇算验收](domestic-annual-tax-acceptance.md)；下列形式化均位于 `CnLaw.Semantics.DomesticAnnualTaxPipeline`。
+
+| 申报位置 | 本模型核验内容 | Lean 声明 |
+| --- | --- | --- |
+| A105000 及相关附表 → A100000 第20、21、24行 | 核验调增、调减至调整后所得的衔接；视同销售收入与成本分别列示 | `tax_base_reconciles`、`deemed_sales_rows_separate` |
+| A100000 第24、25行 | 项目全免扣除受调整后正所得限制；正常亏损不因第25行为零而被拒绝 | `full_exemption_limit_iff`、`ordinary_losses_not_rejected` |
+| A106000 → A100000 第26行及年度结转 | 按模型适用窗口连接期初、本年扣减和下一年度，含端到端亏损算例 | `balances_and_next_year`、`acceptance_loss_from_one_year_to_next` |
+| A100000 年度结算 | 对补税、零额、退税分支提供可运行的验收例；未建模事项不据此推断 | `acceptance_pay_zero_refund` |
+
+A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减第25、26行后的非负余额；超限返回错误，不截为零，不建模投资资格或投资抵扣结转。[税务总局 2025 年第 1 号公告附件](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5237968/content.html)
+### 普通内销的价税拆分：增值税法第 7、16、17 条
+
+依据[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 7、16、17 条及[实施条例](https://szs.mof.gov.cn/zhengcefabu/202512/t20251230_3980881.htm)第 16 条。只核验境内普通交易、已确定的 6%、9%、13% 税率、人民币整数分及已确定的含税或不含税口径。含税收入与不含税销售额、销项税额守恒；整分拆分存在时唯一，不存在时不舍入。税率、合同口径和计税销售额组成的事实认定由外部核实；不处理差额扣除、外币、红字、混合税率或直接填主表。[Lean](../CnLaw/Semantics/VatGrossNet.lean)
+### 增值税法第 11 条、第 14 条第 2 款：简易计税法定基准
+
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)于 2026 年 1 月 1 日施行。模型对已经核定适用简易方法、非负人民币不含税销售额，复算 3% 的法定基准；精确单位为百分之一分，整分入口不舍入。不从第 9 条的小规模身份自动推出适用简易计税，也不计算第 23 条起征点、免税、[2026 年第 10 号公告](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html)的限期减按征收，或实际预缴及应缴金额。不处理含税换算、负数调整和申报表栏次。[Lean](../CnLaw/Semantics/VatSimplifiedBaseline.lean) · `wholeFen_iff`、`noWholeFen_iff`、`baseline_add`
+### 普通内销货物的纳税义务日期：增值税法第 28 条第 1 款第 1 项
+
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 28 条第 1 款第 1 项、[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第 39 条。仅处理已核实不适用特殊规则的一笔普通境内货物交易、全额口径。收款只接受交易过程中或完成后的合格全额实收；索款凭据日期取书面合同确定的付款日期，在核实无书面合同或合同未确定付款日期时取货物发出日。合格发票先于普通触发日时取开票日，同日为同一日期。证据不完整和未核实不存在的记录不作为缺省；排除交易前收款、分期、特殊预收、视同交易、进口、扣缴与更正。不计算申报期或期限。[Lean](../CnLaw/Semantics/VatGoodsTaxPoint.lean)
+### 小规模月度起征点与减按征收：增值税法第 23 条
+
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 23 条、[财政部和税务总局公告 2026 年第 10 号](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html)第一条和第三条第（三）项第 6 点、[税务总局公告 2026 年第 4 号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5247426/content.html)第一、四条。本模型要求 2026–2027 年同一个已核定为小规模且适用简易计税的纳税人的完整月份，只含符合减按条件的普通境内货物销售，无其他政策或调整，未全部或部分放弃这两项优惠。不含税月销售额不足 10 万元免税，达到则按符合条件的全额乘 1%。结果不自行舍入。季度、按次、不动产及土地使用权、预缴和其他情形不纳入；不替代资格或申报核定。[Lean](../CnLaw/Semantics/VatMonthlySmallPolicy.lean)
+## 增值税月季归期及申报基准
+
+依据[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 30 条第 1、2、4 款及第 38 条和[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第 43 条，仅接收 2026 年及以后已确定的境内纳税义务发生日、已由主管税务机关核定且适用的完整公历月或季。输出期间首尾及期满后第十五日的未顺延基准；不核定周期，不从发票等事实推断义务日，不处理海关、按次、十日或十五日周期、特殊过渡期间、节假日顺延及实际申报截止。 [Lean](../CnLaw/Semantics/VatFilingBaseline.lean)

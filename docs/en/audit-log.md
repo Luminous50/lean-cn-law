@@ -173,9 +173,17 @@ The main agent actually ran the complete `python scripts/verify.py`: SHA-256 che
 - **Formalization and engineering**. An independent Lean proof established that extracting the shared threshold preserves the original Article 116 function for all inputs. A separate exact rational comparison generated 1,369 pairs of meeting tallies. Both thresholds were met in 361 cases, 600 fell short and 408 had missing or inconsistent data. All six new theorems were registered in the repository-wide audit, which covered 473 public theorems at commit `40c0581`.
 - **Legislative drafting and bilingual site**. The review checked the 210/300 general vote, the 59/90 and 60/90 class votes and the misleading pooled result of 269/390 against the executable example and both language editions. Both Phase-1 research reports match the main branch byte for byte. All three independent reviews returned `VERDICT: CONVERGED`.
 
+### Stage III review · When the refund is due after notice on day seven
+
+Review checked four statutory exclusions, per-order confirmation, necessary inspection and both clocks. A replay with seller receipt preceding dispatch was rejected. `VERDICT: CONVERGED`. [#229](https://github.com/lean-cn-law/lean-cn-law/issues/229)
+
 ## Civil Code Article 1121(2) · correction following community review
 
 [Issue #19](https://github.com/YinkaiYu/lean-cn-law/issues/19) identified that the Phase 1 precedence predicate ignored the other person. [PR #25](https://github.com/YinkaiYu/lean-cn-law/pull/25) preserves the earlier theorem to reproduce the error and checks all four paired inputs in the revised model. If neither person has another heir, this textual reading produces no order. Other-heir scopes in a three-decedent family lead to different presumptions for the spouses; the example does not distribute their estates. Finding `a74b04053355` retains its ID and is under legal review. The next review concerns the interpretive basis for the unresolved branch. [Current report](findings-for-public.md) · [Finding registry](../../results/faults.json)
+
+### Stage III review · Who initiated an insolvency set-off matters
+
+Review distinguished the petition and acceptance dates, the objection period, administrator initiation and shareholder debts. The statutory three-month period uses calendar months. `VERDICT: CONVERGED`. [#228](https://github.com/lean-cn-law/lean-cn-law/issues/228)
 
 ## Enterprise bankruptcy · joint verification of two SPC interpretations
 

@@ -368,6 +368,9 @@ def main() -> int:
     from retirement_appendices import CORPUS_ID, lean_appendix_checks
 
     verify_corpus_checksums()
+    from income_tax_tables import verify_income_tax_tables
+
+    verify_income_tax_tables(ROOT)
     run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests"])
     run_cmd([sys.executable, "scripts/build_skeleton.py", "--check"])
     run_cmd([sys.executable, "scripts/sync_contributors.py", "--check"])
