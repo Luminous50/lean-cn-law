@@ -691,6 +691,16 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 - **Art. 527 Four Statutory Grounds & Conclusive-Evidence Gate**: Verifies all four statutory grounds validly suspend performance when backed by conclusive evidence and timely notice, whereas suspending without conclusive evidence or a statutory ground (`none`) universally triggers breach liability, and only the first-performing party qualifies ([`art527_four_grounds_all_valid_with_evidence`](../../CnLaw/Semantics/InsecurityDefense.lean), [`art527_no_evidence_suspension_is_breach`](../../CnLaw/Semantics/InsecurityDefense.lean)).
 - **Art. 528 Notice, Resumption & Grace-Expiry Termination**: Anchors suspension on day 100 with a 30-day grace period to verify awaiting-notice, security/restoration resumption, day-130 in-grace vs. day-131 deemed-repudiation/termination transition, and `none` grace never auto-terminating ([`art527_528_state_machine_concrete`](../../CnLaw/Semantics/InsecurityDefense.lean), [`art528_missing_grace_or_dates_never_auto_terminates`](../../CnLaw/Semantics/InsecurityDefense.lean)).
 
+
+---
+
+### Civil Code Contracts Book Verification: Sale Inspection Periods, Quality Warranty & Two-Year Notice Limit (Arts. 620–623)
+
+`CnLaw/Semantics/SaleInspectionPeriod.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries; scoped strictly to Civil Code Arts. 620–623 without citing the Sale Contract Interpretation).
+
+- **Art. 621 Two-Year Limit & Quality-Warranty Switch**: Anchors delivery on day 100 using a 730-day common-year approximation to verify days 829–830 (`.timelyNotice`) vs. day 831 (`.deemedConforming`), switching cleanly to a 3-year (1095-day) or 1-year (365-day) warranty instead of the two-year cap, while seller bad faith universally lifts all time limits ([`art621_two_year_and_warranty_switch_concrete`](../../CnLaw/Semantics/SaleInspectionPeriod.lean), [`art621_seller_bad_faith_always_unrestricted`](../../CnLaw/Semantics/SaleInspectionPeriod.lean)).
+- **Arts. 622–623 Short-Period Restriction, Statutory Floor & Receipt Presumption**: Verifies overly short agreed periods bind only apparent defects (latent defects fall back to Art. 621(2)), statutory floors override shorter terms, and signed delivery receipts presume apparent inspection unless rebutted by contrary evidence ([`art622_art623_short_period_and_receipt_concrete`](../../CnLaw/Semantics/SaleInspectionPeriod.lean), [`art623_contrary_evidence_rebuts_presumption`](../../CnLaw/Semantics/SaleInspectionPeriod.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.

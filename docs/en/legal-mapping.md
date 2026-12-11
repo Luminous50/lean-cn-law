@@ -1217,3 +1217,16 @@ Corpus source: `corpus/civil_code_contracts.md` (Arts. 527–528). Positive rule
 | Art. 528: timely notice, resumption on appropriate security or restored capacity, grace-period expiry (day 130 vs. 131) termination transition, and `none` conservative fallback | `evaluateInsecurityDefense` | `art527_528_state_machine_concrete`, `art528_must_notify_after_valid_suspension`, `art528_appropriate_security_requires_resumption`, `art528_restored_capacity_prevents_termination`, `art528_missing_grace_or_dates_never_auto_terminates`, `art528_grace_expired_without_cure_allows_termination` |
 
 **Scope boundaries:** Evidentiary sufficiency, deterioration facts, appropriateness of security, and grace-period length remain external factual determinations; post-termination notice and consequences connect to Arts. 565–566.
+---
+
+## Civil Code Sale Inspection Periods, Quality Warranty & Two-Year Notice Limit (`CnLaw/Semantics/SaleInspectionPeriod.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Arts. 620–623). Positive rule verification (10 public theorems, without citing `corpus/sale_contract_interp.md`); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 620–621: agreed-period default, two-year cap (730-day approx.), quality-warranty override, seller bad-faith exemption, and `deliveryDay = none` fallback | `evaluateInspectionNotice` | `art621_two_year_and_warranty_switch_concrete`, `art621_seller_bad_faith_always_unrestricted`, `art621_missing_delivery_day_undetermined`, `art621_agreed_period_no_notice_deemed_conforming`, `art621_warranty_overrides_two_year_cap` |
+| Art. 622: overly short agreed period restricted to apparent defects; statutory floor never shortened | `effectivePeriodWithStatutoryFloor`, `evaluateInspectionNotice` | `art622_art623_short_period_and_receipt_concrete`, `art622_statutory_floor_never_shortened`, `art622_too_short_agreed_period_only_binds_apparent` |
+| Art. 623: signed receipt presumption when no inspection period is agreed and rebuttal by contrary evidence | `receiptPresumesApparentInspection` | `art623_contrary_evidence_rebuts_presumption`, `art623_presumption_requires_no_agreed_period_and_listed_specs` |
+
+**Scope boundaries:** Two years is modeled as 730 days (common-year arithmetic approximation); reasonableness of periods, trade usage, seller knowledge, and rebuttal proof remain external determinations.
