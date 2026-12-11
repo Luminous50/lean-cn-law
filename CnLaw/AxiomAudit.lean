@@ -109,6 +109,8 @@ import CnLaw
 #print axioms CnLaw.Generated.labor_contract_law_impl_increasing_ok
 #print axioms CnLaw.Generated.labor_dispatch_interim_rules_numbering_ok
 #print axioms CnLaw.Generated.labor_dispatch_interim_rules_increasing_ok
+#print axioms CnLaw.Generated.women_workers_protection_numbering_ok
+#print axioms CnLaw.Generated.women_workers_protection_increasing_ok
 #print axioms CnLaw.Generated.annual_leave_regulation_numbering_ok
 #print axioms CnLaw.Generated.annual_leave_regulation_increasing_ok
 #print axioms CnLaw.Generated.annual_leave_measures_numbering_ok
@@ -305,6 +307,21 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborDispatchRatio.dispatch_only_above_cap
 #print axioms CnLaw.Semantics.LaborDispatchRatio.at_cap_then_one_more
 #print axioms CnLaw.Semantics.LaborDispatchRatio.acceptance
+
+-- Breastfeeding scheduling and hours under Article 9.
+#print axioms CnLaw.Semantics.BreastfeedingProtection.unknown_worker_needs_review
+#print axioms CnLaw.Semantics.BreastfeedingProtection.unknown_nursing_facts_need_review
+#print axioms CnLaw.Semantics.BreastfeedingProtection.outside_scope
+#print axioms CnLaw.Semantics.BreastfeedingProtection.known_no_nursing
+#print axioms CnLaw.Semantics.BreastfeedingProtection.one_infant_under_one
+#print axioms CnLaw.Semantics.BreastfeedingProtection.one_infant_at_or_above_one
+#print axioms CnLaw.Semantics.BreastfeedingProtection.multiple_birth_hours
+#print axioms CnLaw.Semantics.BreastfeedingProtection.all_at_or_above_one
+#print axioms CnLaw.Semantics.BreastfeedingProtection.no_multiple_birth_base_hour
+#print axioms CnLaw.Semantics.BreastfeedingProtection.unconfirmed_multiple_birth_needs_review
+#print axioms CnLaw.Semantics.BreastfeedingProtection.mixed_age_bands_need_review
+#print axioms CnLaw.Semantics.BreastfeedingProtection.applied_duties
+#print axioms CnLaw.Semantics.BreastfeedingProtection.acceptance
 
 -- First-hire double-wage period (including Interpretation (II) Arts. 6, 7, 9)
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.assess_none_iff

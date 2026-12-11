@@ -8,6 +8,7 @@ import CnLaw.Kernel.Organization
 import CnLaw.Generated.LaborContractLaw
 import CnLaw.Generated.LaborContractLawImpl
 import CnLaw.Generated.LaborDispatchInterimRules
+import CnLaw.Generated.WomenWorkersProtection
 import CnLaw.Generated.LaborArbitrationLaw
 import CnLaw.Generated.EnterpriseAnnuityMeasures
 import CnLaw.Generated.AnnualLeaveRegulation
@@ -35,6 +36,7 @@ import CnLaw.Semantics.LaborContract
 import CnLaw.Semantics.NonFullTimeWork
 
 import CnLaw.Semantics.LaborDispatchRatio
+import CnLaw.Semantics.BreastfeedingProtection
 import CnLaw.Semantics.FirstHireDoubleWage
 
 import CnLaw.Semantics.DelayedRetirementTermination

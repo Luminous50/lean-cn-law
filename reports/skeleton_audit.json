@@ -1087,18 +1087,33 @@
         "reasonableScope": 3
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "women_workers_protection",
+      "title_zh": "女职工劳动保护特别规定",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 16,
+      "paragraphs": 24,
+      "items": 0,
+      "open_texture_articles": 3,
+      "open_texture_breakdown": {
+        "discretionaryMay": 2,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 68,
-    "articles": 3749,
+    "corpora_count": 69,
+    "articles": 3765,
     "unnumbered_sections": 1,
-    "paragraphs": 5710,
+    "paragraphs": 5734,
     "items": 1762,
-    "open_texture_articles": 1296,
+    "open_texture_articles": 1299,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 1094,
-    "in_scope_resolved_refs": 1094,
+    "resolved_refs": 1097,
+    "in_scope_resolved_refs": 1097,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

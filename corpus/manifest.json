@@ -1293,6 +1293,25 @@
       "bytes": 3882,
       "lines": 55,
       "document_number": "人社部发〔2024〕94号"
+    },
+    {
+      "id": "women_workers_protection",
+      "local_file": "corpus/women_workers_protection.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=343",
+      "title_zh": "女职工劳动保护特别规定",
+      "title_en": "Special Provisions on Labor Protection of Female Employees",
+      "norm_level": "adminRegulation",
+      "enacted_date": "2012-04-18",
+      "amended_date": "2012-04-28",
+      "effective_date": "2012-04-28",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "7f576b888c1ff7594d547043c0e8a9a37baf5a4884ee60e9aa4333ce1ff07f34",
+      "bytes": 7120,
+      "lines": 107,
+      "document_number": "中华人民共和国国务院令第619号"
     }
   ],
   "historical_editions": [

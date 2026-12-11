@@ -136,7 +136,9 @@
 <h3>遗赠接受期限与诉讼当事人</h3>
 <p>假设受遗赠人迟75天得知死讯，3月27日的同一表示在两种起算依据下结果相反。生前已知遗赠且仅缺获悉死讯日期时，案例口径仍采用死亡日，草案口径保留待认定。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#遗赠接受期限与诉讼当事人" target="_blank" rel="noopener">条文、算例与适用前提</a></p>
 <h3>劳务派遣 10% 上限</h3>
-<p>现行规则核验。90 名直签加 10 名派遣恰为 10%，再增 1 名派遣即为 11/101，超过上限。已查明实为派遣的名义外包同时计入分子和分母。真正外包不计入，法定比例豁免另列。 <a href="#mapping">法条、证明与适用范围</a></p></section>
+<p>现行规则核验。90 名直签加 10 名派遣恰为 10%，再增 1 名派遣即为 11/101，超过上限。已查明实为派遣的名义外包同时计入分子和分母。真正外包不计入，法定比例豁免另列。 <a href="#mapping">法条、证明与适用范围</a></p>
+<h3>哺乳期排班与多胞胎哺乳时间</h3>
+<p>现行规则核验。女职工哺乳两名 10 个月大的双胞胎时，用人单位每天应在劳动时间内安排 2 小时，并且不得延长劳动时间或安排夜班。只哺乳一名未满周岁婴儿时为 1 小时。婴儿满周岁且无其他满足条件的婴儿时，本模型不再触发该条保护。 <a href="#mapping">法条、证明与适用范围</a></p></section>
 <section id="amendments"><h2>修法建议</h2><h3>无固定期限劳动合同续订的复核与旧方案</h3>
 <p>旧版表格中的劳动合同续订措辞方案保留作历史比较。最高法典型案例和 2025 年解释已回应其主要场景，当前模型按施行日期和个案范围选择规则。提出进一步改写法条时，需指出仍未覆盖的具体问题与相应个案证据。 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/239" target="_blank" rel="noopener">#239</a></p>
 <h3>年休假折算余数的一次承接比较</h3>
@@ -364,7 +366,11 @@
 <h3>《民法典》用益物权期限、居住权与占有 1 年除斥期间（<code>CnLaw/Semantics/UsufructHabitationPossession.lean</code>）</h3>
 <p>语料依据：<code>corpus/civil_code_property.md</code>（第 235、332、359、366–371、462 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 <code>SEMANTIC_FAULTS</code> 或修法草案。</p>
 <div class="table-scroll"><table><thead><tr><th>法定条款项 / 核验目的</th><th>建模符号</th><th>证明定理</th></tr></thead><tbody><tr><td>第 332、359 条：耕地/草地/林地承包年限阶梯、包含关系与住宅自动续期二分</td><td><code>isValidRuralContractTerm</code>, <code>evaluateConstructionLandRenewal</code></td><td><code>art332_art359_usufruct_terms_and_renewal_concrete</code>, <code>art332_rural_term_inclusion_ladder</code></td></tr><tr><td>第 368–370 条：未登记 <code>none</code> 未设立、不得转让继承绝对禁止、死亡恒消灭及期限/出租算例</td><td><code>isHabitationActive</code>, <code>habitationDispositionPermissions</code></td><td><code>art368_unregistered_habitation_never_active</code>, <code>art369_transfer_and_inheritance_always_prohibited</code>, <code>art370_death_always_extinguishes_habitation</code>, <code>art368_to_370_habitation_and_mortgage_priority_concrete</code></td></tr><tr><td>居住权与抵押权登记顺位：先居后抵对抗抵押、先抵后居抵押优先</td><td><code>compareHabitationAndMortgage</code></td><td><code>habitation_mortgage_strict_registration_order</code></td></tr><tr><td>第 462 条第 2 款 vs 第 235 条：1 年除斥期间免疫中止延长、<code>none</code> 未主张分支与第 365 vs 366 日断崖</td><td><code>isPossessionRecoveryAlive</code>, <code>isOwnerVindicationBarredByArt462</code></td><td><code>art462_exclusion_period_immune_to_suspension</code>, <code>art462_none_claim_not_alive</code>, <code>art462_vs_art235_one_year_cliff_concrete</code></td></tr></tbody></table></div>
-<p><strong>建模边界：</strong>住宅续期费用减免细则、非住宅续期审批、遗嘱设立居住权（第 371 条）效力审查、平年 365 日与闰年差异及妨害排除/损害赔偿请求权不在本模块内。</p></section>
+<p><strong>建模边界：</strong>住宅续期费用减免细则、非住宅续期审批、遗嘱设立居住权（第 371 条）效力审查、平年 365 日与闰年差异及妨害排除/损害赔偿请求权不在本模块内。</p>
+<h3>哺乳期排班限制和多胞胎哺乳时间</h3>
+<p>《女职工劳动保护特别规定》（国务院令第 619 号）于 2012 年 4 月 28 日公布并施行。语料收录 16 条及附录，语义限第 9 条两款。<a href="https://xzfg.moj.gov.cn/front/law/detail?LawID=343" target="_blank" rel="noopener">司法部国家行政法规库</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/women_workers_protection.md" target="_blank" rel="noopener">锁定语料</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/BreastfeedingProtection.lean" target="_blank" rel="noopener">Lean 模型</a></p>
+<div class="table-scroll"><table><thead><tr><th>条款</th><th>核验规则</th><th>定理</th></tr></thead><tbody><tr><td>第 9 条第 1 款</td><td>女职工哺乳未满 1 周岁婴儿时，用人单位不得延长劳动时间，也不得安排夜班。</td><td><code>applied_duties</code>、<code>one_infant_under_one</code></td></tr><tr><td>第 9 条第 2 款</td><td>每天在劳动时间内安排 1 小时。同次生育多胞胎且所哺乳婴儿均未满周岁时，每多实际哺乳 1 名加 1 小时，不按出生人数直接给时。已确认没有多胞胎加时时，有未满周岁且仍在哺乳的婴儿即安排基础 1 小时。</td><td><code>one_infant_under_one</code>、<code>multiple_birth_hours</code>、<code>no_multiple_birth_base_hour</code></td></tr><tr><td>两款适用边界</td><td>单名婴儿恰满周岁即不再触发。身份、实际哺乳对象或年龄未核实，以及需核实的多胞胎事实，不能当作不适用。</td><td><code>one_infant_at_or_above_one</code>、<code>all_at_or_above_one</code>、<code>unknown_worker_needs_review</code>、<code>unknown_nursing_facts_need_review</code>、<code>unconfirmed_multiple_birth_needs_review</code>、<code>mixed_age_bands_need_review</code></td></tr></tbody></table></div>
+<p><code>assess</code> 接收已经核实的用人单位及女职工身份，以及实际哺乳婴儿的完整且不重复的已满月龄清单。12 从第一个周岁生日算起，不用固定天数近似。空清单表示确认没有哺乳，缺失清单则待核。多名未满周岁婴儿的同次多胞胎生育事实未核实，或清单横跨周岁边界且不能排除多胞胎加时时，哺乳时间待核，但保留第 1 款的两项排班禁令。同次生育与年龄是外部核实事实。算例中哺乳两名 10 个月大的双胞胎为 2 小时、哺乳一名 10 个月大的婴儿为 1 小时，两例均禁止延长劳动时间和安排夜班。模型不认定个案排班是否合规，不涉及产假、生育津贴或其他条款的保护。</p></section>
     </article>
   </main>
 

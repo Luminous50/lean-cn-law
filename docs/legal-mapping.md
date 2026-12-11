@@ -1095,3 +1095,15 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 462 条第 2 款 vs 第 235 条：1 年除斥期间免疫中止延长、`none` 未主张分支与第 365 vs 366 日断崖 | `isPossessionRecoveryAlive`, `isOwnerVindicationBarredByArt462` | `art462_exclusion_period_immune_to_suspension`, `art462_none_claim_not_alive`, `art462_vs_art235_one_year_cliff_concrete` |
 
 **建模边界：**住宅续期费用减免细则、非住宅续期审批、遗嘱设立居住权（第 371 条）效力审查、平年 365 日与闰年差异及妨害排除/损害赔偿请求权不在本模块内。
+
+## 哺乳期排班限制和多胞胎哺乳时间
+
+《女职工劳动保护特别规定》（国务院令第 619 号）于 2012 年 4 月 28 日公布并施行。语料收录 16 条及附录，语义限第 9 条两款。[司法部国家行政法规库](https://xzfg.moj.gov.cn/front/law/detail?LawID=343) · [锁定语料](../corpus/women_workers_protection.md) · [Lean 模型](../CnLaw/Semantics/BreastfeedingProtection.lean)
+
+| 条款 | 核验规则 | 定理 |
+|---|---|---|
+| 第 9 条第 1 款 | 女职工哺乳未满 1 周岁婴儿时，用人单位不得延长劳动时间，也不得安排夜班。 | `applied_duties`、`one_infant_under_one` |
+| 第 9 条第 2 款 | 每天在劳动时间内安排 1 小时。同次生育多胞胎且所哺乳婴儿均未满周岁时，每多实际哺乳 1 名加 1 小时，不按出生人数直接给时。已确认没有多胞胎加时时，有未满周岁且仍在哺乳的婴儿即安排基础 1 小时。 | `one_infant_under_one`、`multiple_birth_hours`、`no_multiple_birth_base_hour` |
+| 两款适用边界 | 单名婴儿恰满周岁即不再触发。身份、实际哺乳对象或年龄未核实，以及需核实的多胞胎事实，不能当作不适用。 | `one_infant_at_or_above_one`、`all_at_or_above_one`、`unknown_worker_needs_review`、`unknown_nursing_facts_need_review`、`unconfirmed_multiple_birth_needs_review`、`mixed_age_bands_need_review` |
+
+`assess` 接收已经核实的用人单位及女职工身份，以及实际哺乳婴儿的完整且不重复的已满月龄清单。12 从第一个周岁生日算起，不用固定天数近似。空清单表示确认没有哺乳，缺失清单则待核。多名未满周岁婴儿的同次多胞胎生育事实未核实，或清单横跨周岁边界且不能排除多胞胎加时时，哺乳时间待核，但保留第 1 款的两项排班禁令。同次生育与年龄是外部核实事实。算例中哺乳两名 10 个月大的双胞胎为 2 小时、哺乳一名 10 个月大的婴儿为 1 小时，两例均禁止延长劳动时间和安排夜班。模型不认定个案排班是否合规，不涉及产假、生育津贴或其他条款的保护。

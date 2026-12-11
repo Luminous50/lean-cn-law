@@ -86,6 +86,7 @@ class LaborSnapshotTests(unittest.TestCase):
         "work_injury_admin_interp": 10,
         "public_institution_personnel_interp": 3,
         "enterprise_annuity_measures": 32,
+        "women_workers_protection": 16,
     }
 
     def test_pinned_official_bodies_and_numbering(self):
@@ -148,6 +149,19 @@ class LaborSnapshotTests(unittest.TestCase):
             for r in extract_refs_for_corpus({law: articles})
             if r.resolved and r.target_law_id == law
         ])
+
+    def test_women_workers_protection_article_nine_and_appendix_boundary(self):
+        law = "women_workers_protection"
+        relative = f"corpus/{law}.md"
+        articles = {a.article_no: a for a in parse_single_markdown(law, ROOT / relative, relative)}
+        self.assertEqual([p.para_no for p in articles[9].paragraphs], [1, 2])
+        self.assertEqual([p.para_no for p in articles[16].paragraphs], [1])
+        self.assertIn("延长劳动时间或者安排夜班劳动", articles[9].paragraphs[0].text)
+        self.assertIn("每多哺乳1个婴儿每天增加1小时", articles[9].paragraphs[1].text)
+        resolved = {(r.source_article, r.source_para, r.target_article, r.target_para)
+                    for r in extract_refs_for_corpus({law: articles})
+                    if r.resolved and r.target_law_id == law}
+        self.assertIn((13, 1, 9, 1), resolved)
 
     def test_partial_repeal_is_structural_and_historical(self):
         snapshot = json.loads((ROOT / "reports/skeleton_audit.json").read_text(encoding="utf-8"))
