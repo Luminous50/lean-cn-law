@@ -38,6 +38,22 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "labor_arbitration_law",
+      "title_zh": "中华人民共和国劳动争议调解仲裁法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/劳动争议调解仲裁法",
+      "articles": 54,
+      "paragraphs": 81,
+      "items": 34,
+      "open_texture_articles": 31,
+      "open_texture_breakdown": {
+        "reasonableScope": 5,
+        "discretionaryMay": 27,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "annual_leave_regulation",
       "title_zh": "职工带薪年休假条例",
       "norm_level": "adminRegulation",
@@ -918,15 +934,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 57,
-    "articles": 3200,
+    "corpora_count": 58,
+    "articles": 3254,
     "unnumbered_sections": 1,
-    "paragraphs": 4883,
-    "items": 1408,
-    "open_texture_articles": 1137,
+    "paragraphs": 4964,
+    "items": 1442,
+    "open_texture_articles": 1168,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 1014,
-    "in_scope_resolved_refs": 1014,
+    "resolved_refs": 1030,
+    "in_scope_resolved_refs": 1030,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,
