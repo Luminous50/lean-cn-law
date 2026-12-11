@@ -42,6 +42,7 @@ MODULE_NAMES: Dict[str, str] = {
     "social_insurance_law": "SocialInsuranceLaw",
     "unemployment_insurance_regulation": "UnemploymentInsuranceRegulation",
     "unemployment_benefit_measures": "UnemploymentBenefitMeasures",
+    "personal_pension_withdrawal_notice": "PersonalPensionWithdrawalNotice",
     "insurance_law_2015_article_56": "InsuranceLawArticle56",
 
     "consumer_protection_law": "ConsumerProtectionLaw",
@@ -506,6 +507,8 @@ def render_statute_files(meta: Dict[str, Any], articles: List[Article],
              range(0, len(articles), CONTRACT_SHARD_SIZE)] if sharded else []
     numbered = sum(a.article_no != 0 for a in articles)
     scope = f"{numbered} 条" if numbered else f"{len(articles)} 个无条号正文节点"
+    if meta.get("format") == "enumerated_md":
+        scope = f"{numbered} 个按原文序号索引的正文段"
     alignment = (
         f"（对照 `lexifina/china-law`: `{meta['china_law_path']}`）"
         if meta["china_law_path"] else ""
@@ -1034,7 +1037,9 @@ def main() -> int:
         elif c.get("format") == "unnumbered_reply":
             arts = parse_unnumbered_reply(c["id"], path, c["local_file"])
         else:
-            arts = parse_single_markdown(c["id"], path, c["local_file"])
+            arts = parse_single_markdown(
+                c["id"], path, c["local_file"], enumerated=c.get("format") == "enumerated_md",
+            )
         if c["id"] in civil_counts and len(arts) != civil_counts[c["id"]]:
             raise ValueError(f"{c['id']}: expected {civil_counts[c['id']]} official numbered articles, got {len(arts)}")
         if c["id"] == "criminal_law_general":

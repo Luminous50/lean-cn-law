@@ -66,6 +66,22 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "personal_pension_withdrawal_notice",
+      "title_zh": "关于领取个人养老金有关问题的通知",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 7,
+      "paragraphs": 10,
+      "items": 6,
+      "open_texture_articles": 5,
+      "open_texture_breakdown": {
+        "discretionaryMay": 3,
+        "reasonableScope": 2,
+        "indeterminateStandard": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "labor_contract_law",
       "title_zh": "中华人民共和国劳动合同法",
       "norm_level": "nationalLaw",
@@ -1059,12 +1075,12 @@
     }
   ],
   "totals": {
-    "corpora_count": 66,
-    "articles": 3688,
+    "corpora_count": 67,
+    "articles": 3695,
     "unnumbered_sections": 1,
-    "paragraphs": 5626,
-    "items": 1715,
-    "open_texture_articles": 1277,
+    "paragraphs": 5636,
+    "items": 1721,
+    "open_texture_articles": 1282,
     "open_texture_unnumbered_sections": 1,
     "resolved_refs": 1073,
     "in_scope_resolved_refs": 1073,

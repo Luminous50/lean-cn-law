@@ -39,6 +39,33 @@ BODY = (
 
 
 class CourtSourcesTest(unittest.TestCase):
+    def test_personal_pension_notice_source_item_and_effective_date(self):
+        from dated_references import day_key
+        from norm_sources import CorpusIndex, Position, Rejection
+        from parsers import child_paths
+
+        corpus_id = "personal_pension_withdrawal_notice"
+        index = CorpusIndex()
+        entry = index.meta[corpus_id]
+        self.assertEqual(entry["document_number"], "人社部发〔2025〕39号")
+        self.assertEqual(entry["norm_level"], "normativeDocument")
+        provisions = list(index.parsed[corpus_id].values())
+        self.assertEqual([p.header_raw for p in provisions], [f"{n}、" for n in "一二三四五六七"])
+        self.assertEqual(child_paths(provisions[0]), [[1, n] for n in range(1, 7)])
+        self.assertTrue(provisions[0].paragraphs[1].text.startswith("参加人死亡的"))
+
+        item = Position(corpus_id, entry["sha256"], 1, 0, (1, 4))
+        quote = ("（四）申请领取个人养老金之日前12个月内，本人或配偶、未成年子女发生的与基本医保相关的医药费用支出，"
+                 "扣除医保报销后个人负担（指医保目录范围内的自付部分）累计超过本省（自治区、直辖市）"
+                 "上一年度居民人均可支配收入的；")
+        day = day_key("2025-09-01")
+        index.check_quote(item, quote, day)
+        with self.assertRaisesRegex(Rejection, "quote_mismatch"):
+            index.check_quote(item, quote.replace("超过", "达到"), day)
+        self.assertEqual(index.evidence(item, day, "source"), "edition")
+        with self.assertRaisesRegex(Rejection, "not_yet_effective"):
+            index.evidence(item, day_key("2025-08-31"), "source")
+
     def test_pension_transition_includes_only_the_eleven_measure_articles(self):
         from parsers import child_paths, parse_single_markdown
 

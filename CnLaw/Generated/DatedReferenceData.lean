@@ -68,6 +68,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "online_consumer_interp1", 20220315, none⟩,
   ⟨.corpus "pension_system_transition", 20140701, none⟩,
   ⟨.corpus "personal_injury_interp", 20220501, none⟩,
+  ⟨.corpus "personal_pension_withdrawal_notice", 20250901, none⟩,
   ⟨.corpus "private_lending_interp", 20210101, none⟩,
   ⟨.corpus "property_service_interp", 20210101, none⟩,
   ⟨.corpus "public_institution_personnel_interp", 20030905, none⟩,

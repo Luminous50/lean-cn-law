@@ -99,8 +99,8 @@ class CorpusIndex:
             kind = entry.get("format", "single_md")
             if kind == "per_article_dir":
                 articles = parse_china_law_dir(law, path, rel_root=root)
-            elif kind == "single_md":
-                articles = parse_single_markdown(law, path, entry["local_file"])
+            elif kind in ("single_md", "enumerated_md"):
+                articles = parse_single_markdown(law, path, entry["local_file"], enumerated=kind == "enumerated_md")
             elif kind == "unnumbered_reply":
                 articles = parse_unnumbered_reply(law, path, entry["local_file"])
             else:

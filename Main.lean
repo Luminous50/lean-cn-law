@@ -441,4 +441,17 @@ def main : IO Unit := do
   IO.println s!"    - 职保转居保：职保账户全额划转{formatFen toResident.transferredFen}；合计{toResident.credited.length}个月，其中居保来源{l.residentOnly.length}个月。"
   IO.println s!"    - 居保转职保：居保账户全额划转{formatFen toEmployee.transferredFen}；仅计职保{toEmployee.credited.length}个月。"
   IO.println s!"    - 两向均退还居民个人缴费{formatExactFen toResident.personalRefundTwelfths 12}、集体补助{formatExactFen toResident.collectiveRefundTwelfths 12}；清退后转入方账户为{formatExactFen toResident.destinationAfterTwelfths 12}。"
+
+  IO.println "个人养老金医保费用领取事由（人社部发〔2025〕39号第一条第（四）项，金额单位：分）"
+  let pensionCase (covered outside : Nat) :=
+    CnLaw.Semantics.PersonalPensionMedicalExpenses.exampleClaim covered outside
+  let assessMedical := CnLaw.Semantics.PersonalPensionMedicalExpenses.assess
+  let describeMedical : CnLaw.Semantics.PersonalPensionMedicalExpenses.Outcome → String
+    | .needsReview => "待核"
+    | .notInForce => "通知尚未实施"
+    | .notTriggered => "本项未触发"
+    | .triggered => "本项触发"
+  for (covered, outside) in [(4_000_000, 0), (4_000_001, 0), (3_999_999, 2)] do
+    IO.println s!"    - 基准 4000000，目录内自付 {covered}、目录外 {outside}：{describeMedical (assessMedical (pensionCase covered outside))}"
+  IO.println s!"    - 省级收入基准缺失：{describeMedical (assessMedical { pensionCase 4_000_001 0 with income := none })}"
   IO.println "======================================================================"

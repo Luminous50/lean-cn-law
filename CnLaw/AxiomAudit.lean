@@ -340,6 +340,28 @@ import CnLaw
 #print axioms CnLaw.Semantics.UnemploymentBenefitDuration.target_provisions_pinned
 #print axioms CnLaw.Semantics.UnemploymentBenefitDuration.acceptance_examples
 
+-- Personal pension: withdrawal on the basic-medical-expense ground.
+#print axioms CnLaw.Generated.personal_pension_withdrawal_notice_numbering_ok
+#print axioms CnLaw.Generated.personal_pension_withdrawal_notice_increasing_ok
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.includes_iff
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.window_endpoints
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.aligned_iff
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.contribution_excluded
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.contribution_covered
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.contribution_missing
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.total_missing_iff
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.outside_catalogue_cannot_close_gap
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.compare_triggered_iff
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.compare_not_triggered_iff
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.equality_and_one_fen
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.missing_window
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.before_effective_day
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.assess_needs_review_iff
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.assess_verified
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.verified_empty_ledger
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.provision_pinned
+#print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.acceptance_examples
+
 -- Annual leave: eligibility and exact whole-year transfer comparison.
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.statutory_days_eligible
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.uncertain_or_inconsistent
