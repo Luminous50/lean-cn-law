@@ -779,6 +779,10 @@ When a court dismisses the administrator’s action challenging a creditor-initi
 
 ## Stage III (v0.3) rule checks
 
+### Economic layoff headcount threshold
+
+This checks Article 41(1) of the Labor Contract Law. With a confirmed statutory ground, 17 proposed layoffs in a workforce of 180 fall below the threshold, while 18 equal 10% and trigger the procedural check. Twenty proposed layoffs in a workforce of 201 meet the absolute threshold on their own. Falling below the threshold does not authorize direct unilateral termination. [Provision and scope](legal-mapping.md#economic-layoff-headcount-and-procedure) · [#326](https://github.com/lean-cn-law/lean-cn-law/issues/326)
+
 ### What if the third party pays the injured worker’s hospital directly?
 
 Suppose an agency refuses work-injury benefits because the worker has sued the third party that caused the injury. The third party has paid the hospital RMB 4,000 towards a verified RMB 10,000 bill. Article 8(3)’s exception covers RMB 4,000. The remaining RMB 6,000 requires a benefits assessment. The hospital’s receipt alone does not establish that the worker or relative received civil compensation. If the agency’s claim that a suit was filed is disproved, its reason contradicts the record. An uncertain suit calls for evidence, and a genuinely different reason needs separate review. None of these findings automatically awards benefits. [Article 8](../../corpus/work_injury_admin_interp.md) · [Model and examples](../../CnLaw/Semantics/ThirdPartyWorkInjury.lean)

@@ -7,6 +7,23 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
+#print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
+#print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff
+#print axioms CnLaw.Semantics.EconomicLayoff.threshold_met_iff
+#print axioms CnLaw.Semantics.EconomicLayoff.threshold_below_iff
+#print axioms CnLaw.Semantics.EconomicLayoff.count_boundaries
+#print axioms CnLaw.Semantics.EconomicLayoff.exact_tenth_boundary
+#print axioms CnLaw.Semantics.EconomicLayoff.procedure_pending_iff
+#print axioms CnLaw.Semantics.EconomicLayoff.procedure_met_iff
+#print axioms CnLaw.Semantics.EconomicLayoff.procedure_unmet_iff
+#print axioms CnLaw.Semantics.EconomicLayoff.disclosure_day_boundary
+#print axioms CnLaw.Semantics.EconomicLayoff.assessment_pending_iff
+#print axioms CnLaw.Semantics.EconomicLayoff.assessment_below_iff
+#print axioms CnLaw.Semantics.EconomicLayoff.assessment_no_ground_iff
+#print axioms CnLaw.Semantics.EconomicLayoff.procedure_required_iff
+#print axioms CnLaw.Semantics.EconomicLayoff.acceptance_examples
+
 -- Small low-profit enterprise income tax.
 #print axioms CnLaw.Semantics.SmallLowProfitCIT.unavailable_iff
 #print axioms CnLaw.Semantics.SmallLowProfitCIT.discounted
