@@ -32,6 +32,7 @@ import CnLaw.Semantics.Succession
 import CnLaw.Semantics.Bankruptcy
 import CnLaw.Semantics.ReorganizationPlan
 import CnLaw.Semantics.LaborDispute
+import CnLaw.Semantics.ThirdPartyWorkInjury
 import CnLaw.Semantics.CivilTimeLimits
 import CnLaw.Semantics.CivilProcedureAndCompensation
 import CnLaw.Semantics.CompanyLaw
@@ -95,3 +96,5 @@ import CnLaw.Semantics.TrafficVictimReservation
 import CnLaw.Semantics.UnpaidWagesSentencing
 
 import CnLaw.Semantics.VatCreditTransition
+
+import CnLaw.Semantics.StateCompensationDiscretion

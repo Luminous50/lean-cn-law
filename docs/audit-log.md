@@ -200,6 +200,14 @@
 
 提交前，独立审查者核对了[模型与案例 c04cacc](https://github.com/zaenzhang/lean-cn-law/commit/c04cacc68d062a7a04cbe072fece79713e92e318)的法条依据、Lean 证明和中英说明。该版本的两案七项检查均通过，882条公开定理通过公理审计。
 
+## 第三人致工伤：工伤认定与医疗费支付
+
+[PR #200](https://github.com/lean-cn-law/lean-cn-law/pull/200) 按《最高人民法院关于审理工伤保险行政案件若干问题的规定》第八条区分申请受理、工伤认定和待遇审核。枣庄案用于核对尚待查明的逐笔医疗费。金川案中，经办机构按已获民事赔偿扣减伤残待遇，其理由超出第三款的模型范围。
+
+独立复核了[提交 `a9bd195`](https://github.com/lean-cn-law/lean-cn-law/pull/200/commits/a9bd1956671c482abb80c38fd937519dfd983884) 的条文依据、Lean 证明、两件裁判的适用边界及中英文说明。15 条新增定理全部登记，全库 868 条公开定理通过公理审计，77 项 Python 测试通过。两案脚本分别改错一项预期后均返回失败。
+
+统一验证脚本运行借贷、税务告知与工伤三个专题的判例。三个专题的法条映射均已写入中英文第三期报告。第一、二期中英文研究报告均与 `v0.2.0` 原文逐字节一致。
+
 ## 合同提存的成立、领取与取回
 
 欠100件且依法提存40件时，视为已交付40件。核验原物与变价路径、领取时的担保以及五年未行使领取权时的法定例外。 [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187) · [《民法典》第570至574条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#合同提存的成立领取与取回)
