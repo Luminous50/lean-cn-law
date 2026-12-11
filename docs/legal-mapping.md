@@ -713,6 +713,10 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 第67条第一款下的免刑资格需要核实自首及犯罪较轻。第37条需要法院核定犯罪情节轻微且无须处罚。模型核验两条总则路径所需的事实。深圳案二审适用两条总则免刑；绍兴典型案例记录了自首、判前补发工资和缓刑。第二案的公开材料不足以直接填入法院是否认定犯罪较轻、是否认为无须处罚等全部模型字段。公开裁判中的结果用于对照，Lean 输出为相应条款的可适用条件。 [深圳中院判决转载](https://www.dpxq.gov.cn/ztzl/gzqxjxs/qxrz/content/post_10036062.html) · [最高法与人社部典型案例五](https://www.court.gov.cn/zixun/xiangqing/453301.html) · [模型源码](../CnLaw/Semantics/UnpaidWagesSentencing.lean)
 
+### 增值税正式新表一般项目的应补税额
+
+核验主表一般项目本期数 0B07、0B09、0B11、0B20、0C01 至 0C02，仅适用于 0B10 整栏为零且金额已核定的非负切片。拒绝超过可用税额的抵减行，不判资格或退税。 [Lean](../CnLaw/Semantics/VatCurrentSettlement.lean) · [模型边界 / Scope](vat-current-settlement.md)
+
 ### 增值税一般计税与留抵换表
 
 | 依据 | 申报位置与已核验边界 | Lean 声明 |

@@ -713,6 +713,10 @@ Article 276-1(3) of the Criminal Law and Article 6(1) of the 2013 SPC interpreta
 
 Article 67(1) requires a finding of voluntary surrender and a comparatively minor offence for an exemption on that ground. Article 37 checks whether the circumstances were minor and no punishment was needed. The model verifies these grounds independently. The Shenzhen appeal granted exemption under both provisions. The Shaoxing example reports voluntary surrender, full payment before judgment and a suspended sentence. Its published reasoning leaves some model inputs open, including the findings on the seriousness of the offence and the need to punish. The judgments provide a comparison for the rule checks. [Shenzhen decision, reproduced text](https://www.dpxq.gov.cn/ztzl/gzqxjxs/qxrz/content/post_10036062.html) · [SPC and ministry case 5](https://www.court.gov.cn/zixun/xiangqing/453301.html) · [Lean source](../../CnLaw/Semantics/UnpaidWagesSentencing.lean)
 
+### Current VAT due for the general-items column
+
+Checks the general-items current-period rows 0B07, 0B09, 0B11, 0B20 and 0C01 through 0C02, restricted to confirmed nonnegative figures with row 0B10 equal to zero. Rejects credits exceeding the applicable amount, without deciding eligibility or refunds. [Lean](../../CnLaw/Semantics/VatCurrentSettlement.lean) · [模型边界 / Scope](../vat-current-settlement.md)
+
 ### VAT general method and credit rollover across return forms
 
 | Authority | Fields and verified boundary | Lean declaration |

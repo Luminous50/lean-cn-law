@@ -1332,6 +1332,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.UnpaidWagesSentencing.distinct_routes_can_coexist
 
 -- VAT general-method credit: legacy return and first new-form rollover.
+#print axioms CnLaw.Semantics.VatCurrentSettlement.accepted_iff
+#print axioms CnLaw.Semantics.VatCurrentSettlement.rejected_iff
+#print axioms CnLaw.Semantics.VatCurrentSettlement.zero_offsets
+#print axioms CnLaw.Semantics.VatCurrentSettlement.full_additional
+#print axioms CnLaw.Semantics.VatCurrentSettlement.full_reduction
+#print axioms CnLaw.Semantics.VatCurrentSettlement.full_prepayment
+
 #print axioms CnLaw.Semantics.VatCreditTransition.used_le_both
 #print axioms CnLaw.Semantics.VatCreditTransition.split_conserves
 #print axioms CnLaw.Semantics.VatCreditTransition.split_branches

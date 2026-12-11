@@ -651,6 +651,10 @@ Across two nonoverlapping segments covering a 365-day year at a fixed band, roun
 
 Two people are injured in one collision. One sues. The other receives notice, has yet to sue and has expressed no waiver. Where the Guangdong High Court guidance applies, the court notifies other known victims and reserves compulsory motor insurance coverage for those who have expressed no waiver. If both sue concurrently, the national interpretation's loss-proportional rule applies. The model records filing, notice and waiver separately. Amounts to reserve and practices in other regions require their own evidence. [Issue #230](https://github.com/lean-cn-law/lean-cn-law/issues/230) · [Sources and model](legal-mapping.md#concurrent-filing-and-reservation-of-compulsory-motor-insurance)
 
+### Current VAT due for the general-items column
+
+RMB 10 before adjustments, RMB 1 of additional credit, RMB 2 of reduction and RMB 3 of prepayment credit give RMB 7 in row 0B20 and RMB 4 in 0C02. A reported prepayment credit beyond the cap is outside this model, not silently truncated. [Lean](../../CnLaw/Semantics/VatCurrentSettlement.lean) · [模型边界 / Scope](../vat-current-settlement.md)
+
 ## Can a court exempt an offender from punishment after wages are paid during trial?
 
 A Shenzhen appellate court upheld a conviction for refusing to pay wages and granted an exemption under the Criminal Law's general provisions. The court considered voluntary surrender, repayment, the circumstances of the offence and letters from the workers requesting leniency. In a Shaoxing case with voluntary surrender and full payment before judgment, the court imposed a suspended sentence. The Lean model separates the special routes based on when payment and compensation were completed from the independent grounds for exemption under Articles 37 and 67. [Cases and discussion #237](https://github.com/lean-cn-law/lean-cn-law/issues/237) · [Sources and model](legal-mapping.md#special-leniency-and-general-exemption-in-unpaid-wage-cases)
