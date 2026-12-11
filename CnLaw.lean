@@ -199,6 +199,7 @@ import CnLaw.Semantics.VatCreditTransition
 import CnLaw.Semantics.VatCurrentSettlement
 import CnLaw.Semantics.VatDomesticOutput
 import CnLaw.Semantics.VatGeneralMainline
+import CnLaw.Semantics.VatInputTransfer
 import CnLaw.Semantics.VatInputCredit
 import CnLaw.Semantics.VatRateEdges
 import CnLaw.Semantics.WheelchairRegistration

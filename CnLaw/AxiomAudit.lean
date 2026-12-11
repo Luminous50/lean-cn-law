@@ -1781,6 +1781,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.VatGeneralMainline.convert_exact
 #print axioms CnLaw.Semantics.VatGeneralMainline.used_exact
 #print axioms CnLaw.Semantics.VatGeneralMainline.runWithAnnex_eq
+#print axioms CnLaw.Semantics.VatInputTransfer.rows_iff
+#print axioms CnLaw.Semantics.VatInputTransfer.rejected_iff
+#print axioms CnLaw.Semantics.VatInputTransfer.accepted_lot
+#print axioms CnLaw.Semantics.VatInputTransfer.accepted_no_duplicates
+#print axioms CnLaw.Semantics.VatInputTransfer.accepted_matches_form
+#print axioms CnLaw.Semantics.VatInputTransfer.run_eq
+#print axioms CnLaw.Semantics.VatInputTransfer.mismatch_rejected
 #print axioms CnLaw.Semantics.VatInputCredit.accepted_iff
 #print axioms CnLaw.Semantics.VatInputCredit.rejected_iff
 #print axioms CnLaw.Semantics.VatInputCredit.accepted_invoice_supported
