@@ -848,6 +848,21 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 适用边界：以公司依法设三人以上董事会（不含第 75、128 条单名董事公司）、会议经合法召集通知、关联关系、代理人为实际出席的其他董事、书面授权范围及席位未重复代理均已经核实为前提；不涉及第 135 条重大资产/担保及第 162 条股份回购等特别门槛，不新增 `SEMANTIC_FAULTS`。
 
+## 非全日制用工的工时、小时工资与结算周期
+
+本节使用《劳动合同法》2012 年修正本，修正决定自 2013 年 7 月 1 日起施行。模型直接定位库内第 68 条以及第 72 条第 1、2 款，既有第 70 条试用期模型不变。[仓内法条](../corpus/labor_contract_law.md) · [官方修正本](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) · [Lean 模块](../CnLaw/Semantics/NonFullTimeWork.lean) · [#311](https://github.com/lean-cn-law/lean-cn-law/issues/311)
+
+| 条款 | 核验规则 | 模型与定理 |
+|---|---|---|
+| 第 68 条（日均） | 同一用人单位一般平均每日不超过 4 小时。核实平均所用期间和应计日数后，以工作分钟数比较 `240 × 日数`，不做除法取整，也不把 4 小时当作单日硬上限。 | `checkDaily`、`daily_pending_iff`、`daily_threshold`、`daily_boundary` |
+| 第 68 条（周累计） | 同一用人单位经核实的一周累计不超过 24 小时。24 小时达标，24 小时零 1 分钟超限。 | `checkWeekly`、`weekly_pending_iff`、`weekly_threshold`、`weekly_boundary` |
+| 第 72 条第 1 款 | 小时计酬标准按整数分/小时与单位所在地人民政府规定的适用最低小时工资标准比较。恰等于标准达标，低 1 分未达标。例如假设标准为 25.00 元/小时，25.00 元达标，24.99 元未达标。 | `checkHourlyWage`、`hourly_wage_pending_iff`、`hourly_wage_threshold`、`hourly_wage_boundary` |
+| 第 72 条第 2 款 | 结算支付周期以核实后的日数输入，不以任意两笔转账间隔代替。15 日达标，16 日超限。只有经核实整个周期长度为 0 时才传入 0；在结算当日付款并不缩短周期。 | `checkPaymentCycle`、`payment_cycle_pending_iff`、`payment_cycle_threshold`、`payment_cycle_boundary` |
+
+《最低工资规定》第 5、7、12 条区分小时与月标准，并涉及地区差异及正常劳动下的比较口径。首先核定单位归属、当地标准和适用期间、可比工资项目以及实际结算支付周期。最低小时工资不由月标准倒算，分/小时输入不对无法以整数分精确表达的费率取整。日均分母为零、分钟数超过相应天数或一周所能容纳的时间、或最低小时工资输入为零，均作为无效输入待核，并非法条新增门槛。[《最低工资规定》](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230630480094696.pdf)
+
+`assess` 为一名劳动者在一家用人单位分别输出四项结果。归属待核时四项均待核，不合并不同单位的工作时间。第 72 条适用性待核时两项报酬结果均待核，不影响工时比较。其余缺失事实只影响对应项。例如，已核定按 7 日作平均的算例中，累计 1,441 分钟超出周上限，但日均仍达标。是否以小时计酬为主、是否存在劳动关系及用工性质均不由该模型推定。这是规则核验，不登记为缺陷。
+
 ## 首次用工未签书面劳动合同的二倍工资期间
 
 适用范围是同一用人单位首次用工并连续至补签或满一年边界，且已核定个案适用法释〔2025〕12 号。法源为《劳动合同法》2012 年修正本（2013-07-01 起施行）、国务院令第 535 号（2008-09-18 起施行）和《劳动争议司法解释（二）》（2025-09-01 起施行）。这是现行规则核验，不涉及续签、劳动关系提前终止、工资基数或仲裁时效。[劳动合同法](../corpus/labor_contract_law.md) · [实施条例](../corpus/labor_contract_law_impl.md) · [解释（二）](../corpus/labor_dispute_interp2.md) · [Lean 模块](../CnLaw/Semantics/FirstHireDoubleWage.lean)
@@ -966,6 +981,18 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 验收算例中，居保为 2024 年 1–6 月，职保为 3、4、9 月。职转居将职保账户的 500 元划入居保，3、4 月仅以职保来源计一次，合计 3 个职保月和 4 个居保月，共 7 个月。居转职将居保账户的 200 元划入职保，仅计 3 个职保月。年度个人缴费本金 120 元、集体补助本金 36 元，两向均清退个人缴费 20 元及集体补助 6 元，转入方清退后的账户对账值均为 674 元。两向算例由 `six_months_to_resident` 和 `six_months_to_employee` 核验。
 
 重复月份、重复居保年度、空的居保年度记录和居保余额不足清退均返回 `none`，表示台账须复核，不是法律上的资格否决。月册有效且居保余额恰好等于清退额时可完成对账，清退后只余职保账户原有储存额（`exact_resident_balance_accepted`）。模型不核定缴费月本身、退休资格、领取地、养老金金额或第 8 条重复领取待遇的追退。此处是规则核验，不登记缺陷。
+
+## 《公司法》股东催缴失权生命周期状态机与减资窗口挤压（`CnLaw/Semantics/CompanyForfeitureLifecycle.lean`，共 32 条公开语义定理）
+
+| 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
+|---|---|---|---|
+| 《公司法》第47条第1款、第98条第1款、第107条 | 有限责任公司 5 年历法出资截止日精确边界、股份有限公司发起人成立前全额实缴充要条件及第 51、52 条跨组织形式适用 | `CompanyForm`, `art51Art52AppliesTo`, `llcFiveYearDueDayValid`, `jscPromoterPaidUpfrontValid` | `art47_llc_due_day_none_iff`, `art47_llc_due_day_valid_iff`, `art47_llc_five_year_exact_boundary`, `art98_jsc_upfront_none_iff`, `art98_jsc_upfront_valid_iff` |
+| 《公司法》第51条第1款、第52条第1–2款（联动第73、75、124、128条与《民法典》第201、203条） | 确定性催缴失权状态机、书面催缴与 ≥ 60 日宽限期、最后一日提前失权拒否、部分缴款与已实缴股权保护、失权后不可普通缴款恢复及 6 个月处置与逾期补缴互斥 | `BoardApproval`, `boardApprovalValid`, `EquityState`, `stepPay`, `art51CallRequired`, `stepSendCallNotice`, `GraceCutoff`, `stepSendForfeitureNotice`, `stepDisposeWithin6Months`, `stepTriggerOtherShareholdersLiability` | `boardApproval_multi_none_iff`, `boardApproval_multi_pass_iff`, `art52_stepPay_conserves_capital`, `art52_stepPay_full_clears_debt`, `art52_stepPay_partial_reduces_unpaid_only`, `art52_pay_after_forfeiture_none`, `art52_call_some_iff`, `art52_call_rejects_defects`, `art52_forfeiture_requires_prior_call`, `art52_forfeiture_some_iff`, `art52_forfeiture_rejects_last_day_of_grace`, `art52_forfeiture_rejects_oral_or_invalid_board`, `art52_forfeiture_preserves_paid_equity`, `art52_disposal_and_liability_exclusive`, `art52_post_forfeiture_preserves_capital`, `art52_backfill_requires_verified_noncompletion`, `disposal_capital_distinguishes_cancellation` |
+| 《公司法》第52条第1–3款、第224条第2款（对照第225条第1款） | 发信生效 vs 到达起算 30 日异议起诉时间差、异议期跨过早期股权转让节点，以及第 224 条第 2 款 45 日债权人公告异议期对 6 个月处置期的全称窗口挤压与全链路具体算例 | `art52ObjectionDeadline`, `art52ObjectionFilingTimely`, `Art224ReductionSchedule`, `art224NominalScheduleValid`, `art224NominalCreditorWindowEnd`, `art224NominalCreditorWindowFits`, `art224CanApplyInDisposalWindow`, `art224CreditorProtectionEndsByDeadline` | `art52_objection_rejects_impossible_receipt`, `art52_objection_missing_receipt`, `art52_objection_timely_iff`, `art52_dispatch_vs_receipt_asymmetry`, `art52_objection_window_can_outlive_early_disposal`, `art224_fits_none_iff`, `art224_announcement_window_requires_later_day`, `art52_art224_window_squeeze_universal`, `art52_art224_max_announce_delay_squeeze`, `art52_full_lifecycle_concrete` |
+
+适用边界：与既有 `CompanyLaw.lean`（第 52 条第 2 款+第 66 条第 3 款表决权分母多解释复核及按分最大余数法补缴算法）及 `CompanyTransactions.lean`（第 266 条第 2 款存量公司过渡）互不重叠；5 年及 6 个月自然历法届满日由调用方依《民法典》第 201–203 条核定后传入；会议召集通知、失权股东兼任董事回避争议、非货币出资评估交付及第 49–51 条赔偿责任另行核定，不新增 `SEMANTIC_FAULTS`。
+
+第 51 条的催缴义务独立于第 52 条失权所需的宽限期。失权通知与股东异议分别使用核定的截止日期和时刻。处置模型接收已核实依法完成的事件，其他股东补缴须查明两种处置均未按期完成。2026 年登记材料规范适用时，公告第 45 日若恰为六个月末日，期限内已无申请日。
 
 ## 劳务派遣 10% 上限与第 25 条豁免
 
