@@ -1205,3 +1205,15 @@ Corpus sources: `corpus/civil_code_contracts.md` (Arts. 538–542) and `corpus/c
 | Art. 542: ab initio invalidity upon revocation | `isBindingAfterRevocation` | `art542_revoked_act_void_ab_initio` |
 
 **Scope boundaries:** One year (365 days) and five years (1825 days) are common-year arithmetic approximations; impairment of claim, counterparty knowledge, necessary expense quantification, and jurisdiction/joinder rules (Interp. Arts. 44, 46) remain external determinations.
+---
+
+## Civil Code Insecurity Defense Suspension, Notice & Resumption (`CnLaw/Semantics/InsecurityDefense.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Arts. 527–528). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 527: first-performer requirement, four statutory grounds, conclusive-evidence gate, and wrongful-suspension breach liability | `InsecurityGround`, `evaluateInsecurityDefense` | `art527_four_grounds_all_valid_with_evidence`, `art527_no_evidence_suspension_is_breach`, `art527_no_ground_suspension_is_breach`, `art527_not_first_performer_not_applicable` |
+| Art. 528: timely notice, resumption on appropriate security or restored capacity, grace-period expiry (day 130 vs. 131) termination transition, and `none` conservative fallback | `evaluateInsecurityDefense` | `art527_528_state_machine_concrete`, `art528_must_notify_after_valid_suspension`, `art528_appropriate_security_requires_resumption`, `art528_restored_capacity_prevents_termination`, `art528_missing_grace_or_dates_never_auto_terminates`, `art528_grace_expired_without_cure_allows_termination` |
+
+**Scope boundaries:** Evidentiary sufficiency, deterioration facts, appropriateness of security, and grace-period length remain external factual determinations; post-termination notice and consequences connect to Arts. 565–566.

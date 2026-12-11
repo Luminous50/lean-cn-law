@@ -1205,3 +1205,15 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 542 条：行为被撤销后自始没有法律约束力 | `isBindingAfterRevocation` | `art542_revoked_act_void_ab_initio` |
 
 **建模边界：**一年（365 日）与五年（1825 日）为平年整日算术近似；影响债权实现、相对人明知/应知、必要费用数额核定及诉讼管辖合并审理（解释第 44、46 条）由外部裁量。
+---
+
+## 《民法典》不安抗辩权中止履行、通知与恢复履行（`CnLaw/Semantics/InsecurityDefense.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 527、528 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 527 条：先履行主体限定、四类法定事由与确切证据门禁、无确切证据/无事由中止违约责任 | `InsecurityGround`, `evaluateInsecurityDefense` | `art527_four_grounds_all_valid_with_evidence`, `art527_no_evidence_suspension_is_breach`, `art527_no_ground_suspension_is_breach`, `art527_not_first_performer_not_applicable` |
+| 第 528 条：及时通知、提供适当担保或恢复履行能力恢复履行、宽限期届满（第 130 vs 131 日）视为表明不履行可解除及 `none` 保守兜底 | `evaluateInsecurityDefense` | `art527_528_state_machine_concrete`, `art528_must_notify_after_valid_suspension`, `art528_appropriate_security_requires_resumption`, `art528_restored_capacity_prevents_termination`, `art528_missing_grace_or_dates_never_auto_terminates`, `art528_grace_expired_without_cure_allows_termination` |
+
+**建模边界：**确切证据证明标准、四类经营/信用恶化事实、适当担保与合理期限长短均由外部事实认定；解除生效时点与解除后果衔接第 565、566 条。

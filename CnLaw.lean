@@ -133,6 +133,7 @@ import CnLaw.Semantics.FirstHireDoubleWage
 import CnLaw.Semantics.FiveYearLossCarryforward
 import CnLaw.Semantics.FlexibleRetirement
 import CnLaw.Semantics.IncomeTax
+import CnLaw.Semantics.InsecurityDefense
 import CnLaw.Semantics.LaborArbitrationLimitation
 import CnLaw.Semantics.LaborContract
 import CnLaw.Semantics.LaborDispatchRatio
