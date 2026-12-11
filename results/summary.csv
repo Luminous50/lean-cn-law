@@ -1,5 +1,5 @@
 family,kind,basis,count
-logic,ambiguity-or-gap,proved,6
+logic,ambiguity-or-gap,proved,5
 logic,asymmetric-default,proved,3
 logic,boundary-gap,proved,1
 logic,non-monotone-cliff,proved,2

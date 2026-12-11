@@ -70,3 +70,5 @@ open CnLaw.Semantics.DomesticAnnualTaxPipeline
 本模块接会计利润，不编制会计利润表；第22、25、27行及累计预缴仍须外部核实。第25行仅支持无所得减免或已核实全免项目，减半、混合或未分类事项会拒绝。A105010 收入和成本分别使用已核实列值，不自动认定视同销售或计算成本。专题串联示例统一不含视同销售，非零视同销售只由独立对账示例展示。还须核实期初余额、支付日期与合法性、销售和视同销售口径、公益捐赠资格、机器清单、人数/资产的季度平均值及各特殊项确实不适用。第42–44行非零、其他税收优惠或抵免、境外所得、跨地区分摊、加速折旧、特殊行业、专项捐赠、工资跨年补扣和申报舍入均不在本交付范围。各项规则见同目录的专题说明。
 
 **English scope.** Reproducible, exact, versioned domestic-main-form arithmetic, not full legal coverage or a live filing. The integration exposes signed settlement, rolls loss/donation/advertising ledgers into consecutive years, and refuses to treat unverified exceptions as zero. The fixtures cover the annual main rows, payment/equality/refund signs, both forms of carryforward over consecutive years, the small-enterprise threshold, and unsupported inputs.
+
+第27行：根据[税务总局 2025 年第 1 号公告附件](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5237968/content.html)，模型接收 A107030 核实的当年抵扣额，超过第24行减第25、26行后的非负余额即拒绝，不让第28行归零掩盖。验收覆盖 10,000／10,001 分、第25及26行均非零、普通亏损三组。

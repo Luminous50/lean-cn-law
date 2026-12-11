@@ -16,6 +16,7 @@ from __future__ import annotations
 import pathlib
 import re
 from dataclasses import dataclass, field
+from itertools import chain
 from typing import Dict, Iterator, List, Optional, Tuple, Union
 
 from civil_sources import civil_section_headings, civil_self_scopes
@@ -140,7 +141,7 @@ def parse_article_label(label: str) -> ArticleNumber:
 ITEM_RE = re.compile(r"^(?:（([一二三四五六七八九十百零]+)）|\(([一二三四五六七八九十百零]+)\))")
 SUBITEM_RE = re.compile(r"^(?:\d+[．.](?!\d)|\d+、|（\d+）)")
 HEADING_RE = re.compile(r"^#{1,6}\s+")
-APPENDIX_STOP_RE = re.compile(r"^(?:#{1,6}\s*)?(?:个人所得税税率表[一二]|附表|附件|附录)(?:[一二三四五六七八九十0-9\s（(]|$)")
+APPENDIX_STOP_RE = re.compile(r"^(?:#{1,6}\s*)?(?:个人所得税税率表[一二]|附表|附件|附录)(?:[一二三四五六七八九十0-9\s（(：:]|$)")
 NOT_XIANGDANG_YU_RE = re.compile(r"相当(?!于)")
 SECTION_HEADINGS = civil_section_headings()
 
@@ -358,7 +359,9 @@ def parse_single_markdown(
     return articles
 
 
-def parse_unnumbered_reply(law_id: str, path: pathlib.Path, rel_source: str) -> List[Article]:
+def parse_unnumbered_reply(
+    law_id: str, path: pathlib.Path, rel_source: str, *, multiline: bool = False,
+) -> List[Article]:
     """Keep explicit 一、二、 blocks without fabricating an official article number."""
     lines = path.read_text(encoding="utf-8").splitlines()
     markers = [i for i, line in enumerate(lines) if line.strip() == "<!-- INFO END -->"]
@@ -371,6 +374,9 @@ def parse_unnumbered_reply(law_id: str, path: pathlib.Path, rel_source: str) -> 
         m = re.match(r"^([一二三四五六七八九十]+)、", line.strip())
         if not m:
             if paras:
+                if multiline:
+                    paras[-1].text += "\n" + line.strip()
+                    continue
                 raise ValueError(f"Unscoped text after reply sections in {path}:{i}")
             continue  # The named addressee and preamble remain in the corpus.
         number = parse_cn_numeral(m.group(1))
@@ -379,7 +385,8 @@ def parse_unnumbered_reply(law_id: str, path: pathlib.Path, rel_source: str) -> 
         paras.append(Paragraph(len(paras) + 1, line.strip(), line_no=i))
     if not paras:
         raise ValueError(f"No reply sections in {path}")
-    article = Article(law_id, 0, "批复正文（无条号）", paras, [], rel_source, paras[0].line_no)
+    title = "规范正文（无条号）" if multiline else "批复正文（无条号）"
+    article = Article(law_id, 0, title, paras, [], rel_source, paras[0].line_no)
     article.open_texture = detect_open_texture(article.full_text)
     return [article]
 
@@ -488,11 +495,17 @@ def parse_china_law_dir(
 
 # Regexes for Chinese statutory cross-references
 SELF_SCOPE_MAP = {
+    "consumer_protection_law": "本法",
+    "consumer_protection_impl": "本条例",
     "legislation_law": "本法",
     "labor_contract_law": "本法",
     "labor_contract_law_impl": "本条例",
+    "labor_dispatch_interim_rules": "本规定",
+    "labor_arbitration_law": "本法",
     "income_tax_law": "本法",
     "income_tax_impl": "本条例",
+    "road_traffic_safety_law": "本法",
+    "road_traffic_safety_law_impl": "本条例",
     "civil_code_succession_interp1": "本解释",
     "enterprise_bankruptcy_law": "本法",
     "bankruptcy_interp2": "本规定",
@@ -505,16 +518,23 @@ SELF_SCOPE_MAP = {
     "work_injury_admin_interp": "本规定",
     "public_institution_personnel_interp": "本规定",
     "beneficial_ownership_measures": "本办法",
+    "enterprise_annuity_measures": "本办法",
 }
 
 SELF_SCOPE_MAP.update(civil_self_scopes())
 SELF_SCOPE_WORDS = {"本法", "本条例", "本编", "本解释", "本规定", "本办法"}
 
 CROSS_STATUTE_PREFIXES = {
+    "消费者权益保护法": "consumer_protection_law",
     "企业破产法": "enterprise_bankruptcy_law",
     "劳动合同法实施条例": "labor_contract_law_impl",
     "劳动合同法": "labor_contract_law",
+    "劳务派遣暂行规定": "labor_dispatch_interim_rules",
+    "劳动争议调解仲裁法": "labor_arbitration_law",
+    "调解仲裁法": "labor_arbitration_law",
     "个人所得税法": "income_tax_law",
+    "道路交通安全法": "road_traffic_safety_law",
+    "道路交通安全法实施条例": "road_traffic_safety_law_impl",
     "公司法": "company_law",
     "民法典": "civil_code",
     "刑法": "criminal_law_general",
@@ -559,13 +579,16 @@ PARAGRAPH_LABEL = rf"第{NUMERAL}款"
 CITATION_JOINER = r"(?:、|和|或者|以及|及)"
 # Consume item qualifiers so that a following article in the same statutory citation
 # remains in scope. The generated reference records its article or explicit paragraph.
-ITEM_LABEL = rf"第(?:{NUMERAL}|（{NUMERAL}）)项"
+ITEM_LABEL = rf"第(?:{NUMERAL}|（{NUMERAL}）|\({NUMERAL}\))项"
 ITEM_CHAIN = rf"(?:{ITEM_LABEL}(?:{CITATION_JOINER}{ITEM_LABEL})*)?"
 ARTICLE_CLAUSE = rf"{ARTICLE_LABEL}(?:至{ARTICLE_LABEL})?(?:{PARAGRAPH_LABEL})?{ITEM_CHAIN}"
 CLAUSE_GROUP_RE = re.compile(
     rf"《?(?:中华人民共和国)?(?P<statute>{STATUTE_NAMES})》?(?:（法释〔[0-9]{{4}}〕[0-9]+号）)?"
     rf"(?P<chain>{ARTICLE_CLAUSE}(?:{CITATION_JOINER}(?:{ARTICLE_CLAUSE}|{PARAGRAPH_LABEL}{ITEM_CHAIN}))*)"
 )
+# The traffic regulation uses unqualified article numbers after these verbs
+# when referring to its own registration or junction rules.
+TRAFFIC_IMPL_LOCAL_REF_RE = re.compile(rf"(?:按照|遵守)(?P<chain>{ARTICLE_CLAUSE})")
 CHAIN_TOKEN_RE = re.compile(
     rf"(?P<start>{ARTICLE_LABEL})(?:至(?P<end>{ARTICLE_LABEL}))?(?:第(?P<para>{NUMERAL})款)?"
     rf"|第(?P<para_only>{NUMERAL})款"
@@ -653,8 +676,12 @@ def extract_refs_for_corpus(
                 para_text = "\n".join([para.text] + para.items)
 
                 # 1. Explicit statute/self-law article & paragraph chains
-                for m in CLAUSE_GROUP_RE.finditer(para_text):
-                    statute_kw = m.group("statute")
+                implicit_refs = (
+                    TRAFFIC_IMPL_LOCAL_REF_RE.finditer(para_text)
+                    if law_id == "road_traffic_safety_law_impl" else ()
+                )
+                for m in chain(CLAUSE_GROUP_RE.finditer(para_text), implicit_refs):
+                    statute_kw = m.groupdict().get("statute", "本条例")
                     scope_mismatch = False
                     if statute_kw in SELF_SCOPE_WORDS:
                         target_law = law_id

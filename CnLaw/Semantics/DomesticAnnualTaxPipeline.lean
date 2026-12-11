@@ -37,7 +37,7 @@ theorem rejects_unsupported_relief (a : Nat) :
 inductive Error where
   | formOrYear | yearDoesNotFollowLedger | scope
   | projectReliefInput | projectReliefLimit | hospitalityInput | wageInput | machineInput | donationInput | advertisingInput
-  | worksheetInput
+  | investmentDeductionLimit | worksheetInput
   deriving Repr, DecidableEq
 
 structure State where
@@ -57,6 +57,7 @@ structure Facts where
   bookProfitFen : Int
   verifiedReduction22Fen : Nat
   projectRelief : ProjectRelief
+  /-- A107030 转入的当年已核实抵扣额，不能超过第24行减第25、26行后的非负余额。 -/
   verifiedInvestment27Fen : Nat
   industryQualified : Bool
   workerAvgNum : Nat
@@ -122,6 +123,26 @@ theorem deemed_sales_rows_separate (f : Facts) :
     (deemedSalesAdjustment f).decreaseFen = f.verifiedDeemedSalesCostFen :=
   ⟨rfl, rfl⟩
 
+/-- 第 27 行前的可抵扣余额：第 24 行减第 25 行及当年实际弥补的第 26 行。
+仅检查当年主表抵扣上限，不计算 A107030 资格或结转。 -/
+def investmentCapacity27Fen (losses : FiveYearLossCarryforward.Ledger)
+    (x : DomesticAnnualTaxBase.Inputs) : Nat :=
+  let income24 := DomesticAnnualTaxBase.adjusted24Fen x
+  let used26 := FiveYearLossCarryforward.row26Fen losses income24 x.relief25Fen
+  (income24 - x.relief25Fen - (used26 : Int)).toNat
+
+def checkInvestment27 (losses : FiveYearLossCarryforward.Ledger)
+    (x : DomesticAnnualTaxBase.Inputs) : Except Error Unit :=
+  if x.investmentDeduction27Fen ≤ investmentCapacity27Fen losses x then .ok ()
+  else .error .investmentDeductionLimit
+
+theorem investment_limit_iff (losses : FiveYearLossCarryforward.Ledger)
+    (x : DomesticAnnualTaxBase.Inputs) :
+    checkInvestment27 losses x = .ok () ↔
+      x.investmentDeduction27Fen ≤ investmentCapacity27Fen losses x := by
+  by_cases h : x.investmentDeduction27Fen ≤ investmentCapacity27Fen losses x <;>
+    simp [checkInvestment27, h]
+
 def prepare (s : State) (f : Facts) : Except Error Prepared := do
   let relief ← optionOr .projectReliefInput (projectRelief25Fen f.projectRelief)
   let pay ← optionOr .wageInput (WageAndWelfareAdjustment.rows f.payroll)
@@ -141,6 +162,7 @@ def prepare (s : State) (f : Facts) : Except Error Prepared := do
       f.verifiedInvestment27Fen⟩
   let m ← optionOr .hospitalityInput (BusinessEntertainmentAdjustment.mainInputs f.hospitality o raw)
   checkReliefLimit f.projectRelief (DomesticAnnualTaxBase.adjusted24Fen m)
+  checkInvestment27 s.losses m
   return ⟨pay, machines, d, ad, ds, m⟩
 
 def profile (f : Facts) : SmallLowProfitCIT.AnnualInputs :=
@@ -402,5 +424,25 @@ theorem acceptance_relief_uses_adjusted_income :
     let a := {baseCase with bookProfitFen := 10_000, other := ⟨0, 1_000⟩, projectRelief := .verifiedFullExemption 9_001}
     let b := {baseCase with bookProfitFen := 10_000, other := ⟨1_000, 0⟩, projectRelief := .verifiedFullExemption 11_000}
     errorCode (run zeroState a) = some .projectReliefLimit ∧ finalFen zeroState b = some 0 := by decide
+
+theorem acceptance_investment27_exact_and_over :
+    let f := {baseCase with bookProfitFen := 10_000}
+    finalFen zeroState {f with verifiedInvestment27Fen := 10_000} = some 0 ∧
+    errorCode (run zeroState {f with verifiedInvestment27Fen := 10_001}) =
+      some .investmentDeductionLimit := by decide
+
+theorem acceptance_investment27_after_relief_and_losses :
+    let s := {zeroState with losses := ⟨1_000,0,0,0,0⟩}
+    let f := {baseCase with bookProfitFen := 10_000, projectRelief := .verifiedFullExemption 2_000, verifiedInvestment27Fen := 7_000}
+    ((run s f).toOption.map fun r =>
+      (r.worksheet.calculation.row26Fen, r.worksheet.calculation.row28Fen)) = some (1_000, 0) ∧
+    errorCode (run s {f with verifiedInvestment27Fen := 7_001}) =
+      some .investmentDeductionLimit := by decide
+
+theorem acceptance_investment27_negative_income :
+    let f := {baseCase with bookProfitFen := -10_000}
+    ((run zeroState f).toOption.map fun r => r.next.losses.age1) = some 10_000 ∧
+    errorCode (run zeroState {f with verifiedInvestment27Fen := 1}) =
+      some .investmentDeductionLimit := by decide
 
 end CnLaw.Semantics.DomesticAnnualTaxPipeline

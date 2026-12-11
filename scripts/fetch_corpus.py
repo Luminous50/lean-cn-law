@@ -20,8 +20,9 @@ from dataclasses import asdict, dataclass
 from typing import List
 
 from tax_schedules import SCHEDULE_SOURCE, with_official_schedules
+import retirement_appendices
 from civil_sources import civil_specs
-from court_sources import OfficialSource, extract_official_text, fetch_official_text
+from court_sources import OfficialSource, extract_official_text, fetch_official_html, fetch_official_text
 
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -62,6 +63,92 @@ class CorpusSpec:
 
 SPECS: List[CorpusSpec] = [
     CorpusSpec(
+        id="pension_system_transition",
+        local_file="pension_system_transition.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="城乡养老保险制度衔接暂行办法",
+        title_en="Interim Measures for Linking Urban and Rural Pension Insurance Systems",
+        norm_level="normativeDocument",
+        enacted_date="2014-02-24",
+        amended_date="2014-02-24",
+        effective_date="2014-07-01",
+        expected_start_article=1,
+        document_number="人社部发〔2014〕17号",
+        official_source=OfficialSource(
+            url="https://www.mof.gov.cn/gp/xxgkml/shbzs/201403/t20140304_2512271.htm",
+            body_selector="class:sqxzbList2",
+            start_marker="第一条",
+            end_marker="第十一条",
+            expected_text_sha256="5a03b1de08d1b4344c912e18f5cd1bc841ed94d219f7e7bcb15a0e89f4c95bbd",
+        ),
+    ),
+    CorpusSpec(
+        id="social_insurance_law",
+        local_file="social_insurance_law.md",
+        lawrefbook_path="",
+        china_law_path="法律/社会保险法",
+        title_zh="中华人民共和国社会保险法",
+        title_en="Social Insurance Law of the People's Republic of China",
+        norm_level="nationalLaw",
+        enacted_date="2010-10-28",
+        amended_date="2018-12-29",
+        effective_date="2018-12-29",
+        expected_start_article=1,
+        official_source=OfficialSource(
+            url="https://jiangsu.chinatax.gov.cn/art/2018/12/29/art_23636_1723.html",
+            body_selector="id:zoom",
+            start_marker="第一章总则",
+            start_occurrence=2,
+            end_marker="第九十八条",
+            expected_text_sha256="2decb5c4ac0dfe56dc832b46a0d33f9f61c85a4cbcea71b6ac2364c165b920a5",
+        ),
+        document_number="中华人民共和国主席令第25号（2018年修法决定）",
+    ),
+    CorpusSpec(
+        id="unemployment_insurance_regulation",
+        local_file="unemployment_insurance_regulation.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="失业保险条例",
+        title_en="Unemployment Insurance Regulations",
+        norm_level="adminRegulation",
+        enacted_date="1998-12-26",
+        amended_date="1999-01-22",
+        effective_date="1999-01-22",
+        expected_start_article=1,
+        official_source=OfficialSource(
+            url="https://xzfg.moj.gov.cn/front/law/detail?LawID=517",
+            body_selector="class:law-chapter",
+            start_marker="第一章总则",
+            end_marker="第三十三条",
+            expected_text_sha256="8529352f2730250b762294a32e32b9ca450e2059f56742b407aa77c9c1586780",
+        ),
+        document_number="中华人民共和国国务院令第258号",
+    ),
+    CorpusSpec(
+        id="unemployment_benefit_measures",
+        local_file="unemployment_benefit_measures.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="失业保险金申领发放办法",
+        title_en="Measures for Claiming and Paying Unemployment Benefits",
+        norm_level="departmentalRule",
+        enacted_date="2000-10-26",
+        amended_date="2024-06-14",
+        effective_date="2024-06-14",
+        expected_start_article=1,
+        parent_law_id="unemployment_insurance_regulation",
+        official_source=OfficialSource(
+            url="https://rsj.liaoyuan.gov.cn/xxgk/zcwj/202605/t20260521_737509.html",
+            body_selector="class:TRS_Editor",
+            start_marker="第一章总则",
+            end_marker="第三十条",
+            expected_text_sha256="51eafef11bbdeb8be5060e2db39c258029a3f3ebce74a50318f9af73f4a6888c",
+        ),
+        document_number="劳动保障部令第8号（人力资源社会保障部令第53号第三次修订）",
+    ),
+    CorpusSpec(
         id="labor_contract_law",
         local_file="labor_contract_law.md",
         lawrefbook_path="社会法/劳动合同法(2012-12-28).md",
@@ -88,6 +175,50 @@ SPECS: List[CorpusSpec] = [
         effective_date="2008-09-18",
         expected_start_article=1,
         parent_law_id="labor_contract_law",
+    ),
+    CorpusSpec(
+        id="labor_dispatch_interim_rules",
+        local_file="labor_dispatch_interim_rules.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="劳务派遣暂行规定",
+        title_en="Interim Provisions on Labor Dispatch",
+        norm_level="departmentalRule",
+        enacted_date="2013-12-20",
+        amended_date="2014-01-24",
+        effective_date="2014-03-01",
+        expected_start_article=1,
+        parent_law_id="labor_contract_law",
+        official_source=OfficialSource(
+            url="https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20240813/t0035_1427021.html",
+            body_selector="id:ivs_content",
+            start_marker="第一章总则",
+            end_marker="第二十九条",
+            expected_text_sha256="6465a9216c139a97131be2e876426d000c7082f1be20687c60c2fe939562841d",
+        ),
+        document_number="中华人民共和国人力资源和社会保障部令第22号",
+    ),
+    CorpusSpec(
+        id="labor_arbitration_law",
+        local_file="labor_arbitration_law.md",
+        lawrefbook_path="",
+        china_law_path="法律/劳动争议调解仲裁法",
+        title_zh="中华人民共和国劳动争议调解仲裁法",
+        title_en="Labor Dispute Mediation and Arbitration Law of the PRC",
+        norm_level="nationalLaw",
+        enacted_date="2007-12-29",
+        amended_date="2007-12-29",
+        effective_date="2008-05-01",
+        expected_start_article=1,
+        official_source=OfficialSource(
+            url="https://chinajob.mohrss.gov.cn/c/2022-07-15/356212.shtml",
+            body_selector="class:detail_article",
+            start_marker="第一章总则",
+            start_occurrence=2,
+            end_marker="第五十四条",
+            expected_text_sha256="83a445c446008032dd0892282542dd2b8ed2843779a19a9d0f0889a5942498e3",
+        ),
+        document_number="中华人民共和国主席令第八十号",
     ),
     CorpusSpec(
         id="annual_leave_regulation",
@@ -131,6 +262,72 @@ SPECS: List[CorpusSpec] = [
             expected_text_sha256="a47fbc14b8cd41203fbc822d4de934c95a898b66daf2c918a03e4556764ed40d",
         ),
         document_number="中华人民共和国人力资源和社会保障部令第1号",
+    ),
+    CorpusSpec(
+        id="enterprise_annuity_measures",
+        local_file="enterprise_annuity_measures.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="企业年金办法",
+        title_en="Measures for Enterprise Annuities",
+        norm_level="departmentalRule",
+        enacted_date="2017-12-18",
+        amended_date="2017-12-18",
+        effective_date="2018-02-01",
+        expected_start_article=1,
+        official_source=OfficialSource(
+            url="https://www.gov.cn/zhengce/2022-08/31/content_5711313.htm",
+            body_selector="id:UCAP-CONTENT",
+            start_marker="第一章",
+            end_marker="本办法施行之日已经生效的企业年金方案",
+            expected_text_sha256="fade77188b1a036fca8251d8d3603a27b200f0c054ec6741ef35ccf0a6bad937",
+        ),
+        document_number="人力资源社会保障部、财政部令第36号",
+    ),
+    CorpusSpec(
+        id="pension_transfer_measures",
+        local_file="pension_transfer_measures.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="城镇企业职工基本养老保险关系转移接续暂行办法",
+        title_en="Interim Measures for the Transfer and Continuation of Basic Pension Insurance for Urban Enterprise Employees",
+        norm_level="normativeDocument",
+        enacted_date="2009-12-28",
+        amended_date="2009-12-28",
+        effective_date="2010-01-01",
+        expected_start_article=1,
+        official_source=OfficialSource(
+            url="https://www.beijing.gov.cn/zhengce/gwywj/201001/t20100101_781119.html",
+            body_selector="class:TRS_UEDITOR",
+            start_marker="第一条",
+            end_marker="第十三条",
+            expected_text_sha256="619d6bc5f5848f62efef3de452ab9c499b0791edd25d34b26f2cb184e26ac4f6",
+        ),
+        document_number="国办发〔2009〕66号",
+    ),
+    CorpusSpec(
+        id="pension_transfer_opinions",
+        local_file="pension_transfer_opinions.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="关于城镇企业职工基本养老保险关系转移接续若干具体问题的意见",
+        title_en="Opinions on Specific Issues in Transferring Basic Pension Insurance for Urban Enterprise Employees",
+        norm_level="normativeDocument",
+        enacted_date="2010-09-26",
+        amended_date="2010-09-26",
+        effective_date="2010-09-26",
+        expected_start_article=0,
+        parent_law_id="pension_transfer_measures",
+        corpus_format="unnumbered_sections",
+        official_source=OfficialSource(
+            url="https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201009/t20100926_781284.html",
+            body_selector="class:TRS_UEDITOR",
+            start_marker="一、关于统筹基金",
+            end_marker="参保人员在《暂行办法》实施前已办理了基本养老保险关系转移接续手续",
+            mark_headings=False,
+            expected_text_sha256="14bd3ec04964cac6f58b453e4b3b65301e39c5a466afe744fb64ddb248b2cd3b",
+        ),
+        document_number="人社部发〔2010〕70号",
     ),
     CorpusSpec(
         id="income_tax_law",
@@ -606,6 +803,116 @@ SPECS.append(CorpusSpec(
     ),
 ))
 
+# Consumer fraud: official full-text editions, issue #189.
+SPECS.extend([
+    CorpusSpec(
+        id='consumer_protection_law', local_file='consumer_protection_law.md',
+        lawrefbook_path="", china_law_path="", title_zh='中华人民共和国消费者权益保护法',
+        title_en='Consumer Rights Protection Law of the PRC', norm_level='nationalLaw',
+        enacted_date='1993-10-31', amended_date='2013-10-25', effective_date='2014-03-15',
+        expected_start_article=1, document_number='中华人民共和国主席令第七号',
+        parent_law_id=None,
+        official_source=OfficialSource(
+            url='https://nync.ln.gov.cn/nync/index/lnsnyfzfwzx/zcfg/E881B0F5E554459297B7D07DA96041B0/index.shtml', body_selector="class:TRS_Editor",
+            start_marker="第一条", end_marker='第六十三条',
+            expected_text_sha256='5038038e417a6521fde53645642f96dff64285885d4c2c7a2da78fabab81f07a',
+        ),
+    ),
+    CorpusSpec(
+        id='consumer_protection_impl', local_file='consumer_protection_impl.md',
+        lawrefbook_path="", china_law_path="", title_zh='中华人民共和国消费者权益保护法实施条例',
+        title_en='Implementing Regulations for the Consumer Rights Protection Law of the PRC', norm_level='adminRegulation',
+        enacted_date='2024-03-15', amended_date='2024-03-15', effective_date='2024-07-01',
+        expected_start_article=1, document_number='中华人民共和国国务院令第778号',
+        parent_law_id='consumer_protection_law',
+        official_source=OfficialSource(
+            url='https://www.mee.gov.cn/zcwj/gwywj/202403/t20240320_1068830.shtml', body_selector="class:TRS_Editor",
+            start_marker="第一条", end_marker='第五十三条',
+            expected_text_sha256='0174b36229325afcc1dde1061776ab280bc361de4243067b7639f35bffe234c7',
+        ),
+    ),
+])
+SPECS.extend([
+    CorpusSpec(
+        id="road_traffic_safety_law", local_file="road_traffic_safety_law.md",
+        lawrefbook_path="", china_law_path="法律/道路交通安全法",
+        title_zh="中华人民共和国道路交通安全法",
+        title_en="Road Traffic Safety Law of the People's Republic of China",
+        norm_level="nationalLaw", enacted_date="2003-10-28", amended_date="2021-04-29",
+        effective_date="2021-04-29", expected_start_article=1,
+        document_number="中华人民共和国主席令第八十一号（修改决定）",
+        official_source=OfficialSource(
+            url="https://www.sdcourt.gov.cn/jningweisfy/385991/385992/7417885/index.html",
+            body_selector="id:Zoom", start_marker="第一章 总则", start_occurrence=2,
+            end_marker="第一百二十四条 本法自2004年5月1日起施行。",
+            expected_text_sha256="264dcb4b736b7962979a59171fd6e659870e6974981a06f0427cf9119a127ac0",
+        ),
+    ),
+    CorpusSpec(
+        id="road_traffic_safety_law_impl", local_file="road_traffic_safety_law_impl.md",
+        lawrefbook_path="", china_law_path="行政法规/道路交通安全法实施条例",
+        title_zh="中华人民共和国道路交通安全法实施条例",
+        title_en="Implementing Regulations for the Road Traffic Safety Law of the PRC",
+        norm_level="adminRegulation", enacted_date="2004-04-30", amended_date="2017-10-07",
+        effective_date="2017-10-07", expected_start_article=1, parent_law_id="road_traffic_safety_law",
+        document_number="中华人民共和国国务院令第六百八十七号（修改决定）",
+        official_source=OfficialSource(
+            url="https://xzfg.moj.gov.cn/front/law/detail?LawID=75",
+            body_selector="class:law-chapter", start_marker="第一章 总则",
+            end_marker="第一百一十五条 本条例自2004年5月1日起施行。",
+            expected_text_sha256="5b9e3d77569a1a6cbfdf2f519e717fc7e28704baaeca1568fbac8431819ae142",
+        ),
+    ),
+])
+
+
+SPECS.extend([
+    CorpusSpec(
+        id=retirement_appendices.CORPUS_ID,
+        local_file="gradual_retirement_decision.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="全国人民代表大会常务委员会关于实施渐进式延迟法定退休年龄的决定",
+        title_en="NPC Standing Committee Decision on Gradually Raising the Statutory Retirement Age",
+        norm_level="nationalLaw",
+        enacted_date="2024-09-13",
+        amended_date="2024-09-13",
+        effective_date="2025-01-01",
+        expected_start_article=1,
+        official_source=OfficialSource(
+            url="https://www.gov.cn/yaowen/liebiao/202409/content_6974294.htm",
+            body_selector="id:UCAP-CONTENT",
+            start_marker="（2024年9月13日第十四届全国人民代表大会常务委员会第十一次会议通过）",
+            end_marker="4．提高最低缴费年限情况表",
+            mark_headings=False,
+            expected_text_sha256="3e1ba33c1571470b12817518e4dc709448685e247f817627bf0058e2319f7bcb",
+        ),
+    ),
+    CorpusSpec(
+        id="flexible_retirement_interim_measures",
+        local_file="flexible_retirement_interim_measures.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="实施弹性退休制度暂行办法",
+        title_en="Interim Measures for Implementing Flexible Retirement",
+        norm_level="normativeDocument",
+        enacted_date="2024-12-31",
+        amended_date="2024-12-31",
+        effective_date="2025-01-01",
+        expected_start_article=1,
+        parent_law_id=retirement_appendices.CORPUS_ID,
+        document_number="人社部发〔2024〕94号",
+        official_source=OfficialSource(
+            url="https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202509/t20250929_4213668.html",
+            body_selector="class:trs_paper_default",
+            start_marker="人社部发〔2024〕94号",
+            end_marker="第十四条",
+            mark_headings=False,
+            expected_text_sha256="9e17647cbba97e3dee9c94b70fbb833009f29193a73a525dee7343b2c57b5989",
+        ),
+    ),
+])
+
 
 def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
     encoded = urllib.parse.quote(lawrefbook_path, safe="/")
@@ -640,7 +947,8 @@ def main() -> None:
     parser.add_argument("--only", nargs="+", choices=[s.id for s in SPECS],
                         help="Refresh these entries, verifying SHA-256 of all other entries.")
     parser.add_argument("--official-html-dir", type=pathlib.Path,
-                        help="Read <corpus-id>.html official snapshots (and income_tax_schedules.html for the tax appendices).")
+                        help="Read <corpus-id>.html snapshots (plus income_tax_schedules.html or "
+                             "retirement_appendices.html for the respective appendices).")
     args = parser.parse_args()
     selected = args.only
     manifest_path = CORPUS_DIR / "manifest.json"
@@ -687,6 +995,12 @@ def main() -> None:
             else:
                 appendix = fetch_official_text(SCHEDULE_SOURCE)
             text = with_official_schedules(text, appendix)
+        if spec.id == retirement_appendices.CORPUS_ID:
+            appendix_html = (
+                (args.official_html_dir / "retirement_appendices.html").read_text(encoding="utf-8-sig")
+                if args.official_html_dir else fetch_official_html(retirement_appendices.SOURCE_URL)
+            )
+            text += "\n" + retirement_appendices.extract_appendices(appendix_html)
         normalized = text.replace("\r\n", "\n").replace("\r", "\n")
         if not normalized.endswith("\n"):
             normalized += "\n"
@@ -714,6 +1028,8 @@ def main() -> None:
         }
         if spec.id == "income_tax_law":
             entry["schedule_source_url"] = SCHEDULE_SOURCE.url
+        if spec.id == retirement_appendices.CORPUS_ID:
+            entry["appendix_source_url"] = retirement_appendices.SOURCE_URL
         if spec.document_number:
             entry["document_number"] = spec.document_number
         if spec.historical_edition_of:

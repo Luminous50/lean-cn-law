@@ -163,7 +163,7 @@ Beyond the 11 Phase-1 findings, Stage II adds **11** machine-verified entries to
 
 ### Legal review of registered findings
 
-Of the 22 registered findings, 18 retain their classifications. Three Phase-1 entries (notice pay, same-day wills, and the simultaneous-death model) and one Stage-II entry (the *Company Law* forfeited-equity voting denominator) retain their stable identifiers while their classifications are placed under review and excluded from confirmed totals. [Phase 1 archived report](../../site/en/research/phase-1.html#findings) · [Community review #27](https://github.com/lean-cn-law/lean-cn-law/issues/27) · [Doctrinal review #160](https://github.com/lean-cn-law/lean-cn-law/issues/160) · [Multi-interpretation architecture #169](https://github.com/lean-cn-law/lean-cn-law/issues/169) · [Current classification counts](../../results/summary.json)
+When the Phase II archive was released, 18 of its 22 registered findings retained their classifications. Three Phase-1 entries (notice pay, same-day wills, and the simultaneous-death model) and one Stage-II entry (the *Company Law* forfeited-equity voting denominator) retained their stable identifiers, and their classifications were placed under review and excluded from the confirmed total. [Phase 1 archived report](../../site/en/research/phase-1.html#findings) · [Community review #27](https://github.com/lean-cn-law/lean-cn-law/issues/27) · [Doctrinal review #160](https://github.com/lean-cn-law/lean-cn-law/issues/160) · [Multi-interpretation architecture #169](https://github.com/lean-cn-law/lean-cn-law/issues/169) · [Current classification counts](../../results/summary.json)
 
 - **Notice pay and severance (`bd47a752954c`, classification under review).** Under Article 40 of the Labor Contract Law, an employer may, in the prescribed circumstances, pay an additional month's wages in lieu of thirty days’ written notice. Article 20 of the Implementing Regulation uses the preceding month's wage standard. Article 47(3) uses a twelve-month average for severance. The Lean example shows that the two bases can differ when the last month is below the earlier average. The payments serve different purposes. Assessing whether the difference causes a problem requiring amendment calls for evidence about the grounds for termination, wage components and judicial reasoning. [Labor Contract Law](../../corpus/labor_contract_law.md) · [Implementing Regulation](../../corpus/labor_contract_law_impl.md)
 - **Conflicting same-day wills (`7947be8b21d0`, classification under review).** Civil Code Article 1142(3) gives effect to the last will. The Lean example has two wills with the same calendar date and different beneficiaries. Comparing the year, month and day alone identifies neither as later. Witnesses or recording evidence can still establish execution order. The outstanding question concerns the burden of proof and the disposition when all available evidence still leaves the order unresolved. Intestate succession for the conflicting provisions was one proposed rule tested by the project. [Civil Code Articles 1134–1137 and 1142](../../corpus/civil_code_succession.md)
@@ -203,13 +203,13 @@ Of the 22 registered findings, 18 retain their classifications. Three Phase-1 en
   - If the two debts fall due in the opposite order, paying as they fall due matches the static priority.
 - **Lean 4 Proof**: [`art43_pay_as_you_go_path_dependence`](../../CnLaw/Semantics/Bankruptcy.lean).
 
-#### 14. [Legislative Technical Defect] Article 113(3): Executive Wages "Calculated at the Average Wage" Literally Raise the Claims of Below-Average Earners
+#### 14. [Under Doctrinal Review] Article 113(3): Ordinary Wage Arrears and the Average-Wage Comparison
 - **Statutory Text** (*Enterprise Bankruptcy Law*, Article 113, Paragraph 3):
   > "The wages of the directors, supervisors, and senior managers of the bankrupt enterprise shall be calculated at the average wage of the employees of that enterprise."
-- **Where the Defect Lies**: The paragraph says "calculated at" without the condition "where higher than the average wage." Read literally, every such person's unpaid wages are converted to the average wage, so those who earn less than the average (typically an employee supervisor drawn from the shop floor) are raised to it.
+- **Model premise**: Replacing a below-average wage with the enterprise average gives a calculated amount above actual arrears. Whether a court recognizes the larger amount in an ordinary arrears case remains open.
 - **Worked Example**: An employee supervisor earns 4,000 RMB per month; the enterprise's average monthly wage is 6,000 RMB; 6 months of wages are unpaid.
   - Actual arrears: 6 × 4,000 = **24,000 RMB**;
-  - Wage claim on the literal reading: 6 × 6,000 = **36,000 RMB**; the extra 12,000 RMB would crowd out creditors of the same and lower ranks.
+  - Wage claim on the literal reading: 6 × 6,000 = **36,000 RMB**; the arithmetic difference is RMB 12,000.
 - **Scope of the judicial interpretation.** Article 24(3) of Bankruptcy Interpretation II addresses a claim arising from return of wages received while employee wages were generally in arrears under Article 24(1)(2). The average-wage portion is paid as wage arrears, and the excess may be paid as an ordinary claim. Article 15 of the separate transitional provisions directs adjustment of executive wage claims in bankruptcy cases pending when the 2006 Act took effect. For other arrears, any conclusion about priority requires its own authority. [Bankruptcy Interpretation II](https://www.court.gov.cn/fabu/xiangqing/5681.html) · [Transitional provisions](https://zmdzy.hncourt.gov.cn/upload/file/20250710/20250710152928_18122.pdf)
 - **Lean 4 Proofs**: [`art113_exec_wage_literal_exceeds_actual_debt`](../../CnLaw/Semantics/Bankruptcy.lean) (a universal theorem holding for any **positive** number of unpaid months and **any** monthly wage below the average) and [`art113_exec_wage_concrete_supervisor`](../../CnLaw/Semantics/Bankruptcy.lean).
 
@@ -571,11 +571,91 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 ---
 
+
+---
+
+### Civil Code Property Book Verification: Co-Ownership 2/3 Disposal Threshold & Preemptive Right Deadlines (Arts. 301, 305–306 & Property Interp. I Arts. 9, 11–13)
+
+`CnLaw/Semantics/CoOwnershipPreemption.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) of the two-thirds share threshold for co-owned property disposal, the four-tier statutory preemptive-right deadline hierarchy, statutory exclusions, and proportional allocation among competing co-owners.
+
+- **Exact 2/3 Cross-Multiplication Threshold & 15-Day Anti-Shortening Floor**: Uses exact `3 * consentingShare ≥ 2 * totalShare` arithmetic (66/100 rejected, 67/100 and 2/3 approved, joint co-ownership requiring unanimity) and proves that under Property Interp. I Art. 11(2) a notice specifying fewer than 15 days is floored at `deliveryDay + 15`, while the all-`none` unnotified fallback resolves to `transferDay + 180` ([`art301_two_thirds_and_joint_concrete`](../../CnLaw/Semantics/CoOwnershipPreemption.lean), [`interp1_art11_deadline_cliffs_concrete`](../../CnLaw/Semantics/CoOwnershipPreemption.lean)).
+- **Exclusions & Proportional Allocation Conservation**: Proves exclusions for inheritance/legacy (Art. 9), internal co-owner transfers (Art. 13), and material term alterations (Art. 12), and establishes universal conservation `allocA + allocB + rem = transferredShare` under Art. 306(2) ([`art306_competing_allocation_conserved`](../../CnLaw/Semantics/CoOwnershipPreemption.lean)).
+
+
+---
+
+### Civil Code Property Book Verification: Objection & Pre-Notice Registration Expiry and Bona Fide Acquisition Bars (Arts. 220–221, 311 & Property Interp. I Arts. 4–5, 14–15, 20)
+
+`CnLaw/Semantics/RegistryProtectionBonaFide.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) of the 15-day objection-registration expiry, the 90-day pre-notice registration expiry and claim-extinguishment termination, and their statutory blocking effects on immovable bona fide acquisition.
+
+- **15-Day Objection & 90-Day Pre-Notice Cliffs**: Verifies exact day-15 vs. day-16 objection expiry when no lawsuit is filed, day-90 vs. day-91 pre-notice expiry when no final registration is applied for, immediate termination upon claim extinguishment, and the synchronized blocking and lifting of bona fide acquisition ([`art220_objection_15day_cliff_concrete`](../../CnLaw/Semantics/RegistryProtectionBonaFide.lean), [`art221_prenotice_90day_cliff_concrete`](../../CnLaw/Semantics/RegistryProtectionBonaFide.lean), [`bona_fide_block_and_release_concrete`](../../CnLaw/Semantics/RegistryProtectionBonaFide.lean)).
+- **Universal Statutory Bars**: Proves that any active objection registration, unconsented active pre-notice registration, recorded judicial seizure (Interp. I Art. 15(1)–(3)), or void/revoked transfer contract (Interp. I Art. 20) universally defeats immovable bona fide acquisition.
+
+
+---
+
+### Civil Code Property Book Verification: Movable Bona Fide Acquisition, 2-Year Lost Property Recovery & 1-Year State Escheat (Arts. 311–312, 317–318)
+
+`CnLaw/Semantics/LostPropertyAcquisition.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) of immediate bona fide acquisition for entrusted movables, the 2-year recovery right for lost property, auction/licensed-dealer reimbursement and recourse conservation, finder embezzlement forfeiture, and 1-year state escheat after public notice.
+
+- **2-Year (730-Day) Recovery Cliff & Reimbursement-Recourse Equality**: Contrasts immediate acquisition for entrusted movables against lost property where an owner who learns of the transferee on day 100 can recover on day 830 (reimbursing 50,000 RMB with an equal 50,000 RMB recourse claim if bought at auction/licensed dealer, or 0 RMB via private sale) but loses recovery on day 831 ([`art311_art312_cliff_and_reimbursement_concrete`](../../CnLaw/Semantics/LostPropertyAcquisition.lean), [`art312_reimbursement_equals_recourse`](../../CnLaw/Semantics/LostPropertyAcquisition.lean)).
+- **Embezzlement Forfeiture & 1-Year (365-Day) Escheat Cliff**: Proves that finder embezzlement zeroes both custody expenses and promised rewards ([`art317_embezzlement_forfeits_all_claims`](../../CnLaw/Semantics/LostPropertyAcquisition.lean)), and that unclaimed lost property escheats to the State on day 366 (never on day 365 or when `noticePublishedDay = none`) ([`art318_one_year_escheat_cliff_concrete`](../../CnLaw/Semantics/LostPropertyAcquisition.lean)).
+
+
+---
+
+### Civil Code Property Book Verification: Forfeiture-Clause Conversion, 60-Day Lien Grace, Mortgage Limitation & Max-Amount Crystallization (Arts. 401, 413, 419, 423, 428, 453, 455)
+
+`CnLaw/Semantics/SecurityLiquidationAndLimits.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) of forfeiture-clause liquidation conversion and double conservation, the 60-day lien grace period with its perishable exception, mortgage main-claim limitation protection, and 2-year maximum-amount mortgage crystallization.
+
+- **Forfeiture-Clause Invariance & Double Conservation**: Proves that pre-maturity forfeiture clauses (Arts. 401, 428) neither transfer direct title nor extinguish statutory priority, and universally preserve both `payout + surplus = proceeds` and `payout + deficiency = debt` (e.g., 600,000 RMB debt on 1,000,000 RMB collateral returns 400,000 RMB surplus to the owner, [`art401_art428_forfeiture_clause_invariance`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean), [`art413_art455_liquidation_double_conservation`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)).
+- **60-Day Lien Grace, Art. 419 Limitation & Art. 423 2-Year Crystallization Cliffs**: Verifies day-59 vs. day-60 lien realization and day-0 perishable waiver ([`art453_lien_60day_and_perishable_cliff_concrete`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)), Art. 419 limitation expiry ([`art419_mortgage_limitation_protection`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)), and Art. 423 day-729 vs. day-730 crystallization with immediate statutory-event override ([`art423_max_mortgage_2year_cliff_concrete`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)).
+
+
+---
+
+### Civil Code Property Book Verification: Usufruct Terms, Habitation Right & 1-Year Possession Exclusion Period (Arts. 235, 332, 359, 368–370, 462)
+
+`CnLaw/Semantics/UsufructHabitationPossession.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) of rural land contract term ladders, residential automatic renewal, habitation right registration/non-transferability/extinguishment and mortgage priority, and the 1-year exclusion period for possession recovery.
+
+- **Usufruct Term Ladder & Habitation Right Boundaries**: Proves the statutory inclusion ladder `arable (30y) ⊆ grassland (30–50y) ⊆ forest (30–70y)` and residential auto-renewal ([`art332_rural_term_inclusion_ladder`](../../CnLaw/Semantics/UsufructHabitationPossession.lean)), establishes that unregistered (`none`) habitation rights never activate, transfer/inheritance remains universally prohibited regardless of attempted clauses, death always extinguishes the right, and habitation vs. mortgage priority follows strict registration order ([`art369_transfer_and_inheritance_always_prohibited`](../../CnLaw/Semantics/UsufructHabitationPossession.lean), [`habitation_mortgage_strict_registration_order`](../../CnLaw/Semantics/UsufructHabitationPossession.lean)).
+- **Art. 462(2) 1-Year Exclusion Period Immunity to Tolling**: Proves that possession recovery survives on day 365 and extinguishes on day 366 regardless of any claimed suspension days, while the owner's Art. 235 vindication claim is unaffected ([`art462_exclusion_period_immune_to_suspension`](../../CnLaw/Semantics/UsufructHabitationPossession.lean), [`art462_vs_art235_one_year_cliff_concrete`](../../CnLaw/Semantics/UsufructHabitationPossession.lean)).
+
+
+---
+
+### Civil Code Succession Book Verification: Six Statutory Will Formalities & Witness Disqualification (Arts. 1134–1140)
+
+`CnLaw/Semantics/WillFormalityRequirements.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) covering all six statutory will forms (holographic, scribed, printed, audio-video, oral, notarized) together with Article 1140 witness disqualifications.
+
+- **Per-Page Printed Will Enforcement (Art. 1136)**: Universally proves that any single non-compliant page (missing testator signature, fewer than 2 qualified witness signatures, or incomplete `Option Nat` year/month/day) or an empty page list invalidates the entire printed will, anchored by a concrete 3-page test where page 2 lacks a testator or second witness signature ([`art1136_printed_missing_page2_signature_invalid_concrete`](../../CnLaw/Semantics/WillFormalityRequirements.lean), [`art1136_printed_any_invalid_page_invalidates_will`](../../CnLaw/Semantics/WillFormalityRequirements.lean)).
+- **Oral Will Dual-Condition Expiry & Witness Exclusions (Arts. 1138, 1140)**: Proves that an oral will becomes invalid whenever the emergency has ended and the testator is able to make a written or audio-video will (while surviving if the emergency continues or the testator remains unable), and proves that all three categories under Art. 1140 are excluded from the two-witness count across scribed, audio-video, and oral wills ([`art1138_oral_invalid_when_emergency_ended_and_capable`](../../CnLaw/Semantics/WillFormalityRequirements.lean), [`art1140_disqualified_witness_never_counts`](../../CnLaw/Semantics/WillFormalityRequirements.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.
 
 <!-- phase:v0.3 -->
+
+### A two-period VAT general method check
+
+Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input credit and additional credit remain separate; the synthetic second period yields 40 fen payable. The check does not validate eligibility, rounding or filing.
+
+## Worked example of enterprise annuity vesting on changing jobs
+
+The same illustrative plan vests one eighth per completed year. After six years, RMB 3,000 of RMB 4,000 in credited employer contributions and returns vests on ordinary voluntary resignation with no other full-vesting ground. Changing only the reason to dismissal by the employer without worker fault vests all RMB 4,000 under Art. 20 item (3). Personal contributions and returns vest in both cases. Transfer or retention under Art. 22 does not change the vested amount. This is a rule check. [Lean](../../CnLaw/Semantics/EnterpriseAnnuity.lean)
+
+## VAT rate treatment under Articles 12 and 13
+
+For 9% and 13%, a verified single transaction with the 9% activity principal uses 9%. Verified multiple transactions with sales amounts not separately accounted for use 13%. Merely missing evidence does not trigger the higher rate. [Lean](../../CnLaw/Semantics/VatRateEdges.lean) · [模型边界 / Scope](../vat-rate-edges.md)
+
+## Exact output-tax calculation at ordinary positive rates
+
+RMB 100 at 13% gives RMB 13 of mathematical output tax. A fractional-fen line is not rounded by this check. Actual 0B01 remains linked to the after-deduction rows of the schedule. [Lean](../../CnLaw/Semantics/VatDomesticOutput.lean) · [模型边界 / Scope](../vat-domestic-output.md)
+
+## How do verified domestic special VAT invoices feed 0B02?
+
+For two eligible special VAT invoices with RMB 13 and RMB 9 of VAT confirmed for deduction this period, general-item 0B02 is RMB 22 if there are no other input amounts or input tax for immediate refund items. Invoices with duplicate canonical IDs in the list, incomplete evidence, and mixed uses requiring allocation are rejected by this model. Missing information is not zero. The model does not verify invoices or determine legal eligibility. [Lean](../../CnLaw/Semantics/VatInputCredit.lean)
 
 ## How does a court determine interest on a private loan?
 
@@ -609,6 +689,10 @@ Suppose an agency refuses work-injury benefits because the worker has sued the t
 
 A continuously employed worker in the five-day band spends 151 calendar days with one employer and 214 with another. Each period rounds down to two days. If the worker already took two days with the former employer, zero days are payable as untaken leave when leaving. If the new employer schedules its two days and the worker takes them, actual leave totals four days. A split of 146 and 219 days yields five days of actual leave if the worker takes the full allocations of two and three. Lean checks every split. Any claim for additional leave or payment in an individual case remains for legal review. [Provisions and assumptions](legal-mapping.md#annual-leave-proration-when-an-employee-changes-employers-within-a-year) · [Issue #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)
 
+### Pension benefit location after cross-province employment
+
+Rule check: once the person qualifies for benefits, with the current basic pension relationship in non-household province C and 180, 120 and 119 credited months in A, B and C respectively, B is selected. At 120 months in C, C is selected. This follows the statutory order and threshold and is not classified as a defect. [Lean theorems and example](../../CnLaw/Semantics/PensionBenefitLocation.lean)
+
 ## How successive receipts discharge both debts
 
 After a court upholds subrogation, the debtor’s counterparty pays the creditor. If the two claims are CNY 80,000 and 50,000, receiving 30,000 leaves 50,000 and 20,000. Subsequent receipts count toward the same award. [Legal source](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [#227](https://github.com/lean-cn-law/lean-cn-law/issues/227)
@@ -616,6 +700,14 @@ After a court upholds subrogation, the debtor’s counterparty pays the creditor
 ## Establishing a statutory deposit and recovering it
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)
+
+## Statutory age alone does not end a contract during flexible delayed retirement
+
+Under a valid delay agreement, employment continues until the agreed end or an earlier end by mutual agreement. Basic pension benefits begin in the month after the approved retirement month. Omitting the delay rule falsely flags both termination and continuation in the same month. The full model excludes that false positive and registers no legislative defect. [Provisions, scope, and replay](legal-mapping.md#when-employment-ends-during-flexible-delayed-retirement)
+
+## Numerical limits for non-full-time employment
+
+Articles 68 and 72 of the Labor Contract Law give separate checks for the ordinary daily average and weekly total with one employer, the applicable minimum hourly wage, and the settlement-and-payment cycle. Exactly 24 hours in a week and a 15-day cycle meet their limits. An extra minute or an extra day respectively exceeds the limit. Hourly pay at the applicable minimum meets it, and one fen less falls short. Checks with insufficient facts remain pending, and no numerical result determines how the employment should be classified. [Provisions and proofs](legal-mapping.md#working-time-hourly-pay-and-settlement-cycles-in-non-full-time-employment)
 
 ## Renewal after two fixed-term contracts
 
@@ -651,6 +743,14 @@ Across two nonoverlapping segments covering a 365-day year at a fixed band, roun
 
 Two people are injured in one collision. One sues. The other receives notice, has yet to sue and has expressed no waiver. Where the Guangdong High Court guidance applies, the court notifies other known victims and reserves compulsory motor insurance coverage for those who have expressed no waiver. If both sue concurrently, the national interpretation's loss-proportional rule applies. The model records filing, notice and waiver separately. Amounts to reserve and practices in other regions require their own evidence. [Issue #230](https://github.com/lean-cn-law/lean-cn-law/issues/230) · [Sources and model](legal-mapping.md#concurrent-filing-and-reservation-of-compulsory-motor-insurance)
 
+## Additional VAT credit: detail-to-main return
+
+With 8 fen of available credit and 6 fen of tax before credit, the model applies 6 fen and retains 2. A negative adjustment amount such as −12 fen is routed outside the verified slice, not turned into extra credit. [Lean](../../CnLaw/Semantics/VatAdditionalCredit.lean) · [模型边界 / Scope](../vat-additional-credit.md)
+
+## Current VAT due for the general-items column
+
+RMB 10 before adjustments, RMB 1 of additional credit, RMB 2 of reduction and RMB 3 of prepayment credit give RMB 7 in row 0B20 and RMB 4 in 0C02. A reported prepayment credit beyond the cap is outside this model, not silently truncated. [Lean](../../CnLaw/Semantics/VatCurrentSettlement.lean) · [模型边界 / Scope](../vat-current-settlement.md)
+
 ## Can a court exempt an offender from punishment after wages are paid during trial?
 
 A Shenzhen appellate court upheld a conviction for refusing to pay wages and granted an exemption under the Criminal Law's general provisions. The court considered voluntary surrender, repayment, the circumstances of the offence and letters from the workers requesting leniency. In a Shaoxing case with voluntary surrender and full payment before judgment, the court imposed a suspended sentence. The Lean model separates the special routes based on when payment and compensation were completed from the independent grounds for exemption under Articles 37 and 67. [Cases and discussion #237](https://github.com/lean-cn-law/lean-cn-law/issues/237) · [Sources and model](legal-mapping.md#special-leniency-and-general-exemption-in-unpaid-wage-cases)
@@ -660,5 +760,45 @@ A Shenzhen appellate court upheld a conviction for refusing to pay wages and gra
 ## Why did the mental-distress award rise when the detention period stayed the same?
 
 The Henan High Court awarded Wu Chunhong RMB 680,000 for mental distress. The Supreme People's Court Compensation Committee kept the award for loss of liberty and raised the mental-distress award to RMB 1.2 million. It applied the interpretation effective on 1 April 2021 and considered the conviction, detention and mental harm. The Lean replay checks the transition for the pending case, the grounds for exceeding the ordinary 50% benchmark, and the amount recorded in the decision as separate facts. [SPC case 1](https://www.court.gov.cn/zixun/xiangqing/432492.html) · [Issue #253](https://github.com/lean-cn-law/lean-cn-law/issues/253) · [Sources and model](legal-mapping.md#ordinary-benchmarks-and-exceptions-for-mental-distress-awards)
+
+## Consumer-fraud additional compensation (phase 3)
+
+Once Art. 55(1) applies, additional compensation is the greater of triple the price/service fee and RMB 500. Prices of RMB 166.66 and RMB 166.67 produce RMB 500 and RMB 500.01; the amount never decreases with price. Regulations Art. 49 limits its material-defect exception to claims based solely on that defect, with both unaffected quality and no misdirection, and separately excludes established abusive extraction/extortion. Special laws require a separate regime. Fraud, request and the statutory base are external determinations; missing evidence stays unresolved. Refunds are separate. This is rule verification, with no new defect finding or amendment proposal. [Scope, editions and proofs](legal-mapping.md#consumer-fraud-triple-additional-compensation-and-the-rmb-500-floor-phase-3).
+
+## How should a below-average employee supervisor's wage arrears be treated in bankruptcy?
+
+An employee supervisor earning RMB 4,000 a month is owed six months of wages, or RMB 24,000. Substituting the enterprise average of RMB 6,000 yields RMB 36,000 in the literal model. Case evidence or authoritative guidance is needed to establish how an ordinary arrears claim would be assessed. This finding is under doctrinal review.
+
+The SPC interpretation separately addresses a claim arising after a director, supervisor or senior manager returns wage income obtained while the business owed wages generally. The amount calculated at the enterprise's average employee wage ranks with wage arrears. The excess may rank as ordinary bankruptcy debt. The model selects the result based on how the claim arose and retains both figures for the ordinary arrears comparison. [Doctrinal review #239](https://github.com/lean-cn-law/lean-cn-law/issues/239) · [Sources and model](legal-mapping.md#review-of-bankruptcy-wage-arrears-and-returned-income)
+
+## Why was the first maternity-benefit application returned while a later one was paid?
+
+Zhang Meng's first claim in Shanghai lacked the family-planning certificate required at the time. The social insurance office returned her application and the court upheld that result. She filed a new application after Shanghai stopped accepting new family-planning review requests and received the benefit. The Pudong service portal still displays earlier wording. The model compares the historical documentation requirement, the review-service closure dates, and the current notice's substantive and documentary checks. Actual processing today requires evidence from individual applications. [Issue #252](https://github.com/lean-cn-law/lean-cn-law/issues/252) · [Sources and replay](legal-mapping.md#historical-and-current-evidence-for-shanghai-maternity-benefits)
+
+## How can the same 35 approvals give different renewal outcomes?
+
+Suppose 100 owners each have one equal-area unit. Of them, 35 approve renewal, 25 oppose it, and 40 receive a ballot but do not respond by the deadline. Under Dongguan Art. 17, 60 participate, below the two-thirds quorum. In a Shanghai compound that lawfully adopted the expressed-majority option beforehand, this example gives 100 participants and 75 approvals. Both thresholds are met. Under an adopted abstention option, 100 participate and only 35 approve, below the required majority. [Dongguan ordinance](https://dgrd.dg.gov.cn/dgrd/ggtz/202404/c8388556f9874bf6a574b507d6149ab6.shtml) · [Shanghai model rules, Art. 13](https://fgj.sh.gov.cn/wyglgw/20260625/f2fddba1721d4bb89b37deeef47248a7.html)
+
+An actual compound also needs evidence of area, ownership, the applicable rules and delivery. The majority-following calculation returns an unresolved result if headcount and area diverge. This also happens if both favor approval but an owner casts three opposing unit ballots and a majority of original paper ballots favors rejection. This example checks the voting quantities. [Issue and 100-owner example](https://github.com/lean-cn-law/lean-cn-law/issues/174)
+
+## Post-employment non-compete compensation
+
+The Shanghai case yields an eleven-month shortfall of 120,010 yuan. The model separates the national fallback, the Shenzhen floor and eligibility to seek release after nonpayment. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#post-employment-non-compete-compensation)
+
+## Credit carryforward between consecutive official VAT returns
+
+With output tax of RMB 100 and row 0B05 of −RMB 15, row 0B06 is −RMB 15, row 0B07 is RMB 115 and row 0B08 is zero. The next period therefore opens with zero credit. Row 0B07 is not the final amount payable. [Lean](../../CnLaw/Semantics/VatCreditCarryforward.lean) · [模型边界 / Model scope](../vat-credit-carryforward.md)
+
+## Cost recovery for nonresident equity-transfer installments
+
+For one transfer with basis 100, a first receipt of 40 leaves basis 60 and no taxable gain. A second receipt of 60 still creates none; a receipt of 61 creates taxable gain 1. Once the cost-first method has been elected and the same transfer’s total receipts are unchanged, Lean verifies that changing the installment partition does not change the cumulative gain. The entry rejects mismatched identifiers after external verification of transaction identity. [Lean](../../CnLaw/Semantics/NonresidentEquityInstallments.lean) · [模型边界 / Model scope](../nonresident-equity-installments.md)
+
+## Legacy acceptance and parties to proceedings
+
+In the hypothetical 75-day delay, the same 27 March declaration has opposite outcomes under the two anchor readings. If the gift was known before death but the notice-of-death date is missing, the case reading still uses death and the draft reading remains unresolved. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#legacy-acceptance-and-parties-to-proceedings)
+
+## Labor Dispatch 10% Cap
+
+This verifies the existing rule. With 90 direct hires and 10 dispatched workers, the ratio is exactly 10%. Adding one dispatched worker raises it to 11/101, above the cap. Nominally outsourced staff found to be dispatched count in both numerator and denominator. Genuine outsourcing is excluded, and statutory ratio exemptions are treated separately. [Provisions, proofs and scope](legal-mapping.md#labor-dispatch-10-cap-and-article-25-exemptions)
 
 - **Annual corporate income tax reconciliation boundary.** The bounded model connects adjustments, loss offsets, tax relief, and prepayment credits. For example, the modeled full project-income exemption on line 25 requires sufficient positive income on line 24 and cannot create or increase a loss. See the [policy version, scope, and acceptance examples](../domestic-annual-tax-acceptance.md). This is a formalization of filing rules, not a finding of legislative defect or an individual tax determination.

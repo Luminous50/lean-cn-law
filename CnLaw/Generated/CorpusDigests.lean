@@ -2,10 +2,19 @@
 namespace CnLaw.Generated
 
 def corpusDigest? : String → Option String
+  | "pension_system_transition" => some "3fc087ffe19f96cb569289c529b15301c9eadff1506f0ee9c8c81cf23be7bf2c"
+  | "social_insurance_law" => some "c783f211b630497a43254a13369dd9e84867b83adbbd415dee10ef15b9874e26"
+  | "unemployment_insurance_regulation" => some "c431739a5aa7714ad7cc0897ef3bdd0d87c6898573a0c14008a3561f1fe01630"
+  | "unemployment_benefit_measures" => some "69494bc6afaa9b5800f9a3f082b5a49095ac4abbb61331c82f6974af4bfef7db"
   | "labor_contract_law" => some "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428"
   | "labor_contract_law_impl" => some "fa82debe3041fe1265755258280c5403cdcbba8b40bcb6b162655a714c0aeed0"
+  | "labor_dispatch_interim_rules" => some "43274183740f705652605473c741b0d3f00d252931e4a5a9461f8052cec6b4ee"
+  | "labor_arbitration_law" => some "2501af39ba4bfc9402123cd3f5143043cc155da3c5aa4febe15e7e0e3f2a5e12"
   | "annual_leave_regulation" => some "4cc0cfd3e36c8208337d08351c728eea9c614f0747173bede0f714fb0c5474e0"
   | "annual_leave_measures" => some "bdc74b0217748d7210c6f760f387cc5649a0185a1f0b0b276373e3790e068805"
+  | "enterprise_annuity_measures" => some "5aef772159c52fc9be30725616c6ddd8f9e4ca46db5a91dd8feb5be499cec99f"
+  | "pension_transfer_measures" => some "e57e8fe39126927ec19951506bc14566cf63151857613f46271ff26bfdb3d26c"
+  | "pension_transfer_opinions" => some "71dd2d1e183a7c3ad87b125eb8ebfba044ea6dfed3298f338a715ad5f02e3746"
   | "income_tax_law" => some "09f7537808cedd341e04822c4f26442ae5b85d37462619beff5fe3e61359beb3"
   | "income_tax_impl" => some "a446e421817436caf81febc10edf2b320f9a74a7c30779f57624f47803003b43"
   | "civil_code_property" => some "3f1403412d6146d78d0fc00e805679cbb1ff05a8b59d10491c56c075961d4c0d"
@@ -57,6 +66,12 @@ def corpusDigest? : String → Option String
   | "civil_code_tort" => some "ce526dd7aadba1d8cf201b994a473a8ea5591d93ff3d842b0aa66a34ce0ad77c"
   | "civil_code_supplementary" => some "e3cd6c133271edc2f682f08a1b32b68c9f2c228ab0ae4b5aa6d1ce9f96085a53"
   | "insurance_law_2015_article_56" => some "91e1fc865010654e6286ae163f4b227cc7c94efc6fbf0719b174519ad5015aff"
+  | "consumer_protection_law" => some "88373eb7ee5cd3e3f156b20b2e192f3dd3601a035a3e4591ec56500498e151b9"
+  | "consumer_protection_impl" => some "8d99e00519e06e7c542f6208e321d5be4f8681457dbd1f2a57bb0cff3dc54e58"
+  | "road_traffic_safety_law" => some "11e91bdb5e06c449a1ba092e9b855503cda0551fdc3b146b4f1ec05993e65d0d"
+  | "road_traffic_safety_law_impl" => some "a5d54cbc2fcf44e0c3050cc645a048188090b53f78dacdfe08258e9c1b4fd17d"
+  | "gradual_retirement_decision" => some "6329e98d80b0f91a3ce0ac2b235acdc88633dddb7bf767a5029da7152e59540f"
+  | "flexible_retirement_interim_measures" => some "a148c332bfca31683da69259cbd6a62b3c61a2d592917d25594a36cc7872ad55"
   | "legislation_law_2015" => some "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6"
   | "labor_contract_law_2007" => some "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0"
   | _ => none

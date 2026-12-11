@@ -163,7 +163,7 @@
 
 ### 对已登记发现的法学复核
 
-22 条登记中，18 条沿用原定性。第一期列为“立法技术瑕疵”的代通知金、同日遗嘱与同时死亡推定三项，以及第二期登记的公司法失权减资表决分母项，共 4 项保留登记编号，移出已确认统计，定性待复核。[第一期报告存档](../site/research/phase-1.html#findings) · [社区复核 #27](https://github.com/lean-cn-law/lean-cn-law/issues/27) · [法学复核 #160](https://github.com/lean-cn-law/lean-cn-law/issues/160) · [多解释架构 #169](https://github.com/lean-cn-law/lean-cn-law/issues/169) · [现行分类统计](../results/summary.json)
+第二期归档发布时的 22 条登记中，18 条沿用原定性。第一期列为“立法技术瑕疵”的代通知金、同日遗嘱与同时死亡推定三项，以及第二期登记的公司法失权减资表决分母项，共 4 项保留登记编号，移出已确认统计，定性待复核。[第一期报告存档](../site/research/phase-1.html#findings) · [社区复核 #27](https://github.com/lean-cn-law/lean-cn-law/issues/27) · [法学复核 #160](https://github.com/lean-cn-law/lean-cn-law/issues/160) · [多解释架构 #169](https://github.com/lean-cn-law/lean-cn-law/issues/169) · [现行分类统计](../results/summary.json)
 
 - **代通知金与经济补偿（`bd47a752954c`，定性待复核）。** 劳动合同法第 40 条允许在规定条件下以额外支付一个月工资代替提前三十日书面通知，实施条例第 20 条取上一个月的工资标准。经济补偿依据劳动合同法第 47 条第 3 款取十二个月平均工资。Lean 算例证明，上月工资低于此前平均水平时，两笔给付的基数可以不同。两条规定分别处理通知和补偿；是否存在需要修法的实务损害，仍需结合具体解除事由、工资构成及裁判依据复核。[劳动合同法](../corpus/labor_contract_law.md) · [实施条例](../corpus/labor_contract_law_impl.md)
 - **同日抵触遗嘱（`7947be8b21d0`，定性待复核）。** 民法典第 1142 条第 3 款采用最后遗嘱。Lean 构造了两个落款同日、受益人不同的例子，只比较落款的年月日，两份都无法被判为更晚。设立先后还可由见证、录音录像等证据查明。需要复核的是证据穷尽后仍无法区分的案件，其举证规则和处理后果。转入法定继承是项目曾验证的一种候选方案。[民法典第 1134–1137、1142 条](../corpus/civil_code_succession.md)
@@ -203,13 +203,13 @@
   - 若两笔债务到期顺序对调，随时清偿的结果又与静态顺位一致。
 - **Lean 4 证明**：[`art43_pay_as_you_go_path_dependence`](../CnLaw/Semantics/Bankruptcy.lean)。
 
-#### 14. 【立法技术瑕疵】第113条第3款：董监高工资“按照平均工资计算”，低薪者字面上反而多拿
+#### 14. 【待法学复核】第113条第3款：董监高普通欠薪的平均工资对照
 - **法条原文**（《企业破产法》第一百一十三条第三款）：
   > “破产企业的董事、监事和高级管理人员的工资按照该企业职工的平均工资计算。”
-- **问题所在**：本款使用“按照……计算”，没有写“高于平均工资的”这一前提。按字面，凡是董事、监事和高级管理人员，被拖欠的工资一律换算成平均工资——工资本来就低于平均工资的人（典型如由一线职工兼任的职工监事）反而被抬高。
+- **建模前提**：若将低于企业平均工资的月工资直接替换为平均工资，算式结果高于实际欠薪。纯文字口径是否用于普通欠薪债权的核定，仍待查。
 - **具体算例**：职工监事月工资 4,000 元，企业职工月平均工资 6,000 元，被拖欠 6 个月工资：
   - 企业实际拖欠：6 × 4,000 = **24,000 元**；
-  - 字面口径的工资债权：6 × 6,000 = **36,000 元**，多出的 12,000 元将挤占同顺位及后顺位债权人的受偿。
+  - 字面口径的工资债权：6 × 6,000 = **36,000 元**，差额为 12,000 元。法院在普通欠薪案件中如何核定，尚待实务依据。
 - **司法解释已回应的范围**：《破产法规定（二）》第 24 条第 3 款适用于返还该条第 1 款第（二）项工资性收入后形成的债权，即在普遍拖欠职工工资情况下获取并返还的工资性收入。按企业职工平均工资计算的部分作为拖欠职工工资清偿，高出部分可以作为普通破产债权清偿。另有针对 2006 年破产法施行时尚未审结案件的过渡规定，其第 15 条要求依第 113 条第 3 款调整董监高工资。其他欠薪情形的清偿顺位仍须分别核实依据。[《破产法规定（二）》](https://www.court.gov.cn/fabu/xiangqing/5681.html) · [施行时尚未审结案件的规定](https://zmdzy.hncourt.gov.cn/upload/file/20250710/20250710152928_18122.pdf)
 - **Lean 4 证明**：[`art113_exec_wage_literal_exceeds_actual_debt`](../CnLaw/Semantics/Bankruptcy.lean)（全称定理：对**正数**欠薪月数与**任意**低于平均工资的月工资均成立）及 [`art113_exec_wage_concrete_supervisor`](../CnLaw/Semantics/Bankruptcy.lean)。
 
@@ -574,11 +574,92 @@
 
 ---
 
+
+---
+
+### 《民法典》物权编增补核验：按份共有处分门槛与优先购买权分层规则（第 301、305–306 条及物权编解释一第 9、11–13 条）
+
+本专题在 `CnLaw/Semantics/CoOwnershipPreemption.lean` 中对按份共有重大处分“三分之二以上份额”精确门槛、优先购买权四层行使期间、继承/内部转让排除规则及多人竞合比例分配守恒进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录）。
+
+- **第 301 条三分之二精确交叉乘法边界**：以 `3 * consentingShare ≥ 2 * totalShare` 避免整数除法截断，验证 100 份中 66 份不通过、67 份通过，3 份中恰好 2 份通过，共同共有缺 1 人即不通过（[`art301_two_thirds_and_joint_concrete`](../CnLaw/Semantics/CoOwnershipPreemption.lean)）。
+- **《物权编解释（一）》第 11 条防缩水底线与 6 个月兜底**：证明无事先约定时，即便转让人通知仅载明 5 天行使期，法定截止日仍自动抬升至通知送达日起满 15 日（[`interp1_art11_notice_floor_at_least_15`](../CnLaw/Semantics/CoOwnershipPreemption.lean)）；未通知且无法确定知情日（全 `none` 分支）时精确按权属转移日起 180 日（6 个月）计算，第 380 日受支持、第 381 日过期（[`interp1_art11_deadline_cliffs_concrete`](../CnLaw/Semantics/CoOwnershipPreemption.lean)）。
+- **排除规则与第 306 条竞合分配守恒**：验证继承/遗赠（解释第 9 条）、共有人内部转让（解释第 13 条）与实质性变更条件（解释第 12 条）的排除效力，并全称证明两名共有人按份额比例分配待转份额时所得之和加余数精确守恒（[`art306_competing_allocation_conserved`](../CnLaw/Semantics/CoOwnershipPreemption.lean)）。
+
+
+---
+
+### 《民法典》物权编增补核验：不动产异议登记、预告登记失效与善意取得阻断（第 220–221、311 条及物权编解释一第 4–5、14–15、20 条）
+
+本专题在 `CnLaw/Semantics/RegistryProtectionBonaFide.lean` 中对不动产异议登记 15 日失效、预告登记 90 日失效与债权消灭即时失效，以及二者连同查封限制、合同无效对不动产善意取得的法定阻断机制进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录）。
+
+- **15 日异议登记与 90 日预告登记双断崖**：核验异议登记未起诉时第 15 日仍有效并阻断善意取得、第 16 日起自动失效解除阻断；预告登记自具备本登记条件起第 90 日仍有效并阻断未经同意处分、第 91 日起失效；债权消灭时即使在当日亦立即失效（[`art220_objection_15day_cliff_concrete`](../CnLaw/Semantics/RegistryProtectionBonaFide.lean)、[`art221_prenotice_90day_cliff_concrete`](../CnLaw/Semantics/RegistryProtectionBonaFide.lean)、[`bona_fide_block_and_release_concrete`](../CnLaw/Semantics/RegistryProtectionBonaFide.lean)）。
+- **四重法定阻断全称证明**：全称证明有效异议登记、有效预告登记未经同意、登记簿查封限制（解释第 15 条第 1–3 项）以及转让合同无效/被撤销（解释第 20 条）任一情形触发时，受让人恒不能善意取得不动产所有权。
+
+
+---
+
+### 《民法典》物权编增补核验：动产善意取得、遗失物二年回复权与一年归国家（第 311–312、317–318 条）
+
+本专题在 `CnLaw/Semantics/LostPropertyAcquisition.lean` 中对委托物即时善意取得、遗失物二年回复权、拍卖/持证经营者有偿回复费用补偿与追偿守恒、拾得人侵占失权及招领公告一年归国家规则进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录）。
+
+- **遗失物二年（730 日）回复断崖与有偿回复守恒**：以 5 万元动产为例，若为委托物则善意受让人即时取得所有权；若为遗失物，权利人第 100 日知情后于第 830 日（恰满 730 日）追回仍可取回原物——若受让人经拍卖行或持证经营者购得，权利人须支付 5 万元并享有对无权处分人的等额 5 万元追偿权，私下渠道购得则支付 0 元；晚 1 天至第 831 日追回则超期由受让人确定取得（[`art311_art312_cliff_and_reimbursement_concrete`](../CnLaw/Semantics/LostPropertyAcquisition.lean)、[`art312_reimbursement_equals_recourse`](../CnLaw/Semantics/LostPropertyAcquisition.lean)）。
+- **拾得人侵占失权与一年（365 日）归国家断崖**：证明拾得人侵占遗失物时保管费与悬赏报酬请求权全部归零（[`art317_embezzlement_forfeits_all_claims`](../CnLaw/Semantics/LostPropertyAcquisition.lean)）；招领公告发布后第 365 日仍可认领、第 366 日无人认领即归国家所有，未发布公告（`none`）恒不归国家（[`art318_one_year_escheat_cliff_concrete`](../CnLaw/Semantics/LostPropertyAcquisition.lean)）。
+
+
+---
+
+### 《民法典》物权编增补核验：流押/流质清算转化、留置权 60 日宽限期与最高额抵押确定（第 401、413、419、423、428、453、455 条）
+
+本专题在 `CnLaw/Semantics/SecurityLiquidationAndLimits.lean` 中对担保物权实现阶段的流押/流质条款转化与多退少补双守恒、留置权 60 日宽限期及鲜活易腐例外、抵押权主债权诉讼时效边界以及最高额抵押 2 年确定规则进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录）。
+
+- **流押/流质条款零影响不变性与清算双守恒**：全称证明履行期届满前订立流押（第 401 条）或流质（第 428 条）条款既不能直接取得所有权、亦不消灭优先受偿权，且严格满足“受偿额 + 退还余额 = 变价款”与“受偿额 + 债务人补足额 = 债权额”双守恒（如 60 万元债权对应 100 万元担保物，债权人仅得 60 万元、须退还 40 万元，[`art401_art428_forfeiture_clause_invariance`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)、[`art413_art455_liquidation_double_conservation`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)）。
+- **留置权 60 日宽限期、抵押权时效与最高额抵押 2 年确定断崖**：验证非易腐动产无约定时第 59 日禁变现、第 60 日可变现而鲜活易腐动产豁免宽限期（[`art453_lien_60day_and_perishable_cliff_concrete`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)）；抵押权逾主债权时效不予保护（[`art419_mortgage_limitation_protection`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)）；最高额抵押无约定期限时第 729 日请求不确定、第 730 日（满 2 年）请求确定，发生查封/破产等法定事由则即时确定（[`art423_max_mortgage_2year_cliff_concrete`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)）。
+
+
+---
+
+### 《民法典》物权编增补核验：用益物权期限、居住权设立消灭及占有 1 年除斥期间（第 235、332、359、368–370、462 条）
+
+本专题在 `CnLaw/Semantics/UsufructHabitationPossession.lean` 中对农村土地承包经营权法定年限阶梯、建设用地使用权届满续期二分、居住权登记设立/不得转让继承/死亡与届满消灭及与抵押权登记顺位交互，以及占有返还原物 1 年除斥期间进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录）。
+
+- **用益物权法定年限阶梯与居住权强制边界**：证明耕地 30 年 ⊆ 草地 30–50 年 ⊆ 林地 30–70 年包含阶梯，住宅建设用地届满自动续期、非住宅依法办理（[`art332_art359_usufruct_terms_and_renewal_concrete`](../CnLaw/Semantics/UsufructHabitationPossession.lean)、[`art332_rural_term_inclusion_ladder`](../CnLaw/Semantics/UsufructHabitationPossession.lean)）；证明未登记（`none`）居住权恒未设立、不得转让继承不可意定排除、居住权人死亡恒消灭，且与抵押权严格按登记日先后确定顺位（[`art369_transfer_and_inheritance_always_prohibited`](../CnLaw/Semantics/UsufructHabitationPossession.lean)、[`habitation_mortgage_strict_registration_order`](../CnLaw/Semantics/UsufructHabitationPossession.lean)）。
+- **第 462 条第 2 款占有 1 年除斥期间抗中止不变性**：证明占有返还原物请求权于第 365 日存续、第 366 日起即便主张任意天数中止/中断仍绝对消灭，而所有权人依第 235 条的返还原物请求权不受该 1 年除斥期间消灭（[`art462_exclusion_period_immune_to_suspension`](../CnLaw/Semantics/UsufructHabitationPossession.lean)、[`art462_vs_art235_one_year_cliff_concrete`](../CnLaw/Semantics/UsufructHabitationPossession.lean)）。
+
+
+---
+
+### 《民法典》继承编增补核验：六类遗嘱形式要件与见证人资格排除（第 1134–1140 条）
+
+本专题在 `CnLaw/Semantics/WillFormalityRequirements.lean` 中对自书遗嘱（第 1134 条）、代书遗嘱（第 1135 条）、打印遗嘱逐页签名与日期（第 1136 条）、录音录像遗嘱（第 1137 条）、口头遗嘱危急消除且有能力改立失效（第 1138 条）、公证遗嘱（第 1139 条）以及第 1140 条三类见证人资格排除进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录）。
+
+- **打印遗嘱逐页签名与日期全称守门**：证明打印遗嘱只要任意一页缺少遗嘱人签名、合格见证人不足 2 人签名或年月日不完整（`Option Nat` 为 `none`），整份遗嘱即不满足第 1136 条；具体核验 3 页打印遗嘱第 2 页缺遗嘱人签名或仅 1 名见证人签名均无效（[`art1136_printed_missing_page2_signature_invalid_concrete`](../CnLaw/Semantics/WillFormalityRequirements.lean)、[`art1136_printed_any_invalid_page_invalidates_will`](../CnLaw/Semantics/WillFormalityRequirements.lean)）。
+- **口头遗嘱双条件失效与第 1140 条见证人排除**：证明危急情况消除且遗嘱人能够以书面或录音录像形式立遗嘱时，所立口头遗嘱恒无效，而危急存续或消除后仍无能力改立时继续有效（[`art1138_oral_invalid_when_emergency_ended_and_capable`](../CnLaw/Semantics/WillFormalityRequirements.lean)、[`art1138_oral_survives_if_emergency_ongoing_or_incapable_concrete`](../CnLaw/Semantics/WillFormalityRequirements.lean)）；同时证明无/限制民事行为能力人、继承人/受遗赠人及其利害关系人恒不计入合格见证人人数（[`art1140_disqualified_witness_never_counts`](../CnLaw/Semantics/WillFormalityRequirements.lean)、[`art1139_1140_notarized_and_witness_exclusion_concrete`](../CnLaw/Semantics/WillFormalityRequirements.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
 
 <!-- phase:v0.3 -->
+
+### 增值税两期一般计税校验
+
+附一各税率 1A「全部业务」第 12 列可核对到 0B01；普通留抵与加计抵减余额分别保留。合成算例第二期应补 40 分；不是对优惠资格、舍入或申报的核定。
+
+## 换岗企业年金的权益归属算例
+
+同一示例方案约定每满一年归属八分之一。满六年普通主动离职且无其他完全归属事由时，已计入个人账户的 4,000 元企业缴费及收益归属 3,000 元。仅将离职原因改为非因职工过错由企业解除，按第 20 条第（三）项全额归属 4,000 元。两案个人缴费及收益均全额归属，第 22 条的转移或保留不改变归属额。此为规则核验。 [Lean](../CnLaw/Semantics/EnterpriseAnnuity.lean)
+
+## 增值税法第12、13条的税率边界
+
+同样涉及 9% 和 13%，已核实为一项交易且 9% 业务为主时用 9%；核实为多项且销售额未分别核算时用 13%。只缺核算证据时不自动从高。 [Lean](../CnLaw/Semantics/VatRateEdges.lean) · [模型边界 / Scope](vat-rate-edges.md)
+
+## 普通正税率境内销项额的精确复算
+
+销售额 100 元、税率 13%，数学销项额为 13 元。对不能整分的逐行结果不作舍入。实际 0B01 仍取附表扣除后栏目。 [Lean](../CnLaw/Semantics/VatDomesticOutput.lean) · [模型边界 / Scope](vat-domestic-output.md)
+
+## 已核定的境内增值税专用发票如何汇入 0B02？
+
+若两张合规、已确认用于本期抵扣的专票分别列税额 13 元、9 元，且已核实没有其他进项或即征即退项目进项，本期一般项目 0B02 为 22 元。清单内规范 ID 重复的票据、未核定资料或用途需要分摊的情形，不由模型给出栏次金额。缺资料不等于零；模型也不判定发票真伪或是否具备抵扣资格。 [Lean](../CnLaw/Semantics/VatInputCredit.lean)
 
 ## 民间借贷的利息怎样确定？
 
@@ -612,6 +693,10 @@
 
 全年连续就业且一直处于5天档的职工，若在平年的两家企业分别工作151和214个日历日，两段各自向下取整后均为2天。如果职工已在原单位休了2天，离职时未休年休假的计薪天数为0。新单位按折算结果安排且职工休完2天时，全年实际休4天。若两段改为146天和219天，且分别安排并休完2天和3天，全年实际休5天。Lean 核验了全部切分点。个案补休或付款责任仍待法学复核。[法条与适用前提](legal-mapping.md#企业职工同年度换单位的年休假折算) · [线索 #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)
 
+### 跨省就业后的养老金领取地
+
+规则核验：已达到领取条件、当前基本养老保险关系在非户籍地 C 时，A、B、C 依次累计缴费180、120、119个月，选 B。C 满120个月则选 C。该变化来自法定顺位与门槛，不记作漏洞。[Lean 定理与算例](../CnLaw/Semantics/PensionBenefitLocation.lean)
+
 ## 债权人分次收款如何扣减两层债务
 
 法院认定代位权成立，相对人向债权人付款。两层债权分别为 8 万和 5 万元时，累计收到 3 万元，各剩 5 万和 2 万元。随后再收款，仍按同一裁判累计，不能重复使用已收取的额度。 [法条依据](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [#227](https://github.com/lean-cn-law/lean-cn-law/issues/227)
@@ -619,6 +704,14 @@
 ## 合同提存的成立、领取与取回
 
 欠100件且依法提存40件时，视为已交付40件。核验原物与变价路径、领取时的担保以及五年未行使领取权时的法定例外。 [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#合同提存的成立领取与取回)
+
+## 弹性延迟退休期间，仅到龄不终止劳动合同
+
+有效约定延迟退休时，劳动关系在延迟期间延续，在约定结束或双方协商一致提前结束时终止。基本养老金从审核通过的退休时间次月起领。遗漏延迟规则会把同一个月误报为既终止又延续，完整模型排除了该误报，未登记为立法缺陷。[法条、边界及验收算例](legal-mapping.md#弹性延迟退休的劳动合同终止节点)
+
+## 非全日制用工的边界核验
+
+《劳动合同法》第 68、72 条分别核验同一用人单位的一般日均工时、周累计工时、适用的最低小时工资以及结算支付周期。周累计 24 小时和结算支付周期 15 日均踩线达标，多 1 分钟或多 1 日分别超限。小时计酬恰等于适用标准达标，低 1 分未达标。事实不足的项目保留待核，数值结果不认定用工性质。[法条与证明](legal-mapping.md#非全日制用工的工时小时工资与结算周期)
 
 ## 两次固定期限劳动合同后的续订请求
 
@@ -654,6 +747,14 @@
 
 同一场事故有两名伤者，甲起诉，乙已收到通知、尚未起诉，也未表示放弃。经确认适用广东高院指引时，法院应向已知的其他伤者通知，并为未表示放弃的人预留交强险份额。若两人同时起诉，则核对全国司法解释的损失比例规则。模型分别记录起诉、通知和弃权，核对两条规则各自能回答的场景。预留的数额和其他地区的处理口径另据各自的裁判资料核查。[讨论 #230](https://github.com/lean-cn-law/lean-cn-law/issues/230) · [依据与模型](legal-mapping.md#交强险的同时起诉与先诉预留)
 
+## 增值税正式新表加计抵减明细衔接
+
+可抵减额 8 分、抵减前应纳税额 6 分，实际抵减 6 分、结余 2 分。调减额若录入为 −12 分，不会反向增加可抵减额；输入转人工核实。 [Lean](../CnLaw/Semantics/VatAdditionalCredit.lean) · [模型边界 / Scope](vat-additional-credit.md)
+
+## 增值税正式新表一般项目的应补税额
+
+抵减前税额 10 元，实际加计抵减 1 元、减征 2 元、本期实际抵减预缴 3 元：应纳税额合计 7 元，应补 4 元。预缴抵减超出上限时返回无结果，不取零。 [Lean](../CnLaw/Semantics/VatCurrentSettlement.lean) · [模型边界 / Scope](vat-current-settlement.md)
+
 ## 公诉后补清工资，法院仍可免除刑罚吗？
 
 深圳二审维持拒不支付劳动报酬罪的定罪，并依刑法总则免予刑事处罚。法院核实了自首、付款情况、犯罪情节和员工的谅解请求。另一起绍兴案件同样有自首和判前补发工资，法院判处缓刑。Lean 模型把法释〔2013〕3号按补发与赔偿时点划分的从宽条款，与《刑法》第37、67条各自要求的事实分开。错过专门免刑条件的时点以后，仍可按总则的独立条件核查是否有免刑依据。[讨论与案例 #237](https://github.com/lean-cn-law/lean-cn-law/issues/237) · [条文与模型](legal-mapping.md#欠薪案件的专门从宽和总则免刑)
@@ -663,5 +764,45 @@
 ## 羁押天数没变，精神损害抚慰金为什么提高？
 
 河南高院决定给付吴春红精神损害抚慰金 68 万元。经最高法赔偿委员会审理，原人身自由赔偿金维持，抚慰金提高到 120 万元。最高法适用 2021 年 4 月 1 日施行的解释，结合错判、羁押时间和精神损害等事实酌定。Lean 回放把在审案件适用的新规则、超过 50% 通常比例的依据、裁判已确定的金额各自核验。[最高法典型案例一](https://www.court.gov.cn/zixun/xiangqing/432492.html) · [讨论 #253](https://github.com/lean-cn-law/lean-cn-law/issues/253) · [条文与模型](legal-mapping.md#国家赔偿精神损害抚慰金的通常比例与例外)
+
+## 消费欺诈增加赔偿边界（第三阶段）
+
+第55条第1款在已确定适用时，增加赔偿为价款或服务费用的三倍与500元两者取大。166.66元、166.67元分别对应500元、500.01元；该金额随价款增加不下降。条例第49条的材料瑕疵例外限于本次请求仅以该瑕疵为依据，且须同时不影响质量且不误导，另排除已认定的骗赔或敲诈行为；其他法律另有规定时另循相应制度。欺诈、请求和基数由外部认定，缺证时待核，金额不含退款。此为规则验证，不登记漏洞或修法建议。[范围、版本与全部证明](legal-mapping.md#消费欺诈三倍增加赔偿与500元下限第三阶段)。
+
+## 破产时，低于平均工资的职工监事应按什么金额申报？
+
+职工监事月薪 4,000 元、欠薪六个月，实际欠薪 24,000 元。如果用企业平均月工资 6,000 元直接替换，Lean 算得 36,000 元。对普通欠薪，实际债权如何核定仍待法院案例或权威解释支持。这条线索已转为法学复核中。
+
+最高法解释另有一条可以核验的规则。董监高在企业普遍欠薪时取得工资性收入，实际返还后形成的债权，可以按职工平均工资确定优先顺位部分，超出部分可按普通破产债权清偿。模型按债权形成事实选择结果，并保留普通欠薪的 24,000 元与 36,000 元对照。[法学复核 #239](https://github.com/lean-cn-law/lean-cn-law/issues/239) · [法源与模型](legal-mapping.md#破产普通欠薪与返还工资的法学复核)
+
+## 同一次生育，为什么第一次申领被退回，后来领到了津贴？
+
+张萌首次在上海申领时没有取得当时要求的计划生育证明。社保中心退回材料，法院维持了这一处理。上海停止受理新的计划生育情况审核后，她另行申请并领到了津贴。如今浦东区的办事页面仍显示旧受理用语。模型分别核对旧案的材料门槛、新开审核入口的取消时点和 2026 年通知下的实质条件与材料核验。该页面反映了公开指南文字，需要实际办件记录才能核验今天的处理结果。[讨论 #252](https://github.com/lean-cn-law/lean-cn-law/issues/252) · [法源与回放](legal-mapping.md#上海生育待遇申领的历史与现行材料核验)
+
+## 同样35票同意，为什么续聘物业的数量结果会变？
+
+在100名业主各有一套等面积房屋的假设例中，35人同意，25人反对，40人收到选票后到期没有回复。东莞住宅小区依第17条计入60人参与，未达到三分之二。上海小区如果事先依法选用随明确多数的条款，此例中100人参与、75人同意，两个门槛均达到；若依法选用视为弃权，则100人参与、35人同意，同意票未过半。[东莞市人大条例](https://dgrd.dg.gov.cn/dgrd/ggtz/202404/c8388556f9874bf6a574b507d6149ab6.shtml) · [上海市房管局示范文本第13条](https://fgj.sh.gov.cn/wyglgw/20260625/f2fddba1721d4bb89b37deeef47248a7.html)
+
+实际小区还要看面积、身份、具体规则和送达证据。人数与面积多数相反时，程序会把“随多数”留待核实。即使两者都赞成，如果一位业主持有三套并各投反对，使纸票张数的多数转为反对，也会留待核实。这里核对的是数量条件。[原议题与百户算例](https://github.com/lean-cn-law/lean-cn-law/issues/174)
+
+## 离职竞业限制补偿
+
+上海案例11个月的竞业补偿差额为120,010元。模型分别核验全国默认标准、深圳特区门槛及欠付后可请求解除的条件。 [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#离职竞业限制补偿)
+
+## 增值税正式新表的跨期留抵
+
+假定销项 100 元，0B05 为 −15 元，则 0B06 为 −15 元，0B07 为 115 元，0B08 为零。下一期从零开始结转。普通正余额和这个负数例共用同一套公式；不表示个案最终应缴 115 元。 [Lean](../CnLaw/Semantics/VatCreditCarryforward.lean) · [模型边界 / Model scope](vat-credit-carryforward.md)
+
+## 非居民企业股权转让分期收款的成本回收
+
+同一笔转让成本为 100，先收 40：尚余成本 60，应税所得为零。下一笔收 60 仍为零；若改为收 61，则只有超出的 1 计入。选择成本先回收且同一笔交易总实收不变时，Lean 证明累计基数不随拆期改变；外部核验交易身份后，入口拒绝编号不一致的回款。 [Lean](../CnLaw/Semantics/NonresidentEquityInstallments.lean) · [模型边界 / Model scope](nonresident-equity-installments.md)
+
+## 遗赠接受期限与诉讼当事人
+
+假设受遗赠人迟75天得知死讯，3月27日的同一表示在两种起算依据下结果相反。生前已知遗赠且仅缺获悉死讯日期时，案例口径仍采用死亡日，草案口径保留待认定。 [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#遗赠接受期限与诉讼当事人)
+
+## 劳务派遣 10% 上限
+
+现行规则核验。90 名直签加 10 名派遣恰为 10%，再增 1 名派遣即为 11/101，超过上限。已查明实为派遣的名义外包同时计入分子和分母。真正外包不计入，法定比例豁免另列。 [法条、证明与适用范围](legal-mapping.md#劳务派遣-10-上限与第-25-条豁免)
 
 - **居民企业所得税年度汇算边界。** 受限模型将纳税调整、亏损弥补、减免和预缴抵减接入同一条可复算流程。例如，第25行只能在符合模型范围且第24行有足够正所得时填入项目全免扣除；模型不会用该减免凭空扩大亏损。见[政策版本、适用范围与验收算例](domestic-annual-tax-acceptance.md)。这是申报规则的形式化，不是立法瑕疵发现或个案税务裁定。
