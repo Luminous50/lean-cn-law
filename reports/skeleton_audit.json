@@ -931,18 +931,50 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "road_traffic_safety_law",
+      "title_zh": "中华人民共和国道路交通安全法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "法律/道路交通安全法",
+      "articles": 124,
+      "paragraphs": 225,
+      "items": 52,
+      "open_texture_articles": 36,
+      "open_texture_breakdown": {
+        "indeterminateStandard": 1,
+        "reasonableScope": 14,
+        "discretionaryMay": 24,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "road_traffic_safety_law_impl",
+      "title_zh": "中华人民共和国道路交通安全法实施条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "行政法规/道路交通安全法实施条例",
+      "articles": 115,
+      "paragraphs": 169,
+      "items": 133,
+      "open_texture_articles": 23,
+      "open_texture_breakdown": {
+        "reasonableScope": 6,
+        "discretionaryMay": 19
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 58,
-    "articles": 3254,
+    "corpora_count": 60,
+    "articles": 3493,
     "unnumbered_sections": 1,
-    "paragraphs": 4964,
-    "items": 1442,
-    "open_texture_articles": 1168,
+    "paragraphs": 5358,
+    "items": 1627,
+    "open_texture_articles": 1227,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 1030,
-    "in_scope_resolved_refs": 1030,
+    "resolved_refs": 1072,
+    "in_scope_resolved_refs": 1072,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,
