@@ -6,7 +6,7 @@ import unittest
 
 from court_sources import OfficialSource, _OfficialRedirectHandler, _validate_url, extract_official_text
 from fetch_corpus import SPECS
-from parsers import extract_refs_for_corpus, parse_single_markdown, parse_unnumbered_reply
+from parsers import child_paths, extract_refs_for_corpus, parse_single_markdown, parse_unnumbered_reply
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -86,6 +86,7 @@ class LaborSnapshotTests(unittest.TestCase):
         "work_injury_admin_interp": 10,
         "occupational_annuity_measures": 17,
         "public_institution_personnel_interp": 3,
+        "enterprise_annuity_measures": 32,
     }
 
     def test_occupational_annuity_paragraph_boundaries_and_dates(self):
@@ -149,6 +150,19 @@ class LaborSnapshotTests(unittest.TestCase):
         self.assertIn((4, 2, dispatch, 4, 1), resolved)
         self.assertIn((13, 1, dispatch, 12, 1), resolved)
         self.assertIn((24, 1, labor, 92, 2), resolved)
+
+    def test_enterprise_annuity_positions_and_termination_reference(self):
+        law = "enterprise_annuity_measures"
+        relative = f"corpus/{law}.md"
+        articles = {a.article_no: a for a in parse_single_markdown(law, ROOT / relative, relative)}
+        self.assertEqual([len(articles[n].paragraphs) for n in range(19, 23)], [2, 1, 2, 2])
+        self.assertEqual(child_paths(articles[20]), [[1, n] for n in range(1, 6)])
+        self.assertEqual(len(articles[32].paragraphs), 2)
+        self.assertIn((20, 1, 12, None), [
+            (r.source_article, r.source_para, r.target_article, r.target_para)
+            for r in extract_refs_for_corpus({law: articles})
+            if r.resolved and r.target_law_id == law
+        ])
 
     def test_partial_repeal_is_structural_and_historical(self):
         snapshot = json.loads((ROOT / "reports/skeleton_audit.json").read_text(encoding="utf-8"))
