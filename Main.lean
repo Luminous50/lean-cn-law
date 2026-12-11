@@ -254,6 +254,7 @@ def main : IO Unit := do
   if let some delivery := deposited then
     IO.println s!"    - 第571条：欠100件，合法提存后视为交付 {delivery.delivered} 件，剩余 {delivery.outstanding} 件"
   IO.println ""
+  IO.println s!"破产抵销：债权人通知于第 100 日到达，法院第 150 日驳回无效请求，生效日为 {repr (CnLaw.Semantics.InsolvencySetoff.effectiveness 100 (some 190) (.dismissed 150))}。"
   IO.println "[12] 《民法典》第278条业主共同决定的数量门槛"
   let ownersVote := uniformBallot 120 80 45
   IO.println "    - 已依法计数的120名等面积业主，80名有效参与、45名同意:"

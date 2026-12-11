@@ -70,6 +70,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.performance_cutoffs
 #print axioms CnLaw.Semantics.CompanyLaw.subscription_cutoff
 #print axioms CnLaw.Semantics.CompanyLaw.review_thresholds_and_finding
+#print axioms CnLaw.Semantics.InsolvencySetoff.after_acceptance_bars
+#print axioms CnLaw.Semantics.InsolvencySetoff.statutory_cause_exception
+#print axioms CnLaw.Semantics.InsolvencySetoff.older_cause_exception
+#print axioms CnLaw.Semantics.InsolvencySetoff.timing_changes_eligibility
+#print axioms CnLaw.Semantics.InsolvencySetoff.known_recent_cause_example
+#print axioms CnLaw.Semantics.InsolvencySetoff.initiator_benefit
+#print axioms CnLaw.Semantics.InsolvencySetoff.no_ordinary_ground
+#print axioms CnLaw.Semantics.InsolvencySetoff.dismissal_dates_back
+#print axioms CnLaw.Semantics.InsolvencySetoff.barred_claim_cannot_take_effect
+#print axioms CnLaw.Semantics.InsolvencySetoff.administrator_has_separate_procedure
+#print axioms CnLaw.Semantics.InsolvencySetoff.filing_boundary
+#print axioms CnLaw.Semantics.InsolvencySetoff.month_end_example
+
 #print axioms CnLaw.Semantics.Bankruptcy.investor_alternatives
 #print axioms CnLaw.Semantics.Bankruptcy.substantive_conditions_iff
 #print axioms CnLaw.Semantics.Bankruptcy.failed_condition_decisive
