@@ -963,15 +963,44 @@
         "discretionaryMay": 19
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "gradual_retirement_measures",
+      "title_zh": "国务院关于渐进式延迟法定退休年龄的办法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "",
+      "articles": 9,
+      "paragraphs": 11,
+      "items": 0,
+      "open_texture_articles": 3,
+      "open_texture_breakdown": {
+        "discretionaryMay": 3
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "flexible_retirement_measures",
+      "title_zh": "实施弹性退休制度暂行办法",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 14,
+      "paragraphs": 15,
+      "items": 0,
+      "open_texture_articles": 5,
+      "open_texture_breakdown": {
+        "discretionaryMay": 3,
+        "reasonableScope": 3
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 60,
-    "articles": 3493,
+    "corpora_count": 62,
+    "articles": 3516,
     "unnumbered_sections": 1,
-    "paragraphs": 5358,
+    "paragraphs": 5384,
     "items": 1627,
-    "open_texture_articles": 1227,
+    "open_texture_articles": 1235,
     "open_texture_unnumbered_sections": 1,
     "resolved_refs": 1072,
     "in_scope_resolved_refs": 1072,

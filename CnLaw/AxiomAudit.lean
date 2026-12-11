@@ -211,6 +211,29 @@ import CnLaw
 #print axioms CnLaw.Generated.tax_hierarchy_ok
 #print axioms CnLaw.Generated.succession_hierarchy_ok
 
+-- Flexible delayed retirement: official corpus and separate termination and pension events.
+#print axioms CnLaw.Generated.gradual_retirement_measures_numbering_ok
+#print axioms CnLaw.Generated.gradual_retirement_measures_increasing_ok
+#print axioms CnLaw.Generated.flexible_retirement_measures_numbering_ok
+#print axioms CnLaw.Generated.flexible_retirement_measures_increasing_ok
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.resolve_none_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.delay_length_boundary
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.outside_date_window_rejected
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.unilateral_proposals_do_not_change
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.mutual_end_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.resolved_months_bounded
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.pension_start_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.pension_unscheduled_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.pension_ground_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.terminated_iff_end_reached
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.agreed_period_and_endpoint
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.mutual_endpoint_and_next_month
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.incomplete_conflict_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.complete_continues_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.complete_terminates_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.complete_no_conflict
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.october_2026_examples
+
 -- Labor Contract Law semantics & patch theorems
 #print axioms CnLaw.Semantics.LaborContract.probation_cliff_at_36_months
 #print axioms CnLaw.Semantics.LaborContract.probation_wage_no_same_post
