@@ -11,6 +11,7 @@ from html.parser import HTMLParser
 OFFICIAL_HOSTS = {"www.court.gov.cn", "court.gov.cn", "cicc.court.gov.cn", "hrss.jl.gov.cn", "jtyst.jl.gov.cn",
                    "fgk.chinatax.gov.cn", "www.gov.cn", "www.hengqin.gov.cn", "www.sdcourt.gov.cn", "xzfg.moj.gov.cn",
                    "www.ssf.gov.cn", "nync.ln.gov.cn", "www.mee.gov.cn", "chinajob.mohrss.gov.cn",
+                   "www.beijing.gov.cn", "www.guide.gov.cn",
                    "jiangsu.chinatax.gov.cn", "rsj.liaoyuan.gov.cn"}
 DEFAULT_BODY_SELECTORS = ("class:txt_txt", "id:zoom", "class:TRS_Editor")
 BLOCKS = {"article", "blockquote", "br", "div", "h1", "h2", "h3", "h4", "h5",
@@ -157,12 +158,15 @@ class _OfficialRedirectHandler(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def fetch_official_text(source: OfficialSource) -> str:
-    _validate_url(source.url)
-    req = urllib.request.Request(source.url, headers={"User-Agent": "lean-cn-law corpus fetch"})
+def fetch_official_html(url: str) -> str:
+    _validate_url(url)
+    req = urllib.request.Request(url, headers={"User-Agent": "lean-cn-law corpus fetch"})
     with urllib.request.build_opener(_OfficialRedirectHandler).open(req, timeout=30) as response:
         _validate_url(response.geturl())
         if response.headers.get_content_type() not in ("text/html", "application/xhtml+xml"):
-            raise ValueError(f"Expected official HTML at {source.url}")
-        raw = response.read().decode(response.headers.get_content_charset() or "utf-8-sig")
-    return extract_official_text(source, raw)
+            raise ValueError(f"Expected official HTML at {url}")
+        return response.read().decode(response.headers.get_content_charset() or "utf-8-sig")
+
+
+def fetch_official_text(source: OfficialSource) -> str:
+    return extract_official_text(source, fetch_official_html(source.url))

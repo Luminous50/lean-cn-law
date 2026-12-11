@@ -252,6 +252,31 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborContract.current_renewal_cutover_and_open_questions
 #print axioms CnLaw.Semantics.LaborContract.double_wage_max_11_months
 
+-- First-hire double-wage period (including Interpretation (II) Arts. 6, 7, 9)
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.assess_none_iff
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.assessed_window
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.signed_inclusive_bounds
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.unsigned_inclusive_bounds
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.no_wages_on_or_after_anniversary
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.no_period_at_or_before_first_chargeable
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.art7_proved
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.art7_pending
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.completed_month_iff
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.full_month_cap
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.partial_workday_iff
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.has_partial_month_iff
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.whole_months_only
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.partial_workdays_pending
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.certified_partial_workdays
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.unsigned_at_year
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.signed_on_year
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.signed_after_year
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.legacy_aligned_cutoff
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.legacy_aligned_grace
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.august_fifth_example
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.anniversary_example
+#print axioms CnLaw.Semantics.FirstHireDoubleWage.leading_and_trailing_example
+
 -- Unemployment insurance corpus and benefit duration after reemployment.
 #print axioms CnLaw.Generated.social_insurance_law_numbering_ok
 #print axioms CnLaw.Generated.social_insurance_law_increasing_ok
@@ -290,6 +315,33 @@ import CnLaw
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.carry_conserves
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.no_clawback
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.two_employer_examples
+
+-- Gradual statutory retirement schedules and flexible pension thresholds.
+#print axioms CnLaw.Generated.gradual_retirement_decision_numbering_ok
+#print axioms CnLaw.Generated.gradual_retirement_decision_increasing_ok
+#print axioms CnLaw.Generated.flexible_retirement_interim_measures_numbering_ok
+#print axioms CnLaw.Generated.flexible_retirement_interim_measures_increasing_ok
+#print axioms CnLaw.Semantics.FlexibleRetirement.calendarMonth_none_iff
+#print axioms CnLaw.Semantics.FlexibleRetirement.calendarMonth_round_trip
+#print axioms CnLaw.Semantics.FlexibleRetirement.statutory_before_reform
+#print axioms CnLaw.Semantics.FlexibleRetirement.statutory_first_step
+#print axioms CnLaw.Semantics.FlexibleRetirement.statutory_capped
+#print axioms CnLaw.Semantics.FlexibleRetirement.minimum_baseline
+#print axioms CnLaw.Semantics.FlexibleRetirement.minimum_ramp
+#print axioms CnLaw.Semantics.FlexibleRetirement.minimum_cap
+#print axioms CnLaw.Semantics.FlexibleRetirement.minimum_strict_from_2029
+#print axioms CnLaw.Semantics.FlexibleRetirement.assess_none_iff
+#print axioms CnLaw.Semantics.FlexibleRetirement.date_allowed_early_iff
+#print axioms CnLaw.Semantics.FlexibleRetirement.date_allowed_at_or_after_iff
+#print axioms CnLaw.Semantics.FlexibleRetirement.early_limit_iff
+#print axioms CnLaw.Semantics.FlexibleRetirement.delayed_limit_iff
+#print axioms CnLaw.Semantics.FlexibleRetirement.assess_early
+#print axioms CnLaw.Semantics.FlexibleRetirement.assess_at_or_after
+#print axioms CnLaw.Semantics.FlexibleRetirement.assess_credited_boundary
+#print axioms CnLaw.Semantics.FlexibleRetirement.delayed_across_rising_year
+#print axioms CnLaw.Semantics.FlexibleRetirement.december_payment_rollover
+#print axioms CnLaw.Semantics.FlexibleRetirement.early_december_threshold
+#print axioms CnLaw.Semantics.FlexibleRetirement.acceptance
 
 -- Individual Income Tax Law semantics & patch theorems
 #print axioms CnLaw.Semantics.VatRateEdges.split_exact
