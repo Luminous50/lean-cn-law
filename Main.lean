@@ -712,4 +712,9 @@ def main : IO Unit := do
   showMedicalLeave
   showShanghaiTransitionalPension
   showBreastfeedingProtection
+  IO.println "《民法典》第641-643条所有权保留买卖：登记对抗、取回事由与75%悬崖、回赎与再出卖清算"
+  IO.println s!"    - 第641条登记对抗(未登记×善意 / 已登记×善意 / 未登记×恶意): {repr (CnLaw.Semantics.RetentionOfTitleSale.canOpposeThirdParty false true)} / {repr (CnLaw.Semantics.RetentionOfTitleSale.canOpposeThirdParty true true)} / {repr (CnLaw.Semantics.RetentionOfTitleSale.canOpposeThirdParty false false)}"
+  IO.println s!"    - 买卖合同解释第26条75%悬崖(总价100万, 已付749999 / 750000 / 750001): {repr (CnLaw.Semantics.RetentionOfTitleSale.retrievalBarredBy75Percent 749999 1000000)} / {repr (CnLaw.Semantics.RetentionOfTitleSale.retrievalBarredBy75Percent 750000 1000000)} / {repr (CnLaw.Semantics.RetentionOfTitleSale.retrievalBarredBy75Percent 750001 1000000)}"
+  IO.println s!"    - 第642条第2款协商路径(协商成功 / 协商不成): {repr (CnLaw.Semantics.RetentionOfTitleSale.retrievalChoice false)} / {repr (CnLaw.Semantics.RetentionOfTitleSale.retrievalChoice true)}"
+  IO.println s!"    - 第643条清算(再卖80万,未付30万,费用2万 / 再卖30万,未付40万,费用2万): {repr (CnLaw.Semantics.RetentionOfTitleSale.liquidateResale 800000 300000 20000)} / {repr (CnLaw.Semantics.RetentionOfTitleSale.liquidateResale 300000 400000 20000)}"
   IO.println "======================================================================"

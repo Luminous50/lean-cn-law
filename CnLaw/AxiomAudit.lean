@@ -2628,3 +2628,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.BreastfeedingProtection.mixed_age_bands_need_review
 #print axioms CnLaw.Semantics.BreastfeedingProtection.applied_duties
 #print axioms CnLaw.Semantics.BreastfeedingProtection.acceptance
+
+-- 《民法典》合同编买卖章所有权保留买卖取回权、75%边界与再出卖清算（第 641-643 条及买卖合同解释第 26 条）
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.art641_opposition_truth_table_concrete
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.art641_unregistered_good_faith_requires_registration
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.art642_retrieval_right_iff
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.art642_retrieval_grounds_concrete
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.art642_effective_right_and_route_concrete
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.interp26_75_percent_cliff_concrete
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.interp26_75_cliff_iff_quarter_ratio
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.art643_1_redemption_period_discipline
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.art643_2_redemption_blocks_resale
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.art643_2_liquidation_conserved
