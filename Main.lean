@@ -431,6 +431,17 @@ def main : IO Unit := do
     let c := CnLaw.Semantics.UnemploymentBenefitDuration.capExample old
     IO.println s!"    - 本轮缴费满 60，旧余额 {old}：{describeDuration (assessDuration c)}"
 
+  IO.println "《城乡养老保险制度衔接暂行办法》第5–7条：个人账户、缴费月归属和重复缴费清退"
+  let l := CnLaw.Semantics.PensionSystemTransition.sixMonthLedger
+  let some toResident := CnLaw.Semantics.PensionSystemTransition.settle .toResident l
+    | throw (IO.userError "职保转居保算例的台账应可对账")
+  let some toEmployee := CnLaw.Semantics.PensionSystemTransition.settle .toEmployee l
+    | throw (IO.userError "居保转职保算例的台账应可对账")
+  IO.println s!"    - 居保{l.residentMonths.length}个月，职保{l.employee.length}个月，重叠{l.residentMonths.length - l.residentOnly.length}个月。"
+  IO.println s!"    - 职保转居保：职保账户全额划转{formatFen toResident.transferredFen}；合计{toResident.credited.length}个月，其中居保来源{l.residentOnly.length}个月。"
+  IO.println s!"    - 居保转职保：居保账户全额划转{formatFen toEmployee.transferredFen}；仅计职保{toEmployee.credited.length}个月。"
+  IO.println s!"    - 两向均退还居民个人缴费{formatExactFen toResident.personalRefundTwelfths 12}、集体补助{formatExactFen toResident.collectiveRefundTwelfths 12}；清退后转入方账户为{formatExactFen toResident.destinationAfterTwelfths 12}。"
+
   IO.println "《企业职工基本养老保险遗属待遇暂行办法》第4–6条（在职、因病或非因工死亡）"
   for months in [59, 60] do
     let c := CnLaw.Semantics.NonWorkDeathSurvivorBenefits.thresholdExample months

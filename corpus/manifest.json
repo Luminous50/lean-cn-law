@@ -4,6 +4,25 @@
   "lexifina_alignment": "lexifina/china-law",
   "corpora": [
     {
+      "id": "pension_system_transition",
+      "local_file": "corpus/pension_system_transition.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.mof.gov.cn/gp/xxgkml/shbzs/201403/t20140304_2512271.htm",
+      "title_zh": "城乡养老保险制度衔接暂行办法",
+      "title_en": "Interim Measures for Linking Urban and Rural Pension Insurance Systems",
+      "norm_level": "normativeDocument",
+      "enacted_date": "2014-02-24",
+      "amended_date": "2014-02-24",
+      "effective_date": "2014-07-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "3fc087ffe19f96cb569289c529b15301c9eadff1506f0ee9c8c81cf23be7bf2c",
+      "bytes": 5101,
+      "lines": 39,
+      "document_number": "人社部发〔2014〕17号"
+    },
+    {
       "id": "social_insurance_law",
       "local_file": "corpus/social_insurance_law.md",
       "lawrefbook_path": "",
