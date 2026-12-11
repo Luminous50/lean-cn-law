@@ -74,6 +74,7 @@ import CnLaw.Generated.BoundaryWitnesses
 import CnLaw.Semantics.DeclarationOfDeath
 import CnLaw.Semantics.PortraitLicence
 import CnLaw.Semantics.DivorceRegistration
+import CnLaw.Semantics.SpousalJointDebt
 import CnLaw.Semantics.MultipleTortfeasors
 import CnLaw.Semantics.CivilCodeSupplement
 import CnLaw.CivilCode
@@ -88,3 +89,5 @@ import CnLaw.Semantics.EstateDebts
 import CnLaw.Semantics.ShanghaiDisabilityFund
 
 import CnLaw.Semantics.TrafficVictimReservation
+
+import CnLaw.Semantics.UnpaidWagesSentencing

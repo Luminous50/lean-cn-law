@@ -560,6 +560,21 @@
 
 三种算法均以精确分数计算，证明一名配偶与至少两名子女的适用场景下总额守恒。只有两名子女时，三地算例均回到 5,200、3,900、3,900 元。用 `ConclusionAt` 比较时，地区未知则保留待查。该结果用于复核经办口径的差异。地方规则的授权范围及分数尾差的实际处理仍是法学复核事项。[广东第 152 条及第 210 条](https://www.shantou.gov.cn/stsshbxjj/zwgk/sbzc/gfxwj/content/post_2455534.html) · [山西第五部分第（三）项](https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/202301/t20230131_7894880.shtml) · [陕西第 80 条](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=34) · [印发日期](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=18) · [施行条款（第 165 条）](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=46) · [Lean 证明](../CnLaw/Semantics/SurvivorPension.lean)
 
+## 夫妻共同债务的认定与排除
+
+模型核验第三人主张夫妻共同债务时《民法典》第 1064 条两款与《最高人民法院关于适用〈中华人民共和国民法典〉婚姻家庭编的解释（一）》（法释〔2020〕22 号）第 34 条两款的衔接。两份文本均自 2021 年 1 月 1 日施行。[《民法典》第 1064 条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [婚姻家庭编解释（一）第 34 条](https://www.court.gov.cn/fabu/xiangqing/282071.html)
+
+| 已认定的事实 | 核验结果 |
+| --- | --- |
+| 双方共同签名、一方事后追认或其他共同意思表示 | 第 1064 条第 1 款的共同意思表示分支具备认定依据 |
+| 婚内以个人名义为家庭日常生活需要举债 | 第 1064 条第 1 款的日常生活需要分支具备认定依据 |
+| 婚内个人名义举债超出家庭日常生活需要 | 当且仅当债权人证明用于夫妻共同生活、共同生产经营或基于双方共同意思表示，才具备共同债务认定依据 |
+| 一方与第三人串通虚构债务，或一方从事违法犯罪活动中所负债务 | 第 34 条对应的排除情形成立时，第三人的共同债务请求不受支持 |
+
+第 1064 条第 2 款的三项事由各自记录已证明、核验结束未证明或待核验。任一项已证明即具备共同债务认定依据。三项均核验结束且均未证明时，依据不足。没有已证明的事由且至少一项待核验时，结果仍为待核验。三条全称定理覆盖这三种结论与全部证据组合。
+
+`joint_business_evidence_pending_boundary` 复算同一笔婚内个人名义举借、已认定超出日常生活需要的债务。共同生活用途和共同意思表示均已核验且未证明时，共同生产经营用途从待核验变为已证明，结果由待核验变为具备认定依据。`art34_ground_controls` 核验第 34 条任一排除情形优先于所有第 1064 条分支，包括证据待核验的分支。家庭日常生活需要范围或第 34 条的审查尚待认定时，模型保留对应的未决状态。适用范围为共同债务资格，基础债务的效力和具体清偿责任须另行认定。[Lean 模型](../CnLaw/Semantics/SpousalJointDebt.lean) · [认领 #235](https://github.com/lean-cn-law/lean-cn-law/issues/235)
+
 ## 企业职工同年度换单位的年休假折算
 
 《职工带薪年休假条例》（国务院令第514号，2008年1月1日起施行）第3条设定5、10、15天档。《企业职工带薪年休假实施办法》（人力资源和社会保障部令第1号，2008年9月18日起施行）第5条以新单位当年剩余日历天数折算可休天数，第12条以原单位当年已过日历天数折算并扣减已安排天数，计算离职未休年休假的计薪天数。两条均以365为分母并舍去不满整天的部分。第12条第3款保留已安排的超额天数，第13条保留较高标准。`termination_pay_exact` 验证先扣减再取整的精确算式，`termination_pay_zero_iff` 和 `termination_accounted_days` 核验零结算及已安排天数的边界。[《条例》](../corpus/annual_leave_regulation.md) · [《实施办法》](../corpus/annual_leave_measures.md) · [模型与定理](../CnLaw/Semantics/AnnualLeave.lean)
@@ -661,6 +676,12 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 适用同一事故、同一交强险限额、两名受害者已知的场景。2020 年修正的道交损害赔偿司法解释第 19 条处理同时起诉，按各被侵权人损失比例确定交强险赔偿额。粤高法发〔2024〕3 号第 4 条另规定，部分当事人先起诉时，应通知其他已知被侵权人，并为未表示放弃的人预留份额。地方指引是否适用于个案须先核实。2026 年 6 月 30 日起施行的解释（二）另处理多项道交赔偿问题。[第 19 条原文](../corpus/traffic_accident_interp1.md) · [最高法 2020 年修正决定第 24 项](https://www.court.gov.cn/zixun/xiangqing/282621.html) · [广东高院指引第 4 条转载](https://www.szline.cn/law/2024/1215/903.html) · [深圳市律师协会转载](https://www.szlawyers.com/file/upload/20240305/file/20240305112024_4e15f9d473274917b95150484e267a42.pdf#page=5) · [最高法解释（二）](https://www.court.gov.cn/zixun/xiangqing/499051.html)
 
 `outstandingNotice` 记录法定通知是否已经履行。`reservesUnderGuangdong` 核验该指引要求的预留。已收通知和尚未起诉可以同时成立，此时查明没有有效的弃权表示，仍应预留。查明有效弃权时，本项预留义务不成立；弃权证据待查则返回待核。具体预留金额由法院结合案情酌定，保险机构理赔流程、后诉救济及其他地区做法各自核验。[Lean 证明](../CnLaw/Semantics/TrafficVictimReservation.lean) · [讨论 #230](https://github.com/lean-cn-law/lean-cn-law/issues/230)
+
+## 欠薪案件的专门从宽和总则免刑
+
+《刑法》第276条之一第3款与法释〔2013〕3号第6条第一款涉及尚未造成严重后果且已付清报酬、依法承担相应赔偿的案件。模型分别处理刑事立案前、立案后至公诉前、公诉后至一审宣判前三个时段。严重后果已查明时，第6条第三款的酌情从宽条件另核，使用按该款核定的宣判前事实。补发或赔偿是否已经完成、适用时点和后果待查时，输出保留待核。[刑法原文](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_976.html) · [最高法司法解释第5、6条](https://www.court.gov.cn/fabu/xiangqing/5041.html)
+
+第67条第一款下的免刑资格需要核实自首及犯罪较轻。第37条需要法院核定犯罪情节轻微且无须处罚。模型核验两条总则路径所需的事实。深圳案二审适用两条总则免刑；绍兴典型案例记录了自首、判前补发工资和缓刑。第二案的公开材料不足以直接填入法院是否认定犯罪较轻、是否认为无须处罚等全部模型字段。公开裁判中的结果用于对照，Lean 输出为相应条款的可适用条件。 [深圳中院判决转载](https://www.dpxq.gov.cn/ztzl/gzqxjxs/qxrz/content/post_10036062.html) · [最高法与人社部典型案例五](https://www.court.gov.cn/zixun/xiangqing/453301.html) · [模型源码](../CnLaw/Semantics/UnpaidWagesSentencing.lean)
 
 ## 业主名册与未回票的计票边界
 
