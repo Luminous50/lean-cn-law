@@ -965,3 +965,31 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 《公司法》第225条第3款（联动第210条第1、3款） | 简易减资完成瞬间必禁分红、单靠 10% 法定公积金的 5 倍利润解禁下界（单年、多年度整除及上取整尾差界）、任意公积金 0.5 倍加速解禁及第210条提取义务分离效应 | `art225DividendLockCleared`, `totalFloorTenPct`, `totalCeilTenPct` | `art225_dividend_lock_none_iff`, `art225_dividend_lock_pass_iff`, `art225_post_reduction_blocks_immediate_dividend`, `art225_statutory_only_requires_5x_profit`, `totalFloorTenPct_mul_le`, `art225_multiyear_statutory_floor_requires_5x_profit`, `totalCeilTenPct_mul_le`, `art225_multiyear_statutory_ceil_requires_5x_bound`, `art225_discretionary_reserve_accelerates_unlock`, `art225_unlock_does_not_waive_art210_statutory_extraction`, `art225_full_lifecycle_concrete` |
 
 适用边界：与既有 `CompanyLaw.lean` 第 214 条第 3 款转增资本 25% 留存底线互不重叠；以注册资本为正、经审计财务数据及财资〔2025〕101 号可补亏资本公积金净额范围经外部核实为前提；决议程序、债权人公告/附注披露、第 210 条第 4 款分红比例约定及第 211、226 条违规责任另行核定，不新增 `SEMANTIC_FAULTS`。
+
+## 城乡养老保险制度衔接暂行办法第 5–7 条
+
+[财政部发布的办法](https://www.mof.gov.cn/gp/xxgkml/shbzs/201403/t20140304_2512271.htm)为人社部发〔2014〕17 号，2014 年 2 月 24 日印发，第 11 条规定自 2014 年 7 月 1 日起施行。[锁定语料](../corpus/pension_system_transition.md)收录正文 11 条，生成骨架为 `CnLaw.Generated.PensionSystemTransition`，条号检查见 `pension_system_transition_numbering_ok`。语义见 [PensionSystemTransition.lean](../CnLaw/Semantics/PensionSystemTransition.lean)。
+
+| 条款 | 核验规则 | Lean 定理 |
+|---|---|---|
+| 第 5 条，居保转职保 | 居保个人账户全部储存额划转；居保缴费月不并入、不折算。 | `to_employee_keeps_months_and_transfers_balance` |
+| 第 6 条，职保转居保 | 职保个人账户全部储存额划转；职保缴费月并入居保，与不重叠的居保月合计。 | `to_resident_combines_months_and_transfers_balance`、`to_resident_month_iff` |
+| 第 7 条，两向相同 | 比对公历年月，重叠月只保留职保来源。对应的居保个人缴费和集体补助退还本人。 | `resident_only_iff`、`credited_nodup`、`refund_eq_annual_formula`、`no_overlap_no_refund`、`settlement_conserves` |
+
+输入为已依法确定的转入方向、两边已核定的缴费月、清退前的个人账户储存额（分）及按年度核定的居保两项本金。人社厅发〔2014〕25 号附件 2《城乡养老保险制度衔接经办规程（试行）》第 6–8 条区分划转和由转入地清退。每年的清退额为个人缴费本金与集体补助本金（含社会资助）之和除以 12，再乘同年实际重叠月数，各年分别计算后相加。模型分别列出两项清退，不把政府缴费补贴或利息列入第 7 条的本人退款。以十二分之一分精确记账，不推定舍入、地方特殊口径或实际入账结果。[经办规程官方转载](https://www.hlj.gov.cn/hlj/c108094/201407/c00_30644466.shtml) · [人社部发〔2019〕84 号第 68 条仍指向该经办规程](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202509/t20250930_4214790.html)
+
+验收算例中，居保为 2024 年 1–6 月，职保为 3、4、9 月。职转居将职保账户的 500 元划入居保，3、4 月仅以职保来源计一次，合计 3 个职保月和 4 个居保月，共 7 个月。居转职将居保账户的 200 元划入职保，仅计 3 个职保月。年度个人缴费本金 120 元、集体补助本金 36 元，两向均清退个人缴费 20 元及集体补助 6 元，转入方清退后的账户对账值均为 674 元。两向算例由 `six_months_to_resident` 和 `six_months_to_employee` 核验。
+
+重复月份、重复居保年度、空的居保年度记录和居保余额不足清退均返回 `none`，表示台账须复核，不是法律上的资格否决。月册有效且居保余额恰好等于清退额时可完成对账，清退后只余职保账户原有储存额（`exact_resident_balance_accepted`）。模型不核定缴费月本身、退休资格、领取地、养老金金额或第 8 条重复领取待遇的追退。此处是规则核验，不登记缺陷。
+
+## 《公司法》股东催缴失权生命周期状态机与减资窗口挤压（`CnLaw/Semantics/CompanyForfeitureLifecycle.lean`，共 32 条公开语义定理）
+
+| 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
+|---|---|---|---|
+| 《公司法》第47条第1款、第98条第1款、第107条 | 有限责任公司 5 年历法出资截止日精确边界、股份有限公司发起人成立前全额实缴充要条件及第 51、52 条跨组织形式适用 | `CompanyForm`, `art51Art52AppliesTo`, `llcFiveYearDueDayValid`, `jscPromoterPaidUpfrontValid` | `art47_llc_due_day_none_iff`, `art47_llc_due_day_valid_iff`, `art47_llc_five_year_exact_boundary`, `art98_jsc_upfront_none_iff`, `art98_jsc_upfront_valid_iff` |
+| 《公司法》第51条第1款、第52条第1–2款（联动第73、75、124、128条与《民法典》第201、203条） | 确定性催缴失权状态机、书面催缴与 ≥ 60 日宽限期、最后一日提前失权拒否、部分缴款与已实缴股权保护、失权后不可普通缴款恢复及 6 个月处置与逾期补缴互斥 | `BoardApproval`, `boardApprovalValid`, `EquityState`, `stepPay`, `art51CallRequired`, `stepSendCallNotice`, `GraceCutoff`, `stepSendForfeitureNotice`, `stepDisposeWithin6Months`, `stepTriggerOtherShareholdersLiability` | `boardApproval_multi_none_iff`, `boardApproval_multi_pass_iff`, `art52_stepPay_conserves_capital`, `art52_stepPay_full_clears_debt`, `art52_stepPay_partial_reduces_unpaid_only`, `art52_pay_after_forfeiture_none`, `art52_call_some_iff`, `art52_call_rejects_defects`, `art52_forfeiture_requires_prior_call`, `art52_forfeiture_some_iff`, `art52_forfeiture_rejects_last_day_of_grace`, `art52_forfeiture_rejects_oral_or_invalid_board`, `art52_forfeiture_preserves_paid_equity`, `art52_disposal_and_liability_exclusive`, `art52_post_forfeiture_preserves_capital`, `art52_backfill_requires_verified_noncompletion`, `disposal_capital_distinguishes_cancellation` |
+| 《公司法》第52条第1–3款、第224条第2款（对照第225条第1款） | 发信生效 vs 到达起算 30 日异议起诉时间差、异议期跨过早期股权转让节点，以及第 224 条第 2 款 45 日债权人公告异议期对 6 个月处置期的全称窗口挤压与全链路具体算例 | `art52ObjectionDeadline`, `art52ObjectionFilingTimely`, `Art224ReductionSchedule`, `art224NominalScheduleValid`, `art224NominalCreditorWindowEnd`, `art224NominalCreditorWindowFits`, `art224CanApplyInDisposalWindow`, `art224CreditorProtectionEndsByDeadline` | `art52_objection_rejects_impossible_receipt`, `art52_objection_missing_receipt`, `art52_objection_timely_iff`, `art52_dispatch_vs_receipt_asymmetry`, `art52_objection_window_can_outlive_early_disposal`, `art224_fits_none_iff`, `art224_announcement_window_requires_later_day`, `art52_art224_window_squeeze_universal`, `art52_art224_max_announce_delay_squeeze`, `art52_full_lifecycle_concrete` |
+
+适用边界：与既有 `CompanyLaw.lean`（第 52 条第 2 款+第 66 条第 3 款表决权分母多解释复核及按分最大余数法补缴算法）及 `CompanyTransactions.lean`（第 266 条第 2 款存量公司过渡）互不重叠；5 年及 6 个月自然历法届满日由调用方依《民法典》第 201–203 条核定后传入；会议召集通知、失权股东兼任董事回避争议、非货币出资评估交付及第 49–51 条赔偿责任另行核定，不新增 `SEMANTIC_FAULTS`。
+
+第 51 条的催缴义务独立于第 52 条失权所需的宽限期。失权通知与股东异议分别使用核定的截止日期和时刻。处置模型接收已核实依法完成的事件，其他股东补缴须查明两种处置均未按期完成。2026 年登记材料规范适用时，公告第 45 日若恰为六个月末日，期限内已无申请日。
