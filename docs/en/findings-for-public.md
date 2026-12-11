@@ -711,6 +711,16 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 - **Interp. I Art. 41 18-Month Cap & Reasonable-Period Cliffs**: Uses a 540-day (`18 × 30` common-month approximation) cap from payable day 100 to verify day 640 (`.supported`) vs. day 641 (`.deniedExpired`), a 200-day reasonable period cutting off at day 300 vs. 301, and a 700-day input still capped at 540 days ([`interp41_18month_and_reasonable_cliff_concrete`](../../CnLaw/Semantics/ConstructionPricePriority.lean), [`interp41_effective_deadline_never_exceeds_540`](../../CnLaw/Semantics/ConstructionPricePriority.lean)).
 - **Art. 807 & Interp. I Arts. 35–37, 42 Subject, Ranking Conservation & Waiver Limits**: Universally proves contractor priority outranks mortgages and ordinary claims with exact proceeds conservation, verifies decoration-project eligibility, and proves waivers harming construction workers cannot defeat priority ([`interp36_proceeds_conserved`](../../CnLaw/Semantics/ConstructionPricePriority.lean), [`interp42_waiver_harming_workers_invalid`](../../CnLaw/Semantics/ConstructionPricePriority.lean)).
 
+
+---
+
+### Civil Code Tort Liability Book Verification: Traffic Three-Tier Compensation Order & Gratuitous Ride Reduction (Arts. 1213 & 1217)
+
+`CnLaw/Semantics/TrafficCompensationOrder.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries; complementary to `TrafficVictimReservation.lean`, which models multi-victim compulsory insurance reservation).
+
+- **Art. 1213 Three-Tier Compensation Order & Conservation**: Treats `compulsoryLimit` as an explicit parameter (regulatory limits are not in `corpus/`; 200,000 yuan used as illustrative input) and `commercialLimit : Option Nat`, verifying five boundary cases (within/at/above compulsory and commercial caps plus `none` uninsured) and universally proving exact monetary conservation and cap adherence ([`art1213_three_tier_boundaries_concrete`](../../CnLaw/Semantics/TrafficCompensationOrder.lean), [`art1213_allocation_conserved`](../../CnLaw/Semantics/TrafficCompensationOrder.lean)).
+- **Art. 1217 Gratuitous Ride Reduction Biconditional**: Verifies all four-dimensional combinations of non-operating vehicle, gratuitous passenger, motor-vehicle fault, and intentional/gross-negligence exclusion ([`art1217_gratuitous_ride_all_branches_concrete`](../../CnLaw/Semantics/TrafficCompensationOrder.lean), [`art1217_reduction_iff`](../../CnLaw/Semantics/TrafficCompensationOrder.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.
