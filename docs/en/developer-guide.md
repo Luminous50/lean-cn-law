@@ -74,6 +74,18 @@ The generic time and position modules depend only on `Kernel`. `Generated.Editio
 
 The history generator rejects duplicate source or target positions within a change, and duplicate source-to-target links within an event, including repeated insertions or deletions. Distinct links may still share endpoints to support splits, mergers and many-to-many changes; errors identify the event and change entry. This check only ensures that recorded links are not repeated. It does not prove completeness or fidelity to the official amending decision, and an empty event change list is not treated as deletion.
 
+#### Querying ordinary citations for review on a given day
+
+```sh
+python scripts/citation_candidates.py --as-of 2025-09-01
+```
+
+The offline query verifies corpus SHA-256 pins and uses the existing citation resolver over the manifest's `corpora` entries and their registered validity windows. A candidate's source must be in force on that day, and an express partial repeal registration must cover the cited article or paragraph. Windows include the effective day and exclude the end day. A partial repeal covers its own scope and descendants.
+
+Source citations must be uniquely locatable in a single Markdown file. The query recognizes direct application in a single-paragraph article without items, such as “handle this in accordance with” a provision. It also recognizes the opening paragraph of an article that grants a right to demand or request an action under a cited provision. That form allows a specified condition based on conduct and an exception. It is skipped when the same article explicitly describes the opening paragraph as reported text or a historical example. Article 49(1) of the Consumer Protection Implementing Regulations is an example of the rights form. The simulated repeal test uses its original text. The query skips reported, negative and historical uses, contexts with open or misordered delimiters, and item or subitem citations where the parser only locates a broader target. The target edition must have taken effect when the source edition took effect. An explicit document number must match the manifest. Citations from the registered repeal authority article to the corresponding target are excluded, which can also omit ordinary citations in that article.
+
+The UTF-8 JSON result contains the date in `as_of` and a stable list in `candidates`. Each entry includes the citation wording, snapshot digests, article numbers and insertion suffixes, structural paths, files and one-based lines, as well as the repeal scope, effective date and authority location. The repeal statement in Article 21 of Labor Disputes Interpretation II is excluded in the current corpus. Candidates are leads for manual review of the text and its validity. Case-specific application is a separate question. An empty list means the query found no candidates within its coverage.
+
 ### Temporal Organizations, Territories, and Cross-Norm Authority (Issue #138)
 
 The law-agnostic kernel [`CnLaw/Kernel/Organization.lean`](../../CnLaw/Kernel/Organization.lean) (importing only `CnLaw.Kernel.*`, with no hardcoded PRC organ enums or statutory mandates) provides four reusable primitives:
