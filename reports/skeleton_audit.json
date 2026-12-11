@@ -51,6 +51,21 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "disability_allowance_measures",
+      "title_zh": "企业职工基本养老保险病残津贴暂行办法",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 14,
+      "paragraphs": 16,
+      "items": 0,
+      "open_texture_articles": 2,
+      "open_texture_breakdown": {
+        "reasonableScope": 1,
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "labor_contract_law",
       "title_zh": "中华人民共和国劳动合同法",
       "norm_level": "nationalLaw",
@@ -1044,12 +1059,12 @@
     }
   ],
   "totals": {
-    "corpora_count": 65,
-    "articles": 3677,
+    "corpora_count": 66,
+    "articles": 3691,
     "unnumbered_sections": 1,
-    "paragraphs": 5614,
+    "paragraphs": 5630,
     "items": 1711,
-    "open_texture_articles": 1275,
+    "open_texture_articles": 1277,
     "open_texture_unnumbered_sections": 1,
     "resolved_refs": 1073,
     "in_scope_resolved_refs": 1073,

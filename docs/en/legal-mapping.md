@@ -528,6 +528,19 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Sickness and disability allowance recalculation at exactly five years before statutory retirement
+
+The model uses MOHRSS and Ministry of Finance Document No. 72 of 2024, in force from 1 January 2025. Statutory retirement age, the minimum contribution period at the qualifying application, credited contributions including deemed contributions, and the coverage and valid incapacity finding required by Articles 2 and 10 are established inputs. The model uses verified whole-month boundaries without rounding partial months. Legacy sickness retirement or withdrawal benefits already in payment under the prior rules are outside scope under Article 14. [Corpus, Articles 1–14](../../corpus/disability_allowance_measures.md) · [Central government text](https://app.www.gov.cn/govdata/gov/202410/19/520811/article.html) · [Issue #313](https://github.com/lean-cn-law/lean-cn-law/issues/313)
+
+| Provision | Rule verified | Lean theorem |
+|---|---|---|
+| Article 3(1) | At application, a claimant who meets the contribution minimum and is no more than 60 months short of statutory retirement, but has not reached it, uses the local basic pension (基本养老金) method. | \`initialRoute_article3_iff\` |
+| Article 4(1) | At application, a claimant who meets the contribution minimum and is more than 60 months short of retirement uses the local foundation pension (基础养老金) method. | \`initialRoute_article4_iff\` |
+| Article 4(2) and item 14 of the administration notice | If the same Article 4 award is still in payment at 60 months, recalculate under Article 3 without reassessing the contribution minimum. Pay at the recalculated rate starting in the following month. | \`continued_recalculate_iff\`, \`continued_article4_after_boundary\` |
+| Article 5 | If credited contributions fall short at application, the monthly rate still uses the foundation pension method. Reaching 60 months does not trigger Article 4 recalculation. | \`initialRoute_article5_iff\`, \`continued_article5_no_switch\` |
+
+The worked example has 180 credited months and a 180-month minimum. For an application made with 62 months remaining, the same award uses the foundation pension method at 61 months and is recalculated under the basic pension method at 60 months. Payment at the new rate starts with 59 months remaining. A first application at 60 months follows Article 3 directly and does not recalculate an existing award. The model selects a method and does not calculate amounts, adjustment rates, payment duration or cessation. Continued receipt is an established input, not a result inferred from the months remaining. This is a rule check, not a defect entry. [MOHRSS General Office Letter No. 177 of 2024, items 4, 12 and 14](https://rst.fujian.gov.cn/zw/zfxxgk/zfxxgkml/zyywgz/ldgx/202412/t20241231_6600888.htm) · [Lean model and examples](../../CnLaw/Semantics/DisabilityAllowance.lean)
+
 ## VAT rate treatment under Articles 12 and 13
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), Arts. 10, 12 and 13, and [implementing regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), Art. 10. Covers two distinct verified ordinary positive rates. Separate accounting concerns sales amounts by applicable rate, not separate invoicing. The principal activity is established externally. [模型边界 / Scope](../vat-rate-edges.md)

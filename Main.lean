@@ -430,4 +430,17 @@ def main : IO Unit := do
   for old in [6, 7] do
     let c := CnLaw.Semantics.UnemploymentBenefitDuration.capExample old
     IO.println s!"    - 本轮缴费满 60，旧余额 {old}：{describeDuration (assessDuration c)}"
+
+  IO.println "企业职工基本养老保险病残津贴：距法定退休年龄五年的计发边界"
+  let c := CnLaw.Semantics.DisabilityAllowance.boundaryExample
+  let describeBasis : Option CnLaw.Semantics.DisabilityAllowance.Basis → String
+    | some .foundationPension => "基础养老金办法"
+    | some .basicPension => "基本养老金办法"
+    | none => "不在核验范围"
+  for remaining in [61, 60, 59] do
+    let d := CnLaw.Semantics.DisabilityAllowance.continued c true remaining
+    let calculation := describeBasis (d.map (·.calculationBasis))
+    let payment := describeBasis (d.map (·.paymentBasisThisMonth))
+    let note := if d == some .recalculateAtFiveYears then "（本月重新核算）" else ""
+    IO.println s!"    - 剩余 {remaining} 月：核算依据 {calculation}{note}，当月发放依据 {payment}"
   IO.println "======================================================================"

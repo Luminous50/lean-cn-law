@@ -1638,3 +1638,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_discretionary_reserve_accelerates_unlock
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_unlock_does_not_waive_art210_statutory_extraction
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_full_lifecycle_concrete
+
+-- Sickness and disability allowance: five-year recalculation boundary.
+#print axioms CnLaw.Generated.disability_allowance_measures_numbering_ok
+#print axioms CnLaw.Generated.disability_allowance_measures_increasing_ok
+#print axioms CnLaw.Semantics.DisabilityAllowance.initialRoute_none_iff
+#print axioms CnLaw.Semantics.DisabilityAllowance.initialRoute_article3_iff
+#print axioms CnLaw.Semantics.DisabilityAllowance.initialRoute_article4_iff
+#print axioms CnLaw.Semantics.DisabilityAllowance.initialRoute_article5_iff
+#print axioms CnLaw.Semantics.DisabilityAllowance.continued_none_iff
+#print axioms CnLaw.Semantics.DisabilityAllowance.continued_recalculate_iff
+#print axioms CnLaw.Semantics.DisabilityAllowance.continued_article4_before_boundary
+#print axioms CnLaw.Semantics.DisabilityAllowance.continued_article4_after_boundary
+#print axioms CnLaw.Semantics.DisabilityAllowance.continued_article5_no_switch
+#print axioms CnLaw.Semantics.DisabilityAllowance.target_provisions_pinned
+#print axioms CnLaw.Semantics.DisabilityAllowance.acceptance_examples

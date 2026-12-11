@@ -61,6 +61,25 @@
       "document_number": "劳动保障部令第8号（人力资源社会保障部令第53号第三次修订）"
     },
     {
+      "id": "disability_allowance_measures",
+      "local_file": "corpus/disability_allowance_measures.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://app.www.gov.cn/govdata/gov/202410/19/520811/article.html",
+      "title_zh": "企业职工基本养老保险病残津贴暂行办法",
+      "title_en": "Interim Measures on Sickness and Disability Allowances under Basic Pension Insurance for Enterprise Employees",
+      "norm_level": "normativeDocument",
+      "enacted_date": "2024-09-27",
+      "amended_date": "2024-09-27",
+      "effective_date": "2025-01-01",
+      "expected_start_article": 1,
+      "parent_law_id": "social_insurance_law",
+      "sha256": "76b8d461d5352502cd2e3977aa91fac3c0b0468246d1d8687363adcf06dca0c4",
+      "bytes": 5072,
+      "lines": 39,
+      "document_number": "人社部发〔2024〕72号"
+    },
+    {
       "id": "labor_contract_law",
       "local_file": "corpus/labor_contract_law.md",
       "lawrefbook_path": "社会法/劳动合同法(2012-12-28).md",

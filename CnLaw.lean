@@ -37,6 +37,7 @@ import CnLaw.Semantics.AnnualLeaveTransfer
 import CnLaw.Semantics.FlexibleRetirement
 
 import CnLaw.Semantics.UnemploymentBenefitDuration
+import CnLaw.Semantics.DisabilityAllowance
 import CnLaw.Semantics.VatRateEdges
 
 import CnLaw.Semantics.VatDomesticOutput
