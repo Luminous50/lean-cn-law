@@ -58,6 +58,8 @@ import CnLaw.Semantics.CompanyTransactions
 import CnLaw.Semantics.CompanyBoardRecusal
 
 import CnLaw.Semantics.CompanyReservesWaterfall
+
+import CnLaw.Semantics.CompanyForfeitureLifecycle
 import CnLaw.Semantics.CriminalLaw
 import CnLaw.Semantics.CriminalApplicability
 import CnLaw.Semantics.CriminalPenaltyCombination
