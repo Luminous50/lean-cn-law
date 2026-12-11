@@ -601,3 +601,7 @@
 ## 合同提存的成立、领取与取回
 
 欠100件且依法提存40件时，视为已交付40件。核验原物与变价路径、领取时的担保以及五年未行使领取权时的法定例外。 [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#合同提存的成立领取与取回)
+
+## 第七天通知退货后，何时应当退款
+
+签收次日起算，第七天发出退货通知仍可及时。之后应依商家提供的准确信息及时寄回。商家收到完好商品后，另起算七日退款期限。普通单件现金支付的示例按实际支付金额退款。 [法条依据](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html) · [暂行办法第 10 至 13 条](https://sjfg.samr.gov.cn/law/file/pdf/3235243/1663578568290.pdf) · [#229](https://github.com/lean-cn-law/lean-cn-law/issues/229)

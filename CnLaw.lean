@@ -70,6 +70,7 @@ import CnLaw.Generated.BoundaryWitnesses
 
 import CnLaw.Semantics.DeclarationOfDeath
 import CnLaw.Semantics.PortraitLicence
+import CnLaw.Semantics.OnlineReturns
 import CnLaw.Semantics.DivorceRegistration
 import CnLaw.Semantics.MultipleTortfeasors
 import CnLaw.Semantics.CivilCodeSupplement

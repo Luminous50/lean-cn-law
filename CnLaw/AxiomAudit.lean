@@ -941,6 +941,19 @@ import CnLaw
 
 #print axioms CnLaw.Generated.civil_code_personality_numbering_ok
 #print axioms CnLaw.Generated.civil_code_personality_increasing_ok
+#print axioms CnLaw.Semantics.OnlineReturns.shipment_sequence
+#print axioms CnLaw.Semantics.OnlineReturns.dispatch_after_notice_deadline
+#print axioms CnLaw.Semantics.OnlineReturns.express_promise
+#print axioms CnLaw.Semantics.OnlineReturns.four_statutory_exclusions
+#print axioms CnLaw.Semantics.OnlineReturns.generic_terms_do_not_exclude
+#print axioms CnLaw.Semantics.OnlineReturns.per_order_confirmation
+#print axioms CnLaw.Semantics.OnlineReturns.inspection_preserves_eligibility
+#print axioms CnLaw.Semantics.OnlineReturns.seventh_and_eighth
+#print axioms CnLaw.Semantics.OnlineReturns.missing_calendar
+#print axioms CnLaw.Semantics.OnlineReturns.no_seller_receipt
+#print axioms CnLaw.Semantics.OnlineReturns.refund_price_clock_and_freight
+#print axioms CnLaw.Semantics.OnlineReturns.two_clocks_example
+
 #print axioms CnLaw.Semantics.PortraitLicence.fixed_term_iff
 #print axioms CnLaw.Semantics.PortraitLicence.indefinite_either_party
 #print axioms CnLaw.Semantics.PortraitLicence.exercise_requires_both
