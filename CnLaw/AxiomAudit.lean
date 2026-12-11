@@ -1645,6 +1645,28 @@ import CnLaw
 #print axioms CnLaw.Semantics.VatGeneralMainline.used_exact
 #print axioms CnLaw.Semantics.VatGeneralMainline.runWithAnnex_eq
 
+-- 城乡养老保险制度衔接暂行办法第5–7条
+#print axioms CnLaw.Generated.pension_system_transition_numbering_ok
+#print axioms CnLaw.Generated.pension_system_transition_increasing_ok
+#print axioms CnLaw.Semantics.PensionSystemTransition.settle_none_iff
+#print axioms CnLaw.Semantics.PensionSystemTransition.settle_some_iff
+#print axioms CnLaw.Semantics.PensionSystemTransition.to_employee_keeps_months_and_transfers_balance
+#print axioms CnLaw.Semantics.PensionSystemTransition.to_resident_combines_months_and_transfers_balance
+#print axioms CnLaw.Semantics.PensionSystemTransition.resident_only_iff
+#print axioms CnLaw.Semantics.PensionSystemTransition.to_resident_month_iff
+#print axioms CnLaw.Semantics.PensionSystemTransition.credited_nodup
+#print axioms CnLaw.Semantics.PensionSystemTransition.overlap_iff
+#print axioms CnLaw.Semantics.PensionSystemTransition.refund_eq_annual_formula
+#print axioms CnLaw.Semantics.PensionSystemTransition.no_overlap_no_refund
+#print axioms CnLaw.Semantics.PensionSystemTransition.insufficient_resident_balance_rejected
+#print axioms CnLaw.Semantics.PensionSystemTransition.exact_resident_balance_accepted
+#print axioms CnLaw.Semantics.PensionSystemTransition.empty_ledgers
+#print axioms CnLaw.Semantics.PensionSystemTransition.one_overlap_exact_twelfths
+#print axioms CnLaw.Semantics.PensionSystemTransition.twelve_overlaps_refund_full_principal
+#print axioms CnLaw.Semantics.PensionSystemTransition.settlement_conserves
+#print axioms CnLaw.Semantics.PensionSystemTransition.six_months_to_resident
+#print axioms CnLaw.Semantics.PensionSystemTransition.six_months_to_employee
+
 -- Company Law Arts. 51–52 capital calls and forfeiture.
 #print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art47_llc_due_day_none_iff
 #print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art47_llc_due_day_valid_iff

@@ -63,6 +63,27 @@ class CorpusSpec:
 
 SPECS: List[CorpusSpec] = [
     CorpusSpec(
+        id="pension_system_transition",
+        local_file="pension_system_transition.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="城乡养老保险制度衔接暂行办法",
+        title_en="Interim Measures for Linking Urban and Rural Pension Insurance Systems",
+        norm_level="normativeDocument",
+        enacted_date="2014-02-24",
+        amended_date="2014-02-24",
+        effective_date="2014-07-01",
+        expected_start_article=1,
+        document_number="人社部发〔2014〕17号",
+        official_source=OfficialSource(
+            url="https://www.mof.gov.cn/gp/xxgkml/shbzs/201403/t20140304_2512271.htm",
+            body_selector="class:sqxzbList2",
+            start_marker="第一条",
+            end_marker="第十一条",
+            expected_text_sha256="5a03b1de08d1b4344c912e18f5cd1bc841ed94d219f7e7bcb15a0e89f4c95bbd",
+        ),
+    ),
+    CorpusSpec(
         id="social_insurance_law",
         local_file="social_insurance_law.md",
         lawrefbook_path="",
