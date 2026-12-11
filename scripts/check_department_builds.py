@@ -20,6 +20,21 @@ PILOTS = {
 KERNEL = "CnLaw/Kernel/Basic.olean"
 
 
+def check_department_artifacts(oleans: Path, target: str) -> None:
+    pilot = PILOTS[target]
+    for required in (pilot, KERNEL):
+        if not (oleans / required).is_file():
+            raise RuntimeError(f"{target}: expected an .olean file at {required}")
+    for other in PILOTS.values():
+        if other == pilot:
+            continue
+        artifact = oleans / other
+        if not os.path.lexists(artifact):
+            artifact = next(artifact.with_suffix("").rglob("*.olean"), None)
+        if artifact is not None:
+            raise RuntimeError(f"{target}: unexpected .olean at {artifact.relative_to(oleans)}")
+
+
 def main() -> None:
     package_files = (
         "lean-toolchain", "lakefile.toml", "lake-manifest.json", "CnLaw.lean", "Main.lean"
@@ -27,7 +42,7 @@ def main() -> None:
     sources = [ROOT / name for name in package_files]
     sources.extend((ROOT / "CnLaw").rglob("*.lean"))
 
-    for target, pilot in PILOTS.items():
+    for target in PILOTS:
         with TemporaryDirectory(prefix=f"{target}-") as scratch:
             project = Path(scratch)
             for source in sources:
@@ -46,18 +61,7 @@ def main() -> None:
                 f"lake build --no-cache {target}"
             ))
 
-            oleans = build_dir / "lib/lean"
-            for required in (pilot, KERNEL):
-                if not (oleans / required).is_file():
-                    raise RuntimeError(f"{target}: expected an .olean file at {required}")
-            for other in PILOTS.values():
-                if other == pilot:
-                    continue
-                artifact = oleans / other
-                if not os.path.lexists(artifact):
-                    artifact = next(artifact.with_suffix("").rglob("*.olean"), None)
-                if artifact is not None:
-                    raise RuntimeError(f"{target}: unexpected .olean at {artifact.relative_to(oleans)}")
+            check_department_artifacts(build_dir / "lib/lean", target)
             print(f"{target}: pilot and kernel built in isolation.")
 
 
