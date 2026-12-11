@@ -1121,3 +1121,17 @@ Corpus sources: `corpus/civil_code_property.md` (Arts. 235, 332, 359, 366–371,
 | Art. 462(2) vs. Art. 235: 1-year exclusion period immune to suspension, `none` claim branch, and day-365 vs. day-366 cliff | `isPossessionRecoveryAlive`, `isOwnerVindicationBarredByArt462` | `art462_exclusion_period_immune_to_suspension`, `art462_none_claim_not_alive`, `art462_vs_art235_one_year_cliff_concrete` |
 
 **Scope boundaries:** Residential renewal fee rules, non-residential renewal approvals, testamentary habitation validity (Art. 371), leap-year calendar differences (365-day model), and nuisance/damages remedies remain external.
+---
+
+## Civil Code Six Will Formalities & Witness Disqualification (`CnLaw/Semantics/WillFormalityRequirements.lean`)
+
+Corpus source: `corpus/civil_code_succession.md` (Arts. 1134–1140). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1140: three categories of disqualified witnesses excluded from witness count | `isQualifiedWitness`, `countQualifiedWitnesses` | `art1140_disqualified_witness_never_counts`, `art1139_1140_notarized_and_witness_exclusion_concrete` |
+| Arts. 1134–1135: holographic will three-element & `Option Nat` YMD check; scribed will two-qualified-witness floor | `hasCompleteYMD`, `isFormallyValidWill` | `art1134_holographic_requires_all_three_and_ymd`, `art1135_scribed_requires_two_qualified_witnesses` |
+| Art. 1136: per-page printed will validation, page-2 missing-signature concrete anchor, and empty-pages guard | `isValidPrintedPage`, `isFormallyValidWill` | `art1136_printed_missing_page2_signature_invalid_concrete`, `art1136_printed_any_invalid_page_invalidates_will`, `art1136_printed_empty_pages_invalid` |
+| Arts. 1137–1139: audio-video identity/date recording, oral will dual-condition expiry, and notarized will handling | `isFormallyValidWill` | `art1137_audiovideo_requires_identity_date_and_witnesses`, `art1138_oral_invalid_when_emergency_ended_and_capable`, `art1138_oral_survives_if_emergency_ongoing_or_incapable_concrete`, `art1139_1140_notarized_and_witness_exclusion_concrete` |
+
+**Scope boundaries:** Testator capacity and absence of fraud/coercion (Art. 1143), mandatory share reservation (Art. 1141), multiple-will priority (Art. 1142), handwriting/media authenticity, and calendar-date validity remain external determinations.

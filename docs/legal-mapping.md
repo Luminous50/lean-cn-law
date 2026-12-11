@@ -1121,3 +1121,17 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 462 条第 2 款 vs 第 235 条：1 年除斥期间免疫中止延长、`none` 未主张分支与第 365 vs 366 日断崖 | `isPossessionRecoveryAlive`, `isOwnerVindicationBarredByArt462` | `art462_exclusion_period_immune_to_suspension`, `art462_none_claim_not_alive`, `art462_vs_art235_one_year_cliff_concrete` |
 
 **建模边界：**住宅续期费用减免细则、非住宅续期审批、遗嘱设立居住权（第 371 条）效力审查、平年 365 日与闰年差异及妨害排除/损害赔偿请求权不在本模块内。
+---
+
+## 《民法典》六类遗嘱形式要件与见证人资格排除（`CnLaw/Semantics/WillFormalityRequirements.lean`）
+
+语料依据：`corpus/civil_code_succession.md`（第 1134–1140 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1140 条：无见证能力人、继承人/受遗赠人及利害关系人三类见证人排除 | `isQualifiedWitness`, `countQualifiedWitnesses` | `art1140_disqualified_witness_never_counts`, `art1139_1140_notarized_and_witness_exclusion_concrete` |
+| 第 1134–1135 条：自书遗嘱三要件与年月日 `Option Nat` 完备性；代书遗嘱 2 名合格见证人门槛 | `hasCompleteYMD`, `isFormallyValidWill` | `art1134_holographic_requires_all_three_and_ymd`, `art1135_scribed_requires_two_qualified_witnesses` |
+| 第 1136 条：打印遗嘱逐页签名与日期全称校验、第 2 页缺签名算例及空页拒绝 | `isValidPrintedPage`, `isFormallyValidWill` | `art1136_printed_missing_page2_signature_invalid_concrete`, `art1136_printed_any_invalid_page_invalidates_will`, `art1136_printed_empty_pages_invalid` |
+| 第 1137–1139 条：录音录像姓名/肖像要件、口头遗嘱“危急消除 + 能改立”双条件失效与公证遗嘱办理 | `isFormallyValidWill` | `art1137_audiovideo_requires_identity_date_and_witnesses`, `art1138_oral_invalid_when_emergency_ended_and_capable`, `art1138_oral_survives_if_emergency_ongoing_or_incapable_concrete`, `art1139_1140_notarized_and_witness_exclusion_concrete` |
+
+**建模边界：**遗嘱人完全民事行为能力与意思表示真实（第 1143 条）、必留份保留（第 1141 条）、数份遗嘱内容抵触以最后为准（第 1142 条）、笔迹/音视频真伪鉴定及公历日期合法性由外部审查。

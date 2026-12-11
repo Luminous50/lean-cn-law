@@ -621,6 +621,16 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 - **Usufruct Term Ladder & Habitation Right Boundaries**: Proves the statutory inclusion ladder `arable (30y) ⊆ grassland (30–50y) ⊆ forest (30–70y)` and residential auto-renewal ([`art332_rural_term_inclusion_ladder`](../../CnLaw/Semantics/UsufructHabitationPossession.lean)), establishes that unregistered (`none`) habitation rights never activate, transfer/inheritance remains universally prohibited regardless of attempted clauses, death always extinguishes the right, and habitation vs. mortgage priority follows strict registration order ([`art369_transfer_and_inheritance_always_prohibited`](../../CnLaw/Semantics/UsufructHabitationPossession.lean), [`habitation_mortgage_strict_registration_order`](../../CnLaw/Semantics/UsufructHabitationPossession.lean)).
 - **Art. 462(2) 1-Year Exclusion Period Immunity to Tolling**: Proves that possession recovery survives on day 365 and extinguishes on day 366 regardless of any claimed suspension days, while the owner's Art. 235 vindication claim is unaffected ([`art462_exclusion_period_immune_to_suspension`](../../CnLaw/Semantics/UsufructHabitationPossession.lean), [`art462_vs_art235_one_year_cliff_concrete`](../../CnLaw/Semantics/UsufructHabitationPossession.lean)).
 
+
+---
+
+### Civil Code Succession Book Verification: Six Statutory Will Formalities & Witness Disqualification (Arts. 1134–1140)
+
+`CnLaw/Semantics/WillFormalityRequirements.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) covering all six statutory will forms (holographic, scribed, printed, audio-video, oral, notarized) together with Article 1140 witness disqualifications.
+
+- **Per-Page Printed Will Enforcement (Art. 1136)**: Universally proves that any single non-compliant page (missing testator signature, fewer than 2 qualified witness signatures, or incomplete `Option Nat` year/month/day) or an empty page list invalidates the entire printed will, anchored by a concrete 3-page test where page 2 lacks a testator or second witness signature ([`art1136_printed_missing_page2_signature_invalid_concrete`](../../CnLaw/Semantics/WillFormalityRequirements.lean), [`art1136_printed_any_invalid_page_invalidates_will`](../../CnLaw/Semantics/WillFormalityRequirements.lean)).
+- **Oral Will Dual-Condition Expiry & Witness Exclusions (Arts. 1138, 1140)**: Proves that an oral will becomes invalid whenever the emergency has ended and the testator is able to make a written or audio-video will (while surviving if the emergency continues or the testator remains unable), and proves that all three categories under Art. 1140 are excluded from the two-witness count across scribed, audio-video, and oral wills ([`art1138_oral_invalid_when_emergency_ended_and_capable`](../../CnLaw/Semantics/WillFormalityRequirements.lean), [`art1140_disqualified_witness_never_counts`](../../CnLaw/Semantics/WillFormalityRequirements.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.
