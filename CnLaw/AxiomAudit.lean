@@ -271,6 +271,24 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborContract.current_renewal_cutover_and_open_questions
 #print axioms CnLaw.Semantics.LaborContract.double_wage_max_11_months
 
+-- Non-full-time work: Labor Contract Law Arts. 68 and 72.
+#print axioms CnLaw.Semantics.NonFullTimeWork.provisions_in_force
+#print axioms CnLaw.Semantics.NonFullTimeWork.daily_pending_iff
+#print axioms CnLaw.Semantics.NonFullTimeWork.daily_threshold
+#print axioms CnLaw.Semantics.NonFullTimeWork.daily_boundary
+#print axioms CnLaw.Semantics.NonFullTimeWork.weekly_pending_iff
+#print axioms CnLaw.Semantics.NonFullTimeWork.weekly_threshold
+#print axioms CnLaw.Semantics.NonFullTimeWork.hourly_wage_pending_iff
+#print axioms CnLaw.Semantics.NonFullTimeWork.hourly_wage_threshold
+#print axioms CnLaw.Semantics.NonFullTimeWork.hourly_wage_boundary
+#print axioms CnLaw.Semantics.NonFullTimeWork.payment_cycle_pending_iff
+#print axioms CnLaw.Semantics.NonFullTimeWork.payment_cycle_threshold
+#print axioms CnLaw.Semantics.NonFullTimeWork.employer_pending
+#print axioms CnLaw.Semantics.NonFullTimeWork.pay_scope_pending
+#print axioms CnLaw.Semantics.NonFullTimeWork.weekly_boundary
+#print axioms CnLaw.Semantics.NonFullTimeWork.payment_cycle_boundary
+#print axioms CnLaw.Semantics.NonFullTimeWork.independent_checks_example
+
 -- First-hire double-wage period (including Interpretation (II) Arts. 6, 7, 9)
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.assess_none_iff
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.assessed_window
