@@ -9,21 +9,24 @@ This module provides law-agnostic kernel primitives for:
 1. Three-valued epistemic facts (`FactStatus`) so unverified facts and matters requiring
    competent-authority adjudication never collapse to booleans;
 2. Temporal territory identities (`TerritoryId`), geographic boundary versions (`BoundaryId`),
-   external division codes (`TerritoryCode`), affiliations, historical code retirement, and
-   four-valued territorial anchoring (`TerritoryAnchor`) across fixed historical boundaries,
-   dynamic divisions, functional zones, and reference-execution areas;
+   external division codes (`TerritoryCode`), affiliations, dated territorial relations
+   (`TerritoryRelation`), historical code retirement, and four-valued territorial anchoring
+   (`TerritoryAnchor`) across fixed historical boundaries, dynamic divisions, functional zones,
+   and reference-execution areas;
 3. Temporal organization identities (`OrgId`), extensible types (`OrgType`), hierarchies,
    dated relations (`OrgRelation`), functions, and lifecycle events;
 4. Abstract authority and delegation evaluation distinguishing inherent competence,
-   substantive-law statutory authority, specific delegation, entrustment, and prohibited
-   redelegation, with strong Kleene dominance of definite denials and conflicts;
+   substantive-law statutory authority, specific delegation, entrustment, explicit delegation
+   chains (`DelegationLink`), and prohibited redelegation, with strong Kleene dominance of
+   definite denials and conflicts;
 5. Regional / temporary adjustment or suspension of statutory provisions (`TempAdjustment`),
-   strictly separating nationwide text validity (`DatedReference.ValidityStatus`) from
-   territory- and period-scoped case applicability (`CaseApplicability`), supporting coupled
-   same-day text-validity resolution and per-adjustment case contexts, and refusing to
-   presume post-expiry continuation or restoration without an explicit follow-up decision;
+   strictly matching target provision, matter, and schedule before consulting territory archives
+   so unrelated territory conflicts never pollute unrelated queries, separating nationwide text
+   validity (`DatedReference.ValidityStatus`) from case applicability (`CaseApplicability`),
+   and refusing to presume post-expiry continuation or restoration without an explicit decision;
 6. A verified bridge from organizational authority grants to `DatedReference.BoundaryException`
-   enforcing identity binding, interval containment, request-day liveness, and territory anchoring.
+   enforcing grant-ID, target-scope, exception-kind, matter, territory, delegation-chain,
+   interval-containment, and actual query-date binding.
 
 Concrete Chinese statutory organs, organic-law classifications, administrative division code
 rules, and legislative authorizations belong in versioned modules under `CnLaw/Semantics/`,
@@ -157,7 +160,7 @@ private def hasPairwiseOverlap (ivs : List (Day × Option Day)) : Bool :=
   | (b, e) :: rest =>
     rest.any (fun (b', e') => intervalsOverlap b e b' e') || hasPairwiseOverlap rest
 
-/-! ## 3. Temporal Territory, Boundary, Affiliation & Code Model -/
+/-! ## 3. Temporal Territory, Boundary, Affiliation, Relations & Code Model -/
 
 /-- Stable logical identity of an administrative division or functional zone,
 distinct from mutable names, codes, affiliations, and geographic boundaries. -/
@@ -262,6 +265,36 @@ def resolveTerritoryAt (records : List TerritoryRecord) (tid : TerritoryId) (d :
       | some (_, reason, rec) => .ended reason rec
       | none => .notYetEstablished
 
+/-- Kind of dated spatial or statutory relationship between two territories
+(for example, a functional zone located in a host county, or a host county designated
+as a statutory reference-execution area for a pilot zone). -/
+inductive TerritoryRelationKind where
+  | locatedIn
+  | referenceExecutionFor
+  | successorOf
+  | custom (label : String)
+  deriving DecidableEq, Repr, Inhabited
+
+/-- A dated territorial relationship `[begins, ending)` backed by an explicit `basisRef`. -/
+structure TerritoryRelation where
+  subject : TerritoryId
+  relation : TerritoryRelationKind
+  object : TerritoryId
+  begins : Day
+  ending : Option Day
+  basisRef : String
+  deriving DecidableEq, Repr
+
+namespace TerritoryRelation
+
+def validInterval (r : TerritoryRelation) : Bool :=
+  intervalValid r.begins r.ending
+
+def activeOn (r : TerritoryRelation) (d : Day) : Bool :=
+  r.validInterval && intervalContains r.begins r.ending d
+
+end TerritoryRelation
+
 /-- One dated binding `[begins, ending)` between an external `TerritoryCode` and a `TerritoryId`.
 Retired codes remain in the archive so historical lookups stay reproducible.
 A record marked `retired = true` MUST have a finite `ending` date. -/
@@ -355,7 +388,8 @@ def noRetiredCodeReuseSince (records : List TerritoryCodeRecord) (ruleEffectiveD
 - `fixedHistorical`: pins a specific historical geographic boundary even if divisions later change;
 - `dynamicDivision`: tracks an administrative division's active boundary as of the query date;
 - `functionalZone`: designates an enumerated functional zone (e.g., pilot free trade zone);
-- `referenceArea`: designates a reference-execution area associated with a host division. -/
+- `referenceArea`: designates a reference-execution area associated with a host division
+  backed by an explicit `TerritoryRelation.referenceExecutionFor` relation. -/
 inductive TerritoryRefMode where
   | fixedHistorical (territory : TerritoryId) (boundary : BoundaryId)
   | dynamicDivision (territory : TerritoryId)
@@ -374,7 +408,7 @@ inductive TerritoryAnchor where
 
 namespace TerritoryAnchor
 
-/-- Conjunction for compound references (e.g. `referenceArea` needing both zone and host):
+/-- Conjunction for compound references (e.g. `referenceArea` needing zone, host, and relation):
 `conflict` dominates all; `unanchored` dominates `undetermined` and `anchored`. -/
 def and : TerritoryAnchor → TerritoryAnchor → TerritoryAnchor
   | .conflict, _ => .conflict
@@ -402,13 +436,33 @@ def toFactStatus : TerritoryAnchor → FactStatus
 
 end TerritoryAnchor
 
-/-- Verify whether a `TerritoryRefMode` is anchored in the recorded territory archive on day `d`:
+/-- Resolve a dated territorial relation `(subj, kind, obj)` on day `d`,
+propagating `.conflict` on malformed or overlapping relation records. -/
+def resolveTerritoryRelationAt (rels : List TerritoryRelation) (subj : TerritoryId)
+    (kind : TerritoryRelationKind) (obj : TerritoryId) (d : Day) : TerritoryAnchor :=
+  let matching := rels.filter (fun r =>
+    r.subject == subj && r.relation == kind && r.object == obj)
+  if matching.isEmpty then
+    .unanchored
+  else if !(matching.all TerritoryRelation.validInterval) then
+    .conflict
+  else if hasPairwiseOverlap (matching.map (fun r => (r.begins, r.ending))) then
+    .conflict
+  else if matching.any (fun r => r.activeOn d) then
+    .anchored
+  else
+    .unanchored
+
+/-- Verify whether a `TerritoryRefMode` is anchored in the recorded territory archive and
+territorial relation archive on day `d`:
 - `.fixedHistorical tid bid`: anchored iff `tid`'s timeline is valid & non-overlapping and
   records boundary `bid` with `r.begins ≤ d` (survives post-dissolution, never anchors before creation);
 - `.dynamicDivision` / `.functionalZone`: requires `.active` on `d`, propagating `.conflict` and `.unknown`;
-- `.referenceArea`: requires both zone and host division to be anchored on `d`. -/
-def territoryRefAnchored (territories : List TerritoryRecord) (ref : TerritoryRefMode)
-    (d : Day) : TerritoryAnchor :=
+- `.referenceArea zid host`: requires BOTH `zid` and `host` to be `.active` on `d` AND an
+  explicit active `TerritoryRelation` `(host, .referenceExecutionFor, zid)` on `d` (preventing
+  unlinked active divisions from claiming reference-execution status). -/
+def territoryRefAnchored (territories : List TerritoryRecord)
+    (terrRels : List TerritoryRelation) (ref : TerritoryRefMode) (d : Day) : TerritoryAnchor :=
   match ref with
   | .fixedHistorical tid bid =>
     let matching := territories.filter (fun r => r.territory == tid)
@@ -434,17 +488,18 @@ def territoryRefAnchored (territories : List TerritoryRecord) (ref : TerritoryRe
     | .conflict => .conflict
     | .notYetEstablished | .ended _ _ => .unanchored
   | .referenceArea zid host =>
-    TerritoryAnchor.and
-      (match resolveTerritoryAt territories zid d with
-        | .active _ => .anchored
-        | .unknown => .undetermined
-        | .conflict => .conflict
-        | .notYetEstablished | .ended _ _ => .unanchored)
-      (match resolveTerritoryAt territories host d with
-        | .active _ => .anchored
-        | .unknown => .undetermined
-        | .conflict => .conflict
-        | .notYetEstablished | .ended _ _ => .unanchored)
+    let zoneAnchor := match resolveTerritoryAt territories zid d with
+      | .active _ => TerritoryAnchor.anchored
+      | .unknown => .undetermined
+      | .conflict => .conflict
+      | .notYetEstablished | .ended _ _ => .unanchored
+    let hostAnchor := match resolveTerritoryAt territories host d with
+      | .active _ => TerritoryAnchor.anchored
+      | .unknown => .undetermined
+      | .conflict => .conflict
+      | .notYetEstablished | .ended _ _ => .unanchored
+    let relAnchor := resolveTerritoryRelationAt terrRels host .referenceExecutionFor zid d
+    TerritoryAnchor.and (TerritoryAnchor.and zoneAnchor hostAnchor) relAnchor
 
 /-! ## 4. Temporal Organization Identity, Types, Lifecycle & Relations -/
 
@@ -583,7 +638,7 @@ def hasActiveRelationAt (rels : List OrgRelation) (subj : OrgId)
   !(hasPairwiseOverlap (matching.map (fun r => (r.begins, r.ending)))) &&
   matching.any (fun r => r.activeOn d)
 
-/-! ## 5. Authority, Delegation, Entrustment & No-Redelegation -/
+/-! ## 5. Authority, Delegation Chains, Entrustment & No-Redelegation -/
 
 /-- Legal source of an organization's authority. -/
 inductive AuthoritySource where
@@ -601,13 +656,48 @@ structure AuthorityBasisRef where
   citation : String
   deriving DecidableEq, Repr, Inhabited
 
+/-- Explicit link in a delegation or sub-entrustment chain authorizing `delegatee` to act
+on `matter` under `grantId` during `[begins, ending)`.
+Mere `OrgType` eligibility of an actor never implies authorization without a valid chain. -/
+structure DelegationLink where
+  grantId : String
+  delegator : OrgId
+  delegatee : OrgId
+  matter : String
+  begins : Day
+  ending : Option Day
+  basisRef : String
+  deriving DecidableEq, Repr
+
+namespace DelegationLink
+
+def validInterval (l : DelegationLink) : Bool :=
+  intervalValid l.begins l.ending
+
+def activeOn (l : DelegationLink) (d : Day) : Bool :=
+  l.validInterval && intervalContains l.begins l.ending d
+
+end DelegationLink
+
+/-- Atomic binding of a boundary-exception measure type (`kind`), enclosing `ancestorScope`,
+and narrowed `targetScope`. Prevents both unbound `ancestorScope` forgery and Cartesian
+cross-pairing across unrelated provisions and exception kinds. -/
+structure AuthorizedExceptionScope where
+  kind : BoundaryExceptionKind
+  ancestorScope : ValidityScope
+  targetScope : ValidityScope
+  deriving DecidableEq, Repr
+
 /-- A bounded authority grant or statutory competence entry.
-`allowedGranteeTypes` is supplied by versioned legal semantics (empty list imposes no
-type filter beyond grantee existence; non-empty list requires the grantee's active
-`orgType` on the query day to be a member; when `redelegationAllowed = true` on a
-non-delegation grant, any distinct `actor` must also hold an eligible `orgType`).
-For `specificDelegation`, redelegation is categorically prohibited regardless of
-`redelegationAllowed`. -/
+- `allowedGranteeTypes`: supplied by versioned legal semantics (empty imposes no type filter;
+  non-empty requires the grantee's — and any delegated actor's — active `orgType` on the query
+  day to be a member).
+- `authorizedExceptions`: optional atomic list of `(kind, ancestorScope, targetScope)` triples
+  used by `verifyBoundaryExceptionWith` so a grant can certify ONLY its exact authorized
+  provision, ancestor scope, and exception direction.
+- For `specificDelegation`, redelegation is categorically prohibited regardless of
+  `redelegationAllowed`. Even when `redelegationAllowed = true` on a non-delegation grant,
+  a distinct `actor ≠ grantee` MUST be connected to `grantee` by an active `DelegationLink` chain. -/
 structure AuthorityGrant where
   grantId : String
   source : AuthoritySource
@@ -619,6 +709,7 @@ structure AuthorityGrant where
   begins : Day
   ending : Option (Day × EndReason)
   redelegationAllowed : Bool := false
+  authorizedExceptions : List AuthorizedExceptionScope := []
   basis : AuthorityBasisRef
   deriving DecidableEq, Repr
 
@@ -634,6 +725,44 @@ def activeOn (g : AuthorityGrant) (d : Day) : Bool :=
   intervalContains g.begins g.endDay d
 
 end AuthorityGrant
+
+/-- Single-hop check for a `DelegationLink`: matches `grant.grantId` and `matter`,
+has a valid interval contained inside `grant`'s interval and covering `d`, and both
+`delegator` and `delegatee` are active on `d` (with `delegatee` meeting `allowedGranteeTypes`). -/
+def DelegationLink.validStep (orgs : List OrgRecord) (grant : AuthorityGrant)
+    (matter : String) (d : Day) (l : DelegationLink) : Bool :=
+  (l.grantId == grant.grantId) &&
+  (l.matter == matter) &&
+  l.activeOn d &&
+  intervalContainedIn l.begins l.ending grant.begins grant.endDay &&
+  (match resolveOrgAt orgs l.delegator d with | .active _ => true | _ => false) &&
+  (match resolveOrgAt orgs l.delegatee d with
+    | .active rec =>
+      grant.allowedGranteeTypes.isEmpty || grant.allowedGranteeTypes.contains rec.orgType
+    | _ => false)
+
+private def dedupOrgIds : List OrgId → List OrgId
+  | [] => []
+  | x :: xs =>
+    let rest := dedupOrgIds xs
+    if rest.contains x then rest else x :: rest
+
+private def reachDelegatee : Nat → List DelegationLink → List OrgId → List OrgId → OrgId → Bool
+  | 0, _, _, _, _ => false
+  | fuel + 1, validLinks, visited, frontier, target =>
+    let rawNexts := (validLinks.filter (fun l => frontier.contains l.delegator)).map DelegationLink.delegatee
+    if rawNexts.contains target then true
+    else
+      let nexts := dedupOrgIds (rawNexts.filter (fun o => !visited.contains o))
+      if nexts.isEmpty then false
+      else reachDelegatee fuel validLinks (visited ++ nexts) nexts target
+
+/-- Whether there exists a valid non-empty delegation chain from `grant.grantee` to `actor`
+for `matter` on day `d` using only active, grant-scoped `DelegationLink` hops. -/
+def hasDelegationChain (links : List DelegationLink) (orgs : List OrgRecord)
+    (grant : AuthorityGrant) (actor : OrgId) (matter : String) (d : Day) : Bool :=
+  let validLinks := links.filter (DelegationLink.validStep orgs grant matter d)
+  reachDelegatee validLinks.length validLinks [grant.grantee] [grant.grantee] actor
 
 /-- Input describing a concrete attempt to exercise authority on calendar day `d`.
 All factual/legal predicates that may remain unverified are modeled with `FactStatus`. -/
@@ -655,6 +784,7 @@ inductive DenialReason where
   | granteeNotActive
   | actorNotActive
   | prohibitedRedelegation
+  | missingDelegationChain
   | ineligibleOrgType
   | outsideMatterScope
   | outsideTerritory
@@ -735,11 +865,15 @@ private theorem checkActorDefinite_not_authorized {orgs : List OrgRecord}
           !grant.allowedGranteeTypes.contains actorRec.orgType) = true <;> simp
     | _ => simp
 
-/-- Evaluate an authority request against an organization archive and grant.
+/-- Evaluate an authority request against an organization archive, optional explicit
+delegation links, and grant.
 Definite legal blockers (`denied` and `conflict`) are checked before returning
-`undetermined` (strictly preserving strong Kleene dominance). -/
+`undetermined` (strictly preserving strong Kleene dominance).
+When `req.actor ≠ grant.grantee` on a grant where `redelegationAllowed = true`
+(and `source ≠ .specificDelegation`), an active `DelegationLink` chain from
+`grant.grantee` to `req.actor` MUST exist; mere `OrgType` eligibility never suffices. -/
 def evaluateAuthority (orgs : List OrgRecord) (grant : AuthorityGrant)
-    (req : AuthorityRequest) : AuthorityDecision :=
+    (req : AuthorityRequest) (delegations : List DelegationLink := []) : AuthorityDecision :=
   -- 1. Grant interval well-formedness & temporal bounds
   if !grant.validInterval then
     .denied .invalidGrantInterval
@@ -749,11 +883,11 @@ def evaluateAuthority (orgs : List OrgRecord) (grant : AuthorityGrant)
     match grant.ending with
     | some (stop, reason) =>
       if stop ≤ req.day then .denied (.grantEnded reason)
-      else evaluateAuthorityInWindow orgs grant req
-    | none => evaluateAuthorityInWindow orgs grant req
+      else evaluateAuthorityInWindow orgs grant req delegations
+    | none => evaluateAuthorityInWindow orgs grant req delegations
 where
   evaluateAuthorityInWindow (orgs : List OrgRecord) (grant : AuthorityGrant)
-      (req : AuthorityRequest) : AuthorityDecision :=
+      (req : AuthorityRequest) (delegations : List DelegationLink) : AuthorityDecision :=
     -- 2. Grantor requirement for delegation / entrustment
     let grantorRequired := match grant.source with
       | .specificDelegation | .entrustment => true
@@ -794,10 +928,13 @@ where
                 !grant.allowedGranteeTypes.contains granteeRec.orgType then
               .denied .ineligibleOrgType
             else
-              -- 10. Propagate unknown distinct actor timeline
+              -- 10. Propagate unknown distinct actor timeline, or verify explicit delegation chain
               if req.actor != grant.grantee &&
                   resolveOrgAt orgs req.actor req.day == .unknown then
                 .undetermined (.orgTimelineUnknown req.actor)
+              else if req.actor != grant.grantee &&
+                  !hasDelegationChain delegations orgs grant req.actor req.matter req.day then
+                .denied .missingDelegationChain
               else
                 -- 11. Propagate unknown grantor timeline (at `grant.begins` or `req.day`)
                 match grant.grantor with
@@ -821,17 +958,18 @@ where
     else
       .authorized grant granteeRec
 
-/-- Evaluate authority with territory-archive anchoring enforced.
+/-- Evaluate authority with territory-archive and territory-relation anchoring enforced.
 An archive `.conflict` on `grant.territory` propagates `.conflict` directly instead of
 collapsing to `.denied .outsideTerritory`. -/
 def evaluateAuthorityWithTerritories (orgs : List OrgRecord)
-    (territories : List TerritoryRecord) (grant : AuthorityGrant)
-    (req : AuthorityRequest) : AuthorityDecision :=
-  match territoryRefAnchored territories grant.territory req.day with
+    (territories : List TerritoryRecord) (terrRels : List TerritoryRelation)
+    (grant : AuthorityGrant) (req : AuthorityRequest)
+    (delegations : List DelegationLink := []) : AuthorityDecision :=
+  match territoryRefAnchored territories terrRels grant.territory req.day with
   | .conflict => .conflict
   | anchor =>
     let anchoredTerr := FactStatus.and anchor.toFactStatus req.inTerritory
-    evaluateAuthority orgs grant { req with inTerritory := anchoredTerr }
+    evaluateAuthority orgs grant { req with inTerritory := anchoredTerr } delegations
 
 /-! ## 6. Regional / Temporary Adjustment or Suspension of Statutory Provisions -/
 
@@ -969,6 +1107,8 @@ def evaluateAdjustmentApplicability (textAnswer : ValidityAnswer)
       .inForceUnmodified
     else if !adj.validSchedule then
       .conflict
+    else if ctx.day < adj.begins then
+      .inForceUnmodified
     else
       let refEngaged : FactStatus :=
         if adj.referenceTerritories.isEmpty then .negated
@@ -977,82 +1117,98 @@ def evaluateAdjustmentApplicability (textAnswer : ValidityAnswer)
       match anyTerritory with
       | .negated => .inForceUnmodified
       | _ =>
-        if ctx.day < adj.begins then
-          .inForceUnmodified
-        else
-          -- Verify issuance authority at `adj.begins`
-          match checkAdjustmentCreationAuth orgs adj with
-          | some err => err
-          | none =>
-            if ctx.day < adj.ending then
-              -- Actively within initial pilot window: grantee must be active on `ctx.day`
-              match checkAdjustmentActiveGrantee orgs adj ctx.day with
-              | some err => err
-              | none =>
-                match anyTerritory with
-                | .undetermined => .undetermined .territoryMembershipUndetermined
-                | .negated => .inForceUnmodified
-                | .established =>
-                  let viaRef := ctx.inPrimaryTerritory != .established
-                  adjustmentEffect adj viaRef
-            else
-              -- On or after initial expiry `adj.ending`
-              match adj.postExpiry with
-              | .restored eff _ =>
-                if eff ≤ ctx.day then
-                  -- Restored everywhere (both inside and outside former pilot zone)
-                  .inForceUnmodified
-                else
-                  match anyTerritory with
-                  | .undetermined => .undetermined .territoryMembershipUndetermined
-                  | .negated => .inForceUnmodified
-                  | .established => .postExpiryUndetermined adj
-              | .extended newEnd _ =>
-                if ctx.day < newEnd then
-                  match checkAdjustmentActiveGrantee orgs adj ctx.day with
-                  | some err => err
-                  | none =>
-                    match anyTerritory with
-                    | .undetermined => .undetermined .territoryMembershipUndetermined
-                    | .negated => .inForceUnmodified
-                    | .established =>
-                      let viaRef := ctx.inPrimaryTerritory != .established
-                      adjustmentEffect adj viaRef
-                else
-                  match anyTerritory with
-                  | .undetermined => .undetermined .territoryMembershipUndetermined
-                  | .negated => .inForceUnmodified
-                  | .established => .postExpiryUndetermined adj
-              | .amended eff basisRef =>
-                match anyTerritory with
-                | .undetermined => .undetermined .territoryMembershipUndetermined
-                | .negated => .inForceUnmodified
-                | .established =>
-                  if eff ≤ ctx.day then .supersededBySubsequentAmendment adj basisRef
-                  else .postExpiryUndetermined adj
-              | .noneRecorded =>
+        -- Verify issuance authority at `adj.begins`
+        match checkAdjustmentCreationAuth orgs adj with
+        | some err => err
+        | none =>
+          if ctx.day < adj.ending then
+            -- Actively within initial pilot window: grantee must be active on `ctx.day`
+            match checkAdjustmentActiveGrantee orgs adj ctx.day with
+            | some err => err
+            | none =>
+              match anyTerritory with
+              | .undetermined => .undetermined .territoryMembershipUndetermined
+              | .negated => .inForceUnmodified
+              | .established =>
+                let viaRef := ctx.inPrimaryTerritory != .established
+                adjustmentEffect adj viaRef
+          else
+            -- On or after initial expiry `adj.ending`
+            match adj.postExpiry with
+            | .restored eff _ =>
+              if eff ≤ ctx.day then
+                -- Restored everywhere (both inside and outside former pilot zone)
+                .inForceUnmodified
+              else
                 match anyTerritory with
                 | .undetermined => .undetermined .territoryMembershipUndetermined
                 | .negated => .inForceUnmodified
                 | .established => .postExpiryUndetermined adj
+            | .extended newEnd _ =>
+              if ctx.day < newEnd then
+                match checkAdjustmentActiveGrantee orgs adj ctx.day with
+                | some err => err
+                | none =>
+                  match anyTerritory with
+                  | .undetermined => .undetermined .territoryMembershipUndetermined
+                  | .negated => .inForceUnmodified
+                  | .established =>
+                    let viaRef := ctx.inPrimaryTerritory != .established
+                    adjustmentEffect adj viaRef
+              else
+                match anyTerritory with
+                | .undetermined => .undetermined .territoryMembershipUndetermined
+                | .negated => .inForceUnmodified
+                | .established => .postExpiryUndetermined adj
+            | .amended eff basisRef =>
+              match anyTerritory with
+              | .undetermined => .undetermined .territoryMembershipUndetermined
+              | .negated => .inForceUnmodified
+              | .established =>
+                if eff ≤ ctx.day then .supersededBySubsequentAmendment adj basisRef
+                else .postExpiryUndetermined adj
+            | .noneRecorded =>
+              match anyTerritory with
+              | .undetermined => .undetermined .territoryMembershipUndetermined
+              | .negated => .inForceUnmodified
+              | .established => .postExpiryUndetermined adj
 
 /-- Evaluate case applicability against a single `TempAdjustment` with four-valued
-territory-archive anchoring enforced (propagating any archive `.conflict` immediately). -/
+territory-archive and territory-relation anchoring enforced.
+CRITICAL ORDER: Checks text validity, target provision (`targetScope.covers`), matter,
+schedule validity, and commencement date (`ctx.day < adj.begins`) BEFORE consulting
+territory archives so that a conflict in an unrelated territory archive NEVER pollutes
+an unrelated provision, matter, or pre-commencement query. -/
 def evaluateAdjustmentWithTerritories (textAnswer : ValidityAnswer)
-    (orgs : List OrgRecord) (territories : List TerritoryRecord) (adj : TempAdjustment)
+    (orgs : List OrgRecord) (territories : List TerritoryRecord)
+    (terrRels : List TerritoryRelation) (adj : TempAdjustment)
     (cid : String) (art : ArticleId) (path : StructuralPath) (ctx : CaseContext) :
     CaseApplicability :=
-  let primAnchor := territoryRefAnchored territories adj.territory ctx.day
-  let refAnchor := adj.referenceTerritories.foldl
-    (fun acc r => TerritoryAnchor.or acc (territoryRefAnchored territories r ctx.day)) .unanchored
-  if primAnchor == .conflict || refAnchor == .conflict then
-    .conflict
-  else
-    let anchoredCtx : CaseContext :=
-      { ctx with
-        inPrimaryTerritory := FactStatus.and primAnchor.toFactStatus ctx.inPrimaryTerritory
-        inReferenceTerritory := FactStatus.and refAnchor.toFactStatus ctx.inReferenceTerritory }
-    evaluateAdjustmentApplicability textAnswer orgs adj cid art path anchoredCtx
+  match textAnswer with
+  | .unknown r => .textValidityUnknown r
+  | .conflict => .textValidityConflict
+  | .determined st _ =>
+    if st != .inForce then
+      .textNotInForce st
+    else if !(adj.targetScope.covers cid art path) || !(adj.matters.contains ctx.matter) then
+      .inForceUnmodified
+    else if !adj.validSchedule then
+      .conflict
+    else if ctx.day < adj.begins then
+      .inForceUnmodified
+    else
+      let primAnchor := territoryRefAnchored territories terrRels adj.territory ctx.day
+      let refAnchor := adj.referenceTerritories.foldl
+        (fun acc r => TerritoryAnchor.or acc (territoryRefAnchored territories terrRels r ctx.day))
+        .unanchored
+      if primAnchor == .conflict || refAnchor == .conflict then
+        .conflict
+      else
+        let anchoredCtx : CaseContext :=
+          { ctx with
+            inPrimaryTerritory := FactStatus.and primAnchor.toFactStatus ctx.inPrimaryTerritory
+            inReferenceTerritory := FactStatus.and refAnchor.toFactStatus ctx.inReferenceTerritory }
+        evaluateAdjustmentApplicability textAnswer orgs adj cid art path anchoredCtx
 
 private def dedupApplicabilities : List CaseApplicability → List CaseApplicability
   | [] => []
@@ -1076,11 +1232,13 @@ private def combineApplicabilities (results : List CaseApplicability) : CaseAppl
 /-- Coupled provision-level case applicability query:
 1. Resolves nationwide text validity on the exact `(cid, art, path, d)` via `resolveProvisionWith`;
 2. Evaluates each `(adj, ctx)` pair with its own adjustment-specific territorial context and
-   territory-archive anchoring (requiring `ctx.day == d` so mismatched dates cannot slip in);
-3. Combines results across adjustments while keeping nationwide text validity strictly intact. -/
+   provision/matter/date-first territory anchoring (requiring `ctx.day == d`);
+3. Combines results across adjustments while keeping nationwide text validity strictly intact
+   and insulating queries from unrelated territory archive conflicts. -/
 def evaluateProvisionWithAdjustments (verify : BoundaryException → Bool)
     (exceptions : List BoundaryException) (rows : List ProvisionWindow)
     (orgs : List OrgRecord) (territories : List TerritoryRecord)
+    (terrRels : List TerritoryRelation)
     (entries : List (TempAdjustment × CaseContext))
     (cid : String) (art : ArticleId) (path : StructuralPath) (d : Day) : CaseApplicability :=
   let textAnswer := resolveProvisionWith verify exceptions rows cid art path d
@@ -1094,7 +1252,7 @@ def evaluateProvisionWithAdjustments (verify : BoundaryException → Bool)
       .conflict
     else
       let results := entries.map (fun (adj, ctx) =>
-        evaluateAdjustmentWithTerritories textAnswer orgs territories adj cid art path ctx)
+        evaluateAdjustmentWithTerritories textAnswer orgs territories terrRels adj cid art path ctx)
       combineApplicabilities results
 
 /-- Multi-adjustment evaluator given a pre-resolved `textAnswer` and per-adjustment contexts. -/
@@ -1123,27 +1281,44 @@ structure BoundaryExceptionCert where
   deriving DecidableEq, Repr
 
 /-- Build an independently verified `BoundaryException → Bool` predicate backed by
-`evaluateAuthorityWithTerritories`. A `BoundaryException` is certified ONLY when:
+`evaluateAuthorityWithTerritories` for a concrete `queryDay`.
+A `BoundaryException` is certified ONLY when ALL of the following hold:
 1. It matches a registered certificate (`c.exception == ex`);
-2. Its `authorityRef` explicitly binds to `c.grant.grantId` (preventing unrelated grants
-   from certifying arbitrary exceptions);
-3. Its interval `[ex.begins, ex.ending)` is well-formed and contained inside `[grant.begins, grant.ending)`;
-4. `c.request.day` falls inside `[ex.begins, ex.ending)`;
-5. `evaluateAuthorityWithTerritories` returns `.authorized` on BOTH `c.request.day` AND `ex.begins`
-   (ensuring grantor, grantee, actor, and territory are all active and anchored for the exception). -/
+2. Identity binding: `ex.authorityRef == c.grant.grantId`;
+3. Atomic `(kind, ancestorScope, targetScope)` binding:
+   `c.grant.authorizedExceptions.contains ⟨ex.kind, ex.ancestorScope, ex.targetScope⟩`
+   (preventing cross-statute forgery, unbound `ancestorScope` escalation, and Cartesian
+   cross-pairing between provisions and exception kinds);
+4. Interval well-formedness & containment: `[ex.begins, ex.ending) ⊆ [grant.begins, grant.ending)`;
+5. Actual query-date binding: `c.request.day ∈ [ex.begins, ex.ending)`, AND whenever
+   `queryDay ∈ [ex.begins, ex.ending)` we strictly require `c.request.day == queryDay`
+   (while allowing historical-protrusion checks after `ex.ending` to remain certified at
+   `c.request.day` & `ex.begins`);
+6. Full organizational, territory-anchored, and delegation-chain authorization passes on
+   BOTH `c.request.day` AND `ex.begins`. -/
 def verifyBoundaryExceptionWith (orgs : List OrgRecord)
-    (territories : List TerritoryRecord)
-    (certs : List BoundaryExceptionCert) (ex : BoundaryException) : Bool :=
+    (territories : List TerritoryRecord) (terrRels : List TerritoryRelation)
+    (delegations : List DelegationLink)
+    (certs : List BoundaryExceptionCert) (queryDay : Day)
+    (ex : BoundaryException) : Bool :=
   certs.any (fun c =>
+    let queryDayBound :=
+      if intervalContains ex.begins ex.ending queryDay then
+        c.request.day == queryDay
+      else
+        true
     (c.exception == ex) &&
     (ex.authorityRef == c.grant.grantId) &&
+    c.grant.authorizedExceptions.contains ⟨ex.kind, ex.ancestorScope, ex.targetScope⟩ &&
     intervalValid ex.begins ex.ending &&
     intervalContainedIn ex.begins ex.ending c.grant.begins c.grant.endDay &&
     intervalContains ex.begins ex.ending c.request.day &&
-    (match evaluateAuthorityWithTerritories orgs territories c.grant c.request with
+    queryDayBound &&
+    (match evaluateAuthorityWithTerritories orgs territories terrRels c.grant c.request delegations with
       | .authorized _ _ => true
       | _ => false) &&
-    (match evaluateAuthorityWithTerritories orgs territories c.grant { c.request with day := ex.begins } with
+    (match evaluateAuthorityWithTerritories orgs territories terrRels c.grant
+        { c.request with day := ex.begins } delegations with
       | .authorized _ _ => true
       | _ => false))
 
@@ -1200,6 +1375,19 @@ theorem resolveTerritoryAt_malformed_conflict {records : List TerritoryRecord} {
       rw [hbad] at hvalid
       cases hvalid
   simp [hne, hall_false]
+
+/-- A `referenceArea` without an active `TerritoryRelation.referenceExecutionFor` link
+is `.unanchored` even when both the zone and host division are active. -/
+theorem referenceArea_without_relation_unanchored (territories : List TerritoryRecord)
+    (terrRels : List TerritoryRelation) (zid host : TerritoryId) (d : Day)
+    (hz_ne : resolveTerritoryAt territories zid d ≠ .conflict)
+    (hh_ne : resolveTerritoryAt territories host d ≠ .conflict)
+    (hnorel : resolveTerritoryRelationAt terrRels host .referenceExecutionFor zid d = .unanchored) :
+    territoryRefAnchored territories terrRels (.referenceArea zid host) d = .unanchored := by
+  simp only [territoryRefAnchored, hnorel]
+  cases hz : resolveTerritoryAt territories zid d <;>
+    cases hh : resolveTerritoryAt territories host d <;>
+    simp_all [TerritoryAnchor.and]
 
 /-- Soundness of `resolveCodeAt`: an `.active rec` result comes from `records`, matches `code`,
 has a valid interval, and is active on `d`. -/
@@ -1346,11 +1534,12 @@ theorem hasActiveRelationAt_sound {rels : List OrgRelation} {subj obj : OrgId}
 `g = grant`, the grant interval is valid and covers `req.day`, `rec` is the grantee's active
 record on `req.day`, any recorded grantor is active on both `grant.begins` and `req.day`,
 the grantee's `orgType` is eligible, the matter is in scope, all tri-state conditions are
-cleared/established, no competent adjudication is pending, and if `grant.source = .specificDelegation`
-then `req.actor = grant.grantee` and a grantor is recorded. -/
+cleared/established, no competent adjudication is pending, any distinct `actor ≠ grantee`
+requires BOTH `redelegationAllowed = true` (non-specificDelegation) AND an active
+`DelegationLink` chain, and `specificDelegation` strictly enforces `actor = grantee`. -/
 theorem evaluateAuthority_authorized_sound {orgs : List OrgRecord} {grant g : AuthorityGrant}
-    {req : AuthorityRequest} {rec : OrgRecord}
-    (h : evaluateAuthority orgs grant req = .authorized g rec) :
+    {req : AuthorityRequest} {delegations : List DelegationLink} {rec : OrgRecord}
+    (h : evaluateAuthority orgs grant req delegations = .authorized g rec) :
     g = grant ∧
     grant.validInterval = true ∧
     grant.activeOn req.day = true ∧
@@ -1364,6 +1553,8 @@ theorem evaluateAuthority_authorized_sound {orgs : List OrgRecord} {grant g : Au
     req.excludedByException = .negated ∧
     req.conditionsMet = .established ∧
     req.requiresCompetentAdjudication = false ∧
+    (req.actor ≠ grant.grantee →
+      hasDelegationChain delegations orgs grant req.actor req.matter req.day = true) ∧
     (grant.source = .specificDelegation → req.actor = grant.grantee ∧ grant.grantor.isSome = true) := by
   unfold evaluateAuthority at h
   cases hval : grant.validInterval with
@@ -1375,7 +1566,7 @@ theorem evaluateAuthority_authorized_sound {orgs : List OrgRecord} {grant g : Au
     · simp only [hbefore, ↓reduceIte] at h
       have hge : grant.begins ≤ req.day := Nat.le_of_not_lt hbefore
       have hact_and_inner : grant.activeOn req.day = true ∧
-          evaluateAuthority.evaluateAuthorityInWindow orgs grant req = .authorized g rec := by
+          evaluateAuthority.evaluateAuthorityInWindow orgs grant req delegations = .authorized g rec := by
         cases hend : grant.ending with
         | none =>
           simp only [hend] at h
@@ -1450,87 +1641,112 @@ theorem evaluateAuthority_authorized_sound {orgs : List OrgRecord} {grant g : Au
                               (resolveOrgAt orgs req.actor req.day == .unknown)) = true
                           · simp only [hactUnk, ↓reduceIte] at hin; cases hin
                           · simp only [hactUnk] at hin
-                            have hfin : evaluateAuthority.finalizeTriState grant gRec req = .authorized g rec := by
-                              cases hgr : grant.grantor with
-                              | none => simpa [hgr] using hin
-                              | some gId =>
-                                simp only [hgr] at hin
-                                by_cases hgu : (resolveOrgAt orgs gId grant.begins == .unknown ||
-                                    resolveOrgAt orgs gId req.day == .unknown) = true
-                                · simp only [hgu, ↓reduceIte] at hin; cases hin
-                                · simpa [hgu] using hin
-                            unfold evaluateAuthority.finalizeTriState at hfin
-                            cases hterr : req.inTerritory with
-                            | negated => exact absurd (by simp [hterr]) hterr_neg
-                            | undetermined => simp [hterr] at hfin
-                            | established =>
-                              cases hexc : req.excludedByException with
-                              | established => exact absurd (by simp [hexc]) hexc_est
-                              | undetermined => simp [hterr, hexc] at hfin
-                              | negated =>
-                                cases hcond : req.conditionsMet with
-                                | negated => exact absurd (by simp [hcond]) hcond_neg
-                                | undetermined => simp [hterr, hexc, hcond] at hfin
-                                | established =>
-                                  cases hadj : req.requiresCompetentAdjudication with
-                                  | true => simp [hterr, hexc, hcond, hadj] at hfin
-                                  | false =>
-                                    simp only [hterr, hexc, hcond, hadj, reduceCtorEq, beq_iff_eq,
-                                      Bool.false_eq_true, ↓reduceIte] at hfin
-                                    cases hfin
-                                    have hgrantorActive : ∀ gId, grant.grantor = some gId →
-                                        (∃ rB, resolveOrgAt orgs gId grant.begins = .active rB) ∧
-                                        (∃ rD, resolveOrgAt orgs gId req.day = .active rD) := by
-                                      intro gId hgId
-                                      unfold checkGrantorDefinite at hgc
-                                      rw [hgId] at hgc
-                                      cases h1 : resolveOrgAt orgs gId grant.begins with
-                                      | conflict => cases h2 : resolveOrgAt orgs gId req.day <;> simp [h1, h2] at hgc
-                                      | notYetEstablished => cases h2 : resolveOrgAt orgs gId req.day <;> simp [h1, h2] at hgc
-                                      | ended _ _ => cases h2 : resolveOrgAt orgs gId req.day <;> simp [h1, h2] at hgc
-                                      | unknown =>
-                                        simp only [hgId, h1, beq_self_eq_true, Bool.true_or, ↓reduceIte] at hin
-                                        cases hin
-                                      | active rB =>
-                                        cases h2 : resolveOrgAt orgs gId req.day with
-                                        | conflict => simp [h1, h2] at hgc
-                                        | notYetEstablished => simp [h1, h2] at hgc
-                                        | ended _ _ => simp [h1, h2] at hgc
+                            by_cases hnoChain : ((req.actor != grant.grantee) &&
+                                !hasDelegationChain delegations orgs grant req.actor req.matter req.day) = true
+                            · simp only [hnoChain, ↓reduceIte] at hin; cases hin
+                            · simp only [hnoChain] at hin
+                              have hfin : evaluateAuthority.finalizeTriState grant gRec req = .authorized g rec := by
+                                cases hgr : grant.grantor with
+                                | none => simpa [hgr] using hin
+                                | some gId =>
+                                  simp only [hgr] at hin
+                                  by_cases hgu : (resolveOrgAt orgs gId grant.begins == .unknown ||
+                                      resolveOrgAt orgs gId req.day == .unknown) = true
+                                  · simp only [hgu, ↓reduceIte] at hin; cases hin
+                                  · simpa [hgu] using hin
+                              unfold evaluateAuthority.finalizeTriState at hfin
+                              cases hterr : req.inTerritory with
+                              | negated => exact absurd (by simp [hterr]) hterr_neg
+                              | undetermined => simp [hterr] at hfin
+                              | established =>
+                                cases hexc : req.excludedByException with
+                                | established => exact absurd (by simp [hexc]) hexc_est
+                                | undetermined => simp [hterr, hexc] at hfin
+                                | negated =>
+                                  cases hcond : req.conditionsMet with
+                                  | negated => exact absurd (by simp [hcond]) hcond_neg
+                                  | undetermined => simp [hterr, hexc, hcond] at hfin
+                                  | established =>
+                                    cases hadj : req.requiresCompetentAdjudication with
+                                    | true => simp [hterr, hexc, hcond, hadj] at hfin
+                                    | false =>
+                                      simp only [hterr, hexc, hcond, hadj, reduceCtorEq, beq_iff_eq,
+                                        Bool.false_eq_true, ↓reduceIte] at hfin
+                                      cases hfin
+                                      have hgrantorActive : ∀ gId, grant.grantor = some gId →
+                                          (∃ rB, resolveOrgAt orgs gId grant.begins = .active rB) ∧
+                                          (∃ rD, resolveOrgAt orgs gId req.day = .active rD) := by
+                                        intro gId hgId
+                                        unfold checkGrantorDefinite at hgc
+                                        rw [hgId] at hgc
+                                        cases h1 : resolveOrgAt orgs gId grant.begins with
+                                        | conflict => cases h2 : resolveOrgAt orgs gId req.day <;> simp [h1, h2] at hgc
+                                        | notYetEstablished => cases h2 : resolveOrgAt orgs gId req.day <;> simp [h1, h2] at hgc
+                                        | ended _ _ => cases h2 : resolveOrgAt orgs gId req.day <;> simp [h1, h2] at hgc
                                         | unknown =>
-                                          simp only [hgId, h2, beq_self_eq_true, Bool.or_true, ↓reduceIte] at hin
+                                          simp only [hgId, h1, beq_self_eq_true, Bool.true_or, ↓reduceIte] at hin
                                           cases hin
-                                        | active rD => exact ⟨⟨rB, rfl⟩, ⟨rD, rfl⟩⟩
-                                    have hsrc : grant.source = .specificDelegation →
-                                        req.actor = grant.grantee ∧ grant.grantor.isSome = true := by
-                                      intro hs
-                                      constructor
-                                      · by_cases hEq : req.actor = grant.grantee
-                                        · exact hEq
+                                        | active rB =>
+                                          cases h2 : resolveOrgAt orgs gId req.day with
+                                          | conflict => simp [h1, h2] at hgc
+                                          | notYetEstablished => simp [h1, h2] at hgc
+                                          | ended _ _ => simp [h1, h2] at hgc
+                                          | unknown =>
+                                            simp only [hgId, h2, beq_self_eq_true, Bool.or_true, ↓reduceIte] at hin
+                                            cases hin
+                                          | active rD => exact ⟨⟨rB, rfl⟩, ⟨rD, rfl⟩⟩
+                                      have hchain : req.actor ≠ grant.grantee →
+                                          hasDelegationChain delegations orgs grant req.actor req.matter req.day = true := by
+                                        intro hne
+                                        cases hc : hasDelegationChain delegations orgs grant req.actor req.matter req.day
                                         · exfalso
-                                          have hne_b : (req.actor != grant.grantee) = true := by simp [bne, hEq]
-                                          exact hredeleg (by simp [hne_b, hs])
-                                      · cases hgr : grant.grantor with
-                                        | some _ => rfl
-                                        | none =>
-                                          exfalso
-                                          exact hgrantorMiss (by simp [hs, hgr])
-                                    exact ⟨rfl, rfl, hact, rfl, rfl, hgrantorActive, htype, rfl, rfl, rfl, rfl, hsrc⟩
+                                          have hne_b : (req.actor != grant.grantee) = true := by simp [bne, hne]
+                                          exact hnoChain (by simp [hne_b, hc])
+                                        · rfl
+                                      have hsrc : grant.source = .specificDelegation →
+                                          req.actor = grant.grantee ∧ grant.grantor.isSome = true := by
+                                        intro hs
+                                        constructor
+                                        · by_cases hEq : req.actor = grant.grantee
+                                          · exact hEq
+                                          · exfalso
+                                            have hne_b : (req.actor != grant.grantee) = true := by simp [bne, hEq]
+                                            exact hredeleg (by simp [hne_b, hs])
+                                        · cases hgr : grant.grantor with
+                                          | some _ => rfl
+                                          | none =>
+                                            exfalso
+                                            exact hgrantorMiss (by simp [hs, hgr])
+                                      exact ⟨rfl, rfl, hact, rfl, rfl, hgrantorActive, htype, rfl, rfl, rfl, rfl, hchain, hsrc⟩
+
+/-- Even when `redelegationAllowed = true` and `actor` holds an eligible `OrgType`,
+a distinct actor without a valid `DelegationLink` chain can NEVER be authorized. -/
+theorem distinct_actor_without_chain_never_authorized (orgs : List OrgRecord)
+    (grant : AuthorityGrant) (req : AuthorityRequest)
+    (delegations : List DelegationLink) (g : AuthorityGrant) (rec : OrgRecord)
+    (hne : req.actor ≠ grant.grantee)
+    (hno : hasDelegationChain delegations orgs grant req.actor req.matter req.day = false) :
+    evaluateAuthority orgs grant req delegations ≠ .authorized g rec := by
+  intro h
+  have hchain := (evaluateAuthority_authorized_sound h).2.2.2.2.2.2.2.2.2.2.2.1 hne
+  rw [hno] at hchain
+  cases hchain
 
 /-- Specific delegations strictly prohibit redelegation to any other actor (matching
 Legislation Law Art. 15(2) at the abstract kernel level). -/
 theorem specific_delegation_no_redelegation (orgs : List OrgRecord) (grant : AuthorityGrant)
-    (req : AuthorityRequest)
+    (req : AuthorityRequest) (delegations : List DelegationLink := [])
     (hvalid : grant.validInterval = true) (hact : grant.activeOn req.day = true)
     (hsrc : grant.source = .specificDelegation) (hgrantor : grant.grantor.isSome = true)
     (hne : req.actor ≠ grant.grantee) :
-    evaluateAuthority orgs grant req = .denied .prohibitedRedelegation := by
+    evaluateAuthority orgs grant req delegations = .denied .prohibitedRedelegation := by
   unfold evaluateAuthority
   have hge : grant.begins ≤ req.day := by
     unfold AuthorityGrant.activeOn intervalContains at hact
     simp only [Bool.and_eq_true, decide_eq_true_eq] at hact
     exact hact.1
   have hnotlt : ¬ req.day < grant.begins := Nat.not_lt.mpr hge
-  have hin : evaluateAuthority.evaluateAuthorityInWindow orgs grant req =
+  have hin : evaluateAuthority.evaluateAuthorityInWindow orgs grant req delegations =
       .denied .prohibitedRedelegation := by
     unfold evaluateAuthority.evaluateAuthorityInWindow
     have hgrantor_none : grant.grantor.isNone = false := by
@@ -1551,12 +1767,13 @@ theorem specific_delegation_no_redelegation (orgs : List OrgRecord) (grant : Aut
 /-- An undetermined exercise condition, territory status, or exception status can NEVER
 yield `.authorized`. -/
 theorem undetermined_facts_never_authorized (orgs : List OrgRecord) (grant : AuthorityGrant)
-    (req : AuthorityRequest) (g : AuthorityGrant) (rec : OrgRecord)
+    (req : AuthorityRequest) (delegations : List DelegationLink)
+    (g : AuthorityGrant) (rec : OrgRecord)
     (hund : req.inTerritory = .undetermined ∨ req.excludedByException = .undetermined ∨
       req.conditionsMet = .undetermined ∨ req.requiresCompetentAdjudication = true) :
-    evaluateAuthority orgs grant req ≠ .authorized g rec := by
+    evaluateAuthority orgs grant req delegations ≠ .authorized g rec := by
   intro h
-  obtain ⟨_, _, _, _, _, _, _, hterr, hexc, hcond, hadj, _⟩ := evaluateAuthority_authorized_sound h
+  obtain ⟨_, _, _, _, _, _, _, hterr, hexc, hcond, hadj, _, _⟩ := evaluateAuthority_authorized_sound h
   rcases hund with h1 | h2 | h3 | h4
   · rw [h1] at hterr; cases hterr
   · rw [h2] at hexc; cases hexc
@@ -1565,60 +1782,65 @@ theorem undetermined_facts_never_authorized (orgs : List OrgRecord) (grant : Aut
 
 /-- A grantee that is not active on `req.day` can NEVER be authorized. -/
 theorem inactive_grantee_never_authorized (orgs : List OrgRecord) (grant : AuthorityGrant)
-    (req : AuthorityRequest) (g : AuthorityGrant) (rec : OrgRecord)
+    (req : AuthorityRequest) (delegations : List DelegationLink)
+    (g : AuthorityGrant) (rec : OrgRecord)
     (hnot : ∀ r, resolveOrgAt orgs grant.grantee req.day ≠ .active r) :
-    evaluateAuthority orgs grant req ≠ .authorized g rec := by
+    evaluateAuthority orgs grant req delegations ≠ .authorized g rec := by
   intro h
-  obtain ⟨_, _, _, _, hres, _, _, _, _, _, _, _⟩ := evaluateAuthority_authorized_sound h
+  obtain ⟨_, _, _, _, hres, _, _, _, _, _, _, _, _⟩ := evaluateAuthority_authorized_sound h
   exact hnot rec hres
 
 /-- With territory anchoring enabled, a grant whose territorial reference is not `.anchored`
 (e.g. an ended dynamic division, unrecorded functional zone, or archive conflict) can NEVER
 be authorized. -/
 theorem unanchored_territory_never_authorized (orgs : List OrgRecord)
-    (territories : List TerritoryRecord) (grant : AuthorityGrant)
-    (req : AuthorityRequest) (g : AuthorityGrant) (rec : OrgRecord)
-    (hnot : territoryRefAnchored territories grant.territory req.day ≠ .anchored) :
-    evaluateAuthorityWithTerritories orgs territories grant req ≠ .authorized g rec := by
+    (territories : List TerritoryRecord) (terrRels : List TerritoryRelation)
+    (grant : AuthorityGrant) (req : AuthorityRequest)
+    (delegations : List DelegationLink) (g : AuthorityGrant) (rec : OrgRecord)
+    (hnot : territoryRefAnchored territories terrRels grant.territory req.day ≠ .anchored) :
+    evaluateAuthorityWithTerritories orgs territories terrRels grant req delegations ≠
+      .authorized g rec := by
   intro h
   unfold evaluateAuthorityWithTerritories at h
-  cases hanch : territoryRefAnchored territories grant.territory req.day with
+  cases hanch : territoryRefAnchored territories terrRels grant.territory req.day with
   | anchored => exact hnot hanch
   | conflict => simp [hanch] at h
   | unanchored =>
     simp only [hanch, TerritoryAnchor.toFactStatus] at h
-    obtain ⟨_, _, _, _, _, _, _, hterr, _, _, _, _⟩ := evaluateAuthority_authorized_sound h
+    obtain ⟨_, _, _, _, _, _, _, hterr, _, _, _, _, _⟩ := evaluateAuthority_authorized_sound h
     simp [FactStatus.and] at hterr
   | undetermined =>
     simp only [hanch, TerritoryAnchor.toFactStatus] at h
-    obtain ⟨_, _, _, _, _, _, _, hterr, _, _, _, _⟩ := evaluateAuthority_authorized_sound h
+    obtain ⟨_, _, _, _, _, _, _, hterr, _, _, _, _, _⟩ := evaluateAuthority_authorized_sound h
     exact (FactStatus.and_undetermined_not_established req.inTerritory).2 hterr
 
 /-- An archive `.conflict` on `grant.territory` propagates directly as `.conflict` in
 `evaluateAuthorityWithTerritories` (never masked as `.denied .outsideTerritory`). -/
 theorem evaluateAuthorityWithTerritories_territory_conflict (orgs : List OrgRecord)
-    (territories : List TerritoryRecord) (grant : AuthorityGrant) (req : AuthorityRequest)
-    (hconf : territoryRefAnchored territories grant.territory req.day = .conflict) :
-    evaluateAuthorityWithTerritories orgs territories grant req = .conflict := by
+    (territories : List TerritoryRecord) (terrRels : List TerritoryRelation)
+    (grant : AuthorityGrant) (req : AuthorityRequest) (delegations : List DelegationLink)
+    (hconf : territoryRefAnchored territories terrRels grant.territory req.day = .conflict) :
+    evaluateAuthorityWithTerritories orgs territories terrRels grant req delegations = .conflict := by
   simp [evaluateAuthorityWithTerritories, hconf]
 
 /-- An inactive dynamic division (e.g. after merger or dissolution) is `.unanchored`,
 preventing post-dissolution automatic jurisdiction projection. -/
 theorem dynamicDivision_ended_not_anchored (territories : List TerritoryRecord)
-    (tid : TerritoryId) (d : Day) (reason : TerritoryEventKind) (rec : TerritoryRecord)
+    (terrRels : List TerritoryRelation) (tid : TerritoryId) (d : Day)
+    (reason : TerritoryEventKind) (rec : TerritoryRecord)
     (h : resolveTerritoryAt territories tid d = .ended reason rec) :
-    territoryRefAnchored territories (.dynamicDivision tid) d = .unanchored := by
+    territoryRefAnchored territories terrRels (.dynamicDivision tid) d = .unanchored := by
   simp [territoryRefAnchored, h]
 
 /-- A fixed historical boundary reference CANNOT anchor before the boundary ever began. -/
 theorem fixedHistorical_before_begins_unanchored (territories : List TerritoryRecord)
-    (tid : TerritoryId) (bid : BoundaryId) (d : Day)
+    (terrRels : List TerritoryRelation) (tid : TerritoryId) (bid : BoundaryId) (d : Day)
     (hnonempty : (territories.filter (fun r => r.territory == tid)).isEmpty = false)
     (hvalid : (territories.filter (fun r => r.territory == tid)).all TerritoryRecord.validInterval = true)
     (hnoov : hasPairwiseOverlap ((territories.filter (fun r => r.territory == tid)).map
       (fun r => (r.begins, r.endDay))) = false)
     (hbefore : ∀ r ∈ territories, r.territory = tid → r.boundary = bid → d < r.begins) :
-    territoryRefAnchored territories (.fixedHistorical tid bid) d = .unanchored := by
+    territoryRefAnchored territories terrRels (.fixedHistorical tid bid) d = .unanchored := by
   unfold territoryRefAnchored
   simp only [hnonempty, hvalid, hnoov, Bool.not_true, Bool.or_self, Bool.false_eq_true, ↓reduceIte]
   have hnone : (territories.filter (fun r => r.territory == tid)).any
@@ -1651,18 +1873,21 @@ theorem tempAdjustment_outside_territory_unmodified
   split
   · rfl
   · simp only [hsched, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-    have href : (if adj.referenceTerritories.isEmpty then FactStatus.negated
-        else FactStatus.and ctx.inReferenceTerritory ctx.referenceRuleApplicable) = .negated := by
-      rcases houtRef with hempty | hr | ha
-      · simp [hempty]
-      · split
-        · rfl
-        · rw [hr]; rfl
-      · split
-        · rfl
-        · rw [ha]; cases ctx.inReferenceTerritory <;> rfl
-    rw [houtPrimary, href]
-    rfl
+    by_cases hlt : ctx.day < adj.begins
+    · simp [hlt]
+    · simp only [hlt, ↓reduceIte]
+      have href : (if adj.referenceTerritories.isEmpty then FactStatus.negated
+          else FactStatus.and ctx.inReferenceTerritory ctx.referenceRuleApplicable) = .negated := by
+        rcases houtRef with hempty | hr | ha
+        · simp [hempty]
+        · split
+          · rfl
+          · rw [hr]; rfl
+        · split
+          · rfl
+          · rw [ha]; cases ctx.inReferenceTerritory <;> rfl
+      rw [houtPrimary, href]
+      rfl
 
 /-- Before a temporary adjustment takes effect (`ctx.day < adj.begins`), a nationally
 in-force provision remains `.inForceUnmodified` even inside the pilot territory. -/
@@ -1677,10 +1902,6 @@ theorem tempAdjustment_before_begins_unmodified
   split
   · rfl
   · simp only [hsched, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-    cases FactStatus.or ctx.inPrimaryTerritory
-      (if adj.referenceTerritories.isEmpty then FactStatus.negated
-       else FactStatus.and ctx.inReferenceTerritory ctx.referenceRuleApplicable) <;>
-      rfl
 
 /-- A temporary regional adjustment can NEVER revive a provision whose nationwide text
 validity is not `.inForce` (e.g., `.repealed` or `.notYetInForce`). -/
@@ -1737,6 +1958,8 @@ theorem tempAdjustment_restored_unmodified_even_if_territory_unknown
   have hsched' := hsched
   unfold TempAdjustment.validSchedule at hsched'
   simp only [hrest, Bool.and_eq_true, decide_eq_true_eq] at hsched'
+  have hnot_before : ¬ ctx.day < adj.begins :=
+    Nat.not_lt.mpr (Nat.le_trans (Nat.le_of_lt hsched'.1) (Nat.le_trans hsched'.2 heff))
   have hnot_during : ¬ ctx.day < adj.ending :=
     Nat.not_lt.mpr (Nat.le_trans hsched'.2 heff)
   unfold evaluateAdjustmentApplicability
@@ -1748,8 +1971,8 @@ theorem tempAdjustment_restored_unmodified_even_if_territory_unknown
       (if adj.referenceTerritories.isEmpty then FactStatus.negated
        else FactStatus.and ctx.inReferenceTerritory ctx.referenceRuleApplicable) with
     | negated => rfl
-    | established => simp only [hauth, hrest, heff, ↓reduceIte, ite_self]
-    | undetermined => simp only [hauth, hrest, heff, ↓reduceIte, ite_self]
+    | established => simp only [hauth, hrest, heff, ↓reduceIte]
+    | undetermined => simp only [hauth, hrest, heff, ↓reduceIte]
 
 /-- When functional-zone territory membership is undetermined (and no reference area is
 established), an active temporary adjustment stays explicitly `.undetermined` during its term. -/
@@ -1782,55 +2005,93 @@ theorem tempAdjustment_unknown_territory_stays_undetermined
         · rfl
   unfold evaluateAdjustmentApplicability
   simp only [bne_self_eq_false, Bool.false_eq_true, ↓reduceIte, hcov, hmat, Bool.not_true,
-    Bool.or_self, hsched, hany, hnot_before, hauthCreate, hlt, hauthActive]
+    Bool.or_self, hsched, hnot_before, hany, hauthCreate, hlt, hauthActive]
 
-/-- A territory-archive `.conflict` on `adj.territory` propagates as `.conflict` in
-`evaluateAdjustmentWithTerritories` (never masked as `.inForceUnmodified`). -/
+/-- Unrelated adjustment isolation: an adjustment whose target provision or matter does NOT
+match `(cid, art, path, ctx.matter)` returns `.inForceUnmodified` WITHOUT consulting the
+territory archive, so corrupted unrelated territory records never pollute unrelated queries. -/
+theorem evaluateAdjustmentWithTerritories_unrelated_unmodified
+    (basis : ValidityBasis) (orgs : List OrgRecord) (territories : List TerritoryRecord)
+    (terrRels : List TerritoryRelation) (adj : TempAdjustment)
+    (cid : String) (art : ArticleId) (path : StructuralPath) (ctx : CaseContext)
+    (hunrel : adj.targetScope.covers cid art path = false ∨ adj.matters.contains ctx.matter = false) :
+    evaluateAdjustmentWithTerritories (.determined .inForce basis) orgs territories terrRels
+      adj cid art path ctx = .inForceUnmodified := by
+  unfold evaluateAdjustmentWithTerritories
+  rcases hunrel with h1 | h2
+  · simp [h1]
+  · have h2' : ctx.matter ∉ adj.matters := by simpa using h2
+    simp [h2']
+
+/-- A territory-archive `.conflict` on `adj.territory` for a matching provision, matter,
+valid schedule, and commenced date propagates as `.conflict` in `evaluateAdjustmentWithTerritories`. -/
 theorem evaluateAdjustmentWithTerritories_territory_conflict
-    (textAnswer : ValidityAnswer) (orgs : List OrgRecord) (territories : List TerritoryRecord)
-    (adj : TempAdjustment) (cid : String) (art : ArticleId) (path : StructuralPath)
-    (ctx : CaseContext)
-    (hconf : territoryRefAnchored territories adj.territory ctx.day = .conflict) :
-    evaluateAdjustmentWithTerritories textAnswer orgs territories adj cid art path ctx = .conflict := by
-  simp [evaluateAdjustmentWithTerritories, hconf]
+    (basis : ValidityBasis) (orgs : List OrgRecord) (territories : List TerritoryRecord)
+    (terrRels : List TerritoryRelation) (adj : TempAdjustment)
+    (cid : String) (art : ArticleId) (path : StructuralPath) (ctx : CaseContext)
+    (hcov : adj.targetScope.covers cid art path = true)
+    (hmat : adj.matters.contains ctx.matter = true)
+    (hsched : adj.validSchedule = true)
+    (hge : adj.begins ≤ ctx.day)
+    (hconf : territoryRefAnchored territories terrRels adj.territory ctx.day = .conflict) :
+    evaluateAdjustmentWithTerritories (.determined .inForce basis) orgs territories terrRels
+      adj cid art path ctx = .conflict := by
+  have hnot_before : ¬ ctx.day < adj.begins := Nat.not_lt.mpr hge
+  have hmat' : ctx.matter ∈ adj.matters := by simpa using hmat
+  unfold evaluateAdjustmentWithTerritories
+  simp [hcov, hmat', hsched, hnot_before, hconf]
 
 /-- Soundness of the verified bridge to `DatedReference.BoundaryException`: any exception
 accepted by `verifyBoundaryExceptionWith` is backed by a registered certificate binding
-`ex.authorityRef = c.grant.grantId`, covering `[ex.begins, ex.ending)` and `c.request.day`,
-and passing `evaluateAuthorityWithTerritories` on both `c.request.day` and `ex.begins`. -/
+`ex.authorityRef = c.grant.grantId`, the atomic triple `⟨ex.kind, ex.ancestorScope, ex.targetScope⟩`
+in `c.grant.authorizedExceptions`, covering `[ex.begins, ex.ending)` and `c.request.day`
+(with `c.request.day = queryDay` whenever `queryDay ∈ [ex.begins, ex.ending)`), and passing
+`evaluateAuthorityWithTerritories` (including delegation chains) on both `c.request.day`
+and `ex.begins`. -/
 theorem verifyBoundaryExceptionWith_sound {orgs : List OrgRecord}
-    {territories : List TerritoryRecord}
-    {certs : List BoundaryExceptionCert} {ex : BoundaryException}
-    (h : verifyBoundaryExceptionWith orgs territories certs ex = true) :
+    {territories : List TerritoryRecord} {terrRels : List TerritoryRelation}
+    {delegations : List DelegationLink}
+    {certs : List BoundaryExceptionCert} {queryDay : Day} {ex : BoundaryException}
+    (h : verifyBoundaryExceptionWith orgs territories terrRels delegations certs queryDay ex = true) :
     ∃ c ∈ certs,
       c.exception = ex ∧
       ex.authorityRef = c.grant.grantId ∧
+      c.grant.authorizedExceptions.contains ⟨ex.kind, ex.ancestorScope, ex.targetScope⟩ = true ∧
       intervalValid ex.begins ex.ending = true ∧
       intervalContainedIn ex.begins ex.ending c.grant.begins c.grant.endDay = true ∧
       intervalContains ex.begins ex.ending c.request.day = true ∧
-      (∃ rec, evaluateAuthorityWithTerritories orgs territories c.grant c.request = .authorized c.grant rec) ∧
-      (∃ recB, evaluateAuthorityWithTerritories orgs territories c.grant { c.request with day := ex.begins } =
-        .authorized c.grant recB) := by
+      (intervalContains ex.begins ex.ending queryDay = true → c.request.day = queryDay) ∧
+      (∃ rec, evaluateAuthorityWithTerritories orgs territories terrRels c.grant c.request delegations =
+        .authorized c.grant rec) ∧
+      (∃ recB, evaluateAuthorityWithTerritories orgs territories terrRels c.grant
+        { c.request with day := ex.begins } delegations = .authorized c.grant recB) := by
   unfold verifyBoundaryExceptionWith at h
   obtain ⟨c, hc_mem, hc_ok⟩ := List.any_eq_true.mp h
-  simp only [Bool.and_eq_true, beq_iff_eq] at hc_ok
-  rcases hc_ok with ⟨⟨⟨⟨⟨⟨heq, href⟩, hval⟩, hcont⟩, hday⟩, heval1⟩, heval2⟩
-  cases ha1 : evaluateAuthorityWithTerritories orgs territories c.grant c.request with
+  simp only [Bool.and_eq_true] at hc_ok
+  rcases hc_ok with ⟨⟨⟨⟨⟨⟨⟨⟨heq, href⟩, htriple⟩, hval⟩, hcont⟩, hday⟩, hqday⟩, heval1⟩, heval2⟩
+  have heq' : c.exception = ex := beq_iff_eq.mp heq
+  have href' : ex.authorityRef = c.grant.grantId := beq_iff_eq.mp href
+  have hqday' : intervalContains ex.begins ex.ending queryDay = true → c.request.day = queryDay := by
+    intro hin
+    simp only [hin, ↓reduceIte, beq_iff_eq] at hqday
+    exact hqday
+  cases ha1 : evaluateAuthorityWithTerritories orgs territories terrRels c.grant c.request delegations with
   | authorized g1 rec1 =>
-    cases ha2 : evaluateAuthorityWithTerritories orgs territories c.grant { c.request with day := ex.begins } with
+    cases ha2 : evaluateAuthorityWithTerritories orgs territories terrRels c.grant
+        { c.request with day := ex.begins } delegations with
     | authorized g2 rec2 =>
       have hg1 : g1 = c.grant := by
         unfold evaluateAuthorityWithTerritories at ha1
-        cases hta : territoryRefAnchored territories c.grant.territory c.request.day with
+        cases hta : territoryRefAnchored territories terrRels c.grant.territory c.request.day with
         | conflict => simp [hta] at ha1
         | _ => simp only [hta] at ha1; exact (evaluateAuthority_authorized_sound ha1).1
       have hg2 : g2 = c.grant := by
         unfold evaluateAuthorityWithTerritories at ha2
-        cases hta : territoryRefAnchored territories c.grant.territory ex.begins with
+        cases hta : territoryRefAnchored territories terrRels c.grant.territory ex.begins with
         | conflict => simp [hta] at ha2
         | _ => simp only [hta] at ha2; exact (evaluateAuthority_authorized_sound ha2).1
       subst hg1 hg2
-      exact ⟨c, hc_mem, heq, href, hval, hcont, hday, ⟨rec1, ha1⟩, ⟨rec2, ha2⟩⟩
+      exact ⟨c, hc_mem, heq', href', htriple, hval, hcont, hday, hqday', ⟨rec1, ha1⟩, ⟨rec2, ha2⟩⟩
     | denied _ => simp [ha2] at heval2
     | undetermined _ => simp [ha2] at heval2
     | conflict => simp [ha2] at heval2

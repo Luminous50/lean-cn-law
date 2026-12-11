@@ -78,11 +78,11 @@ lean-cn-law/
 
 通用内核 [`CnLaw/Kernel/Organization.lean`](../CnLaw/Kernel/Organization.lean)（仅依赖 `CnLaw.Kernel.*`，不硬编码任何中国特定机关枚举或法定权限）提供四组可复用原语：
 - **三值认识状态（`FactStatus`）**：以 `established` / `negated` / `undetermined` 及强 Kleene 逻辑表达事实与裁决前提，确保未查明事实或需有权机关裁决的情形永不静默塌缩为布尔值；
-- **时态地域、边界与代码模型**：将地域逻辑身份（`TerritoryId`）、地理边界版本（`BoundaryId`）、外部编码（`TerritoryCode`，仅作元数据而非设立地域或授权利源）、隶属关系与有效区间分离；以四值 `TerritoryAnchor`（`anchored` / `unanchored` / `undetermined` / `conflict`）锚定固定历史边界、动态行政区划、功能区域及参照执行区域（保留档案冲突而不掩蔽），并永久留存已废止历史代码及校验施行后废码永不复用；
+- **时态地域、边界、关系与代码模型**：将地域逻辑身份（`TerritoryId`）、地理边界版本（`BoundaryId`）、外部编码（`TerritoryCode`，仅作元数据而非设立地域或授权利源）、隶属关系、带时间窗的地域关系（`TerritoryRelation`）与有效区间分离；以四值 `TerritoryAnchor`（`anchored` / `unanchored` / `undetermined` / `conflict`）锚定固定历史边界、动态行政区划、功能区域及须具备显式 `referenceExecutionFor` 关系的参照执行区域，并永久留存已废止历史代码及校验施行后废码永不复用；
 - **时态组织与关系模型**：将组织身份（`OrgId`）与可变名称、法定类型标签（`OrgType`）、上级/成员/监督/承继关系（`OrgRelation`）及职能变迁分离，按日期解析并拦截非法或重叠时间窗；
-- **权限评估与地域性暂时调整／暂停适用**：区分固有职权、实体法职权、特定授权决定、行政委托与被禁止的转授权；通过同日耦合的 `evaluateProvisionWithAdjustments` 严格分离全国文本效力（`DatedReference.ValidityStatus`）与地域/期限个案适用（`CaseApplicability`），功能区归属未知或期满无后续决定时显式返回未决而不推定延续或恢复；并通过 `verifyBoundaryExceptionWith` 为 `DatedReference.resolveProvisionWith` 提供校验授权标识绑定、区间覆盖、起止日存续与地域锚定的 `BoundaryException` 验证器。
+- **权限评估、转授权链条与地域性暂时调整／暂停适用**：区分固有职权、实体法职权、特定授权决定、行政委托与被禁止的转授权，允许转授权时仍强制核验显式 `DelegationLink` 链条；`evaluateAdjustmentWithTerritories` 与同日耦合的 `evaluateProvisionWithAdjustments` 先匹配目标条文、事项和日期再查相关地域档案（避免无关地域冲突污染当前查询），严格分离全国文本效力与个案适用，功能区归属未知或期满无后续决定时保持未决；`verifyBoundaryExceptionWith` 为 `DatedReference.resolveProvisionWith` 提供全要素绑定（`grantId`、法条作用域、措施类型、事项、地域锚定、授权链条及实际查询日期 `queryDay`）的 `BoundaryException` 验证器。
 
-版本化中国法源与回归样例位于 [`CnLaw/Semantics/OrganizationAuthority.lean`](../CnLaw/Semantics/OrganizationAuthority.lean)，平滑衔接 `Legislation.Body`、`Legislation.Authority`、`Legislation.Grant` 与 `Legislation.Rules.Department`（避免并行机构模型），并包含上海 2015 年闸北／静安合并与变界保码／改隶换码、2023 年国务院机构改革与 2024 年《国务院组织法》第 14 条（中国证监会跨日期身份与部门规章权限）、2021 年 4 月 29 日全国人大常委会自贸试验区暂时调整适用有关法律规定决定（2015 年《立法法》第 13 条，2023 年修正后为第 16 条）以及 `DatedReference` 边界例外桥接回归证明。
+版本化中国法源与回归样例位于 [`CnLaw/Semantics/OrganizationAuthority.lean`](../CnLaw/Semantics/OrganizationAuthority.lean)，严格区分**官方实证档案**与**受控假设算例**：平滑衔接 `Legislation.Body`、`Legislation.Authority`、`Legislation.Grant`（完整沿用原授权事项、排除事项、`governedByLaw` 及公历次日 `nextYmdDay` 精确截止边界）与 `Legislation.Rules.Department`；覆盖上海 2015 年国务院区划批复（`2015-10-13`）与 2016 年新静安区机关正式履职（`2016-03-30`）、2023 年证监会机构改革四阶段沿革（方案批准、企业债交接过渡、三定施行）与 2024 年《国务院组织法》第 14 条、2021-04-29 自贸区决定（2015 年《立法法》第 13 条，2023 年修正后为第 16 条）衔接《会计法》2017 第 36 条→2024 第 34 条双版本沿革，以及独立的受控假设与全要素边界例外桥接回归证明。
 
 ## 二、开发环境与一键校验流水线
 
