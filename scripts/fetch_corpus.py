@@ -29,7 +29,9 @@ from pinned_mirror import (
 from tax_schedules import SCHEDULE_SOURCE, with_official_schedules
 import retirement_appendices
 from civil_sources import civil_specs
-from court_sources import OfficialSource, extract_official_text, fetch_official_html, fetch_official_text
+from court_sources import (
+    OfficialSource, extract_official_pdf_text, extract_official_text, fetch_official_html, fetch_official_text,
+)
 
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -140,6 +142,24 @@ SPECS: List[CorpusSpec] = [
             start_marker="第一章 总则",
             end_marker="第六十四条 本条例自2020年5月1日起施行。",
             expected_text_sha256="2a56d4c50686de1adcbf528186647fe3bed286e2bcd8f99ea35721c3bf2d1fd9",
+        id="medical_leave_regulation",
+        local_file="medical_leave_regulation.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="企业职工患病或非因工负伤医疗期规定",
+        title_en="Provisions on the Medical Leave Period for Enterprise Employees with Illness or Non-Work Injury",
+        norm_level="departmentalRule",
+        enacted_date="1994-12-01",
+        amended_date="1994-12-01",
+        effective_date="1995-01-01",
+        expected_start_article=1,
+        document_number="劳部发〔1994〕479号",
+        official_source=OfficialSource(
+            url="https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229611332535578.pdf",
+            start_marker="第一条",
+            end_marker="第九条",
+            expected_text_sha256="c9939b9055ad84b1e840122da60f86853b2ffc99e6c98687dd73599ce3335715",
+            pdf_running_lines=("人力资源社会保障部规章", "人力资源社会保障部发布"),
         ),
     ),
     CorpusSpec(
@@ -1254,6 +1274,109 @@ def entry_metadata(spec: CorpusSpec, source_url: str, **checksums) -> dict:
             rows.append(row)
         entry["repealed_paragraphs"] = rows
     return entry
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", nargs="+", choices=[s.id for s in SPECS],
+                        help="Refresh these entries, verifying SHA-256 of all other entries.")
+    parser.add_argument("--official-html-dir", type=pathlib.Path,
+                        help="Read <corpus-id>.html snapshots (plus income_tax_schedules.html or "
+                             "retirement_appendices.html for the respective appendices).")
+    parser.add_argument("--official-pdf-text-dir", type=pathlib.Path,
+                        help="Read <corpus-id>.txt from official PDFs instead of downloading and extracting them.")
+    args = parser.parse_args()
+    selected = args.only
+    manifest_path = CORPUS_DIR / "manifest.json"
+    previous = {}
+    if selected:
+        prior = json.loads(manifest_path.read_text(encoding="utf-8"))
+        previous = {c["id"]: c for c in prior["corpora"] + prior.get("historical_editions", [])}
+    CORPUS_DIR.mkdir(parents=True, exist_ok=True)
+    entries = []
+    pending: list[tuple[pathlib.Path, bytes]] = []
+    for spec in SPECS:
+        if selected and spec.id not in selected:
+            if spec.id not in previous:
+                raise ValueError(f"Unfetched corpus entry {spec.id}: include it in --only")
+            entry = previous[spec.id]
+            if hashlib.sha256((ROOT / entry["local_file"]).read_bytes()).hexdigest() != entry["sha256"]:
+                raise ValueError(f"Existing corpus SHA-256 mismatch: {spec.id}")
+            entries.append(entry)
+            continue
+        if spec.official_source:
+            if spec.official_source.pdf_running_lines and args.official_pdf_text_dir:
+                snapshot = args.official_pdf_text_dir / f"{spec.id}.txt"
+                body = extract_official_pdf_text(spec.official_source, snapshot.read_text(encoding="utf-8-sig"))
+            elif args.official_html_dir and not spec.official_source.pdf_running_lines:
+                snapshot = args.official_html_dir / f"{spec.id}.html"
+                if not spec.official_source.expected_text_sha256:
+                    raise ValueError(f"Offline source must be pinned: {spec.id}")
+                body = extract_official_text(
+                    spec.official_source, snapshot.read_text(encoding="utf-8-sig"),
+                )
+            else:
+                body = fetch_official_text(spec.official_source)
+            source_url = spec.official_source.url
+            text = (
+                f"# {spec.title_zh}\n\n"
+                f"来源：{source_url}\n\n"
+                f"文号：{spec.document_number or '见官方原文'}；版本日期：{spec.amended_date}；"
+                f"生效日期：{spec.effective_date}。\n\n"
+                f"<!-- INFO END -->\n\n{body}"
+            )
+        else:
+            text, source_url = fetch_raw_text(spec.lawrefbook_path)
+        if spec.id == "income_tax_law":
+            if args.official_html_dir:
+                snapshot = args.official_html_dir / "income_tax_schedules.html"
+                appendix = extract_official_text(SCHEDULE_SOURCE, snapshot.read_text(encoding="utf-8-sig"))
+            else:
+                appendix = fetch_official_text(SCHEDULE_SOURCE)
+            text = with_official_schedules(text, appendix)
+        if spec.id == retirement_appendices.CORPUS_ID:
+            appendix_html = (
+                (args.official_html_dir / "retirement_appendices.html").read_text(encoding="utf-8-sig")
+                if args.official_html_dir else fetch_official_html(retirement_appendices.SOURCE_URL)
+            )
+            text += "\n" + retirement_appendices.extract_appendices(appendix_html)
+        normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+        if not normalized.endswith("\n"):
+            normalized += "\n"
+        out_path = CORPUS_DIR / spec.local_file
+        data = normalized.encode("utf-8")
+        pending.append((out_path, data))
+        sha256 = hashlib.sha256(data).hexdigest()
+        entry = {
+            "id": spec.id,
+            "local_file": f"corpus/{spec.local_file}",
+            "lawrefbook_path": spec.lawrefbook_path,
+            "china_law_path": spec.china_law_path,
+            "source_url": source_url,
+            "title_zh": spec.title_zh,
+            "title_en": spec.title_en,
+            "norm_level": spec.norm_level,
+            "enacted_date": spec.enacted_date,
+            "amended_date": spec.amended_date,
+            "effective_date": spec.effective_date,
+            "expected_start_article": spec.expected_start_article,
+            "parent_law_id": spec.parent_law_id,
+            "sha256": sha256,
+            "bytes": len(data),
+            "lines": normalized.count("\n"),
+        }
+        if spec.id == "income_tax_law":
+            entry["schedule_source_url"] = SCHEDULE_SOURCE.url
+        if spec.id == retirement_appendices.CORPUS_ID:
+            entry["appendix_source_url"] = retirement_appendices.SOURCE_URL
+        if spec.document_number:
+            entry["document_number"] = spec.document_number
+        if spec.historical_edition_of:
+            entry["historical_edition_of"] = spec.historical_edition_of
+        if spec.corpus_format != "single_md":
+            entry["format"] = spec.corpus_format
+        if spec.repealed_paragraphs:
+            entry["repealed_paragraphs"] = [asdict(r) for r in spec.repealed_paragraphs]
+        entries.append(entry)
+        print(f"Fetched {spec.local_file}: {len(normalized.splitlines())} lines, sha256={sha256[:12]}...")
 
 
 def verify_pinned_entry(spec: CorpusSpec, entry: dict, verified: dict[str, bytes],

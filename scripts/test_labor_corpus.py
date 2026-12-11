@@ -8,6 +8,9 @@ from dataclasses import asdict
 
 from build_skeleton import historical_ref_details
 from court_sources import OfficialSource, _OfficialRedirectHandler, _validate_url, extract_official_text
+from court_sources import (
+    OfficialSource, _OfficialRedirectHandler, _validate_url, extract_official_pdf_text, extract_official_text,
+)
 from fetch_corpus import SPECS
 from parsers import Article, Paragraph, child_paths, extract_refs_for_corpus, parse_single_markdown, parse_unnumbered_reply
 from norm_sources import CorpusIndex
@@ -17,6 +20,20 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
 class CourtSourceTests(unittest.TestCase):
+    def test_pdf_body_crosses_pages_without_rewriting_items(self):
+        body = "第一条 例：\n\n（一）保留［原字］。\n\n第二条 终。\n"
+        source = OfficialSource(
+            "https://www.mohrss.gov.cn/sample.pdf", "第一条", "第二条",
+            expected_text_sha256=hashlib.sha256(body.encode()).hexdigest(),
+            pdf_running_lines=("样本规章", "样本发布"),
+        )
+        raw = "样本规章\n 标题\n第一条\n例：\n（一） 保留［\n- 1 -\n样本发布\f样本规章\n原字］。\n第二条 终。"
+        self.assertEqual(extract_official_pdf_text(source, raw), body)
+        with self.assertRaisesRegex(ValueError, "text drift"):
+            extract_official_pdf_text(source, raw.replace("原字", "改字"))
+        with self.assertRaisesRegex(ValueError, "matches 0"):
+            extract_official_pdf_text(source, raw.replace("第二条", "第三条"))
+
     def test_scoped_content(self):
         raw = (
             '<p>第一条 本页为新闻稿。</p><div class="txt_txt">'
@@ -85,6 +102,7 @@ class LaborSnapshotTests(unittest.TestCase):
     counts = {
         "labor_law": 107,
         "work_time_wage_conversion_2025": 0,
+        "medical_leave_regulation": 9,
         "labor_dispatch_interim_rules": 29,
         "labor_dispute_interp1": 54,
         "labor_dispute_interp2": 21,
@@ -194,6 +212,14 @@ class LaborSnapshotTests(unittest.TestCase):
         self.assertIn((4, 2, dispatch, 4, 1), resolved)
         self.assertIn((13, 1, dispatch, 12, 1), resolved)
         self.assertIn((24, 1, labor, 92, 2), resolved)
+
+    def test_medical_leave_clause_paths(self):
+        law = "medical_leave_regulation"
+        relative = f"corpus/{law}.md"
+        articles = {a.article_no: a for a in parse_single_markdown(law, ROOT / relative, relative)}
+        self.assertEqual(child_paths(articles[3]), [[1, 1], [1, 2]])
+        self.assertEqual(len(articles[4].paragraphs), 1)
+        self.assertEqual(child_paths(articles[4]), [])
 
     def test_enterprise_annuity_positions_and_termination_reference(self):
         law = "enterprise_annuity_measures"
