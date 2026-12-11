@@ -769,6 +769,10 @@ In a separate example, two insurers cover the same property, interest and event.
 - **Dated provision lookup.** The 2007 Labor Contract Law text and its 2012 amendment verify the edition switch on July 1, 2013. [Example and proofs](https://github.com/lean-cn-law/lean-cn-law/pull/54)
 - **Cross-provision conflicts and false positives.** A protective extension of an employment contract tests how a general rule interacts with its exception. A succession example reproduces a false positive caused by a missing assumption and verifies that the corrected model rules it out. [Reproducible examples](rule-pairs.md)
 
+## Who initiated an insolvency set-off matters
+
+When a court dismisses the administrator’s action challenging a creditor-initiated set-off, it takes effect from receipt of the creditor’s notice. An administrator-initiated set-off requires a benefit to the debtor’s estate and has its own procedure. [Legal source](../../corpus/bankruptcy_interp2.md) · [#228](https://github.com/lean-cn-law/lean-cn-law/issues/228)
+
 ## Stage III (v0.3) rule checks
 
 ### What if the third party pays the injured worker’s hospital directly?
