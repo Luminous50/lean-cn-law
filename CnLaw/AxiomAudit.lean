@@ -948,3 +948,27 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.art52_art66_voting_rights_independent_of_capital
 #print axioms CnLaw.Semantics.CompanyLaw.art52_art66_branches_disagree_above_one_third
 #print axioms CnLaw.Semantics.CompanyLaw.art52_art66_deadlock_not_robust
+
+-- 《公司法》第 68、73、120、124、125、139 条董事会双过半与上市公司关联董事回避
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_none_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_approved_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_quorum_not_met_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_rejected_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_approval_implies_quorum
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_attending_majority_insufficient
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_even_board_split_deadlock
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_none_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_refer_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_quorum_not_met_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_approved_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_rejected_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_unrelated_total_lt_three_always_refers
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_zero_related_agrees_with_ordinary
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_three_to_two_recusal_organ_shift
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_three_unrelated_attendance_three_to_two_shift
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_four_unrelated_three_present_requires_unanimous
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_related_nonrecusal_rejected
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_related_proxy_rejected
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_counts_consistent
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.tallySeats_produces_valid_tally
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_level_fifth_director_four_way_contrast

@@ -527,3 +527,13 @@
 [附则](../corpus/civil_code_supplementary.md)第1259条规定“以上”“以下”“以内”“届满”包括本数，“不满”“超过”“以外”不包括本数。 `exact_endpoint` 验证端点分类，`within_iff`、`exceeds_iff` 用于具体数量区间。第1260条规定法典施行日期与九部法律同时废止。 `repeal_iff`、`nine_distinct_repeals`、`commencement_boundaries` 检验名单与生效日。具体案件的时间效力另按时间效力司法解释处理。[模型与定理](../CnLaw/Semantics/CivilCodeSupplement.lean) · [时间效力规定](../corpus/civil_code_time_effect.md)
 
 <!-- phase:v0.3 -->
+
+## 《公司法》董事会双过半与上市公司关联董事回避（`CnLaw/Semantics/CompanyBoardRecusal.lean`，共 22 条公开语义定理）
+
+| 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
+|---|---|---|---|
+| 《公司法》第68条第1款、第73条第2–3款、第120条第2款、第124条第1–2款 | 普通董事会过半出席与全体过半通过充要条件、4 人董事会出席过半非全体过半反例、偶数董事会 `k:k` 对半僵局 | `OrdinaryBoardTally`, `OrdinaryBoardResult`, `ordinaryBoardVote` | `ordinary_none_iff`, `ordinary_approved_iff`, `ordinary_quorum_not_met_iff`, `ordinary_rejected_iff`, `ordinary_approval_implies_quorum`, `ordinary_attending_majority_insufficient`, `ordinary_even_board_split_deadlock` |
+| 《公司法》第139条（对照第124条） | 上市公司关联董事回避双门槛、零关联等价性、无关联董事不足三人强制移交股东会，以及从三人减至两人时决策机关切换的两组对偶定理 | `ListedRecusalTally`, `DecisionOrgan`, `Art139Outcome`, `art139BoardVote` | `art139_none_iff`, `art139_refer_iff`, `art139_quorum_not_met_iff`, `art139_approved_iff`, `art139_rejected_iff`, `art139_unrelated_total_lt_three_always_refers`, `art139_zero_related_agrees_with_ordinary`, `art139_three_to_two_recusal_organ_shift`, `art139_three_unrelated_attendance_three_to_two_shift`, `art139_four_unrelated_three_present_requires_unanimous` |
+| 《公司法》第125条第1款、第139条第2句 | 逐席位参会与书面代理核验、关联董事本人表决及代他董事行使表决权禁令、第 5 席四态对偶算例 | `SeatAction`, `DirectorSeat`, `tallySeats`, `evalListedBoardSeats` | `seat_related_nonrecusal_rejected`, `seat_related_proxy_rejected`, `seat_counts_consistent`, `tallySeats_produces_valid_tally`, `seat_level_fifth_director_four_way_contrast` |
+
+适用边界：以公司依法设三人以上董事会（不含第 75、128 条单名董事公司）、会议经合法召集通知、关联关系及书面委托授权范围经外部核实为前提；不涉及第 135 条重大资产/担保及第 162 条股份回购等特别门槛，不新增 `SEMANTIC_FAULTS`。
