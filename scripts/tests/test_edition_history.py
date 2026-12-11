@@ -8,6 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
+from build_skeleton import MODULE_NAMES
 from edition_history import render_history
 from parsers import ArticleId, article_parts, child_paths, parse_article_identity, parse_single_markdown
 
@@ -125,6 +126,13 @@ class EditionHistoryTests(unittest.TestCase):
         self.assertEqual(output.count(old57), 2)
         self.assertEqual(output.count(new5711), 2)
 
+    def test_inserted_or_removed_endpoint_cannot_have_an_arc(self):
+        ordinary = self.event["changes"][0]
+        for one_sided in (dict(ordinary, to=[]), dict(ordinary, **{"from": []})):
+            for changes in ([one_sided, ordinary], [ordinary, one_sided]):
+                with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, "Conflicting"):
+                    self.build(dict(self.event, changes=changes))
+
     def test_distinct_insertions_and_removals_are_preserved(self):
         changes = [
             {"from": [], "to": deepcopy(change["to"])} for change in self.event["changes"][:2]
@@ -174,7 +182,7 @@ class EditionHistoryTests(unittest.TestCase):
     def test_every_current_edition_registered_once_alongside_recorded_history(self):
         current = self.manifest["corpora"]
         archived = self.manifest["historical_editions"]
-        args = (archived, self.texts, [self.event], {self.old["id"]: "LaborContractLaw2007"})
+        args = (archived, self.texts, [self.event], MODULE_NAMES)
         rendered = render_history(current + archived, *args)
         rows = self.version_rows(rendered)
         self.assertEqual(len(rows), len(current) + 1)

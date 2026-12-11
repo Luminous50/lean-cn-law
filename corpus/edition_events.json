@@ -13,5 +13,33 @@
       {"from": [["labor_contract_law_2007", 66, 0, []]], "to": [["labor_contract_law", 66, 0, []]]},
       {"from": [["labor_contract_law_2007", 92, 0, []]], "to": [["labor_contract_law", 92, 0, []]]}
     ]
+  },
+  {
+    "event_id": "legislation_law_2023_amendment",
+    "kind": "amendment",
+    "decided": "2023-03-13",
+    "effective": "2023-03-15",
+    "source_url": "https://www.shanghai.gov.cn/2023lhdt/20230314/03e15c5216414b09a5e3b9bf2f7674a3.html",
+    "old_editions": [
+      "legislation_law_2015"
+    ],
+    "new_editions": [
+      "legislation_law"
+    ],
+    "changes": [
+      {"from": [["legislation_law_2015", 3, 0, []]], "to": [["legislation_law", 3, 0, []], ["legislation_law", 4, 0, []]]},
+      {"from": [["legislation_law_2015", 61, 0, []]], "to": [["legislation_law", 65, 0, []]]},
+      {"from": [["legislation_law_2015", 61, 0, [1]]], "to": [["legislation_law", 65, 0, [1]]]},
+      {"from": [["legislation_law_2015", 61, 0, [2]]], "to": [["legislation_law", 65, 0, [2]]]},
+      {"from": [["legislation_law_2015", 61, 0, [3]]], "to": [["legislation_law", 65, 0, [3]]]},
+      {"from": [], "to": [["legislation_law", 65, 0, [4]]]},
+      {"from": [["legislation_law_2015", 72, 0, []]], "to": [["legislation_law", 80, 0, []], ["legislation_law", 81, 0, []]]},
+      {"from": [["legislation_law_2015", 72, 0, [1]]], "to": [["legislation_law", 80, 0, []]]},
+      {"from": [["legislation_law_2015", 72, 0, [2]]], "to": [["legislation_law", 81, 0, [1]]]},
+      {"from": [["legislation_law_2015", 72, 0, [3]]], "to": [["legislation_law", 81, 0, [2]]]},
+      {"from": [["legislation_law_2015", 72, 0, [4]]], "to": [["legislation_law", 81, 0, [3]]]},
+      {"from": [["legislation_law_2015", 72, 0, [5]]], "to": [["legislation_law", 81, 0, [4]]]},
+      {"from": [["legislation_law_2015", 72, 0, [6]]], "to": [["legislation_law", 81, 0, [5]]]}
+    ]
   }
 ]

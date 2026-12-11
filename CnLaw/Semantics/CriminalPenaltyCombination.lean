@@ -163,4 +163,27 @@ theorem mixed_example :
       ⟨some (.control 3),[⟨.rightsDeprivation,3⟩]⟩]).map Plan.primary =
       some (.finite (some (.fixed ⟨12,12⟩)) (some ⟨3,3⟩)) := by decide
 
+/-- With a second detention sentence in its statutory range, changing the
+first count from five months' detention to six months' imprisonment changes
+the operative principal kind. The maximum number of pronounced custody
+months falls exactly when the other detention term exceeds one month. -/
+theorem detention_to_imprisonment_month_boundary (m : Nat)
+    (positive : 0 < m) (statutory : m ≤ 6) :
+    principalPlan [.detention 5, .detention m] =
+      .finite (some (.detention ⟨max 5 m, 5 + m⟩)) none ∧
+    principalPlan [.fixed 6, .detention m] =
+      .finite (some (.fixed ⟨6, 6⟩)) none ∧
+    (6 < 5 + m ↔ 1 < m) := by
+  have belowCap : 5 + m ≤ 12 := by omega
+  refine ⟨?_, ?_, by omega⟩
+  · simp [principalPlan, boundedRange, Nat.min_eq_left belowCap]
+  · simp [principalPlan, boundedRange, art69CapMonths]
+
+theorem principal_months_six_against_ten :
+    principalPlan [.detention 5, .detention 6] =
+      .finite (some (.detention ⟨6, 11⟩)) none ∧
+    principalPlan [.fixed 6, .detention 6] =
+      .finite (some (.fixed ⟨6, 6⟩)) none ∧
+    6 ≤ (10 : Nat) ∧ 10 ≤ (11 : Nat) := by decide
+
 end CnLaw.Semantics.CriminalPenaltyCombination

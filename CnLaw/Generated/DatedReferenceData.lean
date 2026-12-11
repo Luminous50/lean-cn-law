@@ -57,6 +57,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.provision "labor_dispute_interp1" ⟨32, 0⟩ [1], 20210101, some (20250901, .repealed)⟩,
   ⟨.corpus "labor_dispute_interp2", 20250901, none⟩,
   ⟨.corpus "legislation_law", 20230315, none⟩,
+  ⟨.corpus "legislation_law_2015", 20150315, some (20230315, .superseded)⟩,
   ⟨.corpus "mineral_resources_interp", 20260201, none⟩,
   ⟨.corpus "online_consumer_interp1", 20220315, none⟩,
   ⟨.corpus "personal_injury_interp", 20220501, none⟩,

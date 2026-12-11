@@ -44,6 +44,14 @@ lean-cn-law/
 
 ---
 
+### Reproducing the 12 March 2026 national statute catalogue
+
+The NPC catalogue records the Constitution and eight departments with 56, 24, 81, 68, 30, 36, 4 and 10 entries respectively, for 310 instruments. Appendices and constitutional amendments stay with their parent. The supplementary table supplies effective dates, including dates after the catalogue cutoff. The repeal footnote for environmental entries 27–36 is recorded by title, with 15 August 2026 confirmed by Article 1242 of the Ecological and Environmental Code. Membership, commencement and the text available in the December mirror are independent facts. [NPC catalogue](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf) · [Government republication with dates](https://www.yjx.gov.cn/yjxzfxxgk/yjxwhlygdhtyjzfwj/20260424/1659706.html)
+
+Run `python3 scripts/statute_catalog.py --check` to reproduce the [catalogue and two-way differences](../../reports/statute_catalog_20260312.json) offline. The pinned mirror contains 521 entries in `宪法`, `法律` and `决定`, including single-file decisions. Ambiguous titles retain all candidates. The [source registry](../../corpus/catalog/sources.json) cites the three verified title variants. For 168 catalogue entries the recorded effective dates agree, 130 lack a comparable date, four require version comparison and eight carry repeal notices in the later mirror. Four of those retain older provisions of unverified completeness and four contain only the notice. An equal date verifies metadata alone. Some mirror-only entries reflect the interval between the two snapshots.
+
+To check actual file bytes, check out mirror commit `8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f` with the three directories present and run `python3 scripts/statute_catalog.py --mirror /path/to/china-law --check`. Directory-based texts use ordered relative filenames and SHA-256 hashes, including preambles, appendices and inserted articles. Single-file decisions use the body after the metadata header. To rebuild the official list, extract the PDF with `pdftotext -raw` and run `python3 scripts/npc_catalog.py npc.txt dates.html` with that text and the government date table. The registry pins both inventory inputs by digest.
+
 ### Pinning a citation to a corpus snapshot
 
 `CnLaw.CorpusPosition.pin` looks up an existing `Loc` in the generated skeleton. The resulting `TextPosition` carries the corpus ID, manifest SHA-256, `ArticleId` and path within the article. Criminal Law Article 17-1 has ID `⟨17, 1⟩` and path `[]`. Article 17 paragraph 1 has ID `⟨17, 0⟩` and path `[1]`.
@@ -82,7 +90,7 @@ python scripts/verify.py
 ```
 
 `scripts/verify.py` executes 8 sequential stages:
-1. Verifies whole-file SHA-256 digests for current and historical corpus files against `corpus/manifest.json`; for texts with an official source in `fetch_corpus.SPECS`, also checks pinned body digests and source/version metadata, while retaining the civil-interpretation-specific checks;
+1. Verifies whole-file SHA-256 digests for current and historical corpora against `corpus/manifest.json`, including every file in a per-article directory. For texts with an official source in `fetch_corpus.SPECS`, it also checks pinned body digests and source/version metadata and retains the civil-interpretation-specific checks;
 2. Runs the `scripts/tests/` unit test suite;
 3. Runs offline sync checks `build_skeleton.py --check` and `sync_contributors.py --check`;
 4. Runs `scripts/test_*.py` extraction regression tests;
@@ -96,6 +104,10 @@ The theorem inventory uses canonical names supplied by Lean and supports multili
 `CnLaw/AxiomAudit.lean` is a manifest containing only imports, comments, and `#print axioms` commands. Definitions, string containers, and other commands are rejected. Register fully qualified declaration names; Lean's parser performs canonicalization, so `Example.«plain»` and `Example.plain` denote the same name, whereas `Example.«a.b»` and `Example.a.b` are distinct. Runtime results are matched against these canonical names.
 
 Offline verification compares local official bodies with `OfficialSource.expected_text_sha256`. Updating both a corpus file and its manifest SHA does not bypass this independent body pin. Missing required source records or pins, malformed body delimiters, and source/version metadata drift fail verification without network access. Mirror texts without an independent official-body pin retain whole-file SHA verification and their existing specialized checks.
+
+For a per-article corpus, set `format` to `per_article_dir` and `local_file` to the directory path. Set `files_sha256` to an object mapping every file's path relative to that directory (such as `第001条.md` or `attachments/notice.pdf`) to its whole-file SHA-256 digest. The skeleton and source quotation checks read article Markdown files from the top level. The edition's `sha256` hashes the UTF-8 bytes of `json.dumps(files_sha256, ensure_ascii=False, sort_keys=True, separators=(",", ":"))` without a trailing newline. Verification reports the repository-relative path of any missing, added, or changed file.
+
+Use a repository-relative `local_file` for both formats and paths relative to the corpus directory in `files_sha256`. Use forward slashes and omit `.`, `..`, and drive prefixes. Symbolic links and Windows reparse points are rejected at the corpus entry, in its parent directories inside the repository, and among per-article directory members.
 
 Citation deduplication distinguishes the source, target, resolution status and diagnostic. Valid and invalid references to the same endpoint are retained separately, and distinct errors receive distinct mechanical finding IDs. Repeated references with the same diagnostic still collapse, so reordering citations cannot hide an error behind a valid reference.
 
@@ -138,6 +150,12 @@ For example, Company Law Article 2 yields the term for “company”, and Crimin
 
 ---
 
+### Compiling one part of the Contracts Book
+
+Articles 463–988 occupy five Lean source files with up to 120 articles each. Run `lake build CnLaw.Generated.CivilCodeContracts.Part001` to compile the first part and its dependencies. Run `lake build CnLaw.Generated.CivilCodeContracts` to compile all five parts and the established aggregation module. Existing imports expose `sec_463`, `sec_988` and `sections` in the original namespace.
+
+`python3 scripts/build_skeleton.py --check` checks both file contents and obsolete generated parts. Running it without `--check` regenerates changed files. Article 602 cites Article 510 across a part boundary. The numbering and reference proofs retain their 64-entry proof chunks.
+
 ## 4. Common Engineering Conventions & Pitfalls
 
 - **Line Endings**: Always use LF (`\n`) on all tracked files so `--check` and WSL `lean-toolchain` parsing stay deterministic.
@@ -158,3 +176,25 @@ lake build
 For Articles 27, 44 and 52 of the Legislation Law, the query asks for a majority of those present that falls short of a majority of the whole body. Within contested votes with at least two-thirds attendance, the smallest counts are four members, three present and two in favour. The witness tests the denominator. The annual bonus query searches all nonnegative integer amounts in fen for which one extra fen lowers net pay under the separate-tax model. Blocking each returned input until exhaustion finds six amounts. Lean independently verifies the inequality for each pair. The model assumes a qualifying resident who elects separate taxation. [2023 Legislation Law](../../corpus/legislation_law.md) · [Ministry of Finance and State Taxation Administration Notice 30 (2023), part I and schedule](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html)
 
 Two rule-pair examples use the same commands to check a contract extension and opposing presumptions in an archived succession model. [Rules, facts and results](rule-pairs.md)
+
+## Offline norm candidate checks
+
+Each JSON line is one proposed rule. Run the commands below to inspect the same input and emit its accepted records as Lean. In the fixture, rows 1 and 2 pass, row 3 quotes the adjacent paragraph, and row 4 cites Interpretation I Article 32(1) on its repeal date, 1 September 2025. Each rejection includes its physical line, field and reason. Both modes emit the good records and exit with status 1 when any record is rejected. An empty or wholly accepted batch returns 0.
+
+```sh
+python3 scripts/norm_batch.py scripts/tests/fixtures/norm_candidates.jsonl
+python3 scripts/norm_batch.py scripts/tests/fixtures/norm_candidates.jsonl --emit lean > NormSample.lean
+lake env lean NormSample.lean
+```
+
+| Input | Contract |
+| --- | --- |
+| `schema`, `model`, `prompt` | Use `cnlaw.norm.v1` and identify the model and prompt versions, including hand-labelled fixtures. |
+| `as_of` | ISO Gregorian date for the text-validity query. |
+| `source`, `refs` | Each position contains the corpus edition ID `corpus`, pinned `sha256`, integer `article`, optional inserted-article `suffix` and one-based `path`. An empty path denotes the article. |
+| `kind`, `who`, `what`, `quote` | Norm kind, actor, conduct and a continuous verbatim quote at the specified node. Whitespace, punctuation and structural position matter. |
+| Optional | Strings `when`, `amt`, `scope`, and string lists `cond`, `exc`, `external_facts`. The last list preserves facts that require independent findings. |
+
+The date check shares the provision windows used by Lean. A local repeal applies to its own path and its descendants. Other positions inherit their edition window when available. Missing effectiveness evidence yields `unknown_validity`. A broad source location cannot support a quotation found only in an inactive descendant. Drafts, unrecorded jurisdictions and case-specific temporal application require separate review.
+
+The generated Lean retains full positions, references, provenance and external facts and checks structure, time windows and `Coverage.ok`. Existing `Norm.refs` can represent an article or paragraph. The accompanying `targets` retain exact item/subitem paths. The JSON report marks accepted candidates as `semantic_review: pending`. The proposed norm type, actors, conduct and exceptions still require legal review. Reference checks cover the supplied targets. Review also checks whether the list is complete. Full verification compiles the example output. [Mixed fixture](../../scripts/tests/fixtures/norm_candidates.jsonl) · [Issue #188](https://github.com/lean-cn-law/lean-cn-law/issues/188)

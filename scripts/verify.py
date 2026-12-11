@@ -15,7 +15,6 @@ Runs:
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import pathlib
@@ -142,20 +141,17 @@ def strip_lean_comments_and_strings(text: str) -> str:
 
 
 def verify_corpus_checksums() -> None:
+    from corpus_checksums import read_verified_corpus
+
     manifest = json.loads((ROOT / "corpus" / "manifest.json").read_text(encoding="utf-8"))
     corpora = manifest.get("corpora", [])
     texts = corpora + manifest.get("historical_editions", [])
-    for c in texts:
-        p = ROOT / c["local_file"]
-        if not p.exists():
-            raise RuntimeError(f"Missing corpus file: {c['local_file']}")
-        actual = hashlib.sha256(p.read_bytes()).hexdigest()
-        expected = c.get("sha256", "")
-        if actual != expected:
-            raise RuntimeError(
-                f"Checksum mismatch for {c['local_file']}: expected {expected}, got {actual}"
-            )
-    print(f"Verified SHA-256 checksums for {len(texts)} current and historical corpus files.")
+    for entry in texts:
+        try:
+            read_verified_corpus(ROOT, entry)
+        except ValueError as error:
+            raise RuntimeError(str(error)) from error
+    print(f"Verified SHA-256 checksums for {len(texts)} current and historical corpus entries.")
     from corpus_sources import verify_official_corpus
     from civil_sources import verify_civil_corpus
 
@@ -365,6 +361,7 @@ def verify_axiom_output_allowlist(audit_out: str, expected_decls: set[str]) -> N
 
 def main() -> int:
     from tax_schedules import comprehensive_schedule_check
+    from norm_batch import CorpusIndex, compile_lines, render_lean
 
     verify_corpus_checksums()
     run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests"])
@@ -377,6 +374,12 @@ def main() -> int:
     run_cmd(lean_cmd("lake build cnlaw-audit " + " ".join(modules)))
     public_theorems, file_to_theorems, audited_decls = collect_native_theorems(modules, replays)
     verify_axiom_audit_and_fault_decls(public_theorems, file_to_theorems, audited_decls)
+    index = CorpusIndex()
+    with (ROOT / "scripts/tests/fixtures/norm_candidates.jsonl").open("rb") as candidates:
+        batch = compile_lines(candidates, index)
+    if [record["line"] for record in batch["accepted"]] != [1, 2]:
+        raise RuntimeError("Unexpected accepted records in the norm compiler fixture")
+    run_cmd(lean_cmd("lake env lean --stdin"), input_text=render_lean(batch))
     corpus = (ROOT / "corpus" / "income_tax_law.md").read_text(encoding="utf-8")
     run_cmd(lean_cmd("lake env lean --stdin"), input_text=comprehensive_schedule_check(corpus))
     print("Verified both income-tax schedules and the Lean comprehensive-income formula.")

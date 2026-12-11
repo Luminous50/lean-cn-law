@@ -1032,6 +1032,26 @@
   ],
   "historical_editions": [
     {
+      "id": "legislation_law_2015",
+      "local_file": "corpus/legislation_law_2015.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.ssf.gov.cn/portal/zcfg/zcfg/webinfo/2015/03/1632636003811927.htm",
+      "title_zh": "中华人民共和国立法法（2015年修正）",
+      "title_en": "Legislation Law of the People's Republic of China (2015 revision)",
+      "norm_level": "nationalLaw",
+      "enacted_date": "2000-03-15",
+      "amended_date": "2015-03-15",
+      "effective_date": "2015-03-15",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6",
+      "bytes": 42698,
+      "lines": 487,
+      "document_number": "中华人民共和国主席令第二十号（2015年修改决定）",
+      "historical_edition_of": "legislation_law"
+    },
+    {
       "id": "labor_contract_law_2007",
       "local_file": "corpus/labor_contract_law_2007.md",
       "lawrefbook_path": "",
