@@ -526,6 +526,18 @@ def main : IO Unit := do
     | throw (IO.userError "补缴中断年度算例应返回补贴金额")
   IO.println s!"    - 同为 {formatFen p.contributionFen} 档：正常按年缴费补贴 {formatFen annual}，补缴中断年度补贴 {formatFen arrears}。"
 
+  IO.println "离境定居后职工基本养老保险个人账户（社会保险法第14条、人社部令第13号第6条第1款）"
+  let describeAccount : CnLaw.Semantics.PensionAccountAbroad.Outcome → String
+    | .retain => "保留账户，不终止、不支付"
+    | .terminateAndPay fen => s!"终止关系并向本人一次性支付 {formatFen fen}"
+    | .needsReview => "待核"
+    | .outOfScope => "不适用本模型"
+  let assessAccount := CnLaw.Semantics.PensionAccountAbroad.assess
+  let applied := CnLaw.Semantics.PensionAccountAbroad.applicationOnlyExample
+  let confirmed := CnLaw.Semantics.PensionAccountAbroad.completedExample
+  IO.println s!"    - 账户储存额80,000元，只提交书面申请：{describeAccount (assessAccount applied)}。"
+  IO.println s!"    - 经书面告知并由本人书面确认：{describeAccount (assessAccount confirmed)}。"
+
   showDispatchRatio
   IO.println "《民法典》第301/305-306条按份共有处分门槛与优先购买权分层期限"
   IO.println s!"    - 100份中66份 vs 67份处分: {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 66, 100, 0, 0⟩} vs {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 67, 100, 0, 0⟩}"
