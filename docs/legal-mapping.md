@@ -1659,3 +1659,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 16 条、第 17 条第 1 款、第 2 款前句：被扶养人生活费计入残疾/死亡赔偿金、未成年人计算至十八周岁、成年被扶养人二十年同构分段与被扶养人范围要件 | `dependentSupportYears`, `dependentLifeSupportAmount` | `interp17_dependent_minor_years_to_eighteen`, `interp17_dependent_adult_qualified_years`, `interp17_dependent_adult_unqualified_none`, `interp17_dependent_amounts_concrete` |
 
 **建模边界：**收入、消费支出与职工月平均工资依第 22 条属政府统计数据，作为显式参数输入；第 12 条第 2 款酌情调整、第 17 条第 2 款后两句扶养份额与年赔偿总额上限、第 18 条住所地或经常居住地标准选择、年龄评估时点事实认定及第 19-21 条继续给付与定期金由外部处理。
+---
+
+## 《行政处罚法》追责时效分档、一事不再罚款与从旧兼从轻（`CnLaw/Semantics/AdministrativePenaltyLimitation.lean`）
+
+语料依据：`corpus/administrative_penalty_law`（第 29、36、37 条，2021 年修订）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 36 条第 1 款：二年/五年追责时效分档、五年档领域与后果双要件、"法律另有规定的除外"、期间末日双向断崖（第 730/731 与 1825/1826 日） | `limitationVerdict` | `art36_two_year_discovery_cliff_concrete`, `art36_five_year_tier_discovery_cliff_concrete`, `art36_two_year_in_time_iff`, `art36_out_of_scope_none` |
+| 第 36 条第 2 款：连续或继续违法自行为终了之日起算、起算位移断崖、进行中发现的时效内定性 | `limitationVerdictContinuous` | `art36_continuous_start_shift_cliff_concrete`, `art36_continuous_in_time_iff` |
+| 第 29 条：一事不再罚款、按罚款数额高者处罚、罚款次数守恒 | `SingleFine`, `highestFine` | `art29_higher_norm_single_fine_concrete`, `art29_single_fine_conservation` |
+| 第 37 条：从旧兼从轻、新规定较轻或不认为是违法时适用新规定、规定未变动时适用行为时规定 | `ApplicableRule`, `newRuleLenient`, `applicableRule` | `art37_from_old_plus_lighter_new_concrete`, `art37_apply_new_iff` |
+
+**建模边界：**期间按平年整日近似（二年 730 日、五年 1825 日）建模并在模块说明显式声明；次日起算口径与 `CivilTimeLimits.lean`、`DivorceCoolingOff.lean` 一致；"发现"、危害后果、规定是否已被修改或废止均为外部查明事实输入；两个以上法律规范的竞合、罚款以外处罚种类的轻重排序、立案与调查程序不在本模块建模范围。

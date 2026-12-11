@@ -748,6 +748,17 @@
 - **丧葬费六个月总额与未成年人十八周岁截断**：核验丧葬费为职工月平均工资的整六个月总额（含零工资）及被扶养人为未成年人时计算至十八周岁的年限截断（[`interp14_funeral_expenses_six_months_concrete`](../CnLaw/Semantics/PersonalInjuryDamages.lean)、[`interp17_dependent_minor_years_to_eighteen`](../CnLaw/Semantics/PersonalInjuryDamages.lean)）。
 - **被扶养人范围要件与残疾赔偿金分支完备性**：成年近亲属以无劳动能力且无其他生活来源为被扶养人要件，符合者与赔偿金年限同构分段，不符合者显式返回空值不静默计零；残疾赔偿金未定残时本项金额尚不发生（[`interp12_disability_compensation_both_branches`](../CnLaw/Semantics/PersonalInjuryDamages.lean)、[`interp17_dependent_adult_qualified_years`](../CnLaw/Semantics/PersonalInjuryDamages.lean)、[`interp17_dependent_adult_unqualified_none`](../CnLaw/Semantics/PersonalInjuryDamages.lean)、[`interp17_dependent_amounts_concrete`](../CnLaw/Semantics/PersonalInjuryDamages.lean)）。
 
+
+---
+
+### 《行政处罚法》增补核验：追责时效分档、一事不再罚款与从旧兼从轻（第 29、36、37 条）
+
+本专题在 `CnLaw/Semantics/AdministrativePenaltyLimitation.lean` 中对《行政处罚法》（2021 年修订）第 29、36、37 条进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；全库此前无行政处罚法语义模块，查重干净，与自动生成的 `CnLaw/Generated/AdministrativePenaltyLaw.lean` 结构骨架分工互补）。
+
+- **第 36 条追责时效分档与起算位移**：以发现日相对发生日的整日滞后核验二年与五年两档期间的双向断崖（第 730/731 日与第 1825/1826 日，期间末日仍在时效内），五年档以"涉及公民生命健康安全、金融安全"与"有危害后果"两项要件同时具备为前提，"法律另有规定"及同日发现情形显式返回不适用；连续或继续违法自行为终了之日起算的位移以发生日第 50 日、终了日第 100 日为锚——终了后第 730 日仍在时效内、已越过按发生日起算窗口的第 781 日亦在时效内、第 831 日超出——并全称证明时效内充要条件覆盖进行中发现（[`art36_two_year_discovery_cliff_concrete`](../CnLaw/Semantics/AdministrativePenaltyLimitation.lean)、[`art36_continuous_start_shift_cliff_concrete`](../CnLaw/Semantics/AdministrativePenaltyLimitation.lean)、[`art36_continuous_in_time_iff`](../CnLaw/Semantics/AdministrativePenaltyLimitation.lean)）。
+- **第 29 条一事不再罚款孰高规则**：同一违法行为违反两个法律规范均应罚款时，只作一次罚款且数额取两规范中较高者，全称证明罚款次数恒为一与数额孰高守恒（[`art29_higher_norm_single_fine_concrete`](../CnLaw/Semantics/AdministrativePenaltyLimitation.lean)、[`art29_single_fine_conservation`](../CnLaw/Semantics/AdministrativePenaltyLimitation.lean)）。
+- **第 37 条从旧兼从轻**：决定时规定已被修改或废止且新规定处罚较轻或不认为是违法的适用新规定，否则适用行为时规定；新规定不认为是违法以无罚款规定的可选输入承载并全称证明适用新规定的充要条件（[`art37_from_old_plus_lighter_new_concrete`](../CnLaw/Semantics/AdministrativePenaltyLimitation.lean)、[`art37_apply_new_iff`](../CnLaw/Semantics/AdministrativePenaltyLimitation.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

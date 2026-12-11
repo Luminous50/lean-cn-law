@@ -2652,3 +2652,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_adult_qualified_years
 #print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_adult_unqualified_none
 #print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_amounts_concrete
+
+-- 《行政处罚法》追责时效分档、一事不再罚款与从旧兼从轻（第 29、36、37 条）
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art36_two_year_discovery_cliff_concrete
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art36_five_year_tier_discovery_cliff_concrete
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art36_continuous_start_shift_cliff_concrete
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art29_higher_norm_single_fine_concrete
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art37_from_old_plus_lighter_new_concrete
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art36_two_year_in_time_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art36_continuous_in_time_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art36_out_of_scope_none
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art29_single_fine_conservation
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art37_apply_new_iff
