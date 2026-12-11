@@ -113,6 +113,8 @@
 <p>实际小区还要看面积、身份、具体规则和送达证据。人数与面积多数相反时，程序会把“随多数”留待核实。即使两者都赞成，如果一位业主持有三套并各投反对，使纸票张数的多数转为反对，也会留待核实。这里核对的是数量条件。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/174" target="_blank" rel="noopener">原议题与百户算例</a></p>
 <h3>离职竞业限制补偿</h3>
 <p>上海案例11个月的竞业补偿差额为120,010元。模型分别核验全国默认标准、深圳特区门槛及欠付后可请求解除的条件。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#离职竞业限制补偿" target="_blank" rel="noopener">条文、算例与适用前提</a></p>
+<h3>增值税正式新表的跨期留抵</h3>
+<p>假定销项 100 元，0B05 为 −15 元，则 0B06 为 −15 元，0B07 为 115 元，0B08 为零。下一期从零开始结转。普通正余额和这个负数例共用同一套公式；不表示个案最终应缴 115 元。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/VatCreditCarryforward.lean" target="_blank" rel="noopener">Lean</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/vat-credit-carryforward.md" target="_blank" rel="noopener">模型边界 / Model scope</a></p>
 <h3>非居民企业股权转让分期收款的成本回收</h3>
 <p>同一笔转让成本为 100，先收 40：尚余成本 60，应税所得为零。下一笔收 60 仍为零；若改为收 61，则只有超出的 1 计入。选择成本先回收且同一笔交易总实收不变时，Lean 证明累计基数不随拆期改变；外部核验交易身份后，入口拒绝编号不一致的回款。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/NonresidentEquityInstallments.lean" target="_blank" rel="noopener">Lean</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/nonresident-equity-installments.md" target="_blank" rel="noopener">模型边界 / Model scope</a></p></section>
 <section id="amendments"><h2>修法建议</h2><h3>无固定期限劳动合同续订的复核与旧方案</h3>
@@ -240,6 +242,8 @@
 <h3>道路交通安全法及实施条例的语料骨架</h3>
 <p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/road_traffic_safety_law.md" target="_blank" rel="noopener">《中华人民共和国道路交通安全法》</a>收录 2021 年 4 月 29 日第三次修正版本的第 1–124 条。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/road_traffic_safety_law_impl.md" target="_blank" rel="noopener">《中华人民共和国道路交通安全法实施条例》</a>收录 2017 年 10 月 7 日修订版本的第 1–115 条。语料清单锁定正式来源、版本及文件摘要，Lean 骨架核验条号连续性和可定位的条、款引用。两份文本保留原条文所列的 2004 年初次施行日期。<a href="https://flk.npc.gov.cn/detail?id=ff8081817ab231eb017abd617ef70519" target="_blank" rel="noopener">国家法律法规数据库（法律）</a> · <a href="https://flk.npc.gov.cn/detail?id=ff8080816f3cbb3c016f40f566c10e23" target="_blank" rel="noopener">国家法律法规数据库（条例）</a> · <a href="https://www.sdcourt.gov.cn/jningweisfy/385991/385992/7417885/index.html" target="_blank" rel="noopener">法律官方转载</a> · <a href="https://xzfg.moj.gov.cn/front/law/detail?LawID=75" target="_blank" rel="noopener">国家行政法规库</a></p>
 <p>实施条例第 52、69 条分别引用第 51、68 条的特定项。生成的引用边定位目标条，原文与项路径保留具体范围。道路交通事故损害赔偿司法解释第一部第 11 条两款可定位至道路交通安全法第 76 条，两部交通事故司法解释继续作为后续事故责任建模的补充法源。本次增量的验证范围为文本、编号、条款项结构与可解析引用。</p>
+<h3>增值税正式新表的跨期留抵</h3>
+<p>国家税务总局公告2026年第24号附件1主表、附件2主表填写说明（七）至（十二）：一般项目 0B03 取上一所属期 0B08；0B05、0B06 按表内有符号算式计算。只核验同一纳税人连续两个正式新表所属期，0B01、0B02、0B04 及起始 0B03 须为非负整数分。不判定抵扣资格或最终应纳税额。 <a href="https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html" target="_blank" rel="noopener">原始法源 / Official source</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/vat-credit-carryforward.md" target="_blank" rel="noopener">模型边界 / Model scope</a></p>
 <h3>非居民企业股权转让分期收款的成本回收</h3>
 <p>国家税务总局公告2017年第37号第三条、第七条第三款、第十七条。仅对已确认适用源泉扣缴且已选择先回收成本的同一笔直接股权转让，复算分期收款的应税所得基数。不判断扣缴义务或适用税率。 <a href="https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194755/content.html" target="_blank" rel="noopener">原始法源 / Official source</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/nonresident-equity-installments.md" target="_blank" rel="noopener">模型边界 / Model scope</a></p></section>
     </article>
