@@ -651,6 +651,10 @@ Across two nonoverlapping segments covering a 365-day year at a fixed band, roun
 
 Two people are injured in one collision. One sues. The other receives notice, has yet to sue and has expressed no waiver. Where the Guangdong High Court guidance applies, the court notifies other known victims and reserves compulsory motor insurance coverage for those who have expressed no waiver. If both sue concurrently, the national interpretation's loss-proportional rule applies. The model records filing, notice and waiver separately. Amounts to reserve and practices in other regions require their own evidence. [Issue #230](https://github.com/lean-cn-law/lean-cn-law/issues/230) · [Sources and model](legal-mapping.md#concurrent-filing-and-reservation-of-compulsory-motor-insurance)
 
+## Additional VAT credit: detail-to-main return
+
+With 8 fen of available credit and 6 fen of tax before credit, the model applies 6 fen and retains 2. A negative adjustment amount such as −12 fen is routed outside the verified slice, not turned into extra credit. [Lean](../../CnLaw/Semantics/VatAdditionalCredit.lean) · [模型边界 / Scope](../vat-additional-credit.md)
+
 ## Can a court exempt an offender from punishment after wages are paid during trial?
 
 A Shenzhen appellate court upheld a conviction for refusing to pay wages and granted an exemption under the Criminal Law's general provisions. The court considered voluntary surrender, repayment, the circumstances of the offence and letters from the workers requesting leniency. In a Shaoxing case with voluntary surrender and full payment before judgment, the court imposed a suspended sentence. The Lean model separates the special routes based on when payment and compensation were completed from the independent grounds for exemption under Articles 37 and 67. [Cases and discussion #237](https://github.com/lean-cn-law/lean-cn-law/issues/237) · [Sources and model](legal-mapping.md#special-leniency-and-general-exemption-in-unpaid-wage-cases)
@@ -692,3 +696,7 @@ With output tax of RMB 100 and row 0B05 of −RMB 15, row 0B06 is −RMB 15, row
 ## Cost recovery for nonresident equity-transfer installments
 
 For one transfer with basis 100, a first receipt of 40 leaves basis 60 and no taxable gain. A second receipt of 60 still creates none; a receipt of 61 creates taxable gain 1. Once the cost-first method has been elected and the same transfer’s total receipts are unchanged, Lean verifies that changing the installment partition does not change the cumulative gain. The entry rejects mismatched identifiers after external verification of transaction identity. [Lean](../../CnLaw/Semantics/NonresidentEquityInstallments.lean) · [模型边界 / Model scope](../nonresident-equity-installments.md)
+
+## Legacy acceptance and parties to proceedings
+
+In the hypothetical 75-day delay, the same 27 March declaration has opposite outcomes under the two anchor readings. If the gift was known before death but the notice-of-death date is missing, the case reading still uses death and the draft reading remains unresolved. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#legacy-acceptance-and-parties-to-proceedings)
