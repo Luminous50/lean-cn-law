@@ -1,11 +1,14 @@
 -- Generated from corpus/manifest.json and corpus/edition_events.json.
 import CnLaw.Kernel.Edition
+import CnLaw.Generated.LegislationLaw2015
 import CnLaw.Generated.LaborContractLaw2007
 
 namespace CnLaw.Generated.EditionHistory
 open CnLaw.Edition
 
 def versions : List Version := [
+  ⟨"annual_leave_measures", "annual_leave_measures", "bdc74b0217748d7210c6f760f387cc5649a0185a1f0b0b276373e3790e068805", 20080918, none⟩,
+  ⟨"annual_leave_regulation", "annual_leave_regulation", "4cc0cfd3e36c8208337d08351c728eea9c614f0747173bede0f714fb0c5474e0", 20080101, none⟩,
   ⟨"bankruptcy_interp2", "bankruptcy_interp2", "6926b99a0a09c27bf3aa5f3271c9602a1e9fcedff53d61ff7c9b02bd264a0b23", 20210101, none⟩,
   ⟨"bankruptcy_pending_cases", "bankruptcy_pending_cases", "182da7523f5f69d0093002308d2dfc002185d92d6abaef13770adbaeef5e9de7", 20070601, none⟩,
   ⟨"beneficial_ownership_measures", "beneficial_ownership_measures", "38cc3aafbfa4605f6e1b92bf10385f4864b54e90ae259eca4cb19eccfe6fb425", 20241101, none⟩,
@@ -40,6 +43,7 @@ def versions : List Version := [
   ⟨"facial_recognition_rules", "facial_recognition_rules", "09a1b4e7faf1ee8541eba152061c26905964fd9ce53aaa0414dc4c559dde650b", 20210801, none⟩,
   ⟨"income_tax_impl", "income_tax_impl", "a446e421817436caf81febc10edf2b320f9a74a7c30779f57624f47803003b43", 20190101, none⟩,
   ⟨"income_tax_law", "income_tax_law", "09f7537808cedd341e04822c4f26442ae5b85d37462619beff5fe3e61359beb3", 20190101, none⟩,
+  ⟨"insurance_law_2015_article_56", "insurance_law_2015_article_56", "91e1fc865010654e6286ae163f4b227cc7c94efc6fbf0719b174519ad5015aff", 20150424, none⟩,
   ⟨"ip_punitive_interp", "ip_punitive_interp", "f45a0077ac9528f3e6e2dbfb6d97158f8729f1c9a0c4b6981bc4b760d203e9b1", 20260501, none⟩,
   ⟨"labor_contract_law", "labor_contract_law", "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428", 20130701, none⟩,
   ⟨"labor_contract_law", "labor_contract_law_2007", "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0", 20080101, some (20130701, .superseded)⟩,
@@ -47,6 +51,7 @@ def versions : List Version := [
   ⟨"labor_dispute_interp1", "labor_dispute_interp1", "db612c418a0359ef1b28521be10a03a2569c999e89940246b1a89cd69b4d21d9", 20210101, none⟩,
   ⟨"labor_dispute_interp2", "labor_dispute_interp2", "4ccd4c85abdb96c41183004340b8fae6e4ccf683e21a5b96d09c7263df6b2540", 20250901, none⟩,
   ⟨"legislation_law", "legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", 20230315, none⟩,
+  ⟨"legislation_law", "legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", 20150315, some (20230315, .superseded)⟩,
   ⟨"mineral_resources_interp", "mineral_resources_interp", "04a399788b506e07d37b96a09001e407d2556050babe70f0f76820b450695de8", 20260201, none⟩,
   ⟨"online_consumer_interp1", "online_consumer_interp1", "c960c06803a7f82e87a8dabbaaae222f2d5e7ecbce2eb9ad7163c7008d22b036", 20220315, none⟩,
   ⟨"personal_injury_interp", "personal_injury_interp", "d376c3675ede926f496c6ff69a38c4f49c1b6b2dc912b5081b6ef992e0beb1da", 20220501, none⟩,
@@ -64,9 +69,13 @@ def events : List Event := [
   { id := "labor_contract_law_2012_amendment", kind := .amendment, decided := 20121228, effective := 20130701,
     source := "https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html", authority := none,
     oldEditions := ["labor_contract_law_2007"], newEditions := ["labor_contract_law"],
-    changes := [⟨[⟨"labor_contract_law_2007", "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0", ⟨57, 0⟩, []⟩], [⟨"labor_contract_law", "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428", ⟨57, 0⟩, []⟩]⟩, ⟨[⟨"labor_contract_law_2007", "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0", ⟨63, 0⟩, []⟩], [⟨"labor_contract_law", "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428", ⟨63, 0⟩, []⟩]⟩, ⟨[⟨"labor_contract_law_2007", "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0", ⟨66, 0⟩, []⟩], [⟨"labor_contract_law", "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428", ⟨66, 0⟩, []⟩]⟩, ⟨[⟨"labor_contract_law_2007", "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0", ⟨92, 0⟩, []⟩], [⟨"labor_contract_law", "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428", ⟨92, 0⟩, []⟩]⟩] }]
+    changes := [⟨[⟨"labor_contract_law_2007", "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0", ⟨57, 0⟩, []⟩], [⟨"labor_contract_law", "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428", ⟨57, 0⟩, []⟩]⟩, ⟨[⟨"labor_contract_law_2007", "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0", ⟨63, 0⟩, []⟩], [⟨"labor_contract_law", "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428", ⟨63, 0⟩, []⟩]⟩, ⟨[⟨"labor_contract_law_2007", "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0", ⟨66, 0⟩, []⟩], [⟨"labor_contract_law", "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428", ⟨66, 0⟩, []⟩]⟩, ⟨[⟨"labor_contract_law_2007", "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0", ⟨92, 0⟩, []⟩], [⟨"labor_contract_law", "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428", ⟨92, 0⟩, []⟩]⟩] },
+  { id := "legislation_law_2023_amendment", kind := .amendment, decided := 20230313, effective := 20230315,
+    source := "https://www.shanghai.gov.cn/2023lhdt/20230314/03e15c5216414b09a5e3b9bf2f7674a3.html", authority := none,
+    oldEditions := ["legislation_law_2015"], newEditions := ["legislation_law"],
+    changes := [⟨[⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨3, 0⟩, []⟩], [⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨3, 0⟩, []⟩, ⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨4, 0⟩, []⟩]⟩, ⟨[⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨61, 0⟩, []⟩], [⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨65, 0⟩, []⟩]⟩, ⟨[⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨61, 0⟩, [1]⟩], [⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨65, 0⟩, [1]⟩]⟩, ⟨[⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨61, 0⟩, [2]⟩], [⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨65, 0⟩, [2]⟩]⟩, ⟨[⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨61, 0⟩, [3]⟩], [⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨65, 0⟩, [3]⟩]⟩, ⟨[], [⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨65, 0⟩, [4]⟩]⟩, ⟨[⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨72, 0⟩, []⟩], [⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨80, 0⟩, []⟩, ⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨81, 0⟩, []⟩]⟩, ⟨[⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨72, 0⟩, [1]⟩], [⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨80, 0⟩, []⟩]⟩, ⟨[⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨72, 0⟩, [2]⟩], [⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨81, 0⟩, [1]⟩]⟩, ⟨[⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨72, 0⟩, [3]⟩], [⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨81, 0⟩, [2]⟩]⟩, ⟨[⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨72, 0⟩, [4]⟩], [⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨81, 0⟩, [3]⟩]⟩, ⟨[⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨72, 0⟩, [5]⟩], [⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨81, 0⟩, [4]⟩]⟩, ⟨[⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨72, 0⟩, [6]⟩], [⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨81, 0⟩, [5]⟩]⟩] }]
 
 def archivedStatutes : List Statute :=
-  [CnLaw.Generated.LaborContractLaw2007.statute]
+  [CnLaw.Generated.LegislationLaw2015.statute, CnLaw.Generated.LaborContractLaw2007.statute]
 
 end CnLaw.Generated.EditionHistory
