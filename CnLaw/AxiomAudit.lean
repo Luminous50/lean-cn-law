@@ -1706,6 +1706,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.VatGeneralMainline.convert_exact
 #print axioms CnLaw.Semantics.VatGeneralMainline.used_exact
 #print axioms CnLaw.Semantics.VatGeneralMainline.runWithAnnex_eq
+#print axioms CnLaw.Semantics.VatInputCredit.accepted_iff
+#print axioms CnLaw.Semantics.VatInputCredit.rejected_iff
+#print axioms CnLaw.Semantics.VatInputCredit.accepted_invoice_supported
+#print axioms CnLaw.Semantics.VatInputCredit.accepted_no_duplicate_ids
+#print axioms CnLaw.Semantics.VatInputCredit.accepted_matches_form
+#print axioms CnLaw.Semantics.VatInputCredit.runWithVerifiedInput_eq
+#print axioms CnLaw.Semantics.VatInputCredit.runWithVerifiedInput_rejects
 
 -- 城乡养老保险制度衔接暂行办法第5–7条
 #print axioms CnLaw.Generated.pension_system_transition_numbering_ok

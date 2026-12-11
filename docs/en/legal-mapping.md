@@ -540,6 +540,10 @@ Implementation: `CnLaw.Semantics.VatGeneralMainline`. [SAT Announcement 2026 No.
 
 Independently recomputes tax-exclusive RMB sales times a verified 6%, 9% or 13% ordinary rate in the positive general-method slice without schedule deductions. Does not classify activity, prescribe rounding or populate 0B01. [Lean](../../CnLaw/Semantics/VatDomesticOutput.lean) · [模型边界 / Scope](../vat-domestic-output.md)
 
+## VAT Law arts. 16 and 22: verified special invoices and main form 0B02
+
+[VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), arts. 16 and 22; [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), art. 11 and art. 12(1); [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (6) and Schedule II. For the current period, general-item 0B02 is the tax at 2A00 minus the tax at 2C01. This slice requires positive, fen-exact domestic non-agricultural special invoices for one taxpayer and one applicable period, externally verified for 2A01 routing, current-period deduction, general-item eligibility, no prior deduction and completeness. Other 2A tax amounts and 2C01 must be confirmed zero. Missing data is not zero. Credit notes, mixed-use allocation and separately calculated 0B04 transfers out are excluded. [Lean](../../CnLaw/Semantics/VatInputCredit.lean) · `accepted_matches_form`, `accepted_no_duplicate_ids`, `rejected_iff`
+
 ## Private lending: interest during the term and after default (Articles 24 and 28)
 
 | Provision | Rule | Lean model | Theorems |
