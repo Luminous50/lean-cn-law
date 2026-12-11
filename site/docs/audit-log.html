@@ -69,6 +69,7 @@
           <li><a href="#sec-18">第二阶段（v0.2）公司法第146条第1款减资表决审查记录</a></li>
           <li><a href="#sec-19">《民法典》第1121条第2款社区勘误</a></li>
           <li><a href="#sec-20">《企业破产法》两部配套司法解释联合核验</a></li>
+          <li><a href="#sec-21">业主表决的名册与未回票</a></li>
       </ul>
     </aside>
 
@@ -143,6 +144,9 @@
 <p><a href="https://github.com/YinkaiYu/lean-cn-law/issues/19" target="_blank" rel="noopener">反馈 #19</a> 指出，一期“先死亡”谓词忽略了另一方。<a href="https://github.com/YinkaiYu/lean-cn-law/pull/25" target="_blank" rel="noopener">PR #25</a> 保留原定理供重现误报，用新模型核对双方有无其他继承人的四种组合。双方均无时，该读法下的模型不作推定。三人事故算例验证“其他继承人”的两种范围会改变夫妻间的成对推定，遗产分配仍须补充事实。登记项 <code>a74b04053355</code> 保留编号，现行定性待复核，后续须核实未决分支的解释依据。<a href="../research/phase-1.html#findings">现行报告</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/results/faults.json" target="_blank" rel="noopener">发现登记</a></p>
 <h2 id="sec-20">《企业破产法》两部配套司法解释联合核验</h2>
 <p>根据<a href="https://github.com/YinkaiYu/lean-cn-law/issues/27" target="_blank" rel="noopener">社区复核 #27</a>与<a href="https://github.com/YinkaiYu/lean-cn-law/issues/21" target="_blank" rel="noopener">讨论 #21</a>，收录2020年修正的《破产法规定（二）》48条与主法施行时尚未审结案件规定16条并固定正文指纹。第24条第3款对返还非正常收入形成的债权已有明文，模型分流各类收入，复用主法第113条第3款的工资基准，区分工资部分和可作普通债权清偿的金额。过渡规定第15条限定于相关未决案件的董监高欠薪。规定（二）第10条明确两种转入程序的参照日，联合模型复用主法回溯窗口，验证日期选择、支持范围及未决分支。返还额低于平均工资基准、其他一般欠薪、参照日及其后行为不在相应证明范围内。<a href="../research/phase-1.html#mapping">条文与证明映射</a></p>
+<h2 id="sec-21">业主表决的名册与未回票</h2>
+<p>核对业主身份归并、面积证据顺位、东莞明示弃权与沉默、上海已采用的示范选项及第278条双重门槛。百户原始名册按三种口径得到60人参与35人同意、100人参与75人同意、100人参与35人同意。人数、面积与原始票张数的多数分歧时，随多数的结果留待核实。任意位置缺少身份、面积、票据或沉默票的送达证据，整份名册计票均返回待核。 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/174" target="_blank" rel="noopener">议题 #174</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#业主名册与未回票的计票边界" target="_blank" rel="noopener">第三阶段条文映射</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/OwnersBallots.lean" target="_blank" rel="noopener">Lean 证明</a></p>
+<p>独立复核核对了三份法源、纸票2比3与其余两个多数方向相反的算例，以及任意位置证据缺失的全称证明。复算全部31项归档指标，并逐字节对照两期中英报告后，结论为 <code>VERDICT: CONVERGED</code>。</p>
     </article>
   </main>
 

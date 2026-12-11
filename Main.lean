@@ -249,6 +249,14 @@ def main : IO Unit := do
   IO.println s!"    - 合法指定第二债优先: {repr designated}；顺位未确认: {repr unknown}；指定超额: {repr excess}（none 表示待判断）"
   IO.println ""
   IO.println "[12] 《民法典》第278条业主共同决定的数量门槛"
+  let records := CnLaw.Semantics.OwnersBallots.renewalParcels
+  for (label, rule) in [("东莞未回票不计参与", CnLaw.Semantics.OwnersBallots.LocalRule.dongguan),
+      ("上海已选随多数", .shanghai (some .followMajority)), ("上海已选视为弃权", .shanghai (some .abstain))] do
+    let some b := CnLaw.Semantics.OwnersBallots.tally true rule records
+      | throw (IO.userError "百户验收名册应可计票")
+    let some passed := numericalResult .propertyServiceProvider b
+      | throw (IO.userError "归集后的数字应满足输入约束")
+    IO.println s!"    - 续聘物业，{label}：{b.owners.participating}人参与、{b.owners.approving}人同意，等面积算例的数量门槛通过={passed}"
   let ownersVote := uniformBallot 120 80 45
   IO.println "    - 已依法计数的120名等面积业主，80名有效参与、45名同意:"
   IO.println s!"      * 使用维修资金: {repr (numericalResult .useMaintenanceFunds ownersVote)}；筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds ownersVote)}"

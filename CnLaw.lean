@@ -44,6 +44,7 @@ import CnLaw.Semantics.ContractDebtAllocation
 import CnLaw.Semantics.ContractPayment
 
 import CnLaw.Semantics.OwnersVoting
+import CnLaw.Semantics.OwnersBallots
 import CnLaw.Semantics.PrivateLending
 import CnLaw.Semantics.CriminalSentenceMerge
 import CnLaw.Semantics.MortgagePriority
