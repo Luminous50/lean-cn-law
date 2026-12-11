@@ -105,6 +105,7 @@ import CnLaw.Semantics.CompanyForfeitureLifecycle
 import CnLaw.Semantics.CompanyLaw
 import CnLaw.Semantics.CompanyReservesWaterfall
 import CnLaw.Semantics.CompanyTransactions
+import CnLaw.Semantics.ConstructionPricePriority
 import CnLaw.Semantics.ConsumerFraud
 import CnLaw.Semantics.ContractDebtAllocation
 import CnLaw.Semantics.ContractDeposit

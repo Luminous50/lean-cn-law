@@ -1230,3 +1230,17 @@ Corpus source: `corpus/civil_code_contracts.md` (Arts. 620–623). Positive rule
 | Art. 623: signed receipt presumption when no inspection period is agreed and rebuttal by contrary evidence | `receiptPresumesApparentInspection` | `art623_contrary_evidence_rebuts_presumption`, `art623_presumption_requires_no_agreed_period_and_listed_specs` |
 
 **Scope boundaries:** Two years is modeled as 730 days (common-year arithmetic approximation); reasonableness of periods, trade usage, seller knowledge, and rebuttal proof remain external determinations.
+---
+
+## Civil Code Construction Price Priority Period, Ranking & Waiver Limits (`CnLaw/Semantics/ConstructionPricePriority.lean`)
+
+Corpus sources: `corpus/civil_code_contracts.md` (Art. 807) and `corpus/construction_contract_interp1.md` (Arts. 35–37, 41–42). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 807 & Interp. I Arts. 35, 37: contracting contractor eligibility, suitability for discount/auction, and decoration projects | `evaluateConstructionPriority` | `art807_unsuitable_project_denied`, `interp35_non_contractor_denied`, `interp37_decoration_suitable_supported` |
+| Interp. I Art. 36: priority over mortgages and ordinary claims and exact three-tier proceeds conservation | `claimantRank`, `allocateConstructionProceeds` | `interp36_contractor_outranks_mortgage_and_ordinary`, `interp36_allocation_conservation_concrete`, `interp36_proceeds_conserved` |
+| Interp. I Art. 41: 18-month (540-day common-month approx.) statutory cap, reasonable-period cutoff, and `none` fallback | `effectivePriorityDeadline`, `evaluateConstructionPriority` | `interp41_18month_and_reasonable_cliff_concrete`, `interp41_effective_deadline_never_exceeds_540` |
+| Interp. I Art. 42: waiver/restriction invalid when harming construction workers vs. effective otherwise | `evaluateConstructionPriority` | `interp42_waiver_harming_workers_invalid`, `interp42_waiver_not_harming_workers_denies` |
+
+**Scope boundaries:** 18 months is modeled as 540 days (`18 × 30` common-month arithmetic approximation); quality qualification (Art. 38), exclusion of liquidated damages (Art. 40), consumer homebuyer super-priority, and worker-harm proof remain external determinations.
