@@ -735,14 +735,16 @@ def activeOn (g : AuthorityGrant) (d : Day) : Bool :=
 end AuthorityGrant
 
 /-- Single-hop check for a `DelegationLink`: matches `grant.grantId` and `matter`,
-has a valid interval contained inside `grant`'s interval and covering `d`, and both
-`delegator` and `delegatee` are active on `d` (with `delegatee` meeting `allowedGranteeTypes`). -/
+has a valid interval contained inside `grant`'s interval and covering `d`, `delegator` is
+active on BOTH `l.begins` (issuance) and `d` (exercise), and `delegatee` is active on `d`
+meeting `allowedGranteeTypes`. -/
 def DelegationLink.validStep (orgs : List OrgRecord) (grant : AuthorityGrant)
     (matter : String) (d : Day) (l : DelegationLink) : Bool :=
   (l.grantId == grant.grantId) &&
   (l.matter == matter) &&
   l.activeOn d &&
   intervalContainedIn l.begins l.ending grant.begins grant.endDay &&
+  (match resolveOrgAt orgs l.delegator l.begins with | .active _ => true | _ => false) &&
   (match resolveOrgAt orgs l.delegator d with | .active _ => true | _ => false) &&
   (match resolveOrgAt orgs l.delegatee d with
     | .active rec =>

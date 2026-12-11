@@ -25,23 +25,26 @@ import CnLaw.Generated.LegislationLaw
    - 分别记录国务院批复日（`2015-10-13`，国函〔2015〕183 号，市工作大会 `2015-11-04`）与新静安区
      第一届人大一次会议召开及新政权机关正式依法履职日（`2016-03-30`）。
 3. **官方实证档案二：2023 年国务院机构改革与 2024 年《国务院组织法》第 14 条**：
-   - 分别记录中国证监会 1998 年原直属事业单位阶段、`2023-03-10` 全国人大批准机构改革方案日、
-     `2023-04-21` 证监会与国家发改委联合公告〔2023〕45 号启动企业债审核职责划转 6 个月过渡期
-     （至 `2023-10-20`）、`2023-10-23` 证监会〔2023〕54 号及交易所公告企业债转常规受理审核日、
-     以及 `2023-10-29` 证监会“三定”规定施行日（`2023-11-10` 公布），衔接 2023 年《立法法》第 91 条与
-     2024 年《国务院组织法》第 14 条，并验证允许转委托场景下必须具备显式 `DelegationLink` 链条。
-4. **官方实证档案三：2021-04-29 自贸试验区暂时调整决定、《会计法》2017→2024 双版本沿革与财办会〔2025〕6 号衔接**：
+   - 严格区分一般证券监管部门规章职权（`2023-03-15`《立法法》第 91 条，仅含 `securities_supervision`）与
+     企业债发行审核职责（`2023-04-21` 证监会／国家发改委公告〔2023〕45 号 6 个月过渡期至 `2023-10-20`；
+     `2023-10-21..2023-10-22` 周末切换窗口；`2023-10-23` 证监会公告〔2023〕54 号起常规移交交易所办理；
+     `2023-10-29` “三定”规定施行、`2023-11-10` 公布），杜绝 `2023-04-21` 前借一般证券监管授权验真企业债审核；
+   - 衔接 2024 年《国务院组织法》第 14 条（`2024-03-11` 施行），并验证允许转委托场景下必须具备显式 `DelegationLink` 链条。
+4. **官方实证档案三：2021-04-29 自贸试验区暂时调整决定、《会计法》2017→2024 双版本沿革与财办会〔2021〕20 号／〔2025〕6 号衔接**：
+   - 实证地点全部按正式法源出处登记：中国（上海）自由贸易试验区（`国发〔2013〕38 号`，`2013-09-29` 挂牌）
+     及所在市辖区上海市浦东新区（`国函〔1992〕146 号`，`1992-10-11` 批复设立），与非自贸区所在区上海市新静安区对照；
    - 未入库《会计法》采用不含摘要的 `ProvisionAddr` 与独立 `ExternalEdition` / `ExternalAmendmentEvent`
      复现 2017 版第 36 条第 1 款至 2024 版（`2024-06-28` 通过，`2024-07-01` 施行）第 34 条第 1 款的
      双版本切换与双向沿革，绝不向 `TextPosition.sha256` 填入非语料快照占位符；
-   - 按财政部办公厅《关于做好中介机构从事代理记账业务审批有序衔接工作的通知》（财办会〔2025〕6 号，
-     `2025-02-19` 印发、`2025-02-20` 公布）细分试点届满（`2024-06-30`）、2024 新法全国统一“告知承诺”
-     施行（`2024-07-01`）与存量机构补证衔接（截至 `2025-05-31`）；
+   - 衔接 2021-04-29 全国人大常委会决定、`国发〔2021〕7 号`（`2021-07-01` 施行）、`财办会〔2021〕20 号`
+     （`2021-07-23` 印发、`2021-07-28` 公布）与 `财办会〔2025〕6 号`（`2025-02-19` 印发、`2025-02-20` 公布），
+     完整区分试点开始前（`< 2021-07-01`）、试点运行期（`2021-07-01..2024-06-30`）、试点届满后至通知印发前
+     （`2024-07-01..2025-02-18`）、集中过渡补证期（`2025-02-19..2025-05-31`）与逾期未决（`> 2025-05-31`）；
    - 多参照地域按同一 `ReferenceAreaCase` 逐一配对归属、适用依据与 `TerritoryRelation` 锚点，
      验证甲地有依据而乙地无依据时乙地绝不借用甲地凭据，且无关地域档案冲突不污染被查询条文。
-5. **受控假设算例（明确与官方实证分离）**：
-   - 在独立区块 `HypotheticalFixtures` 中检验期满无后续记录（`.postExpiryUndetermined`）、明确恢复、
-     延长、修法分支，以及变界保码／改隶换码与废码复用拦截。
+5. **受控假设复算夹具（与官方实证档案严格隔离并显式标注）**：
+   - 在独立区块 `HypotheticalFixtures` 与回归夹具中以合成标识符检验期满无后续记录（`.postExpiryUndetermined`）、
+     明确恢复、延长、修法分支，以及变界保码／改隶换码与废码复用拦截，所有匿名假设地点均显式标注为复算夹具。
 6. **与 `DatedReference.resolveProvisionWith` 的单日期同源授权桥接（`resolveProvisionWithOrgCerts`）**：
    - 通过单一查询日期入口 `d` 与从已核实清单唯一解析的 `grantId`，完整绑定原子四元组
      `(matter, kind, ancestorScope, targetScope)`、地域锚定与授权链条，并证明同授权跨事项冒用、
@@ -458,14 +461,14 @@ theorem recommended_standard_not_authority_source :
     isAuthorityCreatingSourceKind "npc_sc_decision" = true := by
   decide
 
--- 官方实证地域标识
+-- 官方实证地域标识（全部对应正式法定建制与批准文号，不含匿名占位地名）
 def cnNationalTerritoryId : TerritoryId := ⟨"cn-national"⟩
 def shanghaiTerritoryId : TerritoryId := ⟨"cn-shanghai"⟩
 def shZhabeiOldId : TerritoryId := ⟨"cn-sh-zhabei-old"⟩
 def shJinganOldId : TerritoryId := ⟨"cn-sh-jingan-old"⟩
 def shJinganNewId : TerritoryId := ⟨"cn-sh-jingan-new"⟩
-def pilotFtzTerritoryId : TerritoryId := ⟨"cn-pilot-ftz"⟩
-def pilotFtzHostCountyId : TerritoryId := ⟨"cn-pilot-ftz-host-county"⟩
+def shPudongId : TerritoryId := ⟨"cn-sh-pudong"⟩
+def shanghaiFtzId : TerritoryId := ⟨"cn-sh-ftz"⟩
 
 def shZhabeiOldBoundary : BoundaryId := ⟨"bnd-sh-zhabei-pre-20151013"⟩
 def shJinganOldBoundary : BoundaryId := ⟨"bnd-sh-jingan-pre-20151013"⟩
@@ -473,11 +476,13 @@ def shJinganNewBoundary : BoundaryId := ⟨"bnd-sh-jingan-post-20151013"⟩
 
 def gbt2260Code (c : String) : TerritoryCode := ⟨"GB/T 2260", c⟩
 
-/-- **官方实证地域档案**（半开区间 `[begins, ending)`，不包含任何虚构测试区划）：
+/-- **官方实证地域档案**（半开区间 `[begins, ending)`，仅登记已有正式法源的地点并注明出处，
+不包含任何匿名假设或复算夹具地名）：
 - 国务院 `2015-10-13` 批复《关于同意上海市调整部分行政区划的批复》（国函〔2015〕183 号，
   `2015-11-04` 上海市召开“撤二建一”工作大会）撤销原闸北区、原静安区（1960 年 1 月恢复建制），
   批准设立新的静安区；新政权机关正式成立日（`2016-03-30`）另见 `empiricalOrgs`；
-- 自贸试验区及其所在县、不设区的市、市辖区节点。 -/
+- 上海市浦东新区（国务院 `1992-10-11` 批复，国函〔1992〕146 号；`1993-01-01` 管委会正式挂牌）与
+  中国（上海）自由贸易试验区（国务院 `2013-09-18` 印发总体方案，国发〔2013〕38 号；`2013-09-29` 正式挂牌）。 -/
 def empiricalTerritories : List TerritoryRecord :=
   [ { territory := cnNationalTerritoryId, name := "中华人民共和国", kind := "national"
       parent := none, boundary := ⟨"bnd-cn-national"⟩
@@ -488,7 +493,7 @@ def empiricalTerritories : List TerritoryRecord :=
   , { territory := shZhabeiOldId, name := "闸北区", kind := "district"
       parent := some shanghaiTerritoryId, boundary := shZhabeiOldBoundary
       begins := 19560101, ending := some (20151013, .merged)
-      successor := some shJinganNewId, basisRef := "国函〔2015〕183号（2015-10-13国务院批复撤销）" }
+      successor := some shJinganNewId, basisRef := "1956年闸北、北站两区合并；国函〔2015〕183号（2015-10-13国务院批复撤销）" }
   , { territory := shJinganOldId, name := "静安区（原）", kind := "district"
       parent := some shanghaiTerritoryId, boundary := shJinganOldBoundary
       begins := 19600101, ending := some (20151013, .merged)
@@ -497,23 +502,26 @@ def empiricalTerritories : List TerritoryRecord :=
       parent := some shanghaiTerritoryId, boundary := shJinganNewBoundary
       begins := 20151013, ending := none
       basisRef := "国函〔2015〕183号（2015-10-13批复设立区划；2015-11-04工作大会；2016-03-30一届人大一次会议正式履职）" }
-  , { territory := pilotFtzTerritoryId, name := "中国自由贸易试验区（试点范围）", kind := "functional_zone"
-      parent := some cnNationalTerritoryId, boundary := ⟨"bnd-pilot-ftz-2021"⟩
-      begins := 20130929, ending := none, basisRef := "国务院批准设立各自由贸易试验区总体方案" }
-  , { territory := pilotFtzHostCountyId, name := "自贸试验区所在县（不设区的市、市辖区）", kind := "county_or_district"
-      parent := some cnNationalTerritoryId, boundary := ⟨"bnd-pilot-ftz-host-county"⟩
-      begins := 20130929, ending := none, basisRef := "2021-04-29全国人大常委会授权决定参照执行范围" }
+  , { territory := shPudongId, name := "浦东新区", kind := "district"
+      parent := some shanghaiTerritoryId, boundary := ⟨"bnd-sh-pudong"⟩
+      begins := 19921011, ending := none
+      basisRef := "国函〔1992〕146号（1992-10-11国务院批复设立浦东新区，1993-01-01管委会挂牌）" }
+  , { territory := shanghaiFtzId, name := "中国（上海）自由贸易试验区", kind := "functional_zone"
+      parent := some shanghaiTerritoryId, boundary := ⟨"bnd-sh-ftz-20130929"⟩
+      begins := 20130929, ending := none
+      basisRef := "国发〔2013〕38号（2013-09-18国务院印发总体方案，2013-09-29正式挂牌）" }
   ]
 
-/-- **官方实证地域关系档案**：明确记录自贸试验区所在县（`pilotFtzHostCountyId`）与自贸试验区
-（`pilotFtzTerritoryId`）之间的法定参照执行关系（`referenceExecutionFor`）；
+/-- **官方实证地域关系档案**：明确记录上海市浦东新区（`shPudongId`）与中国（上海）自由贸易试验区
+（`shanghaiFtzId`）之间的区位与法定参照执行关系（`referenceExecutionFor`）；
 非自贸试验区所在区（如上海市新静安区 `shJinganNewId`）无此关系，即使存续也不得主张参照执行。 -/
 def empiricalTerritoryRelations : List TerritoryRelation :=
-  [ { subject := pilotFtzTerritoryId, relation := .locatedIn, object := pilotFtzHostCountyId
-      begins := 20130929, ending := none, basisRef := "自贸试验区片区区位关系" }
-  , { subject := pilotFtzHostCountyId, relation := .referenceExecutionFor, object := pilotFtzTerritoryId
+  [ { subject := shanghaiFtzId, relation := .locatedIn, object := shPudongId
+      begins := 20130929, ending := none
+      basisRef := "国发〔2013〕38号：中国（上海）自由贸易试验区核心片区位于上海市浦东新区" }
+  , { subject := shPudongId, relation := .referenceExecutionFor, object := shanghaiFtzId
       begins := 20210701, ending := some 20240701
-      basisRef := "2021-04-29全国人大常委会决定：自由贸易试验区所在县、不设区的市、市辖区的其他区域参照执行" }
+      basisRef := "2021-04-29全国人大常委会决定：自由贸易试验区所在县、不设区的市、市辖区的其他区域参照执行（上海市浦东新区其他区域）" }
   ]
 
 /-- **官方实证行政区划代码档案**（`GB 2260` 始于 1980 年 `GB 2260-80`）。 -/
@@ -532,15 +540,17 @@ def empiricalTerritoryCodes : List TerritoryCodeRecord :=
 /-! ## 4. 官方实证组织档案（分阶段记录方案批准、职责划转过渡、三定生效与新政权成立日） -/
 
 /-- **官方实证组织沿革档案**：
-- **中国证监会（`csrcOrgId`）** 严格区分五个官方阶段：
+- **中国证监会（`csrcOrgId`）** 按官方文件连续切分六个无重叠、无断档时间片：
   1. `1998-04-01`–`2023-03-10`：1998 年国务院机构改革确定的正部级国务院直属事业单位；
   2. `2023-03-10`–`2023-04-21`：十四届全国人大一次会议批准《国务院机构改革方案》确定调整为国务院直属机构
-     （尚未启动企业债审核职责交接）；
-  3. `2023-04-21`–`2023-10-23`：2023 年 4 月 21 日证监会与国家发改委联合公告〔2023〕45 号启动企业债发行审核职责
-     划转 6 个月过渡期（过渡期至 `2023-10-20`）；
-  4. `2023-10-23`–`2023-10-29`：2023 年 10 月 20 日证监会〔2023〕54 号公告及沪深北交易所公告明确自
+     （企业债发行审核职责尚未启动交接）；
+  3. `2023-04-21`–`2023-10-21`：2023 年 4 月 21 日证监会与国家发改委联合公告〔2023〕45 号启动企业债发行审核职责
+     划转 6 个月过渡期（至 `2023-10-20` 17 时结束，半开区间 `[20230421, 20231021)`）；
+  4. `2023-10-21`–`2023-10-23`：过渡期停止受理（`2023-10-20` 17 时）至沪深北交易所正式转常规受理
+     （`2023-10-23` 9 时）之间的周末切换窗口（无过渡受理亦未开启常规受理）；
+  5. `2023-10-23`–`2023-10-29`：2023 年 10 月 20 日证监会〔2023〕54 号公告及沪深北交易所公告明确自
      `2023-10-23` 起企业债正式转常规受理审核（早于“三定”规定施行日）；
-  5. `2023-10-29` 起：《中国证券监督管理委员会职能配置、内设机构和人员编制规定》（“三定”规定）正式施行
+  6. `2023-10-29` 起：《中国证券监督管理委员会职能配置、内设机构和人员编制规定》（“三定”规定）正式施行
      （`2023-11-10` 公布），投资者保护职责正式移出证监会三定职能、归国家金融监管总局，企业债审核正式落入三定职能。
 - **上海市原闸北区政府与新静安区政府**：
   严格区分 `2015-10-13` 国务院区划调整批复（`2015-11-04` 上海市工作大会启动筹建过渡）与
@@ -566,7 +576,7 @@ def empiricalOrgs : List OrgRecord :=
       superior := some stateCouncilOrgId, territory := cnNationalTerritoryId
       functions := ["national_audit"]
       begins := 19830915, ending := none, basisRef := "宪法第91条、国务院组织法、审计法" }
-  -- 中国证监会五阶段官方沿革
+  -- 中国证监会六阶段连续官方沿革（严格分离 04-21 过渡、10-20 截止、10-23 转常规与 10-29 三定）
   , { org := csrcOrgId, name := "中国证券监督管理委员会", orgType := orgTypeDirectPublicInstitution
       superior := some stateCouncilOrgId, territory := cnNationalTerritoryId
       functions := ["securities_supervision", "investor_protection"]
@@ -577,13 +587,19 @@ def empiricalOrgs : List OrgRecord :=
       functions := ["securities_supervision", "investor_protection"]
       begins := 20230310, ending := some (20230421, .functionsTransferred)
       successor := some csrcOrgId
-      basisRef := "2023-03-10十四届全国人大一次会议批准《国务院机构改革方案》（调整为国务院直属机构，职责交接筹备期）" }
+      basisRef := "2023-03-10十四届全国人大一次会议批准《国务院机构改革方案》（调整为国务院直属机构，企业债职责尚未启动交接）" }
   , { org := csrcOrgId, name := "中国证券监督管理委员会", orgType := orgTypeDirectAdminAgency
       superior := some stateCouncilOrgId, territory := cnNationalTerritoryId
       functions := ["securities_supervision", "investor_protection", "corporate_bond_issuance_review_transition"]
-      begins := 20230421, ending := some (20231023, .functionsTransferred)
+      begins := 20230421, ending := some (20231021, .functionsTransferred)
       successor := some csrcOrgId
-      basisRef := "2023-04-21证监会、国家发改委联合公告〔2023〕45号（企业债发行审核职责划转6个月过渡期，截至2023-10-20）" }
+      basisRef := "2023-04-21证监会、国家发改委联合公告〔2023〕45号（企业债发行审核职责划转6个月过渡期，至2023-10-20结束）" }
+  , { org := csrcOrgId, name := "中国证券监督管理委员会", orgType := orgTypeDirectAdminAgency
+      superior := some stateCouncilOrgId, territory := cnNationalTerritoryId
+      functions := ["securities_supervision", "investor_protection"]
+      begins := 20231021, ending := some (20231023, .functionsTransferred)
+      successor := some csrcOrgId
+      basisRef := "2023-10-20过渡期17时停止受理至2023-10-23 9时交易所转常规受理前的周末切换期（证监会〔2023〕54号公告）" }
   , { org := csrcOrgId, name := "中国证券监督管理委员会", orgType := orgTypeDirectAdminAgency
       superior := some stateCouncilOrgId, territory := cnNationalTerritoryId
       functions := ["securities_supervision", "investor_protection", "corporate_bond_issuance_review_regular"]
@@ -677,7 +693,7 @@ theorem shanghai_2015_2016_merger_empirical_regression :
 /-! ## 5. 2023 年国务院机构改革与 2024 年《国务院组织法》第 14 条实证回归及授权链条验证 -/
 
 /-- 2024 年《国务院组织法》第 14 条第 2 款项下，以“具有行政管理职能的直属机构”路径
-授予中国证监会的部门规章制定权限（自 `2024-03-11` 施行）。 -/
+授予中国证监会的部门规章制定权限（自 `2024-03-11` 施行，晚于 `2023-10-23` 转常规与 `2023-10-29` “三定”）。 -/
 def csrcDepartmentalRuleGrant2024 : AuthorityGrant :=
   { grantId := "sc-organic-2024-art14-csrc-rule"
     source := .inherent
@@ -695,14 +711,16 @@ def csrcDepartmentalRuleGrant2024 : AuthorityGrant :=
         provision := none
         citation := "2024年《国务院组织法》第14条第2款（与2023年《立法法》第91条第1款衔接）" } }
 
-/-- 2023 年《立法法》第 91 条第 1 款（直接锚定仓库已入库语料 `legislation_law` 第 91 条第 1 款）。 -/
+/-- 2023 年《立法法》第 91 条第 1 款一般证券监管部门规章权限（自 `2023-03-15` 施行）：
+**仅涵盖 `securities_supervision`，严格不包含企业债发行审核权限**，
+确保 `2023-04-21` 前无法借一般证券监管授权给企业债发行审核验真。 -/
 def csrcLegislationArt91Grant2023 : AuthorityGrant :=
-  { grantId := "legislation-2023-art91-csrc-rule"
+  { grantId := "legislation-2023-art91-csrc-securities-rule"
     source := .inherent
     grantor := none
     grantee := csrcOrgId
     allowedGranteeTypes := departmentalRulemakingTypes2024
-    matters := ["securities_supervision", "corporate_bond_issuance_review"]
+    matters := ["securities_supervision"]
     territory := .dynamicDivision cnNationalTerritoryId
     begins := 20230315
     ending := none
@@ -711,10 +729,56 @@ def csrcLegislationArt91Grant2023 : AuthorityGrant :=
       { sourceKind := "legislation_law"
         title := "中华人民共和国立法法（2023年修正）"
         provision := some ⟨"legislation_law", ⟨91, 0⟩, [1]⟩
-        citation := "2023年《立法法》第91条第1款" } }
+        citation := "2023年《立法法》第91条第1款（仅限一般证券监管，不涵盖企业债划转前审核权限）" } }
 
-/- 独立受控假设命名空间：集中存放全部合成/对照测试组织，确保 `empiricalOrgs` 与
-`empiricalTerritories` 不混入任何虚构机构或虚构区划。 -/
+/-- 证监会、国家发改委联合公告〔2023〕45 号（`2023-04-21` 公布并施行，过渡期 6 个月至 `2023-10-20` 结束）：
+企业债发行审核职责划转**过渡期**注册审核权限（半开区间 `[20230421, 20231021)`）。 -/
+def csrcCorporateBondTransitionGrant2023 : AuthorityGrant :=
+  { grantId := "csrc-ndrc-2023-no45-corporate-bond-transition"
+    source := .statutorySubstantive
+    grantor := none
+    grantee := csrcOrgId
+    allowedGranteeTypes := [orgTypeDirectAdminAgency]
+    matters := ["corporate_bond_issuance_review_transition"]
+    territory := .dynamicDivision cnNationalTerritoryId
+    begins := 20230421
+    ending := some (20231021, .expired)
+    redelegationAllowed := false
+    basis :=
+      { sourceKind := "institutional_reform_announcement"
+        title := "中国证监会 国家发展改革委关于企业债券发行审核职责划转过渡期工作安排的公告"
+        provision := none
+        citation := "证监会、国家发改委公告〔2023〕45号（2023-04-21公布施行，过渡期至2023-10-20结束）" } }
+
+/-- 证监会公告〔2023〕54 号及沪深北交易所公告（`2023-10-20` 公布，自 `2023-10-23` 9 时起转常规办理）：
+企业债发行审核**常规办理**权限（`2023-10-29` 起由证监会“三定”规定进一步固化）。 -/
+def csrcCorporateBondRegularGrant2023 : AuthorityGrant :=
+  { grantId := "csrc-2023-no54-corporate-bond-regular"
+    source := .statutorySubstantive
+    grantor := none
+    grantee := csrcOrgId
+    allowedGranteeTypes := [orgTypeDirectAdminAgency]
+    matters := ["corporate_bond_issuance_review"]
+    territory := .dynamicDivision cnNationalTerritoryId
+    begins := 20231023
+    ending := none
+    redelegationAllowed := false
+    basis :=
+      { sourceKind := "institutional_reform_announcement"
+        title := "中国证监会关于企业债券过渡期后转常规有关工作安排的公告"
+        provision := none
+        citation := "证监会公告〔2023〕54号（2023-10-20公布，自2023-10-23起转常规办理；2023-10-29三定规定施行）" } }
+
+/-- 证监会 2023–2024 全部实证授权集合（一般证券监管与企业债过渡／常规权限严格分列）。 -/
+def csrcEmpiricalGrants : List AuthorityGrant :=
+  [ csrcLegislationArt91Grant2023
+  , csrcCorporateBondTransitionGrant2023
+  , csrcCorporateBondRegularGrant2023
+  , csrcDepartmentalRuleGrant2024
+  ]
+
+/- 独立受控假设复算夹具命名空间：集中存放全部合成/对照测试组织，明确标注为复算夹具（非实证机构），
+确保 `empiricalOrgs` 与 `empiricalTerritories` 不混入任何虚构机构或匿名假设地点。 -/
 namespace HypotheticalFixtures
 
 def samplePublicInstOrgId : OrgId := ⟨"hyp-direct-public-institution"⟩
@@ -722,44 +786,47 @@ def sampleThirdAgencyOrgId : OrgId := ⟨"hyp-third-agency"⟩
 def sampleEligibleDelegateOrgId : OrgId := ⟨"hyp-eligible-delegate-agency"⟩
 
 def controlOrgs : List OrgRecord :=
-  [ { org := samplePublicInstOrgId, name := "假设国务院直属事业单位（无规章制定授权）"
+  [ { org := samplePublicInstOrgId, name := "复算夹具：假设国务院直属事业单位（无规章制定授权）"
       orgType := orgTypeDirectPublicInstitution
       superior := some stateCouncilOrgId, territory := cnNationalTerritoryId
       functions := ["research_service"]
-      begins := 20000101, ending := none, basisRef := "受控假设对照：无特别法定授权的直属事业单位" }
-  , { org := sampleThirdAgencyOrgId, name := "假设第三方机构", orgType := orgTypeOther
+      begins := 20000101, ending := none, basisRef := "复算夹具（匿名假设对照）：无特别法定授权的直属事业单位" }
+  , { org := sampleThirdAgencyOrgId, name := "复算夹具：假设第三方机构", orgType := orgTypeOther
       superior := some stateCouncilOrgId, territory := cnNationalTerritoryId
       functions := ["general_coordination"]
-      begins := 20000101, ending := none, basisRef := "受控假设对照：无直属机构规章资格的第三方主体" }
-  , { org := sampleEligibleDelegateOrgId, name := "假设具同等机构类型但未获转授权链条的直属机构"
+      begins := 20000101, ending := none, basisRef := "复算夹具（匿名假设对照）：无直属机构规章资格的第三方主体" }
+  , { org := sampleEligibleDelegateOrgId, name := "复算夹具：假设具同等机构类型但未获转授权链条的直属机构"
       orgType := orgTypeDirectAdminAgency
       superior := some stateCouncilOrgId, territory := cnNationalTerritoryId
       functions := ["general_supervision"]
-      begins := 20200101, ending := none, basisRef := "受控假设对照：检验转授权必须具备显式授权链条" }
+      begins := 20200101, ending := none, basisRef := "复算夹具（匿名假设对照）：检验转授权必须具备显式授权链条" }
   ]
 
 end HypotheticalFixtures
 
-/-- 对照反例：普通国务院直属事业单位虽隶属国务院，仍不得适用“具有行政管理职能的直属机构”路径。 -/
+/-- 复算夹具反例：普通国务院直属事业单位虽隶属国务院，仍不得适用“具有行政管理职能的直属机构”路径。 -/
 def samplePublicInstDirectAgencyClaim : AuthorityGrant :=
   { csrcDepartmentalRuleGrant2024 with
     grantId := "invalid-public-inst-direct-agency-claim"
     grantee := HypotheticalFixtures.samplePublicInstOrgId
     matters := ["research_service"] }
 
-/-- 2023 年机构改革（五阶段精准日期）、2024 年《国务院组织法》第 14 条与显式授权链条回归定理：
-1. 证监会五阶段沿革：`2022-06-01`（原直属事业单位）→ `2023-03-20`（方案批准后、企业债交接前）→
-   `2023-06-01`（〔2023〕45 号六个月过渡期）→ `2023-10-25`（〔2023〕54 号起常规移交交易所，三定施行前）→
-   `2023-11-15`（`2023-10-29`“三定”施行后）；
-   国家金融监督管理总局在 `2023-04-01`（正式挂牌 `2023-05-18` 之前）为 `.notYetEstablished`，`2023-06-01` 为 `.active`；
-2. 2024《国务院组织法》第 14 条与 2023《立法法》第 91 条权限核验、施行前一日拒绝、越权拒绝、
-   单一组织隶属关系不替代法定权限；
-3. **显式转授权链条验证**：即使 `redelegationAllowed = true` 且目标机构 `HypotheticalFixtures.sampleEligibleDelegateOrgId`
-   具有完全合格的 `orgTypeDirectAdminAgency`，在缺少有效 `DelegationLink` 时仍返回
-   `.denied .missingDelegationChain`；仅在存在有效、同 `grantId`、同事项且存续的 `DelegationLink` 时放行；
-4. 未查明事实与需有权机关裁决的情形保持明确 `.undetermined`。 -/
+/-- 2023 年机构改革（六阶段精准日期 + 一般证券监管与企业债审核分权）、2024 年《国务院组织法》第 14 条与显式授权链条回归定理：
+1. 证监会六阶段连续沿革：`2022-06-01`（原直属事业单位）→ `2023-03-16` / `2023-04-20`（方案批准后、〔2023〕45 号前）→
+   `2023-04-21`..`2023-10-20`（〔2023〕45 号六个月过渡期）→ `2023-10-21`..`2023-10-22`（周末切换期）→
+   `2023-10-23`..`2023-10-28`（〔2023〕54 号起常规移交交易所，三定施行前）→ `2023-10-29` 起（“三定”施行后）；
+2. **一般证券监管与企业债审核严格分权**：在 `2023-03-16` 与 `2023-04-20`（45 号公告前），
+   `csrcLegislationArt91Grant2023` 仅放行 `securities_supervision`，拒绝 `corporate_bond_issuance_review`；
+   `csrcEmpiricalGrants` 中**无任何一条授权**可于 `2023-03-16` 或 `2023-04-20` 验真企业债过渡或常规审核；
+   `2023-04-21`..`2023-10-20` 仅过渡期授权放行 `corporate_bond_issuance_review_transition` 而常规授权仍拒绝；
+   `2023-10-21` 过渡期届满、常规未启均拒绝；`2023-10-23` 起常规授权放行 `corporate_bond_issuance_review`；
+3. 2024《国务院组织法》第 14 条授权、施行前一日拒绝、越权拒绝、单一组织隶属关系不替代法定权限；
+4. **显式转授权链条验证**与未查明事实／有权机关裁决未决状态。 -/
 theorem csrc_2023_reform_and_2024_organic_law_regression :
     let testOrgs := empiricalOrgs ++ HypotheticalFixtures.controlOrgs
+    let isAuthorized : AuthorityDecision → Bool
+      | .authorized _ _ => true
+      | _ => false
     let delegableGrant : AuthorityGrant :=
       { grantId := "sample-delegable-entrustment"
         source := .entrustment
@@ -773,7 +840,7 @@ theorem csrc_2023_reform_and_2024_organic_law_regression :
         redelegationAllowed := true
         basis :=
           { sourceKind := "administrative_entrustment"
-            title := "受控假设对照：明确允许转委托的行政委托"
+            title := "复算夹具：明确允许转委托的行政委托"
             citation := "用于检验转授权必须具备显式 DelegationLink 链条" } }
     let validLink : DelegationLink :=
       { grantId := "sample-delegable-entrustment"
@@ -782,28 +849,71 @@ theorem csrc_2023_reform_and_2024_organic_law_regression :
         matter := "market_inspection"
         begins := 20240201
         ending := some 20250201
-        basisRef := "受控假设对照：显式转委托链条" }
-    -- 1. 证监会五阶段（区分 10-23 转常规与 10-29 三定生效）与国家金融监管总局挂牌时点严格区分
+        basisRef := "复算夹具：显式转委托链条" }
+    -- 1. 证监会六阶段连续沿革（区分 04-21 过渡、10-21 切换、10-23 转常规与 10-29 三定）与国家金融监管总局挂牌
     (match resolveOrgAt empiricalOrgs csrcOrgId 20220601,
-           resolveOrgAt empiricalOrgs csrcOrgId 20230320,
+           resolveOrgAt empiricalOrgs csrcOrgId 20230316,
            resolveOrgAt empiricalOrgs csrcOrgId 20230601,
+           resolveOrgAt empiricalOrgs csrcOrgId 20231021,
            resolveOrgAt empiricalOrgs csrcOrgId 20231025,
            resolveOrgAt empiricalOrgs csrcOrgId 20231115 with
-      | .active r1, .active r2, .active r3, .active r4, .active r5 =>
+      | .active r1, .active r2, .active r3, .active r4, .active r5, .active r6 =>
         r1.orgType == orgTypeDirectPublicInstitution &&
         r2.orgType == orgTypeDirectAdminAgency && !r2.functions.contains "corporate_bond_issuance_review_transition" &&
         r3.functions.contains "corporate_bond_issuance_review_transition" &&
         r3.functions.contains "investor_protection" &&
-        r4.functions.contains "corporate_bond_issuance_review_regular" &&
-        r4.functions.contains "investor_protection" &&
-        r5.functions.contains "corporate_bond_issuance_review" &&
-        !r5.functions.contains "investor_protection"
-      | _, _, _, _, _ => false) = true ∧
+        !r4.functions.contains "corporate_bond_issuance_review_transition" &&
+        !r4.functions.contains "corporate_bond_issuance_review_regular" &&
+        r5.functions.contains "corporate_bond_issuance_review_regular" &&
+        r5.functions.contains "investor_protection" &&
+        r6.functions.contains "corporate_bond_issuance_review" &&
+        !r6.functions.contains "investor_protection"
+      | _, _, _, _, _, _ => false) = true ∧
     resolveOrgAt empiricalOrgs nfraOrgId 20230401 = .notYetEstablished ∧
     (match resolveOrgAt empiricalOrgs nfraOrgId 20230601 with
       | .active r => r.orgType == orgTypeDirectAdminAgency
       | _ => false) = true ∧
-    -- 2. 2024《国务院组织法》第 14 条与 2023《立法法》第 91 条授权、施行前边界与越权拦截
+    -- 2. 一般证券监管与企业债发行审核严格分权（2023-03-16 与 2023-04-20 均不可借一般授权验真企业债）
+    isAuthorized (evaluateAuthorityWithTerritories empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      csrcLegislationArt91Grant2023
+      ⟨csrcOrgId, "securities_supervision", 20230316, .established, .established, .negated, false⟩) = true ∧
+    evaluateAuthorityWithTerritories empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      csrcLegislationArt91Grant2023
+      ⟨csrcOrgId, "corporate_bond_issuance_review", 20230316, .established, .established, .negated, false⟩ =
+      .denied .outsideMatterScope ∧
+    csrcEmpiricalGrants.all (fun g =>
+      !isAuthorized (evaluateAuthorityWithTerritories empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+        g ⟨csrcOrgId, "corporate_bond_issuance_review", 20230316, .established, .established, .negated, false⟩) &&
+      !isAuthorized (evaluateAuthorityWithTerritories empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+        g ⟨csrcOrgId, "corporate_bond_issuance_review_transition", 20230316, .established, .established, .negated, false⟩) &&
+      !isAuthorized (evaluateAuthorityWithTerritories empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+        g ⟨csrcOrgId, "corporate_bond_issuance_review", 20230420, .established, .established, .negated, false⟩) &&
+      !isAuthorized (evaluateAuthorityWithTerritories empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+        g ⟨csrcOrgId, "corporate_bond_issuance_review_transition", 20230420, .established, .established, .negated, false⟩)) = true ∧
+    -- 2b. 2023-04-21..2023-10-20：45 号公告过渡期放行过渡审核，54 号常规授权尚未生效
+    isAuthorized (evaluateAuthorityWithTerritories empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      csrcCorporateBondTransitionGrant2023
+      ⟨csrcOrgId, "corporate_bond_issuance_review_transition", 20230421, .established, .established, .negated, false⟩) = true ∧
+    isAuthorized (evaluateAuthorityWithTerritories empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      csrcCorporateBondTransitionGrant2023
+      ⟨csrcOrgId, "corporate_bond_issuance_review_transition", 20231020, .established, .established, .negated, false⟩) = true ∧
+    evaluateAuthorityWithTerritories empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      csrcCorporateBondRegularGrant2023
+      ⟨csrcOrgId, "corporate_bond_issuance_review", 20230601, .established, .established, .negated, false⟩ =
+      .denied .beforeGrantEffective ∧
+    -- 2c. 2023-10-21（过渡期次日、常规前）：过渡期已届满，常规未生效；2023-10-23 起常规生效
+    evaluateAuthorityWithTerritories empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      csrcCorporateBondTransitionGrant2023
+      ⟨csrcOrgId, "corporate_bond_issuance_review_transition", 20231021, .established, .established, .negated, false⟩ =
+      .denied (.grantEnded .expired) ∧
+    evaluateAuthorityWithTerritories empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      csrcCorporateBondRegularGrant2023
+      ⟨csrcOrgId, "corporate_bond_issuance_review", 20231022, .established, .established, .negated, false⟩ =
+      .denied .beforeGrantEffective ∧
+    isAuthorized (evaluateAuthorityWithTerritories empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      csrcCorporateBondRegularGrant2023
+      ⟨csrcOrgId, "corporate_bond_issuance_review", 20231023, .established, .established, .negated, false⟩) = true ∧
+    -- 3. 2024《国务院组织法》第 14 条授权、施行前边界与越权拦截
     (match evaluateAuthorityWithTerritories empiricalOrgs empiricalTerritories empiricalTerritoryRelations
         csrcDepartmentalRuleGrant2024
         ⟨csrcOrgId, "corporate_bond_issuance_review", 20240501, .established, .established, .negated, false⟩ with
@@ -817,29 +927,29 @@ theorem csrc_2023_reform_and_2024_organic_law_regression :
       csrcDepartmentalRuleGrant2024
       ⟨csrcOrgId, "investor_protection", 20240501, .established, .established, .negated, false⟩ =
       .denied .outsideMatterScope ∧
-    -- 3. 单一组织隶属关系不替代法定权限（对照样例）
+    -- 4. 单一组织隶属关系不替代法定权限（复算夹具对照）
     evaluateAuthorityWithTerritories testOrgs empiricalTerritories empiricalTerritoryRelations
       samplePublicInstDirectAgencyClaim
       ⟨HypotheticalFixtures.samplePublicInstOrgId, "research_service", 20240501, .established, .established, .negated, false⟩ =
       .denied .ineligibleOrgType ∧
-    -- 4a. 转授权链条缺失：即使主体机构类型合格且 redelegationAllowed = true，仍拒绝
+    -- 5a. 转授权链条缺失：即使主体机构类型合格且 redelegationAllowed = true，仍拒绝
     evaluateAuthorityWithTerritories testOrgs empiricalTerritories empiricalTerritoryRelations
       delegableGrant
       ⟨HypotheticalFixtures.sampleEligibleDelegateOrgId, "market_inspection", 20240501, .established, .established, .negated, false⟩ [] =
       .denied .missingDelegationChain ∧
-    -- 4b. 存在有效显式 DelegationLink 链条 → 放行
+    -- 5b. 存在有效显式 DelegationLink 链条 → 放行
     (match evaluateAuthorityWithTerritories testOrgs empiricalTerritories empiricalTerritoryRelations
         delegableGrant
         ⟨HypotheticalFixtures.sampleEligibleDelegateOrgId, "market_inspection", 20240501, .established, .established, .negated, false⟩
         [validLink] with
       | .authorized _ _ => true
       | _ => false) = true ∧
-    -- 4c. 链条已过有效期（2025-02-01）→ 拒绝
+    -- 5c. 链条已过有效期（2025-02-01）→ 拒绝
     evaluateAuthorityWithTerritories testOrgs empiricalTerritories empiricalTerritoryRelations
       delegableGrant
       ⟨HypotheticalFixtures.sampleEligibleDelegateOrgId, "market_inspection", 20250201, .established, .established, .negated, false⟩
       [validLink] = .denied .missingDelegationChain ∧
-    -- 5. 未查明事实与需有权机关裁决保持未决
+    -- 6. 未查明事实与需有权机关裁决保持未决
     evaluateAuthorityWithTerritories empiricalOrgs empiricalTerritories empiricalTerritoryRelations
       csrcDepartmentalRuleGrant2024
       ⟨csrcOrgId, "securities_supervision", 20240501, .established, .undetermined, .negated, false⟩ =
@@ -849,7 +959,7 @@ theorem csrc_2023_reform_and_2024_organic_law_regression :
       ⟨csrcOrgId, "securities_supervision", 20240501, .established, .established, .negated, true⟩ =
       .undetermined .requiresCompetentAdjudication := by
   dsimp only
-  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- 实体法职权、行政委托、机关撤销与《立法法》第 12 条严格适配器回归验证：
 验证 `authorityGrantOfArt12` / `authorityRequestOfArt12` 严格沿用原 `Grant` 事项、排除事项、
@@ -879,8 +989,8 @@ theorem substantive_entrustment_and_art12_adapter_regression :
         redelegationAllowed := false
         basis :=
           { sourceKind := "administrative_entrustment"
-            title := "示例行政委托书"
-            citation := "原闸北区人民政府行政委托" } }
+            title := "复算夹具：示例行政委托书"
+            citation := "复算夹具（原闸北区人民政府撤销后委托失效对照）" } }
     -- 1. 公历次日换算（含大小月、闰年与跨年）
     nextYmdDay 20240630 = some 20240701 ∧
     nextYmdDay 20240228 = some 20240229 ∧
@@ -1022,20 +1132,22 @@ def accountingLaw2024AmendmentEvent : ExternalAmendmentEvent :=
     newEdition := "accounting_law_2024"
     changes := [⟨[accounting2017Art36P1Addr], [accounting2024Art34P1Addr]⟩] }
 
-/-- 财政部办公厅《关于做好中介机构从事代理记账业务审批有序衔接工作的通知》（财办会〔2025〕6 号，
-2025-02-19 印发、2025-02-20 公布）针对自贸区代理记账试点 2024-06-30 届满与 2024 新《会计法》
-2024-07-01 施行后的四类主体衔接分类。 -/
+/-- 自贸区代理记账业务审批试点及衔接（衔接 2021-04-29 全国人大常委会决定、`国发〔2021〕7 号`、
+`财办会〔2021〕20 号`〔2021-07-23 印发、2021-07-28 公布〕与 `财办会〔2025〕6 号`〔2025-02-19 印发、
+2025-02-20 公布〕）对应的四类主体分类。 -/
 inductive BookkeepingAgencyClass where
   | prePilotLicensed
   | pilotRegisteredUnlicensed
   | pilotUnregistered
-  | newApplicantAfter20240701
+  | newFtzApplicant
   deriving DecidableEq, Repr
 
 inductive BookkeepingTransitionOutcome where
-  /-- 2021-04-29 自贸区试点决定仍在有效期内（截至 2024-06-30） -/
+  /-- 2021-07-01 自贸区取消审批试点尚未开始（适用 2017 年修正《会计法》第 36 条第 1 款原审批规定） -/
+  | beforePilotCommencement
+  /-- 2021-07-01 至 2024-06-30：2021-04-29 自贸区试点决定（国发〔2021〕7 号、财办会〔2021〕20 号落实）运行中 -/
   | pilotStillRunning
-  /-- 试点前已依法取得代理记账许可证书的，原证书继续有效 -/
+  /-- 试点前已依法取得代理记账许可证书的，试点期间（财办会〔2021〕20 号）及试点届满后（财办会〔2025〕6 号）原证书均继续有效 -/
   | existingLicenseRemainsValid
   /-- 2024 新《会计法》第 34 条自 2024-07-01 施行（恢复“经批准设立”要求），财办会〔2025〕6 号印发前（2024-07-01 至 2025-02-18）新申请仍须法定审批但全国统一告知承诺衔接口径尚未印发 -/
   | statutoryApprovalRequiredPendingNotice
@@ -1051,24 +1163,31 @@ inductive BookkeepingTransitionOutcome where
   | pastTransitionWindowUndetermined
   deriving DecidableEq, Repr
 
-/-- 财办会〔2025〕6 号四阶段有序衔接规则：
-1. `d < 20240701`：自贸区试点仍在运行（截至 `2024-06-30`）；
-2. `20240701 ≤ d < 20250219`：2024 新《会计法》第 34 条已施行但 `财办会〔2025〕6 号` 尚未印发，
+/-- 自贸区代理记账业务审批五阶段全时间轴规则（衔接 2021-04-29 全国人大常委会决定、国发〔2021〕7 号、
+财办会〔2021〕20 号与财办会〔2025〕6 号）：
+1. `d < 20210701`：试点尚未开始（`.beforePilotCommencement`），绝不将 `2020-06-30` 等试点前日期误判为试点运行中；
+2. `20210701 ≤ d < 20240701`：自贸区试点运行期（`2021-07-01` 至 `2024-06-30`），试点前已持证者原证继续有效
+   （财办会〔2021〕20 号），试点期新设／存量主体按试点规则运行；
+3. `20240701 ≤ d < 20250219`：2024 新《会计法》第 34 条已施行但 `财办会〔2025〕6 号` 尚未印发，
    不溯及适用通知中的“告知承诺”与存量补证口径；
-3. `20250219 ≤ d ≤ 20250531`：`财办会〔2025〕6 号` 集中衔接期（全国统一告知承诺 + 两类存量机构分类补证）；
-4. `20250531 < d`：集中补证窗口关闭，未补证存量机构转入逾期未决。 -/
+4. `20250219 ≤ d ≤ 20250531`：`财办会〔2025〕6 号` 集中衔接期（全国统一告知承诺 + 两类存量机构分类补证）；
+5. `20250531 < d`：集中补证窗口关闭，未补证存量机构转入逾期未决。 -/
 def ftzBookkeepingTransition2025 (cls : BookkeepingAgencyClass) (d : Day) :
     BookkeepingTransitionOutcome :=
-  if d < 20240701 then
-    .pilotStillRunning
+  if d < 20210701 then
+    .beforePilotCommencement
+  else if d < 20240701 then
+    match cls with
+    | .prePilotLicensed => .existingLicenseRemainsValid
+    | .pilotRegisteredUnlicensed | .pilotUnregistered | .newFtzApplicant => .pilotStillRunning
   else if d < 20250219 then
     match cls with
     | .prePilotLicensed => .existingLicenseRemainsValid
-    | .newApplicantAfter20240701 => .statutoryApprovalRequiredPendingNotice
+    | .newFtzApplicant => .statutoryApprovalRequiredPendingNotice
     | .pilotRegisteredUnlicensed | .pilotUnregistered => .postExpiryPendingTransitionNotice
   else
     match cls with
-    | .newApplicantAfter20240701 => .nationwideNotificationCommitmentApproval
+    | .newFtzApplicant => .nationwideNotificationCommitmentApproval
     | .prePilotLicensed => .existingLicenseRemainsValid
     | .pilotRegisteredUnlicensed =>
       if d ≤ 20250531 then .supplementMaterialsForReissue
@@ -1083,24 +1202,26 @@ def accountingLawEmpiricalWindows : List ProvisionWindow :=
   , { scope := .corpus "accounting_law_2024", begins := 20240701, ending := none }
   ]
 
-/-- 2021-04-29 全国人大常委会自贸试验区暂时调整适用决定（《会计法》2017 修正本第 36 条第 1 款）：
+/-- 2021-04-29 全国人大常委会自贸试验区暂时调整适用决定（《会计法》2017 修正本第 36 条第 1 款），
+实证锚定于**中国（上海）自由贸易试验区**（`shanghaiFtzId`，国发〔2013〕38 号）及其所在市辖区
+**上海市浦东新区**（`shPudongId`，国函〔1992〕146 号）：
 - 通过时依据 **2015 年《立法法》第 13 条**（2023 年修正后重编为**第 16 条**并增补第 2 款）；
 - `2021-07-01` 施行，期限三年至 `2024-06-30` 届满（半开区间 `[20210701, 20240701)`）；
-- 参照执行区域绑定显式 `TerritoryRelation.referenceExecutionFor`（`pilotFtzHostCountyId`）。 -/
+- 参照执行区域绑定显式 `TerritoryRelation.referenceExecutionFor`（上海市浦东新区其他区域 `shPudongId`）。 -/
 def ftzAccounting2017Adj : TempAdjustment :=
-  { adjustmentId := "npcsc-20210429-ftz-accounting2017-art36-p1"
+  { adjustmentId := "npcsc-20210429-sh-ftz-accounting2017-art36-p1"
     targetScope := .provision "accounting_law_2017" ⟨36, 0⟩ [1]
     kind := .adjust
     grantor := npcscOrgId
     grantee := stateCouncilOrgId
     allowedGrantorTypes := [orgTypeNationalLegislature, orgTypeStandingCommittee]
     allowedGranteeTypes := [orgTypeCentralGovernment]
-    territory := .functionalZone pilotFtzTerritoryId
-    referenceTerritories := [.referenceArea pilotFtzTerritoryId pilotFtzHostCountyId]
+    territory := .functionalZone shanghaiFtzId
+    referenceTerritories := [.referenceArea shanghaiFtzId shPudongId]
     matters := ["bookkeeping_agency_approval"]
     begins := 20210701
     ending := 20240701
-    adjustmentContent := "在自由贸易试验区内暂时调整适用2017年修正《会计法》第36条第1款有关代理记账业务审批规定；所在县、不设区的市、市辖区其他区域参照执行。"
+    adjustmentContent := "在中国（上海）自由贸易试验区内暂时调整适用2017年修正《会计法》第36条第1款有关代理记账业务审批规定；所在市辖区（上海市浦东新区）其他区域参照执行。"
     basis :=
       { sourceKind := "npc_sc_decision"
         title := "全国人民代表大会常务委员会关于授权国务院在自由贸易试验区暂时调整适用有关法律规定的决定"
@@ -1108,32 +1229,35 @@ def ftzAccounting2017Adj : TempAdjustment :=
         citation := "2021年4月29日第十三届全国人大常委会第二十八次会议依据2015年《立法法》第13条（2023年修正后为第16条）通过，2021年7月1日起施行，期限三年（至2024年6月30日届满）" }
     postExpiry := .amended 20240701 "2024年6月28日《关于修改〈中华人民共和国会计法〉的决定》（2024年7月1日施行，原第36条改为第34条）" }
 
-/-- **官方实证回归**：2021 年自贸试验区授权决定 + 《会计法》2017→2024 双版本沿革（`ProvisionAddr`，
-零伪造摘要）+ 财办会〔2025〕6 号存量补证衔接 + 多参照区同区配对回归 + 无关地域档案冲突隔离：
-1. `2022-05-01`：`ExternalEdition.lookup` 选中 `accounting_law_2017`；自贸区内 `.temporarilyAdjusted ... false`；
-   区外 `.inForceUnmodified`；有显式 `.referenceExecutionFor` 关系的所在县 → `.temporarilyAdjusted ... true`；
+/-- **官方实证回归**：2021 年上海自贸试验区授权决定（中国（上海）自贸区 + 上海市浦东新区）+
+《会计法》2017→2024 双版本沿革（`ProvisionAddr`，零伪造摘要）+ 财办会〔2021〕20 号／〔2025〕6 号
+五阶段全时间轴边界 + 多参照区同区配对回归 + 无关地域档案冲突隔离：
+1. `2022-05-01`：`ExternalEdition.lookup` 选中 `accounting_law_2017`；上海自贸区内 `.temporarilyAdjusted ... false`；
+   区外 `.inForceUnmodified`；有显式 `.referenceExecutionFor` 关系的上海市浦东新区 → `.temporarilyAdjusted ... true`；
    功能区归属未知 → `.undetermined .territoryMembershipUndetermined`；
-2. **多参照区同区配对回归（甲地有依据、乙地无依据）**：
+2. **多参照区同区配对回归（浦东新区有依据、新静安区无依据）**：
    即使调整项的 `referenceTerritories` 同时列出无关系依据的新静安区（`shJinganNewId`）与有关系依据的
-   所在县（`pilotFtzHostCountyId`），案件实际位于新静安区时仍返回 `.inForceUnmodified`（绝不借用
-   所在县的参照关系依据！），而案件实际位于所在县时返回 `.temporarilyAdjusted ... true`；
+   浦东新区（`shPudongId`），案件实际位于新静安区时仍返回 `.inForceUnmodified`（绝不借用
+   浦东新区的参照关系依据！），而案件实际位于浦东新区时返回 `.temporarilyAdjusted ... true`；
+   同一参照区出现矛盾重复输入时 fail-closed 返回 `.conflict`；
 3. `2021-06-30`（施行前一日）：区内仍 `.inForceUnmodified`；
 4. `2024-07-01`（试点于 `2024-06-30` 届满、2024 修正《会计法》施行）：`ExternalEdition.lookup` 切换至
    `accounting_law_2024`；双向沿革 `2017 Art.36(1) ↔ 2024 Art.34(1)`；旧版 `.textNotInForce .superseded`，
    新版 `.inForceUnmodified`；
-5. **财办会〔2025〕6 号存量补证衔接**：区分新设机构全国统一告知承诺、试点前已持证继续有效、
-   平台已注册存量补证（截至 `2025-05-31`）、未注册存量补申及逾期未决；
+5. **五阶段试点与衔接精确边界**：覆盖 `2020-06-30`、`2021-06-30`（试点前 `.beforePilotCommencement`）、
+   `2021-07-01`（试点起点）、`2024-06-30`（试点末日）、`2024-07-01`、`2025-02-18`、`2025-02-19`、
+   `2025-05-31` 与 `2025-06-01`；
 6. **无关地域档案冲突隔离**：在 `shJinganNewId` 注入重叠冲突且挂接另一部法调整项，仍不影响本条查询。 -/
 theorem ftz_2021_empirical_accounting_two_editions_and_isolation :
-    let hostRef : TerritoryRefMode := .referenceArea pilotFtzTerritoryId pilotFtzHostCountyId
-    let jinganRef : TerritoryRefMode := .referenceArea pilotFtzTerritoryId shJinganNewId
+    let pudongRef : TerritoryRefMode := .referenceArea shanghaiFtzId shPudongId
+    let jinganRef : TerritoryRefMode := .referenceArea shanghaiFtzId shJinganNewId
     let multiRefAdj : TempAdjustment :=
-      { ftzAccounting2017Adj with referenceTerritories := [jinganRef, hostRef] }
+      { ftzAccounting2017Adj with referenceTerritories := [jinganRef, pudongRef] }
     let corruptedTerritories : List TerritoryRecord :=
       empiricalTerritories ++
-        [{ territory := shJinganNewId, name := "受控冲突测试记录", kind := "district"
+        [{ territory := shJinganNewId, name := "复算夹具：受控冲突测试记录", kind := "district"
            parent := some shanghaiTerritoryId, boundary := ⟨"bnd-corrupted"⟩
-           begins := 20180101, ending := none, basisRef := "受控冲突测试记录（与会计法自贸区查询无关）" }]
+           begins := 20180101, ending := none, basisRef := "复算夹具：受控冲突测试记录（与会计法自贸区查询无关）" }]
     let unrelatedConflictedAdj : TempAdjustment :=
       { ftzAccounting2017Adj with
         adjustmentId := "unrelated-other-statute-adj"
@@ -1152,7 +1276,7 @@ theorem ftz_2021_empirical_accounting_two_editions_and_isolation :
       empiricalOrgs empiricalTerritories empiricalTerritoryRelations
       [(ftzAccounting2017Adj, ⟨20210630, "bookkeeping_agency_approval", .established, []⟩)]
       "accounting_law_2017" ⟨36, 0⟩ [1] 20210630 = .inForceUnmodified ∧
-    -- 3. 2022-05-01：自贸区内暂时调整、区外原法、边界未知未决
+    -- 3. 2022-05-01：上海自贸区内暂时调整、区外原法、边界未知未决
     evaluateProvisionWithAdjustments (fun _ => false) [] accountingLawEmpiricalWindows
       empiricalOrgs empiricalTerritories empiricalTerritoryRelations
       [(ftzAccounting2017Adj, ctx2022InFtz)]
@@ -1165,22 +1289,22 @@ theorem ftz_2021_empirical_accounting_two_editions_and_isolation :
       empiricalOrgs empiricalTerritories empiricalTerritoryRelations
       [(ftzAccounting2017Adj, ⟨20220501, "bookkeeping_agency_approval", .undetermined, []⟩)]
       "accounting_law_2017" ⟨36, 0⟩ [1] 20220501 = .undetermined .territoryMembershipUndetermined ∧
-    -- 4. 多参照区同区配对回归：referenceTerritories 同时含 jinganRef（无依据）与 hostRef（有依据）
-    --    a) 案件位于无依据的新静安区 → 绝不借用 hostRef 凭据，返回 inForceUnmodified
+    -- 4. 多参照区同区配对回归：referenceTerritories 同时含 jinganRef（无依据）与 pudongRef（有依据）
+    --    a) 案件位于无依据的新静安区 → 绝不借用 pudongRef 凭据，返回 inForceUnmodified
     evaluateProvisionWithAdjustments (fun _ => false) [] accountingLawEmpiricalWindows
       empiricalOrgs empiricalTerritories empiricalTerritoryRelations
       [(multiRefAdj, ⟨20220501, "bookkeeping_agency_approval", .negated, [⟨jinganRef, .established, .established⟩]⟩)]
       "accounting_law_2017" ⟨36, 0⟩ [1] 20220501 = .inForceUnmodified ∧
-    --    b) 案件位于有依据的自贸区所在县 → 返回 temporarilyAdjusted multiRefAdj true
+    --    b) 案件位于有依据的上海市浦东新区 → 返回 temporarilyAdjusted multiRefAdj true
     evaluateProvisionWithAdjustments (fun _ => false) [] accountingLawEmpiricalWindows
       empiricalOrgs empiricalTerritories empiricalTerritoryRelations
-      [(multiRefAdj, ⟨20220501, "bookkeeping_agency_approval", .negated, [⟨hostRef, .established, .established⟩]⟩)]
+      [(multiRefAdj, ⟨20220501, "bookkeeping_agency_approval", .negated, [⟨pudongRef, .established, .established⟩]⟩)]
       "accounting_law_2017" ⟨36, 0⟩ [1] 20220501 = .temporarilyAdjusted multiRefAdj true ∧
-    --    c) 同一参照区（hostRef）出现相互矛盾的重复 ReferenceAreaCase → fail-closed 返回 .conflict
+    --    c) 同一参照区（pudongRef）出现相互矛盾的重复 ReferenceAreaCase → fail-closed 返回 .conflict
     evaluateProvisionWithAdjustments (fun _ => false) [] accountingLawEmpiricalWindows
       empiricalOrgs empiricalTerritories empiricalTerritoryRelations
       [(multiRefAdj, ⟨20220501, "bookkeeping_agency_approval", .negated,
-        [⟨hostRef, .established, .established⟩, ⟨hostRef, .negated, .negated⟩]⟩)]
+        [⟨pudongRef, .established, .established⟩, ⟨pudongRef, .negated, .negated⟩]⟩)]
       "accounting_law_2017" ⟨36, 0⟩ [1] 20220501 = .conflict ∧
     --    d) 外部版本列表存在重叠时间窗时 ExternalEdition.lookup fail-closed 返回 none
     ExternalEdition.lookup
@@ -1195,11 +1319,15 @@ theorem ftz_2021_empirical_accounting_two_editions_and_isolation :
       empiricalOrgs empiricalTerritories empiricalTerritoryRelations
       [(ftzAccounting2017Adj, ⟨20240701, "bookkeeping_agency_approval", .established, []⟩)]
       "accounting_law_2024" ⟨34, 0⟩ [1] 20240701 = .inForceUnmodified ∧
-    -- 6. 财办会〔2025〕6 号四阶段精确边界（2024-06-30 / 2024-07-01 / 2025-02-18 / 2025-02-19 / 2025-05-31 / 2025-06-01）
+    -- 6. 五阶段试点与财办会〔2021〕20 号／〔2025〕6 号全边界（含 2020-06-30 与 2021-06-30 试点前单列状态）
+    ftzBookkeepingTransition2025 .prePilotLicensed 20200630 = .beforePilotCommencement ∧
+    ftzBookkeepingTransition2025 .pilotRegisteredUnlicensed 20210630 = .beforePilotCommencement ∧
+    ftzBookkeepingTransition2025 .prePilotLicensed 20210701 = .existingLicenseRemainsValid ∧
+    ftzBookkeepingTransition2025 .pilotRegisteredUnlicensed 20210701 = .pilotStillRunning ∧
     ftzBookkeepingTransition2025 .pilotRegisteredUnlicensed 20240630 = .pilotStillRunning ∧
-    ftzBookkeepingTransition2025 .newApplicantAfter20240701 20240701 = .statutoryApprovalRequiredPendingNotice ∧
+    ftzBookkeepingTransition2025 .newFtzApplicant 20240701 = .statutoryApprovalRequiredPendingNotice ∧
     ftzBookkeepingTransition2025 .pilotRegisteredUnlicensed 20250218 = .postExpiryPendingTransitionNotice ∧
-    ftzBookkeepingTransition2025 .newApplicantAfter20240701 20250219 = .nationwideNotificationCommitmentApproval ∧
+    ftzBookkeepingTransition2025 .newFtzApplicant 20250219 = .nationwideNotificationCommitmentApproval ∧
     ftzBookkeepingTransition2025 .prePilotLicensed 20250218 = .existingLicenseRemainsValid ∧
     ftzBookkeepingTransition2025 .pilotRegisteredUnlicensed 20250531 = .supplementMaterialsForReissue ∧
     ftzBookkeepingTransition2025 .pilotRegisteredUnlicensed 20250601 = .pastTransitionWindowUndetermined ∧
@@ -1210,12 +1338,12 @@ theorem ftz_2021_empirical_accounting_two_editions_and_isolation :
       [(unrelatedConflictedAdj, ctx2022InFtz), (ftzAccounting2017Adj, ctx2022InFtz)]
       "accounting_law_2017" ⟨36, 0⟩ [1] 20220501 = .temporarilyAdjusted ftzAccounting2017Adj false := by
   dsimp only
-  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-! ## 7. 受控假设算例（与上方官方实证档案严格隔离） -/
+/-! ## 7. 复算夹具与受控假设算例（全部匿名假设地点显式标注为复算夹具，与上方官方实证档案严格隔离） -/
 
-/-- **受控假设回归**：专门用于检验内核在以下抽象规则分支的行为（全部使用合成测试标识符，
-不与任何官方实证历史混写）：
+/-- **受控假设复算夹具回归**：专门用于检验内核在以下抽象规则分支的行为（全部使用合成 `hyp-*`
+复算夹具标识符并显式标注为匿名假设地点，绝不与任何官方实证地名或历史混写）：
 1. 2025 年《行政区划代码管理办法》变界保码、改隶换码与施行后禁止复用历史废码（含复用 `310108` 反例）；
 2. 试点期满在无后续决定记录时的 `.postExpiryUndetermined`、明确恢复（含边界未知与原受权主体撤销后仍恢复）、
    延长及修法替代分支。 -/
@@ -1226,26 +1354,26 @@ theorem hypothetical_code_and_post_expiry_branches_regression :
     let affilDiv : TerritoryId := ⟨"hyp-affiliation-shift-div"⟩
     let hypTerritories : List TerritoryRecord :=
       empiricalTerritories ++
-      [ { territory := cityA, name := "假设市A", kind := "prefecture_city"
+      [ { territory := cityA, name := "复算夹具：匿名假设市A", kind := "prefecture_city"
           parent := some cnNationalTerritoryId, boundary := ⟨"hyp-bnd-a"⟩
-          begins := 20000101, ending := none, basisRef := "受控假设样例" }
-      , { territory := cityB, name := "假设市B", kind := "prefecture_city"
+          begins := 20000101, ending := none, basisRef := "复算夹具（匿名假设地点，非实证地名）" }
+      , { territory := cityB, name := "复算夹具：匿名假设市B", kind := "prefecture_city"
           parent := some cnNationalTerritoryId, boundary := ⟨"hyp-bnd-b"⟩
-          begins := 20000101, ending := none, basisRef := "受控假设样例" }
-      , { territory := shiftDiv, name := "假设变界区", kind := "district"
+          begins := 20000101, ending := none, basisRef := "复算夹具（匿名假设地点，非实证地名）" }
+      , { territory := shiftDiv, name := "复算夹具：匿名假设变界区", kind := "district"
           parent := some cityA, boundary := ⟨"hyp-bnd-shift-v1"⟩
           begins := 20200101, ending := some (20260101, .boundaryChanged)
-          successor := some shiftDiv, basisRef := "受控假设样例：变界保码" }
-      , { territory := shiftDiv, name := "假设变界区", kind := "district"
+          successor := some shiftDiv, basisRef := "复算夹具（匿名假设地点）：变界保码" }
+      , { territory := shiftDiv, name := "复算夹具：匿名假设变界区", kind := "district"
           parent := some cityA, boundary := ⟨"hyp-bnd-shift-v2"⟩
-          begins := 20260101, ending := none, basisRef := "受控假设样例：变界保码" }
-      , { territory := affilDiv, name := "假设改隶县", kind := "county"
+          begins := 20260101, ending := none, basisRef := "复算夹具（匿名假设地点）：变界保码" }
+      , { territory := affilDiv, name := "复算夹具：匿名假设改隶县", kind := "county"
           parent := some cityA, boundary := ⟨"hyp-bnd-affil"⟩
           begins := 20200101, ending := some (20260301, .affiliationChanged)
-          successor := some affilDiv, basisRef := "受控假设样例：改隶换码" }
-      , { territory := affilDiv, name := "假设改隶县", kind := "county"
+          successor := some affilDiv, basisRef := "复算夹具（匿名假设地点）：改隶换码" }
+      , { territory := affilDiv, name := "复算夹具：匿名假设改隶县", kind := "county"
           parent := some cityB, boundary := ⟨"hyp-bnd-affil"⟩
-          begins := 20260301, ending := none, basisRef := "受控假设样例：改隶换码" }
+          begins := 20260301, ending := none, basisRef := "复算夹具（匿名假设地点）：改隶换码" }
       ]
     let hypCodes : List TerritoryCodeRecord :=
       empiricalTerritoryCodes ++
@@ -1307,8 +1435,9 @@ theorem hypothetical_code_and_post_expiry_branches_regression :
 
 /-! ## 8. 与 `DatedReference.resolveProvisionWith` 的单日期同源全要素授权桥接验证 -/
 
-/-- 端到端单日期同源桥接算例（使用 `resolveProvisionWithOrgCerts`，由同一日期 `d` 驱动证书
-核验与条款效力解析，并由已核实 `grants` 清单按 `grantId` 唯一解析授权）：
+/-- 端到端单日期同源桥接复算夹具回归（使用 `resolveProvisionWithOrgCerts` 与
+`evaluateProvisionWithOrgCertsAndAdjustments`，以合成法条 `sample_statute` / `other_statute`
+与合成证书夹具验证由同一日期 `d` 驱动证书核验与条款效力解析，并由已核实 `grants` 清单按 `grantId` 唯一解析授权）：
 1. 全要素原子四元组 `(matter, kind, ancestorScope, targetScope)` 匹配的合法证书在 `2024-04-01`
    与主法生效后 `2024-08-01` 均通过；
 2. **同授权跨事项冒用拦截**：同一授权涵盖 `matter_a` 与 `matter_b`，但 `ex` 仅绑定 `matter_a`；
@@ -1467,8 +1596,15 @@ theorem dated_reference_boundary_exception_org_bridge_regression :
       "sample_statute" ⟨10, 0⟩ [] 20240401 = .conflict ∧
     resolveProvisionWithOrgCerts testOrgs empiricalTerritories empiricalTerritoryRelations
       [bridgeLink] verifiedGrants bridgeDelegCerts [delegableBridgeEx] [lawWin, earlyArtWin]
-      "sample_statute" ⟨10, 0⟩ [] 20240401 = .determined .inForce (.direct earlyArtWin) := by
+      "sample_statute" ⟨10, 0⟩ [] 20240401 = .determined .inForce (.direct earlyArtWin) ∧
+    -- 8. 统一单日期同源耦合入口 evaluateProvisionWithOrgCertsAndAdjustments（同日核验凭证与调整项）
+    evaluateProvisionWithOrgCertsAndAdjustments empiricalOrgs empiricalTerritories
+      empiricalTerritoryRelations [] verifiedGrants validCerts [ex] [lawWin, earlyArtWin]
+      [] "sample_statute" ⟨10, 0⟩ [] 20240401 = .inForceUnmodified ∧
+    evaluateProvisionWithOrgCertsAndAdjustments empiricalOrgs empiricalTerritories
+      empiricalTerritoryRelations [] verifiedGrants validCerts [ex] [lawWin, earlyArtWin]
+      [] "sample_statute" ⟨10, 0⟩ [] 20240501 = .textValidityConflict := by
   dsimp only
-  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 end CnLaw.Semantics.OrganizationAuthority
