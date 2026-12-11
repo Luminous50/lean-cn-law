@@ -880,18 +880,53 @@
         "discretionaryMay": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "consumer_protection_law",
+      "title_zh": "中华人民共和国消费者权益保护法",
+      "norm_level": "nationalLaw",
+      "china_law_path": "",
+      "articles": 63,
+      "paragraphs": 103,
+      "items": 36,
+      "open_texture_articles": 24,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 4,
+        "reasonableScope": 10,
+        "discretionaryMay": 13,
+        "indeterminateStandard": 1,
+        "severityThreshold": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "consumer_protection_impl",
+      "title_zh": "中华人民共和国消费者权益保护法实施条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 53,
+      "paragraphs": 82,
+      "items": 0,
+      "open_texture_articles": 21,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 2,
+        "reasonableScope": 13,
+        "discretionaryMay": 9,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 55,
-    "articles": 3084,
+    "corpora_count": 57,
+    "articles": 3200,
     "unnumbered_sections": 1,
-    "paragraphs": 4698,
-    "items": 1372,
-    "open_texture_articles": 1092,
+    "paragraphs": 4883,
+    "items": 1408,
+    "open_texture_articles": 1137,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 986,
-    "in_scope_resolved_refs": 986,
+    "resolved_refs": 1014,
+    "in_scope_resolved_refs": 1014,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,
