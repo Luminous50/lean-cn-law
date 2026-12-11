@@ -211,6 +211,25 @@ import CnLaw
 #print axioms CnLaw.Generated.tax_hierarchy_ok
 #print axioms CnLaw.Generated.succession_hierarchy_ok
 
+-- Flexible delayed retirement: official corpus and separate termination and pension events.
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.resolve_none_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.delay_length_boundary
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.outside_date_window_rejected
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.unilateral_proposals_do_not_change
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.mutual_end_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.resolved_months_bounded
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.pension_start_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.pension_unscheduled_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.pension_ground_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.terminated_iff_end_reached
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.agreed_period_and_endpoint
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.mutual_endpoint_and_next_month
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.incomplete_conflict_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.complete_continues_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.complete_terminates_iff
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.complete_no_conflict
+#print axioms CnLaw.Semantics.DelayedRetirementTermination.october_2026_examples
+
 -- Labor Contract Law semantics & patch theorems
 #print axioms CnLaw.Semantics.LaborContract.probation_cliff_at_36_months
 #print axioms CnLaw.Semantics.LaborContract.probation_wage_no_same_post
@@ -276,6 +295,32 @@ import CnLaw
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.august_fifth_example
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.anniversary_example
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.leading_and_trailing_example
+
+-- Unemployment insurance corpus and benefit duration after reemployment.
+#print axioms CnLaw.Generated.social_insurance_law_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_law_increasing_ok
+#print axioms CnLaw.Generated.unemployment_insurance_regulation_numbering_ok
+#print axioms CnLaw.Generated.unemployment_insurance_regulation_increasing_ok
+#print axioms CnLaw.Generated.unemployment_benefit_measures_numbering_ok
+#print axioms CnLaw.Generated.unemployment_benefit_measures_increasing_ok
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.nationalCeiling_tiers
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.nationalCeiling_monotone
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.balanceOnReemployment_some_iff
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.balanceOnReemployment_invalid_iff
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.combinedMonths_bounds
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.combinedMonths_boundary
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.new_award_exact
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.new_award_missing
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.old_balance_invalid
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.short_reemployment_exact
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.short_conflicting_award
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.short_route_needs_review
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.eligibility_missing
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.eligibility_failed
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.month_evidence_missing
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.payable_months_bounded
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.target_provisions_pinned
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.acceptance_examples
 
 -- Annual leave: eligibility and exact whole-year transfer comparison.
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.statutory_days_eligible

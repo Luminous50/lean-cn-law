@@ -629,6 +629,10 @@ After a court upholds subrogation, the debtor’s counterparty pays the creditor
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)
 
+## Statutory age alone does not end a contract during flexible delayed retirement
+
+Under a valid delay agreement, employment continues until the agreed end or an earlier end by mutual agreement. Basic pension benefits begin in the month after the approved retirement month. Omitting the delay rule falsely flags both termination and continuation in the same month. The full model excludes that false positive and registers no legislative defect. [Provisions, scope, and replay](legal-mapping.md#when-employment-ends-during-flexible-delayed-retirement)
+
 ## Renewal after two fixed-term contracts
 
 The earlier model compared two readings on the same inputs. Following community review, the current model checks the duty to conclude an open-ended contract in a qualifying case governed by the 2025 SPC interpretation. Employer refusal does not change the result in that case. The historical divergence is removed from the current confirmed findings count. [Doctrinal review #239](https://github.com/lean-cn-law/lean-cn-law/issues/239) · [Provisions and model](legal-mapping.md#doctrinal-review-of-open-ended-labor-contract-renewal)

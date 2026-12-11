@@ -576,6 +576,22 @@
 
 首个实际回归来自公司法 #160、#169。模型按登记机关办理变更登记的日期选取材料规范。该日期与股东会作出决议的日期可以不同。对 2026 年 5 月 1 日前办理的登记，这组候选保留待查。自该日起，用同一组候选可复验扣除失权股权后的表决结果，章程另有规定时沿用已核实的章程输入。核验的是给定依据与事实下的表决条件。[公司法证明](../CnLaw/Semantics/CompanyLaw.lean) · [通用比较](../CnLaw/Kernel/Interpretation.lean) [总局通知第二部分第（一）项](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/djzcj/art/2026/art_3321d681741f48cfa3a8e6ef4b15cccd.html) · [附件二第 9 页](https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/b16a7109d54e4cf6aff0a2b893ef6fc7.pdf#page=9)
 
+## 重新就业后再次失业的失业保险金期限
+
+| 条款 | 核验规则 | Lean 定义与定理 |
+|---|---|---|
+| 《社会保险法》第 45 条 | 本轮新增资格要求重新计算的缴费满 12 月、非因本人意愿中断就业、已登记且有求职要求。 | `assess`、`eligibility_missing`、`eligibility_failed` |
+| 《社会保险法》第 46 条、《失业保险条例》第 17 条 | 本轮缴费满 12／60／120 月分别进入 12／18／24 月国家上限档。核定新增不是上限本身。以本轮实际核定月数和旧余额相加，满 24 月按 24 月计。 | `nationalCeiling_tiers`、`nationalCeiling_monotone`、`new_award_exact`、`combinedMonths_boundary` |
+| 《社会保险法》第 51 条第 1 项、《失业保险金申领发放办法》第 15 条第 2 项 | 领金期间重新就业时停止当期支付，但不注销前次应领未领余额。就业不满一年又失业且本轮缴费也不足一年时，经核实可续领旧余额，没有本轮新增。 | `balanceOnReemployment_some_iff`、`short_reemployment_exact`、`short_route_needs_review` |
+
+语料分别锁定 2018 年 12 月 29 日修正生效的《社会保险法》、1999 年 1 月 22 日公布施行的《失业保险条例》、2024 年 6 月 14 日第三次修订生效的《失业保险金申领发放办法》。办法语料收录第 1 至 30 条正文，不含申领表和附录转引。第 46 条规定合并计算，第 17 条和办法第 15 条第 2 项用的是允许合并的表述。模型按第 46 条处理已核实的合并资格和月数，不把下位规范的表述建模为任意拒绝合并的权力。[法律语料](../corpus/social_insurance_law.md) · [全国人大常委会公报](https://wb.flk.npc.gov.cn/flfg/PDF/83b885a4998e4f34a6a8769abff572d2.pdf#page=1) · [条例语料](../corpus/unemployment_insurance_regulation.md) · [办法语料](../corpus/unemployment_benefit_measures.md) · [人社部第 15 条](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202406/P020240618570561406526.pdf#page=5)
+
+模型用整数月分别记录本轮缴费、前次应领未领余额、本轮实际核定新增，以及短期续领所需的再就业时长。国家上限不替代地方核定。例如北京满一年不足两年的期限为 3 个月，低于国家 12 个月上限。短期续领路径沿用非自愿失业、登记和求职的已核实事实，不要求填入新增核定；不把缴费不足 12 月单独视为满足就业不足一年的证据。所需事实缺失或旧余额超过 24 月时待核。新增路径上，核定缺失、为零或超出国家档位时待核。短期路径接受录入零月，但录入正的新增核定与缴费不足 12 月不相容，仍须待核。已知不满足模型的支付条件不表示旧余额灭失。模型不处理地方核定公式、申请受理顺序、给付金额或临近退休延长待遇。[北京第 17 条](https://www.beijing.gov.cn/gongkai/zfxxgk/zc/gz/202112/t20211218_2564328.html) · [江门人社续领说明](https://www.jiangmen.gov.cn/bmpd/jmsrlzyhshbzj/zwgk/gzdt/content/post_3153045.html) · [人社厅发〔2024〕60 号第二、三部分](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5237784/content.html)
+
+本轮缴费应填经办核实后可计入的月数，而不是原始在职记录。跨省转移接续、留存缴费或视同缴费须依适用规则先核实，模型不推算这些折算或累计结果。[人社厅发〔2021〕85 号第一条第（三）项](https://chinajob.mohrss.gov.cn/h5/c/2021-12-29/337253.shtml)
+
+机检算例不涉及上述调整。原核定 12 月、已领 5 月，领金期间重新就业并缴费 11 月后再次非自愿失业，登记和求职已核实，新增为 0、可续领 7 月。本轮缴费满 60 月且实际核定新增 18 月时，旧余额 6 月恰好到顶，7 月触发截断，两者合并后均可领 24 月。封顶只确定本次合计可领期限，不决定截去的月数归属于哪一部分。[Lean 模型和算例](../CnLaw/Semantics/UnemploymentBenefitDuration.lean)
+
 ## 工亡抚恤金首次核定的地区差异
 
 [#171](https://github.com/lean-cn-law/lean-cn-law/issues/171) 给出了同一家庭在不同地区的分配差异。模型限定于资格、经办地、适用版本和计发基数均已核定的配偶及普通受供养子女，且初算到达或超过全国上限。按全国条例的普通比例初算，配偶占 40%，其他亲属每人占 30%。[《工伤保险条例》第 39 条](https://www.court.gov.cn/shenpan/xiangqing/2182.html)
@@ -662,6 +678,22 @@
 两个判决宣告前的罪行分别判拘役 5 个月与 6 个月时，第 69 条第 1 款允许在 6–11 个月内酌定，10 个月是其中一种结果。仅将第一罪的主刑换为有期徒刑 6 个月时，第 2 款规定执行有期徒刑 6 个月。Lean 复用 `principalPlan` 验证两组输入。对第二罪为合法的 1–6 个月拘役的所有情况，第二罪超过 1 个月时，这一转换会使可决定执行的主刑月数上限下降。
 
 上海虹口法院（2024）沪0109刑初448号判决记载过 5 与 6 个月拘役并罚为 10 个月的既往裁判。上面的两组输入是控制同一因素的规则比较。主刑种类和判决月数分别记录。羁押折抵、附加刑和实际执行另按适用规定处理；法答网第三十八批第 1 问讨论的是特定漏罪情形的羁押折抵。[《刑法》第 42、45、69 条](https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250311_1958931.html) · [虹口法院文书](https://www.hshfy.sh.cn/shfy/web/flws_view.jsp?pa=adGFoPaOoMjAyNKOpu6YwMTA50Myz9TQ0OLrFJndzeGg9MQPdcssPdcssz) · [最高法答问](https://www.court.gov.cn/zixun/xiangqing/504661.html) · [讨论 #232](https://github.com/lean-cn-law/lean-cn-law/issues/232)
+
+## 弹性延迟退休的劳动合同终止节点
+
+本模型只核验已有效约定弹性延迟退休的原有普通企业劳动关系，且没有其他解除、终止事由。达到法定退休年龄、结束弹性延迟退休、开始依法享受基本养老保险待遇是三个节点。到龄本身不能在有效延迟期间触发终止。到约定的退休时间，或者双方在延迟期间协商一致实际结束延迟退休时，劳动关系终止并按规定办理退休手续。养老金起领不决定这个终止节点。[仓内《劳动合同法》第44条](../corpus/labor_contract_law.md) · [市场监管总局文本](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) · [仓内《实施条例》第21条](../corpus/labor_contract_law_impl.md) · [国家行政法规库](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=284)
+
+| 法条及版本 | 建模边界 | Lean 核验 |
+| --- | --- | --- |
+| 人大常委会批准的[国务院《办法》](../corpus/gradual_retirement_decision.md)第3条，2025-01-01施行；人社部发〔2024〕94号[《暂行办法》](../corpus/flexible_retirement_interim_measures.md)第4、14条，同日施行 | 双方协商一致，在到龄前一个月书面明确，延迟不得超过三年，确定后不得再延长。过渡排除、书面手续和三年上限均按实际日期另行核实。模型另查两个端点跨月且月差不超过36，同月内开始并结束的初始约定不在模型范围内。 | `resolve_none_iff`、`delay_length_boundary`、`outside_date_window_rejected`、`resolved_months_bounded` |
+| 《劳动合同法》2012年修正版第44条第（六）项、《实施条例》国务院令第535号第21条，与《暂行办法》第5、6条一并适用 | 有效延迟期间按第5条延续，按第6条在结束节点终止。单位或职工的单方提议不改变约定。双方在延迟期间协商一致可以提前结束。 | `agreed_period_and_endpoint`、`unilateral_proposals_do_not_change`、`mutual_end_iff`、`mutual_endpoint_and_next_month` |
+| 《劳动合同法》第44条第（二）项与《暂行办法》第7–9条 | 最低缴费年限按**法定到龄年份**核定。对应的退休时间经经办机构审核通过后，养老金从该退休时间的**次月**起领，并非从审核发生月份的次月起领。未核实缴费达标、未获审核通过或审核的退休月份和实际结束月份不符时，模型不推断起领月。 | `pension_start_iff`、`pension_unscheduled_iff`、`pension_ground_iff`、`terminated_iff_end_reached` |
+
+本节复用 #299 收录的官方语料《决定》及其《办法》和《实施弹性退休制度暂行办法》。国务院《办法》与批准决定正文、四张附表构成具有法律效力的整体，因此该语料按全国人大常委会法律性决定的组成部分登记，不作独立行政法规处理。决定所附《办法》第3条提供法律依据，人社部发〔2024〕94号落实延迟期间及结束节点的规则。本模型不复算退休年龄或缴费阶梯。第4条第二款、第10、13、14条及国家另有规定的情形须先核对。这里不评估特殊人员、人事关系、已领基本养老金者、没有有效约定的超龄用工，或独立的辞职、解除和其他终止事由。月度结果表示事件发生后，不能推断事件当月的具体日序。双方提前结束也须先核实协商发生在延迟期间。[全国人大常委会公报2024年第5号，第738页](https://npcobserver.com/wp-content/uploads/2024/10/2024-NPCSC-Retiremeng-Age-Decision_Gazette.pdf#page=4) · [国务院《办法》及附表](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202501/t20250102_3979012.html) · [《暂行办法》原文](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202509/t20250929_4213668.html) · [人社部等部门答记者问](https://chinajob.mohrss.gov.cn/h5/c/2025-01-02/421886.shtml) · [福建省人社厅协议示范文本，使用说明第3、4项](https://rst.fujian.gov.cn/zw/gsgg/202507/t20250714_6967162.htm)
+
+交叉核验，人社部等五部门令第56号《超龄劳动者基本权益保障暂行规定》第23条自2026-07-01起确认，依国家规定弹性延迟退休期间适用劳动合同法等规定。法释〔2025〕12号第16条第（二）项是违法解除或终止后，法院**可以**认定合同不能继续履行的事由，不是到龄自动终止规则。第21条自2025-09-01起同时废止解释（一）第32条第1款，不废止该条其余部分，也未废止《实施条例》第21条。模型不判定违法性、继续履行救济或赔偿。[五部门令第56号第23、24条](https://www.cncaprc.gov.cn/xwllxw/771633.jhtml) · [最高法解释（二）第16、21条](../corpus/labor_dispute_interp2.md)
+
+**验收。** 2026-10到龄、书面约定至2027-10，到龄时合同不终止。2027-04单位单方提出提前退休，不改变合同延续和原约定。没有有效提前结束时，2027-10终止，审核通过的起领月为2027-11。双方若协商一致于2027-04结束，合同于该月终止，审核通过的起领月为2027-05。省略延迟例外的对照模型会在到龄后、有效结束前同时报终止和延续。完整模型在任意查询月排除该冲突，并分别核验延续和终止的适用区间。这是遗漏规则的回归样本，不新增立法缺陷。[模型与定理](../CnLaw/Semantics/DelayedRetirementTermination.lean) · [认领 #291](https://github.com/lean-cn-law/lean-cn-law/issues/291)
 
 ## 无固定期限劳动合同续订的法学复核
 
