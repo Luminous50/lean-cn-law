@@ -1,7 +1,6 @@
 import CnLaw.Kernel.Organization
 import CnLaw.Kernel.DatedReference
 import CnLaw.Kernel.TextPosition
-import CnLaw.Kernel.Edition
 import CnLaw.Semantics.Legislation.Authority
 import CnLaw.Semantics.Legislation.Conflict
 import CnLaw.Semantics.Legislation.Rules
@@ -28,20 +27,25 @@ import CnLaw.Generated.LegislationLaw
 3. **官方实证档案二：2023 年国务院机构改革与 2024 年《国务院组织法》第 14 条**：
    - 分别记录中国证监会 1998 年原直属事业单位阶段、`2023-03-10` 全国人大批准机构改革方案日、
      `2023-04-21` 证监会与国家发改委联合公告〔2023〕45 号启动企业债审核职责划转 6 个月过渡期
-     （至 `2023-10-20`，`2023-10-23` 转常规，〔2023〕54 号）、以及 `2023-10-29` 证监会“三定”规定施行日
-     （`2023-11-10` 公布），衔接 2023 年《立法法》第 91 条与 2024 年《国务院组织法》第 14 条，
-     并验证允许转委托场景下必须具备显式 `DelegationLink` 链条（仅凭主体 `OrgType` 合格绝不放行）。
-4. **官方实证档案三：2021-04-29 自贸试验区暂时调整决定与《会计法》2017→2024 双版本沿革**：
-   - 通过 `CnLaw.Edition.Version` 与 `CnLaw.Edition.Event` 复现 2017 年修正《会计法》第 36 条第 1 款
-     至 2024 年修正《会计法》（`2024-06-28` 通过，`2024-07-01` 施行）第 34 条第 1 款的真实版本切换与条号沿革；
-   - 参照执行区域以显式 `TerritoryRelation.referenceExecutionFor` 为依据；验证与查询无关的地域档案冲突
-     不会污染被查询条文。
+     （至 `2023-10-20`）、`2023-10-23` 证监会〔2023〕54 号及交易所公告企业债转常规受理审核日、
+     以及 `2023-10-29` 证监会“三定”规定施行日（`2023-11-10` 公布），衔接 2023 年《立法法》第 91 条与
+     2024 年《国务院组织法》第 14 条，并验证允许转委托场景下必须具备显式 `DelegationLink` 链条。
+4. **官方实证档案三：2021-04-29 自贸试验区暂时调整决定、《会计法》2017→2024 双版本沿革与财办会〔2025〕6 号衔接**：
+   - 未入库《会计法》采用不含摘要的 `ProvisionAddr` 与独立 `ExternalEdition` / `ExternalAmendmentEvent`
+     复现 2017 版第 36 条第 1 款至 2024 版（`2024-06-28` 通过，`2024-07-01` 施行）第 34 条第 1 款的
+     双版本切换与双向沿革，绝不向 `TextPosition.sha256` 填入非语料快照占位符；
+   - 按财政部办公厅《关于做好中介机构从事代理记账业务审批有序衔接工作的通知》（财办会〔2025〕6 号，
+     `2025-02-19` 印发、`2025-02-20` 公布）细分试点届满（`2024-06-30`）、2024 新法全国统一“告知承诺”
+     施行（`2024-07-01`）与存量机构补证衔接（截至 `2025-05-31`）；
+   - 多参照地域按同一 `ReferenceAreaCase` 逐一配对归属、适用依据与 `TerritoryRelation` 锚点，
+     验证甲地有依据而乙地无依据时乙地绝不借用甲地凭据，且无关地域档案冲突不污染被查询条文。
 5. **受控假设算例（明确与官方实证分离）**：
    - 在独立区块 `HypotheticalFixtures` 中检验期满无后续记录（`.postExpiryUndetermined`）、明确恢复、
      延长、修法分支，以及变界保码／改隶换码与废码复用拦截。
-6. **与 `DatedReference.resolveProvisionWith` 的端到端授权桥接**：
-   - 核验 `grantId`、`targetScope`、`kind`、实际查询日期 `queryDay`、地域锚定与授权链条的完整绑定，
-     并证明同 `grantId` 跨法冒用、跨措施类型冒用、跨日期错配、禁止转授权与已撤销机关冒用全部被拒绝。
+6. **与 `DatedReference.resolveProvisionWith` 的单日期同源授权桥接（`resolveProvisionWithOrgCerts`）**：
+   - 通过单一查询日期入口 `d` 与从已核实清单唯一解析的 `grantId`，完整绑定原子四元组
+     `(matter, kind, ancestorScope, targetScope)`、地域锚定与授权链条，并证明同授权跨事项冒用、
+     跨法冒用、重复/未登记 `grantId`、查询日期错配与已撤销机关冒用全部被拒绝。
 -/
 
 namespace CnLaw.Semantics.OrganizationAuthority
@@ -528,14 +532,16 @@ def empiricalTerritoryCodes : List TerritoryCodeRecord :=
 /-! ## 4. 官方实证组织档案（分阶段记录方案批准、职责划转过渡、三定生效与新政权成立日） -/
 
 /-- **官方实证组织沿革档案**：
-- **中国证监会（`csrcOrgId`）** 严格区分四个官方阶段：
+- **中国证监会（`csrcOrgId`）** 严格区分五个官方阶段：
   1. `1998-04-01`–`2023-03-10`：1998 年国务院机构改革确定的正部级国务院直属事业单位；
   2. `2023-03-10`–`2023-04-21`：十四届全国人大一次会议批准《国务院机构改革方案》确定调整为国务院直属机构
      （尚未启动企业债审核职责交接）；
-  3. `2023-04-21`–`2023-10-29`：2023 年 4 月 21 日证监会与国家发改委联合公告〔2023〕45 号启动企业债发行审核职责
-     划转 6 个月过渡期（至 2023-10-20；2023-10-23 起按〔2023〕54 号转常规）；
-  4. `2023-10-29` 起：《中国证券监督管理委员会职能配置、内设机构和人员编制规定》（“三定”规定）正式施行
-     （2023-11-10 正式公布），投资者保护职责划归国家金融监管总局，企业债审核职责正式落入三定职能。
+  3. `2023-04-21`–`2023-10-23`：2023 年 4 月 21 日证监会与国家发改委联合公告〔2023〕45 号启动企业债发行审核职责
+     划转 6 个月过渡期（过渡期至 `2023-10-20`）；
+  4. `2023-10-23`–`2023-10-29`：2023 年 10 月 20 日证监会〔2023〕54 号公告及沪深北交易所公告明确自
+     `2023-10-23` 起企业债正式转常规受理审核（早于“三定”规定施行日）；
+  5. `2023-10-29` 起：《中国证券监督管理委员会职能配置、内设机构和人员编制规定》（“三定”规定）正式施行
+     （`2023-11-10` 公布），投资者保护职责正式移出证监会三定职能、归国家金融监管总局，企业债审核正式落入三定职能。
 - **上海市原闸北区政府与新静安区政府**：
   严格区分 `2015-10-13` 国务院区划调整批复（`2015-11-04` 上海市工作大会启动筹建过渡）与
   `2016-03-30` 新静安区第一届人民代表大会第一次会议召开、新静安区人民政府正式依法履职两个时间节点。 -/
@@ -560,7 +566,7 @@ def empiricalOrgs : List OrgRecord :=
       superior := some stateCouncilOrgId, territory := cnNationalTerritoryId
       functions := ["national_audit"]
       begins := 19830915, ending := none, basisRef := "宪法第91条、国务院组织法、审计法" }
-  -- 中国证监会四阶段官方沿革
+  -- 中国证监会五阶段官方沿革
   , { org := csrcOrgId, name := "中国证券监督管理委员会", orgType := orgTypeDirectPublicInstitution
       superior := some stateCouncilOrgId, territory := cnNationalTerritoryId
       functions := ["securities_supervision", "investor_protection"]
@@ -575,9 +581,15 @@ def empiricalOrgs : List OrgRecord :=
   , { org := csrcOrgId, name := "中国证券监督管理委员会", orgType := orgTypeDirectAdminAgency
       superior := some stateCouncilOrgId, territory := cnNationalTerritoryId
       functions := ["securities_supervision", "investor_protection", "corporate_bond_issuance_review_transition"]
-      begins := 20230421, ending := some (20231029, .functionsTransferred)
+      begins := 20230421, ending := some (20231023, .functionsTransferred)
       successor := some csrcOrgId
-      basisRef := "2023-04-21证监会、国家发改委联合公告〔2023〕45号（企业债发行审核职责划转过渡期，2023-10-23转常规〔2023〕54号；投资者保护职责保留至2023-10-29三定施行）" }
+      basisRef := "2023-04-21证监会、国家发改委联合公告〔2023〕45号（企业债发行审核职责划转6个月过渡期，截至2023-10-20）" }
+  , { org := csrcOrgId, name := "中国证券监督管理委员会", orgType := orgTypeDirectAdminAgency
+      superior := some stateCouncilOrgId, territory := cnNationalTerritoryId
+      functions := ["securities_supervision", "investor_protection", "corporate_bond_issuance_review_regular"]
+      begins := 20231023, ending := some (20231029, .functionsTransferred)
+      successor := some csrcOrgId
+      basisRef := "2023-10-20证监会〔2023〕54号公告及沪深北交易所公告：自2023-10-23起企业债转常规受理审核（三定施行前）" }
   , { org := csrcOrgId, name := "中国证券监督管理委员会", orgType := orgTypeDirectAdminAgency
       superior := some stateCouncilOrgId, territory := cnNationalTerritoryId
       functions := ["securities_supervision", "corporate_bond_issuance_review"]
@@ -735,9 +747,10 @@ def samplePublicInstDirectAgencyClaim : AuthorityGrant :=
     grantee := HypotheticalFixtures.samplePublicInstOrgId
     matters := ["research_service"] }
 
-/-- 2023 年机构改革（四阶段精准日期）、2024 年《国务院组织法》第 14 条与显式授权链条回归定理：
-1. 证监会四阶段沿革：`2022-06-01`（原直属事业单位）→ `2023-03-20`（方案批准后、企业债交接前）→
-   `2023-06-01`（〔2023〕45 号过渡期，投资者保护职责仍在过渡）→ `2023-11-15`（`2023-10-29`“三定”施行后）；
+/-- 2023 年机构改革（五阶段精准日期）、2024 年《国务院组织法》第 14 条与显式授权链条回归定理：
+1. 证监会五阶段沿革：`2022-06-01`（原直属事业单位）→ `2023-03-20`（方案批准后、企业债交接前）→
+   `2023-06-01`（〔2023〕45 号六个月过渡期）→ `2023-10-25`（〔2023〕54 号起常规移交交易所，三定施行前）→
+   `2023-11-15`（`2023-10-29`“三定”施行后）；
    国家金融监督管理总局在 `2023-04-01`（正式挂牌 `2023-05-18` 之前）为 `.notYetEstablished`，`2023-06-01` 为 `.active`；
 2. 2024《国务院组织法》第 14 条与 2023《立法法》第 91 条权限核验、施行前一日拒绝、越权拒绝、
    单一组织隶属关系不替代法定权限；
@@ -770,19 +783,22 @@ theorem csrc_2023_reform_and_2024_organic_law_regression :
         begins := 20240201
         ending := some 20250201
         basisRef := "受控假设对照：显式转委托链条" }
-    -- 1. 证监会四阶段与国家金融监管总局挂牌时点严格区分（纯实证 empiricalOrgs）
+    -- 1. 证监会五阶段（区分 10-23 转常规与 10-29 三定生效）与国家金融监管总局挂牌时点严格区分
     (match resolveOrgAt empiricalOrgs csrcOrgId 20220601,
            resolveOrgAt empiricalOrgs csrcOrgId 20230320,
            resolveOrgAt empiricalOrgs csrcOrgId 20230601,
+           resolveOrgAt empiricalOrgs csrcOrgId 20231025,
            resolveOrgAt empiricalOrgs csrcOrgId 20231115 with
-      | .active r1, .active r2, .active r3, .active r4 =>
+      | .active r1, .active r2, .active r3, .active r4, .active r5 =>
         r1.orgType == orgTypeDirectPublicInstitution &&
         r2.orgType == orgTypeDirectAdminAgency && !r2.functions.contains "corporate_bond_issuance_review_transition" &&
         r3.functions.contains "corporate_bond_issuance_review_transition" &&
         r3.functions.contains "investor_protection" &&
-        r4.functions.contains "corporate_bond_issuance_review" &&
-        !r4.functions.contains "investor_protection"
-      | _, _, _, _ => false) = true ∧
+        r4.functions.contains "corporate_bond_issuance_review_regular" &&
+        r4.functions.contains "investor_protection" &&
+        r5.functions.contains "corporate_bond_issuance_review" &&
+        !r5.functions.contains "investor_protection"
+      | _, _, _, _, _ => false) = true ∧
     resolveOrgAt empiricalOrgs nfraOrgId 20230401 = .notYetEstablished ∧
     (match resolveOrgAt empiricalOrgs nfraOrgId 20230601 with
       | .active r => r.orgType == orgTypeDirectAdminAgency
@@ -901,46 +917,165 @@ theorem substantive_entrustment_and_art12_adapter_regression :
   dsimp only
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-! ## 6. 官方实证档案三：2021-04-29 自贸区暂时调整决定与《会计法》2017→2024 双版本沿革 -/
+/-! ## 6. 官方实证档案三：2021-04-29 自贸区暂时调整决定、《会计法》2017→2024 双版本沿革与财办会〔2025〕6 号衔接 -/
+
+/-- 尚未入库 `corpus/` 的外部官方版本元数据（严格不占用 `TextPosition.sha256`，
+待正文逐字入库并锁定清单 SHA-256 后再使用 `TextPosition` / `Edition.Version`）。 -/
+structure ExternalEdition where
+  instrument : String
+  editionId : String
+  firstDay : Day
+  ending : Option (Day × EndReason)
+  sourceRef : String
+  deriving DecidableEq, Repr
+
+def ExternalEdition.validInterval (e : ExternalEdition) : Bool :=
+  match e.ending with
+  | none => true
+  | some (stop, _) => e.firstDay < stop
+
+def ExternalEdition.inForceOn (e : ExternalEdition) (d : Day) : Bool :=
+  intervalContains e.firstDay (e.ending.map Prod.fst) d
+
+private def externalEditionsHaveOverlap : List ExternalEdition → Bool
+  | [] => false
+  | e :: rest =>
+    rest.any (fun e' =>
+      intervalsOverlap e.firstDay (e.ending.map Prod.fst) e'.firstDay (e'.ending.map Prod.fst)) ||
+    externalEditionsHaveOverlap rest
+
+/-- 按日期解析外部版本（fail-closed：同一法规存在畸形或重叠时间窗时一律返回 `none`）。 -/
+def ExternalEdition.lookup (editions : List ExternalEdition) (instrument : String)
+    (d : Day) : Option ExternalEdition :=
+  let matching := editions.filter (fun e => e.instrument == instrument)
+  if !matching.all ExternalEdition.validInterval || externalEditionsHaveOverlap matching then
+    none
+  else
+    match matching.filter (fun e => e.inForceOn d) with
+    | [e] => some e
+    | _ => none
+
+/-- 外部未入库法规条款变更（使用不含摘要的 `ProvisionAddr`，绝不伪造 `TextPosition.sha256`）。 -/
+structure ExternalProvisionChange where
+  before : List ProvisionAddr
+  after : List ProvisionAddr
+  deriving DecidableEq, Repr
+
+structure ExternalAmendmentEvent where
+  id : String
+  decided : Day
+  effective : Day
+  source : String
+  oldEdition : String
+  newEdition : String
+  changes : List ExternalProvisionChange
+  deriving DecidableEq, Repr
+
+def ExternalAmendmentEvent.successors (ev : ExternalAmendmentEvent) (p : ProvisionAddr) :
+    List ProvisionAddr :=
+  (ev.changes.filter (fun c => c.before.contains p)).flatMap ExternalProvisionChange.after
+
+def ExternalAmendmentEvent.predecessors (ev : ExternalAmendmentEvent) (p : ProvisionAddr) :
+    List ProvisionAddr :=
+  (ev.changes.filter (fun c => c.after.contains p)).flatMap ExternalProvisionChange.before
+
+theorem externalAmendment_predecessor_iff_successor (ev : ExternalAmendmentEvent)
+    (old new : ProvisionAddr) :
+    old ∈ ev.predecessors new ↔ new ∈ ev.successors old := by
+  simp only [ExternalAmendmentEvent.predecessors, ExternalAmendmentEvent.successors,
+    List.mem_flatMap, List.mem_filter, List.contains_iff_mem]
+  constructor <;> rintro ⟨c, ⟨hc, h1⟩, h2⟩ <;> exact ⟨c, ⟨hc, h2⟩, h1⟩
 
 /-- 2017 年修正《会计法》（`2017-11-05` 施行，`2024-07-01` 由 2024 年修正本取代）与
 2024 年修正《会计法》（`2024-06-28` 十四届全国人大常委会第十次会议通过，`2024-07-01` 施行）
-双版本沿革模型：原 2017 年第 36 条第 1 款在 2024 年修正本中重编为第 34 条第 1 款。
-注：因《会计法》正文尚未作为独立语料文件入库 `corpus/`，此处 `sha256` 字段采用外部官方版本
-占位标识（`external-official-*`），非 `corpus/manifest.json` 校验摘要。 -/
-def accountingLaw2017Version : Edition.Version :=
+外部版本与条号沿革（原 2017 第 36 条第 1 款 → 2024 第 34 条第 1 款）。 -/
+def accountingLaw2017Edition : ExternalEdition :=
   { instrument := "accounting_law"
-    corpusId := "accounting_law_2017"
-    sha256 := "external-official-20171105"
+    editionId := "accounting_law_2017"
     firstDay := 20171105
-    ending := some (20240701, .superseded) }
+    ending := some (20240701, .superseded)
+    sourceRef := "2017年11月4日第十二届全国人大常委会第三十次会议修正，2017年11月5日施行" }
 
-def accountingLaw2024Version : Edition.Version :=
+def accountingLaw2024Edition : ExternalEdition :=
   { instrument := "accounting_law"
-    corpusId := "accounting_law_2024"
-    sha256 := "external-official-20240701"
+    editionId := "accounting_law_2024"
     firstDay := 20240701
-    ending := none }
+    ending := none
+    sourceRef := "2024年6月28日第十四届全国人大常委会第十次会议修正，2024年7月1日施行" }
 
-def accountingLawVersions : List Edition.Version :=
-  [accountingLaw2017Version, accountingLaw2024Version]
+def accountingLawEditions : List ExternalEdition :=
+  [accountingLaw2017Edition, accountingLaw2024Edition]
 
-def accounting2017Art36P1Pos : TextPosition :=
-  ⟨"accounting_law_2017", "external-official-20171105", ⟨36, 0⟩, [1]⟩
+def accounting2017Art36P1Addr : ProvisionAddr :=
+  ⟨"accounting_law_2017", ⟨36, 0⟩, [1]⟩
 
-def accounting2024Art34P1Pos : TextPosition :=
-  ⟨"accounting_law_2024", "external-official-20240701", ⟨34, 0⟩, [1]⟩
+def accounting2024Art34P1Addr : ProvisionAddr :=
+  ⟨"accounting_law_2024", ⟨34, 0⟩, [1]⟩
 
-/-- 2024 年 6 月 28 日《关于修改〈中华人民共和国会计法〉的决定》条款沿革事件（2017 第 36 条第 1 款 → 2024 第 34 条第 1 款）。 -/
-def accountingLaw2024AmendmentEvent : Edition.Event :=
+/-- 2024 年 6 月 28 日《关于修改〈中华人民共和国会计法〉的决定》外部条号沿革事件（2017 第 36 条第 1 款 → 2024 第 34 条第 1 款）。 -/
+def accountingLaw2024AmendmentEvent : ExternalAmendmentEvent :=
   { id := "accounting_law_2024_amendment"
-    kind := .amendment
     decided := 20240628
     effective := 20240701
     source := "第十四届全国人大常委会第十次会议关于修改《中华人民共和国会计法》的决定（2024年6月28日通过，2024年7月1日施行）"
-    oldEditions := ["accounting_law_2017"]
-    newEditions := ["accounting_law_2024"]
-    changes := [⟨[accounting2017Art36P1Pos], [accounting2024Art34P1Pos]⟩] }
+    oldEdition := "accounting_law_2017"
+    newEdition := "accounting_law_2024"
+    changes := [⟨[accounting2017Art36P1Addr], [accounting2024Art34P1Addr]⟩] }
+
+/-- 财政部办公厅《关于做好中介机构从事代理记账业务审批有序衔接工作的通知》（财办会〔2025〕6 号，
+2025-02-19 印发、2025-02-20 公布）针对自贸区代理记账试点 2024-06-30 届满与 2024 新《会计法》
+2024-07-01 施行后的四类主体衔接分类。 -/
+inductive BookkeepingAgencyClass where
+  | prePilotLicensed
+  | pilotRegisteredUnlicensed
+  | pilotUnregistered
+  | newApplicantAfter20240701
+  deriving DecidableEq, Repr
+
+inductive BookkeepingTransitionOutcome where
+  /-- 2021-04-29 自贸区试点决定仍在有效期内（截至 2024-06-30） -/
+  | pilotStillRunning
+  /-- 试点前已依法取得代理记账许可证书的，原证书继续有效 -/
+  | existingLicenseRemainsValid
+  /-- 2024 新《会计法》第 34 条自 2024-07-01 施行（恢复“经批准设立”要求），财办会〔2025〕6 号印发前（2024-07-01 至 2025-02-18）新申请仍须法定审批但全国统一告知承诺衔接口径尚未印发 -/
+  | statutoryApprovalRequiredPendingNotice
+  /-- 试点 2024-06-30 届满后至财办会〔2025〕6 号 2025-02-19 印发前，试点期存量机构过渡办法尚未印发 -/
+  | postExpiryPendingTransitionNotice
+  /-- 财办会〔2025〕6 号（2025-02-19 起）：全国统一以“告知承诺”方式申请行政审批 -/
+  | nationwideNotificationCommitmentApproval
+  /-- 财办会〔2025〕6 号（2025-02-19 起至 2025-05-31）：试点期已在平台注册的存量机构补充材料、重新审核发证 -/
+  | supplementMaterialsForReissue
+  /-- 财办会〔2025〕6 号（2025-02-19 起至 2025-05-31）：试点期未在平台注册的存量机构按要求补充申请许可 -/
+  | applySupplementaryLicense
+  /-- 超过 2025-05-31 集中过渡期后，未完成补证的存量机构处于逾期未决状态（须由财政部门另行核查处理） -/
+  | pastTransitionWindowUndetermined
+  deriving DecidableEq, Repr
+
+/-- 财办会〔2025〕6 号四阶段有序衔接规则：
+1. `d < 20240701`：自贸区试点仍在运行（截至 `2024-06-30`）；
+2. `20240701 ≤ d < 20250219`：2024 新《会计法》第 34 条已施行但 `财办会〔2025〕6 号` 尚未印发，
+   不溯及适用通知中的“告知承诺”与存量补证口径；
+3. `20250219 ≤ d ≤ 20250531`：`财办会〔2025〕6 号` 集中衔接期（全国统一告知承诺 + 两类存量机构分类补证）；
+4. `20250531 < d`：集中补证窗口关闭，未补证存量机构转入逾期未决。 -/
+def ftzBookkeepingTransition2025 (cls : BookkeepingAgencyClass) (d : Day) :
+    BookkeepingTransitionOutcome :=
+  if d < 20240701 then
+    .pilotStillRunning
+  else if d < 20250219 then
+    match cls with
+    | .prePilotLicensed => .existingLicenseRemainsValid
+    | .newApplicantAfter20240701 => .statutoryApprovalRequiredPendingNotice
+    | .pilotRegisteredUnlicensed | .pilotUnregistered => .postExpiryPendingTransitionNotice
+  else
+    match cls with
+    | .newApplicantAfter20240701 => .nationwideNotificationCommitmentApproval
+    | .prePilotLicensed => .existingLicenseRemainsValid
+    | .pilotRegisteredUnlicensed =>
+      if d ≤ 20250531 then .supplementMaterialsForReissue
+      else .pastTransitionWindowUndetermined
+    | .pilotUnregistered =>
+      if d ≤ 20250531 then .applySupplementaryLicense
+      else .pastTransitionWindowUndetermined
 
 /-- 《会计法》双版本全国文本效力窗口（实证：`2017` 版于 `2024-07-01` 被 `2024` 版取代）。 -/
 def accountingLawEmpiricalWindows : List ProvisionWindow :=
@@ -950,7 +1085,7 @@ def accountingLawEmpiricalWindows : List ProvisionWindow :=
 
 /-- 2021-04-29 全国人大常委会自贸试验区暂时调整适用决定（《会计法》2017 修正本第 36 条第 1 款）：
 - 通过时依据 **2015 年《立法法》第 13 条**（2023 年修正后重编为**第 16 条**并增补第 2 款）；
-- `2021-07-01` 施行，期限三年至 `2024-07-01`；
+- `2021-07-01` 施行，期限三年至 `2024-06-30` 届满（半开区间 `[20210701, 20240701)`）；
 - 参照执行区域绑定显式 `TerritoryRelation.referenceExecutionFor`（`pilotFtzHostCountyId`）。 -/
 def ftzAccounting2017Adj : TempAdjustment :=
   { adjustmentId := "npcsc-20210429-ftz-accounting2017-art36-p1"
@@ -970,24 +1105,30 @@ def ftzAccounting2017Adj : TempAdjustment :=
       { sourceKind := "npc_sc_decision"
         title := "全国人民代表大会常务委员会关于授权国务院在自由贸易试验区暂时调整适用有关法律规定的决定"
         provision := none
-        citation := "2021年4月29日第十三届全国人大常委会第二十八次会议依据2015年《立法法》第13条（2023年修正后为第16条）通过，2021年7月1日起施行，期限三年" }
+        citation := "2021年4月29日第十三届全国人大常委会第二十八次会议依据2015年《立法法》第13条（2023年修正后为第16条）通过，2021年7月1日起施行，期限三年（至2024年6月30日届满）" }
     postExpiry := .amended 20240701 "2024年6月28日《关于修改〈中华人民共和国会计法〉的决定》（2024年7月1日施行，原第36条改为第34条）" }
 
-/-- **官方实证回归**：2021 年自贸试验区授权决定 + 《会计法》2017→2024 双版本沿革 +
-显式参照区关系依据 + 无关地域档案冲突隔离：
-1. `2022-05-01`：`Edition.lookup` 选中 `accounting_law_2017`；全国文本 `.inForce`；
-   自贸区内 `.temporarilyAdjusted ... false`；区外 `.inForceUnmodified`；
-   具有显式 `.referenceExecutionFor` 关系的所在县 → `.temporarilyAdjusted ... true`；
-   无参照执行关系的真实非自贸区市辖区（上海市新静安区 `shJinganNewId`）→ `.unanchored`；
+/-- **官方实证回归**：2021 年自贸试验区授权决定 + 《会计法》2017→2024 双版本沿革（`ProvisionAddr`，
+零伪造摘要）+ 财办会〔2025〕6 号存量补证衔接 + 多参照区同区配对回归 + 无关地域档案冲突隔离：
+1. `2022-05-01`：`ExternalEdition.lookup` 选中 `accounting_law_2017`；自贸区内 `.temporarilyAdjusted ... false`；
+   区外 `.inForceUnmodified`；有显式 `.referenceExecutionFor` 关系的所在县 → `.temporarilyAdjusted ... true`；
    功能区归属未知 → `.undetermined .territoryMembershipUndetermined`；
-2. `2021-06-30`（施行前一日）：区内仍 `.inForceUnmodified`；
-3. `2024-07-01`（2024 修正《会计法》施行日）：`Edition.lookup` 切换至 `accounting_law_2024`；
-   沿革事件将 `accounting_law_2017` 第 36 条第 1 款映射为 `accounting_law_2024` 第 34 条第 1 款（双向可溯）；
-   旧版第 36 条第 1 款文本效力为 `.textNotInForce .superseded`，新版第 34 条第 1 款为 `.inForceUnmodified`；
-4. **无关地域档案冲突隔离**：即使档案中存在与本查询无关的地域冲突（如在 `shJinganNewId` 注入重叠冲突，
-   且调整列表中还包含指向该冲突地域的另一部法调整项），查询 `accounting_law_2017` 第 36 条第 1 款
-   仍正常返回 `.temporarilyAdjusted`，绝不被无关地域冲突污染！ -/
+2. **多参照区同区配对回归（甲地有依据、乙地无依据）**：
+   即使调整项的 `referenceTerritories` 同时列出无关系依据的新静安区（`shJinganNewId`）与有关系依据的
+   所在县（`pilotFtzHostCountyId`），案件实际位于新静安区时仍返回 `.inForceUnmodified`（绝不借用
+   所在县的参照关系依据！），而案件实际位于所在县时返回 `.temporarilyAdjusted ... true`；
+3. `2021-06-30`（施行前一日）：区内仍 `.inForceUnmodified`；
+4. `2024-07-01`（试点于 `2024-06-30` 届满、2024 修正《会计法》施行）：`ExternalEdition.lookup` 切换至
+   `accounting_law_2024`；双向沿革 `2017 Art.36(1) ↔ 2024 Art.34(1)`；旧版 `.textNotInForce .superseded`，
+   新版 `.inForceUnmodified`；
+5. **财办会〔2025〕6 号存量补证衔接**：区分新设机构全国统一告知承诺、试点前已持证继续有效、
+   平台已注册存量补证（截至 `2025-05-31`）、未注册存量补申及逾期未决；
+6. **无关地域档案冲突隔离**：在 `shJinganNewId` 注入重叠冲突且挂接另一部法调整项，仍不影响本条查询。 -/
 theorem ftz_2021_empirical_accounting_two_editions_and_isolation :
+    let hostRef : TerritoryRefMode := .referenceArea pilotFtzTerritoryId pilotFtzHostCountyId
+    let jinganRef : TerritoryRefMode := .referenceArea pilotFtzTerritoryId shJinganNewId
+    let multiRefAdj : TempAdjustment :=
+      { ftzAccounting2017Adj with referenceTerritories := [jinganRef, hostRef] }
     let corruptedTerritories : List TerritoryRecord :=
       empiricalTerritories ++
         [{ territory := shJinganNewId, name := "受控冲突测试记录", kind := "district"
@@ -1000,52 +1141,76 @@ theorem ftz_2021_empirical_accounting_two_editions_and_isolation :
         territory := .dynamicDivision shJinganNewId
         referenceTerritories := [] }
     let ctx2022InFtz : CaseContext :=
-      ⟨20220501, "bookkeeping_agency_approval", .established, .negated, .negated⟩
-    -- 1. 版本选择与 2017→2024 第36条→第34条沿革
-    Edition.lookup accountingLawVersions "accounting_law" 20220501 = .unique accountingLaw2017Version ∧
-    Edition.lookup accountingLawVersions "accounting_law" 20240701 = .unique accountingLaw2024Version ∧
-    accountingLaw2024AmendmentEvent.successors accounting2017Art36P1Pos = [accounting2024Art34P1Pos] ∧
-    accountingLaw2024AmendmentEvent.predecessors accounting2024Art34P1Pos = [accounting2017Art36P1Pos] ∧
+      ⟨20220501, "bookkeeping_agency_approval", .established, []⟩
+    -- 1. 外部双版本选择与 2017→2024 第36条→第34条沿革（纯 ProvisionAddr，零伪造 sha256）
+    ExternalEdition.lookup accountingLawEditions "accounting_law" 20220501 = some accountingLaw2017Edition ∧
+    ExternalEdition.lookup accountingLawEditions "accounting_law" 20240701 = some accountingLaw2024Edition ∧
+    accountingLaw2024AmendmentEvent.successors accounting2017Art36P1Addr = [accounting2024Art34P1Addr] ∧
+    accountingLaw2024AmendmentEvent.predecessors accounting2024Art34P1Addr = [accounting2017Art36P1Addr] ∧
     -- 2. 2021-06-30（施行前一日）区内适用原法
     evaluateProvisionWithAdjustments (fun _ => false) [] accountingLawEmpiricalWindows
       empiricalOrgs empiricalTerritories empiricalTerritoryRelations
-      [(ftzAccounting2017Adj, ⟨20210630, "bookkeeping_agency_approval", .established, .negated, .negated⟩)]
+      [(ftzAccounting2017Adj, ⟨20210630, "bookkeeping_agency_approval", .established, []⟩)]
       "accounting_law_2017" ⟨36, 0⟩ [1] 20210630 = .inForceUnmodified ∧
-    -- 3. 2022-05-01：自贸区内暂时调整、区外原法、有关系参照县调整、无关系区未锚定、边界未知未决
+    -- 3. 2022-05-01：自贸区内暂时调整、区外原法、边界未知未决
     evaluateProvisionWithAdjustments (fun _ => false) [] accountingLawEmpiricalWindows
       empiricalOrgs empiricalTerritories empiricalTerritoryRelations
       [(ftzAccounting2017Adj, ctx2022InFtz)]
       "accounting_law_2017" ⟨36, 0⟩ [1] 20220501 = .temporarilyAdjusted ftzAccounting2017Adj false ∧
     evaluateProvisionWithAdjustments (fun _ => false) [] accountingLawEmpiricalWindows
       empiricalOrgs empiricalTerritories empiricalTerritoryRelations
-      [(ftzAccounting2017Adj, ⟨20220501, "bookkeeping_agency_approval", .negated, .negated, .negated⟩)]
+      [(ftzAccounting2017Adj, ⟨20220501, "bookkeeping_agency_approval", .negated, []⟩)]
       "accounting_law_2017" ⟨36, 0⟩ [1] 20220501 = .inForceUnmodified ∧
     evaluateProvisionWithAdjustments (fun _ => false) [] accountingLawEmpiricalWindows
       empiricalOrgs empiricalTerritories empiricalTerritoryRelations
-      [(ftzAccounting2017Adj, ⟨20220501, "bookkeeping_agency_approval", .negated, .established, .established⟩)]
-      "accounting_law_2017" ⟨36, 0⟩ [1] 20220501 = .temporarilyAdjusted ftzAccounting2017Adj true ∧
-    territoryRefAnchored empiricalTerritories empiricalTerritoryRelations
-      (.referenceArea pilotFtzTerritoryId shJinganNewId) 20220501 = .unanchored ∧
-    evaluateProvisionWithAdjustments (fun _ => false) [] accountingLawEmpiricalWindows
-      empiricalOrgs empiricalTerritories empiricalTerritoryRelations
-      [(ftzAccounting2017Adj, ⟨20220501, "bookkeeping_agency_approval", .undetermined, .negated, .negated⟩)]
+      [(ftzAccounting2017Adj, ⟨20220501, "bookkeeping_agency_approval", .undetermined, []⟩)]
       "accounting_law_2017" ⟨36, 0⟩ [1] 20220501 = .undetermined .territoryMembershipUndetermined ∧
-    -- 4. 2024-07-01：2017 版已取代，2024 版第 34 条第 1 款全国生效
+    -- 4. 多参照区同区配对回归：referenceTerritories 同时含 jinganRef（无依据）与 hostRef（有依据）
+    --    a) 案件位于无依据的新静安区 → 绝不借用 hostRef 凭据，返回 inForceUnmodified
     evaluateProvisionWithAdjustments (fun _ => false) [] accountingLawEmpiricalWindows
       empiricalOrgs empiricalTerritories empiricalTerritoryRelations
-      [(ftzAccounting2017Adj, ⟨20240701, "bookkeeping_agency_approval", .established, .negated, .negated⟩)]
+      [(multiRefAdj, ⟨20220501, "bookkeeping_agency_approval", .negated, [⟨jinganRef, .established, .established⟩]⟩)]
+      "accounting_law_2017" ⟨36, 0⟩ [1] 20220501 = .inForceUnmodified ∧
+    --    b) 案件位于有依据的自贸区所在县 → 返回 temporarilyAdjusted multiRefAdj true
+    evaluateProvisionWithAdjustments (fun _ => false) [] accountingLawEmpiricalWindows
+      empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      [(multiRefAdj, ⟨20220501, "bookkeeping_agency_approval", .negated, [⟨hostRef, .established, .established⟩]⟩)]
+      "accounting_law_2017" ⟨36, 0⟩ [1] 20220501 = .temporarilyAdjusted multiRefAdj true ∧
+    --    c) 同一参照区（hostRef）出现相互矛盾的重复 ReferenceAreaCase → fail-closed 返回 .conflict
+    evaluateProvisionWithAdjustments (fun _ => false) [] accountingLawEmpiricalWindows
+      empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      [(multiRefAdj, ⟨20220501, "bookkeeping_agency_approval", .negated,
+        [⟨hostRef, .established, .established⟩, ⟨hostRef, .negated, .negated⟩]⟩)]
+      "accounting_law_2017" ⟨36, 0⟩ [1] 20220501 = .conflict ∧
+    --    d) 外部版本列表存在重叠时间窗时 ExternalEdition.lookup fail-closed 返回 none
+    ExternalEdition.lookup
+      (accountingLawEditions ++ [{ accountingLaw2024Edition with editionId := "overlapping-dup", firstDay := 20240101 }])
+      "accounting_law" 20220501 = none ∧
+    -- 5. 2024-07-01：2017 版已取代，2024 版第 34 条第 1 款全国生效
+    evaluateProvisionWithAdjustments (fun _ => false) [] accountingLawEmpiricalWindows
+      empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      [(ftzAccounting2017Adj, ⟨20240701, "bookkeeping_agency_approval", .established, []⟩)]
       "accounting_law_2017" ⟨36, 0⟩ [1] 20240701 = .textNotInForce .superseded ∧
     evaluateProvisionWithAdjustments (fun _ => false) [] accountingLawEmpiricalWindows
       empiricalOrgs empiricalTerritories empiricalTerritoryRelations
-      [(ftzAccounting2017Adj, ⟨20240701, "bookkeeping_agency_approval", .established, .negated, .negated⟩)]
+      [(ftzAccounting2017Adj, ⟨20240701, "bookkeeping_agency_approval", .established, []⟩)]
       "accounting_law_2024" ⟨34, 0⟩ [1] 20240701 = .inForceUnmodified ∧
-    -- 5. 与查询无关的地域档案冲突（含另一部法挂接该冲突地域）不影响会计法第 36 条第 1 款查询结果
+    -- 6. 财办会〔2025〕6 号四阶段精确边界（2024-06-30 / 2024-07-01 / 2025-02-18 / 2025-02-19 / 2025-05-31 / 2025-06-01）
+    ftzBookkeepingTransition2025 .pilotRegisteredUnlicensed 20240630 = .pilotStillRunning ∧
+    ftzBookkeepingTransition2025 .newApplicantAfter20240701 20240701 = .statutoryApprovalRequiredPendingNotice ∧
+    ftzBookkeepingTransition2025 .pilotRegisteredUnlicensed 20250218 = .postExpiryPendingTransitionNotice ∧
+    ftzBookkeepingTransition2025 .newApplicantAfter20240701 20250219 = .nationwideNotificationCommitmentApproval ∧
+    ftzBookkeepingTransition2025 .prePilotLicensed 20250218 = .existingLicenseRemainsValid ∧
+    ftzBookkeepingTransition2025 .pilotRegisteredUnlicensed 20250531 = .supplementMaterialsForReissue ∧
+    ftzBookkeepingTransition2025 .pilotRegisteredUnlicensed 20250601 = .pastTransitionWindowUndetermined ∧
+    ftzBookkeepingTransition2025 .pilotUnregistered 20250531 = .applySupplementaryLicense ∧
+    -- 7. 与查询无关的地域档案冲突（含另一部法挂接该冲突地域）不影响会计法第 36 条第 1 款查询结果
     evaluateProvisionWithAdjustments (fun _ => false) [] accountingLawEmpiricalWindows
       empiricalOrgs corruptedTerritories empiricalTerritoryRelations
       [(unrelatedConflictedAdj, ctx2022InFtz), (ftzAccounting2017Adj, ctx2022InFtz)]
       "accounting_law_2017" ⟨36, 0⟩ [1] 20220501 = .temporarilyAdjusted ftzAccounting2017Adj false := by
   dsimp only
-  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-! ## 7. 受控假设算例（与上方官方实证档案严格隔离） -/
 
@@ -1121,40 +1286,38 @@ theorem hypothetical_code_and_post_expiry_branches_regression :
     -- 2. 期满无后续记录 → postExpiryUndetermined（不推定延续或恢复）
     evaluateProvisionWithAdjustments (fun _ => false) [] hypRows
       empiricalOrgs empiricalTerritories empiricalTerritoryRelations
-      [(hypAdjNone, ⟨20240701, "bookkeeping_agency_approval", .established, .negated, .negated⟩)]
+      [(hypAdjNone, ⟨20240701, "bookkeeping_agency_approval", .established, []⟩)]
       "hypothetical_pilot_statute" ⟨10, 0⟩ [1] 20240701 = .postExpiryUndetermined hypAdjNone ∧
     -- 3. 明确恢复生效后，即使功能区边界未知仍恢复为 inForceUnmodified
     evaluateProvisionWithAdjustments (fun _ => false) [] hypRows
       empiricalOrgs empiricalTerritories empiricalTerritoryRelations
-      [(hypAdjRestored, ⟨20240701, "bookkeeping_agency_approval", .undetermined, .negated, .negated⟩)]
+      [(hypAdjRestored, ⟨20240701, "bookkeeping_agency_approval", .undetermined, []⟩)]
       "hypothetical_pilot_statute" ⟨10, 0⟩ [1] 20240701 = .inForceUnmodified ∧
     -- 4. 明确延长期间内继续调整，延长期届满后再无决定仍返回 postExpiryUndetermined
     evaluateProvisionWithAdjustments (fun _ => false) [] hypRows
       empiricalOrgs empiricalTerritories empiricalTerritoryRelations
-      [(hypAdjExtended, ⟨20250101, "bookkeeping_agency_approval", .established, .negated, .negated⟩)]
+      [(hypAdjExtended, ⟨20250101, "bookkeeping_agency_approval", .established, []⟩)]
       "hypothetical_pilot_statute" ⟨10, 0⟩ [1] 20250101 = .temporarilyAdjusted hypAdjExtended false ∧
     evaluateProvisionWithAdjustments (fun _ => false) [] hypRows
       empiricalOrgs empiricalTerritories empiricalTerritoryRelations
-      [(hypAdjExtended, ⟨20260701, "bookkeeping_agency_approval", .established, .negated, .negated⟩)]
+      [(hypAdjExtended, ⟨20260701, "bookkeeping_agency_approval", .established, []⟩)]
       "hypothetical_pilot_statute" ⟨10, 0⟩ [1] 20260701 = .postExpiryUndetermined hypAdjExtended := by
   dsimp only
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-! ## 8. 与 `DatedReference.resolveProvisionWith` 的端到端全要素绑定授权桥接验证 -/
+/-! ## 8. 与 `DatedReference.resolveProvisionWith` 的单日期同源全要素授权桥接验证 -/
 
-/-- 端到端全要素原子绑定桥接算例：由 `verifyBoundaryExceptionWith` 将组织权限、地域锚定、
-`grantId`、原子三元组 `⟨kind, ancestorScope, targetScope⟩`、实际查询日期 `queryDay` 与
-`DelegationLink` 授权链条一并接入 `DatedReference.resolveProvisionWith`：
-1. 全要素匹配的合法证书在 `2024-04-01` 解析为 `.determined .inForce (.direct ...)`；
-2. 主法生效后（`2024-08-01`）历史提前施行核验仍正常通过，返回 `.determined .inForce (.direct ...)`；
-3. **跨法冒用拦截**：同一个 `grantId` 与请求套用到**另一部法**（`other_statute`）→ `.conflict`；
-4. **越级伪造 `ancestorScope` 拦截**：仅授权条级上级例外却伪造整法级 `ancestorScope` → 验真返回 `false`；
-5. **笛卡尔交叉配对拦截**：同时授权 `(Art 10, earlyCommencement)` 与 `(Art 20, retainedValidity)` 的同一授权，
-   试图交叉认证 `(Art 10, retainedValidity)` → 验真返回 `false`；
-6. **查询日期错配拦截**：在例外有效期内以 `request.day = 2024-04-01` 为 `queryDay = 2024-05-01` 背书 → `.conflict`；
-7. **禁止转授权拦截**与**已撤销机关跨期冒用拦截** → `.conflict`；
-8. **桥接中的显式授权链条验证**：可转委托授权下，无 `DelegationLink` 链条返回 `.conflict`，
-   提供有效 `DelegationLink` 链条返回 `.determined .inForce (.direct ...)`。 -/
+/-- 端到端单日期同源桥接算例（使用 `resolveProvisionWithOrgCerts`，由同一日期 `d` 驱动证书
+核验与条款效力解析，并由已核实 `grants` 清单按 `grantId` 唯一解析授权）：
+1. 全要素原子四元组 `(matter, kind, ancestorScope, targetScope)` 匹配的合法证书在 `2024-04-01`
+   与主法生效后 `2024-08-01` 均通过；
+2. **同授权跨事项冒用拦截**：同一授权涵盖 `matter_a` 与 `matter_b`，但 `ex` 仅绑定 `matter_a`；
+   以 `matter_b` 请求给该例外验真 → `.conflict`；
+3. **未登记或重复 `grantId` 拦截**：`grantId` 在已核实清单中缺失或重复出现 → `.conflict`；
+4. **跨法冒用、越级伪造 `ancestorScope`、`(kind, targetScope)` 交叉配对拦截** → 拒绝；
+5. **实际查询日期错配拦截**：在 `resolveProvisionWithOrgCerts ... 20240501` 中使用 `request.day = 20240401`
+   凭证 → `.conflict`（统一入口杜绝回调日期与查询日期分离）；
+6. **禁止转授权、已撤销机关冒用与 `DelegationLink` 授权链条桥接正反回归**。 -/
 theorem dated_reference_boundary_exception_org_bridge_regression :
     let testOrgs := empiricalOrgs ++ HypotheticalFixtures.controlOrgs
     let lawWin : ProvisionWindow :=
@@ -1199,25 +1362,30 @@ theorem dated_reference_boundary_exception_org_bridge_regression :
         grantor := none
         grantee := npcscOrgId
         allowedGranteeTypes := [orgTypeStandingCommittee]
-        matters := ["early_commencement_clause"]
+        matters := ["early_commencement_clause", "other_matter_in_same_grant"]
         territory := .dynamicDivision cnNationalTerritoryId
         begins := 20240315
         ending := some (20240701, .expired)
         redelegationAllowed := false
         authorizedExceptions :=
-          [ ⟨.earlyCommencement, .corpus "sample_statute", .provision "sample_statute" ⟨10, 0⟩ []⟩
-          , ⟨.retainedValidity, .provision "sample_statute" ⟨20, 0⟩ [], .provision "sample_statute" ⟨20, 0⟩ [1]⟩ ]
+          [ ⟨"early_commencement_clause", .earlyCommencement,
+              .corpus "sample_statute", .provision "sample_statute" ⟨10, 0⟩ []⟩
+          , ⟨"other_matter_in_same_grant", .retainedValidity,
+              .provision "sample_statute" ⟨20, 0⟩ [], .provision "sample_statute" ⟨20, 0⟩ [1]⟩ ]
         basis :=
           { sourceKind := "npc_sc_decision"
             title := "全国人大常委会提前施行附则条款"
             citation := "2024-03-15 至 2024-07-01" } }
     let staleDissolvedGrant : AuthorityGrant :=
       { validGrant with
+        grantId := "stale-dissolved-grant"
         grantee := shZhabeiGovOrgId
         allowedGranteeTypes := [orgTypeLocalDistrictGov]
         territory := .dynamicDivision shZhabeiOldId
         begins := 20100101
         ending := none }
+    let staleEx : BoundaryException :=
+      { ex with authorityRef := "stale-dissolved-grant" }
     let delegableBridgeGrant : AuthorityGrant :=
       { validGrant with
         grantId := "delegable-bridge-grant"
@@ -1236,61 +1404,71 @@ theorem dated_reference_boundary_exception_org_bridge_regression :
         begins := 20240315
         ending := some 20240701
         basisRef := "受控假设对照：边界例外桥接转委托链条" }
+    let verifiedGrants : List AuthorityGrant := [validGrant, staleDissolvedGrant, delegableBridgeGrant]
+    let duplicateGrants : List AuthorityGrant := [validGrant, validGrant]
     let reqApr01 : AuthorityRequest :=
       ⟨npcscOrgId, "early_commencement_clause", 20240401, .established, .established, .negated, false⟩
+    let wrongMatterReq : AuthorityRequest :=
+      ⟨npcscOrgId, "other_matter_in_same_grant", 20240401, .established, .established, .negated, false⟩
     let redelegReq : AuthorityRequest :=
       ⟨HypotheticalFixtures.sampleThirdAgencyOrgId, "early_commencement_clause", 20240401, .established, .established, .negated, false⟩
     let staleReq : AuthorityRequest :=
       ⟨shZhabeiGovOrgId, "early_commencement_clause", 20140101, .established, .established, .negated, false⟩
     let delegateReq : AuthorityRequest :=
       ⟨HypotheticalFixtures.sampleEligibleDelegateOrgId, "early_commencement_clause", 20240401, .established, .established, .negated, false⟩
-    let validCerts : List BoundaryExceptionCert := [⟨ex, validGrant, reqApr01⟩]
-    let otherStatuteCerts : List BoundaryExceptionCert := [⟨otherStatuteEx, validGrant, reqApr01⟩]
-    let forgedAncestorCerts : List BoundaryExceptionCert := [⟨forgedAncestorEx, validGrant, reqApr01⟩]
-    let crossPairedCerts : List BoundaryExceptionCert := [⟨crossPairedEx, validGrant, reqApr01⟩]
-    let redelegCerts : List BoundaryExceptionCert := [⟨ex, validGrant, redelegReq⟩]
-    let staleCerts : List BoundaryExceptionCert := [⟨ex, staleDissolvedGrant, staleReq⟩]
-    let bridgeDelegCerts : List BoundaryExceptionCert := [⟨delegableBridgeEx, delegableBridgeGrant, delegateReq⟩]
-    -- 1. 合法证书在查询日 2024-04-01 通过
-    resolveProvisionWith
-      (verifyBoundaryExceptionWith empiricalOrgs empiricalTerritories empiricalTerritoryRelations [] validCerts 20240401)
-      [ex] [lawWin, earlyArtWin] "sample_statute" ⟨10, 0⟩ [] 20240401 =
+    let validCerts : List BoundaryExceptionCert := [⟨ex, "npcsc-statute-commencement-power", reqApr01⟩]
+    let wrongMatterCerts : List BoundaryExceptionCert := [⟨ex, "npcsc-statute-commencement-power", wrongMatterReq⟩]
+    let otherStatuteCerts : List BoundaryExceptionCert := [⟨otherStatuteEx, "npcsc-statute-commencement-power", reqApr01⟩]
+    let forgedAncestorCerts : List BoundaryExceptionCert := [⟨forgedAncestorEx, "npcsc-statute-commencement-power", wrongMatterReq⟩]
+    let crossPairedCerts : List BoundaryExceptionCert := [⟨crossPairedEx, "npcsc-statute-commencement-power", reqApr01⟩]
+    let redelegCerts : List BoundaryExceptionCert := [⟨ex, "npcsc-statute-commencement-power", redelegReq⟩]
+    let staleCerts : List BoundaryExceptionCert := [⟨staleEx, "stale-dissolved-grant", staleReq⟩]
+    let bridgeDelegCerts : List BoundaryExceptionCert := [⟨delegableBridgeEx, "delegable-bridge-grant", delegateReq⟩]
+    -- 1. 合法证书在查询日 2024-04-01 与主法生效后 2024-08-01 均通过（单日期同源入口）
+    resolveProvisionWithOrgCerts empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      [] verifiedGrants validCerts [ex] [lawWin, earlyArtWin] "sample_statute" ⟨10, 0⟩ [] 20240401 =
       .determined .inForce (.direct earlyArtWin) ∧
-    -- 2. 主法生效后（2024-08-01）历史提前施行核验仍正常通过
-    resolveProvisionWith
-      (verifyBoundaryExceptionWith empiricalOrgs empiricalTerritories empiricalTerritoryRelations [] validCerts 20240801)
-      [ex] [lawWin, earlyArtWin] "sample_statute" ⟨10, 0⟩ [] 20240801 =
+    resolveProvisionWithOrgCerts empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      [] verifiedGrants validCerts [ex] [lawWin, earlyArtWin] "sample_statute" ⟨10, 0⟩ [] 20240801 =
       .determined .inForce (.direct earlyArtWin) ∧
-    -- 3. 同一 grantId 与请求给另一部法验真 → 拒绝（.conflict）
-    resolveProvisionWith
-      (verifyBoundaryExceptionWith empiricalOrgs empiricalTerritories empiricalTerritoryRelations [] otherStatuteCerts 20240401)
-      [otherStatuteEx] [otherLawWin, otherEarlyArtWin] "other_statute" ⟨10, 0⟩ [] 20240401 = .conflict ∧
-    -- 4. 越级伪造 ancestorScope（条级授权冒充整法级）→ 验真返回 false
-    verifyBoundaryExceptionWith empiricalOrgs empiricalTerritories empiricalTerritoryRelations []
-      forgedAncestorCerts 20240401 forgedAncestorEx = false ∧
-    -- 5. 笛卡尔交叉配对（Art 10 混配 retainedValidity）→ 验真返回 false
-    verifyBoundaryExceptionWith empiricalOrgs empiricalTerritories empiricalTerritoryRelations []
-      crossPairedCerts 20240401 crossPairedEx = false ∧
-    -- 6. 例外期内实际查询日错配（2024-04-01 凭证用于 2024-05-01 查询）→ 拒绝（.conflict）
-    resolveProvisionWith
-      (verifyBoundaryExceptionWith empiricalOrgs empiricalTerritories empiricalTerritoryRelations [] validCerts 20240501)
-      [ex] [lawWin, earlyArtWin] "sample_statute" ⟨10, 0⟩ [] 20240501 = .conflict ∧
-    -- 7. 禁止转授权与已撤销机关跨期冒用 → 拒绝（.conflict）
-    resolveProvisionWith
-      (verifyBoundaryExceptionWith testOrgs empiricalTerritories empiricalTerritoryRelations [] redelegCerts 20240401)
-      [ex] [lawWin, earlyArtWin] "sample_statute" ⟨10, 0⟩ [] 20240401 = .conflict ∧
-    resolveProvisionWith
-      (verifyBoundaryExceptionWith empiricalOrgs empiricalTerritories empiricalTerritoryRelations [] staleCerts 20240401)
-      [ex] [lawWin, earlyArtWin] "sample_statute" ⟨10, 0⟩ [] 20240401 = .conflict ∧
-    -- 8. 桥接中的显式 DelegationLink 链条：无链条拒绝，有有效链条通过
-    resolveProvisionWith
-      (verifyBoundaryExceptionWith testOrgs empiricalTerritories empiricalTerritoryRelations [] bridgeDelegCerts 20240401)
-      [delegableBridgeEx] [lawWin, earlyArtWin] "sample_statute" ⟨10, 0⟩ [] 20240401 = .conflict ∧
-    resolveProvisionWith
-      (verifyBoundaryExceptionWith testOrgs empiricalTerritories empiricalTerritoryRelations [bridgeLink] bridgeDelegCerts 20240401)
-      [delegableBridgeEx] [lawWin, earlyArtWin] "sample_statute" ⟨10, 0⟩ [] 20240401 =
-      .determined .inForce (.direct earlyArtWin) := by
+    -- 2. 同授权跨事项冒用（事项乙给仅授权给事项甲的例外验真）→ 拒绝（.conflict）
+    resolveProvisionWithOrgCerts empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      [] verifiedGrants wrongMatterCerts [ex] [lawWin, earlyArtWin] "sample_statute" ⟨10, 0⟩ [] 20240401 =
+      .conflict ∧
+    -- 3. 重复 grantId 或未登记 grantId → 唯一解析失败，拒绝（.conflict）
+    resolveProvisionWithOrgCerts empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      [] duplicateGrants validCerts [ex] [lawWin, earlyArtWin] "sample_statute" ⟨10, 0⟩ [] 20240401 =
+      .conflict ∧
+    resolveProvisionWithOrgCerts empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      [] [] validCerts [ex] [lawWin, earlyArtWin] "sample_statute" ⟨10, 0⟩ [] 20240401 =
+      .conflict ∧
+    -- 4. 跨法冒用、越级伪造 ancestorScope 与 (kind, targetScope) 交叉配对 → 全部拒绝
+    resolveProvisionWithOrgCerts empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      [] verifiedGrants otherStatuteCerts [otherStatuteEx] [otherLawWin, otherEarlyArtWin]
+      "other_statute" ⟨10, 0⟩ [] 20240401 = .conflict ∧
+    verifyBoundaryExceptionAt empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      [] verifiedGrants forgedAncestorCerts 20240401 forgedAncestorEx = false ∧
+    verifyBoundaryExceptionAt empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      [] verifiedGrants crossPairedCerts 20240401 crossPairedEx = false ∧
+    -- 5. 单日期同源入口下：2024-04-01 凭证用于 2024-05-01 查询 → 拒绝（.conflict）
+    resolveProvisionWithOrgCerts empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      [] verifiedGrants validCerts [ex] [lawWin, earlyArtWin] "sample_statute" ⟨10, 0⟩ [] 20240501 =
+      .conflict ∧
+    -- 6. 禁止转授权与已撤销机关跨期冒用 → 拒绝（.conflict）
+    resolveProvisionWithOrgCerts testOrgs empiricalTerritories empiricalTerritoryRelations
+      [] verifiedGrants redelegCerts [ex] [lawWin, earlyArtWin] "sample_statute" ⟨10, 0⟩ [] 20240401 =
+      .conflict ∧
+    resolveProvisionWithOrgCerts empiricalOrgs empiricalTerritories empiricalTerritoryRelations
+      [] verifiedGrants staleCerts [staleEx] [lawWin, earlyArtWin] "sample_statute" ⟨10, 0⟩ [] 20240401 =
+      .conflict ∧
+    -- 7. 桥接中的显式 DelegationLink 链条：无链条拒绝，有有效链条通过
+    resolveProvisionWithOrgCerts testOrgs empiricalTerritories empiricalTerritoryRelations
+      [] verifiedGrants bridgeDelegCerts [delegableBridgeEx] [lawWin, earlyArtWin]
+      "sample_statute" ⟨10, 0⟩ [] 20240401 = .conflict ∧
+    resolveProvisionWithOrgCerts testOrgs empiricalTerritories empiricalTerritoryRelations
+      [bridgeLink] verifiedGrants bridgeDelegCerts [delegableBridgeEx] [lawWin, earlyArtWin]
+      "sample_statute" ⟨10, 0⟩ [] 20240401 = .determined .inForce (.direct earlyArtWin) := by
   dsimp only
-  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 end CnLaw.Semantics.OrganizationAuthority
