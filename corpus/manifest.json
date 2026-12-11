@@ -23,6 +23,25 @@
       "document_number": "中华人民共和国主席令第25号（2018年修法决定）"
     },
     {
+      "id": "enterprise_pension_survivor_measures",
+      "local_file": "corpus/enterprise_pension_survivor_measures.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://hrss.jl.gov.cn/shbx/ylbx/qyzgylbx/202111/t20211130_8305110.html",
+      "title_zh": "企业职工基本养老保险遗属待遇暂行办法",
+      "title_en": "Interim Measures on Survivor Benefits under Basic Pension Insurance for Enterprise Employees",
+      "norm_level": "normativeDocument",
+      "enacted_date": "2021-02-26",
+      "amended_date": "2021-02-26",
+      "effective_date": "2021-09-01",
+      "expected_start_article": 1,
+      "parent_law_id": "social_insurance_law",
+      "sha256": "a160bc00e8def74916533f0f4be8da6f92e1016b937eaf2604d5a31ef485d42d",
+      "bytes": 3317,
+      "lines": 41,
+      "document_number": "人社部发〔2021〕18号"
+    },
+    {
       "id": "unemployment_insurance_regulation",
       "local_file": "corpus/unemployment_insurance_regulation.md",
       "lawrefbook_path": "",

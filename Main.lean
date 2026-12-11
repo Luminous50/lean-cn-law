@@ -430,4 +430,11 @@ def main : IO Unit := do
   for old in [6, 7] do
     let c := CnLaw.Semantics.UnemploymentBenefitDuration.capExample old
     IO.println s!"    - 本轮缴费满 60，旧余额 {old}：{describeDuration (assessDuration c)}"
+
+  IO.println "《企业职工基本养老保险遗属待遇暂行办法》第4–6条（在职、因病或非因工死亡）"
+  for months in [59, 60] do
+    let c := CnLaw.Semantics.NonWorkDeathSurvivorBenefits.thresholdExample months
+    let some award := CnLaw.Semantics.NonWorkDeathSurvivorBenefits.assess c
+      | throw (IO.userError "已核实非因工死亡遗属待遇算例应得到结果")
+    IO.println s!"    - 月基数4,000元，个人累计缴费12,000元，缴费{months}个月：名义合计 {formatExactFen award.nominalTotalNumerator 12}，核验合计 {formatExactFen award.payableTotalNumerator 12}"
   IO.println "======================================================================"
