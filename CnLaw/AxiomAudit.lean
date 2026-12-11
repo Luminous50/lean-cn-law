@@ -828,6 +828,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.StatutoryDeposit.invalid_date_order
 #print axioms CnLaw.Semantics.StatutoryDeposit.hundred_units
 
+-- 债权转让后的抵销依据（《民法典》第549条）
+#print axioms CnLaw.Semantics.AssignedClaimSetoff.notice_basis_supported_iff
+#print axioms CnLaw.Semantics.AssignedClaimSetoff.notice_basis_excluded_iff
+#print axioms CnLaw.Semantics.AssignedClaimSetoff.art549_supported_iff
+#print axioms CnLaw.Semantics.AssignedClaimSetoff.art549_excluded_iff
+#print axioms CnLaw.Semantics.AssignedClaimSetoff.art549_pending_iff
+#print axioms CnLaw.Semantics.AssignedClaimSetoff.maturity_boundary_example
+
 -- Civil Code Book III: earnest-money cap, principal split, and remedies
 #print axioms CnLaw.Semantics.ContractDeposit.deposit_split_conserved
 #print axioms CnLaw.Semantics.ContractDeposit.effective_deposit_bounds
