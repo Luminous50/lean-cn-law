@@ -571,6 +571,16 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 ---
 
+
+---
+
+### Civil Code Property Book Verification: Co-Ownership 2/3 Disposal Threshold & Preemptive Right Deadlines (Arts. 301, 305–306 & Property Interp. I Arts. 9, 11–13)
+
+`CnLaw/Semantics/CoOwnershipPreemption.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) of the two-thirds share threshold for co-owned property disposal, the four-tier statutory preemptive-right deadline hierarchy, statutory exclusions, and proportional allocation among competing co-owners.
+
+- **Exact 2/3 Cross-Multiplication Threshold & 15-Day Anti-Shortening Floor**: Uses exact `3 * consentingShare ≥ 2 * totalShare` arithmetic (66/100 rejected, 67/100 and 2/3 approved, joint co-ownership requiring unanimity) and proves that under Property Interp. I Art. 11(2) a notice specifying fewer than 15 days is floored at `deliveryDay + 15`, while the all-`none` unnotified fallback resolves to `transferDay + 180` ([`art301_two_thirds_and_joint_concrete`](../../CnLaw/Semantics/CoOwnershipPreemption.lean), [`interp1_art11_deadline_cliffs_concrete`](../../CnLaw/Semantics/CoOwnershipPreemption.lean)).
+- **Exclusions & Proportional Allocation Conservation**: Proves exclusions for inheritance/legacy (Art. 9), internal co-owner transfers (Art. 13), and material term alterations (Art. 12), and establishes universal conservation `allocA + allocB + rem = transferredShare` under Art. 306(2) ([`art306_competing_allocation_conserved`](../../CnLaw/Semantics/CoOwnershipPreemption.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.
@@ -580,6 +590,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 ### A two-period VAT general method check
 
 Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input credit and additional credit remain separate; the synthetic second period yields 40 fen payable. The check does not validate eligibility, rounding or filing.
+
+## Worked example of enterprise annuity vesting on changing jobs
+
+The same illustrative plan vests one eighth per completed year. After six years, RMB 3,000 of RMB 4,000 in credited employer contributions and returns vests on ordinary voluntary resignation with no other full-vesting ground. Changing only the reason to dismissal by the employer without worker fault vests all RMB 4,000 under Art. 20 item (3). Personal contributions and returns vest in both cases. Transfer or retention under Art. 22 does not change the vested amount. This is a rule check. [Lean](../../CnLaw/Semantics/EnterpriseAnnuity.lean)
 
 ## VAT rate treatment under Articles 12 and 13
 
@@ -636,6 +650,10 @@ Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover
 ## Statutory age alone does not end a contract during flexible delayed retirement
 
 Under a valid delay agreement, employment continues until the agreed end or an earlier end by mutual agreement. Basic pension benefits begin in the month after the approved retirement month. Omitting the delay rule falsely flags both termination and continuation in the same month. The full model excludes that false positive and registers no legislative defect. [Provisions, scope, and replay](legal-mapping.md#when-employment-ends-during-flexible-delayed-retirement)
+
+## Numerical limits for non-full-time employment
+
+Articles 68 and 72 of the Labor Contract Law give separate checks for the ordinary daily average and weekly total with one employer, the applicable minimum hourly wage, and the settlement-and-payment cycle. Exactly 24 hours in a week and a 15-day cycle meet their limits. An extra minute or an extra day respectively exceeds the limit. Hourly pay at the applicable minimum meets it, and one fen less falls short. Checks with insufficient facts remain pending, and no numerical result determines how the employment should be classified. [Provisions and proofs](legal-mapping.md#working-time-hourly-pay-and-settlement-cycles-in-non-full-time-employment)
 
 ## Renewal after two fixed-term contracts
 
@@ -724,3 +742,7 @@ For one transfer with basis 100, a first receipt of 40 leaves basis 60 and no ta
 ## Legacy acceptance and parties to proceedings
 
 In the hypothetical 75-day delay, the same 27 March declaration has opposite outcomes under the two anchor readings. If the gift was known before death but the notice-of-death date is missing, the case reading still uses death and the draft reading remains unresolved. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#legacy-acceptance-and-parties-to-proceedings)
+
+## Labor Dispatch 10% Cap
+
+This verifies the existing rule. With 90 direct hires and 10 dispatched workers, the ratio is exactly 10%. Adding one dispatched worker raises it to 11/101, above the cap. Nominally outsourced staff found to be dispatched count in both numerator and denominator. Genuine outsourcing is excluded, and statutory ratio exemptions are treated separately. [Provisions, proofs and scope](legal-mapping.md#labor-dispatch-10-cap-and-article-25-exemptions)
