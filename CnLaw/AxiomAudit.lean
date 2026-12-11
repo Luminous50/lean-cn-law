@@ -960,3 +960,9 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.art52_art66_voting_rights_independent_of_capital
 #print axioms CnLaw.Semantics.CompanyLaw.art52_art66_branches_disagree_above_one_third
 #print axioms CnLaw.Semantics.CompanyLaw.art52_art66_deadlock_not_robust
+
+#print axioms CnLaw.Interpretation.conclusionAt_requires_eligible
+#print axioms CnLaw.Interpretation.eligible_branch_refutes_conclusionAt
+#print axioms CnLaw.Interpretation.inactive_source_not_eligible
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_older_registration_conclusion_open
+#print axioms CnLaw.Semantics.CompanyLaw.art52_art66_registration_conclusion

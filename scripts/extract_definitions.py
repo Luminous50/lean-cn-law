@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Index explicit statutory definition leads in the repository corpus."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from collections import defaultdict
+from pathlib import Path
+from typing import Any
+
+from parsers import parse_china_law_dir, parse_single_markdown
+
+
+ROOT = Path(__file__).resolve().parent.parent
+DEFINITION_LEAD = re.compile(
+    r"^(?P<scope>本(?:实施条例|法|条例|规定|办法|司法解释|解释|编|章|节|决定))所称(?:的)?\s*"
+    r"(?P<term>(?:“[^”\n]+”|[^“”，,。；;：:！!？?\n])+?)"
+    r"(?:(?:[，,]\s*)?(?P<means>是指)|[，,]\s*(?P<includes>包括))"
+    r"(?P<body>[^\n]+)"
+)
+
+
+def definition_report(root: Path = ROOT) -> dict[str, Any]:
+    """Return a deterministic index of explicit leads and their corpus locations."""
+    manifest = json.loads((root / "corpus" / "manifest.json").read_text(encoding="utf-8"))
+    definitions = []
+    by_term: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    skipped_unnumbered = []
+
+    for entry in manifest["corpora"]:
+        law_id = entry["id"]
+        relative_path = entry["local_file"]
+        path = root / relative_path
+        corpus_format = entry.get("format", "single_md")
+        if corpus_format == "single_md":
+            articles = parse_single_markdown(law_id, path, relative_path)
+        elif corpus_format == "per_article_dir":
+            articles = parse_china_law_dir(law_id, path, rel_root=root)
+        elif corpus_format == "unnumbered_reply":
+            skipped_unnumbered.append(law_id)
+            continue
+        else:
+            raise ValueError(f"Unsupported corpus format for {law_id}: {corpus_format}")
+
+        repeal_by_paragraph = {
+            (rule["article"], rule["paragraph"]): rule
+            for rule in entry.get("repealed_paragraphs", [])
+        }
+        for article in articles:
+            for paragraph in article.paragraphs:
+                match = DEFINITION_LEAD.match(paragraph.text)
+                if match is None or not match["body"].strip():
+                    continue
+                term = match["term"].strip()
+                if not term:
+                    continue
+
+                provision = f"{law_id}#art{article.article_no}p{paragraph.para_no}"
+                definition = {
+                    "term": term,
+                    "scope": match["scope"],
+                    "operator": match["means"] or match["includes"],
+                    "provision": provision,
+                    "law_id": law_id,
+                    "title_zh": entry["title_zh"],
+                    "norm_level": entry["norm_level"],
+                    "version_date": entry["amended_date"],
+                    "effective_date": entry["effective_date"],
+                    "source_url": entry["source_url"],
+                    "source_file": article.source_file,
+                    "line": paragraph.line_no,
+                    "article_label": article.header_raw,
+                    "paragraph": paragraph.para_no,
+                    "quote": paragraph.text,
+                    "items": paragraph.items,
+                }
+                repeal = repeal_by_paragraph.get((article.article_no, paragraph.para_no))
+                if repeal is not None:
+                    definition["repeal"] = repeal
+                definitions.append(definition)
+                by_term[term].append((law_id, provision))
+
+    return {
+        "schema_version": 1,
+        "definitions": definitions,
+        "same_term_candidates": [
+            {"term": term, "provisions": [provision for _, provision in occurrences]}
+            for term, occurrences in sorted(by_term.items())
+            if len({law_id for law_id, _ in occurrences}) > 1
+        ],
+        "skipped_unnumbered": skipped_unnumbered,
+    }
+
+
+if __name__ == "__main__":
+    argparse.ArgumentParser(description=__doc__).parse_args()
+    output = json.dumps(definition_report(), ensure_ascii=False, indent=2) + "\n"
+    sys.stdout.buffer.write(output.encode("utf-8"))
