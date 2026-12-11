@@ -1067,3 +1067,17 @@ Corpus sources: `corpus/civil_code_property.md` (Arts. 311, 312, 314, 317, 318) 
 | Art. 318: 365 vs. 366-day state escheat cliff, `none` no-notice guard, and universal protection within 365 days | `evaluatePublicNoticeEscheat` | `art318_one_year_escheat_cliff_concrete`, `art318_no_notice_never_escheats`, `art318_within_365_days_never_escheats` |
 
 **Scope boundaries:** Factual "reasonable price" and trade-custom negligence assessments, leap-year calendar differences (730/365-day model), Art. 313 prior-encumbrance extinction exceptions, and Art. 319 drift/buried objects remain external.
+---
+
+## Civil Code Forfeiture Conversion, 60-Day Lien Grace & Max-Amount Crystallization (`CnLaw/Semantics/SecurityLiquidationAndLimits.lean`)
+
+Corpus sources: `corpus/civil_code_property.md` (Arts. 401, 413, 419, 423, 428, 453, 455). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 401, 413, 428, 455: forfeiture-clause invariance, surplus/deficiency double conservation, and concrete settlement anchor | `settleWithForfeitureRule` | `art401_art428_forfeiture_clause_invariance`, `art413_art455_liquidation_double_conservation`, `art401_art413_liquidation_concrete` |
+| Art. 453: 60-day lien grace cliff, universal pre-60 block, and perishable-goods waiver | `requiredLienGraceDays`, `canRealizeLien` | `art453_lien_60day_and_perishable_cliff_concrete`, `art453_non_perishable_none_blocked_before_60`, `art453_perishable_waives_grace` |
+| Art. 419: mortgage main-claim limitation cutoff and `none` unexercised branch | `isMortgageProtectedByCourt` | `art419_mortgage_limitation_protection` |
+| Art. 423: 2-year (730-day) crystallization cliff, dual-`none` uncrystallized branch, and immediate statutory-event crystallization | `isMaxMortgageCrystallized` | `art423_max_mortgage_2year_cliff_concrete`, `art423_none_period_none_request_uncrystallized`, `art423_statutory_event_immediately_crystallizes` |
+
+**Scope boundaries:** Post-maturity debt-for-property agreements, main-claim limitation tolling, leap-year calendar differences (730-day model), and auction procedural costs remain external determinations.
