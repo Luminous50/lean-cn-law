@@ -819,6 +819,12 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 模型证明当期增值额不超过扣除额 20% 时免税，超过 20% 且不超过 50% 时对全额增值按 30% 计算。总局算例中，收入 3,000 万元、扣除 2,800 万元，免税。对同一项目的两笔假设成交，119 万元和 121 万元各扣除 100 万元，同季申报为零，分季申报为 0 元和 63,000 元。模型使用分作输入，按百分之一分保存精确计算结果。算例给出各季申报时的计算值，售罄后是否重算及实际缴款取决于适用规则和实务证据。[总局解读及算例](https://fgk.chinatax.gov.cn/zcfgk/c100015/c5246546/content.html) · [#224](https://github.com/lean-cn-law/lean-cn-law/issues/224) · [Lean 模型](../CnLaw/Semantics/LandAppreciationTail.lean)
 
+## 道路交通安全法及实施条例的语料骨架
+
+[《中华人民共和国道路交通安全法》](../corpus/road_traffic_safety_law.md)收录 2021 年 4 月 29 日第三次修正版本的第 1–124 条。[《中华人民共和国道路交通安全法实施条例》](../corpus/road_traffic_safety_law_impl.md)收录 2017 年 10 月 7 日修订版本的第 1–115 条。语料清单锁定正式来源、版本及文件摘要，Lean 骨架核验条号连续性和可定位的条、款引用。两份文本保留原条文所列的 2004 年初次施行日期。[国家法律法规数据库（法律）](https://flk.npc.gov.cn/detail?id=ff8081817ab231eb017abd617ef70519) · [国家法律法规数据库（条例）](https://flk.npc.gov.cn/detail?id=ff8080816f3cbb3c016f40f566c10e23) · [法律官方转载](https://www.sdcourt.gov.cn/jningweisfy/385991/385992/7417885/index.html) · [国家行政法规库](https://xzfg.moj.gov.cn/front/law/detail?LawID=75)
+
+实施条例第 52、69 条分别引用第 51、68 条的特定项。生成的引用边定位目标条，原文与项路径保留具体范围。道路交通事故损害赔偿司法解释第一部第 11 条两款可定位至道路交通安全法第 76 条，两部交通事故司法解释继续作为后续事故责任建模的补充法源。本次增量的验证范围为文本、编号、条款项结构与可解析引用。
+
 ## 增值税正式新表的跨期留抵
 
 国家税务总局公告2026年第24号附件1主表、附件2主表填写说明（七）至（十二）：一般项目 0B03 取上一所属期 0B08；0B05、0B06 按表内有符号算式计算。只核验同一纳税人连续两个正式新表所属期，0B01、0B02、0B04 及起始 0B03 须为非负整数分。不判定抵扣资格或最终应纳税额。 [原始法源 / Official source](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html) · [模型边界 / Model scope](vat-credit-carryforward.md)
