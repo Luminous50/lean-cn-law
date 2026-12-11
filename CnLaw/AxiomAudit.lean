@@ -1450,3 +1450,9 @@ import CnLaw
 #print axioms CnLaw.Semantics.VatCreditCarryforward.secondOpening_nonnegative
 #print axioms CnLaw.Semantics.VatCreditCarryforward.two_period_formula_balance
 #print axioms CnLaw.Semantics.VatCreditCarryforward.acceptance_signed_and_ordinary
+
+#print axioms CnLaw.Semantics.NonresidentEquityInstallments.account_eq
+#print axioms CnLaw.Semantics.NonresidentEquityInstallments.installment_partition_invariant
+#print axioms CnLaw.Semantics.NonresidentEquityInstallments.checked_iff
+#print axioms CnLaw.Semantics.NonresidentEquityInstallments.acceptance
+#print axioms CnLaw.Semantics.NonresidentEquityInstallments.official_example
