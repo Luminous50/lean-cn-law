@@ -14,6 +14,7 @@ open CnLaw.Semantics.LaborDispute
 open CnLaw.Semantics.CivilProcedureAndCompensation
 open CnLaw.Semantics.CompanyLaw
 open CnLaw.Semantics.PrivateLending
+open CnLaw.Semantics.PensionBenefitLocation (abcClaim)
 
 private def formatFen (fen : Nat) : String :=
   let yuan := fen / 100
@@ -417,4 +418,12 @@ def main : IO Unit := do
   IO.println s!"    - 价款166.66元：{repr (consumerResult (some 16666))}；166.67元：{repr (consumerResult (some 16667))}（金额单位：分，仅增加赔偿）"
   IO.println s!"    - 1分钱交易：{repr (consumerResult (some 1))}；零基数：{repr (consumerResult (some 0))}；基数待核：{repr (consumerResult none)}"
   IO.println s!"    - 仅以无误导且不影响质量的材料瑕疵为据：{repr (CnLaw.Semantics.ConsumerFraud.evaluate (some { consumerFacts with soleMaterialDefectBasis := true }) (some 16667))}；退款与其他法律救济另核。"
+
+  IO.println "国办发〔2009〕66号第6条：跨省就业后的基本养老金领取地"
+  let pensionLocation := CnLaw.Semantics.PensionBenefitLocation.resolve
+  let some (.formerTenYears ⟨2, 120⟩) := pensionLocation (abcClaim 119)
+    | throw (IO.userError "C累计119个月时应选B")
+  let some (.currentTenYears 3) := pensionLocation (abcClaim 120)
+    | throw (IO.userError "C累计120个月时应选C")
+  IO.println "    - 已满足领取条件，A累计180个月、B累计120个月，当前关系在C。C累计119个月选B，满120个月选C。"
   IO.println "======================================================================"

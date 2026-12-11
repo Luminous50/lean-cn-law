@@ -39,6 +39,18 @@ BODY = (
 
 
 class CourtSourcesTest(unittest.TestCase):
+    def test_pension_transfer_measures_keep_all_articles_and_numbered_items(self):
+        from parsers import parse_single_markdown
+
+        spec = next(s for s in SPECS if s.id == "pension_transfer_measures")
+        path = Path(__file__).resolve().parents[2] / "corpus" / spec.local_file
+        articles = parse_single_markdown(spec.id, path, spec.local_file)
+        self.assertEqual([a.article_no for a in articles], list(range(1, 14)))
+        for article_no, markers in [(5, "(一) (二) (三)"), (6, "(一) (二) (三) (四)")]:
+            with self.subTest(article_no=article_no):
+                paragraph, = articles[article_no - 1].paragraphs
+                self.assertEqual([item[:3] for item in paragraph.items], markers.split())
+
     def test_insurance_article_56_excerpt_is_complete_and_pinned(self):
         from parsers import parse_single_markdown
 

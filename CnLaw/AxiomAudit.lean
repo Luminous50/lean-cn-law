@@ -111,6 +111,23 @@ import CnLaw
 #print axioms CnLaw.Generated.annual_leave_regulation_increasing_ok
 #print axioms CnLaw.Generated.annual_leave_measures_numbering_ok
 #print axioms CnLaw.Generated.annual_leave_measures_increasing_ok
+#print axioms CnLaw.Generated.pension_transfer_measures_numbering_ok
+#print axioms CnLaw.Generated.pension_transfer_measures_increasing_ok
+
+#print axioms CnLaw.Semantics.PensionBenefitLocation.placement_at_household
+#print axioms CnLaw.Semantics.PensionBenefitLocation.placement_for_approved_transfer
+#print axioms CnLaw.Semantics.PensionBenefitLocation.placement_retains_iff
+#print axioms CnLaw.Semantics.PensionBenefitLocation.placement_age_boundary
+#print axioms CnLaw.Semantics.PensionBenefitLocation.temporary_keeps_original
+#print axioms CnLaw.Semantics.PensionBenefitLocation.transfer_moves_relationship
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolve_none_iff
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolve_household
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolve_current
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolve_former_iff
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolve_fallback_iff
+#print axioms CnLaw.Semantics.PensionBenefitLocation.current_119_120
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolve_empty_history
+#print axioms CnLaw.Semantics.PensionBenefitLocation.abc_chooses_b_then_c
 #print axioms CnLaw.Generated.income_tax_law_numbering_ok
 #print axioms CnLaw.Generated.income_tax_law_increasing_ok
 #print axioms CnLaw.Generated.income_tax_impl_numbering_ok
