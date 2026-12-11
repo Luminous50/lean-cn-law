@@ -266,6 +266,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.two_employer_examples
 
 -- Individual Income Tax Law semantics & patch theorems
+#print axioms CnLaw.Semantics.VatRateEdges.split_exact
+#print axioms CnLaw.Semantics.VatRateEdges.nonseparate_max
+#print axioms CnLaw.Semantics.VatRateEdges.main_exact
+#print axioms CnLaw.Semantics.VatRateEdges.unknown_iff
+#print axioms CnLaw.Semantics.VatRateEdges.same_outside
+#print axioms CnLaw.Semantics.VatRateEdges.lower_main_not_high
+
 #print axioms CnLaw.Semantics.VatDomesticOutput.sameRate_add
 #print axioms CnLaw.Semantics.VatDomesticOutput.amount_mono
 #print axioms CnLaw.Semantics.VatDomesticOutput.exactFen_iff
@@ -297,6 +304,25 @@ import CnLaw
 #print axioms CnLaw.Semantics.IncomeTax.separate_tax_negative_base_trap
 
 -- Civil Code Succession semantics & patch theorems
+#print axioms CnLaw.Semantics.LegacyAcceptance.late_notice_comparisons_outside_current
+#print axioms CnLaw.Semantics.LegacyAcceptance.disputed_readings_disagree
+#print axioms CnLaw.Semantics.LegacyAcceptance.role_and_silence
+#print axioms CnLaw.Semantics.LegacyAcceptance.post_opening_known
+#print axioms CnLaw.Semantics.LegacyAcceptance.missing_post_opening
+#print axioms CnLaw.Semantics.LegacyAcceptance.earlier_evidence_invalid
+#print axioms CnLaw.Semantics.LegacyAcceptance.two_anchors
+#print axioms CnLaw.Semantics.LegacyAcceptance.missing_date_depends_on_basis
+#print axioms CnLaw.Semantics.LegacyAcceptance.deadline_iff
+#print axioms CnLaw.Semantics.LegacyAcceptance.last_day_and_next
+#print axioms CnLaw.Semantics.LegacyAcceptance.known_first_sixty
+#print axioms CnLaw.Semantics.LegacyAcceptance.disputed_is_unresolved
+#print axioms CnLaw.Semantics.LegacyAcceptance.late_silence_only_with_evidence
+#print axioms CnLaw.Semantics.LegacyAcceptance.waiver_and_joinder
+#print axioms CnLaw.Semantics.LegacyAcceptance.same_day_notice_boundary
+#print axioms CnLaw.Semantics.LegacyAcceptance.march_declaration
+#print axioms CnLaw.Semantics.LegacyAcceptance.last_day_inquiry_and_declaration
+#print axioms CnLaw.Semantics.LegacyAcceptance.holiday_boundary
+
 #print axioms CnLaw.Semantics.Succession.Frac.eqv_refl
 #print axioms CnLaw.Semantics.Succession.Frac.eqv_symm
 #print axioms CnLaw.Semantics.Succession.Frac.eqv_trans
@@ -1339,6 +1365,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.UnpaidWagesSentencing.distinct_routes_can_coexist
 
 -- VAT general-method credit: legacy return and first new-form rollover.
+#print axioms CnLaw.Semantics.VatAdditionalCredit.requires_review_iff
+#print axioms CnLaw.Semantics.VatAdditionalCredit.supported_formula
+#print axioms CnLaw.Semantics.VatAdditionalCredit.accepted_conserves
+#print axioms CnLaw.Semantics.VatAdditionalCredit.when_due_is_zero
+#print axioms CnLaw.Semantics.VatAdditionalCredit.when_credit_is_small
+#print axioms CnLaw.Semantics.VatAdditionalCredit.when_due_is_small
+#print axioms CnLaw.Semantics.VatAdditionalCredit.verified_cases
+
 #print axioms CnLaw.Semantics.VatCreditTransition.used_le_both
 #print axioms CnLaw.Semantics.VatCreditTransition.split_conserves
 #print axioms CnLaw.Semantics.VatCreditTransition.split_branches

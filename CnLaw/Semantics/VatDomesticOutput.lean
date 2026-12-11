@@ -1,17 +1,12 @@
-import Std
+import CnLaw.Semantics.VatRateEdges
 
 namespace CnLaw.Semantics.VatDomesticOutput
 
-inductive Rate where
-  | six | nine | thirteen
-  deriving DecidableEq, Repr
-
-def Rate.percent : Rate → Nat
-  | .six => 6 | .nine => 9 | .thirteen => 13
+open CnLaw.Semantics.VatRateEdges (Rate)
 
 /-- Unit = one hundredth of one RMB fen, not one fen. -/
 def exactHundredthsFen (r : Rate) (netSalesFen : Nat) : Nat :=
-  netSalesFen * r.percent
+  netSalesFen * r.pct
 
 def exactFen? (r : Rate) (netSalesFen : Nat) : Option Nat :=
   let n := exactHundredthsFen r netSalesFen
