@@ -1593,3 +1593,27 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_discretionary_reserve_accelerates_unlock
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_unlock_does_not_waive_art210_statutory_extraction
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_full_lifecycle_concrete
+
+-- Enterprise annuity vesting and account treatment under Articles 19–22.
+#print axioms CnLaw.Generated.enterprise_annuity_measures_numbering_ok
+#print axioms CnLaw.Generated.enterprise_annuity_measures_increasing_ok
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.agreed_rate_without_ground
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.agreed_rate_nondecreasing
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.from_outset_full
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.ground_overrides_schedule
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.full_at_or_after_eight_years
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.personal_always_vested
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.settlement_conserves
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.full_rate_vests_only_allocated
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.zero_rate_keeps_employer_in_enterprise
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.zero_balances
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.one_fen_split_exactly
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.credits_rejected_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.credits_conserve
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.credits_exhaust_balance
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.must_transfer_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.corporate_retention_without_receiving_plan
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.council_retention_requires_agreement
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.account_handling_preserves_worker_equity
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.six_year_resignation_vs_employer_termination
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.illustrative_vesting_deadline_boundary

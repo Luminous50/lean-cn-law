@@ -7,6 +7,7 @@ def corpusDigest? : String → Option String
   | "labor_arbitration_law" => some "2501af39ba4bfc9402123cd3f5143043cc155da3c5aa4febe15e7e0e3f2a5e12"
   | "annual_leave_regulation" => some "4cc0cfd3e36c8208337d08351c728eea9c614f0747173bede0f714fb0c5474e0"
   | "annual_leave_measures" => some "bdc74b0217748d7210c6f760f387cc5649a0185a1f0b0b276373e3790e068805"
+  | "enterprise_annuity_measures" => some "5aef772159c52fc9be30725616c6ddd8f9e4ca46db5a91dd8feb5be499cec99f"
   | "income_tax_law" => some "09f7537808cedd341e04822c4f26442ae5b85d37462619beff5fe3e61359beb3"
   | "income_tax_impl" => some "a446e421817436caf81febc10edf2b320f9a74a7c30779f57624f47803003b43"
   | "civil_code_property" => some "3f1403412d6146d78d0fc00e805679cbb1ff05a8b59d10491c56c075961d4c0d"

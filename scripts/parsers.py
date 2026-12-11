@@ -511,6 +511,7 @@ SELF_SCOPE_MAP = {
     "work_injury_admin_interp": "本规定",
     "public_institution_personnel_interp": "本规定",
     "beneficial_ownership_measures": "本办法",
+    "enterprise_annuity_measures": "本办法",
 }
 
 SELF_SCOPE_MAP.update(civil_self_scopes())

@@ -79,6 +79,14 @@ def main : IO Unit := do
   IO.println s!"    - 调解仲裁法第27条欠薪算例（在职、终止满一年截止前、次日）：{repr wages}"
   IO.println s!"    - 同条普通争议算例（期内中断、中止92天、届满后才主张）：{repr adjustments}"
 
+  let plan := CnLaw.Semantics.EnterpriseAnnuity.VestingPlan.exampleEightYears
+  let annuity := CnLaw.Semantics.EnterpriseAnnuity.exampleBalances
+  let resigned := CnLaw.Semantics.EnterpriseAnnuity.settle plan 72 [] annuity
+  let dismissed := CnLaw.Semantics.EnterpriseAnnuity.settle plan 72 [.employerTerminationWithoutWorkerFault] annuity
+  let employerShare := fun w : CnLaw.Semantics.EnterpriseAnnuity.WorkerEquity =>
+    formatExactFen w.employerNum w.den
+  IO.println s!"    - 企业年金第19–22条：示例方案每满一年归属八分之一。满6年普通主动离职，企业缴费及收益归属 {employerShare resigned.worker}；非因职工过错由企业解除，归属 {employerShare dismissed.worker}。"
+
   for months in [60, 120, 240] do
     let some x := CnLaw.Semantics.AnnualLeaveTransfer.compareForService ⟨12, months, some false⟩ (months + 11) 151 2
       | throw (IO.userError "已核实年休假工龄和151/214日切分应得到结果")
