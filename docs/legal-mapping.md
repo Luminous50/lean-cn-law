@@ -1095,3 +1095,13 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 462 条第 2 款 vs 第 235 条：1 年除斥期间免疫中止延长、`none` 未主张分支与第 365 vs 366 日断崖 | `isPossessionRecoveryAlive`, `isOwnerVindicationBarredByArt462` | `art462_exclusion_period_immune_to_suspension`, `art462_none_claim_not_alive`, `art462_vs_art235_one_year_cliff_concrete` |
 
 **建模边界：**住宅续期费用减免细则、非住宅续期审批、遗嘱设立居住权（第 371 条）效力审查、平年 365 日与闰年差异及妨害排除/损害赔偿请求权不在本模块内。
+
+## 建工解释（二）第10、23条：固定总价合同解除后的比例结算
+
+| 条款 | 核验规则 | Lean 定义与定理 |
+|---|---|---|
+| 第23条第1、2款 | 自2026年6月30日起，对新受理的一审建设工程施工合同纠纷案件适用本解释。输入为已核实的一审受理日。 | `constructionIIArt23`、`art10_before_effective`、`art10_missing_first_instance` |
+| 第10条 | 固定总价合同已解除、已施工部分质量合格。当事人已有适用于该部分价款的约定（含补充协议），或者就该价款协商一致，分别标记。经查明既无约定、也不能协商一致的，由法院决定是否采用比例法。 | `art10`、`art10_substantive_barriers`、`art10_agreement_controls`、`art10_court_choice_required` |
+| 第10条比例计算 | 法院选用比例法后，录入已查明的合同固定总价和可比参考价。参照依据取合同订立时适用的工程所在地建设行政主管部门发布的计价标准、方法或工程建设领域相关规范。 | `art10_pricing_path`、`art10_pricing_evidence`、`priceByRatio_bounds`、`priceByRatio_boundary`、`priceByRatio_invalid_iff` |
+
+价款按「合同固定总价 × 已施工部分参考价 ÷ 全部工程参考价」计算为以分为单位的精确有理数，供后续结算使用。分母为零或已施工部分参考价超过全部参考价时，比例输入无效。参考总价固定时，已施工部分参考价增加、或合同固定总价增加，结果均不减。固定合同总价和已施工部分参考价时，参考总价增加，结果不增。质量、约定的效力和适用范围、计价口径及法院选择均由案件事实给出。 [条文原文](../corpus/construction_contract_interp2.md) · [Lean 模型](../CnLaw/Semantics/ConstructionTerminationPrice.lean)
