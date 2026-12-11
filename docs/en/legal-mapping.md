@@ -1052,3 +1052,18 @@ Corpus sources: `corpus/civil_code_property.md` (Arts. 220, 221, 311) and `corpu
 | `Option.none` unregistered/not-yet-registrable branches and integrated block-and-release anchor | `isObjectionValid`, `isPreNoticeValid`, `immovableBonaFideAcquires` | `option_none_registry_branches`, `bona_fide_block_and_release_concrete` |
 
 **Scope boundaries:** Damages for improper objection registration or unauthorized disposal, "reasonable price" and other subjective bad-faith findings, and factual determination of when final registration becomes possible remain external determinations.
+---
+
+## Civil Code Movable Bona Fide Acquisition & Lost Property Recovery (`CnLaw/Semantics/LostPropertyAcquisition.lean`)
+
+Corpus sources: `corpus/civil_code_property.md` (Arts. 311, 312, 314, 317, 318) and `corpus/civil_code_property_interp1.md` (Arts. 14, 16, 20). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 311, 312: entrusted immediate acquisition vs. lost-property 730-day cliff and auction vs. private reimbursement anchor | `evaluateMovableTransfer` | `art311_art312_cliff_and_reimbursement_concrete` |
+| Art. 312: universal recovery within 2 years, unknown-transferee `none` non-expiry, and reimbursement-recourse equality | `evaluateMovableTransfer` | `art312_lost_property_recoverable_within_2_years`, `art312_unknown_transferee_never_expires`, `art312_reimbursement_equals_recourse` |
+| Art. 311: lack of good faith bars acquisition even beyond 2 years | `evaluateMovableTransfer` | `art311_missing_good_faith_blocks_acquisition` |
+| Art. 317: finder embezzlement forfeiture vs. honest finder preservation of expenses and reward | `evaluateFinderClaim` | `art317_embezzlement_forfeits_all_claims`, `art317_honest_finder_preserves_claims` |
+| Art. 318: 365 vs. 366-day state escheat cliff, `none` no-notice guard, and universal protection within 365 days | `evaluatePublicNoticeEscheat` | `art318_one_year_escheat_cliff_concrete`, `art318_no_notice_never_escheats`, `art318_within_365_days_never_escheats` |
+
+**Scope boundaries:** Factual "reasonable price" and trade-custom negligence assessments, leap-year calendar differences (730/365-day model), Art. 313 prior-encumbrance extinction exceptions, and Art. 319 drift/buried objects remain external.
