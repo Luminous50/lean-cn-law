@@ -1702,6 +1702,21 @@ import CnLaw
 #print axioms CnLaw.Semantics.PensionSystemTransition.six_months_to_resident
 #print axioms CnLaw.Semantics.PensionSystemTransition.six_months_to_employee
 
+-- 社会保险法第14条及人社部令第13号第6条第1款
+#print axioms CnLaw.Generated.social_insurance_law_implementation_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_law_implementation_increasing_ok
+#print axioms CnLaw.Semantics.PensionAccountAbroad.sources_valid
+#print axioms CnLaw.Semantics.PensionAccountAbroad.terminate_and_pay_iff
+#print axioms CnLaw.Semantics.PensionAccountAbroad.needs_review_iff
+#print axioms CnLaw.Semantics.PensionAccountAbroad.out_of_scope
+#print axioms CnLaw.Semantics.PensionAccountAbroad.retain_if_nationality_kept
+#print axioms CnLaw.Semantics.PensionAccountAbroad.retain_if_no_application
+#print axioms CnLaw.Semantics.PensionAccountAbroad.retain_if_no_notice
+#print axioms CnLaw.Semantics.PensionAccountAbroad.retain_if_no_confirmation
+#print axioms CnLaw.Semantics.PensionAccountAbroad.zero_or_one_fen
+#print axioms CnLaw.Semantics.PensionAccountAbroad.application_only_retains_80000_yuan
+#print axioms CnLaw.Semantics.PensionAccountAbroad.notified_and_confirmed_pays_80000_yuan
+
 -- Company Law Arts. 51–52 capital calls and forfeiture.
 #print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art47_llc_due_day_none_iff
 #print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art47_llc_due_day_valid_iff

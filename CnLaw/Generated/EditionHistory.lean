@@ -71,6 +71,7 @@ def versions : List Version := [
   ⟨"road_traffic_safety_law_impl", "road_traffic_safety_law_impl", "a5d54cbc2fcf44e0c3050cc645a048188090b53f78dacdfe08258e9c1b4fd17d", 20171007, none⟩,
   ⟨"sale_contract_interp", "sale_contract_interp", "7f4d49926b5999ad00a140e751f2c1dedf047555ce658b18e09fb47b57df01d4", 20210101, none⟩,
   ⟨"social_insurance_law", "social_insurance_law", "c783f211b630497a43254a13369dd9e84867b83adbbd415dee10ef15b9874e26", 20181229, none⟩,
+  ⟨"social_insurance_law_implementation", "social_insurance_law_implementation", "d3e7d7ddc863ddfa22369f7b346391fc6ad8fd129311381de464d5aa98b67933", 20110701, none⟩,
   ⟨"trade_union_law_interp", "trade_union_law_interp", "7ccf5462b5964e7374cde5b35b90a166bc32fd0b022a8f50529c97120b0a35ff", 20210101, none⟩,
   ⟨"traffic_accident_interp1", "traffic_accident_interp1", "65ebc39af05c5b398920a0754dc7ff79f1cc0fc38044cf544e7d51f4f9ca33ef", 20210101, none⟩,
   ⟨"traffic_accident_interp2", "traffic_accident_interp2", "5e693cd99ec3688b851c5ff0b175fe66437e2a9f3d847a519e9951eaf9fa984a", 20260630, none⟩,

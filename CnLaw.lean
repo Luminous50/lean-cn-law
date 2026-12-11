@@ -147,6 +147,7 @@ import CnLaw.Semantics.WheelchairRegistration
 import CnLaw.Semantics.VatGeneralMainline
 
 import CnLaw.Semantics.PensionSystemTransition
+import CnLaw.Semantics.PensionAccountAbroad
 
 import CnLaw.Semantics.OrganizationAuthority
 import CnLaw.Semantics.CoOwnershipPreemption

@@ -1095,3 +1095,20 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 462 条第 2 款 vs 第 235 条：1 年除斥期间免疫中止延长、`none` 未主张分支与第 365 vs 366 日断崖 | `isPossessionRecoveryAlive`, `isOwnerVindicationBarredByArt462` | `art462_exclusion_period_immune_to_suspension`, `art462_none_claim_not_alive`, `art462_vs_art235_one_year_cliff_concrete` |
 
 **建模边界：**住宅续期费用减免细则、非住宅续期审批、遗嘱设立居住权（第 371 条）效力审查、平年 365 日与闰年差异及妨害排除/损害赔偿请求权不在本模块内。
+
+---
+
+## 离境定居后职工基本养老保险个人账户的保留与一次性支付
+
+[《社会保险法》第 14 条语料](../corpus/social_insurance_law.md)复用 2018 年 12 月 29 日修正生效的版本，已与[国家税务总局公开文本](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5192937/content.html)逐字核对。[《实施〈中华人民共和国社会保险法〉若干规定》语料](../corpus/social_insurance_law_implementation.md)锁定[文化和旅游部转载的人社部令第 13 号正文](https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html)，2011 年 6 月 29 日公布、7 月 1 日起施行，收录正文引言与第 1 至 30 条，不含公布令和页面附加内容。第 6 条第 1 款的程序也与[嘉峪关市人社局转载](https://www.jyg.gov.cn/rsj/zwxxgk/zc/xzfg/cxjmshbx/art/2022/art_1b39cf5c3a8342d7ad7a3612242a83cd.html)交叉核对。形式化见 [PensionAccountAbroad.lean](../CnLaw/Semantics/PensionAccountAbroad.lean)。
+
+| 条款 | 模型结论 | 证明 |
+| --- | --- | --- |
+| 法第 14 条、规定第 6 条第 1 款前两句 | 职工基本养老保险个人账户不得提前支取。达到法定领取基本养老金条件前离境定居，默认保留个人账户。仅离境而未丧失国籍的，不能走本条的一次性支付路径。 | `sources_valid`、`out_of_scope`、`retain_if_nationality_kept` |
+| 规定第 6 条第 1 款后两句 | 丧失中华人民共和国国籍后，本人在离境时或离境后书面提出终止申请。经办机构收到申请后须书面告知保留账户的权利及终止关系的后果，之后须由本人书面确认。已核实某一步未完成的，账户仍保留。 | `retain_if_no_application`、`retain_if_no_notice`、`retain_if_no_confirmation` |
+| 规定第 6 条第 1 款末句 | 已核实适用范围、国籍及完整程序，且储存额已核定的，模型才返回终止职工基本养老保险关系并向本人一次性支付全部储存额。零分和一分均按核定值处理。 | `terminate_and_pay_iff`、`zero_or_one_fen` |
+| 事实输入层 | 按参保、离境定居、离境时的领取资格、本次核验时是否仍未达到领取条件且未开始领取待遇、国籍和文书顺序核对。走到某一步时该事实未核实则返回待核，不当作已核实不成立。金额仅在可进入支付分支时影响结论。 | `needs_review_iff` |
+
+**验收算例。**离境定居前未达到领取条件、本次核验时仍未达到领取条件且未开始领取待遇，已丧失国籍，账户有 80,000 元。仅有本人书面申请，且确定尚未书面告知和确认时，不终止、不支付。经办机构书面告知并由本人书面确认后，模型返回终止关系并一次性支付 8,000,000 分，即 80,000 元。见 `application_only_retains_80000_yuan` 与 `notified_and_confirmed_pays_80000_yuan`。
+
+**边界。**资格锚定离境定居时，并非只判断是否达到法定退休年龄。模型不计算年龄或缴费资格、待遇或利息，也不认定国籍或文书真伪。本次核验时已达到领取条件或已开始领取待遇的，模型返回不适用。这是本模块的范围限制，不是给第 6 条新增法定条件。死亡继承、其他参保群体的离境处理与规定第 3 条的另一条终止路径也不在范围内。保留账户不是核定养老金待遇。渐进式延迟退休及最低缴费年限属于资格判断，《社会保险经办条例》第 18 条调整通常的养老金申领，均未替代本处第 6 条的书面程序。本专题只核验现行规则，不新增缺陷记录或修法建议。[延迟退休决定及所附办法第 2 条](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202501/t20250102_3979012.html) · [社会保险经办条例第 18 条](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html) · [福建省人社厅关于失籍后申请的答复](https://rst.fujian.gov.cn/wz/cjwt/czzgly/202311/t20231113_6294781.htm)

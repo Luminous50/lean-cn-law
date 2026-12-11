@@ -78,6 +78,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "road_traffic_safety_law_impl", 20171007, none⟩,
   ⟨.corpus "sale_contract_interp", 20210101, none⟩,
   ⟨.corpus "social_insurance_law", 20181229, none⟩,
+  ⟨.corpus "social_insurance_law_implementation", 20110701, none⟩,
   ⟨.corpus "trade_union_law_interp", 20210101, none⟩,
   ⟨.corpus "traffic_accident_interp1", 20210101, none⟩,
   ⟨.corpus "traffic_accident_interp2", 20260630, none⟩,

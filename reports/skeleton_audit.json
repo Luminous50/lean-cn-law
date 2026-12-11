@@ -33,6 +33,23 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "social_insurance_law_implementation",
+      "title_zh": "实施《中华人民共和国社会保险法》若干规定",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 30,
+      "paragraphs": 36,
+      "items": 14,
+      "open_texture_articles": 10,
+      "open_texture_breakdown": {
+        "discretionaryMay": 10,
+        "reasonableScope": 1,
+        "indeterminateStandard": 1,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "unemployment_insurance_regulation",
       "title_zh": "失业保险条例",
       "norm_level": "adminRegulation",
@@ -1090,15 +1107,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 68,
-    "articles": 3749,
+    "corpora_count": 69,
+    "articles": 3779,
     "unnumbered_sections": 1,
-    "paragraphs": 5710,
-    "items": 1762,
-    "open_texture_articles": 1296,
+    "paragraphs": 5746,
+    "items": 1776,
+    "open_texture_articles": 1306,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 1094,
-    "in_scope_resolved_refs": 1094,
+    "resolved_refs": 1103,
+    "in_scope_resolved_refs": 1103,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

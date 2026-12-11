@@ -39,6 +39,30 @@ BODY = (
 
 
 class CourtSourcesTest(unittest.TestCase):
+    def test_social_insurance_implementation_locks_article_six_paragraphs(self):
+        from parsers import parse_single_markdown
+
+        root = Path(__file__).resolve().parents[2]
+        spec = next(s for s in SPECS if s.id == "social_insurance_law_implementation")
+        path = root / "corpus" / spec.local_file
+        articles = parse_single_markdown(spec.id, path, spec.local_file)
+        self.assertEqual([a.article_no for a in articles], list(range(1, 31)))
+        self.assertEqual(len(articles[5].paragraphs), 2)
+        source = replace(spec.official_source, expected_text_sha256=None)
+        html = (
+            '<div>为了实施《中华人民共和国社会保险法》，正文外。</div>'
+            '<div class="gsj_htmlcon_bot"><p>公布令与署名</p>'
+            '<p>为了实施《中华人民共和国社会保险法》，制定本规定。</p>'
+            '<p>第一章&nbsp; 关于基本养老保险</p>'
+            '<p>第六条&nbsp; 第一款。</p><p>第二款。</p>'
+            '<p>第三十条&nbsp; 施行条款。</p><p>附件：</p></div>'
+        )
+        self.assertEqual(
+            extract_official_text(source, html),
+            '为了实施《中华人民共和国社会保险法》，制定本规定。\n\n'
+            '## 第一章 关于基本养老保险\n\n第六条 第一款。\n\n第二款。\n\n第三十条 施行条款。\n',
+        )
+
     def test_pension_transition_includes_only_the_eleven_measure_articles(self):
         from parsers import child_paths, parse_single_markdown
 

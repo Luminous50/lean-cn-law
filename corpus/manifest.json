@@ -42,6 +42,25 @@
       "document_number": "中华人民共和国主席令第25号（2018年修法决定）"
     },
     {
+      "id": "social_insurance_law_implementation",
+      "local_file": "corpus/social_insurance_law_implementation.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html",
+      "title_zh": "实施《中华人民共和国社会保险法》若干规定",
+      "title_en": "Several Provisions on Implementing the Social Insurance Law of the People's Republic of China",
+      "norm_level": "departmentalRule",
+      "enacted_date": "2011-06-29",
+      "amended_date": "2011-06-29",
+      "effective_date": "2011-07-01",
+      "expected_start_article": 1,
+      "parent_law_id": "social_insurance_law",
+      "sha256": "d3e7d7ddc863ddfa22369f7b346391fc6ad8fd129311381de464d5aa98b67933",
+      "bytes": 11661,
+      "lines": 123,
+      "document_number": "中华人民共和国人力资源和社会保障部令第13号"
+    },
+    {
       "id": "unemployment_insurance_regulation",
       "local_file": "corpus/unemployment_insurance_regulation.md",
       "lawrefbook_path": "",
