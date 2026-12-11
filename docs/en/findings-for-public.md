@@ -661,6 +661,10 @@ A Shenzhen appellate court upheld a conviction for refusing to pay wages and gra
 
 The Henan High Court awarded Wu Chunhong RMB 680,000 for mental distress. The Supreme People's Court Compensation Committee kept the award for loss of liberty and raised the mental-distress award to RMB 1.2 million. It applied the interpretation effective on 1 April 2021 and considered the conviction, detention and mental harm. The Lean replay checks the transition for the pending case, the grounds for exceeding the ordinary 50% benchmark, and the amount recorded in the decision as separate facts. [SPC case 1](https://www.court.gov.cn/zixun/xiangqing/432492.html) · [Issue #253](https://github.com/lean-cn-law/lean-cn-law/issues/253) · [Sources and model](legal-mapping.md#ordinary-benchmarks-and-exceptions-for-mental-distress-awards)
 
+## Consumer-fraud additional compensation (phase 3)
+
+Once Art. 55(1) applies, additional compensation is the greater of triple the price/service fee and RMB 500. Prices of RMB 166.66 and RMB 166.67 produce RMB 500 and RMB 500.01; the amount never decreases with price. Regulations Art. 49 limits its material-defect exception to claims based solely on that defect, with both unaffected quality and no misdirection, and separately excludes established abusive extraction/extortion. Special laws require a separate regime. Fraud, request and the statutory base are external determinations; missing evidence stays unresolved. Refunds are separate. This is rule verification, with no new defect finding or amendment proposal. [Scope, editions and proofs](legal-mapping.md#consumer-fraud-triple-additional-compensation-and-the-rmb-500-floor-phase-3).
+
 ## How should a below-average employee supervisor's wage arrears be treated in bankruptcy?
 
 An employee supervisor earning RMB 4,000 a month is owed six months of wages, or RMB 24,000. Substituting the enterprise average of RMB 6,000 yields RMB 36,000 in the literal model. Case evidence or authoritative guidance is needed to establish how an ordinary arrears claim would be assessed. This finding is under doctrinal review.

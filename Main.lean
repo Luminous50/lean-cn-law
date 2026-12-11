@@ -391,4 +391,11 @@ def main : IO Unit := do
   let dates : CnLaw.Semantics.TaxRecovery.Dates := ⟨1, 100, 200, 101⟩
   let classify := fun amount => CnLaw.Semantics.TaxRecovery.classify amount dates
   IO.println s!"    - 99,999.99 元: {repr (classify 9_999_999)}；100,000.00 元: {repr (classify 10_000_000)}（仅满足延长条件）"
+
+  IO.println "消费欺诈增加赔偿（第55条第1款、条例第49条；仅限已查明的有偿交易）"
+  let consumerFacts := CnLaw.Semantics.ConsumerFraud.ordinaryClaim
+  let consumerResult := fun p => CnLaw.Semantics.ConsumerFraud.evaluate (some consumerFacts) p
+  IO.println s!"    - 价款166.66元：{repr (consumerResult (some 16666))}；166.67元：{repr (consumerResult (some 16667))}（金额单位：分，仅增加赔偿）"
+  IO.println s!"    - 1分钱交易：{repr (consumerResult (some 1))}；零基数：{repr (consumerResult (some 0))}；基数待核：{repr (consumerResult none)}"
+  IO.println s!"    - 仅以无误导且不影响质量的材料瑕疵为据：{repr (CnLaw.Semantics.ConsumerFraud.evaluate (some { consumerFacts with soleMaterialDefectBasis := true }) (some 16667))}；退款与其他法律救济另核。"
   IO.println "======================================================================"

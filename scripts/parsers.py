@@ -488,6 +488,8 @@ def parse_china_law_dir(
 
 # Regexes for Chinese statutory cross-references
 SELF_SCOPE_MAP = {
+    "consumer_protection_law": "本法",
+    "consumer_protection_impl": "本条例",
     "legislation_law": "本法",
     "labor_contract_law": "本法",
     "labor_contract_law_impl": "本条例",
@@ -511,6 +513,7 @@ SELF_SCOPE_MAP.update(civil_self_scopes())
 SELF_SCOPE_WORDS = {"本法", "本条例", "本编", "本解释", "本规定", "本办法"}
 
 CROSS_STATUTE_PREFIXES = {
+    "消费者权益保护法": "consumer_protection_law",
     "企业破产法": "enterprise_bankruptcy_law",
     "劳动合同法实施条例": "labor_contract_law_impl",
     "劳动合同法": "labor_contract_law",
