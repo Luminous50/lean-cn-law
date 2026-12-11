@@ -601,6 +601,10 @@ In a separate example, two insurers cover the same property, interest and event.
 
 ## Stage III (v0.3) rule checks
 
+### What if the third party pays the injured worker’s hospital directly?
+
+Suppose an agency refuses work-injury benefits because the worker has sued the third party that caused the injury. The third party has paid the hospital RMB 4,000 towards a verified RMB 10,000 bill. Article 8(3)’s exception covers RMB 4,000. The remaining RMB 6,000 requires a benefits assessment. The hospital’s receipt alone does not establish that the worker or relative received civil compensation. If the agency’s claim that a suit was filed is disproved, its reason contradicts the record. An uncertain suit calls for evidence, and a genuinely different reason needs separate review. None of these findings automatically awards benefits. [Article 8](../../corpus/work_injury_admin_interp.md) · [Model and examples](../../CnLaw/Semantics/ThirdPartyWorkInjury.lean)
+
 ### Annual leave after one employer change in a 365-day year
 
 A continuously employed worker in the five-day band spends 151 calendar days with one employer and 214 with another. Each period rounds down to two days. If the worker already took two days with the former employer, zero days are payable as untaken leave when leaving. If the new employer schedules its two days and the worker takes them, actual leave totals four days. A split of 146 and 219 days yields five days of actual leave if the worker takes the full allocations of two and three. Lean checks every split. Any claim for additional leave or payment in an individual case remains for legal review. [Provisions and assumptions](legal-mapping.md#annual-leave-proration-when-an-employee-changes-employers-within-a-year) · [Issue #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)
@@ -652,6 +656,10 @@ Two people are injured in one collision. One sues. The other receives notice, ha
 A Shenzhen appellate court upheld a conviction for refusing to pay wages and granted an exemption under the Criminal Law's general provisions. The court considered voluntary surrender, repayment, the circumstances of the offence and letters from the workers requesting leniency. In a Shaoxing case with voluntary surrender and full payment before judgment, the court imposed a suspended sentence. The Lean model separates the special routes based on when payment and compensation were completed from the independent grounds for exemption under Articles 37 and 67. [Cases and discussion #237](https://github.com/lean-cn-law/lean-cn-law/issues/237) · [Sources and model](legal-mapping.md#special-leniency-and-general-exemption-in-unpaid-wage-cases)
 
 - **VAT credit is preserved across the applicable return-form transition.** The bounded general-method model verifies the boundary between tax before additional credit and carryforward and the rollover from legacy row 20 to new row 0B03. Carryforward is not a refund determination. See the [scope and worked examples](../vat-credit-transition.md). This verifies the rule rather than alleging a defect.
+
+## Why did the mental-distress award rise when the detention period stayed the same?
+
+The Henan High Court awarded Wu Chunhong RMB 680,000 for mental distress. The Supreme People's Court Compensation Committee kept the award for loss of liberty and raised the mental-distress award to RMB 1.2 million. It applied the interpretation effective on 1 April 2021 and considered the conviction, detention and mental harm. The Lean replay checks the transition for the pending case, the grounds for exceeding the ordinary 50% benchmark, and the amount recorded in the decision as separate facts. [SPC case 1](https://www.court.gov.cn/zixun/xiangqing/432492.html) · [Issue #253](https://github.com/lean-cn-law/lean-cn-law/issues/253) · [Sources and model](legal-mapping.md#ordinary-benchmarks-and-exceptions-for-mental-distress-awards)
 
 ## Why was the first maternity-benefit application returned while a later one was paid?
 

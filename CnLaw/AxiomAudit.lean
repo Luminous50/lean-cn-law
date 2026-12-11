@@ -412,6 +412,23 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborDispute.education_service_keeps_scope_and_discretion
 #print axioms CnLaw.Semantics.LaborDispute.work_injury_recovery_membership
 #print axioms CnLaw.Semantics.LaborDispute.work_injury_liability_does_not_imply_automatic_recovery
+
+-- Third-party work injuries: distinct administrative decisions and payments under Article 8.
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_returns_only_challenged
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_evidence_examples
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.payment_suit_evidence
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.direct_hospital_payment_example
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_suit_ground
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_compensation_ground
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_other_ground
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.benefit_claim_iff
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.payment_refusal_outside_iff
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.nonmedical_refusal
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.medical_exception_exact
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.medical_evidence_unresolved
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.medical_zero_and_one_fen
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.proceedings_examples
+#print axioms CnLaw.Semantics.ThirdPartyWorkInjury.medical_bill_examples
 -- Selected civil judicial interpretation rules
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.ordinaryTimeBasis_invalid_order
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.ordinaryTimeBasis_retrial_before_fact_end
@@ -1268,6 +1285,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.VatCreditTransition.acceptance_three_cases
 #print axioms CnLaw.Semantics.VatCreditTransition.acceptance_additional_credit_boundary
 #print axioms CnLaw.Semantics.VatCreditTransition.acceptance_bridge
+
+-- Mental-distress awards: applicable edition and the ordinary benchmark.
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.accepted_pending_uses_new_rule
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.unconfirmed_posture_leaves_modern_version_open
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.concluded_case_is_not_a_pending_transition
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.insufficiency_ground_requires_both_findings
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.exactly_half_within_ordinary_band
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.either_exception_suffices
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.above_half_with_missing_evidence_stays_open
+#print axioms CnLaw.Semantics.StateCompensationDiscretion.monetary_relief_unknown
 
 -- Shanghai maternity-benefit documentation and source scope.
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.current_check_independent_of_legacy_fields

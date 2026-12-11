@@ -71,10 +71,11 @@
           <li><a href="#sec-20">《企业破产法》两部配套司法解释联合核验</a></li>
           <li><a href="#sec-21">《公司法》失权减资表决分母法学复核与通用多解释内核（2026-12-11）</a></li>
           <li><a href="#sec-22">《保险法》第56条 · 重复保险与赔款分摊</a></li>
-          <li><a href="#sec-23">合同提存的成立、领取与取回</a></li>
-          <li><a href="#sec-24">租赁期限与转租的五项边界</a></li>
-          <li><a href="#sec-25">遗产分割、必要保留与税债清偿</a></li>
-          <li><a href="#sec-26">跨单位年休假的资格与余数</a></li>
+          <li><a href="#sec-23">第三人致工伤：工伤认定与医疗费支付</a></li>
+          <li><a href="#sec-24">合同提存的成立、领取与取回</a></li>
+          <li><a href="#sec-25">租赁期限与转租的五项边界</a></li>
+          <li><a href="#sec-26">遗产分割、必要保留与税债清偿</a></li>
+          <li><a href="#sec-27">跨单位年休假的资格与余数</a></li>
       </ul>
     </aside>
 
@@ -158,13 +159,17 @@
 <h2 id="sec-22">《保险法》第56条 · 重复保险与赔款分摊</h2>
 <p><a href="https://github.com/lean-cn-law/lean-cn-law/pull/199" target="_blank" rel="noopener">PR #199</a> 对照第56条第2、4款，分别核对有效合同数、保险人数和事故发生时受保的利益。上海案中，一张保单由六家共保，仍只算一份合同。两家不同保险人已知的承保份额合计达到设备价值的130%，足以确认超过保险价值。仅凭这两笔份额，逐家赔款仍待核实完整名册。德惠案分别检验房屋分项的重复保险认定，并按法院的多项目公式复算出86,708.03元。</p>
 <p>提交前，独立审查者核对了<a href="https://github.com/zaenzhang/lean-cn-law/commit/c04cacc68d062a7a04cbe072fece79713e92e318" target="_blank" rel="noopener">模型与案例 c04cacc</a>的法条依据、Lean 证明和中英说明。该版本的两案七项检查均通过，882条公开定理通过公理审计。</p>
-<h2 id="sec-23">合同提存的成立、领取与取回</h2>
+<h2 id="sec-23">第三人致工伤：工伤认定与医疗费支付</h2>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/pull/200" target="_blank" rel="noopener">PR #200</a> 按《最高人民法院关于审理工伤保险行政案件若干问题的规定》第八条区分申请受理、工伤认定和待遇审核。枣庄案用于核对尚待查明的逐笔医疗费。金川案中，经办机构按已获民事赔偿扣减伤残待遇，其理由超出第三款的模型范围。</p>
+<p>独立复核了<a href="https://github.com/lean-cn-law/lean-cn-law/pull/200/commits/a9bd1956671c482abb80c38fd937519dfd983884" target="_blank" rel="noopener">提交 <code>a9bd195</code></a> 的条文依据、Lean 证明、两件裁判的适用边界及中英文说明。15 条新增定理全部登记，全库 868 条公开定理通过公理审计，77 项 Python 测试通过。两案脚本分别改错一项预期后均返回失败。</p>
+<p>统一验证脚本运行借贷、税务告知与工伤三个专题的判例。三个专题的法条映射均已写入中英文第三期报告。第一、二期中英文研究报告均与 <code>v0.2.0</code> 原文逐字节一致。</p>
+<h2 id="sec-24">合同提存的成立、领取与取回</h2>
 <p>欠100件且依法提存40件时，视为已交付40件。核验原物与变价路径、领取时的担保以及五年未行使领取权时的法定例外。 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/187" target="_blank" rel="noopener">#187</a> · <a href="https://www.court.gov.cn/zixun/xiangqing/233181.html" target="_blank" rel="noopener">《民法典》第570至574条</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#合同提存的成立领取与取回" target="_blank" rel="noopener">条文、算例与适用前提</a></p>
-<h2 id="sec-24">租赁期限与转租的五项边界</h2>
+<h2 id="sec-25">租赁期限与转租的五项边界</h2>
 <p>独立审查对照民法典第705、707、716–718条和2020年修正的城镇房屋租赁司法解释第3条，复现了原租期剩八个月、转租十二个月的算例。首轮发现异议记录缺失与已核实无异议容易混淆。修订后分开记录这两种状态，并支持在同一末日区分营业截止时刻与截止后的一分钟。复核同时检查了临时建筑获准延长使用期的条件、15条公开定理的公理登记及双语报告，结论为 <code>VERDICT: CONVERGED</code>。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/165" target="_blank" rel="noopener">认领议题 #165</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#租赁期限与转租" target="_blank" rel="noopener">条文与证明</a></p>
-<h2 id="sec-25">遗产分割、必要保留与税债清偿</h2>
+<h2 id="sec-26">遗产分割、必要保留与税债清偿</h2>
 <p>独立审查将民法典第1153、1159、1161–1163条与继承编解释（一）、最高法遗产管理人典型案例二逐项对读。首轮发现直接拿继承人的全部所得计算清偿，可能动用其必要保留额。修订后的入口核对分配给该人的税债与所得内的保留额，全部所得均受保护时强制清偿额为零。复核覆盖比例清偿不足一分、遗产不足、放弃继承待认定和自愿支付，核对了15条公开定理及中英文报告，结论为 <code>VERDICT: CONVERGED</code>。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/166" target="_blank" rel="noopener">认领议题 #166</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#遗产分割与税债清偿" target="_blank" rel="noopener">条文与证明</a></p>
-<h2 id="sec-26">跨单位年休假的资格与余数</h2>
+<h2 id="sec-27">跨单位年休假的资格与余数</h2>
 <p>对经核实的连续工龄、累计工龄和年度排除分别建模。原单位151日、新单位214日时，10天档分别折得4天和5天，15天档分别折得6天和8天。平年只换一次单位时，三个档位都仅在第73、146、219、292日切分保全整天。把前段余数承接一次可在数学上恢复全年份额，其中原单位折得6天却已安排8天时，假设承接后的后段9天与已安排天数合计为17。 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/170" target="_blank" rel="noopener">议题 #170</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#跨单位年休假的档位与余数" target="_blank" rel="noopener">第三阶段条文映射</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/AnnualLeaveTransfer.lean" target="_blank" rel="noopener">Lean 证明</a></p>
 <p>独立复核逐项比对法源，并将三个档位的两段折算与社区五天档贡献中的通用公式交叉证明一致。对年内跨档、已多安排休假、首末切分及双语归档复核后，结论为 <code>VERDICT: CONVERGED</code>。</p>
     </article>

@@ -199,6 +199,14 @@ Review checked decision items 1, 19 and 24. Item 19 adds Article 65(4). Former A
 
 An independent pre-submission review covered the statutory basis, Lean proofs and bilingual guidance at [c04cacc](https://github.com/zaenzhang/lean-cn-law/commit/c04cacc68d062a7a04cbe072fece79713e92e318). All seven checks across the two cases passed, as did the axiom audit of 882 public theorems.
 
+## Third-party work injuries: recognition and payment of medical expenses
+
+[PR #200](https://github.com/lean-cn-law/lean-cn-law/pull/200) separates acceptance of an application, recognition of a work injury and assessment of benefits under Article 8 of the SPC provisions on administrative cases concerning work-injury insurance. The Zaozhuang case checks whether payment of individual medical bills still requires evidence. In Jinchuan, the agency deducted civil compensation from disability benefits. Its stated ground falls outside the paragraph 3 model.
+
+An independent review of [commit `a9bd195`](https://github.com/lean-cn-law/lean-cn-law/pull/200/commits/a9bd1956671c482abb80c38fd937519dfd983884) covered the statutory basis, Lean proofs, scope of both case comparisons and bilingual guidance. All 15 new theorems were registered. The repository-wide axiom audit covered 868 public theorems and all 77 Python tests passed. Changing the expected result for either case made the replay fail.
+
+The standard verification command runs the private-lending, tax-notice and work-injury case replays. The Chinese and English Phase 3 reports retain the statutory mapping for all three topics. Both language versions of the Phase 1 and Phase 2 reports match `v0.2.0` byte for byte.
+
 ## Establishing a statutory deposit and recovering it
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187) · [Civil Code, Arts. 570–574](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)
