@@ -4,6 +4,25 @@
   "lexifina_alignment": "lexifina/china-law",
   "corpora": [
     {
+      "id": "migrant_worker_wage_payment_regulation",
+      "local_file": "corpus/migrant_worker_wage_payment_regulation.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://xzfg.moj.gov.cn/mobile/law/detail?LawID=449",
+      "title_zh": "保障农民工工资支付条例",
+      "title_en": "Regulations on Ensuring Wage Payments to Migrant Workers",
+      "norm_level": "adminRegulation",
+      "enacted_date": "2019-12-04",
+      "amended_date": "2019-12-30",
+      "effective_date": "2020-05-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "90a68184ecd110661fad81bbf472e0375eb0f3520f008afd6b16ce46dac734a1",
+      "bytes": 23836,
+      "lines": 259,
+      "document_number": "中华人民共和国国务院令第724号"
+    },
+    {
       "id": "pension_system_transition",
       "local_file": "corpus/pension_system_transition.md",
       "lawrefbook_path": "",

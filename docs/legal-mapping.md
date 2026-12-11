@@ -1038,3 +1038,18 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 306 条第 2 款：两名以上共有人竞合按原有份额比例分配守恒与具体算例 | `allocateCompetingPreemption` | `art306_competing_allocation_conserved`, `art306_competing_allocation_concrete` |
 
 **建模边界：**“同等条件”综合认定（解释第 10 条）、共有人“另有约定”之合同效力、6 个月自然月日历差异（模型按 180 日计）与仅诉请撤销合同之救济限制（解释第 12 条第 2 项）由外部审查。
+
+## 工程项目欠薪的先行垫付与清偿
+
+《保障农民工工资支付条例》由国务院令第 724 号于 2019 年 12 月 30 日公布，自 2020 年 5 月 1 日起施行。入库正文共 64 条，以国家行政法规库为准。与中国政府网公布本逐条对照，仅有章名排版和部分列项括号字形差异，第 29、30 条的正文及段落一致。 [国家行政法规库](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=449) · [中国政府网公布本](https://app.www.gov.cn/govdata/gov/202001/07/452792/article.html) · [语料快照](../corpus/migrant_worker_wage_payment_regulation.md)
+
+| 法条 | 规则及输入边界 | Lean 声明 |
+|---|---|---|
+| 第 29 条第 2 款 | 须查明建设单位未按合同约定及时拨付工程款，并且该迟延导致相关农民工工资拖欠。法定限额是同一工程未结清的工程款，应垫付额取该限额与相关欠薪额的较小值。假定足额垫付后，未覆盖部分仍为欠薪。 | `assessArt29`、`art29_bounded_and_conserves`、`art29_balance_shortfall`、`art29_balance_covers`、`art29_zero_balance`、`art29_one_fen_boundary` |
+| 第 30 条第 1、3 款 | 分包单位对所招用农民工的工资支付负直接责任。查明分包单位拖欠该工资后，施工总承包单位先行清偿核定的欠薪，再依法追偿。本模型核验第 3 款的清偿额，并在结果中标示先清偿、后依法追偿。不套用第 29 条限额，不判断实际支付或追偿资格，也不计算追偿金额。 | `assessArt30`、`art30_clears_full_wages` |
+
+金额按整数分输入，两个入口分别判断。足以确定不触发该款（该款要件被排除或已核定欠薪为零）时返回不触发，其余关键事实缺失时返回待核，不把未知事实当作否或把未知金额当作零。两个入口都可针对同一项目分别核验，不表示两个主体应付金额可直接相加或欠薪可重复受偿。本模型不认定证据、因果关系、结算口径、责任竞合或追偿请求是否成立，不涵盖第 30 条第 4 款的转包情形及第 36、37 条的其他清偿事由。 [Lean 模型](../CnLaw/Semantics/ConstructionWageAdvance.lean) · [议题 #341](https://github.com/lean-cn-law/lean-cn-law/issues/341)
+
+已查明建设单位未按约及时拨款导致欠薪 100,000 元。未结清工程款为 60,000 元时，应垫付 60,000 元，足额垫付后仍有 40,000 元未覆盖。未结清工程款为 120,000 元时，法定限额仍为 120,000 元，但应垫付额为 100,000 元。 [验收定理](../CnLaw/Semantics/ConstructionWageAdvance.lean)
+
+法释〔2026〕12 号自 2026 年 6 月 30 日起施行，第 8 条明确法院依法支持依据条例第 29、30、36、37 条提出的相应工资请求，并未另定第 29 条限额。最高人民法院建设工程施工合同纠纷典型案例二中，总包与分包尚未进行工程结算，法院仍支持劳动者向分包和总包主张已查明的欠薪。最高人民法院治理欠薪典型案例三中，法院判令建设单位在欠付工程款范围内先行垫付，该案另涉及代位诉讼中的受偿顺位，本模型不作顺位裁判。这是现行规则核验，不新增缺陷或修法建议。 [建工解释（二）第 8 条](https://www.court.gov.cn/zixun/xiangqing/504221.html) · [建工典型案例二](https://www.court.gov.cn/zixun/xiangqing/504211.html) · [治理欠薪典型案例三](https://www.court.gov.cn/zixun/xiangqing/518671.html)

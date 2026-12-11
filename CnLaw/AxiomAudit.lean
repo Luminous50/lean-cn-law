@@ -109,6 +109,8 @@ import CnLaw
 #print axioms CnLaw.Generated.labor_contract_law_impl_increasing_ok
 #print axioms CnLaw.Generated.labor_dispatch_interim_rules_numbering_ok
 #print axioms CnLaw.Generated.labor_dispatch_interim_rules_increasing_ok
+#print axioms CnLaw.Generated.migrant_worker_wage_payment_regulation_numbering_ok
+#print axioms CnLaw.Generated.migrant_worker_wage_payment_regulation_increasing_ok
 #print axioms CnLaw.Generated.annual_leave_regulation_numbering_ok
 #print axioms CnLaw.Generated.annual_leave_regulation_increasing_ok
 #print axioms CnLaw.Generated.annual_leave_measures_numbering_ok
@@ -305,6 +307,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborDispatchRatio.dispatch_only_above_cap
 #print axioms CnLaw.Semantics.LaborDispatchRatio.at_cap_then_one_more
 #print axioms CnLaw.Semantics.LaborDispatchRatio.acceptance
+
+-- Construction wage arrears: separate advance and first-payment duties.
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_no_wages
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_cause_ruled_out
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_needs_review_iff
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_calculation
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_bounded_and_conserves
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_balance_shortfall
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_balance_covers
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_zero_balance
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_one_fen_boundary
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art30_no_wages
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art30_default_ruled_out
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art30_needs_review_iff
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.art30_clears_full_wages
+#print axioms CnLaw.Semantics.ConstructionWageAdvance.acceptance
 
 -- First-hire double-wage period (including Interpretation (II) Arts. 6, 7, 9)
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.assess_none_iff

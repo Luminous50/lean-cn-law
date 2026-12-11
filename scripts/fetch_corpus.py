@@ -63,6 +63,27 @@ class CorpusSpec:
 
 SPECS: List[CorpusSpec] = [
     CorpusSpec(
+        id="migrant_worker_wage_payment_regulation",
+        local_file="migrant_worker_wage_payment_regulation.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="保障农民工工资支付条例",
+        title_en="Regulations on Ensuring Wage Payments to Migrant Workers",
+        norm_level="adminRegulation",
+        enacted_date="2019-12-04",
+        amended_date="2019-12-30",
+        effective_date="2020-05-01",
+        expected_start_article=1,
+        document_number="中华人民共和国国务院令第724号",
+        official_source=OfficialSource(
+            url="https://xzfg.moj.gov.cn/mobile/law/detail?LawID=449",
+            body_selector="class:conter-bottom",
+            start_marker="第一章 总则",
+            end_marker="第六十四条 本条例自2020年5月1日起施行。",
+            expected_text_sha256="2a56d4c50686de1adcbf528186647fe3bed286e2bcd8f99ea35721c3bf2d1fd9",
+        ),
+    ),
+    CorpusSpec(
         id="pension_system_transition",
         local_file="pension_system_transition.md",
         lawrefbook_path="",

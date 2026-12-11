@@ -35,6 +35,7 @@ import CnLaw.Semantics.LaborContract
 import CnLaw.Semantics.NonFullTimeWork
 
 import CnLaw.Semantics.LaborDispatchRatio
+import CnLaw.Semantics.ConstructionWageAdvance
 import CnLaw.Semantics.FirstHireDoubleWage
 
 import CnLaw.Semantics.DelayedRetirementTermination

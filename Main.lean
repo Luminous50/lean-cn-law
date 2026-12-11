@@ -54,6 +54,18 @@ private def showDispatchRatio : IO Unit := do
   IO.println s!"    - 另有1名真正外包人员：{ordinary { atCap with genuineOutsourcing := 1 }}；如果查明实为派遣：{ordinary { atCap with confirmedAsDispatch := 1 }}"
   IO.println s!"    - 已核定为外国企业常驻代表机构的派遣使用：{describe (assess (.exempt .foreignEnterpriseResidentRepresentativeOffice) none)}"
 
+open CnLaw.Semantics.ConstructionWageAdvance in
+private def showConstructionWageAdvance : IO Unit := do
+  let wages := some 10_000_000
+  IO.println "《保障农民工工资支付条例》第29条第2款、第30条第3款（欠薪100,000元）"
+  for balance in [6_000_000, 12_000_000] do
+    let .advance due uncovered := assessArt29 (some true) wages (some balance)
+      | throw (IO.userError "已核定的建设单位垫付算例应可计算")
+    IO.println s!"    - 未按约及时拨款导致欠薪，未结清工程款 {formatFen balance}：应垫 {formatFen due}，足额垫付后仍未覆盖 {formatFen uncovered}"
+  let .clearThenSeekRecourse due := assessArt30 (some true) wages
+    | throw (IO.userError "已核定的分包欠薪算例应可计算")
+  IO.println s!"    - 如查明为分包单位拖欠其招用的农民工工资：总包先行清偿 {formatFen due}，再依法追偿。"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -467,6 +479,7 @@ def main : IO Unit := do
   IO.println s!"    - 两向均退还居民个人缴费{formatExactFen toResident.personalRefundTwelfths 12}、集体补助{formatExactFen toResident.collectiveRefundTwelfths 12}；清退后转入方账户为{formatExactFen toResident.destinationAfterTwelfths 12}。"
 
   showDispatchRatio
+  showConstructionWageAdvance
   IO.println "《民法典》第301/305-306条按份共有处分门槛与优先购买权分层期限"
   IO.println s!"    - 100份中66份 vs 67份处分: {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 66, 100, 0, 0⟩} vs {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 67, 100, 0, 0⟩}"
   IO.println s!"    - 第306条二人竞合按40:20比例分30份: {repr (CnLaw.Semantics.CoOwnershipPreemption.allocateCompetingPreemption 30 40 20)}"
