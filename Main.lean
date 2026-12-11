@@ -441,4 +441,13 @@ def main : IO Unit := do
   IO.println s!"    - 职保转居保：职保账户全额划转{formatFen toResident.transferredFen}；合计{toResident.credited.length}个月，其中居保来源{l.residentOnly.length}个月。"
   IO.println s!"    - 居保转职保：居保账户全额划转{formatFen toEmployee.transferredFen}；仅计职保{toEmployee.credited.length}个月。"
   IO.println s!"    - 两向均退还居民个人缴费{formatExactFen toResident.personalRefundTwelfths 12}、集体补助{formatExactFen toResident.collectiveRefundTwelfths 12}；清退后转入方账户为{formatExactFen toResident.destinationAfterTwelfths 12}。"
+
+  IO.println "《机关事业单位职业年金办法》第4、6、7条：个人缴费基数 10,000 元的初始入账"
+  let base := CnLaw.Semantics.OccupationalAnnuity.exampleBaseFen
+  let post := CnLaw.Semantics.OccupationalAnnuity.post
+  let full := post .fullyFiscal base
+  let other := post .notFullyFiscal base
+  let fmt := fun amount => formatExactFen amount CnLaw.Semantics.OccupationalAnnuity.fenDenominator
+  IO.println s!"    - 财政全额供款：个人实账{fmt full.personalCash}，单位实账{fmt full.unitCash}、先记账{fmt full.unitBooked}。"
+  IO.println s!"    - 非财政全额供款：个人实账{fmt other.personalCash}，单位实账{fmt other.unitCash}、先记账{fmt other.unitBooked}。"
   IO.println "======================================================================"

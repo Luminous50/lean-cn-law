@@ -724,3 +724,7 @@ For one transfer with basis 100, a first receipt of 40 leaves basis 60 and no ta
 ## Legacy acceptance and parties to proceedings
 
 In the hypothetical 75-day delay, the same 27 March declaration has opposite outcomes under the two anchor readings. If the gift was known before death but the notice-of-death date is missing, the case reading still uses death and the draft reading remains unresolved. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#legacy-acceptance-and-parties-to-proceedings)
+
+## Book credits and cash funding in public-sector occupational annuities
+
+On an individual contribution base of CNY 10,000, the CNY 400 employee contribution is cash-backed in both kinds of unit. The CNY 800 unit credit is initially booked and funded before retirement as prescribed for a fully fiscally funded unit. It is cash-backed directly for other units. These are two posting paths, not a defect. [Provisions and scope](legal-mapping.md)

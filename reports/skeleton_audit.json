@@ -2,6 +2,21 @@
   "schema_version": "0.1.0",
   "corpora": [
     {
+      "id": "occupational_annuity_measures",
+      "title_zh": "机关事业单位职业年金办法",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 17,
+      "paragraphs": 21,
+      "items": 7,
+      "open_texture_articles": 3,
+      "open_texture_breakdown": {
+        "reasonableScope": 1,
+        "discretionaryMay": 2
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "pension_system_transition",
       "title_zh": "城乡养老保险制度衔接暂行办法",
       "norm_level": "normativeDocument",
@@ -1059,12 +1074,12 @@
     }
   ],
   "totals": {
-    "corpora_count": 66,
-    "articles": 3688,
+    "corpora_count": 67,
+    "articles": 3705,
     "unnumbered_sections": 1,
-    "paragraphs": 5626,
-    "items": 1715,
-    "open_texture_articles": 1277,
+    "paragraphs": 5647,
+    "items": 1722,
+    "open_texture_articles": 1280,
     "open_texture_unnumbered_sections": 1,
     "resolved_refs": 1073,
     "in_scope_resolved_refs": 1073,

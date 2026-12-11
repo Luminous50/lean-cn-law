@@ -63,6 +63,27 @@ class CorpusSpec:
 
 SPECS: List[CorpusSpec] = [
     CorpusSpec(
+        id="occupational_annuity_measures",
+        local_file="occupational_annuity_measures.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="机关事业单位职业年金办法",
+        title_en="Measures on Occupational Annuities for Government Agencies and Public Institutions",
+        norm_level="normativeDocument",
+        enacted_date="2015-03-27",
+        amended_date="2015-03-27",
+        effective_date="2014-10-01",
+        expected_start_article=1,
+        document_number="国办发〔2015〕18号",
+        official_source=OfficialSource(
+            url="https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201504/t20150406_1213145.htm",
+            body_selector="class:TRS_Editor",
+            start_marker="第一条",
+            end_marker="第十七条",
+            expected_text_sha256="b4ca614b114883db9208e6dbd352d23c87e9b8ce58e3de4ff3e2d7aa69510035",
+        ),
+    ),
+    CorpusSpec(
         id="pension_system_transition",
         local_file="pension_system_transition.md",
         lawrefbook_path="",

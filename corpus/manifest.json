@@ -4,6 +4,25 @@
   "lexifina_alignment": "lexifina/china-law",
   "corpora": [
     {
+      "id": "occupational_annuity_measures",
+      "local_file": "corpus/occupational_annuity_measures.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201504/t20150406_1213145.htm",
+      "title_zh": "机关事业单位职业年金办法",
+      "title_en": "Measures on Occupational Annuities for Government Agencies and Public Institutions",
+      "norm_level": "normativeDocument",
+      "enacted_date": "2015-03-27",
+      "amended_date": "2015-03-27",
+      "effective_date": "2014-10-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "d2e198a14ea17c5bf74330f0e8a9bff44d4925c252830150dda97144391ae5c8",
+      "bytes": 4905,
+      "lines": 63,
+      "document_number": "国办发〔2015〕18号"
+    },
+    {
       "id": "pension_system_transition",
       "local_file": "corpus/pension_system_transition.md",
       "lawrefbook_path": "",

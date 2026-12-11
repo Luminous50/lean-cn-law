@@ -1718,3 +1718,21 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_art224_window_squeeze_universal
 #print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_art224_max_announce_delay_squeeze
 #print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_full_lifecycle_concrete
+
+-- 机关事业单位职业年金办法第4、6、7条
+#print axioms CnLaw.Generated.occupational_annuity_measures_numbering_ok
+#print axioms CnLaw.Generated.occupational_annuity_measures_increasing_ok
+#print axioms CnLaw.Semantics.OccupationalAnnuity.contribution_rates_exact
+#print axioms CnLaw.Semantics.OccupationalAnnuity.post_fully_fiscal
+#print axioms CnLaw.Semantics.OccupationalAnnuity.post_not_fully_fiscal
+#print axioms CnLaw.Semantics.OccupationalAnnuity.post_personal_always_cash
+#print axioms CnLaw.Semantics.OccupationalAnnuity.post_total
+#print axioms CnLaw.Semantics.OccupationalAnnuity.post_zero
+#print axioms CnLaw.Semantics.OccupationalAnnuity.post_one_fen
+#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_none_iff
+#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_some_iff
+#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_last_day
+#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_retirement_day
+#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_conserves
+#print axioms CnLaw.Semantics.OccupationalAnnuity.fund_cannot_repeat
+#print axioms CnLaw.Semantics.OccupationalAnnuity.ten_thousand_yuan_postings
