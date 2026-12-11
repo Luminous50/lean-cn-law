@@ -585,6 +585,16 @@
 - **《物权编解释（一）》第 11 条防缩水底线与 6 个月兜底**：证明无事先约定时，即便转让人通知仅载明 5 天行使期，法定截止日仍自动抬升至通知送达日起满 15 日（[`interp1_art11_notice_floor_at_least_15`](../CnLaw/Semantics/CoOwnershipPreemption.lean)）；未通知且无法确定知情日（全 `none` 分支）时精确按权属转移日起 180 日（6 个月）计算，第 380 日受支持、第 381 日过期（[`interp1_art11_deadline_cliffs_concrete`](../CnLaw/Semantics/CoOwnershipPreemption.lean)）。
 - **排除规则与第 306 条竞合分配守恒**：验证继承/遗赠（解释第 9 条）、共有人内部转让（解释第 13 条）与实质性变更条件（解释第 12 条）的排除效力，并全称证明两名共有人按份额比例分配待转份额时所得之和加余数精确守恒（[`art306_competing_allocation_conserved`](../CnLaw/Semantics/CoOwnershipPreemption.lean)）。
 
+
+---
+
+### 《民法典》物权编增补核验：不动产异议登记、预告登记失效与善意取得阻断（第 220–221、311 条及物权编解释一第 4–5、14–15、20 条）
+
+本专题在 `CnLaw/Semantics/RegistryProtectionBonaFide.lean` 中对不动产异议登记 15 日失效、预告登记 90 日失效与债权消灭即时失效，以及二者连同查封限制、合同无效对不动产善意取得的法定阻断机制进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录）。
+
+- **15 日异议登记与 90 日预告登记双断崖**：核验异议登记未起诉时第 15 日仍有效并阻断善意取得、第 16 日起自动失效解除阻断；预告登记自具备本登记条件起第 90 日仍有效并阻断未经同意处分、第 91 日起失效；债权消灭时即使在当日亦立即失效（[`art220_objection_15day_cliff_concrete`](../CnLaw/Semantics/RegistryProtectionBonaFide.lean)、[`art221_prenotice_90day_cliff_concrete`](../CnLaw/Semantics/RegistryProtectionBonaFide.lean)、[`bona_fide_block_and_release_concrete`](../CnLaw/Semantics/RegistryProtectionBonaFide.lean)）。
+- **四重法定阻断全称证明**：全称证明有效异议登记、有效预告登记未经同意、登记簿查封限制（解释第 15 条第 1–3 项）以及转让合同无效/被撤销（解释第 20 条）任一情形触发时，受让人恒不能善意取得不动产所有权。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

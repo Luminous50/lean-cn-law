@@ -1038,3 +1038,17 @@ Corpus sources: `corpus/civil_code_property.md` (Arts. 301, 305, 306) and `corpu
 | Art. 306(2): competing co-owner proportional allocation conservation and concrete anchors | `allocateCompetingPreemption` | `art306_competing_allocation_conserved`, `art306_competing_allocation_concrete` |
 
 **Scope boundaries:** Holistic "equivalent terms" assessment (Interp. I Art. 10), validity of override agreements, calendar-month variation for 6 months (modeled as 180 days), and Art. 12(2) contract-rescission limits remain external determinations.
+---
+
+## Civil Code Objection/Pre-Notice Registration & Bona Fide Acquisition Bars (`CnLaw/Semantics/RegistryProtectionBonaFide.lean`)
+
+Corpus sources: `corpus/civil_code_property.md` (Arts. 220, 221, 311) and `corpus/civil_code_property_interp1.md` (Arts. 4, 5, 14, 15, 20). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 220(2): 15-day objection registration expiry cliff and universal expiry theorem | `isObjectionValid` | `art220_objection_15day_cliff_concrete`, `art220_no_lawsuit_after_15_days_expires` |
+| Art. 221 & Interp. I Arts. 4–5: 90-day pre-notice expiry cliff, unconsented disposal invalidity, and immediate claim-extinguishment termination | `isPreNoticeValid`, `preNoticeAllowsPropertyEffect` | `art221_prenotice_90day_cliff_concrete`, `art221_valid_prenotice_unconsented_blocks_both`, `interp1_art5_extinguished_claim_invalidates_prenotice` |
+| Interp. I Arts. 15, 20: active objection, judicial seizure, and invalid/revoked contract universally bar bona fide acquisition | `isImmovableTransfereeGoodFaith`, `immovableBonaFideAcquires` | `interp1_art15_valid_objection_blocks_bona_fide`, `interp1_art15_seizure_blocks_bona_fide`, `interp1_art20_invalid_contract_blocks_bona_fide` |
+| `Option.none` unregistered/not-yet-registrable branches and integrated block-and-release anchor | `isObjectionValid`, `isPreNoticeValid`, `immovableBonaFideAcquires` | `option_none_registry_branches`, `bona_fide_block_and_release_concrete` |
+
+**Scope boundaries:** Damages for improper objection registration or unauthorized disposal, "reasonable price" and other subjective bad-faith findings, and factual determination of when final registration becomes possible remain external determinations.
