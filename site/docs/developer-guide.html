@@ -146,9 +146,26 @@ python scripts/verify.py</code></pre>
 <p>在仓库根目录运行 <code>python scripts/extract_definitions.py</code>，离线生成 UTF-8 JSON。脚本扫描语料清单 <code>corpora</code> 中的编号条文，识别款首“本法／本办法／本编等所称……是指／包括”的直接表述。每条记录保留款文、同款下解析到的项文、条款定位、源文件行号及语料版本。清单已登记的款级废止信息随记录输出，无编号批复列入 <code>skipped_unnumbered</code>。</p>
 <p>例如，《公司法》第 2 条可定位到“公司”，《刑法》第 91 条保留“公共财产”定义下的三项列举。<code>same_term_candidates</code> 列出两份以上语料中同字形术语的位置，供后续人工比较。首版覆盖上述款首句式，跨条隐含定义与术语含义仍需结合原文核对。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/company_law.md" target="_blank" rel="noopener">《公司法》</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/criminal_law_general.md" target="_blank" rel="noopener">《刑法》总则</a></p>
 <hr>
-<h3>单独编译合同编</h3>
+<h3>单独编译合同编和《公司法》</h3>
 <p>第 463 至 988 条分为五个 Lean 文件，每片最多 120 条。运行 <code>lake build CnLaw.Generated.CivilCodeContracts.Part001</code> 可仅编译第一片及其依赖。运行 <code>lake build CnLaw.Generated.CivilCodeContracts</code> 可编译全部五片和原有汇总模块。既有调用仍可导入该汇总模块，通过同一命名空间访问 <code>sec_463</code>、<code>sec_988</code> 和 <code>sections</code>。</p>
-<p><code>python3 scripts/build_skeleton.py --check</code> 同时核对内容和已移除的生成片。去掉 <code>--check</code> 可重新生成；只重写内容发生变化的文件。第 602 条跨片引用第 510 条，条号连续性和引用证明仍按每组 64 项核验。</p>
+<p>《公司法》按第 1–120、121–240、241–266 条分为三片。<code>lake build CnLaw.Generated.CompanyLaw.Part001</code> 只构建第一片及其依赖，<code>lake build CnLaw.Generated.CompanyLaw</code> 构建三片和原有汇总模块。既有导入继续提供 <code>sec_1</code> 至 <code>sec_266</code>、<code>sections</code> 和 <code>statute</code>。第 120 条引用第 128 条，第 251 条引用第 40 条，均跨片。</p>
+<p>在两个各自没有 <code>.lake/build</code> 的临时源码副本中分别运行以下命令，检查单片和汇总构建。</p>
+<pre><code>LAKE_ARTIFACT_CACHE=false lake -v build --no-cache CnLaw.Generated.CompanyLaw.Part001
+LAKE_ARTIFACT_CACHE=false lake -v build --no-cache CnLaw.Generated.CompanyLaw</code></pre>
+<p>第一个副本的公司法产物应只有 <code>Part001.olean</code>，第二个副本应有三片及汇总模块的 <code>.olean</code>。记录第二个副本的 <code>.lake/build/lib/lean/CnLaw/Generated/</code> 下这四个文件的修改时间。在第二个副本的根目录运行以下命令，把语料中第 121 条前的空行移到首段后。条文文字保持原样，重新生成时只改变 Part002 中 <code>sec_121</code> 的 <code>lineNo</code>。比对日志与修改时间，确认 Part002 和汇总模块重建，其余两片复用。</p>
+<pre><code>python3 - &lt;&lt;&#x27;PY&#x27;
+from pathlib import Path
+
+path = Path(&quot;corpus/company_law.md&quot;)
+lines = path.read_text(encoding=&quot;utf-8&quot;).splitlines(keepends=True)
+i = next(i for i, line in enumerate(lines) if line.startswith(&quot;第一百二十一条 &quot;))
+assert lines[i - 1] == lines[i + 1] == &quot;\n&quot;
+lines[i - 1], lines[i] = lines[i], lines[i - 1]
+path.write_bytes(&quot;&quot;.join(lines).encode(&quot;utf-8&quot;))
+PY
+python3 scripts/build_skeleton.py
+LAKE_ARTIFACT_CACHE=false lake -v build --no-cache CnLaw.Generated.CompanyLaw</code></pre>
+<p><code>python3 scripts/build_skeleton.py --check</code> 同时核对内容和过期的生成片。去掉 <code>--check</code> 可重新生成，只重写内容发生变化的文件，并删除过期的生成片。合同编第 602 条跨片引用第 510 条。两部法律的条号连续性和引用证明仍按每组 64 项核验。</p>
 <h2 id="sec-4">四、常见工程排障与约定</h2>
 <ul><li><strong>换行符</strong>：Windows 下编辑后务必确保文件为 LF（<code>\n</code>）换行，避免触发 <code>--check</code> 失败或破坏 WSL 下的 <code>lean-toolchain</code>。</li><li><strong>PowerShell 脚本片段</strong>：在 PowerShell 中运行多行 Python 检查脚本时，请使用单引号 Here-String 管道（<code>@&#x27; ... &#x27;@ | python -</code>），避免双引号被 Shell 剥离。</li><li><strong>GFM 原始 HTML 块</strong>：在 Markdown 文件中，原始 HTML 块（如 <code>&lt;table&gt;...&lt;/table&gt;</code> 及其后的 <code>&lt;!-- contributors:end --&gt;</code>）之后必须保留至少一个空行，后续 Markdown 列表才能被 GitHub 正常渲染。</li><li><strong>动态贡献者墙</strong>：网站所有内容页通过 <code>site/assets/app.js</code> 自动读取 <code>site/assets/contributors.json</code> 渲染页脚头像，新增贡献者时无须手改任何 HTML 文件。</li></ul>
 <h2 id="sec-5">五、自动搜索边界反例</h2>

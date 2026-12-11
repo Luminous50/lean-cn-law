@@ -160,11 +160,37 @@ python scripts/verify.py
 
 ---
 
-### 单独编译合同编
+### 单独编译合同编和《公司法》
 
 第 463 至 988 条分为五个 Lean 文件，每片最多 120 条。运行 `lake build CnLaw.Generated.CivilCodeContracts.Part001` 可仅编译第一片及其依赖。运行 `lake build CnLaw.Generated.CivilCodeContracts` 可编译全部五片和原有汇总模块。既有调用仍可导入该汇总模块，通过同一命名空间访问 `sec_463`、`sec_988` 和 `sections`。
 
-`python3 scripts/build_skeleton.py --check` 同时核对内容和已移除的生成片。去掉 `--check` 可重新生成；只重写内容发生变化的文件。第 602 条跨片引用第 510 条，条号连续性和引用证明仍按每组 64 项核验。
+《公司法》按第 1–120、121–240、241–266 条分为三片。`lake build CnLaw.Generated.CompanyLaw.Part001` 只构建第一片及其依赖，`lake build CnLaw.Generated.CompanyLaw` 构建三片和原有汇总模块。既有导入继续提供 `sec_1` 至 `sec_266`、`sections` 和 `statute`。第 120 条引用第 128 条，第 251 条引用第 40 条，均跨片。
+
+在两个各自没有 `.lake/build` 的临时源码副本中分别运行以下命令，检查单片和汇总构建。
+
+```sh
+LAKE_ARTIFACT_CACHE=false lake -v build --no-cache CnLaw.Generated.CompanyLaw.Part001
+LAKE_ARTIFACT_CACHE=false lake -v build --no-cache CnLaw.Generated.CompanyLaw
+```
+
+第一个副本的公司法产物应只有 `Part001.olean`，第二个副本应有三片及汇总模块的 `.olean`。记录第二个副本的 `.lake/build/lib/lean/CnLaw/Generated/` 下这四个文件的修改时间。在第二个副本的根目录运行以下命令，把语料中第 121 条前的空行移到首段后。条文文字保持原样，重新生成时只改变 Part002 中 `sec_121` 的 `lineNo`。比对日志与修改时间，确认 Part002 和汇总模块重建，其余两片复用。
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+
+path = Path("corpus/company_law.md")
+lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+i = next(i for i, line in enumerate(lines) if line.startswith("第一百二十一条 "))
+assert lines[i - 1] == lines[i + 1] == "\n"
+lines[i - 1], lines[i] = lines[i], lines[i - 1]
+path.write_bytes("".join(lines).encode("utf-8"))
+PY
+python3 scripts/build_skeleton.py
+LAKE_ARTIFACT_CACHE=false lake -v build --no-cache CnLaw.Generated.CompanyLaw
+```
+
+`python3 scripts/build_skeleton.py --check` 同时核对内容和过期的生成片。去掉 `--check` 可重新生成，只重写内容发生变化的文件，并删除过期的生成片。合同编第 602 条跨片引用第 510 条。两部法律的条号连续性和引用证明仍按每组 64 项核验。
 
 ## 四、常见工程排障与约定
 
