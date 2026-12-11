@@ -41,5 +41,16 @@
       {"from": [["legislation_law_2015", 72, 0, [5]]], "to": [["legislation_law", 81, 0, [4]]]},
       {"from": [["legislation_law_2015", 72, 0, [6]]], "to": [["legislation_law", 81, 0, [5]]]}
     ]
+  },
+  {
+    "event_id": "shanghai_enterprise_pension_notice_expiry",
+    "kind": "expiry",
+    "decided": "2026-07-24",
+    "effective": "2031-08-16",
+    "source_url": "https://www.shanghai.gov.cn/gwk/search/content/t0035_1443100",
+    "authority_position": ["shanghai_enterprise_pension_notice", 0, 0, [5]],
+    "old_editions": ["shanghai_enterprise_pension_notice"],
+    "new_editions": [],
+    "changes": []
   }
 ]

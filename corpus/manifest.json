@@ -4,6 +4,26 @@
   "lexifina_alignment": "lexifina/china-law",
   "corpora": [
     {
+      "id": "shanghai_enterprise_pension_notice",
+      "local_file": "corpus/shanghai_enterprise_pension_notice.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.shanghai.gov.cn/gwk/search/content/t0035_1443100",
+      "title_zh": "上海市人力资源和社会保障局关于本市企业基本养老金计发办法的通知",
+      "title_en": "Shanghai Notice on Calculating Basic Pensions for Enterprise Employees",
+      "norm_level": "normativeDocument",
+      "enacted_date": "2026-07-24",
+      "amended_date": "2026-07-24",
+      "effective_date": "2026-08-16",
+      "expected_start_article": 0,
+      "parent_law_id": null,
+      "sha256": "a14d6a97857d23a6f05310f3750f25408001aef473387b6537edc40d51eb6ef0",
+      "bytes": 3433,
+      "lines": 35,
+      "document_number": "沪人社规〔2026〕16号",
+      "format": "unnumbered_notice"
+    },
+    {
       "id": "pension_system_transition",
       "local_file": "corpus/pension_system_transition.md",
       "lawrefbook_path": "",

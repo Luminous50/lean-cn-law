@@ -54,6 +54,12 @@ private def showDispatchRatio : IO Unit := do
   IO.println s!"    - 另有1名真正外包人员：{ordinary { atCap with genuineOutsourcing := 1 }}；如果查明实为派遣：{ordinary { atCap with confirmedAsDispatch := 1 }}"
   IO.println s!"    - 已核定为外国企业常驻代表机构的派遣使用：{describe (assess (.exempt .foreignEnterpriseResidentRepresentativeOffice) none)}"
 
+open CnLaw.Semantics.ShanghaiTransitionalPension in
+private def showShanghaiTransitionalPension : IO Unit := do
+  let .assessed pension := assess exampleClaim
+    | throw (IO.userError "上海企业职工过渡性养老金验收例应得到计发结果")
+  IO.println s!"    - 上海企业职工过渡性养老金：视同缴费年限段 {formatExactFen pension.deemedNum unitsPerFen}，虚账实记段 {formatExactFen pension.bookedNum unitsPerFen}，合计 {formatExactFen pension.totalNum unitsPerFen}，见分进角后 {formatFen pension.payableFen}/月。"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -102,6 +108,8 @@ def main : IO Unit := do
   let employerShare := fun w : CnLaw.Semantics.EnterpriseAnnuity.WorkerEquity =>
     formatExactFen w.employerNum w.den
   IO.println s!"    - 企业年金第19–22条：示例方案每满一年归属八分之一。满6年普通主动离职，企业缴费及收益归属 {employerShare resigned.worker}；非因职工过错由企业解除，归属 {employerShare dismissed.worker}。"
+
+  showShanghaiTransitionalPension
 
   for months in [60, 120, 240] do
     let some x := CnLaw.Semantics.AnnualLeaveTransfer.compareForService ⟨12, months, some false⟩ (months + 11) 151 2

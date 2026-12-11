@@ -359,8 +359,14 @@ def parse_single_markdown(
     return articles
 
 
-def parse_unnumbered_reply(law_id: str, path: pathlib.Path, rel_source: str) -> List[Article]:
-    """Keep explicit 一、二、 blocks without fabricating an official article number."""
+def parse_unnumbered_sections(
+    law_id: str, path: pathlib.Path, rel_source: str, *, notice: bool = False,
+) -> List[Article]:
+    """Keep explicit 一、二、 blocks without fabricating an official article number.
+
+    Notices can span multiple prose blocks per section. Preserve them in order at
+    the section address rather than inventing additional numbered positions.
+    """
     lines = path.read_text(encoding="utf-8").splitlines()
     markers = [i for i, line in enumerate(lines) if line.strip() == "<!-- INFO END -->"]
     if len(markers) != 1:
@@ -372,17 +378,24 @@ def parse_unnumbered_reply(law_id: str, path: pathlib.Path, rel_source: str) -> 
         m = re.match(r"^([一二三四五六七八九十]+)、", line.strip())
         if not m:
             if paras:
-                raise ValueError(f"Unscoped text after reply sections in {path}:{i}")
-            continue  # The named addressee and preamble remain in the corpus.
+                if not notice:
+                    raise ValueError(f"Unscoped text after reply sections in {path}:{i}")
+                paras[-1].text += "\n" + line.strip()
+            continue  # Pre-section text remains in the corpus without a section address.
         number = parse_cn_numeral(m.group(1))
         if number != len(paras) + 1:
-            raise ValueError(f"Nonconsecutive reply section in {path}:{i}")
+            raise ValueError(f"Nonconsecutive unnumbered-document section in {path}:{i}")
         paras.append(Paragraph(len(paras) + 1, line.strip(), line_no=i))
     if not paras:
-        raise ValueError(f"No reply sections in {path}")
-    article = Article(law_id, 0, "批复正文（无条号）", paras, [], rel_source, paras[0].line_no)
+        raise ValueError(f"No numbered sections in unnumbered document {path}")
+    header = "通知正文（无条号）" if notice else "批复正文（无条号）"
+    article = Article(law_id, 0, header, paras, [], rel_source, paras[0].line_no)
     article.open_texture = detect_open_texture(article.full_text)
     return [article]
+
+
+def parse_unnumbered_reply(law_id: str, path: pathlib.Path, rel_source: str) -> List[Article]:
+    return parse_unnumbered_sections(law_id, path, rel_source)
 
 
 def china_law_article_paths(dir_path: pathlib.Path) -> List[pathlib.Path]:

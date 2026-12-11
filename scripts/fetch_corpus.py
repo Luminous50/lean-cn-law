@@ -63,6 +63,29 @@ class CorpusSpec:
 
 SPECS: List[CorpusSpec] = [
     CorpusSpec(
+        id="shanghai_enterprise_pension_notice",
+        local_file="shanghai_enterprise_pension_notice.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="上海市人力资源和社会保障局关于本市企业基本养老金计发办法的通知",
+        title_en="Shanghai Notice on Calculating Basic Pensions for Enterprise Employees",
+        norm_level="normativeDocument",
+        enacted_date="2026-07-24",
+        amended_date="2026-07-24",
+        effective_date="2026-08-16",
+        expected_start_article=0,
+        document_number="沪人社规〔2026〕16号",
+        corpus_format="unnumbered_notice",
+        official_source=OfficialSource(
+            url="https://www.shanghai.gov.cn/gwk/search/content/t0035_1443100",
+            body_selector="id:ivs_content",
+            start_marker="市政府各委、办、局",
+            end_marker="五、本通知自2026年8月16日起实施",
+            mark_headings=False,
+            expected_text_sha256="b72a6604ac6c480e82da145a411c926db68c8a54a70aa63034ac6b8d83967069",
+        ),
+    ),
+    CorpusSpec(
         id="pension_system_transition",
         local_file="pension_system_transition.md",
         lawrefbook_path="",
