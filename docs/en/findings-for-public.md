@@ -163,7 +163,7 @@ Beyond the 11 Phase-1 findings, Stage II adds **11** machine-verified entries to
 
 ### Legal review of registered findings
 
-Of the 22 registered findings, 18 retain their classifications. Three Phase-1 entries (notice pay, same-day wills, and the simultaneous-death model) and one Stage-II entry (the *Company Law* forfeited-equity voting denominator) retain their stable identifiers while their classifications are placed under review and excluded from confirmed totals. [Phase 1 archived report](../../site/en/research/phase-1.html#findings) · [Community review #27](https://github.com/lean-cn-law/lean-cn-law/issues/27) · [Doctrinal review #160](https://github.com/lean-cn-law/lean-cn-law/issues/160) · [Multi-interpretation architecture #169](https://github.com/lean-cn-law/lean-cn-law/issues/169) · [Current classification counts](../../results/summary.json)
+When the Phase II archive was released, 18 of its 22 registered findings retained their classifications. Three Phase-1 entries (notice pay, same-day wills, and the simultaneous-death model) and one Stage-II entry (the *Company Law* forfeited-equity voting denominator) retained their stable identifiers, and their classifications were placed under review and excluded from the confirmed total. [Phase 1 archived report](../../site/en/research/phase-1.html#findings) · [Community review #27](https://github.com/lean-cn-law/lean-cn-law/issues/27) · [Doctrinal review #160](https://github.com/lean-cn-law/lean-cn-law/issues/160) · [Multi-interpretation architecture #169](https://github.com/lean-cn-law/lean-cn-law/issues/169) · [Current classification counts](../../results/summary.json)
 
 - **Notice pay and severance (`bd47a752954c`, classification under review).** Under Article 40 of the Labor Contract Law, an employer may, in the prescribed circumstances, pay an additional month's wages in lieu of thirty days’ written notice. Article 20 of the Implementing Regulation uses the preceding month's wage standard. Article 47(3) uses a twelve-month average for severance. The Lean example shows that the two bases can differ when the last month is below the earlier average. The payments serve different purposes. Assessing whether the difference causes a problem requiring amendment calls for evidence about the grounds for termination, wage components and judicial reasoning. [Labor Contract Law](../../corpus/labor_contract_law.md) · [Implementing Regulation](../../corpus/labor_contract_law_impl.md)
 - **Conflicting same-day wills (`7947be8b21d0`, classification under review).** Civil Code Article 1142(3) gives effect to the last will. The Lean example has two wills with the same calendar date and different beneficiaries. Comparing the year, month and day alone identifies neither as later. Witnesses or recording evidence can still establish execution order. The outstanding question concerns the burden of proof and the disposition when all available evidence still leaves the order unresolved. Intestate succession for the conflicting provisions was one proposed rule tested by the project. [Civil Code Articles 1134–1137 and 1142](../../corpus/civil_code_succession.md)
@@ -203,13 +203,13 @@ Of the 22 registered findings, 18 retain their classifications. Three Phase-1 en
   - If the two debts fall due in the opposite order, paying as they fall due matches the static priority.
 - **Lean 4 Proof**: [`art43_pay_as_you_go_path_dependence`](../../CnLaw/Semantics/Bankruptcy.lean).
 
-#### 14. [Legislative Technical Defect] Article 113(3): Executive Wages "Calculated at the Average Wage" Literally Raise the Claims of Below-Average Earners
+#### 14. [Under Doctrinal Review] Article 113(3): Ordinary Wage Arrears and the Average-Wage Comparison
 - **Statutory Text** (*Enterprise Bankruptcy Law*, Article 113, Paragraph 3):
   > "The wages of the directors, supervisors, and senior managers of the bankrupt enterprise shall be calculated at the average wage of the employees of that enterprise."
-- **Where the Defect Lies**: The paragraph says "calculated at" without the condition "where higher than the average wage." Read literally, every such person's unpaid wages are converted to the average wage, so those who earn less than the average (typically an employee supervisor drawn from the shop floor) are raised to it.
+- **Model premise**: Replacing a below-average wage with the enterprise average gives a calculated amount above actual arrears. Whether a court recognizes the larger amount in an ordinary arrears case remains open.
 - **Worked Example**: An employee supervisor earns 4,000 RMB per month; the enterprise's average monthly wage is 6,000 RMB; 6 months of wages are unpaid.
   - Actual arrears: 6 × 4,000 = **24,000 RMB**;
-  - Wage claim on the literal reading: 6 × 6,000 = **36,000 RMB**; the extra 12,000 RMB would crowd out creditors of the same and lower ranks.
+  - Wage claim on the literal reading: 6 × 6,000 = **36,000 RMB**; the arithmetic difference is RMB 12,000.
 - **Scope of the judicial interpretation.** Article 24(3) of Bankruptcy Interpretation II addresses a claim arising from return of wages received while employee wages were generally in arrears under Article 24(1)(2). The average-wage portion is paid as wage arrears, and the excess may be paid as an ordinary claim. Article 15 of the separate transitional provisions directs adjustment of executive wage claims in bankruptcy cases pending when the 2006 Act took effect. For other arrears, any conclusion about priority requires its own authority. [Bankruptcy Interpretation II](https://www.court.gov.cn/fabu/xiangqing/5681.html) · [Transitional provisions](https://zmdzy.hncourt.gov.cn/upload/file/20250710/20250710152928_18122.pdf)
 - **Lean 4 Proofs**: [`art113_exec_wage_literal_exceeds_actual_debt`](../../CnLaw/Semantics/Bankruptcy.lean) (a universal theorem holding for any **positive** number of unpaid months and **any** monthly wage below the average) and [`art113_exec_wage_concrete_supervisor`](../../CnLaw/Semantics/Bankruptcy.lean).
 
@@ -664,3 +664,31 @@ The Henan High Court awarded Wu Chunhong RMB 680,000 for mental distress. The Su
 ## Consumer-fraud additional compensation (phase 3)
 
 Once Art. 55(1) applies, additional compensation is the greater of triple the price/service fee and RMB 500. Prices of RMB 166.66 and RMB 166.67 produce RMB 500 and RMB 500.01; the amount never decreases with price. Regulations Art. 49 limits its material-defect exception to claims based solely on that defect, with both unaffected quality and no misdirection, and separately excludes established abusive extraction/extortion. Special laws require a separate regime. Fraud, request and the statutory base are external determinations; missing evidence stays unresolved. Refunds are separate. This is rule verification, with no new defect finding or amendment proposal. [Scope, editions and proofs](legal-mapping.md#consumer-fraud-triple-additional-compensation-and-the-rmb-500-floor-phase-3).
+
+## How should a below-average employee supervisor's wage arrears be treated in bankruptcy?
+
+An employee supervisor earning RMB 4,000 a month is owed six months of wages, or RMB 24,000. Substituting the enterprise average of RMB 6,000 yields RMB 36,000 in the literal model. Case evidence or authoritative guidance is needed to establish how an ordinary arrears claim would be assessed. This finding is under doctrinal review.
+
+The SPC interpretation separately addresses a claim arising after a director, supervisor or senior manager returns wage income obtained while the business owed wages generally. The amount calculated at the enterprise's average employee wage ranks with wage arrears. The excess may rank as ordinary bankruptcy debt. The model selects the result based on how the claim arose and retains both figures for the ordinary arrears comparison. [Doctrinal review #239](https://github.com/lean-cn-law/lean-cn-law/issues/239) · [Sources and model](legal-mapping.md#review-of-bankruptcy-wage-arrears-and-returned-income)
+
+## Why was the first maternity-benefit application returned while a later one was paid?
+
+Zhang Meng's first claim in Shanghai lacked the family-planning certificate required at the time. The social insurance office returned her application and the court upheld that result. She filed a new application after Shanghai stopped accepting new family-planning review requests and received the benefit. The Pudong service portal still displays earlier wording. The model compares the historical documentation requirement, the review-service closure dates, and the current notice's substantive and documentary checks. Actual processing today requires evidence from individual applications. [Issue #252](https://github.com/lean-cn-law/lean-cn-law/issues/252) · [Sources and replay](legal-mapping.md#historical-and-current-evidence-for-shanghai-maternity-benefits)
+
+## How can the same 35 approvals give different renewal outcomes?
+
+Suppose 100 owners each have one equal-area unit. Of them, 35 approve renewal, 25 oppose it, and 40 receive a ballot but do not respond by the deadline. Under Dongguan Art. 17, 60 participate, below the two-thirds quorum. In a Shanghai compound that lawfully adopted the expressed-majority option beforehand, this example gives 100 participants and 75 approvals. Both thresholds are met. Under an adopted abstention option, 100 participate and only 35 approve, below the required majority. [Dongguan ordinance](https://dgrd.dg.gov.cn/dgrd/ggtz/202404/c8388556f9874bf6a574b507d6149ab6.shtml) · [Shanghai model rules, Art. 13](https://fgj.sh.gov.cn/wyglgw/20260625/f2fddba1721d4bb89b37deeef47248a7.html)
+
+An actual compound also needs evidence of area, ownership, the applicable rules and delivery. The majority-following calculation returns an unresolved result if headcount and area diverge. This also happens if both favor approval but an owner casts three opposing unit ballots and a majority of original paper ballots favors rejection. This example checks the voting quantities. [Issue and 100-owner example](https://github.com/lean-cn-law/lean-cn-law/issues/174)
+
+## Post-employment non-compete compensation
+
+The Shanghai case yields an eleven-month shortfall of 120,010 yuan. The model separates the national fallback, the Shenzhen floor and eligibility to seek release after nonpayment. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#post-employment-non-compete-compensation)
+
+## Credit carryforward between consecutive official VAT returns
+
+With output tax of RMB 100 and row 0B05 of −RMB 15, row 0B06 is −RMB 15, row 0B07 is RMB 115 and row 0B08 is zero. The next period therefore opens with zero credit. Row 0B07 is not the final amount payable. [Lean](../../CnLaw/Semantics/VatCreditCarryforward.lean) · [模型边界 / Model scope](../vat-credit-carryforward.md)
+
+## Cost recovery for nonresident equity-transfer installments
+
+For one transfer with basis 100, a first receipt of 40 leaves basis 60 and no taxable gain. A second receipt of 60 still creates none; a receipt of 61 creates taxable gain 1. Once the cost-first method has been elected and the same transfer’s total receipts are unchanged, Lean verifies that changing the installment partition does not change the cumulative gain. The entry rejects mismatched identifiers after external verification of transaction identity. [Lean](../../CnLaw/Semantics/NonresidentEquityInstallments.lean) · [模型边界 / Model scope](../nonresident-equity-installments.md)

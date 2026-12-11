@@ -872,7 +872,7 @@ theorem art87_priority_one_fen_boundary :
 
 /-! ## 六、第113条第3款：董事、监事和高级管理人员工资 -/
 
-/-- 字面口径：董事、监事和高级管理人员被拖欠的工资一律“按照该企业职工的平均工资计算”。 -/
+/-- 对照模型：将董事、监事和高级管理人员的月工资替换为企业职工平均工资。 -/
 def execWageLiteralFen (months avgWageFen : Nat) : Nat := months * avgWageFen
 
 /--
@@ -887,9 +887,8 @@ def execWageOrdinaryFen (months wageFen avgWageFen : Nat) : Nat :=
   months * (wageFen - min wageFen avgWageFen)
 
 /--
-**发现（第113条第3款字面替换）**：条文写的是“按照……平均工资计算”而非“不得高于”。
-对月工资**低于**企业职工平均工资的董事、监事和高级管理人员（典型如职工监事），
-字面计算的工资债权**严格大于**企业实际拖欠的工资，多出的部分将挤占同顺位及后顺位债权人的受偿。
+第113条第3款的字面替换对照：以企业职工平均工资替换低于平均的月工资时，
+计算值严格大于实欠数额。普通欠薪能否按这一数额核定债权留待法学复核。
 -/
 theorem art113_exec_wage_literal_exceeds_actual_debt (months wageFen avgWageFen : Nat)
     (hm : 0 < months) (hlow : wageFen < avgWageFen) :
@@ -899,8 +898,8 @@ theorem art113_exec_wage_literal_exceeds_actual_debt (months wageFen avgWageFen 
   rw [Nat.mul_add, Nat.mul_one] at h
   omega
 
-/-- 具体算例：职工监事月工资 4,000 元、企业职工月平均工资 6,000 元、被拖欠 6 个月：
-实际欠薪 24,000 元，字面口径却为 36,000 元（多出 12,000 元）；补丁口径为 24,000 元。 -/
+/-- 普通欠薪的条件比较：实际欠薪 24,000 元，字面替换值 36,000 元，
+按平均工资封顶的对照值 24,000 元。 -/
 theorem art113_exec_wage_concrete_supervisor :
     6 * 400_000 = 2_400_000 ∧
     execWageLiteralFen 6 600_000 = 3_600_000 ∧
@@ -1106,5 +1105,52 @@ theorem art15_scope_iff (before pending executive : Bool) (m a reference : Nat) 
     pendingCaseWageReference before pending executive m a = some reference ↔
       before = true ∧ pending = true ∧ executive = true ∧ reference = execWageLiteralFen m a := by
   cases before <;> cases pending <;> cases executive <;> simp [pendingCaseWageReference, eq_comm]
+
+/-- Keep ordinary arrears distinct from a claim created by an actual return under Article 24. -/
+inductive ExecutiveWageClaim where
+  | ordinaryArrears (months wageFen averageFen : Nat)
+  | returnedUnderArticle24 (basis : ExecutiveClaimBasis) (returnedFen months averageFen : Nat)
+  | sourceUnverified
+  deriving DecidableEq
+
+inductive ExecutiveWageReview where
+  | ordinaryArrearsUnderReview (actualArrearsFen literalReplacementFen : Nat)
+  | article24Ranking (ranking : ReturnedIncomeRanking)
+  | unresolved
+  deriving DecidableEq, Repr
+
+/-- A confirmed ranking requires a verified Article 24 return and its applicable facts. -/
+def reviewExecutiveWageClaim : ExecutiveWageClaim → ExecutiveWageReview
+  | .ordinaryArrears months wage average =>
+    .ordinaryArrearsUnderReview (months * wage) (execWageLiteralFen months average)
+  | .returnedUnderArticle24 basis returned months average =>
+    match returnedExecutiveRanking basis returned months average with
+    | some ranking => .article24Ranking ranking
+    | none => .unresolved
+  | .sourceUnverified => .unresolved
+
+theorem ordinary_arrears_remain_under_review (months wage average : Nat) :
+    reviewExecutiveWageClaim (.ordinaryArrears months wage average) =
+      .ordinaryArrearsUnderReview (months * wage) (execWageLiteralFen months average) := rfl
+
+theorem reviewed_returned_wages_iff (returned months average : Nat)
+    (ranking : ReturnedIncomeRanking) :
+    reviewExecutiveWageClaim (.returnedUnderArticle24 .returnedWagesDuringGeneralArrears
+        returned months average) = .article24Ranking ranking ↔
+      returnedExecutiveRanking .returnedWagesDuringGeneralArrears returned months average =
+        some ranking := by
+  cases h : returnedExecutiveRanking .returnedWagesDuringGeneralArrears returned months average <;>
+    simp [reviewExecutiveWageClaim, h]
+
+theorem executive_wage_same_values_distinct_claims :
+    reviewExecutiveWageClaim (.ordinaryArrears 6 400000 600000) =
+        .ordinaryArrearsUnderReview 2400000 3600000 ∧
+    reviewExecutiveWageClaim (.returnedUnderArticle24
+        .returnedWagesDuringGeneralArrears 2400000 6 600000) = .unresolved ∧
+    reviewExecutiveWageClaim (.returnedUnderArticle24
+        .returnedWagesDuringGeneralArrears 4500000 6 600000) =
+        .article24Ranking ⟨3600000, 900000⟩ := by
+  decide
+
 
 end CnLaw.Semantics.Bankruptcy

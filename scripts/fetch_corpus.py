@@ -90,6 +90,28 @@ SPECS: List[CorpusSpec] = [
         parent_law_id="labor_contract_law",
     ),
     CorpusSpec(
+        id="labor_arbitration_law",
+        local_file="labor_arbitration_law.md",
+        lawrefbook_path="",
+        china_law_path="法律/劳动争议调解仲裁法",
+        title_zh="中华人民共和国劳动争议调解仲裁法",
+        title_en="Labor Dispute Mediation and Arbitration Law of the PRC",
+        norm_level="nationalLaw",
+        enacted_date="2007-12-29",
+        amended_date="2007-12-29",
+        effective_date="2008-05-01",
+        expected_start_article=1,
+        official_source=OfficialSource(
+            url="https://chinajob.mohrss.gov.cn/c/2022-07-15/356212.shtml",
+            body_selector="class:detail_article",
+            start_marker="第一章总则",
+            start_occurrence=2,
+            end_marker="第五十四条",
+            expected_text_sha256="83a445c446008032dd0892282542dd2b8ed2843779a19a9d0f0889a5942498e3",
+        ),
+        document_number="中华人民共和国主席令第八十号",
+    ),
+    CorpusSpec(
         id="annual_leave_regulation",
         local_file="annual_leave_regulation.md",
         lawrefbook_path="",
@@ -635,6 +657,39 @@ SPECS.extend([
         ),
     ),
 ])
+SPECS.extend([
+    CorpusSpec(
+        id="road_traffic_safety_law", local_file="road_traffic_safety_law.md",
+        lawrefbook_path="", china_law_path="法律/道路交通安全法",
+        title_zh="中华人民共和国道路交通安全法",
+        title_en="Road Traffic Safety Law of the People's Republic of China",
+        norm_level="nationalLaw", enacted_date="2003-10-28", amended_date="2021-04-29",
+        effective_date="2021-04-29", expected_start_article=1,
+        document_number="中华人民共和国主席令第八十一号（修改决定）",
+        official_source=OfficialSource(
+            url="https://www.sdcourt.gov.cn/jningweisfy/385991/385992/7417885/index.html",
+            body_selector="id:Zoom", start_marker="第一章 总则", start_occurrence=2,
+            end_marker="第一百二十四条 本法自2004年5月1日起施行。",
+            expected_text_sha256="264dcb4b736b7962979a59171fd6e659870e6974981a06f0427cf9119a127ac0",
+        ),
+    ),
+    CorpusSpec(
+        id="road_traffic_safety_law_impl", local_file="road_traffic_safety_law_impl.md",
+        lawrefbook_path="", china_law_path="行政法规/道路交通安全法实施条例",
+        title_zh="中华人民共和国道路交通安全法实施条例",
+        title_en="Implementing Regulations for the Road Traffic Safety Law of the PRC",
+        norm_level="adminRegulation", enacted_date="2004-04-30", amended_date="2017-10-07",
+        effective_date="2017-10-07", expected_start_article=1, parent_law_id="road_traffic_safety_law",
+        document_number="中华人民共和国国务院令第六百八十七号（修改决定）",
+        official_source=OfficialSource(
+            url="https://xzfg.moj.gov.cn/front/law/detail?LawID=75",
+            body_selector="class:law-chapter", start_marker="第一章 总则",
+            end_marker="第一百一十五条 本条例自2004年5月1日起施行。",
+            expected_text_sha256="5b9e3d77569a1a6cbfdf2f519e717fc7e28704baaeca1568fbac8431819ae142",
+        ),
+    ),
+])
+
 
 def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
     encoded = urllib.parse.quote(lawrefbook_path, safe="/")

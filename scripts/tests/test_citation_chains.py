@@ -70,6 +70,25 @@ class CitationChainTests(unittest.TestCase):
         self.assertTrue(all(ref.resolved and not ref.is_external for ref in refs))
         self.assertEqual({ref.words for ref in refs}, {"民法典第一百五十三条第一款及第七百九十一条第二款、第三款"})
 
+    def test_labor_arbitration_law_numbering_and_references(self):
+        corpora = {}
+        for law_id in ("labor_arbitration_law", "labor_dispute_interp1"):
+            path = f"corpus/{law_id}.md"
+            corpora[law_id] = {item.article_no: item for item in parse_single_markdown(law_id, ROOT / path, path)}
+        law = corpora["labor_arbitration_law"]
+        self.assertEqual(list(law), list(range(1, 55)))
+        self.assertEqual([p.para_no for p in law[27].paragraphs], [1, 2, 3, 4])
+        refs = extract_refs_for_corpus(corpora)
+        art27 = [r for r in refs if (r.source_law_id, r.source_article) == ("labor_arbitration_law", 27)]
+        self.assertEqual(
+            {(r.source_para, r.target_law_id, r.target_article, r.target_para) for r in art27},
+            {(p, "labor_arbitration_law", 27, 1) for p in (2, 3, 4)},
+        )
+        interp13 = [r for r in refs if (r.source_law_id, r.source_article, r.target_law_id)
+                    == ("labor_dispute_interp1", 13, "labor_arbitration_law")]
+        self.assertEqual([(r.source_para, r.target_article) for r in interp13], [(1, 16), (3, 16)])
+        self.assertTrue(all(r.resolved and not r.is_external for r in art27 + interp13))
+
 
 if __name__ == "__main__":
     unittest.main()

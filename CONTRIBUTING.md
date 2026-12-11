@@ -62,41 +62,19 @@
 
 ### 按法律部门构建试点模块
 
-在仓库根目录可单独指定以下 Lake 目标。两个目标均复用 `CnLaw.Kernel.Basic`，原有 Lean 导入路径继续适用。
+在仓库根目录可单独指定以下 Lake 目标。表中列出各法律部门当前的试点模块。各目标均复用 `CnLaw.Kernel.Basic`，并沿用现有 Lean 导入路径。
 
-| 命令 | 首批覆盖模块 |
+| 命令 | 试点模块 |
 |---|---|
 | `lake build CnLawSocialLaw` | `CnLaw.Generated.LaborContractLaw`（《劳动合同法》） |
 | `lake build CnLawCivilCommercialLaw` | `CnLaw.Generated.CivilCodeContracts`（《民法典》合同编） |
+| `lake build CnLawCriminalLaw` | `CnLaw.Generated.CriminalLawGeneral`（《刑法》总则） |
+| `lake build CnLawEconomicLaw` | `CnLaw.Generated.IncomeTaxLaw`（《个人所得税法》） |
 
-部门名称表示试点范围。提交前仍须运行默认的 `lake build`、`lake exe cnlaw-audit` 和上述四项检查。
-
-在包含试点改动的提交上，从仓库根目录用 POSIX shell 运行以下命令。两次构建分别从干净的检出开始，检查本目标模块、共用内核和另一目标独有模块的 `.olean` 产物。
+在仓库根目录运行与 CI 相同的独立构建检查。脚本根据当前工作树的源码为四个目标分别创建空构建目录，检查本组试点模块和共用内核的 `.olean` 是否生成，同时确认其余三组的试点模块及其子模块（如合同编分片）均未生成 `.olean`。
 
 ```sh
-(
-  set -eu
-  scratch=$(mktemp -d)
-  git worktree add --detach "$scratch/social" HEAD
-  git worktree add --detach "$scratch/civil" HEAD
-  (
-    cd "$scratch/social"
-    test ! -e .lake/build
-    lake build CnLawSocialLaw
-    test -f .lake/build/lib/lean/CnLaw/Generated/LaborContractLaw.olean
-    test -f .lake/build/lib/lean/CnLaw/Kernel/Basic.olean
-    test ! -e .lake/build/lib/lean/CnLaw/Generated/CivilCodeContracts.olean
-  )
-  (
-    cd "$scratch/civil"
-    test ! -e .lake/build
-    lake build CnLawCivilCommercialLaw
-    test -f .lake/build/lib/lean/CnLaw/Generated/CivilCodeContracts.olean
-    test -f .lake/build/lib/lean/CnLaw/Kernel/Basic.olean
-    test ! -e .lake/build/lib/lean/CnLaw/Generated/LaborContractLaw.olean
-  )
-  git worktree remove "$scratch/social"
-  git worktree remove "$scratch/civil"
-  rmdir "$scratch"
-)
+python scripts/check_department_builds.py
 ```
+
+提交前仍须运行默认的 `lake build`、`lake exe cnlaw-audit` 和上述四项检查。
