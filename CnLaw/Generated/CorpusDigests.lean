@@ -4,6 +4,7 @@ namespace CnLaw.Generated
 def corpusDigest? : String → Option String
   | "labor_contract_law" => some "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428"
   | "labor_contract_law_impl" => some "fa82debe3041fe1265755258280c5403cdcbba8b40bcb6b162655a714c0aeed0"
+  | "labor_dispatch_interim_rules" => some "43274183740f705652605473c741b0d3f00d252931e4a5a9461f8052cec6b4ee"
   | "labor_arbitration_law" => some "2501af39ba4bfc9402123cd3f5143043cc155da3c5aa4febe15e7e0e3f2a5e12"
   | "annual_leave_regulation" => some "4cc0cfd3e36c8208337d08351c728eea9c614f0747173bede0f714fb0c5474e0"
   | "annual_leave_measures" => some "bdc74b0217748d7210c6f760f387cc5649a0185a1f0b0b276373e3790e068805"
