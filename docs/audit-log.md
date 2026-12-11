@@ -246,3 +246,7 @@
 ## 离职竞业限制补偿
 
 上海案例11个月的竞业补偿差额为120,010元。模型分别核验全国默认标准、深圳特区门槛及欠付后可请求解除的条件。 [#175](https://github.com/lean-cn-law/lean-cn-law/issues/175) · [解释（一）第36至38条](https://www.court.gov.cn/zixun/xiangqing/282121.html) · [解释（二）第13条](https://www.court.gov.cn/fabu/xiangqing/472691.html) · [上海二中院案例](https://m.thepaper.cn/newsDetail_forward_27013295) · [深圳条例第2、24条](https://www.sz.gov.cn/zfgb/2020/gb1164/content/post_8047987.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#离职竞业限制补偿)
+
+## 遗赠接受期限与诉讼当事人
+
+假设受遗赠人迟75天得知死讯，3月27日的同一表示在两种起算依据下结果相反。生前已知遗赠且仅缺获悉死讯日期时，案例口径仍采用死亡日，草案口径保留待认定。 [#172](https://github.com/lean-cn-law/lean-cn-law/issues/172) · [《民法典》第201、203、1121、1124、1133条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [解释（一）第44条](https://www.court.gov.cn/zixun/xiangqing/282091.html) · [石景山法院案例](https://sjsqfy.bjcourt.gov.cn/article/detail/2024/02/id/7818576.shtml) · [解释（二）征求意见稿第12条](https://www.court.gov.cn/hudong/xiangqing/516691.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#遗赠接受期限与诉讼当事人)
