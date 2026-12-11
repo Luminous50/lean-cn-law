@@ -118,6 +118,10 @@ theorem followedBy_before {a b : ArticleId} (h : a.followedBy b = true) :
 
 end ArticleId
 
+/-- 条文内部的任意深度结构路径（1-based 序数列表）：
+`[]` 表示条文自身，`[p]` 表示第 `p` 款，`[p, i]` 表示第 `p` 款第 `i` 项，`[p, i, s]` 表示第 `s` 目，依此类推。 -/
+abbrev StructuralPath := List Nat
+
 /--
 单条法律条文（Section）。
 `subs` 记录每一款的路径（如 `"1"` 表示第一款，`"2"` 表示第二款，依此类推，遵循《立法技术规范》将“项”归并入所属“款”）及其效力状态。
@@ -151,6 +155,19 @@ def live (s : Sec) (path : String) : Bool :=
 /-- 统计指定路径 `path` 在款列表中的出现次数（大于等于 2 表示编号重复）。 -/
 def count (s : Sec) (path : String) : Nat :=
   (s.subs.filter (fun x => x.1 == path)).length
+
+/-- 检验任意深度结构路径 `path` 是否存在于本条原文结构中。
+`[]` 为条文自身，`[n + 1]` 为编号款，更深路径对照原文解析出的 `childPaths`。 -/
+def hasPath (s : Sec) (path : StructuralPath) : Bool :=
+  match path with
+  | [] => true
+  | [n + 1] => s.has (toString (n + 1))
+  | _ => s.childPaths.contains path
+
+theorem hasPath_nil (s : Sec) : s.hasPath [] = true := rfl
+
+theorem hasPath_paragraph (s : Sec) (n : Nat) :
+    s.hasPath [n + 1] = s.has (toString (n + 1)) := rfl
 
 theorem live_has {s : Sec} {p : String} (h : s.live p = true) : s.has p = true := by
   unfold live at h
@@ -237,6 +254,35 @@ theorem inForce_live {l : Loc} (h : l.inForce = true) : l.sec.live l.path = true
       unfold Sec.live
       simp only [Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq, List.any_eq_true]
       exact ⟨h.1, Or.inr ⟨x, nth_mem s.subs i x hx, h.2⟩⟩
+
+/-- 将传统条/款定位 `Loc` 转换为统一结构路径；非法定位或非编号款返回 `none`。 -/
+def structuralPath? (l : Loc) : Option StructuralPath :=
+  if !l.valid then none
+  else match l.idx with
+  | none => some []
+  | some i =>
+    if toString (i + 1) == l.path then some [i + 1] else none
+
+theorem structuralPath_hasPath {l : Loc} {path : StructuralPath}
+    (h : l.structuralPath? = some path) : l.sec.hasPath path = true := by
+  unfold structuralPath? at h
+  cases hv : l.valid with
+  | false => simp [hv] at h
+  | true =>
+    cases hi : l.idx with
+    | none =>
+      simp [hv, hi] at h
+      subst h
+      rfl
+    | some i =>
+      simp only [hv, hi, Bool.not_true, Bool.false_eq_true, ↓reduceIte] at h
+      split at h
+      · rename_i heq
+        cases h
+        have hhas : l.sec.has l.path = true := valid_has hv
+        have hp : toString (i + 1) = l.path := beq_iff_eq.mp heq
+        simpa [Sec.hasPath, hp] using hhas
+      · cases h
 
 end Loc
 

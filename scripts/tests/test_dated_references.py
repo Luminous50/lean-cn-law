@@ -4,7 +4,7 @@ from types import SimpleNamespace as S
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from dated_references import day_key, render_dated_references
+from dated_references import collect_repeal_rows, day_key, render_dated_references
 from parsers import ArticleId
 
 
@@ -70,3 +70,131 @@ class DatedReferencesTest(unittest.TestCase):
             got.index('⟨"older", 17, 0, 1⟩'),
             got.index('⟨"older", 17, 1, 1⟩'),
         )
+
+    def test_provision_windows_cover_corpora_historical_editions_and_partial_repeals(self):
+        hist = [{'id': 'older_2015', 'effective_date': '2015-03-15'}]
+        ev = [{
+            'event_id': 'older_2020_amendment',
+            'kind': 'amendment',
+            'effective': '2020-02-29',
+            'old_editions': ['older_2015'],
+            'new_editions': ['older'],
+        }]
+        got = render_dated_references(
+            self.c, self.s, self.r, self.edges,
+            historical_editions=hist, edition_events=ev,
+        )
+        self.assertIn('⟨.corpus "older", 20200229, none⟩', got)
+        self.assertIn('⟨.corpus "newer", 20250901, none⟩', got)
+        self.assertIn('⟨.corpus "older_2015", 20150315, some (20200229, .superseded)⟩', got)
+        self.assertIn('⟨.provision "older" ⟨32, 0⟩ [1], 20200229, some (20250901, .repealed)⟩', got)
+        self.assertNotIn('⟨.provision "older" ⟨32, 0⟩ [2]', got)
+
+    def test_provision_windows_support_deep_paths_and_reject_invalid_events(self):
+        self.s['older'][32] = S(
+            paragraphs=[S(para_no=1), S(para_no=2)],
+            child_paths=[[1, 5], [1, 5, 3], [1, 5, 4]],
+        )
+        self.r = [
+            dict(law_id='older', article=32, paragraph=1, path=[1, 5, 3], end_reason='repealed',
+                 authority_id='newer', authority_article=21, effective_date='2025-09-01'),
+            dict(law_id='older', article=32, paragraph=1, path=[1, 5, 4], end_reason='expired',
+                 authority_id='newer', authority_article=21, effective_date='2025-09-01'),
+        ]
+        got = self.output()
+        self.assertIn('⟨.provision "older" ⟨32, 0⟩ [1, 5, 3], 20200229, some (20250901, .repealed)⟩', got)
+        self.assertIn('⟨.provision "older" ⟨32, 0⟩ [1, 5, 4], 20200229, some (20250901, .expired)⟩', got)
+        # Deep-path repeals must NOT corrupt legacy paragraph-wide `windows`/`events`.
+        self.assertNotIn('⟨⟨"older", 32, 0, 1⟩, 20200229, some 20250901⟩', got)
+
+        bad_ev = [{
+            'event_id': 'bad_end',
+            'kind': 'amendment',
+            'effective': '2015-03-15',
+            'old_editions': ['older_2015'],
+            'new_editions': ['older'],
+        }]
+        with self.assertRaisesRegex(ValueError, 'Invalid edition timeline'):
+            render_dated_references(
+                self.c, self.s, [], [],
+                historical_editions=[{'id': 'older_2015', 'effective_date': '2015-03-15'}],
+                edition_events=bad_ev,
+            )
+
+        for bad_path, regex in (
+            ([1, 0], 'Invalid structural path'),
+            ([1, True], 'Invalid structural path'),
+            ([2, 1], 'disagrees with paragraph'),
+            ([1, 5, 9], 'Unknown deep structural path'),
+        ):
+            with self.subTest(bad_path=bad_path):
+                self.r = [dict(law_id='older', article=32, paragraph=1, path=bad_path,
+                               authority_id='newer', authority_article=21, effective_date='2025-09-01')]
+                with self.assertRaisesRegex(ValueError, regex):
+                    self.output()
+
+    def test_nested_provision_and_edition_overflow_rejected(self):
+        ev = [{
+            'event_id': 'older_repeal',
+            'kind': 'repeal',
+            'effective': '2025-01-01',
+            'old_editions': ['older'],
+            'new_editions': [],
+        }]
+        with self.assertRaisesRegex(ValueError, 'exceeds edition end'):
+            render_dated_references(self.c, self.s, self.r, self.edges, edition_events=ev)
+
+        self.s['older'][32] = S(
+            paragraphs=[S(para_no=1), S(para_no=2)],
+            child_paths=[[1, 5]],
+        )
+        nested_rows = [
+            dict(law_id='older', article=32, paragraph=1, path=[1],
+                 authority_id='newer', authority_article=21, effective_date='2025-09-01'),
+            dict(law_id='older', article=32, paragraph=1, path=[1, 5],
+                 authority_id='newer', authority_article=21, effective_date='2026-01-01'),
+        ]
+        with self.assertRaisesRegex(ValueError, 'Nested provision repeal date'):
+            render_dated_references(self.c, self.s, nested_rows, self.edges)
+
+    def test_unlinked_historical_editions_have_no_corpus_window(self):
+        unlinked = {"id": "unlinked", "effective_date": "2015-03-15"}
+        output = render_dated_references(self.c, self.s, [], [], historical_editions=[unlinked])
+        self.assertNotIn('.corpus "unlinked"', output)
+        self.assertIn('.corpus "older"', output)
+
+    def test_collects_deep_repeals_without_marking_parent_citations(self):
+        self.s["older"][32] = S(
+            paragraphs=[S(para_no=1), S(para_no=2)], child_paths=[[1, 1], [1, 2]]
+        )
+        shared = dict(article=32, paragraph=1, authority_id="newer", authority_article=21,
+                      effective_date="2025-09-01")
+        editions = [dict(self.c[0], repealed_paragraphs=[
+            dict(shared, path=[1, 1]), dict(shared, path=[1, 2])
+        ]), self.c[1]]
+        rows, legacy = collect_repeal_rows(editions, self.s, {"older", "newer"})
+        self.assertEqual(legacy, set())
+        output = render_dated_references(editions, self.s, rows, self.edges)
+        for item in (1, 2):
+            self.assertIn(f'.provision "older" ⟨32, 0⟩ [1, {item}]', output)
+        self.assertNotIn('.provision "older" ⟨32, 0⟩ [1],', output)
+
+    def test_historical_edition_partial_repeal_supported(self):
+        hist = [{'id': 'older_2015', 'effective_date': '2015-03-15'}]
+        self.s['older_2015'] = {32: S(paragraphs=[S(para_no=1), S(para_no=2)])}
+        ev = [{
+            'event_id': 'older_amendment',
+            'kind': 'amendment',
+            'effective': '2020-02-29',
+            'old_editions': ['older_2015'],
+            'new_editions': ['older'],
+        }]
+        rows = [dict(law_id='older_2015', article=32, paragraph=1,
+                     authority_id='newer', authority_article=21, effective_date='2018-01-01')]
+        # Authority must be in force by repeal date; use older_2015's sibling authority
+        self.c[1]['effective_date'] = '2018-01-01'
+        got = render_dated_references(
+            self.c, self.s, rows, [], historical_editions=hist, edition_events=ev,
+        )
+        self.assertIn('⟨.provision "older_2015" ⟨32, 0⟩ [1], 20150315, some (20180101, .repealed)⟩', got)
+        self.assertNotIn('⟨⟨"older_2015", 32, 0,', got)

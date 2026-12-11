@@ -1,0 +1,31 @@
+{
+  "catalog_date": "2026-03-12",
+  "npc_pdf": "https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf",
+  "official_republication": "https://www.samr.gov.cn/fgs/sjdt/art/2026/art_90e35faa8fc8479eb86162a3bcfaca14.html",
+  "effective_date_table": "https://www.yjx.gov.cn/yjxzfxxgk/yjxwhlygdhtyjzfwj/20260424/1659706.html",
+  "mirror": "https://github.com/lexifina/china-law/tree/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+  "mirror_paths": [
+    "宪法",
+    "法律",
+    "决定"
+  ],
+  "aliases": {
+    "全国人民代表大会常务委员会关于批准《国务院关于老干部离职休养的暂行规定》的决议": {
+      "path": "决定/1980/第五届全国人民代表大会常务委员会关于批准《国务院关于老干部离职休养的暂行规定》的决议.md",
+      "source": "https://www.yjx.gov.cn/yjxzfxxgk/yjxwhlygdhtyjzfwj/20260424/1659706.html"
+    },
+    "全国人民代表大会常务委员会关于批准《国务院关于职工探亲待遇的规定》的决议": {
+      "path": "决定/1981/第五届全国人民代表大会常务委员会关于批准《国务院关于职工探亲待遇的规定》的决议.md",
+      "source": "https://www.yjx.gov.cn/yjxzfxxgk/yjxwhlygdhtyjzfwj/20260424/1659706.html"
+    },
+    "全国人民代表大会常务委员会关于批准《广东省经济特区条例》的决议": {
+      "path": "决定/1980/第五届全国人民代表大会常务委员会关于批准《广东省经济特区条例》的决议.md",
+      "source": "https://www.yjx.gov.cn/yjxzfxxgk/yjxwhlygdhtyjzfwj/20260424/1659706.html"
+    }
+  },
+  "sha256": {
+    "mirror_8cfb75c.json": "12b4ae382b24d7f09c4889fd4687358e0ae39c5ff8c99a95d52ed97112e75740",
+    "npc_20260312.csv": "0de7b953ee3c5f127986395140e1bce8c9781e95e6b5d774b3d74c6f1267bc0a"
+  },
+  "catalog_repeal_authority": "https://www.mee.gov.cn/ywgz/fgbz/fl/202603/t20260313_1146496.shtml"
+}

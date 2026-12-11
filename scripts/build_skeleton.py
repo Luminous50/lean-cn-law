@@ -11,6 +11,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 import pathlib
 import sys
 from typing import Any, Dict, List
@@ -20,6 +21,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from civil_sources import civil_article_counts, civil_modules  # noqa: E402
 from civil_structure import structural_references  # noqa: E402
+from corpus_checksums import inspect_corpus_paths  # noqa: E402
 from parsers import (  # noqa: E402
     Article,
     ArticleNumber,
@@ -36,10 +38,18 @@ from parsers import (  # noqa: E402
 
 
 MODULE_NAMES: Dict[str, str] = {
+    "insurance_law_2015_article_56": "InsuranceLawArticle56",
+
+    "consumer_protection_law": "ConsumerProtectionLaw",
+    "consumer_protection_impl": "ConsumerProtectionImpl",
     "legislation_law": "LegislationLaw",
+    "legislation_law_2015": "LegislationLaw2015",
     "labor_contract_law": "LaborContractLaw",
     "labor_contract_law_2007": "LaborContractLaw2007",
     "labor_contract_law_impl": "LaborContractLawImpl",
+    "labor_arbitration_law": "LaborArbitrationLaw",
+    "annual_leave_regulation": "AnnualLeaveRegulation",
+    "annual_leave_measures": "AnnualLeaveMeasures",
     "income_tax_law": "IncomeTaxLaw",
     "income_tax_impl": "IncomeTaxImpl",
     "road_traffic_safety_law": "RoadTrafficSafetyLaw",
@@ -128,17 +138,17 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "judicial-split",
         "basis": "proved",
-        "reviewStatus": "confirmed",
+        "reviewStatus": "underReview",
         "taxonomy": "interpretiveGap",
         "citation_zh": "《劳动合同法》第十四条第二款第（三）项",
         "provision_id": "/cn/law/labor_contract_law/art14/p2",
         "words": "连续订立二次固定期限劳动合同，且劳动者没有本法第三十九条和第四十条第一项、第二项规定的情形，续订劳动合同的。",
         "target_citation": "《劳动合同法》第四十四条第（一）项",
-        "explanation_zh": "“续订劳动合同的”究竟赋予劳动者单方强制续签无固定期限合同的权利（北京等多数高院口径），还是仅指用人单位也同意续订时方能适用（上海传统口径；注：最高法2025年《劳动争议司法解释（二）》已规制连续订立二次的变相规避），长期引发全国同案不同判。",
-        "explanation_en": "Ambiguous statutory antecedent 'upon renewal' caused longstanding judicial divergence between unilateral employee entitlement (Beijing) and mutual renewal consent (traditional Shanghai practice, further addressed by SPC 2025 Interpretation II).",
+        "explanation_zh": "保留两种旧解读的条件证明，作为历史对照。最高法2024年典型案例及法释〔2025〕12号第10、11条已回应主要续订场景；现行模型依施行日期和个案适用条件验证劳动者的请求。具体时际边界和救济仍须核实。见 #239。",
+        "explanation_en": "The two readings remain as a historical comparison. The SPC's 2024 typical case and Arts. 10–11 of its 2025 Interpretation II address the main renewal scenario. The current model checks the date and applicability before assessing the employee's request. Temporal boundaries and remedies need case evidence. See #239.",
         "lean_decl": "CnLaw.Semantics.LaborContract.art14_interpretation_divergence",
         "lean_file": "CnLaw/Semantics/LaborContract.lean",
-        "featured": True,
+        "featured": False,
     },
     {
         "seed": "labor-40-vs-impl-20-notice-base",
@@ -315,17 +325,17 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "ambiguity-or-gap",
         "basis": "proved",
-        "reviewStatus": "confirmed",
+        "reviewStatus": "underReview",
         "taxonomy": "legislativeDefect",
         "citation_zh": "《企业破产法》第一百一十三条第三款",
         "provision_id": "/cn/law/enterprise_bankruptcy_law/art113/p3",
         "words": "破产企业的董事、监事和高级管理人员的工资按照该企业职工的平均工资计算。",
         "target_citation": "《企业破产法》第一百一十三条第一款第（一）项",
-        "explanation_zh": "按第113条第3款的字面替换模型，正数月数内以企业平均工资替换低于平均的月工资，结果会高于实际欠薪。《破产法规定（二）》第24条第3款已明确，返还该条第1款第（二）项工资性收入所形成的债权中，高出职工平均工资的部分可以作为普通破产债权清偿。",
-        "explanation_en": "For a positive number of months, substituting the enterprise average for a below-average wage under the literal model of Art. 113(3) yields more than actual arrears. For claims arising from return of the wage income specified in Art. 24(1)(2) of Bankruptcy Interpretation II, Art. 24(3) expressly permits the excess over average employee wages to be paid as an ordinary bankruptcy claim.",
+        "explanation_zh": "对普通欠薪，按企业职工平均工资替换低于平均的月工资会得到高于实际欠薪的数值；按该数额核定债权的实务依据待复核（#239）。《破产法规定（二）》第24条第3款已明确处理返还指定工资性收入后形成的债权，超出职工平均工资的部分可以作为普通破产债权清偿。",
+        "explanation_en": "For ordinary arrears, substituting the enterprise average for a below-average wage yields a modeled value above the actual arrears. Its use in practice is under review (#239). Article 24(3) of Bankruptcy Interpretation II governs claims arising from the specified returned wage income and permits the excess over average employee wages to rank as ordinary debt.",
         "lean_decl": "CnLaw.Semantics.Bankruptcy.art113_exec_wage_literal_exceeds_actual_debt",
         "lean_file": "CnLaw/Semantics/Bankruptcy.lean",
-        "featured": True,
+        "featured": False,
     },
     {
         "seed": "bankruptcy-31-32-window-acceptance-anchor",
@@ -472,13 +482,22 @@ def write_if_changed(path: pathlib.Path, content: str, check: bool) -> bool:
         if not path.exists() or path.read_bytes() != data:
             return False
         return True
+    if path.exists() and path.read_bytes() == data:
+        return True
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
     return True
 
 
-def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
+CONTRACT_SHARD_SIZE = 120
+
+def render_statute_files(meta: Dict[str, Any], articles: List[Article],
+                         *, split_contracts: bool = True) -> dict[str, str]:
     mod = MODULE_NAMES[meta["id"]]
+    sharded = split_contracts and meta["id"] == "civil_code_contracts" and bool(articles)
+    files: dict[str, str] = {}
+    parts = [f"Part{index // CONTRACT_SHARD_SIZE + 1:03d}" for index in
+             range(0, len(articles), CONTRACT_SHARD_SIZE)] if sharded else []
     numbered = sum(a.article_no != 0 for a in articles)
     scope = f"{numbered} 条" if numbered else f"{len(articles)} 个无条号正文节点"
     alignment = (
@@ -486,7 +505,8 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
         if meta["china_law_path"] else ""
     )
     lines: List[str] = [
-        "import CnLaw.Kernel.Basic",
+        *(["import CnLaw.Kernel.Basic"] if not sharded else
+          [f"import CnLaw.Generated.{mod}.{part}" for part in parts]),
         "",
         "/-!",
         f"# CnLaw.Generated.{mod} — {meta['title_zh']}（自动生成结构骨架）",
@@ -504,7 +524,12 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
     repealed = {(row["article"], row["paragraph"]) for row in meta.get("repealed_paragraphs", [])}
     sec_names: List[str] = []
     seen_art_nos: Dict[ArticleNumber, int] = {}
-    for art in articles:
+    declarations = lines
+    for index, art in enumerate(articles):
+        if sharded and index % CONTRACT_SHARD_SIZE == 0:
+            declarations = ["-- Generated by scripts/build_skeleton.py; edit the source corpus.",
+                            "import CnLaw.Kernel.Basic", "", f"namespace CnLaw.Generated.{mod}",
+                            "open CnLaw", ""]
         base, suffix = article_parts(art.article_no)
         occ = seen_art_nos.get(art.article_no, 0)
         seen_art_nos[art.article_no] = occ + 1
@@ -518,7 +543,7 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
         ot_str = ", ".join(f"OpenTextureTag.{t}" for t in art.open_texture)
         all_subs_repealed = bool(art.paragraphs) and all((art.article_no, p.para_no) in repealed for p in art.paragraphs)
         sec_status = "repealed" if all_subs_repealed else "inForce"
-        lines.extend(
+        declarations.extend(
             [
                 f"def {sname} : Sec :=",
                 f'  {{ id := {lean_str(meta["id"] + ("#body" if art.article_no == 0 else f"#art{art.article_no}"))}',
@@ -534,6 +559,10 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
                 "",
             ]
         )
+
+        if sharded and ((index + 1) % CONTRACT_SHARD_SIZE == 0 or index + 1 == len(articles)):
+            declarations.append(f"end CnLaw.Generated.{mod}")
+            files[f"{mod}/{parts[index // CONTRACT_SHARD_SIZE]}.lean"] = "\n".join(declarations)
 
     if len(sec_names) <= 150:
         lines.extend(
@@ -582,7 +611,42 @@ def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
             f"end CnLaw.Generated.{mod}",
         ]
     )
-    return "\n".join(lines)
+    files[f"{mod}.lean"] = "\n".join(lines)
+    return files
+
+
+def render_statute_module(meta: Dict[str, Any], articles: List[Article]) -> str:
+    """Render the original self-contained module for callers requesting one string."""
+    return render_statute_files(meta, articles, split_contracts=False)[f"{MODULE_NAMES[meta['id']]}.lean"]
+
+
+def sync_generated_outputs(generated: pathlib.Path, outputs: dict[pathlib.Path, str],
+                           check: bool) -> list[pathlib.Path]:
+    """Check ownership before updating files; only remove obsolete generated parts."""
+    directory = generated / "CivilCodeContracts"
+    # ROOT is already resolved. A difference here also catches linked ancestors
+    # and Windows junctions before stale parts are inspected or removed.
+    real_directory = directory.resolve()
+    if real_directory != directory.absolute():
+        raise ValueError(f"Refusing to update linked shard directory: {directory}")
+    stale = []
+    for path in sorted(directory.glob("Part*.lean")):
+        if not re.fullmatch(r"Part[0-9]{3,}\.lean", path.name):
+            continue
+        owned = (not path.is_symlink() and path.resolve().parent == real_directory and path.is_file()
+                 and path.read_bytes().startswith(b"-- Generated by scripts/build_skeleton.py;"))
+        if path in outputs and not owned:
+            raise ValueError(f"Existing contract shard path is not generator-owned: {path}")
+        if owned and path not in outputs:
+            stale.append(path)
+    mismatches = list(stale)
+    if not check:
+        for path in stale:
+            path.unlink()
+    for path, content in outputs.items():
+        if not write_if_changed(path, content, check=check):
+            mismatches.append(path)
+    return mismatches
 
 
 def loc_expr(art_map: Dict[str, Dict[ArticleNumber, Article]], law_id: str, art_no: ArticleNumber, para_no: int | None) -> str:
@@ -958,12 +1022,13 @@ def main() -> int:
 
     civil_counts = civil_article_counts()
     for c in corpora:
+        path, _ = inspect_corpus_paths(ROOT, c)
         if c.get("format", "single_md") == "per_article_dir":
-            arts = parse_china_law_dir(c["id"], ROOT / c["local_file"], rel_root=ROOT)
+            arts = parse_china_law_dir(c["id"], path, rel_root=ROOT)
         elif c.get("format") == "unnumbered_reply":
-            arts = parse_unnumbered_reply(c["id"], ROOT / c["local_file"], c["local_file"])
+            arts = parse_unnumbered_reply(c["id"], path, c["local_file"])
         else:
-            arts = parse_single_markdown(c["id"], ROOT / c["local_file"], c["local_file"])
+            arts = parse_single_markdown(c["id"], path, c["local_file"])
         if c["id"] in civil_counts and len(arts) != civil_counts[c["id"]]:
             raise ValueError(f"{c['id']}: expected {civil_counts[c['id']]} official numbered articles, got {len(arts)}")
         if c["id"] == "criminal_law_general":
@@ -1002,20 +1067,19 @@ def main() -> int:
         )
 
     # Snapshot liveness is not the same thing as locating a historical reference.
-    repeal_rows = []
-    repealed_locations = set()
-    for c in corpora:
-        for row in c.get("repealed_paragraphs", []):
-            article, paragraph = row["article"], row["paragraph"]
-            location = (c["id"], article, paragraph)
-            if location in repealed_locations or not any(
-                p.para_no == paragraph for p in statutes[c["id"]][article].paragraphs
-            ):
-                raise ValueError(f"Bad/duplicate paragraph repeal location: {location}")
-            if row["authority_article"] not in statutes[row["authority_id"]]:
-                raise ValueError(f"Missing authority article for repeal: {row}")
-            repealed_locations.add(location)
-            repeal_rows.append({"law_id": c["id"], **row})
+    archived = manifest.get("historical_editions", [])
+    editions = corpora + archived
+    for c in archived:
+        path, _ = inspect_corpus_paths(ROOT, c)
+        arts = parse_single_markdown(c["id"], path, c["local_file"])
+        parsed_articles[c["id"]] = arts
+    from dated_references import collect_repeal_rows, render_dated_references
+
+    all_statutes = {
+        id_: {article.article_no: article for article in articles}
+        for id_, articles in parsed_articles.items()
+    }
+    repeal_rows, repealed_locations = collect_repeal_rows(editions, all_statutes, set(statutes))
 
     def has_repealed_endpoint(r: ExtractedRef) -> bool:
         return (
@@ -1081,11 +1145,6 @@ def main() -> int:
         )
 
     outputs: Dict[pathlib.Path, str] = {}
-    archived = manifest.get("historical_editions", [])
-    editions = corpora + archived
-    for c in archived:
-        arts = parse_single_markdown(c["id"], ROOT / c["local_file"], c["local_file"])
-        parsed_articles[c["id"]] = arts
     from edition_history import render_history
 
     events = json.loads((ROOT / "corpus" / "edition_events.json").read_text(encoding="utf-8"))
@@ -1104,18 +1163,22 @@ def main() -> int:
         "",
     ]
     outputs[ROOT / "CnLaw" / "Generated" / "CorpusDigests.lean"] = "\n".join(digest_lines)
+    generated_dir = ROOT / "CnLaw" / "Generated"
     for c in editions:
-        mod = MODULE_NAMES[c["id"]]
-        outputs[ROOT / "CnLaw" / "Generated" / f"{mod}.lean"] = render_statute_module(c, parsed_articles[c["id"]])
+        for relative, source in render_statute_files(c, parsed_articles[c["id"]]).items():
+            outputs[generated_dir / relative] = source
 
     outputs[ROOT / "CnLaw" / "Generated" / "SkeletonProofs.lean"] = render_skeleton_proofs(
         corpora, statutes, parsed_articles, in_scope_resolved, historical_refs
     )
 
-    from dated_references import render_dated_references
-
     outputs[ROOT / "CnLaw" / "Generated" / "DatedReferenceData.lean"] = render_dated_references(
-        corpora, statutes, repeal_rows, historical_refs
+        corpora,
+        all_statutes,
+        repeal_rows,
+        historical_refs,
+        historical_editions=archived,
+        edition_events=events,
     )
 
     audit_report = {
@@ -1227,11 +1290,11 @@ def main() -> int:
         indent=2,
     )
 
-    mismatches: List[pathlib.Path] = []
-    for path, content in outputs.items():
-        ok = write_if_changed(path, content, check=args.check)
-        if not ok:
-            mismatches.append(path)
+    try:
+        mismatches = sync_generated_outputs(generated_dir, outputs, check=args.check)
+    except ValueError as exc:
+        print(exc, file=sys.stderr)
+        return 1
 
     if args.check:
         if mismatches:
