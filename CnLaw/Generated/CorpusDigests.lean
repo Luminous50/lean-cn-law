@@ -2,6 +2,8 @@
 namespace CnLaw.Generated
 
 def corpusDigest? : String → Option String
+  | "shanghai_resident_pension_implementation" => some "44cddf39f07f9b5a03f1c639e7737b578262e0ddfebe1c7307e2c1b8d356b791"
+  | "shanghai_resident_pension_subsidy" => some "527cf7c5fc213f573ab709dff2700518adca6b2ad1759a00d4d9862d5334f65e"
   | "pension_system_transition" => some "3fc087ffe19f96cb569289c529b15301c9eadff1506f0ee9c8c81cf23be7bf2c"
   | "social_insurance_law" => some "c783f211b630497a43254a13369dd9e84867b83adbbd415dee10ef15b9874e26"
   | "enterprise_pension_survivor_measures" => some "a160bc00e8def74916533f0f4be8da6f92e1016b937eaf2604d5a31ef485d42d"

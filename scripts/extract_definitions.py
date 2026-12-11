@@ -36,6 +36,7 @@ def definition_report(root: Path = ROOT) -> dict[str, Any]:
         relative_path = entry["local_file"]
         corpus_format = entry.get("format", "single_md")
         if corpus_format in {"unnumbered_reply", "unnumbered_sections"}:
+        if corpus_format in {"unnumbered_reply", "unnumbered_notice"}:
             skipped_unnumbered.append(law_id)
             continue
         path, _ = inspect_corpus_paths(root, entry)

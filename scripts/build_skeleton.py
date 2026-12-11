@@ -35,6 +35,7 @@ from parsers import (  # noqa: E402
     extract_refs_for_corpus,
     parse_china_law_dir,
     parse_single_markdown,
+    parse_unnumbered_notice,
     parse_unnumbered_reply,
 )
 
@@ -43,6 +44,8 @@ MODULE_NAMES: Dict[str, str] = {
     "administrative_penalty_law": "AdministrativePenaltyLaw",
     "legal_aid_law": "LegalAidLaw",
     "pension_system_transition": "PensionSystemTransition",
+    "shanghai_resident_pension_implementation": "ShanghaiResidentPensionImplementation",
+    "shanghai_resident_pension_subsidy": "ShanghaiResidentPensionSubsidy",
     "social_insurance_law": "SocialInsuranceLaw",
     "enterprise_pension_survivor_measures": "EnterprisePensionSurvivorMeasures",
     "occupational_annuity_measures": "OccupationalAnnuityMeasures",
@@ -1124,6 +1127,10 @@ def main() -> int:
             arts = parse_unnumbered_reply(
                 c["id"], path, c["local_file"], multiline=corpus_format == "unnumbered_sections",
             )
+        elif c.get("format") == "unnumbered_reply":
+            arts = parse_unnumbered_reply(c["id"], path, c["local_file"])
+        elif c.get("format") == "unnumbered_notice":
+            arts = parse_unnumbered_notice(c["id"], path, c["local_file"])
         else:
             source_bytes = path.read_bytes() if c["id"] in registered_authorities else None
             if source_bytes is not None:
@@ -1156,11 +1163,13 @@ def main() -> int:
                 "china_law_path": c["china_law_path"],
                 "articles": sum(a.article_no != 0 for a in arts),
                 **({"unnumbered_sections": len(arts)} if unnumbered else {}),
+                **({"unnumbered_sections": len(arts)} if c.get("format") in {"unnumbered_reply", "unnumbered_notice"} else {}),
                 "paragraphs": sum(len(a.paragraphs) for a in arts),
                 "items": sum(sum(len(p.items) for p in a.paragraphs) for a in arts),
                 "open_texture_articles": sum(a.article_no != 0 and bool(a.open_texture) for a in arts),
                 **({"open_texture_unnumbered_sections": sum(bool(a.open_texture) for a in arts)}
                    if unnumbered else {}),
+                   if c.get("format") in {"unnumbered_reply", "unnumbered_notice"} else {}),
                 "open_texture_breakdown": ot_counts,
                 "parenthesis_issues": len(p_issues),
             }

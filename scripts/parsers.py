@@ -383,13 +383,25 @@ def parse_unnumbered_reply(
     law_id: str, path: pathlib.Path, rel_source: str, *, multiline: bool = False,
 ) -> List[Article]:
     """Keep explicit 一、二、 blocks without fabricating an official article number."""
+    return _parse_unnumbered_sections(law_id, path, rel_source, notice=False)
+
+
+def parse_unnumbered_notice(law_id: str, path: pathlib.Path, rel_source: str) -> List[Article]:
+    """Keep numbered sections and their items under the unnumbered document body."""
+    return _parse_unnumbered_sections(law_id, path, rel_source, notice=True)
+
+
+def _parse_unnumbered_sections(
+    law_id: str, path: pathlib.Path, rel_source: str, *, notice: bool,
+) -> List[Article]:
     lines = path.read_text(encoding="utf-8").splitlines()
     markers = [i for i, line in enumerate(lines) if line.strip() == "<!-- INFO END -->"]
     if len(markers) != 1:
         raise ValueError(f"Expected one metadata end marker in {path}")
     paras: List[Paragraph] = []
-    for i, line in enumerate(lines[markers[0] + 1:], markers[0] + 2):
-        if not line.strip():
+    for i, raw in enumerate(lines[markers[0] + 1:], markers[0] + 2):
+        line = raw.strip()
+        if not line:
             continue
         m = re.match(r"^([一二三四五六七八九十]+)、", line.strip())
         if not m:
@@ -397,16 +409,34 @@ def parse_unnumbered_reply(
                 if multiline:
                     paras[-1].text += "\n" + line.strip()
                     continue
+        m = re.match(r"^([一二三四五六七八九十]+)、", line)
+        if m:
+            number = parse_cn_numeral(m.group(1))
+            if number != len(paras) + 1:
+                raise ValueError(f"Nonconsecutive document section in {path}:{i}")
+            paras.append(Paragraph(number, line, line_no=i))
+        elif paras:
+            if not notice:
                 raise ValueError(f"Unscoped text after reply sections in {path}:{i}")
-            continue  # The named addressee and preamble remain in the corpus.
-        number = parse_cn_numeral(m.group(1))
-        if number != len(paras) + 1:
-            raise ValueError(f"Nonconsecutive reply section in {path}:{i}")
-        paras.append(Paragraph(len(paras) + 1, line.strip(), line_no=i))
+            section = paras[-1]
+            item = ITEM_RE.match(line)
+            if item:
+                number = parse_cn_numeral(item[1] or item[2])
+                if number != len(section.items) + 1:
+                    raise ValueError(f"Nonconsecutive notice item in {path}:{i}")
+                section.items.append(line)
+            elif section.items:
+                section.items[-1] += "\n" + line
+            else:
+                section.text += "\n" + line
+        # The named addressee and preamble remain in the source text.
     if not paras:
         raise ValueError(f"No reply sections in {path}")
     title = "规范正文（无条号）" if multiline else "批复正文（无条号）"
     article = Article(law_id, 0, title, paras, [], rel_source, paras[0].line_no)
+        raise ValueError(f"No numbered sections in {path}")
+    header = "通知正文（无条号）" if notice else "批复正文（无条号）"
+    article = Article(law_id, 0, header, paras, [], rel_source, paras[0].line_no)
     article.open_texture = detect_open_texture(article.full_text)
     return [article]
 
