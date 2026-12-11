@@ -634,6 +634,21 @@ import CnLaw
 #print axioms CnLaw.Semantics.ThirdPartyWorkInjury.medical_zero_and_one_fen
 #print axioms CnLaw.Semantics.ThirdPartyWorkInjury.proceedings_examples
 #print axioms CnLaw.Semantics.ThirdPartyWorkInjury.medical_bill_examples
+
+-- Article 35(3): retirement transition and the work-injury insurance fund supplement.
+#print axioms CnLaw.Generated.work_injury_regulation_article_35_numbering_ok
+#print axioms CnLaw.Generated.work_injury_regulation_article_35_increasing_ok
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.source_item_path
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.assessment_applies_iff
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.assessment_outside_iff
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.assessment_pending_iff
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.supplement_zero_iff
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.supplement_shortfall
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.supplement_one_fen_boundary
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.supplement_zero_amounts
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.assessed_payment_total
+#print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.monthly_examples
+
 -- Selected civil judicial interpretation rules
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.ordinaryTimeBasis_invalid_order
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.ordinaryTimeBasis_retrial_before_fact_end

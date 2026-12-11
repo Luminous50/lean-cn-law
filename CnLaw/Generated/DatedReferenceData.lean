@@ -84,6 +84,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "unemployment_benefit_measures", 20240614, none⟩,
   ⟨.corpus "unemployment_insurance_regulation", 19990122, none⟩,
   ⟨.corpus "work_injury_admin_interp", 20140901, none⟩,
+  ⟨.corpus "work_injury_regulation_article_35", 20110101, none⟩,
 ]
 
 end CnLaw.DatedReference.Generated
