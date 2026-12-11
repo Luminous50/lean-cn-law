@@ -608,6 +608,12 @@
 
 三种算法均以精确分数计算，证明一名配偶与至少两名子女的适用场景下总额守恒。只有两名子女时，三地算例均回到 5,200、3,900、3,900 元。用 `ConclusionAt` 比较时，地区未知则保留待查。该结果用于复核经办口径的差异。地方规则的授权范围及分数尾差的实际处理仍是法学复核事项。[广东第 152 条及第 210 条](https://www.shantou.gov.cn/stsshbxjj/zwgk/sbzc/gfxwj/content/post_2455534.html) · [山西第五部分第（三）项](https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/202301/t20230131_7894880.shtml) · [陕西第 80 条](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=34) · [印发日期](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=18) · [施行条款（第 165 条）](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=46) · [Lean 证明](../CnLaw/Semantics/SurvivorPension.lean)
 
+## 债权转让后的抵销依据
+
+《民法典》第 549 条第（一）项同时检查两项事实。债务人接到转让通知时已对让与人享有债权，且该债权先于或同时于转让债权到期，才具备该项依据。第（二）项以两笔债权产生于同一合同为独立依据。模型输入已经核定的有效转让、通知送达及两笔债权的存在，两笔债权的到期时点采用同一时间轴。一般抵销要件及行使抵销通知的效力另按第 568 条和合同编通则解释第 55 条等规定核实。[《民法典》第 549、568 条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [合同编通则解释第 55 条](https://www.court.gov.cn/zixun/xiangqing/419382.html)
+
+在 `maturity_boundary_example` 中，债务人接到转让通知时已持有反向债权，转让债权在第 10 日到期。两笔债权产生于不同合同时，反向债权第 10 日同一时点到期便具备第（一）项依据，第 11 日到期则两项依据均不成立。保持第 11 日，核实两笔债权来自同一合同后即具备第（二）项依据。全称定理验证任一项成立即可支持、两项均被排除才作否定、其余情形留待核验。[Lean 模型](../CnLaw/Semantics/AssignedClaimSetoff.lean) · [认领 #386](https://github.com/lean-cn-law/lean-cn-law/issues/386)
+
 ## 夫妻共同债务的认定与排除
 
 模型核验第三人主张夫妻共同债务时《民法典》第 1064 条两款与《最高人民法院关于适用〈中华人民共和国民法典〉婚姻家庭编的解释（一）》（法释〔2020〕22 号）第 34 条两款的衔接。两份文本均自 2021 年 1 月 1 日施行。[《民法典》第 1064 条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [婚姻家庭编解释（一）第 34 条](https://www.court.gov.cn/fabu/xiangqing/282071.html)
