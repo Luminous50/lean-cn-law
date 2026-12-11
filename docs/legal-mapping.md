@@ -707,3 +707,9 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 国家税务总局公告2026年第24号第四条及官方解读第七节 | 仅一般项目，旧表第20栏到首次新表第0B03行，不推断退税资格 | `VatCreditTransition.migrate_preserves_ending` |
 
 适用条件及官方表样见[换表映射](vat-credit-transition.md)。
+
+## 上海生育待遇申领的历史与现行材料核验
+
+旧《上海市城镇生育保险办法》第 13、17 条把计划内生育和相关证明纳入当时申领条件。沪民基发〔2020〕23 号分两步调整办事渠道，2020 年 12 月 29 日起社区和一网通办入口停止受理新的独立计生审核，2021 年 1 月 1 日起出生“一件事”也停止受理新审核。历史已受理事项另按通知处理。张萌后来获得津贴是另行申请的结果。[旧办法](https://www.shanghai.gov.cn/xxzfgzwj/20210608/e22a61db3a8a4274b45d5df50039d3b5.html) · [经办调整通知](https://www.shanghai.gov.cn/nw49248/20210108/5e1459d237f44c0e99de48374cc26a8e.html) · [当事人回访](https://static.cdsb.com/micropub/Articles/202403/b1bfcda0e42b4f30657be2ac72212535.html)
+
+国务院《社会保险经办条例》第 20、31 条规定生育津贴申领及证明材料事项。沪医保规〔2026〕5 号自 2026 年 7 月 1 日起实施，有效至 2027 年 6 月 30 日。适用该通知的从业妇女，核实第一部分的参保缴费、医疗机构及其他法定条件后，按第六部分核验身份、生育及医疗证明。可依法调取的材料无需重复提供，允许告知承诺的生育证明适用该程序。缴费不足、基金与单位支付责任、具体给付金额另核。回放另设假设的 2026 年申请，以校验旧证明和婚姻状况不改变该通知范围内的检查；申请时点及适用依据仍需查明。[国务院条例](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html) · [2026 年上海通知](https://www.shanghai.gov.cn/gwk/search/content/79e981546eaf4727ae47502f4de955b8) · [浦东现行办事页面](https://zwdt.sh.gov.cn/govPortals/bsfw/item/1ec26fae-2a0d-418b-9db6-c7ac5c00e8c6) · [Lean 模型](../CnLaw/Semantics/ShanghaiMaternityBenefit.lean)

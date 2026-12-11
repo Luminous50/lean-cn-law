@@ -1268,3 +1268,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.VatCreditTransition.acceptance_three_cases
 #print axioms CnLaw.Semantics.VatCreditTransition.acceptance_additional_credit_boundary
 #print axioms CnLaw.Semantics.VatCreditTransition.acceptance_bridge
+
+-- Shanghai maternity-benefit documentation and source scope.
+#print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.current_check_independent_of_legacy_fields
+#print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.retrieved_record_matches_submitted_record
+#print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.commitment_is_scoped_to_authorized_evidence
+#print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.outside_notice_window_stays_open
+#print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.substantive_conditions_unconfirmed_stay_open
+#print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.audit_entry_closed_in_two_steps

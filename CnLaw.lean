@@ -93,3 +93,5 @@ import CnLaw.Semantics.TrafficVictimReservation
 import CnLaw.Semantics.UnpaidWagesSentencing
 
 import CnLaw.Semantics.VatCreditTransition
+
+import CnLaw.Semantics.ShanghaiMaternityBenefit
