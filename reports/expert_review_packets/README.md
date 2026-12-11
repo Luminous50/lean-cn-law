@@ -10,6 +10,6 @@
 | 行政法 | 精选 18 / 共 18 处 | [04_administrative.md](04_administrative.md) |
 | 经济法 | 精选 20 / 共 43 处 | [05_economic.md](05_economic.md) |
 | 社会法 | 精选 3 / 共 3 处 | [06_social.md](06_social.md) |
-| 生态环境法 | 精选 20 / 共 71 处 | [07_ecological_environment.md](07_ecological_environment.md) |
+| 生态环境法 | 精选 16 / 共 16 处 | [07_ecological_environment.md](07_ecological_environment.md) |
 | 刑法 | 精选 0 / 共 0 处 | [08_criminal.md](08_criminal.md) |
 | 诉讼与非诉讼程序法 | 精选 0 / 共 0 处 | [09_procedural.md](09_procedural.md) |

@@ -74,15 +74,17 @@ REPEALED_STATUTES: dict[str, dict[str, Any]] = {
     "物权法": {"full": "中华人民共和国物权法", "repealed_on": "2021-01-01", "repealed_int": 20210101, "by": "《中华人民共和国民法典》第1260条"},
     "侵权责任法": {"full": "中华人民共和国侵权责任法", "repealed_on": "2021-01-01", "repealed_int": 20210101, "by": "《中华人民共和国民法典》第1260条"},
     "民法总则": {"full": "中华人民共和国民法总则", "repealed_on": "2021-01-01", "repealed_int": 20210101, "by": "《中华人民共和国民法典》第1260条"},
-    # Repealed 2026-08-15 by Ecological Environment Code (recorded in NPC catalog)
-    "环境保护法": {"full": "中华人民共和国环境保护法", "repealed_on": "2026-08-15", "repealed_int": 20260815, "by": "《中华人民共和国生态环境法典》"},
-    "水污染防治法": {"full": "中华人民共和国水污染防治法", "repealed_on": "2026-08-15", "repealed_int": 20260815, "by": "《中华人民共和国生态环境法典》"},
-    "大气污染防治法": {"full": "中华人民共和国大气污染防治法", "repealed_on": "2026-08-15", "repealed_int": 20260815, "by": "《中华人民共和国生态环境法典》"},
-    "海洋环境保护法": {"full": "中华人民共和国海洋环境保护法", "repealed_on": "2026-08-15", "repealed_int": 20260815, "by": "《中华人民共和国生态环境法典》"},
-    "固体废物污染环境防治法": {"full": "中华人民共和国固体废物污染环境防治法", "repealed_on": "2026-08-15", "repealed_int": 20260815, "by": "《中华人民共和国生态环境法典》"},
-    "环境影响评价法": {"full": "中华人民共和国环境影响评价法", "repealed_on": "2026-08-15", "repealed_int": 20260815, "by": "《中华人民共和国生态环境法典》"},
-    "噪声污染防治法": {"full": "中华人民共和国噪声污染防治法", "repealed_on": "2026-08-15", "repealed_int": 20260815, "by": "《中华人民共和国生态环境法典》"},
-    "土壤污染防治法": {"full": "中华人民共和国土壤污染防治法", "repealed_on": "2026-08-15", "repealed_int": 20260815, "by": "《中华人民共和国生态环境法典》"},
+    # Repealed 2026-08-15 by Ecological Environment Code Art. 1242 (all 10 recorded in NPC catalog)
+    "环境保护法": {"full": "中华人民共和国环境保护法", "repealed_on": "2026-08-15", "repealed_int": 20260815, "by": "《中华人民共和国生态环境法典》第1242条"},
+    "水污染防治法": {"full": "中华人民共和国水污染防治法", "repealed_on": "2026-08-15", "repealed_int": 20260815, "by": "《中华人民共和国生态环境法典》第1242条"},
+    "大气污染防治法": {"full": "中华人民共和国大气污染防治法", "repealed_on": "2026-08-15", "repealed_int": 20260815, "by": "《中华人民共和国生态环境法典》第1242条"},
+    "海洋环境保护法": {"full": "中华人民共和国海洋环境保护法", "repealed_on": "2026-08-15", "repealed_int": 20260815, "by": "《中华人民共和国生态环境法典》第1242条"},
+    "固体废物污染环境防治法": {"full": "中华人民共和国固体废物污染环境防治法", "repealed_on": "2026-08-15", "repealed_int": 20260815, "by": "《中华人民共和国生态环境法典》第1242条"},
+    "环境影响评价法": {"full": "中华人民共和国环境影响评价法", "repealed_on": "2026-08-15", "repealed_int": 20260815, "by": "《中华人民共和国生态环境法典》第1242条"},
+    "噪声污染防治法": {"full": "中华人民共和国噪声污染防治法", "repealed_on": "2026-08-15", "repealed_int": 20260815, "by": "《中华人民共和国生态环境法典》第1242条"},
+    "土壤污染防治法": {"full": "中华人民共和国土壤污染防治法", "repealed_on": "2026-08-15", "repealed_int": 20260815, "by": "《中华人民共和国生态环境法典》第1242条"},
+    "清洁生产促进法": {"full": "中华人民共和国清洁生产促进法", "repealed_on": "2026-08-15", "repealed_int": 20260815, "by": "《中华人民共和国生态环境法典》第1242条"},
+    "放射性污染防治法": {"full": "中华人民共和国放射性污染防治法", "repealed_on": "2026-08-15", "repealed_int": 20260815, "by": "《中华人民共和国生态环境法典》第1242条"},
     # Major historically repealed national laws & regulations
     "治安管理处罚条例": {"full": "中华人民共和国治安管理处罚条例", "repealed_on": "2006-03-01", "repealed_int": 20060301, "by": "《中华人民共和国治安管理处罚法》第119条"},
     "经济合同法": {"full": "中华人民共和国经济合同法", "repealed_on": "1999-10-01", "repealed_int": 19991001, "by": "《中华人民共和国合同法》第428条"},
@@ -116,6 +118,36 @@ STALE_INSTITUTIONS: list[tuple[str, str, str]] = [
     ("国土资源行政主管部门", "自然资源主管部门", "2018年国务院机构改革方案（组建自然资源部）"),
     ("安全生产监督管理部门", "应急管理部门", "2018年国务院机构改革方案（组建应急管理部）"),
 ]
+
+# Boundary-guarded regexes for stale institution names (prevents e.g. "军队生态环境保护部门"
+# from colliding with the abolished ministry "环境保护部"!).
+STALE_INSTITUTION_PATTERNS: list[tuple[str, re.Pattern[str], str, str]] = [
+    (
+        old_org,
+        re.compile(
+            r"(?<!生态)环境保护部(?!门)"
+            if old_org == "环境保护部"
+            else (
+                r"(?<!生态)环境保护行政主管部门"
+                if old_org == "环境保护行政主管部门"
+                else re.escape(old_org)
+            )
+        ),
+        new_org,
+        reform,
+    )
+    for old_org, new_org, reform in STALE_INSTITUTIONS
+]
+
+
+def match_stale_institution(sent: str, *, anchor_int: int | None = None) -> tuple[str, str, str] | None:
+    """Return first boundary-safe (old_org, new_org, reform) match in `sent`, or None."""
+    for old_org, pat, new_org, reform in STALE_INSTITUTION_PATTERNS:
+        if anchor_int is not None and "2023年" in reform and anchor_int < 20230401:
+            continue
+        if pat.search(sent):
+            return (old_org, new_org, reform)
+    return None
 
 # Anti-false-positive patterns for repeal / historical transition clauses
 REPEAL_CLAUSE_RE = re.compile(
@@ -265,10 +297,22 @@ def load_national_310(mirror: Path) -> tuple[list[StatuteRecord], list[dict[str,
             date_source = "git_commit_date"
 
         repealed_in_mirror = meta.get("state") in {"repeal_notice", "repealed_text"}
-        if not repealed_in_mirror and eff != row["effective"]:
+        catalog_repeal = (row.get("repeal") or "").strip()
+        is_repealed = repealed_in_mirror or (bool(catalog_repeal) and catalog_repeal <= AS_OF_DATE)
+        if is_repealed and not repealed_in_mirror:
+            errata.append({
+                "title": title,
+                "mirror_path": mpath,
+                "npc_catalog_effective": row["effective"],
+                "mirror_effective": eff,
+                "date_source": date_source,
+                "kind": "missing_repeal_marker_in_mirror",
+                "note": f"全国人大目录及《生态环境法典》第1242条已载明于 {catalog_repeal} 废止，但 china-law 镜像尚未标注已废止（可向上游提勘误）",
+            })
+        elif not is_repealed and eff != row["effective"]:
             kind = (
                 "newer_revision_in_mirror"
-                if eff > row["effective"]
+                if eff > "2026-03-12"
                 else "upstream_date_discrepancy"
             )
             errata.append({
@@ -292,13 +336,13 @@ def load_national_310(mirror: Path) -> tuple[list[StatuteRecord], list[dict[str,
             short_title=short,
             mirror_path=mpath,
             catalog_effective=row["effective"],
-            catalog_repeal=row.get("repeal", ""),
+            catalog_repeal=catalog_repeal,
             mirror_effective=eff,
             date_source=date_source,
-            repealed_in_mirror=repealed_in_mirror,
+            repealed_in_mirror=is_repealed,
             sha256=meta.get("sha256") or "",
         )
-        if not repealed_in_mirror:
+        if not is_repealed:
             if full_path.is_dir():
                 arts = parse_china_law_dir(short, full_path, rel_root=mirror)
                 rec.articles = {a.article_no: a for a in arts}
@@ -357,10 +401,10 @@ def audit_statutes(
         r"《(?:中华人民共和国)?(?P<name>" + "|".join(re.escape(n) for n in repealed_names_sorted) + r")》"
     )
     # Unbracketed explicit statutory invocation (e.g. "适用合同法" / "依照民法通则" / "依照继承法"),
-    # guarded by negative lookbehind & lookahead so "劳动合同法" or "婚姻法律程序" never false-match.
+    # guarded by verb prefix + negative lookahead so "劳动合同法" or "婚姻法律程序" never false-match.
     unbracketed_repealed_re = re.compile(
         r"(?:依照|依据|根据|适用|违反|按照)(?:中华人民共和国)?"
-        r"(?<![劳动经济技术涉外])(?P<name>" + "|".join(re.escape(n) for n in repealed_names_sorted) + r")"
+        r"(?P<name>" + "|".join(re.escape(n) for n in repealed_names_sorted) + r")"
         r"(?![典理规制律学])"
     )
     # Chained self-statute citations: 本法第X条、第Y条、第Z条 / 本法第X条至第Y条
@@ -851,25 +895,25 @@ def audit_statutes(
 
                     # ---- Check 6: Stale Institution Names (outdated / staleName) ----
                     if not is_amending:
-                        for old_org, new_org, reform in STALE_INSTITUTIONS:
-                            if old_org in sent:
-                                add_fault({
-                                    "id": stable_fault_id(f"stale-org:{s.short_title}:{art_no}:{para.para_no}:{old_org}"),
-                                    "family": "outdated",
-                                    "kind": "staleName",
-                                    "basis": "mechanical",
-                                    "department": s.department,
-                                    "statute": s.title,
-                                    "short_title": s.short_title,
-                                    "citation": f"《{s.short_title}》{art_lbl}第{para.para_no}款",
-                                    "source_file": art.source_file,
-                                    "line": para.line_no,
-                                    "words": sent[:220],
-                                    "target_citation": new_org,
-                                    "explanation": f"条文仍沿用机构改革前名称「{old_org}」（现已调整为「{new_org}」，依据：{reform}）。",
-                                    "as_of": AS_OF_DATE,
-                                })
-                                break  # one stale-org finding per sentence to avoid double counting overlapping names
+                        hit = match_stale_institution(sent)
+                        if hit is not None:
+                            old_org, new_org, reform = hit
+                            add_fault({
+                                "id": stable_fault_id(f"stale-org:{s.short_title}:{art_no}:{para.para_no}:{old_org}"),
+                                "family": "outdated",
+                                "kind": "staleName",
+                                "basis": "mechanical",
+                                "department": s.department,
+                                "statute": s.title,
+                                "short_title": s.short_title,
+                                "citation": f"《{s.short_title}》{art_lbl}第{para.para_no}款",
+                                "source_file": art.source_file,
+                                "line": para.line_no,
+                                "words": sent[:220],
+                                "target_citation": new_org,
+                                "explanation": f"条文仍沿用机构改革前名称「{old_org}」（现已调整为「{new_org}」，依据：{reform}）。",
+                                "as_of": AS_OF_DATE,
+                            })
 
                 # ---- Check 5: Upgraded Statutory Definition Extraction ----
                 for dm in DEF_PARA_RE.finditer(para.text):
@@ -1211,7 +1255,7 @@ def write_exports(
         clean_rows.append(row)
 
     with (out_dir / "faults.csv").open("w", encoding="utf-8", newline="") as cf:
-        w = csv.DictWriter(cf, fieldnames=csv_cols)
+        w = csv.DictWriter(cf, fieldnames=csv_cols, lineterminator="\n")
         w.writeheader()
         w.writerows(clean_rows)
 
@@ -1228,11 +1272,18 @@ def write_exports(
     )
 
     # 2. Upstream errata report for reciprocal contribution to lexifina/china-law
+    repealed_total = stats["repealed_laws_in_mirror"]
+    missing_repeal_cnt = sum(1 for e in errata if e["kind"] == "missing_repeal_marker_in_mirror")
+    newer_rev_cnt = sum(1 for e in errata if e["kind"] == "newer_revision_in_mirror")
+    date_disc_cnt = sum(1 for e in errata if e["kind"] == "upstream_date_discrepancy")
+    git_fb_cnt = sum(1 for s in statutes if s.date_source == "git_commit_date")
+    exact_match_cnt = stats["live_laws_scanned"] - newer_rev_cnt - date_disc_cnt
+
     err_lines = [
         "# 上游语料对账与 `lexifina/china-law` 勘误清单",
         "",
-        f"- **基准快照**：`lexifina/china-law@{PINNED_COMMIT}` vs 全国人大现行有效法律目录（`2026-03-12`，310 部）",
-        f"- **Git 提交日期回溯成果**：通过回退读取单版本目录的 Git 提交生效日，将原有 `date_unknown`（130 部）全部清零，**294 部精确匹配**、**8 部已由 2026-08-15 施行的《生态环境法典》废止**、仅余 **{len(errata)} 部**日期差异如下：",
+        f"- **基准快照**：`lexifina/china-law@{PINNED_COMMIT}` vs 全国人大现行有效法律目录（`2026-03-12`，{stats['catalog_total_laws']} 部）",
+        f"- **对账与 Git 提交日期回溯成果**：通过回退读取 {git_fb_cnt} 个单版本目录的 Git 提交生效日，将原有 `date_unknown` 全部清零：**{exact_match_cnt} 部现行法律精确匹配**、**{repealed_total} 部已由 2026-08-15 施行的《生态环境法典》第1242条废止**（其中镜像尚未标注废止 {missing_repeal_cnt} 部）、另有 **{newer_rev_cnt} 部晚于 2026-03-12 的新修订版**与 **{date_disc_cnt} 处上游日期偏差**，共 {len(errata)} 条明细如下：",
         "",
         "| 法律名称 | 镜像路径 | 人大目录施行日 | 镜像记录日 | 差异性质 | 说明 |",
         "|---|---|---|---|---|---|",
@@ -1244,8 +1295,9 @@ def write_exports(
     err_lines.extend([
         "",
         "## 拟向 `lexifina/china-law` 提交的反哺建议",
-        "1. 为 130 个单版本法律目录补齐 `README.md` 元数据表（目前只能回退读 Git commit date）。",
-        "2. 核实并更正 5 处上游日期偏差（特别是《户口登记条例》因 Unix 纪元截断被记为 `1970-01-01` 而非 `1958-01-09`、《商标法》误用通过日 `2019-04-23` 而非施行日 `2019-11-01`、《航道法》`README.md` 未随 `2016-09-01` 更正提交刷新）。",
+        f"1. 为 {git_fb_cnt} 个单版本法律目录补齐 `README.md` 元数据表（目前需回退读取 Git commit date）。",
+        f"2. 为 {missing_repeal_cnt} 部已由《生态环境法典》第1242条于 `2026-08-15` 废止的法律（《清洁生产促进法》《放射性污染防治法》）补标废止状态。",
+        f"3. 核实并更正 {date_disc_cnt} 处上游日期偏差（如《户口登记条例》因 Unix 纪元截断被记为 `1970-01-01` 而非 `1958-01-09`、《商标法》误用通过日 `2019-04-23` 而非施行日 `2019-11-01`、《航道法》`README.md` 未随 `2016-09-01` 更正提交刷新、《宪法》记录为 `2018-03-21` 而非 `2018-03-11`、《水法》记录为 `2016-09-01` 而非 `2016-07-02`）。",
         "",
     ])
     (ROOT / "reports" / "china_law_upstream_errata.md").write_text("\n".join(err_lines), encoding="utf-8", newline="\n")

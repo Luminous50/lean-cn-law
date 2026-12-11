@@ -92,7 +92,7 @@ def run_validate_only(jsonl_path: Path, emit_lean_path: Path | None, report_path
     total = counts["accepted"] + counts["rejected"]
     rate = (counts["accepted"] / total * 100.0) if total else 0.0
     print(f"Fail-Closed Norm Compiler: {counts['accepted']}/{total} accepted ({rate:.1f}%), {counts['rejected']} rejected: {counts['by_reason']}")
-    return 0 if counts["accepted"] > 0 and counts["rejected"] == 0 else (0 if counts["accepted"] > 0 else 1)
+    return 0 if counts["accepted"] > 0 and counts["rejected"] == 0 else 1
 
 
 def main() -> int:

@@ -32,7 +32,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from national_batch_audit import (  # noqa: E402
     REPEALED_STATUTES,
     REPEAL_CLAUSE_RE,
-    STALE_INSTITUTIONS,
+    STALE_INSTITUTION_PATTERNS,
     TRANSITIONAL_CLAUSE_RE,
 )
 
@@ -249,7 +249,7 @@ def scan_text_at_date(law: str, text: str, anchor_iso: str) -> dict[str, set[str
         names = sorted(active_repealed.keys(), key=len, reverse=True)
         rep_re = re.compile(
             r"(?:《(?:中华人民共和国)?(?P<bname>" + "|".join(re.escape(n) for n in names) + r")》|"
-            r"(?:依照|依据|根据|适用|违反|按照)(?:中华人民共和国)?(?<![劳动经济技术涉外])"
+            r"(?:依照|依据|根据|适用|违反|按照)(?:中华人民共和国)?"
             r"(?P<uname>" + "|".join(re.escape(n) for n in names) + r")(?![典理规制律学]))"
         )
     else:
@@ -265,10 +265,10 @@ def scan_text_at_date(law: str, text: str, anchor_iso: str) -> dict[str, set[str
                 if nm and nm != law:
                     found_repealed.add(nm)
         if anchor_int >= 20180401:
-            for old_org, _, reform in STALE_INSTITUTIONS:
+            for old_org, pat, _, reform in STALE_INSTITUTION_PATTERNS:
                 if "2023年" in reform and anchor_int < 20230401:
                     continue
-                if old_org in sent:
+                if pat.search(sent):
                     found_stale.add(old_org)
 
     return {"refToInactive": found_repealed, "staleName": found_stale}

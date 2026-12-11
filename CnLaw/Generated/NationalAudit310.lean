@@ -2,7 +2,7 @@
 # CnLaw.Generated.NationalAudit310 — 全国 310 部现行法律全网静态体检内核证明
 
 镜像锚点：`lexifina/china-law@8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f` · 基准日：`2026-12-12`
-覆盖全国人大目录全部 310 部法律（现行扫描 302 部、已废止 8 部，共 23360 条）。
+覆盖全国人大目录全部 310 部法律（现行扫描 300 部、已废止 10 部，共 23257 条）。
 请勿手工修改；重生成运行 `python scripts/national_batch_audit.py --mirror <path>`。
 -/
 
@@ -11,9 +11,9 @@ namespace CnLaw.Generated.NationalAudit310
 def asOfDay : Nat := 20261212
 def pinnedMirrorCommit : String := "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f"
 def catalogLawCount : Nat := 310
-def liveLawCount : Nat := 302
-def repealedLawCount : Nat := 8
-def totalArticlesScanned : Nat := 23360
+def liveLawCount : Nat := 300
+def repealedLawCount : Nat := 10
+def totalArticlesScanned : Nat := 23257
 
 structure RepealedStatuteEntry where
   shortTitle : String
@@ -65,12 +65,14 @@ def repealedRegistry : List RepealedStatuteEntry := [
   ⟨"技术合同法", 19991001⟩,
   ⟨"担保法", 20210101⟩,
   ⟨"收养法", 20210101⟩,
+  ⟨"放射性污染防治法", 20260815⟩,
   ⟨"民法总则", 20210101⟩,
   ⟨"民法通则", 20210101⟩,
   ⟨"水污染防治法", 20260815⟩,
   ⟨"治安管理处罚条例", 20060301⟩,
   ⟨"海洋环境保护法", 20260815⟩,
   ⟨"涉外经济合同法", 19991001⟩,
+  ⟨"清洁生产促进法", 20260815⟩,
   ⟨"物权法", 20210101⟩,
   ⟨"环境保护法", 20260815⟩,
   ⟨"环境影响评价法", 20260815⟩,

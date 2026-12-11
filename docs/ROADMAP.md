@@ -88,12 +88,12 @@
 #### M3.1（v0.3）：批量语料对接与可扩展分片构建底座
 - [x] **历史版本与立法权限基石**：《劳动合同法》2007/2012 两版按日期定位与修法映射已跑通；2023 年修正《立法法》120 条已逐条核验法源与权限边界。[劳动合同法沿革](https://github.com/lean-cn-law/lean-cn-law/pull/54) · [立法法核验](https://github.com/lean-cn-law/lean-cn-law/pull/57) · [逐条核验表](legislation-law.md)
 - [x] **跨法条冲突与跨库标识样例**：已跑通两组 Z3 + Lean 跨条文冲突见证（《劳动合同法》第 42/44/45 条及《民法典》第 1121 条），并公开单条劳动合同法的跨库定位与发现表字段样例。[冲突检验](rule-pairs.md) · [跨库标识样例](external-identifiers.md)
-- [x] **批量语料导入适配器（对接 `lexifina/china-law`）**：已落地 `scripts/national_batch_audit.py`，以固定提交 `lexifina/china-law@8cfb75cfc5` 对账全国人大 310 部现行有效法律目录（通过 Git 历史日期回溯清零全部 130 处 `date_unknown`，精确匹配 294 部、识别 8 部随 2026《生态环境法典》废止并产出 8 处上游勘误清单）。[全网静态体检报告](../reports/national_310_static_audit.md) · [上游勘误清单](../reports/china_law_upstream_errata.md)
+- [x] **批量语料导入适配器（对接 `lexifina/china-law`）**：已落地 `scripts/national_batch_audit.py`，以固定提交 `lexifina/china-law@8cfb75cfc5` 对账全国人大 310 部现行有效法律目录（通过 Git 历史日期回溯清零全部 138 处单版本目录缺失元数据，精确匹配 292 部、识别 10 部随 2026《生态环境法典》第 1242 条废止并产出 10 条上游勘误/对账清单）。[全网静态体检报告](../reports/national_310_static_audit.md) · [上游勘误清单](../reports/china_law_upstream_errata.md)
 - [x] **大规模分片与增量 Lake 构建**：已完成 `lakefile.toml` 部门分包构建、`CnLaw/Generated/CompanyLawPart*.lean` 266 条分片、AST 级 `maxRecDepth` 检查、以及 `scripts/sync_registry.py` 全自动模块注册与状态同步。[部门构建检查](../scripts/check_department_builds.py)
 
 #### M3.2（v0.4）：全网“零大模型”机械体检与首次全景报告
-- [x] **全国 310 部法律跨法引用图谱与过时引用扫描**：已对 302 部现行全国性法律（23,360 条、38,022 款、3,515 处显式引用）完成零大模型确定性扫描，检出 23 处现行法正文仍援引已废止旧法、1 处全半角括号失衡、147 处过时机构名称，并在 250 处变异注入基准上实现 100.0% 召回率；核心证成定理纳入 `CnLaw/Generated/NationalAudit310.lean` 并通过公理审计（国务院行政法规与两高司法解释批量扩展待下一轮接入）。[全网静态体检报告](../reports/national_310_static_audit.md)
-- [x] **法定定义批量抽取器（`defs` 引擎）**：已在 302 部全国性法律中抽取 620 条显式法定定义（含款首与项级），筛出 21 组跨法典同名异义候选并分部门打包输出专家评审包。[专家评审包](../reports/expert_review_packets/)
+- [x] **全国 310 部法律跨法引用图谱与过时引用扫描**：已对 300 部现行全国性法律（23,257 条、37,866 款、3,503 处显式引用）完成零大模型确定性扫描，检出 137 处高信号静态问题（含 23 处现行法正文仍援引已废止旧法、1 处全半角括号失衡、98 处过时机构名称与 15 组跨法定义差异），并在 250 处变异注入基准上实现 100.0% 召回率；24 项核验结论由 `CnLaw/Generated/NationalAudit310.lean` 证成并通过公理审计（国务院行政法规与两高司法解释批量扩展待下一轮接入）。[全网静态体检报告](../reports/national_310_static_audit.md)
+- [x] **法定定义批量抽取器（`defs` 引擎）**：已在 300 部全国性法律中抽取 611 条显式法定定义（含款首与项级），筛出 15 组跨法典同名异义候选并分部门打包输出专家评审包。[专家评审包](../reports/expert_review_packets/)
 - [ ] **历史修订与上下位法自动体检**：已落地多时段效力区间、地域效力与解释授权层（`CnLaw/Kernel/InterpretiveAuthority.lean`）；下一步将推广至全部行政法规与司法解释的位阶越权批量扫描。
 - [x] **Lexifina 发现表全面互通 + 首个全网静态体检报告**：已输出完全对齐 `lexifina/awesome-formal-law/STANDARDS.md` 的 [`results/national_310/faults.csv`](../results/national_310/faults.csv) / `faults.jsonl` / `summary.json` 与首份《中国现行 310 部全国性法律首次全网确定性静态体检报告》。
 
@@ -103,7 +103,7 @@
 - [ ] **310 部全国性法律全量 `Norm` IR 批跑与金标准评测**：下一步将把已验证的 `Norm` IR 并发流水线扩展至全部 1,800 条金标准及 310 部全国性法律。
 
 #### M3.4（v0.6）：全网自动缺陷筛查、Z3 批量求解与立法史考古
-- [x] **自动逻辑筛查器与修法预测力实证回测**：已落地中文逻辑假阳性筛查器 `scripts/screen_logic.py`（自动核验 22 项登记发现原文忠实度与 2027-12-31 政策失效期），并基于 `lexifina/china-law` 立法史完成 2019/2021 双历史锚点修法预测力回测（2019 锚点 1 年期相对风险 3.95×、Fisher $p = 0.0081$；被修法律对机器标红过时词句的精确修复率达 61.1%–80.0%）。[修法预测力回测报告](../reports/legislative_predictive_power.md)
+- [x] **自动逻辑筛查器与修法预测力实证回测**：已落地中文逻辑假阳性筛查器 `scripts/screen_logic.py`（自动核验 22 项登记发现原文忠实度与 2027-12-31 政策失效期），并基于 `lexifina/china-law` 立法史完成 2019/2021 双历史锚点修法预测力回测（2019 锚点 1 年期相对风险 3.95×、Fisher *p* = 0.0081；被修法律对机器标红过时词句的精确修复率达 61.1%–80.0%）。[修法预测力回测报告](../reports/legislative_predictive_power.md)
 - [ ] **全网 Z3 批量反例搜索与逐条立法史考古**：下一步将 Z3 边界搜索引擎接入全量 `Norm` IR 数值条款并自动生成逐条修法前后双版本回归证明。
 
 #### M3.5（v0.7）：漏斗式深度精证、法学社区联审与案例反演校准
