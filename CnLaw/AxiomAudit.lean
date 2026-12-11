@@ -1453,3 +1453,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.CollectiveDistributionRemedies.exception_includes_qualified_recipient
 #print axioms CnLaw.Semantics.CollectiveDistributionRemedies.removed_clause_reaches_all_qualified
 #print axioms CnLaw.Semantics.CollectiveDistributionRemedies.two_person_scope
+
+-- Residence and household registration for motorized wheelchair registration.
+#print axioms CnLaw.Semantics.WheelchairRegistration.office_independent_of_hukou
+#print axioms CnLaw.Semantics.WheelchairRegistration.local_hukou_gate_ignores_residence_document
+#print axioms CnLaw.Semantics.WheelchairRegistration.not_residing_here
+#print axioms CnLaw.Semantics.WheelchairRegistration.other_requirements_stay_required
+#print axioms CnLaw.Semantics.WheelchairRegistration.alternative_preserves_local_hukou_path
+#print axioms CnLaw.Semantics.WheelchairRegistration.nonlocal_hukou_uses_residence_document
+#print axioms CnLaw.Semantics.WheelchairRegistration.identical_residence_comparison
