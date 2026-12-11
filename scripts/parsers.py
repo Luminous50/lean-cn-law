@@ -494,8 +494,6 @@ SELF_SCOPE_MAP = {
     "legislation_law": "本法",
     "labor_contract_law": "本法",
     "labor_contract_law_impl": "本条例",
-    "gradual_retirement_measures": "本办法",
-    "flexible_retirement_measures": "本办法",
     "labor_arbitration_law": "本法",
     "income_tax_law": "本法",
     "income_tax_impl": "本条例",

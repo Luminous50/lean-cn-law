@@ -691,43 +691,6 @@ SPECS.extend([
 ])
 
 
-SPECS.extend([
-    CorpusSpec(
-        id="gradual_retirement_measures", local_file="gradual_retirement_measures.md",
-        lawrefbook_path="", china_law_path="",
-        title_zh="国务院关于渐进式延迟法定退休年龄的办法",
-        title_en="State Council Measures for Gradually Raising the Statutory Retirement Age",
-        # An integral part of the NPC Standing Committee's legislative decision
-        # (NPCSC Gazette 2024 No. 5, p. 738), not a standalone regulation.
-        norm_level="nationalLaw", enacted_date="2024-09-13", amended_date="2024-09-13",
-        effective_date="2025-01-01", expected_start_article=1,
-        document_number="全国人民代表大会常务委员会关于实施渐进式延迟法定退休年龄的决定（第四项批准）",
-        official_source=OfficialSource(
-            url="https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202501/t20250102_3979012.html",
-            body_selector="class:TRS_UEDITOR", start_marker="坚持以习近平新时代中国特色社会主义思想为指导",
-            end_marker="第九条 国家建立居家社区机构相协调",
-            expected_text_sha256="46b1ce86e5e555c962620c0f2b2617042037441b137ee08a32a964c6c7f93b13",
-        ),
-    ),
-    CorpusSpec(
-        id="flexible_retirement_measures", local_file="flexible_retirement_measures.md",
-        lawrefbook_path="", china_law_path="",
-        title_zh="实施弹性退休制度暂行办法",
-        title_en="Interim Measures for Implementing Flexible Retirement",
-        norm_level="normativeDocument", enacted_date="2024-12-31", amended_date="2024-12-31",
-        effective_date="2025-01-01", expected_start_article=1, document_number="人社部发〔2024〕94号",
-        parent_law_id="gradual_retirement_measures",
-        official_source=OfficialSource(
-            url="https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202509/t20250929_4213668.html",
-            body_selector="class:TRS_UEDITOR",
-            start_marker="为贯彻落实《全国人民代表大会常务委员会关于实施渐进式延迟法定退休年龄的决定》，体现",
-            end_marker="第十四条 本办法自2025年1月1日起施行",
-            expected_text_sha256="99d54a733c34bc33f0ca5dc8a6d4e6c16ff33ee49200cf73836674ab4fecb955",
-        ),
-    ),
-])
-
-
 def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
     encoded = urllib.parse.quote(lawrefbook_path, safe="/")
     raw_url = RAW_BASE + encoded

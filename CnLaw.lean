@@ -6,8 +6,6 @@ import CnLaw.Kernel.Index
 import CnLaw.Kernel.DatedReference
 import CnLaw.Generated.LaborContractLaw
 import CnLaw.Generated.LaborContractLawImpl
-import CnLaw.Generated.GradualRetirementMeasures
-import CnLaw.Generated.FlexibleRetirementMeasures
 import CnLaw.Generated.LaborArbitrationLaw
 import CnLaw.Generated.AnnualLeaveRegulation
 import CnLaw.Generated.AnnualLeaveMeasures

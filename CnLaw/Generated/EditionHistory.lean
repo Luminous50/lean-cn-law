@@ -43,8 +43,6 @@ def versions : List Version := [
   ⟨"ecological_tort_interp", "ecological_tort_interp", "83a825a10a3574030d37295d97e0da71e4f6de586ffaeca7da09e5a67a5b223a", 20260815, none⟩,
   ⟨"enterprise_bankruptcy_law", "enterprise_bankruptcy_law", "1f33e8f164cb67787f6cde3f2912a32db50b60db7425ea087b74a4ea1214a485", 20070601, none⟩,
   ⟨"facial_recognition_rules", "facial_recognition_rules", "09a1b4e7faf1ee8541eba152061c26905964fd9ce53aaa0414dc4c559dde650b", 20210801, none⟩,
-  ⟨"flexible_retirement_measures", "flexible_retirement_measures", "7a2f004a0d206c8a3566ffd97d994a9a70f2717989eca849747687c06d2fcd9e", 20250101, none⟩,
-  ⟨"gradual_retirement_measures", "gradual_retirement_measures", "4b1fc38ebbe0aef685f8fa6282006dd274cfba11c2c22c20b3088697cedf1400", 20250101, none⟩,
   ⟨"income_tax_impl", "income_tax_impl", "a446e421817436caf81febc10edf2b320f9a74a7c30779f57624f47803003b43", 20190101, none⟩,
   ⟨"income_tax_law", "income_tax_law", "09f7537808cedd341e04822c4f26442ae5b85d37462619beff5fe3e61359beb3", 20190101, none⟩,
   ⟨"insurance_law_2015_article_56", "insurance_law_2015_article_56", "91e1fc865010654e6286ae163f4b227cc7c94efc6fbf0719b174519ad5015aff", 20150424, none⟩,

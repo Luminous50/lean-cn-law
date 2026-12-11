@@ -212,10 +212,6 @@ import CnLaw
 #print axioms CnLaw.Generated.succession_hierarchy_ok
 
 -- Flexible delayed retirement: official corpus and separate termination and pension events.
-#print axioms CnLaw.Generated.gradual_retirement_measures_numbering_ok
-#print axioms CnLaw.Generated.gradual_retirement_measures_increasing_ok
-#print axioms CnLaw.Generated.flexible_retirement_measures_numbering_ok
-#print axioms CnLaw.Generated.flexible_retirement_measures_increasing_ok
 #print axioms CnLaw.Semantics.DelayedRetirementTermination.resolve_none_iff
 #print axioms CnLaw.Semantics.DelayedRetirementTermination.delay_length_boundary
 #print axioms CnLaw.Semantics.DelayedRetirementTermination.outside_date_window_rejected
