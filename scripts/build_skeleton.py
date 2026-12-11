@@ -1052,6 +1052,30 @@ def check_article_numbering(
     return issues
 
 
+def historical_ref_details(historical_refs, repeal_rows, statutes, authority_digests):
+    from dated_references import repeal_authority_evidence
+
+    paragraph_repeals = {
+        (row["law_id"], row["article"], row["paragraph"]): row
+        for row in repeal_rows
+        if tuple(row.get("path", (row["paragraph"],))) == (row["paragraph"],)
+    }
+    historical_details = []
+    for r in historical_refs:
+        detail = {
+            "source": f"{r.source_law_id}#art{r.source_article}p{r.source_para}",
+            "target": f"{r.target_law_id}#art{r.target_article}"
+                      + (f"p{r.target_para}" if r.target_para is not None else ""),
+            "words": r.words,
+        }
+        repeal = paragraph_repeals.get((r.target_law_id, r.target_article, r.target_para))
+        evidence = repeal_authority_evidence(r, repeal, statutes, authority_digests)
+        if evidence is not None:
+            detail["repeal_authority"] = evidence
+        historical_details.append(detail)
+    return historical_details
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build or check Lean 4 statutory skeleton and results.")
     parser.add_argument("--check", action="store_true", help="Verify generated files match corpus without modifying disk.")
@@ -1059,6 +1083,15 @@ def main() -> int:
 
     manifest = json.loads((ROOT / "corpus" / "manifest.json").read_text(encoding="utf-8"))
     corpora: List[Dict[str, Any]] = manifest["corpora"]
+    archived = manifest.get("historical_editions", [])
+    editions = corpora + archived
+    registered_authorities = {
+        row["authority_id"]
+        for edition in editions
+        for row in edition.get("repealed_paragraphs", [])
+        if row.get("authority_evidence")
+    }
+    authority_digests = {}
 
     statutes: Dict[str, Dict[ArticleNumber, Article]] = {}
     parsed_articles: Dict[str, List[Article]] = {}
@@ -1088,7 +1121,10 @@ def main() -> int:
                 c["id"], path, c["local_file"], multiline=corpus_format == "unnumbered_sections",
             )
         else:
-            arts = parse_single_markdown(c["id"], path, c["local_file"])
+            source_bytes = path.read_bytes() if c["id"] in registered_authorities else None
+            if source_bytes is not None:
+                authority_digests[c["id"]] = hashlib.sha256(source_bytes).hexdigest()
+            arts = parse_single_markdown(c["id"], path, c["local_file"], source_bytes=source_bytes)
         if c["id"] in civil_counts and len(arts) != civil_counts[c["id"]]:
             raise ValueError(f"{c['id']}: expected {civil_counts[c['id']]} official numbered articles, got {len(arts)}")
         if c["id"] == "criminal_law_general":
@@ -1127,8 +1163,6 @@ def main() -> int:
         )
 
     # Snapshot liveness is not the same thing as locating a historical reference.
-    archived = manifest.get("historical_editions", [])
-    editions = corpora + archived
     for c in archived:
         path, _ = inspect_corpus_paths(ROOT, c)
         arts = parse_single_markdown(c["id"], path, c["local_file"])
@@ -1265,15 +1299,9 @@ def main() -> int:
             "numbering_issues": len(numbering_issues_all),
         },
         "repealed_paragraphs": repeal_rows,
-        "historical_ref_details": [
-            {
-                "source": f"{r.source_law_id}#art{r.source_article}p{r.source_para}",
-                "target": f"{r.target_law_id}#art{r.target_article}"
-                          + (f"p{r.target_para}" if r.target_para is not None else ""),
-                "words": r.words,
-            }
-            for r in historical_refs
-        ],
+        "historical_ref_details": historical_ref_details(
+            historical_refs, repeal_rows, statutes, authority_digests,
+        ),
         "external_ref_details": [
             {
                 "source": f"{r.source_law_id}#art{r.source_article}p{r.source_para}",
