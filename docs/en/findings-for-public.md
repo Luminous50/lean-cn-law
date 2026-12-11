@@ -675,6 +675,12 @@ The SPC interpretation separately addresses a claim arising after a director, su
 
 Zhang Meng's first claim in Shanghai lacked the family-planning certificate required at the time. The social insurance office returned her application and the court upheld that result. She filed a new application after Shanghai stopped accepting new family-planning review requests and received the benefit. The Pudong service portal still displays earlier wording. The model compares the historical documentation requirement, the review-service closure dates, and the current notice's substantive and documentary checks. Actual processing today requires evidence from individual applications. [Issue #252](https://github.com/lean-cn-law/lean-cn-law/issues/252) · [Sources and replay](legal-mapping.md#historical-and-current-evidence-for-shanghai-maternity-benefits)
 
+## How can the same 35 approvals give different renewal outcomes?
+
+Suppose 100 owners each have one equal-area unit. Of them, 35 approve renewal, 25 oppose it, and 40 receive a ballot but do not respond by the deadline. Under Dongguan Art. 17, 60 participate, below the two-thirds quorum. In a Shanghai compound that lawfully adopted the expressed-majority option beforehand, this example gives 100 participants and 75 approvals. Both thresholds are met. Under an adopted abstention option, 100 participate and only 35 approve, below the required majority. [Dongguan ordinance](https://dgrd.dg.gov.cn/dgrd/ggtz/202404/c8388556f9874bf6a574b507d6149ab6.shtml) · [Shanghai model rules, Art. 13](https://fgj.sh.gov.cn/wyglgw/20260625/f2fddba1721d4bb89b37deeef47248a7.html)
+
+An actual compound also needs evidence of area, ownership, the applicable rules and delivery. The majority-following calculation returns an unresolved result if headcount and area diverge. This also happens if both favor approval but an owner casts three opposing unit ballots and a majority of original paper ballots favors rejection. This example checks the voting quantities. [Issue and 100-owner example](https://github.com/lean-cn-law/lean-cn-law/issues/174)
+
 ## Post-employment non-compete compensation
 
 The Shanghai case yields an eleven-month shortfall of 120,010 yuan. The model separates the national fallback, the Shenzhen floor and eligibility to seek release after nonpayment. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#post-employment-non-compete-compensation)

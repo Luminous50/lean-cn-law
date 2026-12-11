@@ -724,6 +724,24 @@ import CnLaw
 #print axioms CnLaw.Semantics.PrivateLending.overdueInterest_no_claim
 #print axioms CnLaw.Semantics.PrivateLending.overdueInterest_before_default
 #print axioms CnLaw.Semantics.PrivateLending.overdueInterest_first_day
+
+-- Owner roll and delivered paper ballots: local silence rules.
+#print axioms CnLaw.Semantics.OwnersBallots.area_source_priority
+#print axioms CnLaw.Semantics.OwnersBallots.missing_area_iff
+#print axioms CnLaw.Semantics.OwnersBallots.same_voter_preserves_area
+#print axioms CnLaw.Semantics.OwnersBallots.missing_evidence_blocks_count
+#print axioms CnLaw.Semantics.OwnersBallots.before_deadline
+#print axioms CnLaw.Semantics.OwnersBallots.abstention_and_silence
+#print axioms CnLaw.Semantics.OwnersBallots.missing_silence_rule
+#print axioms CnLaw.Semantics.OwnersBallots.title_grouping_example
+#print axioms CnLaw.Semantics.OwnersBallots.incomplete_register_examples
+#print axioms CnLaw.Semantics.OwnersBallots.renewal_register_counts
+#print axioms CnLaw.Semantics.OwnersBallots.three_renewal_tallies
+#print axioms CnLaw.Semantics.OwnersBallots.unequal_areas_and_unresolved_majorities
+#print axioms CnLaw.Semantics.OwnersBallots.paper_majority_conflict
+#print axioms CnLaw.Semantics.OwnersBallots.renewal_decisions
+
+-- Private Lending Judicial Interpretation (2020 2nd Amendment) Arts. 25-27, 29
 #print axioms CnLaw.Semantics.PrivateLending.art25_protected_le_bounds
 #print axioms CnLaw.Semantics.PrivateLending.art25_protected_eq_agreed_iff
 #print axioms CnLaw.Semantics.PrivateLending.art26_actual_principal_some_iff
