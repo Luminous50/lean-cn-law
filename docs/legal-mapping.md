@@ -536,6 +536,19 @@
 
 实现：`CnLaw.Semantics.VatGeneralMainline`。依据[国家税务总局公告 2026 年第 24 号及附件 1、2](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)，限已核定的一般项目、一般计税、0B10 整栏为零的切片；附列资料（一）仅校验完整的 6%、9%、13% 普通内销无差额扣除、整分行。
 
+## 病残津贴距法定退休年龄恰满五年的重新核算
+
+核验版本为人社部发〔2024〕72号，自 2025 年 1 月 1 日起施行。法定退休年龄、符合条件的申请时点所对应的最低缴费年限、含视同缴费的累计缴费年限，以及第 2、10 条所需的参保与有效鉴定事实，均须先核定。模型使用已核定的整月边界，不对不足整月的时间自行舍入。第 14 条下按旧政策已领取病退、退职待遇的人不在模型内。[第 1–14 条语料](../corpus/disability_allowance_measures.md) · [中国政府网原文](https://app.www.gov.cn/govdata/gov/202410/19/520811/article.html) · [认领 #313](https://github.com/lean-cn-law/lean-cn-law/issues/313)
+
+| 条款 | 核验规则 | Lean 定理 |
+|---|---|---|
+| 第 3 条第 1 款 | 申请时已满最低缴费年限、距法定退休年龄不超过 60 月且尚未到龄，按待遇领取地退休人员基本养老金办法。 | `initialRoute_article3_iff` |
+| 第 4 条第 1 款 | 申请时已满最低缴费年限且剩余超过 60 月，按待遇领取地退休人员基础养老金办法。 | `initialRoute_article4_iff` |
+| 第 4 条第 2 款及经办通知第（十四）项 | 同一笔第 4 条待遇持续领取至剩余 60 月时，按第 3 条重新核算，不再审核最低缴费年限。次月才按新标准发放。 | `continued_recalculate_iff`、`continued_article4_after_boundary` |
+| 第 5 条 | 申请时未满最低缴费年限的，月标准仍按基础养老金办法，不因剩余 60 月而进入第 4 条重新核算。 | `initialRoute_article5_iff`、`continued_article5_no_switch` |
+
+算例的最低缴费和实际累计缴费均为 180 月。参保人剩余 62 月时申请，同一笔待遇在剩余 61 月时按基础养老金办法，在剩余 60 月当月按基本养老金办法重新核算，并在剩余 59 月时按新标准发放。若首次申请就在剩余 60 月，直接适用第 3 条，并非对原待遇重新核算。模型只选计发办法，不计算待遇金额、调整比例、领取期限或停发时间。是否仍在领取由外部核定，不由剩余月数推出。这是规则核验，不登记为缺陷。[人社厅函〔2024〕177号第（四）、（十二）、（十四）项](https://rst.fujian.gov.cn/zw/zfxxgk/zfxxgkml/zyywgz/ldgx/202412/t20241231_6600888.htm) · [Lean 模型及算例](../CnLaw/Semantics/DisabilityAllowance.lean)
+
 ## 增值税法第12、13条的税率边界
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第10、12、13条与[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第10条；只处理两个已核定且不同的普通正税率。分别核算指不同适用税率的销售额，不是分开发票；主要业务由外部事实认定。 [模型边界 / Scope](vat-rate-edges.md)

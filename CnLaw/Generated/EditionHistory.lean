@@ -40,6 +40,7 @@ def versions : List Version := [
   ⟨"consumer_protection_impl", "consumer_protection_impl", "8d99e00519e06e7c542f6208e321d5be4f8681457dbd1f2a57bb0cff3dc54e58", 20240701, none⟩,
   ⟨"consumer_protection_law", "consumer_protection_law", "88373eb7ee5cd3e3f156b20b2e192f3dd3601a035a3e4591ec56500498e151b9", 20140315, none⟩,
   ⟨"criminal_law_general", "criminal_law_general", "0128ce021a6855201cf43d80729eecd80dd25be0210b4a8afc84df6e5f310527", 20240301, none⟩,
+  ⟨"disability_allowance_measures", "disability_allowance_measures", "76b8d461d5352502cd2e3977aa91fac3c0b0468246d1d8687363adcf06dca0c4", 20250101, none⟩,
   ⟨"ecological_punitive_interp", "ecological_punitive_interp", "c08b96845875f2b417069feec124525dae9005f472412931c05aceee18bce633", 20260815, none⟩,
   ⟨"ecological_tort_interp", "ecological_tort_interp", "83a825a10a3574030d37295d97e0da71e4f6de586ffaeca7da09e5a67a5b223a", 20260815, none⟩,
   ⟨"enterprise_annuity_measures", "enterprise_annuity_measures", "5aef772159c52fc9be30725616c6ddd8f9e4ca46db5a91dd8feb5be499cec99f", 20180201, none⟩,

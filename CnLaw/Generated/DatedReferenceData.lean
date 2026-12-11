@@ -46,6 +46,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "consumer_protection_impl", 20240701, none⟩,
   ⟨.corpus "consumer_protection_law", 20140315, none⟩,
   ⟨.corpus "criminal_law_general", 20240301, none⟩,
+  ⟨.corpus "disability_allowance_measures", 20250101, none⟩,
   ⟨.corpus "ecological_punitive_interp", 20260815, none⟩,
   ⟨.corpus "ecological_tort_interp", 20260815, none⟩,
   ⟨.corpus "enterprise_annuity_measures", 20180201, none⟩,
