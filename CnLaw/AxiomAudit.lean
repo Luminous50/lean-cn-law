@@ -1426,6 +1426,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.LandAppreciationTail.split_quarter_example
 #print axioms CnLaw.Semantics.LandAppreciationTail.equal_sales_control
 
+#print axioms CnLaw.Semantics.VatCreditCarryforward.nonnegative_rows
+#print axioms CnLaw.Semantics.VatCreditCarryforward.negative_available
+#print axioms CnLaw.Semantics.VatCreditCarryforward.secondOpening_nonnegative
+#print axioms CnLaw.Semantics.VatCreditCarryforward.two_period_formula_balance
+#print axioms CnLaw.Semantics.VatCreditCarryforward.acceptance_signed_and_ordinary
+
 -- Scope of collective distribution remedies.
 #print axioms CnLaw.Semantics.CollectiveDistributionRemedies.unknown_qualification_stays_open
 #print axioms CnLaw.Semantics.CollectiveDistributionRemedies.other_exclusion_survives
