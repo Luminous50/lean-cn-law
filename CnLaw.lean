@@ -111,6 +111,7 @@ import CnLaw.Semantics.ContractDeposit
 import CnLaw.Semantics.ContractPayment
 import CnLaw.Semantics.ContractTermination
 import CnLaw.Semantics.CorpusPosition
+import CnLaw.Semantics.CreditorRevocation
 import CnLaw.Semantics.CreditorSubrogation
 import CnLaw.Semantics.CriminalApplicability
 import CnLaw.Semantics.CriminalCommutationParole

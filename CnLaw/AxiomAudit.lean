@@ -2002,3 +2002,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.DivorceLitigation.art1082_wife_filing_or_court_necessity_lifts_bar
 #print axioms CnLaw.Semantics.DivorceLitigation.art1082_pregnancy_always_bars_husband_without_exception
 #print axioms CnLaw.Semantics.DivorceLitigation.art1082_all_none_not_pregnant_not_barred
+
+-- 《民法典》合同编债权人撤销权成立、一年/五年期间与行使范围（第 538–542 条及合同编通则解释第 42、45 条）
+#print axioms CnLaw.Semantics.CreditorRevocation.art541_one_year_and_five_year_cliff_concrete
+#print axioms CnLaw.Semantics.CreditorRevocation.interp42_price_threshold_cross_mul_concrete
+#print axioms CnLaw.Semantics.CreditorRevocation.art538_gratuitous_no_counterparty_knowledge_needed
+#print axioms CnLaw.Semantics.CreditorRevocation.art539_onerous_requires_counterparty_knowledge
+#print axioms CnLaw.Semantics.CreditorRevocation.interp42_related_party_not_bound_by_70_130_threshold
+#print axioms CnLaw.Semantics.CreditorRevocation.art540_divisible_revocable_le_claim
+#print axioms CnLaw.Semantics.CreditorRevocation.interp45_indivisible_revokes_full_act
+#print axioms CnLaw.Semantics.CreditorRevocation.art541_five_year_absolute_cap_extinguishes
+#print axioms CnLaw.Semantics.CreditorRevocation.art541_unexercised_none_is_unexercised
+#print axioms CnLaw.Semantics.CreditorRevocation.art542_revoked_act_void_ab_initio
