@@ -652,6 +652,7 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConstructionTerminationPrice.art10_substantive_facts_needed
 #print axioms CnLaw.Semantics.ConstructionTerminationPrice.art10_settlement_facts_needed
 #print axioms CnLaw.Semantics.ConstructionTerminationPrice.art10_pricing_path
+#print axioms CnLaw.Semantics.ConstructionTerminationPrice.art10_invalid_ratio_iff
 #print axioms CnLaw.Semantics.ConstructionTerminationPrice.art10_agreement_controls
 #print axioms CnLaw.Semantics.ConstructionTerminationPrice.art10_court_choice_required
 #print axioms CnLaw.Semantics.ConstructionTerminationPrice.art10_pricing_evidence

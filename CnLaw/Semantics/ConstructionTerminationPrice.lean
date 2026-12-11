@@ -189,6 +189,15 @@ theorem art10_pricing_path (day : Nat) (h : constructionIIArt23 day = true)
   simp [art10, h, assessPricing]
   cases priceByRatio fixedTotal refs.completedFen refs.wholeFen <;> simp
 
+theorem art10_invalid_ratio_iff (day : Nat) (h : constructionIIArt23 day = true)
+    (fixedTotal : Nat) (refs : ReferencePrices) :
+    art10 ⟨some day, some true, some true, some true, .noTermsAndNegotiationFailed, some true⟩
+        ⟨some fixedTotal, some true, some refs⟩ = .invalidRatio ↔
+      refs.wholeFen = 0 ∨ refs.wholeFen < refs.completedFen := by
+  rw [← priceByRatio_invalid_iff fixedTotal refs.completedFen refs.wholeFen]
+  simp [art10, h, assessPricing]
+  cases priceByRatio fixedTotal refs.completedFen refs.wholeFen <;> simp
+
 theorem art10_agreement_controls (day : Nat) (h : constructionIIArt23 day = true)
     (courtChoice : Option Bool) (p : PricingFacts) :
     art10 ⟨some day, some true, some true, some true, .priorTerms, courtChoice⟩ p = .priorTerms ∧
