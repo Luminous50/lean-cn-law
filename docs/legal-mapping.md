@@ -545,3 +545,9 @@
 | 陕西先核配偶，其余均分 | 配偶 5,200 元，每名子女 2,600 元 |
 
 三种算法均以精确分数计算，证明一名配偶与至少两名子女的适用场景下总额守恒。只有两名子女时，三地算例均回到 5,200、3,900、3,900 元。用 `ConclusionAt` 比较时，地区未知则保留待查。该结果用于复核经办口径的差异。地方规则的授权范围及分数尾差的实际处理仍是法学复核事项。[广东第 152 条及第 210 条](https://www.shantou.gov.cn/stsshbxjj/zwgk/sbzc/gfxwj/content/post_2455534.html) · [山西第五部分第（三）项](https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/202301/t20230131_7894880.shtml) · [陕西第 80 条](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=34) · [印发日期](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=18) · [施行条款（第 165 条）](https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=46) · [Lean 证明](../CnLaw/Semantics/SurvivorPension.lean)
+
+## 道路交通安全法及实施条例的语料骨架
+
+[《中华人民共和国道路交通安全法》](../corpus/road_traffic_safety_law.md)收录 2021 年 4 月 29 日第三次修正版本的第 1–124 条。[《中华人民共和国道路交通安全法实施条例》](../corpus/road_traffic_safety_law_impl.md)收录 2017 年 10 月 7 日修订版本的第 1–115 条。语料清单锁定正式来源、版本及文件摘要，Lean 骨架核验条号连续性和可定位的条、款引用。两份文本保留原条文所列的 2004 年初次施行日期。[国家法律法规数据库（法律）](https://flk.npc.gov.cn/detail?id=ff8081817ab231eb017abd617ef70519) · [国家法律法规数据库（条例）](https://flk.npc.gov.cn/detail?id=ff8080816f3cbb3c016f40f566c10e23) · [法律官方转载](https://www.sdcourt.gov.cn/jningweisfy/385991/385992/7417885/index.html) · [国家行政法规库](https://xzfg.moj.gov.cn/front/law/detail?LawID=75)
+
+实施条例第 52、69 条分别引用第 51、68 条的特定项。生成的引用边定位目标条，原文与项路径保留具体范围。道路交通事故损害赔偿司法解释第一部第 11 条两款可定位至道路交通安全法第 76 条，两部交通事故司法解释继续作为后续事故责任建模的补充法源。本次增量的验证范围为文本、编号、条款项结构与可解析引用。

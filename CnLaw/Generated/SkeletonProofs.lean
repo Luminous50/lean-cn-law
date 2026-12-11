@@ -52,6 +52,8 @@ import CnLaw.Generated.CivilCodePersonality
 import CnLaw.Generated.CivilCodeFamily
 import CnLaw.Generated.CivilCodeTort
 import CnLaw.Generated.CivilCodeSupplementary
+import CnLaw.Generated.RoadTrafficSafetyLaw
+import CnLaw.Generated.RoadTrafficSafetyLawImpl
 
 /-!
 # CnLaw.Generated.SkeletonProofs — 全量语料内核级结构与引用证明
@@ -950,8 +952,10 @@ def resolvedRefs_chunk_13 : List Ref := [
   { site := { sec := CnLaw.Generated.TrafficAccidentInterp1.sec_10, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeTort.sec_1170, path := "", idx := none }, words := "民法典第一千一百七十条、第一千一百七十一条、第一千一百七十二条" },
   { site := { sec := CnLaw.Generated.TrafficAccidentInterp1.sec_10, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeTort.sec_1171, path := "", idx := none }, words := "民法典第一千一百七十条、第一千一百七十一条、第一千一百七十二条" },
   { site := { sec := CnLaw.Generated.TrafficAccidentInterp1.sec_10, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeTort.sec_1172, path := "", idx := none }, words := "民法典第一千一百七十条、第一千一百七十一条、第一千一百七十二条" },
+  { site := { sec := CnLaw.Generated.TrafficAccidentInterp1.sec_11, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_76, path := "", idx := none }, words := "道路交通安全法第七十六条" },
   { site := { sec := CnLaw.Generated.TrafficAccidentInterp1.sec_11, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeTort.sec_1179, path := "", idx := none }, words := "民法典第一千一百七十九条和第一千一百八十三条" },
   { site := { sec := CnLaw.Generated.TrafficAccidentInterp1.sec_11, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeTort.sec_1183, path := "", idx := none }, words := "民法典第一千一百七十九条和第一千一百八十三条" },
+  { site := { sec := CnLaw.Generated.TrafficAccidentInterp1.sec_11, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_76, path := "", idx := none }, words := "道路交通安全法第七十六条" },
   { site := { sec := CnLaw.Generated.TrafficAccidentInterp1.sec_13, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeTort.sec_1213, path := "", idx := none }, words := "民法典第一千二百一十三条" },
   { site := { sec := CnLaw.Generated.TrafficAccidentInterp1.sec_20, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.TrafficAccidentInterp1.sec_20, path := "2", idx := some 1 }, words := "前款" },
   { site := { sec := CnLaw.Generated.CriminalLawGeneral.sec_17, path := "4", idx := some 3 }, target := { sec := CnLaw.Generated.CriminalLawGeneral.sec_17, path := "1", idx := some 0 }, words := "前三款" },
@@ -996,11 +1000,11 @@ def resolvedRefs_chunk_13 : List Ref := [
   { site := { sec := CnLaw.Generated.BankruptcyInterp2.sec_14, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_32, path := "", idx := none }, words := "企业破产法第三十二条" },
   { site := { sec := CnLaw.Generated.BankruptcyInterp2.sec_15, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_32, path := "", idx := none }, words := "企业破产法第三十二条" },
   { site := { sec := CnLaw.Generated.BankruptcyInterp2.sec_16, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_32, path := "", idx := none }, words := "企业破产法第三十二条" },
-  { site := { sec := CnLaw.Generated.BankruptcyInterp2.sec_17, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_33, path := "", idx := none }, words := "企业破产法第三十三条" },
-  { site := { sec := CnLaw.Generated.BankruptcyInterp2.sec_18, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_128, path := "", idx := none }, words := "企业破产法第一百二十八条" },
 ]
 
 def resolvedRefs_chunk_14 : List Ref := [
+  { site := { sec := CnLaw.Generated.BankruptcyInterp2.sec_17, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_33, path := "", idx := none }, words := "企业破产法第三十三条" },
+  { site := { sec := CnLaw.Generated.BankruptcyInterp2.sec_18, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_128, path := "", idx := none }, words := "企业破产法第一百二十八条" },
   { site := { sec := CnLaw.Generated.BankruptcyInterp2.sec_21, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_44, path := "", idx := none }, words := "企业破产法第四十四条" },
   { site := { sec := CnLaw.Generated.BankruptcyInterp2.sec_21, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_12, path := "", idx := none }, words := "企业破产法第十二条或者第一百零八条" },
   { site := { sec := CnLaw.Generated.BankruptcyInterp2.sec_21, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.EnterpriseBankruptcyLaw.sec_108, path := "", idx := none }, words := "企业破产法第十二条或者第一百零八条" },
@@ -1063,11 +1067,11 @@ def resolvedRefs_chunk_14 : List Ref := [
   { site := { sec := CnLaw.Generated.CivilCodeFamily.sec_1077, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.CivilCodeFamily.sec_1077, path := "1", idx := some 0 }, words := "前款" },
   { site := { sec := CnLaw.Generated.CivilCodeFamily.sec_1085, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.CivilCodeFamily.sec_1085, path := "1", idx := some 0 }, words := "前款" },
   { site := { sec := CnLaw.Generated.CivilCodeFamily.sec_1099, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeFamily.sec_1093, path := "", idx := none }, words := "本法第一千零九十三条第三项、第一千零九十四条第三项和第一千一百零二条" },
-  { site := { sec := CnLaw.Generated.CivilCodeFamily.sec_1099, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeFamily.sec_1094, path := "", idx := none }, words := "本法第一千零九十三条第三项、第一千零九十四条第三项和第一千一百零二条" },
-  { site := { sec := CnLaw.Generated.CivilCodeFamily.sec_1099, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeFamily.sec_1102, path := "", idx := none }, words := "本法第一千零九十三条第三项、第一千零九十四条第三项和第一千一百零二条" },
 ]
 
 def resolvedRefs_chunk_15 : List Ref := [
+  { site := { sec := CnLaw.Generated.CivilCodeFamily.sec_1099, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeFamily.sec_1094, path := "", idx := none }, words := "本法第一千零九十三条第三项、第一千零九十四条第三项和第一千一百零二条" },
+  { site := { sec := CnLaw.Generated.CivilCodeFamily.sec_1099, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.CivilCodeFamily.sec_1102, path := "", idx := none }, words := "本法第一千零九十三条第三项、第一千零九十四条第三项和第一千一百零二条" },
   { site := { sec := CnLaw.Generated.CivilCodeFamily.sec_1099, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.CivilCodeFamily.sec_1098, path := "", idx := none }, words := "本法第一千零九十八条第一项" },
   { site := { sec := CnLaw.Generated.CivilCodeFamily.sec_1100, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.CivilCodeFamily.sec_1098, path := "", idx := none }, words := "本法第一千零九十八条第一项" },
   { site := { sec := CnLaw.Generated.CivilCodeFamily.sec_1100, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.CivilCodeFamily.sec_1100, path := "1", idx := some 0 }, words := "前款" },
@@ -1087,6 +1091,46 @@ def resolvedRefs_chunk_15 : List Ref := [
   { site := { sec := CnLaw.Generated.CivilCodeTort.sec_1225, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.CivilCodeTort.sec_1225, path := "1", idx := some 0 }, words := "前款" },
   { site := { sec := CnLaw.Generated.CivilCodeTort.sec_1254, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.CivilCodeTort.sec_1254, path := "1", idx := some 0 }, words := "前款" },
   { site := { sec := CnLaw.Generated.CivilCodeTort.sec_1254, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.CivilCodeTort.sec_1254, path := "1", idx := some 0 }, words := "本条第一款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_9, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_9, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_30, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_30, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_53, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_53, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_56, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_33, path := "", idx := none }, words := "本法第三十三条" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_68, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_52, path := "", idx := none }, words := "本法第五十二条" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_92, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_92, path := "1", idx := some 0 }, words := "前两款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_92, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_92, path := "2", idx := some 1 }, words := "前两款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_92, path := "4", idx := some 3 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_92, path := "1", idx := some 0 }, words := "本条第一款、第二款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_92, path := "4", idx := some 3 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_92, path := "2", idx := some 1 }, words := "本条第一款、第二款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_95, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_90, path := "", idx := none }, words := "本法第九十条" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_95, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_90, path := "", idx := none }, words := "本法第九十条" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_98, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_98, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_99, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_99, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_100, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_100, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_100, path := "3", idx := some 2 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_100, path := "1", idx := some 0 }, words := "本条第一款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_103, path := "4", idx := some 3 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_103, path := "3", idx := some 2 }, words := "本条第三款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_103, path := "5", idx := some 4 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_103, path := "2", idx := some 1 }, words := "本条第二款、第三款、第四款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_103, path := "5", idx := some 4 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_103, path := "3", idx := some 2 }, words := "本条第二款、第三款、第四款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_103, path := "5", idx := some 4 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_103, path := "4", idx := some 3 }, words := "本条第二款、第三款、第四款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_104, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_104, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_115, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_115, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_116, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_115, path := "", idx := none }, words := "本法第一百一十五条" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_116, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_115, path := "", idx := none }, words := "本法第一百一十五条" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_118, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_115, path := "", idx := none }, words := "本法第一百一十五条" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_121, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_8, path := "", idx := none }, words := "本法第八条、第九条、第十三条、第十九条、第二十三条" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_121, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_9, path := "", idx := none }, words := "本法第八条、第九条、第十三条、第十九条、第二十三条" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_121, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_13, path := "", idx := none }, words := "本法第八条、第九条、第十三条、第十九条、第二十三条" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_121, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_19, path := "", idx := none }, words := "本法第八条、第九条、第十三条、第十九条、第二十三条" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_121, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_23, path := "", idx := none }, words := "本法第八条、第九条、第十三条、第十九条、第二十三条" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_121, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_121, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLawImpl.sec_6, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLawImpl.sec_6, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLawImpl.sec_24, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLawImpl.sec_23, path := "", idx := none }, words := "按照第二十三条" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLawImpl.sec_52, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLawImpl.sec_51, path := "", idx := none }, words := "遵守第五十一条第(二)项、第(三)项" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLawImpl.sec_69, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLawImpl.sec_68, path := "", idx := none }, words := "遵守第六十八条第(一)项、第(二)项和第(三)项" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLawImpl.sec_81, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLawImpl.sec_81, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLawImpl.sec_89, path := "2", idx := some 1 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLawImpl.sec_89, path := "1", idx := some 0 }, words := "前款" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLawImpl.sec_107, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_92, path := "", idx := none }, words := "道路交通安全法第九十二条、第九十五条、第九十六条、第九十八条" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLawImpl.sec_107, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_95, path := "", idx := none }, words := "道路交通安全法第九十二条、第九十五条、第九十六条、第九十八条" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLawImpl.sec_107, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_96, path := "", idx := none }, words := "道路交通安全法第九十二条、第九十五条、第九十六条、第九十八条" },
+  { site := { sec := CnLaw.Generated.RoadTrafficSafetyLawImpl.sec_107, path := "1", idx := some 0 }, target := { sec := CnLaw.Generated.RoadTrafficSafetyLaw.sec_98, path := "", idx := none }, words := "道路交通安全法第九十二条、第九十五条、第九十六条、第九十八条" },
 ]
 
 def resolvedRefs : List Ref := resolvedRefs_chunk_0 ++ (resolvedRefs_chunk_1 ++ (resolvedRefs_chunk_2 ++ (resolvedRefs_chunk_3 ++ (resolvedRefs_chunk_4 ++ (resolvedRefs_chunk_5 ++ (resolvedRefs_chunk_6 ++ (resolvedRefs_chunk_7 ++ (resolvedRefs_chunk_8 ++ (resolvedRefs_chunk_9 ++ (resolvedRefs_chunk_10 ++ (resolvedRefs_chunk_11 ++ (resolvedRefs_chunk_12 ++ (resolvedRefs_chunk_13 ++ (resolvedRefs_chunk_14 ++ resolvedRefs_chunk_15))))))))))))))
@@ -1096,7 +1140,7 @@ def historicalRefs : List Ref := [
 ]
 
 def allStatutes : List Statute := [
-  CnLaw.Generated.LaborContractLaw.statute, CnLaw.Generated.LaborContractLawImpl.statute, CnLaw.Generated.IncomeTaxLaw.statute, CnLaw.Generated.IncomeTaxImpl.statute, CnLaw.Generated.CivilCodeProperty.statute, CnLaw.Generated.CivilCodeContracts.statute, CnLaw.Generated.CivilCodeSuccession.statute, CnLaw.Generated.CivilCodeSuccessionInterp1.statute, CnLaw.Generated.EnterpriseBankruptcyLaw.statute, CnLaw.Generated.CompanyLaw.statute, CnLaw.Generated.LaborDisputeInterp1.statute, CnLaw.Generated.LaborDisputeInterp2.statute, CnLaw.Generated.PublicInstitutionServiceReply.statute, CnLaw.Generated.TradeUnionLawInterp.statute, CnLaw.Generated.WorkInjuryAdminInterp.statute, CnLaw.Generated.PublicInstitutionPersonnelInterp.statute, CnLaw.Generated.LegislationLaw.statute, CnLaw.Generated.CivilCodeTimeEffect.statute, CnLaw.Generated.CivilCodeGeneralInterp.statute, CnLaw.Generated.CivilCodePropertyInterp1.statute, CnLaw.Generated.CivilCodeSecurityInterp.statute, CnLaw.Generated.CivilCodeContractGeneralInterp.statute, CnLaw.Generated.CivilCodeFamilyInterp2.statute, CnLaw.Generated.CivilCodeFamilyInterp1.statute, CnLaw.Generated.CivilCodeTortInterp1.statute, CnLaw.Generated.CivilCriminalOverlap.statute, CnLaw.Generated.EcologicalTortInterp.statute, CnLaw.Generated.EcologicalPunitiveInterp.statute, CnLaw.Generated.ConstructionContractInterp2.statute, CnLaw.Generated.TrafficAccidentInterp2.statute, CnLaw.Generated.IpPunitiveInterp.statute, CnLaw.Generated.MineralResourcesInterp.statute, CnLaw.Generated.BridePriceRules.statute, CnLaw.Generated.PersonalInjuryInterp.statute, CnLaw.Generated.OnlineConsumerInterp1.statute, CnLaw.Generated.FacialRecognitionRules.statute, CnLaw.Generated.ConstructionContractInterp1.statute, CnLaw.Generated.CivilLimitationInterp.statute, CnLaw.Generated.SaleContractInterp.statute, CnLaw.Generated.PrivateLendingInterp.statute, CnLaw.Generated.CondominiumOwnershipInterp.statute, CnLaw.Generated.PropertyServiceInterp.statute, CnLaw.Generated.TrafficAccidentInterp1.statute, CnLaw.Generated.CriminalLawGeneral.statute, CnLaw.Generated.BeneficialOwnershipMeasures.statute, CnLaw.Generated.BankruptcyInterp2.statute, CnLaw.Generated.BankruptcyPendingCases.statute, CnLaw.Generated.CivilCodeGeneral.statute, CnLaw.Generated.CivilCodePersonality.statute, CnLaw.Generated.CivilCodeFamily.statute, CnLaw.Generated.CivilCodeTort.statute, CnLaw.Generated.CivilCodeSupplementary.statute
+  CnLaw.Generated.LaborContractLaw.statute, CnLaw.Generated.LaborContractLawImpl.statute, CnLaw.Generated.IncomeTaxLaw.statute, CnLaw.Generated.IncomeTaxImpl.statute, CnLaw.Generated.CivilCodeProperty.statute, CnLaw.Generated.CivilCodeContracts.statute, CnLaw.Generated.CivilCodeSuccession.statute, CnLaw.Generated.CivilCodeSuccessionInterp1.statute, CnLaw.Generated.EnterpriseBankruptcyLaw.statute, CnLaw.Generated.CompanyLaw.statute, CnLaw.Generated.LaborDisputeInterp1.statute, CnLaw.Generated.LaborDisputeInterp2.statute, CnLaw.Generated.PublicInstitutionServiceReply.statute, CnLaw.Generated.TradeUnionLawInterp.statute, CnLaw.Generated.WorkInjuryAdminInterp.statute, CnLaw.Generated.PublicInstitutionPersonnelInterp.statute, CnLaw.Generated.LegislationLaw.statute, CnLaw.Generated.CivilCodeTimeEffect.statute, CnLaw.Generated.CivilCodeGeneralInterp.statute, CnLaw.Generated.CivilCodePropertyInterp1.statute, CnLaw.Generated.CivilCodeSecurityInterp.statute, CnLaw.Generated.CivilCodeContractGeneralInterp.statute, CnLaw.Generated.CivilCodeFamilyInterp2.statute, CnLaw.Generated.CivilCodeFamilyInterp1.statute, CnLaw.Generated.CivilCodeTortInterp1.statute, CnLaw.Generated.CivilCriminalOverlap.statute, CnLaw.Generated.EcologicalTortInterp.statute, CnLaw.Generated.EcologicalPunitiveInterp.statute, CnLaw.Generated.ConstructionContractInterp2.statute, CnLaw.Generated.TrafficAccidentInterp2.statute, CnLaw.Generated.IpPunitiveInterp.statute, CnLaw.Generated.MineralResourcesInterp.statute, CnLaw.Generated.BridePriceRules.statute, CnLaw.Generated.PersonalInjuryInterp.statute, CnLaw.Generated.OnlineConsumerInterp1.statute, CnLaw.Generated.FacialRecognitionRules.statute, CnLaw.Generated.ConstructionContractInterp1.statute, CnLaw.Generated.CivilLimitationInterp.statute, CnLaw.Generated.SaleContractInterp.statute, CnLaw.Generated.PrivateLendingInterp.statute, CnLaw.Generated.CondominiumOwnershipInterp.statute, CnLaw.Generated.PropertyServiceInterp.statute, CnLaw.Generated.TrafficAccidentInterp1.statute, CnLaw.Generated.CriminalLawGeneral.statute, CnLaw.Generated.BeneficialOwnershipMeasures.statute, CnLaw.Generated.BankruptcyInterp2.statute, CnLaw.Generated.BankruptcyPendingCases.statute, CnLaw.Generated.CivilCodeGeneral.statute, CnLaw.Generated.CivilCodePersonality.statute, CnLaw.Generated.CivilCodeFamily.statute, CnLaw.Generated.CivilCodeTort.statute, CnLaw.Generated.CivilCodeSupplementary.statute, CnLaw.Generated.RoadTrafficSafetyLaw.statute, CnLaw.Generated.RoadTrafficSafetyLawImpl.statute
 ]
 
 theorem labor_contract_law_numbering_ok :
@@ -1512,6 +1556,18 @@ theorem civil_code_supplementary_numbering_ok :
 
 theorem civil_code_supplementary_increasing_ok :
     articlesStrictlyIncreasing CnLaw.Generated.CivilCodeSupplementary.sections = true := by decide
+
+theorem road_traffic_safety_law_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.RoadTrafficSafetyLaw.statute = true := by decide
+
+theorem road_traffic_safety_law_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.RoadTrafficSafetyLaw.sections = true := by decide
+
+theorem road_traffic_safety_law_impl_numbering_ok :
+    statuteNumberingOk CnLaw.Generated.RoadTrafficSafetyLawImpl.statute = true := by decide
+
+theorem road_traffic_safety_law_impl_increasing_ok :
+    articlesStrictlyIncreasing CnLaw.Generated.RoadTrafficSafetyLawImpl.sections = true := by decide
 
 theorem all_historical_refs_locate :
     historicalRefs.all (fun r => r.site.valid && r.target.valid && !r.ok) = true := by decide

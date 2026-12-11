@@ -54,6 +54,8 @@ def versions : List Version := [
   ⟨"property_service_interp", "property_service_interp", "f9a65c06dfeb9dd1d0cf95657a7c573787d667325c74add1bd6ba7e228b6c90d", 20210101, none⟩,
   ⟨"public_institution_personnel_interp", "public_institution_personnel_interp", "3c50b90c28d5c656742cb07eaeeb82a6269c52f74829fee4282fc7c63898f659", 20030905, none⟩,
   ⟨"public_institution_service_reply", "public_institution_service_reply", "8b1bca6072acc6daf352a4dd2266039dfedc0246a0d3d78bd5a8fc1f0e9f5ead", 20260730, none⟩,
+  ⟨"road_traffic_safety_law", "road_traffic_safety_law", "11e91bdb5e06c449a1ba092e9b855503cda0551fdc3b146b4f1ec05993e65d0d", 20210429, none⟩,
+  ⟨"road_traffic_safety_law_impl", "road_traffic_safety_law_impl", "a5d54cbc2fcf44e0c3050cc645a048188090b53f78dacdfe08258e9c1b4fd17d", 20171007, none⟩,
   ⟨"sale_contract_interp", "sale_contract_interp", "7f4d49926b5999ad00a140e751f2c1dedf047555ce658b18e09fb47b57df01d4", 20210101, none⟩,
   ⟨"trade_union_law_interp", "trade_union_law_interp", "7ccf5462b5964e7374cde5b35b90a166bc32fd0b022a8f50529c97120b0a35ff", 20210101, none⟩,
   ⟨"traffic_accident_interp1", "traffic_accident_interp1", "65ebc39af05c5b398920a0754dc7ff79f1cc0fc38044cf544e7d51f4f9ca33ef", 20210101, none⟩,

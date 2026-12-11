@@ -54,6 +54,8 @@ def corpusDigest? : String → Option String
   | "civil_code_family" => some "ad1407cfa0907d6dce6ffe3e2b5d56a5bcfdd6f73c8c6b6dd9e911c3682e378c"
   | "civil_code_tort" => some "ce526dd7aadba1d8cf201b994a473a8ea5591d93ff3d842b0aa66a34ce0ad77c"
   | "civil_code_supplementary" => some "e3cd6c133271edc2f682f08a1b32b68c9f2c228ab0ae4b5aa6d1ce9f96085a53"
+  | "road_traffic_safety_law" => some "11e91bdb5e06c449a1ba092e9b855503cda0551fdc3b146b4f1ec05993e65d0d"
+  | "road_traffic_safety_law_impl" => some "a5d54cbc2fcf44e0c3050cc645a048188090b53f78dacdfe08258e9c1b4fd17d"
   | "labor_contract_law_2007" => some "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0"
   | _ => none
 

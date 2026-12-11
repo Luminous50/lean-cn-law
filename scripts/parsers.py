@@ -16,6 +16,7 @@ from __future__ import annotations
 import pathlib
 import re
 from dataclasses import dataclass, field
+from itertools import chain
 from typing import Dict, Iterator, List, Optional, Tuple, Union
 
 from civil_sources import civil_section_headings, civil_self_scopes
@@ -487,6 +488,8 @@ SELF_SCOPE_MAP = {
     "labor_contract_law_impl": "本条例",
     "income_tax_law": "本法",
     "income_tax_impl": "本条例",
+    "road_traffic_safety_law": "本法",
+    "road_traffic_safety_law_impl": "本条例",
     "civil_code_succession_interp1": "本解释",
     "enterprise_bankruptcy_law": "本法",
     "bankruptcy_interp2": "本规定",
@@ -509,6 +512,8 @@ CROSS_STATUTE_PREFIXES = {
     "劳动合同法实施条例": "labor_contract_law_impl",
     "劳动合同法": "labor_contract_law",
     "个人所得税法": "income_tax_law",
+    "道路交通安全法": "road_traffic_safety_law",
+    "道路交通安全法实施条例": "road_traffic_safety_law_impl",
     "公司法": "company_law",
     "民法典": "civil_code",
     "刑法": "criminal_law_general",
@@ -553,13 +558,16 @@ PARAGRAPH_LABEL = rf"第{NUMERAL}款"
 CITATION_JOINER = r"(?:、|和|或者|以及|及)"
 # Consume item qualifiers so that a following article in the same statutory citation
 # remains in scope. The generated reference records its article or explicit paragraph.
-ITEM_LABEL = rf"第(?:{NUMERAL}|（{NUMERAL}）)项"
+ITEM_LABEL = rf"第(?:{NUMERAL}|（{NUMERAL}）|\({NUMERAL}\))项"
 ITEM_CHAIN = rf"(?:{ITEM_LABEL}(?:{CITATION_JOINER}{ITEM_LABEL})*)?"
 ARTICLE_CLAUSE = rf"{ARTICLE_LABEL}(?:至{ARTICLE_LABEL})?(?:{PARAGRAPH_LABEL})?{ITEM_CHAIN}"
 CLAUSE_GROUP_RE = re.compile(
     rf"《?(?:中华人民共和国)?(?P<statute>{STATUTE_NAMES})》?(?:（法释〔[0-9]{{4}}〕[0-9]+号）)?"
     rf"(?P<chain>{ARTICLE_CLAUSE}(?:{CITATION_JOINER}(?:{ARTICLE_CLAUSE}|{PARAGRAPH_LABEL}{ITEM_CHAIN}))*)"
 )
+# The traffic regulation uses unqualified article numbers after these verbs
+# when referring to its own registration or junction rules.
+TRAFFIC_IMPL_LOCAL_REF_RE = re.compile(rf"(?:按照|遵守)(?P<chain>{ARTICLE_CLAUSE})")
 CHAIN_TOKEN_RE = re.compile(
     rf"(?P<start>{ARTICLE_LABEL})(?:至(?P<end>{ARTICLE_LABEL}))?(?:第(?P<para>{NUMERAL})款)?"
     rf"|第(?P<para_only>{NUMERAL})款"
@@ -647,8 +655,12 @@ def extract_refs_for_corpus(
                 para_text = "\n".join([para.text] + para.items)
 
                 # 1. Explicit statute/self-law article & paragraph chains
-                for m in CLAUSE_GROUP_RE.finditer(para_text):
-                    statute_kw = m.group("statute")
+                implicit_refs = (
+                    TRAFFIC_IMPL_LOCAL_REF_RE.finditer(para_text)
+                    if law_id == "road_traffic_safety_law_impl" else ()
+                )
+                for m in chain(CLAUSE_GROUP_RE.finditer(para_text), implicit_refs):
+                    statute_kw = m.groupdict().get("statute", "本条例")
                     scope_mismatch = False
                     if statute_kw in SELF_SCOPE_WORDS:
                         target_law = law_id

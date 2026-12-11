@@ -84,6 +84,57 @@ class CourtSourcesTest(unittest.TestCase):
         self.assertTrue(all(r.resolved and not r.is_external for r in refs))
         self.assertEqual(edges, {(6, 2, 6, 1), (8, 1, 6, None), (10, 1, 3, None), (11, 2, 6, 1)})
 
+    def test_road_traffic_official_editions_and_citations(self):
+        from parsers import child_paths, extract_refs_for_corpus, parse_single_markdown
+
+        root = Path(__file__).resolve().parents[2]
+        manifest = json.loads((root / "corpus/manifest.json").read_text(encoding="utf-8"))
+        entries = {entry["id"]: entry for entry in manifest["corpora"]}
+        specs = {spec.id: spec for spec in SPECS}
+        law, regulation = "road_traffic_safety_law", "road_traffic_safety_law_impl"
+        statutes = {}
+        for corpus_id, end, effective in (
+            (law, 124, "2021-04-29"),
+            (regulation, 115, "2017-10-07"),
+            ("traffic_accident_interp1", 26, "2021-01-01"),
+        ):
+            with self.subTest(corpus=corpus_id):
+                entry = entries[corpus_id]
+                spec = specs[corpus_id]
+                self.assertEqual(entry["source_url"], spec.official_source.url)
+                self.assertEqual(entry["effective_date"], effective)
+                path = root / entry["local_file"]
+                body = path.read_text(encoding="utf-8").split("<!-- INFO END -->\n\n", 1)[1]
+                self.assertEqual(hashlib.sha256(body.encode()).hexdigest(),
+                                 spec.official_source.expected_text_sha256)
+                articles = parse_single_markdown(corpus_id, path, entry["local_file"])
+                self.assertEqual([a.article_no for a in articles], list(range(1, end + 1)))
+                statutes[corpus_id] = {a.article_no: a for a in articles}
+
+        self.assertEqual(entries[regulation]["parent_law_id"], law)
+        self.assertIn([1, 2], child_paths(statutes[regulation][51]))
+        self.assertIn([1, 3], child_paths(statutes[regulation][68]))
+        self.assertEqual(len(statutes[regulation][52].paragraphs), 1)
+        self.assertEqual(len(statutes[regulation][70].paragraphs), 2)
+        refs = {
+            (r.source_law_id, r.source_article, r.source_para,
+             r.target_law_id, r.target_article): r
+            for r in extract_refs_for_corpus(statutes)
+        }
+        for key in (
+            (regulation, 24, 2, regulation, 23),
+            (regulation, 52, 1, regulation, 51),
+            (regulation, 69, 1, regulation, 68),
+            *((regulation, 107, 1, law, target) for target in (92, 95, 96, 98)),
+            ("traffic_accident_interp1", 11, 1, law, 76),
+            ("traffic_accident_interp1", 11, 2, law, 76),
+        ):
+            with self.subTest(citation=key):
+                self.assertTrue(refs[key].resolved)
+                self.assertFalse(refs[key].is_external)
+        self.assertIn("第(二)项、第(三)项", refs[regulation, 52, 1, regulation, 51].words)
+        self.assertIn("第(一)项、第(二)项和第(三)项", refs[regulation, 69, 1, regulation, 68].words)
+
     def test_gazette_body_excludes_surrounding_material(self):
         spec = next(s for s in SPECS if s.id == "beneficial_ownership_measures")
         source = replace(spec.official_source, expected_text_sha256=None)
