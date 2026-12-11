@@ -637,6 +637,10 @@ Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover
 
 Under a valid delay agreement, employment continues until the agreed end or an earlier end by mutual agreement. Basic pension benefits begin in the month after the approved retirement month. Omitting the delay rule falsely flags both termination and continuation in the same month. The full model excludes that false positive and registers no legislative defect. [Provisions, scope, and replay](legal-mapping.md#when-employment-ends-during-flexible-delayed-retirement)
 
+## Numerical limits for non-full-time employment
+
+Articles 68 and 72 of the Labor Contract Law give separate checks for the ordinary daily average and weekly total with one employer, the applicable minimum hourly wage, and the settlement-and-payment cycle. Exactly 24 hours in a week and a 15-day cycle meet their limits. An extra minute or an extra day respectively exceeds the limit. Hourly pay at the applicable minimum meets it, and one fen less falls short. Checks with insufficient facts remain pending, and no numerical result determines how the employment should be classified. [Provisions and proofs](legal-mapping.md#working-time-hourly-pay-and-settlement-cycles-in-non-full-time-employment)
+
 ## Renewal after two fixed-term contracts
 
 The earlier model compared two readings on the same inputs. Following community review, the current model checks the duty to conclude an open-ended contract in a qualifying case governed by the 2025 SPC interpretation. Employer refusal does not change the result in that case. The historical divergence is removed from the current confirmed findings count. [Doctrinal review #239](https://github.com/lean-cn-law/lean-cn-law/issues/239) · [Provisions and model](legal-mapping.md#doctrinal-review-of-open-ended-labor-contract-renewal)
