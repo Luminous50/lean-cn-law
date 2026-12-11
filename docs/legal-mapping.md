@@ -540,6 +540,10 @@
 
 在税率已核定、无附表额外扣除的正向一般项目中，精确复算人民币不含税销售额乘 6%、9% 或 13%。不核定商品归类、不规定舍入，也不把乘法结果直接写入 0B01。 [Lean](../CnLaw/Semantics/VatDomesticOutput.lean) · [模型边界 / Scope](vat-domestic-output.md)
 
+## 增值税法第16、22条：已核定专票与主表 0B02
+
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第16、22条；[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第11条、第12条第1项；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（六）及附列资料（二）正表。一般项目本期 0B02 为 2A00 税额减 2C01 税额。仅处理同一纳税人、同一适用所属期、金额为正且整分的境内非农产品专票；外部核实其归入 2A01、本期抵扣用途、一般项目资格、无跨期重复抵扣和资料完整，且其余 2A 税额与 2C01 确认均为零。不推定缺失为零，不处理红字、混合用途分摊或另行计算的 0B04 进项转出。 [Lean](../CnLaw/Semantics/VatInputCredit.lean) · `accepted_matches_form`、`accepted_no_duplicate_ids`、`rejected_iff`
+
 ## 民间借贷的借期内利息与逾期责任（第 24、28 条）
 
 | 条款 | 核验规则 | Lean 模型 | 定理 |
@@ -640,6 +644,28 @@
 `five_day_band_split` 核验平年、全年连续就业、年内只换一次单位、全年处于5天档的每个切分点。原单位日历日数为73、146、219或292时，两段折算整天数之和为5，其余切分点为4。原单位工作151天并已休2天时，离职时另付工资报酬的计薪天数为0。新单位的214天折算为2天，安排并休完这2天时，全年实际休4天。实际休假天数须依据安排与休假记录判断。[验收线索 #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)
 
 人社厅函〔2009〕149号释明跨单位连续工作资格和累计工作时间。芜湖人社问答和中国就业网刊载的北仑仲裁案例分别说明资格与折算，但在2026年12月11日核对的这几份材料中未见同年度跨单位承接小数余量的规则。一天差额在此作为算术边界记录，补休或付款责任及其法学定性仍待复核。[人社部复函（江苏人社厅转发）](https://jshrss.jiangsu.gov.cn/art/2009/11/19/art_77279_9074962.html) · [芜湖人社问答](https://rsj.wuhu.gov.cn/ztzl/rsfy/8467328.html) · [中国就业网案例](https://chinajob.mohrss.gov.cn/c/2021-11-09/329686.shtml)
+
+## 跨省就业后的基本养老金领取地
+
+《城镇企业职工基本养老保险关系转移接续暂行办法》（国办发〔2009〕66号）自2010年1月1日起施行。第五条区分基本养老保险关系的转移与临时缴费账户的设立，第六条用于确定已达到待遇领取条件的参保人的省级待遇领取地。[政府公布文本](https://www.beijing.gov.cn/zhengce/gwywj/201001/t20100101_781119.html) · [锁定语料](../corpus/pension_transfer_measures.md) · [Lean 模型](../CnLaw/Semantics/PensionBenefitLocation.lean) · [#301](https://github.com/lean-cn-law/lean-cn-law/issues/301)
+
+| 条款 | 核验规则 | Lean 定理 |
+|---|---|---|
+| 第五条第（一）至（三）项 | 返回户籍地就业参保，或者已核实符合批准调动例外，均转移关系。对在非户籍地新参保且适用年龄规则的人员，男满50周岁或女满40周岁时，基本关系留在原参保地，新地只设临时账户。未满相应年龄则转移关系。 | `placement_at_household`、`placement_for_approved_transfer`、`placement_retains_iff`、`placement_age_boundary`、`temporary_keeps_original`、`transfer_moves_relationship` |
+| 第六条第（一）项 | 基本关系在户籍地，由户籍地办理，不以当地满120个月为条件。 | `resolve_household` |
+| 第六条第（二）项 | 基本关系不在户籍地，且当前关系所在地累计缴费满120个月，由当前关系所在地办理。 | `resolve_current`、`current_119_120` |
+| 第六条第（三）项 | 当前关系在非户籍地且当地不满120个月，按时间由近及远查找第一个累计满120个月的原参保省份。 | `resolve_former_iff`、`abc_chooses_b_then_c` |
+| 第六条第（四）项 | 当前关系在非户籍地且所有候选省份均不满120个月，归集到户籍地，即使户籍地没有参保记录。 | `resolve_fallback_iff`、`resolve_empty_history` |
+| 人社部发〔2010〕70号附件第四点 | 已核实没有一般关系且至少有一个临时缴费账户的，由户籍地归集归并，并在办理转入手续时登记参保信息。一般关系状况待查时不得走此分支。 | `resolveBenefit_temporaryOnly`、`resolveBenefit_unverified_relationship` |
+| 同附件第五点 | 达到待遇领取条件后、办理手续前迁户籍，按达到领取条件的年龄时点的户籍确定。该户籍待查时不能以办理时户籍替代。 | `resolveBenefit_ignores_filing_household`、`resolveBenefit_missing_eligibility_household` |
+
+**输入与适用范围。** 第五条只核验一次已查实的跨省就业参保对现有基本关系的影响，使用该次参保时已核实的户籍和年龄。非户籍目的地限于没有既存一般关系的新参保。第六条入口 `resolveBenefit` 接受已核实的当前一般关系和完整的原一般参保地清单，或已核实只有临时账户的状态。每省一条累计缴费月数记录，原参保省份按末次一般参保先后由近及远排列。只有临时账户的省份不参加普通顺位排序。临时账户存续期间迁入建账地的，按附件第五点从迁入次月起转换为基本养老保险关系，输入前须查明转换是否已生效。资格未确认、资格年龄时点户籍待查、关系状态不明或普通路径省份重复均不出具结果，不等于法定拒付。
+
+缴费月数含依法计入当地的视同缴费月数，模型不核定归属、清理重复缴费或计算待遇金额。附件第七点的过渡情形另行办理：在2010年1月1日前已办理转移、此后未再因跨省流动就业转移基本关系的，由当前关系所在地办理，不套用上述普通顺位。模型也不判定退休资格、继续缴费地或经办流程。与人社部规〔2016〕5号不一致的规定，以该通知为准（第九部分）。其第一、三、八部分分别细化视同缴费归属、临时账户管理、户籍地归集责任。[2010年意见官方文本](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201009/t20100926_781284.html) · [锁定语料](../corpus/pension_transfer_opinions.md) · [2016年人社部通知](https://www.beijing.gov.cn/zhengce/zhengcefagui/201905/t20190522_59694.html)
+
+**算例。** 非户籍地 A、B、C 先后累计缴费180、120、119个月，当前一般关系在 C，选最近满120个月的 B，而非缴费最多的 A。C 增加1个月至120个月，改选 C。这是顺位和法定门槛的核验，不记作漏洞。
+
+**评审回归。** 已满足领取条件且 B、C 两地均只有临时账户的，归集到户籍地 H（`temporaryOnlyExample_chooses_h`）。若资格年龄时点的户籍在 H，办理前迁入 C，当前一般关系在 C 且仅119个月、原 B 有120个月，仍选 B（`movedHouseholdExample_chooses_b`）。
 
 ## 代位权的请求范围与实际受偿
 
@@ -1095,6 +1121,20 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 462 条第 2 款 vs 第 235 条：1 年除斥期间免疫中止延长、`none` 未主张分支与第 365 vs 366 日断崖 | `isPossessionRecoveryAlive`, `isOwnerVindicationBarredByArt462` | `art462_exclusion_period_immune_to_suspension`, `art462_none_claim_not_alive`, `art462_vs_art235_one_year_cliff_concrete` |
 
 **建模边界：**住宅续期费用减免细则、非住宅续期审批、遗嘱设立居住权（第 371 条）效力审查、平年 365 日与闰年差异及妨害排除/损害赔偿请求权不在本模块内。
+---
+
+## 《民法典》六类遗嘱形式要件与见证人资格排除（`CnLaw/Semantics/WillFormalityRequirements.lean`）
+
+语料依据：`corpus/civil_code_succession.md`（第 1134–1140 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1140 条：无见证能力人、继承人/受遗赠人及利害关系人三类见证人排除 | `isQualifiedWitness`, `countQualifiedWitnesses` | `art1140_disqualified_witness_never_counts`, `art1139_1140_notarized_and_witness_exclusion_concrete` |
+| 第 1134–1135 条：自书遗嘱三要件与年月日 `Option Nat` 完备性；代书遗嘱 2 名合格见证人门槛 | `hasCompleteYMD`, `isFormallyValidWill` | `art1134_holographic_requires_all_three_and_ymd`, `art1135_scribed_requires_two_qualified_witnesses` |
+| 第 1136 条：打印遗嘱逐页签名与日期全称校验、第 2 页缺签名算例及空页拒绝 | `isValidPrintedPage`, `isFormallyValidWill` | `art1136_printed_missing_page2_signature_invalid_concrete`, `art1136_printed_any_invalid_page_invalidates_will`, `art1136_printed_empty_pages_invalid` |
+| 第 1137–1139 条：录音录像姓名/肖像要件、口头遗嘱“危急消除 + 能改立”双条件失效与公证遗嘱办理 | `isFormallyValidWill` | `art1137_audiovideo_requires_identity_date_and_witnesses`, `art1138_oral_invalid_when_emergency_ended_and_capable`, `art1138_oral_survives_if_emergency_ongoing_or_incapable_concrete`, `art1139_1140_notarized_and_witness_exclusion_concrete` |
+
+**建模边界：**遗嘱人完全民事行为能力与意思表示真实（第 1143 条）、必留份保留（第 1141 条）、数份遗嘱内容抵触以最后为准（第 1142 条）、笔迹/音视频真伪鉴定及公历日期合法性由外部审查。
 
 ## 建工解释（二）第10、23条：固定总价合同解除后的比例结算
 

@@ -625,6 +625,16 @@
 - **用益物权法定年限阶梯与居住权强制边界**：证明耕地 30 年 ⊆ 草地 30–50 年 ⊆ 林地 30–70 年包含阶梯，住宅建设用地届满自动续期、非住宅依法办理（[`art332_art359_usufruct_terms_and_renewal_concrete`](../CnLaw/Semantics/UsufructHabitationPossession.lean)、[`art332_rural_term_inclusion_ladder`](../CnLaw/Semantics/UsufructHabitationPossession.lean)）；证明未登记（`none`）居住权恒未设立、不得转让继承不可意定排除、居住权人死亡恒消灭，且与抵押权严格按登记日先后确定顺位（[`art369_transfer_and_inheritance_always_prohibited`](../CnLaw/Semantics/UsufructHabitationPossession.lean)、[`habitation_mortgage_strict_registration_order`](../CnLaw/Semantics/UsufructHabitationPossession.lean)）。
 - **第 462 条第 2 款占有 1 年除斥期间抗中止不变性**：证明占有返还原物请求权于第 365 日存续、第 366 日起即便主张任意天数中止/中断仍绝对消灭，而所有权人依第 235 条的返还原物请求权不受该 1 年除斥期间消灭（[`art462_exclusion_period_immune_to_suspension`](../CnLaw/Semantics/UsufructHabitationPossession.lean)、[`art462_vs_art235_one_year_cliff_concrete`](../CnLaw/Semantics/UsufructHabitationPossession.lean)）。
 
+
+---
+
+### 《民法典》继承编增补核验：六类遗嘱形式要件与见证人资格排除（第 1134–1140 条）
+
+本专题在 `CnLaw/Semantics/WillFormalityRequirements.lean` 中对自书遗嘱（第 1134 条）、代书遗嘱（第 1135 条）、打印遗嘱逐页签名与日期（第 1136 条）、录音录像遗嘱（第 1137 条）、口头遗嘱危急消除且有能力改立失效（第 1138 条）、公证遗嘱（第 1139 条）以及第 1140 条三类见证人资格排除进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录）。
+
+- **打印遗嘱逐页签名与日期全称守门**：证明打印遗嘱只要任意一页缺少遗嘱人签名、合格见证人不足 2 人签名或年月日不完整（`Option Nat` 为 `none`），整份遗嘱即不满足第 1136 条；具体核验 3 页打印遗嘱第 2 页缺遗嘱人签名或仅 1 名见证人签名均无效（[`art1136_printed_missing_page2_signature_invalid_concrete`](../CnLaw/Semantics/WillFormalityRequirements.lean)、[`art1136_printed_any_invalid_page_invalidates_will`](../CnLaw/Semantics/WillFormalityRequirements.lean)）。
+- **口头遗嘱双条件失效与第 1140 条见证人排除**：证明危急情况消除且遗嘱人能够以书面或录音录像形式立遗嘱时，所立口头遗嘱恒无效，而危急存续或消除后仍无能力改立时继续有效（[`art1138_oral_invalid_when_emergency_ended_and_capable`](../CnLaw/Semantics/WillFormalityRequirements.lean)、[`art1138_oral_survives_if_emergency_ongoing_or_incapable_concrete`](../CnLaw/Semantics/WillFormalityRequirements.lean)）；同时证明无/限制民事行为能力人、继承人/受遗赠人及其利害关系人恒不计入合格见证人人数（[`art1140_disqualified_witness_never_counts`](../CnLaw/Semantics/WillFormalityRequirements.lean)、[`art1139_1140_notarized_and_witness_exclusion_concrete`](../CnLaw/Semantics/WillFormalityRequirements.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
@@ -646,6 +656,10 @@
 ## 普通正税率境内销项额的精确复算
 
 销售额 100 元、税率 13%，数学销项额为 13 元。对不能整分的逐行结果不作舍入。实际 0B01 仍取附表扣除后栏目。 [Lean](../CnLaw/Semantics/VatDomesticOutput.lean) · [模型边界 / Scope](vat-domestic-output.md)
+
+## 已核定的境内增值税专用发票如何汇入 0B02？
+
+若两张合规、已确认用于本期抵扣的专票分别列税额 13 元、9 元，且已核实没有其他进项或即征即退项目进项，本期一般项目 0B02 为 22 元。清单内规范 ID 重复的票据、未核定资料或用途需要分摊的情形，不由模型给出栏次金额。缺资料不等于零；模型也不判定发票真伪或是否具备抵扣资格。 [Lean](../CnLaw/Semantics/VatInputCredit.lean)
 
 ## 民间借贷的利息怎样确定？
 
@@ -678,6 +692,10 @@
 ### 平年换一次单位时的年休假折算边界
 
 全年连续就业且一直处于5天档的职工，若在平年的两家企业分别工作151和214个日历日，两段各自向下取整后均为2天。如果职工已在原单位休了2天，离职时未休年休假的计薪天数为0。新单位按折算结果安排且职工休完2天时，全年实际休4天。若两段改为146天和219天，且分别安排并休完2天和3天，全年实际休5天。Lean 核验了全部切分点。个案补休或付款责任仍待法学复核。[法条与适用前提](legal-mapping.md#企业职工同年度换单位的年休假折算) · [线索 #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)
+
+### 跨省就业后的养老金领取地
+
+规则核验：已达到领取条件、当前基本养老保险关系在非户籍地 C 时，A、B、C 依次累计缴费180、120、119个月，选 B。C 满120个月则选 C。该变化来自法定顺位与门槛，不记作漏洞。[Lean 定理与算例](../CnLaw/Semantics/PensionBenefitLocation.lean)
 
 ## 债权人分次收款如何扣减两层债务
 
