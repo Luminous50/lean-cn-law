@@ -829,6 +829,10 @@ Articles 52 and 69 of the Regulations cite specific items in Articles 51 and 68,
 
 SAT Announcement No. 24 of 2026, Annex 1 and Annex 2 main-return instructions (7)–(12): later row 0B03 uses the preceding row 0B08. The signed 0B05 and 0B06 formulas are retained. The model checks general-item arithmetic for the same taxpayer and consecutive official new-form periods with nonnegative source rows 0B01, 0B02, 0B04 and initial 0B03, not eligibility or final liability. [原始法源 / Official source](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html) · [模型边界 / Model scope](../vat-credit-carryforward.md)
 
+## Cost recovery for nonresident equity-transfer installments
+
+SAT Announcement No. 37 of 2017, Arts. 3, 7(3) and 17. The model covers taxable gain for an already-qualified direct equity transfer subject to withholding, when the cost-first option is confirmed. It does not determine whether withholding applies or what rate is due. [原始法源 / Official source](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194755/content.html) · [模型边界 / Model scope](../nonresident-equity-installments.md)
+
 ## Scope of remedies in the Langzhong collective rental income case
 
 In 2020, a villagers' group in Langzhong, Sichuan excluded women who had married out and met a specified household criterion from a rental income distribution. At the hearing the group offered an exception for Ms. Shi. She pursued civil proceedings with procuratorial support, and the court revoked the disputed clause in December 2020. The provincial procuratorate reports that the group then revised the plan and redistributed rental income, including Ms. Shi and dozens of other women. The public report establishes redistribution. Individual payment amounts and dates require further records. [Sichuan Provincial Procuratorate case report, pp. 14–16](https://www.sc.jcy.gov.cn/tzgg/jcgg/202404/P020240428616488473495.pdf#page=14)
