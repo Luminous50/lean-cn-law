@@ -1,8 +1,9 @@
-"""Deterministic extraction of public court HTML, scoped by source body and text markers."""
+"""Deterministic extraction of official legal text, scoped by source body and text markers."""
 from __future__ import annotations
 
 import hashlib
 import re
+import subprocess
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
@@ -11,8 +12,7 @@ from html.parser import HTMLParser
 OFFICIAL_HOSTS = {"www.court.gov.cn", "court.gov.cn", "cicc.court.gov.cn", "hrss.jl.gov.cn", "jtyst.jl.gov.cn",
                    "fgk.chinatax.gov.cn", "www.gov.cn", "www.hengqin.gov.cn", "www.sdcourt.gov.cn", "xzfg.moj.gov.cn",
                    "www.ssf.gov.cn", "nync.ln.gov.cn", "www.mee.gov.cn", "chinajob.mohrss.gov.cn",
-                   "www.beijing.gov.cn", "www.guide.gov.cn",
-                   "jiangsu.chinatax.gov.cn", "rsj.liaoyuan.gov.cn", "www.mof.gov.cn", "rsj.sh.gov.cn"}
+                   "www.beijing.gov.cn", "www.guide.gov.cn", "jiangsu.chinatax.gov.cn", "rsj.liaoyuan.gov.cn", "www.mof.gov.cn", "rsj.sh.gov.cn", "app.www.gov.cn", "www.shanghai.gov.cn", "www.mohrss.gov.cn", "www.mct.gov.cn", "hrss.zs.gov.cn"}
 DEFAULT_BODY_SELECTORS = ("class:txt_txt", "id:zoom", "class:TRS_Editor")
 BLOCKS = {"article", "blockquote", "br", "div", "h1", "h2", "h3", "h4", "h5",
           "h6", "li", "p", "section", "td", "th"}
@@ -35,6 +35,7 @@ class OfficialSource:
     end_occurrence: int | None = None
     expected_text_sha256: str | None = None
     mark_headings: bool = True
+    pdf_running_lines: tuple[str, ...] = ()
 
 
 def _key(value: str) -> str:
@@ -137,11 +138,34 @@ def extract_official_text(source: OfficialSource, raw: str) -> str:
         if source.mark_headings and HEADING.fullmatch(line):
             line = "## " + line
         result.append(line)
-    text = "\n\n".join(result) + "\n"
+    return _check_pin(source, "\n\n".join(result) + "\n")
+
+
+def _check_pin(source: OfficialSource, text: str) -> str:
     digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
     if source.expected_text_sha256 and digest != source.expected_text_sha256:
         raise ValueError(f"Official source text drift at {source.url}: {digest}")
     return text
+
+
+def extract_official_pdf_text(source: OfficialSource, raw: str) -> str:
+    """Unwrap a pinned, single-column Chinese PDF without rewriting its punctuation."""
+    if not source.pdf_running_lines or not source.expected_text_sha256:
+        raise ValueError(f"PDF text requires running lines and a body pin: {source.url}")
+    running = {_key(line) for line in source.pdf_running_lines}
+    lines = [_key(line) for line in raw.splitlines() if _key(line)]
+    blocks: list[str] = []
+    for line in lines:
+        if line in running or re.fullmatch(r"-[0-9]+-", line):
+            continue
+        if ARTICLE.match(line) or re.match(rf"^（{NUMERAL}）", line) or not blocks:
+            blocks.append(line)
+        else:
+            blocks[-1] += line
+    first = _select(blocks, source.start_marker, None)
+    last = _select(blocks, source.end_marker, None, first)
+    body = [ARTICLE.sub(r"\1 ", block) for block in blocks[first:last + 1]]
+    return _check_pin(source, "\n\n".join(body) + "\n")
 
 
 def _validate_url(url: str) -> None:
@@ -169,4 +193,17 @@ def fetch_official_html(url: str) -> str:
 
 
 def fetch_official_text(source: OfficialSource) -> str:
+    if source.pdf_running_lines:
+        _validate_url(source.url)
+        req = urllib.request.Request(source.url, headers={"User-Agent": "lean-cn-law corpus fetch"})
+        with urllib.request.build_opener(_OfficialRedirectHandler).open(req, timeout=30) as response:
+            _validate_url(response.geturl())
+            raw = response.read()
+        if not raw.startswith(b"%PDF-"):
+            raise ValueError(f"Expected official PDF at {source.url}")
+        result = subprocess.run(
+            ["pdftotext", "-layout", "-enc", "UTF-8", "-", "-"],
+            input=raw, stdout=subprocess.PIPE, check=True, timeout=30,
+        )
+        return extract_official_pdf_text(source, result.stdout.decode("utf-8"))
     return extract_official_text(source, fetch_official_html(source.url))

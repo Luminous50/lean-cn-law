@@ -735,6 +735,10 @@ Suppose two purchased inventory lots have already been credited and the current-
 
 Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input credit and additional credit remain separate; the synthetic second period yields 40 fen payable. The check does not validate eligibility, rounding or filing.
 
+## Accumulating sick leave for illness or non-work injury
+
+Verification of the existing rule. With 8 years of total service and 2 years with the current employer, the quota is 3 months and the observation window is 6 months. Confirmed spells of 1 and 2 months within that window exhaust the quota. Returning to work in between does not reset the total. [Provisions, proofs and scope](legal-mapping.md#medical-leave-quotas-and-accumulation-for-illness-or-non-work-injury)
+
 ## Worked example of enterprise annuity vesting on changing jobs
 
 The same illustrative plan vests one eighth per completed year. After six years, RMB 3,000 of RMB 4,000 in credited employer contributions and returns vests on ordinary voluntary resignation with no other full-vesting ground. Changing only the reason to dismissal by the employer without worker fault vests all RMB 4,000 under Art. 20 item (3). Personal contributions and returns vest in both cases. Transfer or retention under Art. 22 does not change the vested amount. This is a rule check. [Lean](../../CnLaw/Semantics/EnterpriseAnnuity.lean)
@@ -779,9 +783,17 @@ When a court dismisses the administrator’s action challenging a creditor-initi
 
 ## Stage III (v0.3) rule checks
 
+### Economic layoff headcount threshold
+
+This checks Article 41(1) of the Labor Contract Law. With a confirmed statutory ground, 17 proposed layoffs in a workforce of 180 fall below the threshold, while 18 equal 10% and trigger the procedural check. Twenty proposed layoffs in a workforce of 201 meet the absolute threshold on their own. Falling below the threshold does not authorize direct unilateral termination. [Provision and scope](legal-mapping.md#economic-layoff-headcount-and-procedure) · [#326](https://github.com/lean-cn-law/lean-cn-law/issues/326)
+
 ### What if the third party pays the injured worker’s hospital directly?
 
 Suppose an agency refuses work-injury benefits because the worker has sued the third party that caused the injury. The third party has paid the hospital RMB 4,000 towards a verified RMB 10,000 bill. Article 8(3)’s exception covers RMB 4,000. The remaining RMB 6,000 requires a benefits assessment. The hospital’s receipt alone does not establish that the worker or relative received civil compensation. If the agency’s claim that a suit was filed is disproved, its reason contradicts the record. An uncertain suit calls for evidence, and a genuinely different reason needs separate review. None of these findings automatically awards benefits. [Article 8](../../corpus/work_injury_admin_interp.md) · [Model and examples](../../CnLaw/Semantics/ThirdPartyWorkInjury.lean)
+
+### Retirement benefit supplement for workers with grade 1–4 work injuries
+
+Once the worker reaches the applicable retirement age, lawfully completes the retirement formalities, and has an assessed monthly basic pension, Article 35(3) discontinues the former disability allowance. For an allowance of RMB 5,000 and a pension of RMB 4,200 a month, the work injury insurance fund pays RMB 800. The total is RMB 5,000, not RMB 9,200. There is no supplement if the pension is RMB 5,000 or 5,500. The model leaves the assessment pending when necessary facts are missing. [Legal basis and scope](legal-mapping.md#retirement-benefit-supplement-for-workers-with-grade-14-work-injuries)
 
 ### Annual leave after one employer change in a 365-day year
 
@@ -891,6 +903,10 @@ The Shanghai case yields an eleven-month shortfall of 120,010 yuan. The model se
 
 With output tax of RMB 100 and row 0B05 of −RMB 15, row 0B06 is −RMB 15, row 0B07 is RMB 115 and row 0B08 is zero. The next period therefore opens with zero credit. Row 0B07 is not the final amount payable. [Lean](../../CnLaw/Semantics/VatCreditCarryforward.lean) · [模型边界 / Model scope](../vat-credit-carryforward.md)
 
+## Book credits and cash funding in public-sector occupational annuities
+
+On an individual contribution base of CNY 10,000, the CNY 400 employee contribution is cash-backed in both kinds of unit. The CNY 800 unit credit is initially booked and funded before retirement as prescribed for a fully fiscally funded unit. It is cash-backed directly for other units. These are two posting paths, not a defect. [Provisions and scope](legal-mapping.md)
+
 ## Cost recovery for nonresident equity-transfer installments
 
 For one transfer with basis 100, a first receipt of 40 leaves basis 60 and no taxable gain. A second receipt of 60 still creates none; a receipt of 61 creates taxable gain 1. Once the cost-first method has been elected and the same transfer’s total receipts are unchanged, Lean verifies that changing the installment partition does not change the cumulative gain. The entry rejects mismatched identifiers after external verification of transaction identity. [Lean](../../CnLaw/Semantics/NonresidentEquityInstallments.lean) · [模型边界 / Model scope](../nonresident-equity-installments.md)
@@ -948,3 +964,35 @@ For confirmed monthly 2026–27 ordinary domestic goods sales with eligibility c
 ### VAT monthly and quarterly period and filing baseline
 
 For verified domestic quarterly filing, a liability date of 31 March 2026 is in Q1. Its unadjusted baseline is 15 April, while the [official 2026 schedule](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/swzsgl/202512/t478680.html) gives 20 April. The model does not determine the actual deadline or lateness. [Lean](../../CnLaw/Semantics/VatFilingBaseline.lean)
+
+## Specialized training service period penalty cap
+
+This verifies the existing rule. With RMB 24,000 of qualifying costs and 18 of 36 months served, once uniform allocation and a qualifying trigger are established, an agreed RMB 20,000 yields a claim ceiling of RMB 12,000 and an agreed RMB 10,000 yields a ceiling of RMB 10,000. Termination by the worker under Article 38 is not a service-period breach. For employer termination the model separates Article 26 listed grounds, termination without worker fault and cases pending verification. [Provisions, assumptions and proofs](legal-mapping.md#remaining-share-cap-on-specialized-training-service-period-penalties)
+
+## Five-year calculation boundary for sickness and disability allowances (rule check)
+
+For the same approved award in continuous payment, the foundation pension method applies with 61 months to statutory retirement. The award is recalculated under the basic pension method at 60 months and paid at the new rate starting at 59 months. The switch does not apply when credited contributions fell short of the minimum at application. The check concerns the method and timing, not whether the amount increases. [Provision mapping](legal-mapping.md#sickness-and-disability-allowance-recalculation-at-exactly-five-years-before-statutory-retirement)
+
+## The medical-expense threshold for early personal pension withdrawal
+
+With a provincial benchmark of RMB 40,000, exactly 4,000,000 fen of qualifying catalogue payments in the 12 months before application does not meet this ground. A total of 4,000,001 fen does. A total of 3,999,999 eligible fen plus 2 fen outside the catalogue still does not meet it. Missing material facts require review. This verifies the rule without finding a legislative defect or deciding other grounds. [Provision, model and checked examples](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#personal-pension-withdrawals-on-the-medical-expense-ground)
+
+## Labor Arbitration Finality Uses a Per-Item Cap
+
+This verifies the existing rule. At a local monthly minimum wage of CNY 2,000, awards of CNY 24,000 in wages and CNY 18,000 in economic compensation both meet the finality amount condition, despite totaling CNY 42,000. An individual item one fen above CNY 24,000 fails the amount condition. [Provisions, proofs and scope](legal-mapping.md#per-item-amount-cap-for-final-labor-arbitration-awards)
+
+## Wage advances and first payment in construction projects
+
+Verification of existing rules. If the project owner's late disbursement caused CNY 100,000 in arrears and the outstanding contract price is CNY 60,000, the owner must advance CNY 60,000, leaving CNY 40,000 unpaid after the advance. If the outstanding contract price is CNY 120,000, the required advance is CNY 100,000. That ceiling does not apply to the general contractor's first-payment duty when a subcontractor owes overdue wages. [Provisions, proofs and scope](legal-mapping.md#wage-advances-and-first-payment-in-construction-projects)
+
+## Shanghai enterprise employee transitional pensions
+
+This verifies the current local rule in Parts III–V of Hu Ren She Gui [2026] No. 16. In the fixture, the two monthly amounts of RMB 720 and RMB 200.05 sum to RMB 920.05 and then round up to RMB 920.10 per month. Unconfirmed facts are not treated as zero. The personal account pension is not calculated. [Provisions, proofs and scope](legal-mapping.md#calculation-and-rounding-of-shanghai-enterprise-employee-transitional-pensions)
+
+## Employee personal-account pension payment months
+
+Rule verification. With the schedule confirmed to apply and the same RMB 139,000 balance, approved age 60 yields a divisor of 139 months and RMB 1,000 per month. Approved age 62 yields a divisor of 125 months and RMB 1,112 per month. The number of months is a divisor, not the payment duration. [Provisions, proofs and scope](legal-mapping.md#employee-personal-account-pension-payment-months)
+
+## Breastfeeding work schedules and time
+
+This verifies the existing rule. An employer must provide two hours within working time each day for a worker breastfeeding both ten-month-old twins and must not extend her working hours or schedule night work. Breastfeeding one infant under one gives one hour. The model no longer triggers Article 9 protection once the infant turns one and no other infant qualifies. [Provisions, proofs and scope](legal-mapping.md#breastfeeding-work-schedules-and-time-for-multiple-births)

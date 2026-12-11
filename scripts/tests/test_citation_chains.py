@@ -7,7 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from parsers import Article, Paragraph, extract_refs_for_corpus, parse_single_markdown  # noqa: E402
+from parsers import Article, Paragraph, child_paths, extract_refs_for_corpus, parse_single_markdown  # noqa: E402
 
 
 def article(number, *paragraphs):
@@ -88,6 +88,41 @@ class CitationChainTests(unittest.TestCase):
                     == ("labor_dispute_interp1", 13, "labor_arbitration_law")]
         self.assertEqual([(r.source_para, r.target_article) for r in interp13], [(1, 16), (3, 16)])
         self.assertTrue(all(r.resolved and not r.is_external for r in art27 + interp13))
+
+    def test_labor_arbitration_case_rules_article_50(self):
+        corpora = {}
+        for law_id in ("labor_arbitration_law", "labor_arbitration_case_rules"):
+            path = f"corpus/{law_id}.md"
+            corpora[law_id] = {item.article_no: item for item in parse_single_markdown(law_id, ROOT / path, path)}
+        law = corpora["labor_arbitration_law"]
+        rules = corpora["labor_arbitration_case_rules"]
+        self.assertEqual(list(rules), list(range(1, 82)))
+        self.assertEqual(child_paths(law[47]), [[1, 1], [1, 2]])
+        self.assertEqual([p.para_no for p in rules[50].paragraphs], [1, 2, 3, 4])
+        art50 = [r for r in extract_refs_for_corpus(corpora) if
+                 (r.source_law_id, r.source_article, r.target_law_id) ==
+                 ("labor_arbitration_case_rules", 50, "labor_arbitration_law")]
+        self.assertEqual([(r.source_para, r.target_article) for r in art50], [(1, 47), (3, 47)])
+        self.assertTrue(all(r.resolved and not r.is_external for r in art50))
+    def test_construction_wage_regulation_article_paths_and_citations(self):
+        regulation = "migrant_worker_wage_payment_regulation"
+        interpretation = "construction_contract_interp2"
+        corpora = {}
+        for law_id in (regulation, interpretation):
+            path = f"corpus/{law_id}.md"
+            corpora[law_id] = {item.article_no: item for item in parse_single_markdown(law_id, ROOT / path, path)}
+        law = corpora[regulation]
+        self.assertEqual(list(law), list(range(1, 65)))
+        self.assertEqual([p.para_no for p in law[29].paragraphs], [1, 2, 3])
+        self.assertEqual([p.para_no for p in law[30].paragraphs], [1, 2, 3, 4])
+        refs = [r for r in extract_refs_for_corpus(corpora) if r.target_law_id == regulation]
+        named = [r for r in refs if (r.source_law_id, r.source_article) == (interpretation, 8)]
+        self.assertEqual([(r.source_para, r.target_article, r.target_para) for r in named],
+                         [(1, n, None) for n in (29, 30, 36, 37)])
+        self.assertIn((regulation, 35, 1, 24), [
+            (r.source_law_id, r.source_article, r.source_para, r.target_article) for r in refs
+        ])
+        self.assertTrue(all(r.resolved and not r.is_external for r in refs))
 
 
 if __name__ == "__main__":

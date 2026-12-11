@@ -115,6 +115,7 @@ NUMERAL = r"[零〇一二三四五六七八九十百千万两0-9]+"
 ARTICLE_LABEL = rf"第{NUMERAL}条(?:之{NUMERAL})?"
 ARTICLE_LABEL_RE = re.compile(rf"第({NUMERAL})条(?:之({NUMERAL}))?")
 ARTICLE_RE = re.compile(rf"^(?P<label>{ARTICLE_LABEL})(?:\s+(?P<body>.*))?$")
+ENUMERATED_PROVISION_RE = re.compile(r"^(?P<label>[一二三四五六七八九十]+)、\s*\S.*$")
 
 
 def parse_article_identity(label: str) -> ArticleId:
@@ -144,6 +145,10 @@ HEADING_RE = re.compile(r"^#{1,6}\s+")
 APPENDIX_STOP_RE = re.compile(r"^(?:#{1,6}\s*)?(?:个人所得税税率表[一二]|附表|附件|附录)(?:[一二三四五六七八九十0-9\s（(：:]|$)")
 NOT_XIANGDANG_YU_RE = re.compile(r"相当(?!于)")
 SECTION_HEADINGS = civil_section_headings()
+# Number of unnumbered continuation blocks under a printed item in a pinned edition.
+# Art. 5(i) has four tier blocks. Art. 5(ii) remains a sibling, and the final
+# month-count sentence is an independent paragraph applying to both items.
+ITEM_CONTINUATION_COUNTS = {("enterprise_pension_survivor_measures", 5, 1, 1): 4}
 
 
 OPEN_TEXTURE_RULES: List[Tuple[str, List[str]]] = [
@@ -281,8 +286,9 @@ def parse_single_markdown(
     rel_source: str,
     *,
     source_bytes: bytes | None = None,
+    enumerated: bool = False,
 ) -> List[Article]:
-    """Parse a LawRefBook/Laws single markdown file into structured Articles."""
+    """Parse numbered provisions, retaining labels like 一、 on enumerated notices."""
     raw = path.read_text(encoding="utf-8") if source_bytes is None else source_bytes.decode("utf-8")
     lines = raw.splitlines()
     section_headings = _section_heading_lines(law_id, [(path, lines)], require_all=True)
@@ -295,25 +301,37 @@ def parse_single_markdown(
     articles: List[Article] = []
     cur_art: Optional[Article] = None
     cur_para: Optional[Paragraph] = None
+    item_continuations = 0
 
     for idx in range(start_idx, len(lines)):
         line_no = idx + 1
         stripped = lines[idx].strip()
         if not stripped:
             continue
+        if item_continuations:
+            if not cur_para or ARTICLE_RE.match(stripped) or ITEM_RE.match(stripped):
+                raise ValueError(f"{law_id}:{line_no}: missing an item continuation block")
+            cur_para.items[-1] += "\n" + stripped
+            item_continuations -= 1
+            continue
         if (path, idx) in section_headings:
             continue
         if APPENDIX_STOP_RE.match(stripped):
             break
         heading_stripped = stripped.lstrip("#").strip() if HEADING_RE.match(stripped) else stripped
-        m = ARTICLE_RE.match(heading_stripped)
+        m = (ENUMERATED_PROVISION_RE if enumerated else ARTICLE_RE).match(heading_stripped)
         if m:
-            art_no = parse_article_label(m["label"])
+            if enumerated:
+                art_no = parse_cn_numeral(m["label"])
+                if art_no != len(articles) + (2 if cur_art is not None else 1):
+                    raise ValueError(f"{law_id}: nonconsecutive provision at {path}:{line_no}")
+            else:
+                art_no = parse_article_label(m["label"])
             if cur_art is not None:
                 cur_art.open_texture = detect_open_texture(cur_art.full_text)
                 articles.append(cur_art)
 
-            first_body = (m["body"] or "").strip()
+            first_body = heading_stripped if enumerated else (m["body"] or "").strip()
             paras: List[Paragraph] = []
             cur_para = None
             if first_body:
@@ -322,7 +340,7 @@ def parse_single_markdown(
             cur_art = Article(
                 law_id=law_id,
                 article_no=art_no,
-                header_raw=m["label"],
+                header_raw=m["label"] + "、" if enumerated else m["label"],
                 paragraphs=paras,
                 open_texture=[],
                 source_file=rel_source,
@@ -336,12 +354,16 @@ def parse_single_markdown(
         if cur_art is None:
             continue
 
-        if ITEM_RE.match(stripped):
+        if item := ITEM_RE.match(stripped):
             if cur_para is None:
                 cur_para = Paragraph(para_no=1, text=stripped, line_no=line_no)
                 cur_art.paragraphs.append(cur_para)
             else:
                 cur_para.items.append(stripped)
+                item_no = parse_cn_numeral(item.group(1) or item.group(2))
+                item_continuations = ITEM_CONTINUATION_COUNTS.get(
+                    (law_id, cur_art.article_no, cur_para.para_no, item_no), 0
+                )
         elif SUBITEM_RE.match(stripped):
             if cur_para is None:
                 cur_para = Paragraph(para_no=1, text=stripped, line_no=line_no)
@@ -355,9 +377,13 @@ def parse_single_markdown(
             cur_para = Paragraph(para_no=next_para_no, text=stripped, line_no=line_no)
             cur_art.paragraphs.append(cur_para)
 
+    if item_continuations:
+        raise ValueError(f"{law_id}: missing item continuation blocks at end of file")
     if cur_art is not None:
         cur_art.open_texture = detect_open_texture(cur_art.full_text)
         articles.append(cur_art)
+    if enumerated and not articles:
+        raise ValueError(f"{law_id}: no enumerated provisions in {path}")
 
     return articles
 
@@ -366,32 +392,119 @@ def parse_unnumbered_reply(
     law_id: str, path: pathlib.Path, rel_source: str, *, multiline: bool = False,
 ) -> List[Article]:
     """Keep explicit 一、二、 blocks without fabricating an official article number."""
+    return parse_unnumbered_sections(law_id, path, rel_source, notice=False, multiline=multiline)
+
+
+def parse_unnumbered_notice(law_id: str, path: pathlib.Path, rel_source: str) -> List[Article]:
+    """Keep numbered sections and their （一） items under an unnumbered notice body."""
+    return parse_unnumbered_sections(law_id, path, rel_source, notice=True, multiline=True)
+
+
+def parse_unnumbered_signed_notice(law_id: str, path: pathlib.Path, rel_source: str) -> List[Article]:
+    """Index numbered parts of a signed notice without assigning statutory article numbers."""
     lines = path.read_text(encoding="utf-8").splitlines()
     markers = [i for i, line in enumerate(lines) if line.strip() == "<!-- INFO END -->"]
     if len(markers) != 1:
         raise ValueError(f"Expected one metadata end marker in {path}")
+    body = [(i, line.strip()) for i, line in enumerate(lines, 1)
+            if i > markers[0] + 1 and line.strip()]
+    if (len(body) < 4 or not re.fullmatch(r"[0-9]{4}年[0-9]{1,2}月[0-9]{1,2}日", body[-1][1])
+            or not re.fullmatch(r"[\u4e00-\u9fff]+", body[-2][1])):
+        raise ValueError(f"Missing issuer and date at end of notice in {path}")
     paras: List[Paragraph] = []
-    for i, line in enumerate(lines[markers[0] + 1:], markers[0] + 2):
-        if not line.strip():
-            continue
-        m = re.match(r"^([一二三四五六七八九十]+)、", line.strip())
-        if not m:
-            if paras:
-                if multiline:
-                    paras[-1].text += "\n" + line.strip()
-                    continue
-                raise ValueError(f"Unscoped text after reply sections in {path}:{i}")
-            continue  # The named addressee and preamble remain in the corpus.
-        number = parse_cn_numeral(m.group(1))
-        if number != len(paras) + 1:
-            raise ValueError(f"Nonconsecutive reply section in {path}:{i}")
-        paras.append(Paragraph(len(paras) + 1, line.strip(), line_no=i))
-    if not paras:
-        raise ValueError(f"No reply sections in {path}")
-    title = "规范正文（无条号）" if multiline else "批复正文（无条号）"
-    article = Article(law_id, 0, title, paras, [], rel_source, paras[0].line_no)
+    for i, line in body[:-2]:
+        heading = re.match(r"^([一二三四五六七八九十]+)、", line)
+        if heading:
+            number = parse_cn_numeral(heading.group(1))
+            if number != len(paras) + 1:
+                raise ValueError(f"Nonconsecutive notice part in {path}:{i}")
+            paras.append(Paragraph(number, line, line_no=i))
+        elif paras:
+            paras[-1].text += "\n" + line
+    if not paras or any("\n" not in p.text for p in paras):
+        raise ValueError(f"Missing notice part or body in {path}")
+    article = Article(law_id, 0, "通知正文（无条号）", paras, [], rel_source, paras[0].line_no)
     article.open_texture = detect_open_texture(article.full_text)
     return [article]
+
+
+def parse_unnumbered_sections(
+    law_id: str, path: pathlib.Path, rel_source: str, *, notice: bool = False, multiline: bool = False,
+) -> List[Article]:
+    """Keep explicit 一、二、 blocks without fabricating an official article number.
+
+    Notices can span multiple prose blocks and optional （一） items per section.
+    Trailing issuer + date lines (when both match) are omitted from section text.
+    """
+    lines = path.read_text(encoding="utf-8").splitlines()
+    markers = [i for i, line in enumerate(lines) if line.strip() == "<!-- INFO END -->"]
+    if len(markers) != 1:
+        raise ValueError(f"Expected one metadata end marker in {path}")
+    body = [(i, raw.strip()) for i, raw in enumerate(lines[markers[0] + 1:], markers[0] + 2) if raw.strip()]
+    if (
+        notice
+        and len(body) >= 4
+        and re.fullmatch(r"[0-9]{4}年[0-9]{1,2}月[0-9]{1,2}日", body[-1][1])
+        and re.fullmatch(r"[\u4e00-\u9fff]+", body[-2][1])
+    ):
+        body = body[:-2]
+    paras: List[Paragraph] = []
+    for i, line in body:
+        m = re.match(r"^([一二三四五六七八九十]+)、", line)
+        if m:
+            number = parse_cn_numeral(m.group(1))
+            if number != len(paras) + 1:
+                raise ValueError(f"Nonconsecutive document section in {path}:{i}")
+            paras.append(Paragraph(number, line, line_no=i))
+        elif paras:
+            if not (notice or multiline):
+                raise ValueError(f"Unscoped text after reply sections in {path}:{i}")
+            section = paras[-1]
+            item = ITEM_RE.match(line) if notice else None
+            if item:
+                number = parse_cn_numeral(item[1] or item[2])
+                if number != len(section.items) + 1:
+                    raise ValueError(f"Nonconsecutive notice item in {path}:{i}")
+                section.items.append(line)
+            elif section.items:
+                section.items[-1] += "\n" + line
+            else:
+                section.text += "\n" + line
+        # The named addressee and preamble remain in the source text.
+    if not paras:
+        raise ValueError(f"No numbered sections in {path}")
+    header = "通知正文（无条号）" if notice else ("规范正文（无条号）" if multiline else "批复正文（无条号）")
+    article = Article(law_id, 0, header, paras, [], rel_source, paras[0].line_no)
+    article.open_texture = detect_open_texture(article.full_text)
+    return [article]
+
+
+def parse_unnumbered_decision(law_id: str, path: pathlib.Path, rel_source: str) -> List[Article]:
+    """Index unnumbered decision prose as one body, not invented 第…条 labels."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    markers = [i for i, line in enumerate(lines) if line == "<!-- INFO END -->"]
+    if len(markers) != 1:
+        raise ValueError(f"Expected one metadata end marker in {path}")
+    paras = []
+    for i, line in enumerate(lines[markers[0] + 1:], markers[0] + 2):
+        if APPENDIX_STOP_RE.match(line):
+            break
+        if line.strip():
+            paras.append(Paragraph(len(paras) + 1, line, line_no=i))
+    if not paras:
+        raise ValueError(f"No decision body in {path}")
+    article = Article(law_id, 0, "决定正文（无条号）", paras, [], rel_source, paras[0].line_no)
+    article.open_texture = detect_open_texture(article.full_text)
+    return [article]
+
+
+UNNUMBERED_PARSERS = {
+    "unnumbered_reply": parse_unnumbered_reply,
+    "unnumbered_sections": lambda lid, p, rel: parse_unnumbered_reply(lid, p, rel, multiline=True),
+    "unnumbered_notice": parse_unnumbered_notice,
+    "unnumbered_signed_notice": parse_unnumbered_signed_notice,
+    "unnumbered_decision": parse_unnumbered_decision,
+}
 
 
 def china_law_article_paths(dir_path: pathlib.Path) -> List[pathlib.Path]:
@@ -503,10 +616,12 @@ SELF_SCOPE_MAP = {
     "consumer_protection_law": "本法",
     "consumer_protection_impl": "本条例",
     "legislation_law": "本法",
+    "labor_law": "本法",
     "labor_contract_law": "本法",
     "labor_contract_law_impl": "本条例",
     "labor_dispatch_interim_rules": "本规定",
     "labor_arbitration_law": "本法",
+    "migrant_worker_wage_payment_regulation": "本条例",
     "income_tax_law": "本法",
     "income_tax_impl": "本条例",
     "road_traffic_safety_law": "本法",
@@ -534,11 +649,13 @@ CROSS_STATUTE_PREFIXES = {
     "法律援助法": "legal_aid_law",
     "消费者权益保护法": "consumer_protection_law",
     "企业破产法": "enterprise_bankruptcy_law",
+    "劳动法": "labor_law",
     "劳动合同法实施条例": "labor_contract_law_impl",
     "劳动合同法": "labor_contract_law",
     "劳务派遣暂行规定": "labor_dispatch_interim_rules",
     "劳动争议调解仲裁法": "labor_arbitration_law",
     "调解仲裁法": "labor_arbitration_law",
+    "保障农民工工资支付条例": "migrant_worker_wage_payment_regulation",
     "个人所得税法": "income_tax_law",
     "道路交通安全法": "road_traffic_safety_law",
     "道路交通安全法实施条例": "road_traffic_safety_law_impl",

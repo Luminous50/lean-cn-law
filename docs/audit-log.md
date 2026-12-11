@@ -258,3 +258,21 @@
 ## 遗赠接受期限与诉讼当事人
 
 假设受遗赠人迟75天得知死讯，3月27日的同一表示在两种起算依据下结果相反。生前已知遗赠且仅缺获悉死讯日期时，案例口径仍采用死亡日，草案口径保留待认定。 [#172](https://github.com/lean-cn-law/lean-cn-law/issues/172) · [《民法典》第201、203、1121、1124、1133条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [解释（一）第44条](https://www.court.gov.cn/zixun/xiangqing/282091.html) · [石景山法院案例](https://sjsqfy.bjcourt.gov.cn/article/detail/2024/02/id/7818576.shtml) · [解释（二）征求意见稿第12条](https://www.court.gov.cn/hudong/xiangqing/516691.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#遗赠接受期限与诉讼当事人)
+
+## 第三阶段 · 专项培训服务期违约金
+
+独立审查对读《劳动合同法》第 22 条、《实施条例》第 16、26 条及两份相关最高法文件。初审核对后，将合格培训费对约定额的约束拆成独立检查，并明确第 26 条第 2 款五项仅用于核验因用人单位解除而主张的本项违约金。复核通过 696 项独立生成的 Lean 对照检查及 21 条新增定理的公理审计，确认中英映射一致，一、二期中英研究报告与 v0.2.0 逐字节一致。结论为 `VERDICT: CONVERGED`。[认领 #340](https://github.com/lean-cn-law/lean-cn-law/issues/340) · [法条与证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#专项培训服务期违约金的剩余分摊上限)
+
+## 第三阶段 · 异地全日制月最低工资标准
+
+独立只读复核对照《劳动合同法实施条例》第 14 条和《最低工资规定》第 5、7 条，核对履行地与注册地选择、待核条件、一分钱边界、五条公开定理及中英映射。按初审意见明确《劳动合同法》第 61 条跨地区劳务派遣的特别规则不在范围内，并区分未知约定与已核实无约定。修订后复核确认历史归档未变，结论为 `VERDICT: CONVERGED`。[认领 #367](https://github.com/lean-cn-law/lean-cn-law/issues/367)
+
+## 劳动仲裁终局裁决的单项金额门槛
+
+独立只读审查对照调解仲裁法第 47 条第（一）项、第 33 号令第 50 条、衔接意见（一）第 10–12 条和司法解释（一）第 19、20 条，核对了 81 条官方正文、十项语义定理的审计登记与双语生成差异。根据反馈，模型采用「劳动报酬」而非「工资」作为事项类别，限定为劳动者追索，双语映射明确区分仲裁庭分别制书与法院按非终局裁决处理同一混合裁决。 [认领 #337](https://github.com/lean-cn-law/lean-cn-law/issues/337) · [法条与证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#劳动仲裁终局裁决的单项金额门槛)
+
+## 职工个人账户养老金的计发月数
+
+国发〔2005〕38号第六部分第二段与附件的规则复算。国务院原附表与政府转载表格的 31 组数据逐项核对，正文和附表分别锁定 SHA-256。模型核验整岁范围、正除数、缺少事实、精确金额及两组算例，不增加漏洞定性或修法建议。 [议题 #361](https://github.com/lean-cn-law/lean-cn-law/issues/361) · [第三阶段条文映射](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#职工个人账户养老金的计发月数)
+
+独立复核另用精确分数对照，交由 Lean 内核复查全表 31 项除数、93 项金额和 6 项边界算例。初审发现两项生成骨架定理未登记，已补入公理审计。

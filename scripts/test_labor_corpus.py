@@ -2,18 +2,39 @@
 import hashlib
 import json
 import pathlib
+import tempfile
 import unittest
 from dataclasses import asdict
 
 from build_skeleton import historical_ref_details
-from court_sources import OfficialSource, _OfficialRedirectHandler, _validate_url, extract_official_text
+from court_sources import (
+    OfficialSource, _OfficialRedirectHandler, _validate_url, extract_official_pdf_text, extract_official_text,
+)
 from fetch_corpus import SPECS
-from parsers import Article, Paragraph, child_paths, extract_refs_for_corpus, parse_single_markdown, parse_unnumbered_reply
+from norm_sources import CorpusIndex
+from parsers import (
+    Article, Paragraph, UNNUMBERED_PARSERS, child_paths,
+    extract_refs_for_corpus, parse_single_markdown, parse_unnumbered_reply,
+)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
 class CourtSourceTests(unittest.TestCase):
+    def test_pdf_body_crosses_pages_without_rewriting_items(self):
+        body = "第一条 例：\n\n（一）保留［原字］。\n\n第二条 终。\n"
+        source = OfficialSource(
+            "https://www.mohrss.gov.cn/sample.pdf", "第一条", "第二条",
+            expected_text_sha256=hashlib.sha256(body.encode()).hexdigest(),
+            pdf_running_lines=("样本规章", "样本发布"),
+        )
+        raw = "样本规章\n 标题\n第一条\n例：\n（一） 保留［\n- 1 -\n样本发布\f样本规章\n原字］。\n第二条 终。"
+        self.assertEqual(extract_official_pdf_text(source, raw), body)
+        with self.assertRaisesRegex(ValueError, "text drift"):
+            extract_official_pdf_text(source, raw.replace("原字", "改字"))
+        with self.assertRaisesRegex(ValueError, "matches 0"):
+            extract_official_pdf_text(source, raw.replace("第二条", "第三条"))
+
     def test_scoped_content(self):
         raw = (
             '<p>第一条 本页为新闻稿。</p><div class="txt_txt">'
@@ -80,15 +101,34 @@ class CourtSourceTests(unittest.TestCase):
 
 class LaborSnapshotTests(unittest.TestCase):
     counts = {
+        "labor_law": 107,
+        "work_time_wage_conversion_2025": 0,
+        "medical_leave_regulation": 9,
         "labor_dispatch_interim_rules": 29,
         "labor_dispute_interp1": 54,
         "labor_dispute_interp2": 21,
         "public_institution_service_reply": 0,
         "trade_union_law_interp": 8,
         "work_injury_admin_interp": 10,
+        "occupational_annuity_measures": 17,
         "public_institution_personnel_interp": 3,
         "enterprise_annuity_measures": 32,
+        "women_workers_protection": 16,
     }
+
+    def test_occupational_annuity_paragraph_boundaries_and_dates(self):
+        id_ = "occupational_annuity_measures"
+        relpath = f"corpus/{id_}.md"
+        articles = {a.article_no: a for a in parse_single_markdown(id_, ROOT / relpath, relpath)}
+        for number in (4, 6, 7):
+            with self.subTest(article=number):
+                self.assertEqual([p.para_no for p in articles[number].paragraphs], [1, 2])
+        self.assertIn("2014年10月1日起实施", articles[16].paragraphs[0].text)
+        manifest = json.loads((ROOT / "corpus/manifest.json").read_text(encoding="utf-8"))
+        record = next(c for c in manifest["corpora"] if c["id"] == id_)
+        self.assertEqual(record["enacted_date"], "2015-03-27")
+        self.assertEqual(record["effective_date"], "2014-10-01")
+        self.assertEqual(record["document_number"], "国办发〔2015〕18号")
 
     def test_pinned_official_bodies_and_numbering(self):
         manifest = json.loads((ROOT / "corpus/manifest.json").read_text(encoding="utf-8"))
@@ -109,11 +149,48 @@ class LaborSnapshotTests(unittest.TestCase):
                 parsed = parse_single_markdown(id_, local, record["local_file"])
                 self.assertEqual([a.article_no for a in parsed], list(range(1, self.counts[id_]+1)))
             else:
-                (body_section,) = parse_unnumbered_reply(id_, local, record["local_file"])
+                (body_section,) = UNNUMBERED_PARSERS[record["format"]](id_, local, record["local_file"])
                 self.assertEqual(body_section.article_no, 0)
+                expected_parts = ["一", "二", "三"] if record["format"] in {"unnumbered_notice", "unnumbered_signed_notice"} else ["一", "二"]
                 self.assertEqual([p.text.partition("、")[0] for p in body_section.paragraphs],
-                                 ["一", "二"])
+                                 expected_parts)
         self.assertEqual(ids, set(self.counts))
+
+    def test_overtime_items_and_notice_parts(self):
+        index = CorpusIndex()
+        law = "labor_law"
+        notice = "work_time_wage_conversion_2025"
+        law_key = (law, 44, 0)
+        notice_key = (notice, 0, 0)
+        law_spans = index.excerpts(law_key)
+        notice_spans = index.excerpts(notice_key)
+        law_text = index.raw[index.articles[law_key].source_file]
+        notice_text = index.raw[index.articles[notice_key].source_file]
+        for item, rate in enumerate(("百分之一百五十", "百分之二百", "百分之三百"), 1):
+            self.assertTrue(any(rate in law_text[start:stop] for start, stop in law_spans[1, item]))
+        for part, marker in ((1, "20.67天/月"), (2, "21.75天"), (3, "同时废止")):
+            excerpt = "".join(notice_text[start:stop] for start, stop in notice_spans[part,])
+            self.assertIn(marker, excerpt)
+            self.assertNotIn("2025年1月1日", excerpt)
+        resolved = extract_refs_for_corpus({key: index.parsed[key] for key in (notice, law)})
+        self.assertIn((0, 2, law, 51),
+                      [(r.source_article, r.source_para, r.target_law_id, r.target_article)
+                       for r in resolved if r.source_law_id == notice and r.resolved])
+
+    def test_notice_parser_rejects_bad_parts_and_missing_signature(self):
+        parse = UNNUMBERED_PARSERS["unnumbered_signed_notice"]
+        footer = "\n人力资源社会保障部\n2025年1月1日\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "notice.md"
+            for body, error in (
+                ("一、制度工时\n正文。\n三、工资折算\n正文。" + footer, "Nonconsecutive"),
+                ("一、制度工时\n二、工资折算\n正文。" + footer, "Missing notice part or body"),
+                ("一、制度工时\n正文。", "Missing issuer and date"),
+            ):
+                with self.subTest(body=body):
+                    path.write_text("<!-- INFO END -->\n\n" + body, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, error):
+                        parse("test_notice", path, "notice.md")
 
     def test_dispatch_quota_paragraphs_and_references(self):
         statute_ids = ("labor_dispatch_interim_rules", "labor_contract_law")
@@ -138,6 +215,14 @@ class LaborSnapshotTests(unittest.TestCase):
         self.assertIn((13, 1, dispatch, 12, 1), resolved)
         self.assertIn((24, 1, labor, 92, 2), resolved)
 
+    def test_medical_leave_clause_paths(self):
+        law = "medical_leave_regulation"
+        relative = f"corpus/{law}.md"
+        articles = {a.article_no: a for a in parse_single_markdown(law, ROOT / relative, relative)}
+        self.assertEqual(child_paths(articles[3]), [[1, 1], [1, 2]])
+        self.assertEqual(len(articles[4].paragraphs), 1)
+        self.assertEqual(child_paths(articles[4]), [])
+
     def test_enterprise_annuity_positions_and_termination_reference(self):
         law = "enterprise_annuity_measures"
         relative = f"corpus/{law}.md"
@@ -150,6 +235,19 @@ class LaborSnapshotTests(unittest.TestCase):
             for r in extract_refs_for_corpus({law: articles})
             if r.resolved and r.target_law_id == law
         ])
+
+    def test_women_workers_protection_article_nine_and_appendix_boundary(self):
+        law = "women_workers_protection"
+        relative = f"corpus/{law}.md"
+        articles = {a.article_no: a for a in parse_single_markdown(law, ROOT / relative, relative)}
+        self.assertEqual([p.para_no for p in articles[9].paragraphs], [1, 2])
+        self.assertEqual([p.para_no for p in articles[16].paragraphs], [1])
+        self.assertIn("延长劳动时间或者安排夜班劳动", articles[9].paragraphs[0].text)
+        self.assertIn("每多哺乳1个婴儿每天增加1小时", articles[9].paragraphs[1].text)
+        resolved = {(r.source_article, r.source_para, r.target_article, r.target_para)
+                    for r in extract_refs_for_corpus({law: articles})
+                    if r.resolved and r.target_law_id == law}
+        self.assertIn((13, 1, 9, 1), resolved)
 
     def test_partial_repeal_is_structural_and_historical(self):
         snapshot = json.loads((ROOT / "reports/skeleton_audit.json").read_text(encoding="utf-8"))

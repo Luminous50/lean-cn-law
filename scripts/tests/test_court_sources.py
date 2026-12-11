@@ -65,6 +65,55 @@ class CourtSourcesTest(unittest.TestCase):
             with self.subTest(article_no=article_no):
                 paragraph, = articles[article_no - 1].paragraphs
                 self.assertEqual([item[:3] for item in paragraph.items], markers.split())
+    def test_personal_pension_notice_source_item_and_effective_date(self):
+        from dated_references import day_key
+        from norm_sources import CorpusIndex, Position, Rejection
+        from parsers import child_paths
+
+        corpus_id = "personal_pension_withdrawal_notice"
+        index = CorpusIndex()
+        entry = index.meta[corpus_id]
+        self.assertEqual(entry["document_number"], "人社部发〔2025〕39号")
+        self.assertEqual(entry["norm_level"], "normativeDocument")
+        provisions = list(index.parsed[corpus_id].values())
+        self.assertEqual([p.header_raw for p in provisions], [f"{n}、" for n in "一二三四五六七"])
+        self.assertEqual(child_paths(provisions[0]), [[1, n] for n in range(1, 7)])
+        self.assertTrue(provisions[0].paragraphs[1].text.startswith("参加人死亡的"))
+
+        item = Position(corpus_id, entry["sha256"], 1, 0, (1, 4))
+        quote = ("（四）申请领取个人养老金之日前12个月内，本人或配偶、未成年子女发生的与基本医保相关的医药费用支出，"
+                 "扣除医保报销后个人负担（指医保目录范围内的自付部分）累计超过本省（自治区、直辖市）"
+                 "上一年度居民人均可支配收入的；")
+        day = day_key("2025-09-01")
+        index.check_quote(item, quote, day)
+        with self.assertRaisesRegex(Rejection, "quote_mismatch"):
+            index.check_quote(item, quote.replace("超过", "达到"), day)
+        self.assertEqual(index.evidence(item, day, "source"), "edition")
+        with self.assertRaisesRegex(Rejection, "not_yet_effective"):
+            index.evidence(item, day_key("2025-08-31"), "source")
+    def test_social_insurance_implementation_locks_article_six_paragraphs(self):
+        from parsers import parse_single_markdown
+
+        root = Path(__file__).resolve().parents[2]
+        spec = next(s for s in SPECS if s.id == "social_insurance_law_implementation")
+        path = root / "corpus" / spec.local_file
+        articles = parse_single_markdown(spec.id, path, spec.local_file)
+        self.assertEqual([a.article_no for a in articles], list(range(1, 31)))
+        self.assertEqual(len(articles[5].paragraphs), 2)
+        source = replace(spec.official_source, expected_text_sha256=None)
+        html = (
+            '<div>为了实施《中华人民共和国社会保险法》，正文外。</div>'
+            '<div class="gsj_htmlcon_bot"><p>公布令与署名</p>'
+            '<p>为了实施《中华人民共和国社会保险法》，制定本规定。</p>'
+            '<p>第一章&nbsp; 关于基本养老保险</p>'
+            '<p>第六条&nbsp; 第一款。</p><p>第二款。</p>'
+            '<p>第三十条&nbsp; 施行条款。</p><p>附件：</p></div>'
+        )
+        self.assertEqual(
+            extract_official_text(source, html),
+            '为了实施《中华人民共和国社会保险法》，制定本规定。\n\n'
+            '## 第一章 关于基本养老保险\n\n第六条 第一款。\n\n第二款。\n\n第三十条 施行条款。\n',
+        )
 
     def test_pension_transition_includes_only_the_eleven_measure_articles(self):
         from parsers import child_paths, parse_single_markdown
@@ -79,6 +128,19 @@ class CourtSourcesTest(unittest.TestCase):
         body = path.read_text(encoding="utf-8").split("<!-- INFO END -->\n\n", 1)[1]
         self.assertEqual(hashlib.sha256(body.encode()).hexdigest(),
                          spec.official_source.expected_text_sha256)
+
+    def test_fund_advance_measures_are_complete_and_keep_article_6_items(self):
+        from parsers import child_paths, parse_single_markdown
+
+        spec = next(s for s in SPECS if s.id == "social_insurance_fund_advance_measures")
+        path = Path(__file__).resolve().parents[2] / "corpus" / spec.local_file
+        body = path.read_text(encoding="utf-8").split("<!-- INFO END -->\n\n", 1)[1]
+        self.assertEqual(hashlib.sha256(body.encode()).hexdigest(),
+                         spec.official_source.expected_text_sha256)
+        articles = parse_single_markdown(spec.id, path, spec.local_file)
+        self.assertEqual([a.article_no for a in articles], list(range(1, 19)))
+        self.assertEqual([len(a.paragraphs) for a in articles[5:8]], [2, 1, 1])
+        self.assertEqual(child_paths(articles[5]), [[2, 1], [2, 2], [2, 3], [2, 4]])
 
     def test_insurance_article_56_excerpt_is_complete_and_pinned(self):
         from parsers import parse_single_markdown

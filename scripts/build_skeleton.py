@@ -24,6 +24,7 @@ from civil_sources import civil_article_counts, civil_modules  # noqa: E402
 from civil_structure import structural_references  # noqa: E402
 from corpus_checksums import inspect_corpus_paths  # noqa: E402
 from dated_references import repeal_path  # noqa: E402
+import pension_payment_schedule  # noqa: E402
 from parsers import (  # noqa: E402
     Article,
     ArticleNumber,
@@ -35,31 +36,48 @@ from parsers import (  # noqa: E402
     extract_refs_for_corpus,
     parse_china_law_dir,
     parse_single_markdown,
-    parse_unnumbered_reply,
+    UNNUMBERED_PARSERS,
 )
 
 
 MODULE_NAMES: Dict[str, str] = {
     "administrative_penalty_law": "AdministrativePenaltyLaw",
     "legal_aid_law": "LegalAidLaw",
+    "shanghai_enterprise_pension_notice": "ShanghaiEnterprisePensionNotice",
+    pension_payment_schedule.CORPUS_ID: "EmployeePensionDecision",
     "pension_system_transition": "PensionSystemTransition",
+    "shanghai_resident_pension_implementation": "ShanghaiResidentPensionImplementation",
+    "shanghai_resident_pension_subsidy": "ShanghaiResidentPensionSubsidy",
     "social_insurance_law": "SocialInsuranceLaw",
+    "enterprise_pension_survivor_measures": "EnterprisePensionSurvivorMeasures",
+    "occupational_annuity_measures": "OccupationalAnnuityMeasures",
+    "social_insurance_law_implementation": "SocialInsuranceLawImplementation",
+    "social_insurance_fund_advance_measures": "SocialInsuranceFundAdvanceMeasures",
     "unemployment_insurance_regulation": "UnemploymentInsuranceRegulation",
+    "work_injury_regulation_article_35": "WorkInjuryRegulationArticle35",
     "unemployment_benefit_measures": "UnemploymentBenefitMeasures",
+    "disability_allowance_measures": "DisabilityAllowanceMeasures",
+    "personal_pension_withdrawal_notice": "PersonalPensionWithdrawalNotice",
     "insurance_law_2015_article_56": "InsuranceLawArticle56",
 
     "consumer_protection_law": "ConsumerProtectionLaw",
     "consumer_protection_impl": "ConsumerProtectionImpl",
     "legislation_law": "LegislationLaw",
     "legislation_law_2015": "LegislationLaw2015",
+    "labor_law": "LaborLaw",
+    "work_time_wage_conversion_2025": "WorkTimeWageConversion2025",
     "labor_contract_law": "LaborContractLaw",
     "labor_contract_law_2007": "LaborContractLaw2007",
     "labor_contract_law_impl": "LaborContractLawImpl",
     "labor_dispatch_interim_rules": "LaborDispatchInterimRules",
     "labor_arbitration_law": "LaborArbitrationLaw",
+    "labor_arbitration_case_rules": "LaborArbitrationCaseRules",
+    "migrant_worker_wage_payment_regulation": "MigrantWorkerWagePaymentRegulation",
     "enterprise_annuity_measures": "EnterpriseAnnuityMeasures",
     "annual_leave_regulation": "AnnualLeaveRegulation",
+    "women_workers_protection": "WomenWorkersProtection",
     "annual_leave_measures": "AnnualLeaveMeasures",
+    "medical_leave_regulation": "MedicalLeaveRegulation",
     "gradual_retirement_decision": "GradualRetirementDecision",
     "flexible_retirement_interim_measures": "FlexibleRetirementInterimMeasures",
     "pension_transfer_measures": "PensionTransferMeasures",
@@ -87,6 +105,7 @@ MODULE_NAMES: Dict[str, str] = {
     "public_institution_service_reply": "PublicInstitutionServiceReply",
     "trade_union_law_interp": "TradeUnionLawInterp",
     "work_injury_admin_interp": "WorkInjuryAdminInterp",
+    "work_injury_regulation_article_17": "WorkInjuryRegulationArticle17",
     "public_institution_personnel_interp": "PublicInstitutionPersonnelInterp",
     "beneficial_ownership_measures": "BeneficialOwnershipMeasures",
 }
@@ -528,7 +547,8 @@ def statute_repealed_locations(meta: Dict[str, Any], articles: List[Article]) ->
 
 def render_statute_files(meta: Dict[str, Any], articles: List[Article],
                          *, split_shards: bool = True,
-                         repealed: set[StatuteLocation] | None = None) -> dict[str, str]:
+                         repealed: set[StatuteLocation] | None = None,
+                         supplementary_decls: List[str] | None = None) -> dict[str, str]:
     mod = MODULE_NAMES[meta["id"]]
     sharded = split_shards and meta["id"] in SHARDED_STATUTES and bool(articles)
     files: dict[str, str] = {}
@@ -536,6 +556,8 @@ def render_statute_files(meta: Dict[str, Any], articles: List[Article],
              range(0, len(articles), SHARD_SIZE)] if sharded else []
     numbered = sum(a.article_no != 0 for a in articles)
     scope = f"{numbered} 条" if numbered else f"{len(articles)} 个无条号正文节点"
+    if meta.get("format") == "enumerated_md":
+        scope = f"{numbered} 个按原文序号索引的正文段"
     alignment = (
         f"（对照 `lexifina/china-law`: `{meta['china_law_path']}`）"
         if meta["china_law_path"] else ""
@@ -647,6 +669,7 @@ def render_statute_files(meta: Dict[str, Any], articles: List[Article],
             f'    expectedStartArticle := {meta["expected_start_article"]}',
             "    sections := sections }",
             "",
+            *(supplementary_decls or []),
             f"end CnLaw.Generated.{mod}",
         ]
     )
@@ -1113,18 +1136,22 @@ def main() -> int:
     for c in corpora:
         path, _ = inspect_corpus_paths(ROOT, c)
         corpus_format = c.get("format", "single_md")
-        unnumbered = corpus_format in {"unnumbered_reply", "unnumbered_sections"}
+        unnumbered = corpus_format in UNNUMBERED_PARSERS
         if corpus_format == "per_article_dir":
             arts = parse_china_law_dir(c["id"], path, rel_root=ROOT)
         elif unnumbered:
-            arts = parse_unnumbered_reply(
-                c["id"], path, c["local_file"], multiline=corpus_format == "unnumbered_sections",
-            )
-        else:
+            arts = UNNUMBERED_PARSERS[corpus_format](c["id"], path, c["local_file"])
+        elif corpus_format in ("single_md", "enumerated_md"):
             source_bytes = path.read_bytes() if c["id"] in registered_authorities else None
             if source_bytes is not None:
                 authority_digests[c["id"]] = hashlib.sha256(source_bytes).hexdigest()
-            arts = parse_single_markdown(c["id"], path, c["local_file"], source_bytes=source_bytes)
+            arts = parse_single_markdown(
+                c["id"], path, c["local_file"],
+                source_bytes=source_bytes,
+                enumerated=corpus_format == "enumerated_md",
+            )
+        else:
+            raise ValueError(f"Unsupported corpus format for {c['id']}: {corpus_format}")
         if c["id"] in civil_counts and len(arts) != civil_counts[c["id"]]:
             raise ValueError(f"{c['id']}: expected {civil_counts[c['id']]} official numbered articles, got {len(arts)}")
         if c["id"] == "criminal_law_general":
@@ -1263,7 +1290,13 @@ def main() -> int:
     generated_dir = ROOT / "CnLaw" / "Generated"
     for c in editions:
         law = c["id"]
-        for relative, source in render_statute_files(c, parsed_articles[law], repealed=repealed_by_statute[law]).items():
+        supplementary_decls = None
+        if law == pension_payment_schedule.CORPUS_ID:
+            body = (ROOT / c["local_file"]).read_text(encoding="utf-8")
+            supplementary_decls = pension_payment_schedule.lean_schedule(body)
+        for relative, source in render_statute_files(
+            c, parsed_articles[law], repealed=repealed_by_statute[law], supplementary_decls=supplementary_decls,
+        ).items():
             outputs[generated_dir / relative] = source
 
     outputs[ROOT / "CnLaw" / "Generated" / "SkeletonProofs.lean"] = render_skeleton_proofs(

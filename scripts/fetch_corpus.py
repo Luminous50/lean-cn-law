@@ -27,9 +27,12 @@ from pinned_mirror import (
     validate_candidate, verify_mirror_files,
 )
 from tax_schedules import SCHEDULE_SOURCE, with_official_schedules
+import pension_payment_schedule
 import retirement_appendices
 from civil_sources import civil_specs
-from court_sources import OfficialSource, extract_official_text, fetch_official_html, fetch_official_text
+from court_sources import (
+    OfficialSource, extract_official_pdf_text, extract_official_text, fetch_official_html, fetch_official_text,
+)
 
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -79,6 +82,140 @@ class CorpusSpec:
 
 SPECS: List[CorpusSpec] = [
     CorpusSpec(
+        id="shanghai_resident_pension_implementation",
+        local_file="shanghai_resident_pension_implementation.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="上海市人力资源和社会保障局 上海市财政局 国家税务总局上海市税务局关于实施《上海市城乡居民基本养老保险办法》若干问题处理意见的通知",
+        title_en="Shanghai Notice on Implementing the Measures for Basic Pension Insurance for Urban and Rural Residents",
+        norm_level="normativeDocument",
+        enacted_date="2024-03-20",
+        amended_date="2024-03-20",
+        effective_date="2024-05-01",
+        expected_start_article=0,
+        document_number="沪人社规〔2024〕4号",
+        corpus_format="unnumbered_notice",
+        official_source=OfficialSource(
+            url="https://rsj.sh.gov.cn/tshbx_17729/20240424/t0035_1423725.html",
+            body_selector="id:ivs_content",
+            start_marker="各区人力资源和社会保障局、财政局、税务局",
+            end_marker="十三、本通知自",
+            expected_text_sha256="ef9c85bf85326f8ba9b6be1666a8b11b40d572702f8207d703a51c32a5b8ba24",
+            mark_headings=False,
+        ),
+    ),
+    CorpusSpec(
+        id="shanghai_resident_pension_subsidy",
+        local_file="shanghai_resident_pension_subsidy.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="上海市人力资源和社会保障局 上海市财政局关于上海市城乡居民基本养老保险个人缴费和政府补贴标准有关事项的通知",
+        title_en="Shanghai Notice on Individual Contribution and Government Subsidy Standards for Basic Pension Insurance for Urban and Rural Residents",
+        norm_level="normativeDocument",
+        enacted_date="2024-03-20",
+        amended_date="2024-03-20",
+        effective_date="2024-05-01",
+        expected_start_article=0,
+        document_number="沪人社规〔2024〕5号",
+        corpus_format="unnumbered_notice",
+        official_source=OfficialSource(
+            url="https://www.shanghai.gov.cn/gwk/search/content/t0035_1423726",
+            body_selector="id:ivs_content",
+            start_marker="各区人力资源和社会保障局、财政局",
+            end_marker="三、本通知自",
+            expected_text_sha256="ed87107d8c1136df5398e6cef57a7dfef42dbaff63910502b9024b37dc86fc9f",
+            mark_headings=False,
+        ),
+    ),
+    CorpusSpec(
+        id="migrant_worker_wage_payment_regulation",
+        local_file="migrant_worker_wage_payment_regulation.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="保障农民工工资支付条例",
+        title_en="Regulations on Ensuring Wage Payments to Migrant Workers",
+        norm_level="adminRegulation",
+        enacted_date="2019-12-04",
+        amended_date="2019-12-30",
+        effective_date="2020-05-01",
+        expected_start_article=1,
+        document_number="中华人民共和国国务院令第724号",
+        official_source=OfficialSource(
+            url="https://xzfg.moj.gov.cn/mobile/law/detail?LawID=449",
+            body_selector="class:conter-bottom",
+            start_marker="第一章 总则",
+            end_marker="第六十四条 本条例自2020年5月1日起施行。",
+            expected_text_sha256="2a56d4c50686de1adcbf528186647fe3bed286e2bcd8f99ea35721c3bf2d1fd9",
+        ),
+    ),
+    CorpusSpec(
+        id="medical_leave_regulation",
+        local_file="medical_leave_regulation.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="企业职工患病或非因工负伤医疗期规定",
+        title_en="Provisions on the Medical Leave Period for Enterprise Employees with Illness or Non-Work Injury",
+        norm_level="departmentalRule",
+        enacted_date="1994-12-01",
+        amended_date="1994-12-01",
+        effective_date="1995-01-01",
+        expected_start_article=1,
+        document_number="劳部发〔1994〕479号",
+        official_source=OfficialSource(
+            url="https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229611332535578.pdf",
+            start_marker="第一条",
+            end_marker="第九条",
+            expected_text_sha256="c9939b9055ad84b1e840122da60f86853b2ffc99e6c98687dd73599ce3335715",
+            pdf_running_lines=("人力资源社会保障部规章", "人力资源社会保障部发布"),
+        ),
+    ),
+    CorpusSpec(
+        id="shanghai_enterprise_pension_notice",
+        local_file="shanghai_enterprise_pension_notice.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="上海市人力资源和社会保障局关于本市企业基本养老金计发办法的通知",
+        title_en="Shanghai Notice on Calculating Basic Pensions for Enterprise Employees",
+        norm_level="normativeDocument",
+        enacted_date="2026-07-24",
+        amended_date="2026-07-24",
+        effective_date="2026-08-16",
+        expected_start_article=0,
+        document_number="沪人社规〔2026〕16号",
+        corpus_format="unnumbered_notice",
+        official_source=OfficialSource(
+            url="https://www.shanghai.gov.cn/gwk/search/content/t0035_1443100",
+            body_selector="id:ivs_content",
+            start_marker="市政府各委、办、局",
+            end_marker="五、本通知自2026年8月16日起实施",
+            mark_headings=False,
+            expected_text_sha256="b72a6604ac6c480e82da145a411c926db68c8a54a70aa63034ac6b8d83967069",
+        ),
+    ),
+    CorpusSpec(
+        id=pension_payment_schedule.CORPUS_ID,
+        local_file="employee_pension_decision.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="国务院关于完善企业职工基本养老保险制度的决定",
+        title_en="State Council Decision on Improving the Basic Pension Insurance System for Enterprise Employees",
+        norm_level="normativeDocument",
+        enacted_date="2005-12-03",
+        amended_date="2005-12-03",
+        effective_date="2005-12-03",
+        expected_start_article=0,
+        document_number="国发〔2005〕38号",
+        corpus_format="unnumbered_decision",
+        official_source=OfficialSource(
+            url="https://www.gov.cn/zhengce/zhengceku/2008-03/28/content_7376.htm",
+            body_selector="id:Zoom",
+            start_marker="各省、自治区、直辖市人民政府，国务院各部委、各直属机构：",
+            end_marker="二○○五年十二月三日",
+            mark_headings=False,
+            expected_text_sha256="64772aa05fff1debc363cc67e9be303fb32b091a01e54de99cf0470ea40b2453",
+        ),
+    ),
+    CorpusSpec(
         id="pension_system_transition",
         local_file="pension_system_transition.md",
         lawrefbook_path="",
@@ -122,6 +259,93 @@ SPECS: List[CorpusSpec] = [
         document_number="中华人民共和国主席令第25号（2018年修法决定）",
     ),
     CorpusSpec(
+        id="enterprise_pension_survivor_measures",
+        local_file="enterprise_pension_survivor_measures.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="企业职工基本养老保险遗属待遇暂行办法",
+        title_en="Interim Measures on Survivor Benefits under Basic Pension Insurance for Enterprise Employees",
+        norm_level="normativeDocument",
+        enacted_date="2021-02-26",
+        amended_date="2021-02-26",
+        effective_date="2021-09-01",
+        expected_start_article=1,
+        parent_law_id="social_insurance_law",
+        official_source=OfficialSource(
+            url="https://hrss.jl.gov.cn/shbx/ylbx/qyzgylbx/202111/t20211130_8305110.html",
+            body_selector="class:TRS_Editor",
+            start_marker="第一条",
+            end_marker="第十条",
+            expected_text_sha256="df092b8cb803c286cf80f77d4a5ec83e57ed4f15dfaabb93779c3d059d3731bc",
+        ),
+        document_number="人社部发〔2021〕18号",
+    ),
+    CorpusSpec(
+        id="occupational_annuity_measures",
+        local_file="occupational_annuity_measures.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="机关事业单位职业年金办法",
+        title_en="Measures on Occupational Annuities for Government Agencies and Public Institutions",
+        norm_level="normativeDocument",
+        enacted_date="2015-03-27",
+        amended_date="2015-03-27",
+        effective_date="2014-10-01",
+        expected_start_article=1,
+        document_number="国办发〔2015〕18号",
+        official_source=OfficialSource(
+            url="https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201504/t20150406_1213145.htm",
+            body_selector="class:TRS_Editor",
+            start_marker="第一条",
+            end_marker="第十七条",
+            expected_text_sha256="b4ca614b114883db9208e6dbd352d23c87e9b8ce58e3de4ff3e2d7aa69510035",
+        ),
+    ),
+    CorpusSpec(
+        id="social_insurance_law_implementation",
+        local_file="social_insurance_law_implementation.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="实施《中华人民共和国社会保险法》若干规定",
+        title_en="Several Provisions on Implementing the Social Insurance Law of the People's Republic of China",
+        norm_level="departmentalRule",
+        enacted_date="2011-06-29",
+        amended_date="2011-06-29",
+        effective_date="2011-07-01",
+        expected_start_article=1,
+        parent_law_id="social_insurance_law",
+        document_number="中华人民共和国人力资源和社会保障部令第13号",
+        official_source=OfficialSource(
+            url="https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html",
+            body_selector="class:gsj_htmlcon_bot",
+            start_marker="为了实施《中华人民共和国社会保险法》",
+            end_marker="第三十条",
+            expected_text_sha256="48647249fa41a67be88b513e51381733b47bf7175ef2de80b7079362ace7132a",
+        ),
+    ),
+    CorpusSpec(
+        id="social_insurance_fund_advance_measures",
+        local_file="social_insurance_fund_advance_measures.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="社会保险基金先行支付暂行办法",
+        title_en="Interim Measures for Advance Payment by Social Insurance Funds",
+        norm_level="departmentalRule",
+        enacted_date="2011-06-29",
+        amended_date="2018-12-14",
+        effective_date="2018-12-14",
+        expected_start_article=1,
+        parent_law_id="social_insurance_law",
+        document_number="人力资源和社会保障部令第15号（第38号令修订）",
+        official_source=OfficialSource(
+            url="https://fgk.chinatax.gov.cn/zcfgk/c100013/c5192939/content.html",
+            body_selector="class:arc_cont",
+            start_marker="第一条",
+            end_marker="第十八条",
+            expected_text_sha256="3f905973f762755072f3dd459db4fbc7f4462066e72edb2d61fe1f01dfca480c",
+        ),
+    ),
+    CorpusSpec(
         id="unemployment_insurance_regulation",
         local_file="unemployment_insurance_regulation.md",
         lawrefbook_path="",
@@ -141,6 +365,27 @@ SPECS: List[CorpusSpec] = [
             expected_text_sha256="8529352f2730250b762294a32e32b9ca450e2059f56742b407aa77c9c1586780",
         ),
         document_number="中华人民共和国国务院令第258号",
+    ),
+    CorpusSpec(
+        id="work_injury_regulation_article_35",
+        local_file="work_injury_regulation_article_35.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="工伤保险条例（第三十五条节录）",
+        title_en="Work Injury Insurance Regulations (Article 35 excerpt)",
+        norm_level="adminRegulation",
+        enacted_date="2003-04-27",
+        amended_date="2010-12-20",
+        effective_date="2011-01-01",
+        expected_start_article=35,
+        document_number="中华人民共和国国务院令第586号（修改决定）",
+        official_source=OfficialSource(
+            url="https://xzfg.moj.gov.cn/front/law/detail?LawID=610",
+            body_selector="class:law-chapter",
+            start_marker="第三十五条 职工因工致残被鉴定为一级至四级伤残的",
+            end_marker="职工因工致残被鉴定为一级至四级伤残的，由用人单位和职工个人以伤残津贴为基数，缴纳基本医疗保险费。",
+            expected_text_sha256="5aca5ac18ec64f914041e614242b42ee9ddf00af1f407761521df268297f22b2",
+        ),
     ),
     CorpusSpec(
         id="unemployment_benefit_measures",
@@ -163,6 +408,95 @@ SPECS: List[CorpusSpec] = [
             expected_text_sha256="51eafef11bbdeb8be5060e2db39c258029a3f3ebce74a50318f9af73f4a6888c",
         ),
         document_number="劳动保障部令第8号（人力资源社会保障部令第53号第三次修订）",
+    ),
+    CorpusSpec(
+        id="disability_allowance_measures",
+        local_file="disability_allowance_measures.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="企业职工基本养老保险病残津贴暂行办法",
+        title_en="Interim Measures on Sickness and Disability Allowances under Basic Pension Insurance for Enterprise Employees",
+        norm_level="normativeDocument",
+        enacted_date="2024-09-27",
+        amended_date="2024-09-27",
+        effective_date="2025-01-01",
+        expected_start_article=1,
+        parent_law_id="social_insurance_law",
+        document_number="人社部发〔2024〕72号",
+        official_source=OfficialSource(
+            url="https://app.www.gov.cn/govdata/gov/202410/19/520811/article.html",
+            body_selector="id:articleins",
+            start_marker="第一条",
+            end_marker="第十四条",
+            expected_text_sha256="295d0044c2a4a00690f9919359e7f2422bc1f66723a105e6f7cce3d103821960",
+        ),
+    ),
+    CorpusSpec(
+        id="personal_pension_withdrawal_notice",
+        local_file="personal_pension_withdrawal_notice.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="关于领取个人养老金有关问题的通知",
+        title_en="Notice on Matters Concerning Withdrawals from Personal Pensions",
+        norm_level="normativeDocument",
+        enacted_date="2025-07-13",
+        amended_date="2025-07-13",
+        effective_date="2025-09-01",
+        expected_start_article=1,
+        document_number="人社部发〔2025〕39号",
+        corpus_format="enumerated_md",
+        official_source=OfficialSource(
+            url="https://app.www.gov.cn/govdata/gov/202508/19/534954/article.html",
+            body_selector="id:articleins",
+            start_marker="人社部发〔2025〕39号",
+            end_marker="七、本通知自2025年9月1日起实施。",
+            mark_headings=False,
+            expected_text_sha256="933c6d65d5965ba6fdd402c1c32bd2b57fcb80cc29d5c10f12983c471b6dbaec",
+        ),
+    ),
+    CorpusSpec(
+        id="labor_law",
+        local_file="labor_law.md",
+        lawrefbook_path="",
+        china_law_path="法律/劳动法",
+        title_zh="中华人民共和国劳动法",
+        title_en="Labor Law of the People's Republic of China",
+        norm_level="nationalLaw",
+        enacted_date="1994-07-05",
+        amended_date="2018-12-29",
+        effective_date="2018-12-29",
+        expected_start_article=1,
+        official_source=OfficialSource(
+            url="https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201912/t20191219_1309776.html",
+            body_selector="class:trs_paper_default",
+            start_marker="（1994年7月5日第八届全国人民代表大会常务委员会第八次会议通过",
+            end_marker="第一百零七条",
+            expected_text_sha256="18fedfa43fa832908d7c3c7e694b22d0d128efe5cfb1ff2bcb5b02a2b8b2b7fb",
+        ),
+    ),
+    CorpusSpec(
+        id="work_time_wage_conversion_2025",
+        local_file="work_time_wage_conversion_2025.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="人力资源社会保障部关于职工全年月平均工作时间和工资折算问题的通知",
+        title_en="MOHRSS Notice on Average Working Time and Wage Conversion",
+        norm_level="normativeDocument",
+        enacted_date="2025-01-01",
+        amended_date="2025-01-01",
+        effective_date="2025-01-01",
+        expected_start_article=0,
+        parent_law_id="labor_law",
+        document_number="人社部发〔2025〕2号",
+        corpus_format="unnumbered_signed_notice",
+        official_source=OfficialSource(
+            url="https://app.www.gov.cn/govdata/gov/202501/02/523227/article.html",
+            body_selector="id:articleins",
+            start_marker="人社部发〔2025〕2号",
+            end_marker="2025年1月1日",
+            mark_headings=False,
+            expected_text_sha256="db5f393a8f3600a0a6df8c7e60db807cde09a79de9e06a20d307744e329731c9",
+        ),
     ),
     CorpusSpec(
         id="labor_contract_law",
@@ -235,6 +569,28 @@ SPECS: List[CorpusSpec] = [
             expected_text_sha256="83a445c446008032dd0892282542dd2b8ed2843779a19a9d0f0889a5942498e3",
         ),
         document_number="中华人民共和国主席令第八十号",
+    ),
+    CorpusSpec(
+        id="labor_arbitration_case_rules",
+        local_file="labor_arbitration_case_rules.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="劳动人事争议仲裁办案规则",
+        title_en="Rules for Handling Labor and Personnel Dispute Arbitration Cases",
+        norm_level="departmentalRule",
+        enacted_date="2017-04-24",
+        amended_date="2017-05-08",
+        effective_date="2017-07-01",
+        expected_start_article=1,
+        parent_law_id="labor_arbitration_law",
+        official_source=OfficialSource(
+            url="https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388307.html",
+            body_selector="id:ivs_content",
+            start_marker="第一章总则",
+            end_marker="第八十一条",
+            expected_text_sha256="3f36bd35f3557fce6ff0270c1fc394000ab98b2f09f58a17eb10f91552588e3c",
+        ),
+        document_number="中华人民共和国人力资源和社会保障部令第33号",
     ),
     CorpusSpec(
         id="annual_leave_regulation",
@@ -829,6 +1185,22 @@ SPECS.append(CorpusSpec(
     ),
 ))
 
+SPECS.append(CorpusSpec(
+    id="work_injury_regulation_article_17", local_file="work_injury_regulation_article_17.md",
+    lawrefbook_path="", china_law_path="",
+    title_zh="工伤保险条例（第十七条节录）",
+    title_en="Regulation on Work Injury Insurance (Article 17 excerpt)",
+    norm_level="adminRegulation", enacted_date="2003-04-27", amended_date="2010-12-20",
+    effective_date="2011-01-01", expected_start_article=17,
+    document_number="国务院令第375号（国务院令第586号修订）",
+    official_source=OfficialSource(
+        url="https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610",
+        body_selector="class:conter-bottom", start_marker="第十七条",
+        end_marker="用人单位未在本条第一款规定的时限内提交",
+        expected_text_sha256="bdb5baf5a6aee6a86560b831b9ca1ac82a383a42d81ebe4d9de42d5ba3188d44",
+    ),
+))
+
 # Consumer fraud: official full-text editions, issue #189.
 SPECS.extend([
     CorpusSpec(
@@ -937,6 +1309,27 @@ SPECS.extend([
             expected_text_sha256="9e17647cbba97e3dee9c94b70fbb833009f29193a73a525dee7343b2c57b5989",
         ),
     ),
+    CorpusSpec(
+        id="women_workers_protection",
+        local_file="women_workers_protection.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="女职工劳动保护特别规定",
+        title_en="Special Provisions on Labor Protection of Female Employees",
+        norm_level="adminRegulation",
+        enacted_date="2012-04-18",
+        amended_date="2012-04-28",
+        effective_date="2012-04-28",
+        expected_start_article=1,
+        official_source=OfficialSource(
+            url="https://xzfg.moj.gov.cn/front/law/detail?LawID=343",
+            body_selector="class:law-chapter",
+            start_marker="(2012年4月18日",
+            end_marker="(二)作业场所空气中锰",
+            expected_text_sha256="680a584b401d9c70f9dcb529636d85eadc16ca1f787a7699538f332e02e05518",
+        ),
+        document_number="中华人民共和国国务院令第619号",
+    ),
 ])
 
 
@@ -1007,6 +1400,118 @@ def entry_metadata(spec: CorpusSpec, source_url: str, **checksums) -> dict:
             rows.append(row)
         entry["repealed_paragraphs"] = rows
     return entry
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", nargs="+", choices=[s.id for s in SPECS],
+                        help="Refresh these entries, verifying SHA-256 of all other entries.")
+    parser.add_argument("--official-html-dir", type=pathlib.Path,
+                        help="Read <corpus-id>.html snapshots (plus income_tax_schedules.html, "
+                             "retirement_appendices.html or pension_payment_schedule.html "
+                             "for the respective appendices).")
+    parser.add_argument("--official-pdf-text-dir", type=pathlib.Path,
+                        help="Read <corpus-id>.txt from official PDFs instead of downloading and extracting them.")
+    args = parser.parse_args()
+    selected = args.only
+    manifest_path = CORPUS_DIR / "manifest.json"
+    previous = {}
+    if selected:
+        prior = json.loads(manifest_path.read_text(encoding="utf-8"))
+        previous = {c["id"]: c for c in prior["corpora"] + prior.get("historical_editions", [])}
+    CORPUS_DIR.mkdir(parents=True, exist_ok=True)
+    entries = []
+    pending: list[tuple[pathlib.Path, bytes]] = []
+    for spec in SPECS:
+        if selected and spec.id not in selected:
+            if spec.id not in previous:
+                raise ValueError(f"Unfetched corpus entry {spec.id}: include it in --only")
+            entry = previous[spec.id]
+            if hashlib.sha256((ROOT / entry["local_file"]).read_bytes()).hexdigest() != entry["sha256"]:
+                raise ValueError(f"Existing corpus SHA-256 mismatch: {spec.id}")
+            entries.append(entry)
+            continue
+        if spec.official_source:
+            if spec.official_source.pdf_running_lines and args.official_pdf_text_dir:
+                snapshot = args.official_pdf_text_dir / f"{spec.id}.txt"
+                body = extract_official_pdf_text(spec.official_source, snapshot.read_text(encoding="utf-8-sig"))
+            elif args.official_html_dir and not spec.official_source.pdf_running_lines:
+                snapshot = args.official_html_dir / f"{spec.id}.html"
+                if not spec.official_source.expected_text_sha256:
+                    raise ValueError(f"Offline source must be pinned: {spec.id}")
+                body = extract_official_text(
+                    spec.official_source, snapshot.read_text(encoding="utf-8-sig"),
+                )
+            else:
+                body = fetch_official_text(spec.official_source)
+            source_url = spec.official_source.url
+            text = (
+                f"# {spec.title_zh}\n\n"
+                f"来源：{source_url}\n\n"
+                f"文号：{spec.document_number or '见官方原文'}；版本日期：{spec.amended_date}；"
+                f"生效日期：{spec.effective_date}。\n\n"
+                f"<!-- INFO END -->\n\n{body}"
+            )
+        else:
+            text, source_url = fetch_raw_text(spec.lawrefbook_path)
+        if spec.id == "income_tax_law":
+            if args.official_html_dir:
+                snapshot = args.official_html_dir / "income_tax_schedules.html"
+                appendix = extract_official_text(SCHEDULE_SOURCE, snapshot.read_text(encoding="utf-8-sig"))
+            else:
+                appendix = fetch_official_text(SCHEDULE_SOURCE)
+            text = with_official_schedules(text, appendix)
+        if spec.id == retirement_appendices.CORPUS_ID:
+            appendix_html = (
+                (args.official_html_dir / "retirement_appendices.html").read_text(encoding="utf-8-sig")
+                if args.official_html_dir else fetch_official_html(retirement_appendices.SOURCE_URL)
+            )
+            text += "\n" + retirement_appendices.extract_appendices(appendix_html)
+        if spec.id == pension_payment_schedule.CORPUS_ID:
+            appendix_html = (
+                (args.official_html_dir / "pension_payment_schedule.html").read_text(encoding="utf-8-sig")
+                if args.official_html_dir else fetch_official_html(pension_payment_schedule.SOURCE_URL)
+            )
+            text += "\n" + pension_payment_schedule.extract_appendix(appendix_html)
+        normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+        if not normalized.endswith("\n"):
+            normalized += "\n"
+        out_path = CORPUS_DIR / spec.local_file
+        data = normalized.encode("utf-8")
+        pending.append((out_path, data))
+        sha256 = hashlib.sha256(data).hexdigest()
+        entry = {
+            "id": spec.id,
+            "local_file": f"corpus/{spec.local_file}",
+            "lawrefbook_path": spec.lawrefbook_path,
+            "china_law_path": spec.china_law_path,
+            "source_url": source_url,
+            "title_zh": spec.title_zh,
+            "title_en": spec.title_en,
+            "norm_level": spec.norm_level,
+            "enacted_date": spec.enacted_date,
+            "amended_date": spec.amended_date,
+            "effective_date": spec.effective_date,
+            "expected_start_article": spec.expected_start_article,
+            "parent_law_id": spec.parent_law_id,
+            "sha256": sha256,
+            "bytes": len(data),
+            "lines": normalized.count("\n"),
+        }
+        if spec.id == "income_tax_law":
+            entry["schedule_source_url"] = SCHEDULE_SOURCE.url
+        if spec.id == retirement_appendices.CORPUS_ID:
+            entry["appendix_source_url"] = retirement_appendices.SOURCE_URL
+        if spec.id == pension_payment_schedule.CORPUS_ID:
+            entry["appendix_source_url"] = pension_payment_schedule.SOURCE_URL
+        if spec.document_number:
+            entry["document_number"] = spec.document_number
+        if spec.historical_edition_of:
+            entry["historical_edition_of"] = spec.historical_edition_of
+        if spec.corpus_format != "single_md":
+            entry["format"] = spec.corpus_format
+        if spec.repealed_paragraphs:
+            entry["repealed_paragraphs"] = [asdict(r) for r in spec.repealed_paragraphs]
+        entries.append(entry)
+        print(f"Fetched {spec.local_file}: {len(normalized.splitlines())} lines, sha256={sha256[:12]}...")
 
 
 def verify_pinned_entry(spec: CorpusSpec, entry: dict, verified: dict[str, bytes],
