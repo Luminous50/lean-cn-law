@@ -32,6 +32,7 @@ import CnLaw.Generated.SkeletonProofs
 import CnLaw.Generated.DatedReferenceData
 import CnLaw.Semantics.SmallLowProfitCIT
 import CnLaw.Semantics.LaborContract
+import CnLaw.Semantics.CrossLocalMinimumWage
 import CnLaw.Semantics.NonFullTimeWork
 
 import CnLaw.Semantics.LaborDispatchRatio

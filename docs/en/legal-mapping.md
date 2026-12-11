@@ -1095,3 +1095,20 @@ Corpus sources: `corpus/civil_code_property.md` (Arts. 235, 332, 359, 366–371,
 | Art. 462(2) vs. Art. 235: 1-year exclusion period immune to suspension, `none` claim branch, and day-365 vs. day-366 cliff | `isPossessionRecoveryAlive`, `isOwnerVindicationBarredByArt462` | `art462_exclusion_period_immune_to_suspension`, `art462_none_claim_not_alive`, `art462_vs_art235_one_year_cliff_concrete` |
 
 **Scope boundaries:** Residential renewal fee rules, non-residential renewal approvals, testamentary habitation validity (Art. 371), leap-year calendar differences (365-day model), and nuisance/damages remedies remain external.
+
+---
+
+## Implementing Regulation of the Labor Contract Law, Article 14 — Monthly Minimum Wage Across Localities
+
+This section fills the locality-selection gap listed in Section VIII for Article 14, limited to full-time monthly minimum wages. It does not change the probationary or part-time wage models. It reuses the [existing corpus](../../corpus/labor_contract_law_impl.md#L41) for State Council Order No. 535, promulgated and effective on September 18, 2008. Article 5 of the *Provisions on Minimum Wages* distinguishes full-time monthly rates from part-time hourly rates, and Article 7 permits different rates within a provincial-level jurisdiction. The model does not look up local rates, calculate actual wages owed, or address other matters covered by Article 14. [National Administrative Regulations Database, Art. 14](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=284) · [Provisions on Minimum Wages, Arts. 5 and 7](https://fgw.sh.gov.cn/ys-laogong-1.5.2.2-h5/20240125/aec0ebbdd6ac4528a636db6eb39aabfb.html)
+
+In [`CrossLocalMinimumWage`](../../CnLaw/Semantics/CrossLocalMinimumWage.lean), `article14` points to the existing skeleton. The caller must first establish that Article 14 applies. The model does not cover the special rule for cross-region agency dispatch in Article 61 of the Labor Contract Law. Pass verified facts about the localities, rates, and agreement to `selectMonthlyMinimum`, using `none` for unknown facts. An unverified agreement is not a confirmed absence of agreement. Input rates are in whole fen per month for the same period. A selection identifies both the locality and the amount. The employer's registered place is selected only when its rate is strictly higher and the parties have clearly agreed to apply its rules. The agreement's content, existence, and validity are external determinations. The model imposes no extra writing requirement. [Labor Contract Law, Art. 61](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html)
+
+| Check | Theorems |
+|---|---|
+| Select the registered place only for a strictly higher rate and a qualifying agreement | `registration_iff` |
+| Select the place of performance if the absence of such an agreement is established or the registered-place rate is known not to be higher, even if the other fact is missing | `performance_iff` |
+| Return no amount if the performance rate or the locality relationship is unknown, or if a fact essential to the exception is missing. Confirmed same-place cases are out of scope and zero rates are invalid. All three groups return `none` | `pending_iff`, `zero_rates_pending` |
+| Equal rates select the place of performance. If the registered-place rate is one fen higher, it applies with a qualifying agreement, and an unknown agreement fact leaves the choice unresolved | `one_fen_boundary` |
+
+For hypothetical monthly rates of CNY 2,500 at the place of performance and CNY 2,800 at the registered place, select CNY 2,500 if the absence of such an agreement is established and CNY 2,800 if the agreement is established. If the registered-place rate is CNY 2,400, select CNY 2,500 even with an agreement. This section verifies the existing rule and reports no new defect or amendment proposal.

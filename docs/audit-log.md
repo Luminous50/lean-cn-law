@@ -250,3 +250,7 @@
 ## 遗赠接受期限与诉讼当事人
 
 假设受遗赠人迟75天得知死讯，3月27日的同一表示在两种起算依据下结果相反。生前已知遗赠且仅缺获悉死讯日期时，案例口径仍采用死亡日，草案口径保留待认定。 [#172](https://github.com/lean-cn-law/lean-cn-law/issues/172) · [《民法典》第201、203、1121、1124、1133条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [解释（一）第44条](https://www.court.gov.cn/zixun/xiangqing/282091.html) · [石景山法院案例](https://sjsqfy.bjcourt.gov.cn/article/detail/2024/02/id/7818576.shtml) · [解释（二）征求意见稿第12条](https://www.court.gov.cn/hudong/xiangqing/516691.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#遗赠接受期限与诉讼当事人)
+
+## 第三阶段 · 异地全日制月最低工资标准
+
+独立只读复核对照《劳动合同法实施条例》第 14 条和《最低工资规定》第 5、7 条，核对履行地与注册地选择、待核条件、一分钱边界、五条公开定理及中英映射。按初审意见明确《劳动合同法》第 61 条跨地区劳务派遣的特别规则不在范围内，并区分未知约定与已核实无约定。修订后复核确认历史归档未变，结论为 `VERDICT: CONVERGED`。[认领 #367](https://github.com/lean-cn-law/lean-cn-law/issues/367)

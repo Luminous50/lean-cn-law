@@ -1095,3 +1095,20 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 462 条第 2 款 vs 第 235 条：1 年除斥期间免疫中止延长、`none` 未主张分支与第 365 vs 366 日断崖 | `isPossessionRecoveryAlive`, `isOwnerVindicationBarredByArt462` | `art462_exclusion_period_immune_to_suspension`, `art462_none_claim_not_alive`, `art462_vs_art235_one_year_cliff_concrete` |
 
 **建模边界：**住宅续期费用减免细则、非住宅续期审批、遗嘱设立居住权（第 371 条）效力审查、平年 365 日与闰年差异及妨害排除/损害赔偿请求权不在本模块内。
+
+---
+
+## 《劳动合同法实施条例》第 14 条：异地用工的月最低工资标准
+
+本节补齐第八节所列的第 14 条地区标准选择缺口，限于全日制月最低工资，不改动试用期或非全日制工资模型。复用[既有语料](../corpus/labor_contract_law_impl.md#L41)，对应国务院令第 535 号（2008 年 9 月 18 日公布并施行）。《最低工资规定》第 5 条区分全日制月标准与非全日制小时标准，第 7 条允许同一省级行政区域内的不同地区采用不同标准。模型不查询地方标准、不核算实际应付工资，也不处理第 14 条所列其他事项。[国家行政法规库第 14 条](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=284) · [《最低工资规定》第 5、7 条](https://fgw.sh.gov.cn/ys-laogong-1.5.2.2-h5/20240125/aec0ebbdd6ac4528a636db6eb39aabfb.html)
+
+[`CrossLocalMinimumWage`](../CnLaw/Semantics/CrossLocalMinimumWage.lean) 的 `article14` 指向既有骨架。调用方须先确认适用第 14 条；本模型不处理《劳动合同法》第 61 条跨地区劳务派遣的特别规则。将已核实的两地关系、标准和约定事实传给 `selectMonthlyMinimum`，未知项用 `none`，约定待核不等于已确认无约定。输入标准为同一适用期间的整数分/月，输出同时给出所选地区和金额。双方明确约定按注册地规定执行，且注册地标准严格高于履行地，才选择注册地。约定内容、成立与效力由外部核实，模型不额外要求书面形式。[《劳动合同法》第 61 条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html)
+
+| 核验情形 | 证明定理 |
+|---|---|
+| 注册地标准严格较高且有上述约定，才选择注册地 | `registration_iff` |
+| 已核实没有上述约定，或者已核实注册地标准不高于履行地，则选择履行地（即使另一事实缺失） | `performance_iff` |
+| 履行地标准未知、两地关系待核，或决定例外的必要事实缺失，都不返回金额。已确认两地相同则不属本模块；零金额输入无效。此三类情形均返回 `none` | `pending_iff`、`zero_rates_pending` |
+| 两地同额仍选履行地；注册地仅高一分时，有上述约定才适用注册地，约定待核时不选 | `one_fen_boundary` |
+
+假设履行地标准为 2,500 元/月、注册地为 2,800 元/月，确认没有上述约定时选 2,500 元，有上述约定时选 2,800 元。注册地若为 2,400 元/月，即使有约定仍选 2,500 元。这些金额仅为算例。本节核验现行规则，不报告新缺陷或提出修法。

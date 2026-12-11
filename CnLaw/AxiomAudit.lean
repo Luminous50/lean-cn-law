@@ -1874,3 +1874,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_exclusion_period_immune_to_suspension
 #print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_none_claim_not_alive
 #print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_vs_art235_one_year_cliff_concrete
+
+-- 《劳动合同法实施条例》第 14 条：异地用工的月最低工资标准选择
+#print axioms CnLaw.Semantics.CrossLocalMinimumWage.registration_iff
+#print axioms CnLaw.Semantics.CrossLocalMinimumWage.performance_iff
+#print axioms CnLaw.Semantics.CrossLocalMinimumWage.pending_iff
+#print axioms CnLaw.Semantics.CrossLocalMinimumWage.zero_rates_pending
+#print axioms CnLaw.Semantics.CrossLocalMinimumWage.one_fen_boundary
