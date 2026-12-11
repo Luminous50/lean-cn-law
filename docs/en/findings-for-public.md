@@ -716,3 +716,17 @@ For one transfer with basis 100, a first receipt of 40 leaves basis 60 and no ta
 ## Legacy acceptance and parties to proceedings
 
 In the hypothetical 75-day delay, the same 27 March declaration has opposite outcomes under the two anchor readings. If the gift was known before death but the notice-of-death date is missing, the case reading still uses death and the draft reading remains unresolved. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#legacy-acceptance-and-parties-to-proceedings)
+
+### Topic 10: Civil Code Articles 1176, 1198 and 1217 — Self-Risk, Safety Obligations and Good-Samaritan Rides (Positive Verification, Not Listed as a Defect)
+
+This topic provides a positive Lean 4 verification of three liability boundaries in the Civil Code's tort liability book. It adds no `SEMANTIC_FAULTS`, asserts no legislative defect and proposes no amendment. The model only determines the liability label after the factual and legal premises (risk, premises, commercial operation, free ride, fault and causation) have been established externally; the concrete extent of “corresponding supplementary liability” and “mitigation” remains a case-specific assessment.
+
+- **Article 1176 (assumption of risk)**: This article applies only where voluntary participation, a cultural or sporting activity involving a certain risk, and injury caused by another participant are all established. Where the other participant has neither intent nor gross negligence with respect to the injury, that participant is exempt; where intent or gross negligence exists with respect to the injury, ordinary tort rules apply. The organizer's liability is not automatically excluded by the exemption between participants and remains governed by Articles 1198–1201.
+- **Article 1198 (safety obligations)**: Where no third party caused the harm, an operator, manager or mass-activity organizer who breaches the safety duty and causes harm bears direct liability. Where a third party caused the harm and the safety duty was breached, the operator, manager or organizer bears corresponding supplementary liability and may seek recourse against the third party after bearing that liability. Performing the duty bars liability under this article.
+- **Article 1217 (good-Samaritan ride)**: Where a non-commercial vehicle, a traffic accident, a free ride and liability on the vehicle side are all established, liability shall be reduced absent intent or gross negligence, and is not reduced where intent or gross negligence exists. The article provides only for reduction, not exemption; the model proves that no input produces “no liability”.
+
+Examples: a voluntary participant injured by another participant without intent or gross negligence is exempt as against that participant; gross negligence by the other participant blocks the self-risk exemption. A third party causing harm while the operator breaches the safety duty produces supplementary liability. A non-commercial, free ride with vehicle-side liability and no intent or gross negligence is mitigated; gross negligence by the vehicle user blocks mitigation.
+
+The model and its 17 public theorems are in [`TortLiabilityBoundaries.lean`](../../CnLaw/Semantics/TortLiabilityBoundaries.lean), all registered in `CnLaw/AxiomAudit.lean`. The text is the Civil Code as adopted on 28 May 2020 and effective 1 January 2021; see the [tort liability corpus](../../corpus/civil_code_tort.md).
+
+---

@@ -930,3 +930,45 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 《公司法》第225条第3款（联动第210条第1、3款） | 简易减资完成瞬间必禁分红、单靠 10% 法定公积金的 5 倍利润解禁下界（单年、多年度整除及上取整尾差界）、任意公积金 0.5 倍加速解禁及第210条提取义务分离效应 | `art225DividendLockCleared`, `totalFloorTenPct`, `totalCeilTenPct` | `art225_dividend_lock_none_iff`, `art225_dividend_lock_pass_iff`, `art225_post_reduction_blocks_immediate_dividend`, `art225_statutory_only_requires_5x_profit`, `totalFloorTenPct_mul_le`, `art225_multiyear_statutory_floor_requires_5x_profit`, `totalCeilTenPct_mul_le`, `art225_multiyear_statutory_ceil_requires_5x_bound`, `art225_discretionary_reserve_accelerates_unlock`, `art225_unlock_does_not_waive_art210_statutory_extraction`, `art225_full_lifecycle_concrete` |
 
 适用边界：与既有 `CompanyLaw.lean` 第 214 条第 3 款转增资本 25% 留存底线互不重叠；以注册资本为正、经审计财务数据及财资〔2025〕101 号可补亏资本公积金净额范围经外部核实为前提；决议程序、债权人公告/附注披露、第 210 条第 4 款分红比例约定及第 211、226 条违规责任另行核定，不新增 `SEMANTIC_FAULTS`。
+
+## 《民法典》第1176、1198、1217条：自甘风险、安全保障义务与好意同乘（`CnLaw/Semantics/TortLiabilityBoundaries.lean`，第三阶段 v0.3 增量）
+
+本专题对《民法典》第一千一百七十六条、第一千一百九十八条、第一千二百一十七条作正面核验，不新增 `SEMANTIC_FAULTS`，不主张立法缺陷，也不提出修法方案。模型使用布尔标签表示已经外部认定的事实；“相应补充责任”“减轻”的具体比例、过错与因果关系、活动是否属于“具有一定风险的文体活动”、场所性质、机动车是否营运、搭乘是否无偿等，均由外部法律适用与证据认定提供。
+
+### 1. 第1176条：自甘风险
+
+`selfRiskParticipantOutcome` 只在“自愿参加 + 具有一定风险的文体活动 + 因其他参加者行为受损”三项前提均成立时进入本条；其他情形返回 `otherLawApplies`。前提成立且其他参加者对损害的发生无故意、无重大过失时免责（`noLiability`）；对损害的发生有故意或重大过失时按一般侵权规则处理（`ordinaryLiability`）。
+
+| 规则 | Lean 入口 | 定理 |
+|---|---|---|
+| 免责完整条件 | `selfRiskParticipantOutcome` | `selfRisk_noLiability_iff` |
+| 故意/重大过失阻断免责 | 同上 | `selfRisk_exception_blocks_exemption` |
+| 组织者另依第1198—1201条 | `organizerRoute` | `organizerRoute_iff` |
+
+### 2. 第1198条：安全保障义务
+
+`safetyObligationOutcome` 区分：未覆盖主体/场所时交回其他规则（`otherLawApplies`）；第三人行为造成损害且未尽到安全保障义务时承担补充责任（`supplementaryLiability`）；无第三人行为且未尽到义务时承担直接责任（`ordinaryLiability`）；已尽义务时不承担本条责任（`noLiability`）。`recourseAgainstThirdParty` 仅在补充责任时允许向第三人追偿。
+
+| 规则 | Lean 入口 | 定理 |
+|---|---|---|
+| 直接责任条件 | `safetyObligationOutcome` | `safety_direct_iff` |
+| 补充责任条件 | 同上 | `safety_supplementary_iff` |
+| 已尽义务不承担本条责任 | 同上 | `safety_no_liability_iff` |
+| 第三人原因不产生直接责任 | 同上 | `third_party_never_direct` |
+| 补充责任后的追偿 | `recourseAgainstThirdParty` | `recourse_iff` |
+
+### 3. 第1217条：好意同乘
+
+`goodSamaritanRideOutcome` 要求非营运机动车、交通事故、无偿搭乘、属于机动车一方责任四项前提均成立；前提成立且无故意/重大过失时减轻责任（`reducedLiability`），有故意/重大过失时不减轻（`ordinaryLiability`），前提不成立时本条不适用（`otherLawApplies`）。该条只规定“减轻”，不规定免责，`ride_never_exempts` 证明本条任何输入都不会产生 `noLiability`。
+
+| 规则 | Lean 入口 | 定理 |
+|---|---|---|
+| 减责完整条件 | `goodSamaritanRideOutcome` | `ride_reduced_iff` |
+| 故意/重大过失阻断减责 | 同上 | `ride_exception_blocks_reduction` |
+| 本条不免责 | 同上 | `ride_never_exempts` |
+
+### 4. 跨条边界
+
+`fault_blocks_self_risk_and_ride_leniency` 证明：故意或重大过失同时阻断第1176条免责与第1217条减责。第1176条第2款的组织者责任、第1198条的场所/活动安全保障义务与第1217条的好意同乘是三条独立入口，不能互相替代；组织者是否承担责任仍须另依第1198—1201条判断。
+
+本专题不判断活动风险程度、故意/重大过失、因果关系、场所性质、营运/无偿属性及“相应”“减轻”的具体幅度；上述事实与裁量均由外部认定。原文以2020年5月28日通过、2021年1月1日起施行的《民法典》公布本为准，见[侵权责任编语料](../corpus/civil_code_tort.md)。

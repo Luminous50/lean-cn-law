@@ -930,3 +930,45 @@ Counting begins on the following day. A final statutory holiday shifts the closi
 | *Company Law* Art. 225(3) (linked with Art. 210(1), (3)) | Immediate post-reduction dividend lock, 5x-profit unlock floor under statutory-only 10% extraction (single-period, multi-year floor, and multi-year ceiling rounding bound), 0.5x discretionary-reserve acceleration, and threshold separation from Art. 210(1) | `art225DividendLockCleared`, `totalFloorTenPct`, `totalCeilTenPct` | `art225_dividend_lock_none_iff`, `art225_dividend_lock_pass_iff`, `art225_post_reduction_blocks_immediate_dividend`, `art225_statutory_only_requires_5x_profit`, `totalFloorTenPct_mul_le`, `art225_multiyear_statutory_floor_requires_5x_profit`, `totalCeilTenPct_mul_le`, `art225_multiyear_statutory_ceil_requires_5x_bound`, `art225_discretionary_reserve_accelerates_unlock`, `art225_unlock_does_not_waive_art210_statutory_extraction`, `art225_full_lifecycle_concrete` |
 
 Scope boundary: non-overlapping with the Article 214(3) 25% reserve-capitalization retention floor in `CompanyLaw.lean`; presupposes positive registered capital, audited financial statements, and external verification of the eligible capital-reserve pool under MOF Notice *Cai Zi* [2025] No. 101; corporate resolution procedures, creditor notice/footnote disclosures, Article 210(4) profit-sharing ratios, and Article 211/226 remedies are evaluated separately; adds no new entries to `SEMANTIC_FAULTS`.
+
+## Civil Code Articles 1176, 1198 and 1217: self-risk, safety obligations and good-Samaritan rides (`CnLaw/Semantics/TortLiabilityBoundaries.lean`, Stage III v0.3 Increment)
+
+This topic positively verifies Articles 1176, 1198 and 1217 of the Civil Code. It adds no `SEMANTIC_FAULTS`, asserts no legislative defect and proposes no amendment. Boolean labels represent facts established externally; the concrete proportion of “corresponding supplementary liability” or “mitigation”, fault, causation, whether the activity is a cultural or sporting one involving “a certain risk”, the nature of the premises, whether a vehicle is non-commercial, and whether a ride is free all remain external legal and evidentiary determinations.
+
+### 1. Article 1176: assumption of risk
+
+`selfRiskParticipantOutcome` enters this article only when voluntary participation, a cultural or sporting activity involving a certain risk, and injury caused by another participant are all established; otherwise it returns `otherLawApplies`. Where those premises hold and the other participant has neither intent nor gross negligence with respect to the injury, the outcome is exemption (`noLiability`); where intent or gross negligence exists with respect to the injury, ordinary tort rules apply (`ordinaryLiability`).
+
+| Rule | Lean entry point | Theorem |
+|---|---|---|
+| Complete exemption condition | `selfRiskParticipantOutcome` | `selfRisk_noLiability_iff` |
+| Intent/gross negligence blocks exemption | same | `selfRisk_exception_blocks_exemption` |
+| Organizer governed separately by Articles 1198–1201 | `organizerRoute` | `organizerRoute_iff` |
+
+### 2. Article 1198: safety obligations
+
+`safetyObligationOutcome` distinguishes: outside the covered premises/actors, other rules apply (`otherLawApplies`); where a third party caused the harm and the safety duty was breached, supplementary liability (`supplementaryLiability`); where no third party caused the harm and the duty was breached, direct liability (`ordinaryLiability`); and where the duty was performed, no liability under this article (`noLiability`). `recourseAgainstThirdParty` permits recourse only after supplementary liability has been borne.
+
+| Rule | Lean entry point | Theorem |
+|---|---|---|
+| Direct liability condition | `safetyObligationOutcome` | `safety_direct_iff` |
+| Supplementary liability condition | same | `safety_supplementary_iff` |
+| Performing the duty bars liability under this article | same | `safety_no_liability_iff` |
+| Third-party causation never produces direct liability | same | `third_party_never_direct` |
+| Recourse after supplementary liability | `recourseAgainstThirdParty` | `recourse_iff` |
+
+### 3. Article 1217: good-Samaritan rides
+
+`goodSamaritanRideOutcome` requires all four premises: non-commercial vehicle, traffic accident, free ride, and liability on the vehicle side. Where they hold and there is neither intent nor gross negligence, liability shall be reduced (`reducedLiability`); where intent or gross negligence exists, it is not reduced (`ordinaryLiability`); where the premises fail, this article does not apply (`otherLawApplies`). The article provides only for reduction, not exemption; `ride_never_exempts` proves that no input produces `noLiability`.
+
+| Rule | Lean entry point | Theorem |
+|---|---|---|
+| Complete mitigation condition | `goodSamaritanRideOutcome` | `ride_reduced_iff` |
+| Intent/gross negligence blocks mitigation | same | `ride_exception_blocks_reduction` |
+| This article never exempts | same | `ride_never_exempts` |
+
+### 4. Cross-article boundaries
+
+`fault_blocks_self_risk_and_ride_leniency` proves that intent or gross negligence blocks both the Article 1176 exemption and the Article 1217 mitigation. The organizer route in Article 1176(2), the safety obligation in Article 1198 and the good-Samaritan ride in Article 1217 are three independent entry points and cannot substitute for one another; organizer liability still requires separate analysis under Articles 1198–1201.
+
+This topic does not determine the degree of risk, intent or gross negligence, causation, the nature of the premises, commercial/free status, or the concrete extent of “corresponding” liability or “mitigation”; those facts and assessments remain external. The text is the Civil Code as adopted on 28 May 2020 and effective 1 January 2021; see the [tort liability corpus](../../corpus/civil_code_tort.md).

@@ -99,6 +99,7 @@ import CnLaw.Semantics.DivorceRegistration
 import CnLaw.Semantics.SpousalJointDebt
 import CnLaw.Semantics.MultipleTortfeasors
 import CnLaw.Semantics.CivilCodeSupplement
+import CnLaw.Semantics.TortLiabilityBoundaries
 import CnLaw.CivilCode
 import CnLaw.Semantics.SurvivorPension
 

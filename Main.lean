@@ -417,4 +417,11 @@ def main : IO Unit := do
   IO.println s!"    - 价款166.66元：{repr (consumerResult (some 16666))}；166.67元：{repr (consumerResult (some 16667))}（金额单位：分，仅增加赔偿）"
   IO.println s!"    - 1分钱交易：{repr (consumerResult (some 1))}；零基数：{repr (consumerResult (some 0))}；基数待核：{repr (consumerResult none)}"
   IO.println s!"    - 仅以无误导且不影响质量的材料瑕疵为据：{repr (CnLaw.Semantics.ConsumerFraud.evaluate (some { consumerFacts with soleMaterialDefectBasis := true }) (some 16667))}；退款与其他法律救济另核。"
+  IO.println "《民法典》第1176/1198/1217条：自甘风险、安全保障义务与好意同乘"
+  IO.println s!"    - 自愿参加风险文体活动、因其他参加者受损且无故意/重大过失: {repr (CnLaw.Semantics.TortLiabilityBoundaries.selfRiskParticipantOutcome true true true false false)}"
+  IO.println s!"    - 同上但其他参加者有重大过失: {repr (CnLaw.Semantics.TortLiabilityBoundaries.selfRiskParticipantOutcome true true true false true)}"
+  IO.println s!"    - 第三人造成损害且经营者未尽安全保障义务: {repr (CnLaw.Semantics.TortLiabilityBoundaries.safetyObligationOutcome true true true true true)}"
+  IO.println s!"    - 非营运、无偿搭乘、机动车一方责任且无故意/重大过失: {repr (CnLaw.Semantics.TortLiabilityBoundaries.goodSamaritanRideOutcome true true true true false false)}"
+  IO.println s!"    - 同上但机动车使用人有重大过失: {repr (CnLaw.Semantics.TortLiabilityBoundaries.goodSamaritanRideOutcome true true true true false true)}"
+
   IO.println "======================================================================"

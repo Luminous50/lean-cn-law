@@ -1612,3 +1612,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_discretionary_reserve_accelerates_unlock
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_unlock_does_not_waive_art210_statutory_extraction
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art225_full_lifecycle_concrete
+
+-- TortLiabilityBoundaries: v3 resubmission.
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.selfRisk_noLiability_iff
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.selfRisk_exception_blocks_exemption
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.organizerRoute_iff
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.safety_direct_iff
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.safety_supplementary_iff
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.safety_no_liability_iff
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.third_party_never_direct
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.recourse_iff
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.ride_reduced_iff
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.ride_exception_blocks_reduction
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.ride_never_exempts
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.fault_blocks_self_risk_and_ride_leniency
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.selfRisk_example
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.selfRisk_gross_negligence_example
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.safety_supplementary_example
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.ride_reduced_example
+#print axioms CnLaw.Semantics.TortLiabilityBoundaries.ride_gross_negligence_example
