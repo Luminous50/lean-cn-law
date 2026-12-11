@@ -4,8 +4,10 @@ import CnLaw.Kernel.Interpretation
 import CnLaw.Kernel.Norm
 import CnLaw.Kernel.Index
 import CnLaw.Kernel.DatedReference
+import CnLaw.Kernel.Organization
 import CnLaw.Generated.LaborContractLaw
 import CnLaw.Generated.LaborContractLawImpl
+import CnLaw.Generated.LaborDispatchInterimRules
 import CnLaw.Generated.LaborArbitrationLaw
 import CnLaw.Generated.AnnualLeaveRegulation
 import CnLaw.Generated.AnnualLeaveMeasures
@@ -30,6 +32,9 @@ import CnLaw.Generated.DatedReferenceData
 import CnLaw.Semantics.SmallLowProfitCIT
 import CnLaw.Semantics.LaborContract
 import CnLaw.Semantics.EconomicLayoff
+import CnLaw.Semantics.NonFullTimeWork
+
+import CnLaw.Semantics.LaborDispatchRatio
 import CnLaw.Semantics.FirstHireDoubleWage
 
 import CnLaw.Semantics.DelayedRetirementTermination
@@ -141,3 +146,5 @@ import CnLaw.Semantics.WheelchairRegistration
 import CnLaw.Semantics.VatGeneralMainline
 
 import CnLaw.Semantics.PensionSystemTransition
+
+import CnLaw.Semantics.OrganizationAuthority
