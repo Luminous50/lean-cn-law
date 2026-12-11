@@ -2,6 +2,21 @@
   "schema_version": "0.1.0",
   "corpora": [
     {
+      "id": "pension_system_transition",
+      "title_zh": "城乡养老保险制度衔接暂行办法",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 11,
+      "paragraphs": 12,
+      "items": 4,
+      "open_texture_articles": 2,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1,
+        "reasonableScope": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "social_insurance_law",
       "title_zh": "中华人民共和国社会保险法",
       "norm_level": "nationalLaw",
@@ -1044,12 +1059,12 @@
     }
   ],
   "totals": {
-    "corpora_count": 65,
-    "articles": 3677,
+    "corpora_count": 66,
+    "articles": 3688,
     "unnumbered_sections": 1,
-    "paragraphs": 5614,
-    "items": 1711,
-    "open_texture_articles": 1275,
+    "paragraphs": 5626,
+    "items": 1715,
+    "open_texture_articles": 1277,
     "open_texture_unnumbered_sections": 1,
     "resolved_refs": 1073,
     "in_scope_resolved_refs": 1073,
