@@ -19,6 +19,11 @@ import CnLaw
 #print axioms CnLaw.Generated.legislation_law_numbering_ok
 #print axioms CnLaw.Generated.legislation_law_increasing_ok
 
+#print axioms CnLaw.Generated.road_traffic_safety_law_numbering_ok
+#print axioms CnLaw.Generated.road_traffic_safety_law_increasing_ok
+#print axioms CnLaw.Generated.road_traffic_safety_law_impl_numbering_ok
+#print axioms CnLaw.Generated.road_traffic_safety_law_impl_increasing_ok
+
 -- 2023 Legislation Law: authority, structure, applicability and statutory referrals.
 #print axioms CnLaw.Semantics.Legislation.trial_outcomes
 #print axioms CnLaw.Semantics.Legislation.npc_partial_amendment
