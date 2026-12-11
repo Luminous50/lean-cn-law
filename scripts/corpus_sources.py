@@ -1,0 +1,80 @@
+"""Offline checks against the registered official editions and their body pins."""
+from __future__ import annotations
+
+import hashlib
+import re
+from collections.abc import Iterable
+from pathlib import Path
+
+from fetch_corpus import CorpusSpec, SPECS
+
+
+BODY_MARKER = b"<!-- INFO END -->"
+BODY_SEPARATOR = BODY_MARKER + b"\n\n"
+
+
+def verify_official_corpus(
+    root: Path, manifest: dict, specs: Iterable[CorpusSpec] | None = None,
+) -> int:
+    """Verify independent official-body pins without fetching or rewriting text.
+
+    Mirror-only entries have no independent official-body pin in ``SPECS`` and
+    remain subject to the separate whole-file manifest checksum verification.
+    """
+    registered = list(SPECS if specs is None else specs)
+    if len({spec.id for spec in registered}) != len(registered):
+        raise ValueError("Duplicate corpus IDs in source specifications")
+
+    by_id = {}
+    for group in ("corpora", "historical_editions"):
+        for entry in manifest.get(group, []):
+            corpus_id = entry["id"]
+            if corpus_id in by_id:
+                raise ValueError(f"Duplicate corpus ID in manifest: {corpus_id}")
+            by_id[corpus_id] = (group, entry)
+
+    checked = 0
+    for spec in registered:
+        source = spec.official_source
+        if source is None:
+            continue
+        pin = source.expected_text_sha256
+        if not isinstance(pin, str) or re.fullmatch(r"[0-9a-fA-F]{64}", pin) is None:
+            raise ValueError(f"{spec.id}: official source requires a valid SHA-256 body pin")
+        if spec.id not in by_id:
+            raise ValueError(f"{spec.id}: missing registered official edition from manifest")
+        group, entry = by_id[spec.id]
+        expected_group = "historical_editions" if spec.historical_edition_of else "corpora"
+        if group != expected_group:
+            raise ValueError(f"{spec.id}: official edition must be in {expected_group}")
+
+        expected = {
+            key: getattr(spec, key) for key in (
+                "title_zh", "title_en", "norm_level", "enacted_date", "amended_date",
+                "effective_date", "document_number", "expected_start_article",
+                "parent_law_id", "historical_edition_of",
+            )
+        }
+        expected.update(local_file=f"corpus/{spec.local_file}", source_url=source.url)
+        for key, value in expected.items():
+            if entry.get(key) != value:
+                raise ValueError(f"{spec.id}: manifest does not match registered {key}")
+        if entry.get("format", "single_md") != spec.corpus_format:
+            raise ValueError(f"{spec.id}: manifest does not match registered format")
+
+        raw = (root / entry["local_file"]).read_bytes()
+        try:
+            raw.decode("utf-8")
+        except UnicodeDecodeError as error:
+            raise ValueError(f"{spec.id}: official corpus is not valid UTF-8") from error
+        if raw.startswith(b"\xef\xbb\xbf"):
+            raise ValueError(f"{spec.id}: official corpus must be UTF-8 without BOM")
+        metadata, separator, body = raw.partition(BODY_SEPARATOR)
+        # The corpus parser recognizes the marker token on its first line.
+        # Require that token to occur exactly once, on its own canonical line.
+        if not separator or raw.count(BODY_MARKER) != 1 or (metadata and not metadata.endswith(b"\n")):
+            raise ValueError(f"{spec.id}: expected exactly one official body separator")
+        if hashlib.sha256(body).hexdigest() != pin.lower():
+            raise ValueError(f"{spec.id}: pinned official body does not match")
+        checked += 1
+    return checked

@@ -111,6 +111,40 @@ def RobustPropertyOn {C : Type} (D : C → Prop) (candidates : List (Candidate C
   (∃ cand ∈ candidates, cand.isCurrent = true ∧ cand.appliesTo D) ∧
   (∀ cand ∈ candidates, cand.isCurrent = true → cand.appliesTo D → P cand.holds)
 
+/-- A candidate can answer a case only within its status, source window and case scope. -/
+def Candidate.eligibleAt {C : Type} (cand : Candidate C) (day : Nat) (facts : C) : Prop :=
+  cand.isCurrent = true ∧ cand.basis.activeOn day = true ∧ cand.applies facts
+
+/--
+All eligible interpretations agree with the stated outcome in this case, with at least
+one eligible interpretation. Test both positive and negative outcomes by using
+different propositions for `outcome`.
+-/
+def ConclusionAt {C : Type} (candidates : List (Candidate C)) (day : Nat) (facts : C)
+    (outcome : Prop) : Prop :=
+  (∃ cand ∈ candidates, cand.eligibleAt day facts) ∧
+  (∀ cand ∈ candidates, cand.eligibleAt day facts → (cand.holds facts ↔ outcome))
+
+/-- A missing candidate leaves the case open, including when the source is out of date. -/
+theorem conclusionAt_requires_eligible {C : Type} (candidates : List (Candidate C))
+    (day : Nat) (facts : C) (outcome : Prop)
+    (h : ConclusionAt candidates day facts outcome) :
+    ∃ cand ∈ candidates, cand.eligibleAt day facts :=
+  h.1
+
+/-- A disagreeing local exception can refute a conclusion for its own case. -/
+theorem eligible_branch_refutes_conclusionAt {C : Type} (candidates : List (Candidate C))
+    (cand : Candidate C) (day : Nat) (facts : C) (outcome : Prop)
+    (hmem : cand ∈ candidates) (helig : cand.eligibleAt day facts)
+    (hdisagree : ¬ (cand.holds facts ↔ outcome)) :
+    ¬ ConclusionAt candidates day facts outcome :=
+  fun h => hdisagree (h.2 cand hmem helig)
+
+/-- A branch whose source is inactive cannot be used even if its case predicate matches. -/
+theorem inactive_source_not_eligible {C : Type} (cand : Candidate C) (day : Nat) (facts : C)
+    (h : cand.basis.activeOn day = false) : ¬ cand.eligibleAt day facts := by
+  simp [Candidate.eligibleAt, h]
+
 /-- 语义等价的两条规则在共同适用域上永不构成语义分歧。 -/
 theorem not_disagree_of_equivalent {C : Type} (D R₁ R₂ : C → Prop)
     (heq : EquivalentOn D R₁ R₂) :
@@ -232,5 +266,25 @@ theorem authority_activeOn_after_end_false (b : AuthorityBasis) (e d : Nat)
   simp only [AuthorityBasis.activeOn, he, Bool.and_eq_false_iff, decide_eq_false_iff_not]
   right
   omega
+
+-- Regression fixture. The local exception covers one case inside a wider domain.
+private def defaultFixture : Candidate Bool :=
+  { id := "test-default", provisionId := "test", methods := []
+    basis := ⟨.adminNormative, "fixture", "", none, none, ""⟩
+    status := .activeAuthoritative, applies := fun _ => True, holds := fun _ => True }
+
+private def localFixture : Candidate Bool :=
+  { defaultFixture with
+    id := "test-local"
+    basis := { defaultFixture.basis with effectiveDate := some 20260501 }
+    applies := (· = true)
+    holds := fun _ => False }
+
+private theorem overlapping_exception_regression :
+    ConclusionAt [defaultFixture, localFixture] 20260430 true True ∧
+    ConclusionAt [defaultFixture, localFixture] 20260501 false True ∧
+    ¬ ConclusionAt [defaultFixture, localFixture] 20260501 true True := by
+  simp [ConclusionAt, Candidate.eligibleAt, Candidate.isCurrent, CandidateStatus.inCurrentRuleSet,
+    AuthorityBasis.activeOn, defaultFixture, localFixture]
 
 end CnLaw.Interpretation

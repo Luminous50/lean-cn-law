@@ -60,12 +60,12 @@
     "provision_id": "/cn/law/labor_contract_law/art14/p2",
     "words": "连续订立二次固定期限劳动合同，且劳动者没有本法第三十九条和第四十条第一项、第二项规定的情形，续订劳动合同的。",
     "target_citation": "《劳动合同法》第四十四条第（一）项",
-    "explanation_zh": "“续订劳动合同的”究竟赋予劳动者单方强制续签无固定期限合同的权利（北京等多数高院口径），还是仅指用人单位也同意续订时方能适用（上海传统口径；注：最高法2025年《劳动争议司法解释（二）》已规制连续订立二次的变相规避），长期引发全国同案不同判。",
-    "explanation_en": "Ambiguous statutory antecedent 'upon renewal' caused longstanding judicial divergence between unilateral employee entitlement (Beijing) and mutual renewal consent (traditional Shanghai practice, further addressed by SPC 2025 Interpretation II).",
+    "explanation_zh": "保留两种旧解读的条件证明，作为历史对照。最高法2024年典型案例及法释〔2025〕12号第10、11条已回应主要续订场景；现行模型依施行日期和个案适用条件验证劳动者的请求。具体时际边界和救济仍须核实。见 #239。",
+    "explanation_en": "The two readings remain as a historical comparison. The SPC's 2024 typical case and Arts. 10–11 of its 2025 Interpretation II address the main renewal scenario. The current model checks the date and applicability before assessing the employee's request. Temporal boundaries and remedies need case evidence. See #239.",
     "lean_decl": "CnLaw.Semantics.LaborContract.art14_interpretation_divergence",
     "lean_file": "CnLaw/Semantics/LaborContract.lean",
-    "featured": true,
-    "reviewStatus": "confirmed"
+    "featured": false,
+    "reviewStatus": "underReview"
   },
   {
     "id": "bd47a752954c",
@@ -247,12 +247,12 @@
     "provision_id": "/cn/law/enterprise_bankruptcy_law/art113/p3",
     "words": "破产企业的董事、监事和高级管理人员的工资按照该企业职工的平均工资计算。",
     "target_citation": "《企业破产法》第一百一十三条第一款第（一）项",
-    "explanation_zh": "按第113条第3款的字面替换模型，正数月数内以企业平均工资替换低于平均的月工资，结果会高于实际欠薪。《破产法规定（二）》第24条第3款已明确，返还该条第1款第（二）项工资性收入所形成的债权中，高出职工平均工资的部分可以作为普通破产债权清偿。",
-    "explanation_en": "For a positive number of months, substituting the enterprise average for a below-average wage under the literal model of Art. 113(3) yields more than actual arrears. For claims arising from return of the wage income specified in Art. 24(1)(2) of Bankruptcy Interpretation II, Art. 24(3) expressly permits the excess over average employee wages to be paid as an ordinary bankruptcy claim.",
+    "explanation_zh": "对普通欠薪，按企业职工平均工资替换低于平均的月工资会得到高于实际欠薪的数值；按该数额核定债权的实务依据待复核（#239）。《破产法规定（二）》第24条第3款已明确处理返还指定工资性收入后形成的债权，超出职工平均工资的部分可以作为普通破产债权清偿。",
+    "explanation_en": "For ordinary arrears, substituting the enterprise average for a below-average wage yields a modeled value above the actual arrears. Its use in practice is under review (#239). Article 24(3) of Bankruptcy Interpretation II governs claims arising from the specified returned wage income and permits the excess over average employee wages to rank as ordinary debt.",
     "lean_decl": "CnLaw.Semantics.Bankruptcy.art113_exec_wage_literal_exceeds_actual_debt",
     "lean_file": "CnLaw/Semantics/Bankruptcy.lean",
-    "featured": true,
-    "reviewStatus": "confirmed"
+    "featured": false,
+    "reviewStatus": "underReview"
   },
   {
     "id": "58844d14a402",

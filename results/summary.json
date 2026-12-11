@@ -1,13 +1,13 @@
 {
-  "total_faults": 18,
+  "total_faults": 16,
   "total_registered": 22,
-  "under_review": 4,
-  "proved": 18,
+  "under_review": 6,
+  "proved": 16,
   "mechanical": 0,
   "reading": 0,
   "by_taxonomy": {
-    "legislativeDefect": 5,
-    "interpretiveGap": 8,
+    "legislativeDefect": 4,
+    "interpretiveGap": 7,
     "constructiveLeave": 5
   },
   "breakdown": [
@@ -15,7 +15,7 @@
       "family": "logic",
       "kind": "ambiguity-or-gap",
       "basis": "proved",
-      "count": 6
+      "count": 5
     },
     {
       "family": "logic",
@@ -26,12 +26,6 @@
     {
       "family": "logic",
       "kind": "boundary-gap",
-      "basis": "proved",
-      "count": 1
-    },
-    {
-      "family": "logic",
-      "kind": "judicial-split",
       "basis": "proved",
       "count": 1
     },

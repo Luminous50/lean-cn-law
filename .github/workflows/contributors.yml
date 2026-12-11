@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   issues: read
   pull-requests: read
 
@@ -37,6 +37,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -50,15 +51,30 @@ jobs:
           python3 scripts/sync_contributors.py
           python3 scripts/sync_contributors.py --check
 
-      - name: Commit and push if contributor wall changed
+      - name: Prepare contributor wall patch
+        id: patch
         run: |
-          if git diff --quiet -- site/assets/contributors.json README.md README_EN.md; then
+          patch="$RUNNER_TEMP/contributor-wall.patch"
+          git diff --binary -- site/assets/contributors.json README.md README_EN.md > "$patch"
+          if [ -s "$patch" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
             echo "Contributor wall already up to date."
-            exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/assets/contributors.json README.md README_EN.md
-          git commit -m "chore: sync contributors wall"
-          git pull --rebase origin main
-          git push origin HEAD:main
+
+      - name: Upload contributor wall patch
+        if: steps.patch.outputs.changed == 'true'
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: contributor-wall-patch
+          path: ${{ runner.temp }}/contributor-wall.patch
+          if-no-files-found: error
+
+      - name: Link the patch for maintainers
+        if: steps.patch.outputs.changed == 'true'
+        env:
+          PATCH_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: |
+          printf 'Download [contributor-wall-patch](%s), extract it, and apply "contributor-wall.patch" with "git apply" on a branch. Run "python scripts/sync_contributors.py --check" and submit the changes through a pull request.\n' \
+            "$PATCH_URL" >> "$GITHUB_STEP_SUMMARY"

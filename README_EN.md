@@ -11,7 +11,7 @@
 
 LEAN-CHINA-LAW is **China's first open-source initiative to formalize statutory law in Lean 4 with machine-checked verification**, progressively building executable logical and mathematical models across PRC statutes, administrative regulations, and judicial interpretations to uncover hidden arithmetic cliffs, textual blind spots, and unintended traps, and to test legislative amendments before they take effect.
 
-Following the completed Phase-1 pilot (`v0.1`: 6 texts, 284 articles), Stage II now covers all 1,260 articles in the seven *Civil Code* books and supplementary provisions, selected rules in the *Company Law*, *Enterprise Bankruptcy Law* and *Criminal Law* General Provisions, and 32 labor and civil judicial texts. Cumulative repository coverage now stands at **52 current corpus entries (Civil Code books and supplement counted separately), 3,054 numbered articles plus 1 unnumbered reply, 915 live in-corpus cross-references plus 1 historical location, 118 `.lean` files, 878 public theorems, and 22 cataloged findings (18 classifications retained, 4 under review)**. See [Project Status & Active Queue](docs/en/STATUS.md) for the live snapshot, the [Evolution Roadmap](docs/en/ROADMAP.md) for claimable milestones, and the [Phase-2 Research Report](https://lean-cn-law.github.io/en/research/phase-2.html) for full module details.
+Following the completed Phase-1 pilot (`v0.1`: 6 texts, 284 articles), Stage II now covers all 1,260 articles in the seven *Civil Code* books and supplementary provisions, selected rules in the *Company Law*, *Enterprise Bankruptcy Law* and *Criminal Law* General Provisions, and 32 labor and civil judicial texts. Cumulative repository coverage now stands at **54 current corpus entries (Civil Code books and supplement counted separately), 3,083 numbered articles plus 1 unnumbered reply, 986 live in-corpus cross-references plus 1 historical location, 129 library and entry-point `.lean` files, 1,024 public theorems, and 22 cataloged findings (16 classifications retained, 6 under review)**. See [Project Status & Active Queue](docs/en/STATUS.md) for the live snapshot, the [Evolution Roadmap](docs/en/ROADMAP.md) for claimable milestones, and the [Phase-2 Research Report](https://lean-cn-law.github.io/en/research/phase-2.html) for full module details.
 
 ---
 
@@ -19,7 +19,7 @@ Following the completed Phase-1 pilot (`v0.1`: 6 texts, 284 articles), Stage II 
 
 - **What Lean 4 Is**: Lean 4 is an **interactive theorem prover** at the frontier of mathematics and verification—vividly demonstrated in late 2026 when mathematician Levent Alpöge and Claude produced a ~17-million-line Lean 4 formal proof of the **Riemann Hypothesis and Generalized Riemann Hypothesis** independently machine-verified within days, before pushing AI-assisted formalization toward the **abc conjecture** (with formal statements released ahead of full proof verification). Unlike conventional testing (which only checks samples) or standalone LLMs (which remain prone to hallucination), Lean's incorruptible kernel proves properties across **infinitely many inputs**—or pinpoints exact counterexamples hiding at a 1 RMB boundary.
 - **Legal Formalization with Jurisprudential Restraint**: We translate rigid statutory mechanics (formulas, caps, tax schedules, succession tiers, cross-references) into unambiguous Lean types and functions, while explicitly flagging **open-textured clauses** (such as "serious circumstances" or "reasonable period") as human-discretion preserves—never usurping judicial equity.
-- **Four-Layer Zero-Trust Architecture**: (1) **Verbatim Corpus & SHA-256 Anchoring** pinned to official PRC repositories; (2) **Normative Skeleton Proofs** verifying contiguous numbering and live internal cross-references (Phase-1 baseline: 284 articles / 90 refs; cumulative: 3,054 articles + 1 reply / 915 live in-corpus refs); (3) **Exact Arithmetic Semantics & Multi-Interpretation Layer** banning floating-point math in favor of integer fen/months (`Nat`) and exact rationals, while separating competing legal readings and normative authorities in `CnLaw/Kernel/Interpretation.lean` to prove logical divergences, positive invariants, and pre-enactment amendment patches; and (4) **Pure Lean 4.36.0 Axiom Audit** with zero Mathlib, zero `sorry`, and `#print axioms` across all 91 Phase-1 baseline and 878 cumulative public theorems.
+- **Four-Layer Zero-Trust Architecture**: (1) **Verbatim Corpus & SHA-256 Anchoring** pinned to official PRC repositories; (2) **Normative Skeleton Proofs** verifying contiguous numbering and live internal cross-references (Phase-1 baseline: 284 articles / 90 refs; cumulative: 3,083 articles + 1 reply / 986 live in-corpus refs); (3) **Exact Arithmetic Semantics & Multi-Interpretation Layer** banning floating-point math in favor of integer fen/months (`Nat`) and exact rationals, while separating competing legal readings and normative authorities in `CnLaw/Kernel/Interpretation.lean` to prove logical divergences, positive invariants, and pre-enactment amendment patches; and (4) **Pure Lean 4.36.0 Axiom Audit** with zero Mathlib, zero `sorry`, and `#print axioms` across all 91 Phase-1 baseline and 1,024 cumulative public theorems.
 - **Why Now (LLMs × Lean 4)**: Large language models finally break the centuries-old manual cost barrier of formalizing national codes, while Lean 4's kernel eliminates AI hallucination with mathematical certainty—unlocking **Legislative Pre-Flight Verification** and a **deterministic backbone for trustworthy Legal AI**. Read the full interactive guide: [**What Is Lean: Principles, Architecture & Vision**](https://lean-cn-law.github.io/en/docs/about-lean.html).
 
 ---
@@ -170,13 +170,19 @@ This project is co-built equally by the open-source community. We sincerely than
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/ChenfaZheng">
+        <img src="https://avatars.githubusercontent.com/u/80394200?v=4&amp;s=96" width="64" height="64" alt="ChenfaZheng" /><br />
+        <sub><b>@ChenfaZheng</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="145">
       <a href="https://github.com/congwen-dotcom">
         <img src="https://avatars.githubusercontent.com/u/319395646?v=4&amp;s=96" width="64" height="64" alt="congwen-dotcom" /><br />
         <sub><b>@congwen-dotcom</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/crazywoola">
         <img src="https://avatars.githubusercontent.com/u/100913391?v=4&amp;s=96" width="64" height="64" alt="crazywoola" /><br />
@@ -196,6 +202,14 @@ This project is co-built equally by the open-source community. We sincerely than
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/Luminous50">
+        <img src="https://avatars.githubusercontent.com/u/367756206?v=4&amp;s=96" width="64" height="64" alt="Luminous50" /><br />
+        <sub><b>@Luminous50</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="145">
       <a href="https://github.com/maix00">
         <img src="https://avatars.githubusercontent.com/u/59402841?v=4&amp;s=96" width="64" height="64" alt="maix00" /><br />
         <sub><b>@maix00</b></sub>
@@ -207,8 +221,6 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@mengmengjiang1999</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/messyqokee">
         <img src="https://avatars.githubusercontent.com/u/59786486?v=4&amp;s=96" width="64" height="64" alt="messyqokee" /><br />
@@ -227,10 +239,18 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@Penryn-wu</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/picasso250">
         <img src="https://avatars.githubusercontent.com/u/1884104?v=4&amp;s=96" width="64" height="64" alt="picasso250" /><br />
         <sub><b>@picasso250</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/RichardHuang0001">
+        <img src="https://avatars.githubusercontent.com/u/92980576?v=4&amp;s=96" width="64" height="64" alt="RichardHuang0001" /><br />
+        <sub><b>@RichardHuang0001</b></sub>
       </a>
     </td>
     <td align="center" width="145">
@@ -239,8 +259,6 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@scruple2026</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Sierror0908">
         <img src="https://avatars.githubusercontent.com/u/168181687?v=4&amp;s=96" width="64" height="64" alt="Sierror0908" /><br />
@@ -253,6 +271,8 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@taohuang1998th-droid</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/tongkeliu">
         <img src="https://avatars.githubusercontent.com/u/119164437?v=4&amp;s=96" width="64" height="64" alt="tongkeliu" /><br />
@@ -271,8 +291,6 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@WenjieChenfromChina</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/xueli142">
         <img src="https://avatars.githubusercontent.com/u/186011366?v=4&amp;s=96" width="64" height="64" alt="xueli142" /><br />
@@ -283,6 +301,14 @@ This project is co-built equally by the open-source community. We sincerely than
       <a href="https://github.com/YinkaiYu">
         <img src="https://avatars.githubusercontent.com/u/104674783?v=4&amp;s=96" width="64" height="64" alt="YinkaiYu" /><br />
         <sub><b>@YinkaiYu</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="145">
+      <a href="https://github.com/zaenzhang">
+        <img src="https://avatars.githubusercontent.com/u/23573175?v=4&amp;s=96" width="64" height="64" alt="zaenzhang" /><br />
+        <sub><b>@zaenzhang</b></sub>
       </a>
     </td>
     <td align="center" width="145">

@@ -1,3 +1,5 @@
+import CnLaw.Kernel.Interpretation
+
 /-!
 # CnLaw.Semantics.LaborContract — 《劳动合同法》及《实施条例》语义建模与漏洞证明
 
@@ -634,6 +636,67 @@ theorem art10_renewal_example :
     mustSignOpenEndedWithArt10 .mutualConsentOnly c = false ∧
     mustSignOpenEndedWithArt10 .employeeUnilateral { c with employeeChoice := .proposesFixedTerm } = false := by
   decide
+
+/-- The adjudicator has verified the total count, exclusions, request and
+whether Interpretation II governs this renewal. Its applicability also
+needs to be confirmed for an ordinary second contract without Art. 10 events. -/
+structure CurrentRenewalCase where
+  facts : Art14RenewalCase
+  interpretationApplies : Bool
+  deriving DecidableEq, Repr
+
+/-- The nationwide rule as applied in the Supreme People's Court's renewal
+example. Interpretations for earlier facts remain available for comparison. -/
+def article14CurrentCandidate : Interpretation.Candidate CurrentRenewalCase where
+  id := "labor-interp-ii-arts-10-11"
+  provisionId := "/cn/law/labor_contract_law/art14/p2/i3"
+  methods := [.systematic]
+  basis := ⟨.judicialInterpretation, "劳动争议司法解释（二）第10、11条", "法释〔2025〕12号",
+    some 20250901, none, "续订请求适用该解释且事实已核实"⟩
+  status := .activeAuthoritative
+  applies := fun scenario => scenario.interpretationApplies = true
+  holds := fun scenario => mustSignOpenEndedWithArt10 .employeeUnilateral scenario.facts = true
+
+/-- The current rule entry. Missing facts, an inactive source or application
+of some other temporal rule leaves this authority-specific inquiry open. -/
+def mustSignOpenEndedAt (day : Nat) (scenario : Option CurrentRenewalCase) : Option Bool := do
+  let c ← scenario
+  if article14CurrentCandidate.basis.activeOn day && c.interpretationApplies then
+    return mustSignOpenEndedWithArt10 .employeeUnilateral c.facts
+  else none
+
+theorem current_renewal_agrees_with_interpretation (day : Nat) (c : CurrentRenewalCase)
+    (result : Bool) :
+    mustSignOpenEndedAt day (some c) = some result ↔
+      Interpretation.ConclusionAt [article14CurrentCandidate] day c (result = true) := by
+  cases hdate : article14CurrentCandidate.basis.activeOn day <;>
+    cases happ : c.interpretationApplies <;>
+    cases hresult : mustSignOpenEndedWithArt10 .employeeUnilateral c.facts <;>
+    cases result <;>
+    simp [mustSignOpenEndedAt, Interpretation.ConclusionAt, Interpretation.Candidate.eligibleAt,
+      Interpretation.Candidate.isCurrent, Interpretation.CandidateStatus.inCurrentRuleSet,
+      article14CurrentCandidate, Interpretation.AuthorityBasis.activeOn, happ, hresult] at *
+
+theorem current_renewal_employer_consent_irrelevant (day : Nat) (c : CurrentRenewalCase) (b : Bool) :
+    mustSignOpenEndedAt day (some { c with facts := { c.facts with employerConsentsRenewal := b } }) =
+      mustSignOpenEndedAt day (some c) := by
+  simp [mustSignOpenEndedAt, mustSignOpenEndedWithArt10, openEndedOnRenewal]
+
+private def confirmedRenewal : CurrentRenewalCase :=
+  ⟨⟨1, true, [⟨.negotiatedExtension 12, true⟩], true, .proposesRenewal, false⟩, true⟩
+
+theorem current_renewal_cutover_and_open_questions :
+    mustSignOpenEndedAt 20250831 (some confirmedRenewal) = none ∧
+    mustSignOpenEndedAt 20250901 (some confirmedRenewal) = some true ∧
+    mustSignOpenEndedAt 20250901 (some { confirmedRenewal with interpretationApplies := false }) =
+      none ∧
+    mustSignOpenEndedAt 20250901 none = none ∧
+    mustSignOpenEndedAt 20250901
+      (some { confirmedRenewal with facts := { confirmedRenewal.facts with
+        employeeChoice := .proposesFixedTerm } }) = some false ∧
+    mustSignOpenEndedAt 20250901
+      (some { confirmedRenewal with facts := { confirmedRenewal.facts with
+        noArt39Or40Exclusion := false } }) = some false := by decide
 
 /-- 未签书面劳动合同双倍工资差额封顶月数（第82条第1款 + 实施条例第6条、第7条：最多11个月）。 -/
 def doubleWagePenaltyMonths (monthsWithoutContract : Nat) : Nat :=

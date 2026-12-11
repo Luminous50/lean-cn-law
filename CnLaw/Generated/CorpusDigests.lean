@@ -4,6 +4,8 @@ namespace CnLaw.Generated
 def corpusDigest? : String → Option String
   | "labor_contract_law" => some "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428"
   | "labor_contract_law_impl" => some "fa82debe3041fe1265755258280c5403cdcbba8b40bcb6b162655a714c0aeed0"
+  | "annual_leave_regulation" => some "4cc0cfd3e36c8208337d08351c728eea9c614f0747173bede0f714fb0c5474e0"
+  | "annual_leave_measures" => some "bdc74b0217748d7210c6f760f387cc5649a0185a1f0b0b276373e3790e068805"
   | "income_tax_law" => some "09f7537808cedd341e04822c4f26442ae5b85d37462619beff5fe3e61359beb3"
   | "income_tax_impl" => some "a446e421817436caf81febc10edf2b320f9a74a7c30779f57624f47803003b43"
   | "civil_code_property" => some "3f1403412d6146d78d0fc00e805679cbb1ff05a8b59d10491c56c075961d4c0d"
@@ -54,6 +56,10 @@ def corpusDigest? : String → Option String
   | "civil_code_family" => some "ad1407cfa0907d6dce6ffe3e2b5d56a5bcfdd6f73c8c6b6dd9e911c3682e378c"
   | "civil_code_tort" => some "ce526dd7aadba1d8cf201b994a473a8ea5591d93ff3d842b0aa66a34ce0ad77c"
   | "civil_code_supplementary" => some "e3cd6c133271edc2f682f08a1b32b68c9f2c228ab0ae4b5aa6d1ce9f96085a53"
+  | "insurance_law_2015_article_56" => some "91e1fc865010654e6286ae163f4b227cc7c94efc6fbf0719b174519ad5015aff"
+  | "consumer_protection_law" => some "88373eb7ee5cd3e3f156b20b2e192f3dd3601a035a3e4591ec56500498e151b9"
+  | "consumer_protection_impl" => some "8d99e00519e06e7c542f6208e321d5be4f8681457dbd1f2a57bb0cff3dc54e58"
+  | "legislation_law_2015" => some "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6"
   | "labor_contract_law_2007" => some "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0"
   | _ => none
 
