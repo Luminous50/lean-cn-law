@@ -687,3 +687,7 @@
 ## 离职竞业限制补偿
 
 上海案例11个月的竞业补偿差额为120,010元。模型分别核验全国默认标准、深圳特区门槛及欠付后可请求解除的条件。 [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#离职竞业限制补偿)
+
+### 增值税正式新表的跨期留抵
+
+假定销项 100 元，0B05 为 −15 元，则 0B06 为 −15 元，0B07 为 115 元，0B08 为零。下一期从零开始结转。普通正余额和这个负数例共用同一套公式；不表示个案最终应缴 115 元。 [Lean](../CnLaw/Semantics/VatCreditCarryforward.lean) · [模型边界 / Model scope](vat-credit-carryforward.md)

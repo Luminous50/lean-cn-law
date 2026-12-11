@@ -1364,3 +1364,9 @@ import CnLaw
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.outside_notice_window_stays_open
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.substantive_conditions_unconfirmed_stay_open
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.audit_entry_closed_in_two_steps
+
+#print axioms CnLaw.Semantics.VatCreditCarryforward.nonnegative_rows
+#print axioms CnLaw.Semantics.VatCreditCarryforward.negative_available
+#print axioms CnLaw.Semantics.VatCreditCarryforward.secondOpening_nonnegative
+#print axioms CnLaw.Semantics.VatCreditCarryforward.two_period_formula_balance
+#print axioms CnLaw.Semantics.VatCreditCarryforward.acceptance_signed_and_ordinary

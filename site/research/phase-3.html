@@ -112,7 +112,9 @@
 <p>在100名业主各有一套等面积房屋的假设例中，35人同意，25人反对，40人收到选票后到期没有回复。东莞住宅小区依第17条计入60人参与，未达到三分之二。上海小区如果事先依法选用随明确多数的条款，此例中100人参与、75人同意，两个门槛均达到；若依法选用视为弃权，则100人参与、35人同意，同意票未过半。<a href="https://dgrd.dg.gov.cn/dgrd/ggtz/202404/c8388556f9874bf6a574b507d6149ab6.shtml" target="_blank" rel="noopener">东莞市人大条例</a> · <a href="https://fgj.sh.gov.cn/wyglgw/20260625/f2fddba1721d4bb89b37deeef47248a7.html" target="_blank" rel="noopener">上海市房管局示范文本第13条</a></p>
 <p>实际小区还要看面积、身份、具体规则和送达证据。人数与面积多数相反时，程序会把“随多数”留待核实。即使两者都赞成，如果一位业主持有三套并各投反对，使纸票张数的多数转为反对，也会留待核实。这里核对的是数量条件。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/174" target="_blank" rel="noopener">原议题与百户算例</a></p>
 <h3>离职竞业限制补偿</h3>
-<p>上海案例11个月的竞业补偿差额为120,010元。模型分别核验全国默认标准、深圳特区门槛及欠付后可请求解除的条件。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#离职竞业限制补偿" target="_blank" rel="noopener">条文、算例与适用前提</a></p></section>
+<p>上海案例11个月的竞业补偿差额为120,010元。模型分别核验全国默认标准、深圳特区门槛及欠付后可请求解除的条件。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#离职竞业限制补偿" target="_blank" rel="noopener">条文、算例与适用前提</a></p>
+<h4>增值税正式新表的跨期留抵</h4>
+<p>假定销项 100 元，0B05 为 −15 元，则 0B06 为 −15 元，0B07 为 115 元，0B08 为零。下一期从零开始结转。普通正余额和这个负数例共用同一套公式；不表示个案最终应缴 115 元。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/VatCreditCarryforward.lean" target="_blank" rel="noopener">Lean</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/vat-credit-carryforward.md" target="_blank" rel="noopener">模型边界 / Model scope</a></p></section>
 <section id="amendments"><h2>修法建议</h2><h3>无固定期限劳动合同续订的复核与旧方案</h3>
 <p>旧版表格中的劳动合同续订措辞方案保留作历史比较。最高法典型案例和 2025 年解释已回应其主要场景，当前模型按施行日期和个案范围选择规则。提出进一步改写法条时，需指出仍未覆盖的具体问题与相应个案证据。 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/239" target="_blank" rel="noopener">#239</a></p>
 <h3>年休假折算余数的一次承接比较</h3>
@@ -222,7 +224,9 @@
 <p>离职竞业义务的效力、已履行的月份及劳动者的支付请求由事实认定。全国解释（一）第36条适用于约定竞业而未约定离职补偿的情形，月额取离职前十二个月平均工资的30%与履行地最低工资中的较高者。第37条下有效的金额约定经核定后按约执行，另有约定需先审查。仅有低额比例时可保留待裁判状态。只有补偿条款被认定无效且裁判采纳第36条补充计算时，才进入该金额分支。已约定补偿但金额待查时，仍须查明约定。解释（二）第13条自2025年9月1日施行，现行审查所需的秘密接触和限制相称性判断作为前提，上海案例的裁判早于该解释。</p>
 <p>上海二中院（2023）沪02民终6942号中，法院结合统一预拟且反复使用的格式条款、24个月的期限、100万元违约金及每月2,590元补偿，认定补偿标准条款无效。约定金额约为工资的5.8%，这一案件事实本身不足以确定条款效力。2021年8月至2022年6月的11个月，按45,000元的30%得每月13,500元，减已付2,590元，补差共120,010元。后来完全未付的期间另计。模型逐月计算已证明的正差额，实际结算舍入、跨月冲账和不足整月的金额须另有依据。</p>
 <p>深圳条例第2条限定于特区内企业技术秘密保护，第21条列明适用人员。在第24条范围内，未约定或约定低于离职前十二个月平均工资一半，采用一半；约定恰好达到或高于该标准时保留约定。在约定限制和补偿、离职后因用人单位原因三个月未付款的情形，解释（一）第38条支持劳动者的解除请求。本项函数只判定全国解释第38条的请求条件。深圳条例第25条另规定未按月支付后，劳动者在违反约定之日起30日内可要求一次付清未付补偿并继续履行；未在30日内作该要求的，可通知解除。实际请求、通知和解除日期须另行确定。 <a href="https://www.court.gov.cn/zixun/xiangqing/282121.html" target="_blank" rel="noopener">解释（一）第36至38条</a> · <a href="https://www.court.gov.cn/fabu/xiangqing/472691.html" target="_blank" rel="noopener">解释（二）第13条</a> · <a href="https://m.thepaper.cn/newsDetail_forward_27013295" target="_blank" rel="noopener">上海二中院案例</a> · <a href="https://www.sz.gov.cn/zfgb/2020/gb1164/content/post_8047987.html" target="_blank" rel="noopener">深圳条例第2、24条</a></p>
-<p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/NoncompeteCompensation.lean" target="_blank" rel="noopener">NoncompeteCompensation</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/175" target="_blank" rel="noopener">#175</a></p></section>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/NoncompeteCompensation.lean" target="_blank" rel="noopener">NoncompeteCompensation</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/175" target="_blank" rel="noopener">#175</a></p>
+<h4>增值税正式新表的跨期留抵</h4>
+<p>国家税务总局公告2026年第24号附件1主表、附件2主表填写说明（七）至（十二）：一般项目 0B03 取上一所属期 0B08；0B05、0B06 按表内有符号算式计算。只核验同一纳税人连续两个正式新表所属期，0B01、0B02、0B04 及起始 0B03 须为非负整数分。不判定抵扣资格或最终应纳税额。 <a href="https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html" target="_blank" rel="noopener">原始法源 / Official source</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/vat-credit-carryforward.md" target="_blank" rel="noopener">模型边界 / Model scope</a></p></section>
     </article>
   </main>
 

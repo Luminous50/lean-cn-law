@@ -104,3 +104,4 @@ import CnLaw.Semantics.StateCompensationDiscretion
 import CnLaw.Semantics.ConsumerFraud
 
 import CnLaw.Semantics.ShanghaiMaternityBenefit
+import CnLaw.Semantics.VatCreditCarryforward
