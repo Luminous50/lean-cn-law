@@ -528,6 +528,10 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+### VAT obligation date for ordinary domestic goods: VAT Law art. 28(1)(1)
+
+[VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 28(1)(1), and [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), art. 39. Accepts one confirmed ordinary domestic goods transaction on a full-price basis without special rules. A qualifying full receipt must occur during or after the taxable transaction. The claim date is the written payment due date, or the verified shipment date when no written contract exists or it has no stated due date. A qualifying invoice issued before the ordinary event determines the date; a same-day tie returns that same date. Unknown evidence is not treated as absence. Receipts before the transaction, instalments, special prepayments, deemed transactions, imports, withholding and amendments are excluded. Does not determine a filing period or deadline. [Lean](../../CnLaw/Semantics/VatGoodsTaxPoint.lean)
+
 ### VAT general method workflow on the new return
 
 Implementation: `CnLaw.Semantics.VatGeneralMainline`. [SAT Announcement 2026 No. 24, attachments 1 and 2](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html). Scope: confirmed general items under the general method with the whole 0B10 cell zero; Annex I reconciliation is limited to complete ordinary domestic 6%, 9%, and 13% rows with no deductions and exact fen.

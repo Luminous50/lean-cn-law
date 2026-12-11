@@ -617,6 +617,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+### Which day triggers VAT when a domestic goods invoice crosses a calendar year?
+
+For one confirmed full-price ordinary domestic goods transaction, with a qualifying invoice first issued on 31 December 2026, contractual payment due on 1 January 2027, and no earlier qualifying full receipt, the model returns 31 December 2026. Unknown evidence, receipts before the transaction, and special prepayment or instalment cases are not decided here. It returns the obligation date, not a filing period or deadline. [Lean](../../CnLaw/Semantics/VatGoodsTaxPoint.lean)
+
 ### A two-period VAT general method check
 
 Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input credit and additional credit remain separate; the synthetic second period yields 40 fen payable. The check does not validate eligibility, rounding or filing.

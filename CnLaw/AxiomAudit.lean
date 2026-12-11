@@ -411,6 +411,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.VatDomesticOutput.rejects_iff
 #print axioms CnLaw.Semantics.VatDomesticOutput.zero
 #print axioms CnLaw.Semantics.VatDomesticOutput.checkedTotal_append
+#print axioms CnLaw.Semantics.VatGoodsTaxPoint.receipt_and_claim
+#print axioms CnLaw.Semantics.VatGoodsTaxPoint.only_claim
+#print axioms CnLaw.Semantics.VatGoodsTaxPoint.choose_invoice_iff
+#print axioms CnLaw.Semantics.VatGoodsTaxPoint.choose_ordinary_iff
+#print axioms CnLaw.Semantics.VatGoodsTaxPoint.choose_tie_iff
+#print axioms CnLaw.Semantics.VatGoodsTaxPoint.choose_date
+#print axioms CnLaw.Semantics.VatGoodsTaxPoint.assessed_issued
+#print axioms CnLaw.Semantics.VatGoodsTaxPoint.assessed_no_invoice
+#print axioms CnLaw.Semantics.VatGoodsTaxPoint.unknown_invoice
+#print axioms CnLaw.Semantics.VatGoodsTaxPoint.unknown_claim
+#print axioms CnLaw.Semantics.VatGoodsTaxPoint.unknown_receipt
+#print axioms CnLaw.Semantics.VatGoodsTaxPoint.unsupported_scope
+#print axioms CnLaw.Semantics.VatGoodsTaxPoint.preTransaction_requires_review
 
 #print axioms CnLaw.Semantics.IncomeTax.child_deduction_exact
 #print axioms CnLaw.Semantics.IncomeTax.child_deduction_annual_bound
