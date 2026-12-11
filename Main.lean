@@ -248,6 +248,8 @@ def main : IO Unit := do
   IO.println ""
   IO.println "[7] 民事司法解释：过渡与赔偿示例（限定场景）"
   IO.println s!"    - 2026-06-29 已受理的建工一审，建工（二）过渡条款匹配：{constructionIIArt23 20260629}；道交（二）尚未终审的案件匹配：{trafficIIArt12 none}"
+  if let some amount := CnLaw.Semantics.ConstructionTerminationPrice.priceByRatio 8_900_000_000 835 1000 then
+    IO.println s!"    - 建工（二）第10条典型案例三：固定总价 × 已采比例 = {amount.numerator}/{amount.denominator} 分（已完工工程价款）"
   IO.println s!"    - 建工价款优先范围 80 元、抵押 60 元，同一财产可分配 100 元（两项权利均已认定）：{repr (constructionMortgagePayments 10000 8000 6000)} 分"
   let machine : FloatingMortgageCase := ⟨1, .purchase, true⟩
   let seller : PriceClaim := ⟨1, .sellerMortgage, true, some ⟨10, some 102⟩⟩
