@@ -4,7 +4,7 @@ import CnLaw.Kernel.Basic
 # CnLaw.Generated.CivilCodeContractGeneralInterp — 最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释（自动生成结构骨架）
 
 来源：`corpus/civil_code_contract_general_interp.md`
-共 69 条，157 款，23 项。
+共 69 条，152 款，28 项。
 请勿手工修改本文件；更新请运行 `python scripts/build_skeleton.py`。
 -/
 
@@ -167,7 +167,8 @@ def sec_16 : Sec :=
     lawId := "civil_code_contract_general_interp"
     articleNo := 16
     status := Status.inForce
-    subs := [("1", Status.inForce), ("2", Status.inForce), ("3", Status.inForce), ("4", Status.inForce), ("5", Status.inForce), ("6", Status.inForce), ("7", Status.inForce), ("8", Status.inForce)]
+    subs := [("1", Status.inForce), ("2", Status.inForce), ("3", Status.inForce)]
+    childPaths := [[1, 1], [1, 2], [1, 3], [1, 4], [1, 5]]
     openTexture := [OpenTextureTag.indeterminateStandard, OpenTextureTag.discretionaryMay, OpenTextureTag.fairnessOrGoodFaith]
     sourceFile := "corpus/civil_code_contract_general_interp.md"
     lineNo := 89 }

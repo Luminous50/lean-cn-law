@@ -1,0 +1,5113 @@
+{
+  "catalog_date": "2026-03-12",
+  "mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+  "counts": {
+    "date_unknown": 130,
+    "repeal_notice": 4,
+    "repealed_text": 4,
+    "same_effective_date": 168,
+    "version_review": 4
+  },
+  "laws": [
+    {
+      "title": "中华人民共和国宪法",
+      "department": "宪法",
+      "serial": 1,
+      "catalog_effective": "2018-03-11",
+      "catalog_repeal": "",
+      "status": "version_review",
+      "candidates": [
+        "宪法"
+      ]
+    },
+    {
+      "title": "中华人民共和国地方各级人民代表大会和地方各级人民政府组织法",
+      "department": "宪法相关法",
+      "serial": 1,
+      "catalog_effective": "2022-03-12",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/地方各级人民代表大会和地方各级人民政府组织法"
+      ]
+    },
+    {
+      "title": "中华人民共和国全国人民代表大会和地方各级人民代表大会选举法",
+      "department": "宪法相关法",
+      "serial": 2,
+      "catalog_effective": "2020-10-18",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/全国人民代表大会和地方各级人民代表大会选举法"
+      ]
+    },
+    {
+      "title": "中华人民共和国人民法院组织法",
+      "department": "宪法相关法",
+      "serial": 3,
+      "catalog_effective": "2019-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/人民法院组织法"
+      ]
+    },
+    {
+      "title": "中华人民共和国人民检察院组织法",
+      "department": "宪法相关法",
+      "serial": 4,
+      "catalog_effective": "2019-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/人民检察院组织法"
+      ]
+    },
+    {
+      "title": "中华人民共和国国籍法",
+      "department": "宪法相关法",
+      "serial": 5,
+      "catalog_effective": "1980-09-10",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/国籍法"
+      ]
+    },
+    {
+      "title": "中华人民共和国全国人民代表大会组织法",
+      "department": "宪法相关法",
+      "serial": 6,
+      "catalog_effective": "2021-03-12",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/全国人民代表大会组织法"
+      ]
+    },
+    {
+      "title": "中华人民共和国国务院组织法",
+      "department": "宪法相关法",
+      "serial": 7,
+      "catalog_effective": "2024-03-11",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/国务院组织法"
+      ]
+    },
+    {
+      "title": "全国人民代表大会常务委员会关于县级以下人民代表大会代表直接选举的若干规定",
+      "department": "宪法相关法",
+      "serial": 8,
+      "catalog_effective": "1983-03-05",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/全国人民代表大会常务委员会关于县级以下人民代表大会代表直接选举的若干规定"
+      ]
+    },
+    {
+      "title": "中华人民共和国民族区域自治法",
+      "department": "宪法相关法",
+      "serial": 9,
+      "catalog_effective": "2001-02-28",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/民族区域自治法"
+      ]
+    },
+    {
+      "title": "全国人民代表大会常务委员会关于在沿海港口城市设立海事法院的决定",
+      "department": "宪法相关法",
+      "serial": 10,
+      "catalog_effective": "1984-11-14",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "决定/1984/全国人民代表大会常务委员会关于在沿海港口城市设立海事法院的决定.md"
+      ]
+    },
+    {
+      "title": "中华人民共和国外交特权与豁免条例",
+      "department": "宪法相关法",
+      "serial": 11,
+      "catalog_effective": "1986-09-05",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/外交特权与豁免条例"
+      ]
+    },
+    {
+      "title": "中华人民共和国全国人民代表大会常务委员会议事规则",
+      "department": "宪法相关法",
+      "serial": 12,
+      "catalog_effective": "2022-06-25",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/全国人民代表大会常务委员会议事规则"
+      ]
+    },
+    {
+      "title": "全国人民代表大会常务委员会关于批准中央军事委员会《关于授予军队离休干部中国人民解放军功勋荣誉章的规定》的决定",
+      "department": "宪法相关法",
+      "serial": 13,
+      "catalog_effective": "1988-07-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "决定/1988/全国人民代表大会常务委员会关于批准中央军事委员会《关于授予军队离休干部中国人民解放军功勋荣誉章的规定》的决定.md"
+      ]
+    },
+    {
+      "title": "中华人民共和国全国人民代表大会议事规则",
+      "department": "宪法相关法",
+      "serial": 14,
+      "catalog_effective": "2021-03-12",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/全国人民代表大会议事规则"
+      ]
+    },
+    {
+      "title": "中华人民共和国集会游行示威法",
+      "department": "宪法相关法",
+      "serial": 15,
+      "catalog_effective": "2009-08-27",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/集会游行示威法"
+      ]
+    },
+    {
+      "title": "中华人民共和国城市居民委员会组织法",
+      "department": "宪法相关法",
+      "serial": 16,
+      "catalog_effective": "2026-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/城市居民委员会组织法"
+      ]
+    },
+    {
+      "title": "中华人民共和国香港特别行政区基本法",
+      "department": "宪法相关法",
+      "serial": 17,
+      "catalog_effective": "1997-07-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/香港特别行政区基本法"
+      ]
+    },
+    {
+      "title": "中华人民共和国国旗法",
+      "department": "宪法相关法",
+      "serial": 18,
+      "catalog_effective": "2021-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/国旗法"
+      ]
+    },
+    {
+      "title": "中华人民共和国领事特权与豁免条例",
+      "department": "宪法相关法",
+      "serial": 19,
+      "catalog_effective": "1990-10-30",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/领事特权与豁免条例"
+      ]
+    },
+    {
+      "title": "中华人民共和国缔结条约程序法",
+      "department": "宪法相关法",
+      "serial": 20,
+      "catalog_effective": "1990-12-28",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/缔结条约程序法"
+      ]
+    },
+    {
+      "title": "中华人民共和国国徽法",
+      "department": "宪法相关法",
+      "serial": 21,
+      "catalog_effective": "2021-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/国徽法"
+      ]
+    },
+    {
+      "title": "中华人民共和国领海及毗连区法",
+      "department": "宪法相关法",
+      "serial": 22,
+      "catalog_effective": "1992-02-25",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/领海及毗连区法"
+      ]
+    },
+    {
+      "title": "中华人民共和国全国人民代表大会和地方各级人民代表大会代表法",
+      "department": "宪法相关法",
+      "serial": 23,
+      "catalog_effective": "2025-03-12",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/全国人民代表大会和地方各级人民代表大会代表法"
+      ]
+    },
+    {
+      "title": "中华人民共和国澳门特别行政区基本法",
+      "department": "宪法相关法",
+      "serial": 24,
+      "catalog_effective": "1999-12-20",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/澳门特别行政区基本法"
+      ]
+    },
+    {
+      "title": "中华人民共和国国家赔偿法",
+      "department": "宪法相关法",
+      "serial": 25,
+      "catalog_effective": "2013-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/国家赔偿法"
+      ]
+    },
+    {
+      "title": "中华人民共和国法官法",
+      "department": "宪法相关法",
+      "serial": 26,
+      "catalog_effective": "2019-10-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/法官法"
+      ]
+    },
+    {
+      "title": "中华人民共和国检察官法",
+      "department": "宪法相关法",
+      "serial": 27,
+      "catalog_effective": "2019-10-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/检察官法"
+      ]
+    },
+    {
+      "title": "中华人民共和国戒严法",
+      "department": "宪法相关法",
+      "serial": 28,
+      "catalog_effective": "1996-03-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/戒严法"
+      ]
+    },
+    {
+      "title": "中国人民解放军选举全国人民代表大会和县级以上地方各级人民代表大会代表的办法",
+      "department": "宪法相关法",
+      "serial": 29,
+      "catalog_effective": "2021-04-30",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/中国人民解放军选举全国人民代表大会和县级以上地方各级人民代表大会代表的办法"
+      ]
+    },
+    {
+      "title": "中华人民共和国香港特别行政区驻军法",
+      "department": "宪法相关法",
+      "serial": 30,
+      "catalog_effective": "1997-07-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/香港特别行政区驻军法"
+      ]
+    },
+    {
+      "title": "中华人民共和国国防法",
+      "department": "宪法相关法",
+      "serial": 31,
+      "catalog_effective": "2021-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/国防法"
+      ]
+    },
+    {
+      "title": "中华人民共和国专属经济区和大陆架法",
+      "department": "宪法相关法",
+      "serial": 32,
+      "catalog_effective": "1998-06-26",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/专属经济区和大陆架法"
+      ]
+    },
+    {
+      "title": "中华人民共和国村民委员会组织法",
+      "department": "宪法相关法",
+      "serial": 33,
+      "catalog_effective": "2026-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/村民委员会组织法"
+      ]
+    },
+    {
+      "title": "中华人民共和国澳门特别行政区驻军法",
+      "department": "宪法相关法",
+      "serial": 34,
+      "catalog_effective": "1999-12-20",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/澳门特别行政区驻军法"
+      ]
+    },
+    {
+      "title": "中华人民共和国立法法",
+      "department": "宪法相关法",
+      "serial": 35,
+      "catalog_effective": "2023-03-15",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/立法法"
+      ]
+    },
+    {
+      "title": "中华人民共和国国家通用语言文字法",
+      "department": "宪法相关法",
+      "serial": 36,
+      "catalog_effective": "2026-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/国家通用语言文字法"
+      ]
+    },
+    {
+      "title": "反分裂国家法",
+      "department": "宪法相关法",
+      "serial": 37,
+      "catalog_effective": "2005-03-14",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/反分裂国家法"
+      ]
+    },
+    {
+      "title": "中华人民共和国外国中央银行财产司法强制措施豁免法",
+      "department": "宪法相关法",
+      "serial": 38,
+      "catalog_effective": "2005-10-25",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/外国中央银行财产司法强制措施豁免法"
+      ]
+    },
+    {
+      "title": "中华人民共和国各级人民代表大会常务委员会监督法",
+      "department": "宪法相关法",
+      "serial": 39,
+      "catalog_effective": "2024-11-08",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/各级人民代表大会常务委员会监督法"
+      ]
+    },
+    {
+      "title": "中华人民共和国国家安全法",
+      "department": "宪法相关法",
+      "serial": 40,
+      "catalog_effective": "2015-07-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/国家安全法"
+      ]
+    },
+    {
+      "title": "中华人民共和国国家勋章和国家荣誉称号法",
+      "department": "宪法相关法",
+      "serial": 41,
+      "catalog_effective": "2016-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/国家勋章和国家荣誉称号法"
+      ]
+    },
+    {
+      "title": "中华人民共和国国歌法",
+      "department": "宪法相关法",
+      "serial": 42,
+      "catalog_effective": "2017-10-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/国歌法"
+      ]
+    },
+    {
+      "title": "中华人民共和国监察法",
+      "department": "宪法相关法",
+      "serial": 43,
+      "catalog_effective": "2025-06-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/监察法"
+      ]
+    },
+    {
+      "title": "中华人民共和国人民陪审员法",
+      "department": "宪法相关法",
+      "serial": 44,
+      "catalog_effective": "2018-04-27",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/人民陪审员法"
+      ]
+    },
+    {
+      "title": "中华人民共和国英雄烈士保护法",
+      "department": "宪法相关法",
+      "serial": 45,
+      "catalog_effective": "2018-05-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/英雄烈士保护法"
+      ]
+    },
+    {
+      "title": "中华人民共和国公职人员政务处分法",
+      "department": "宪法相关法",
+      "serial": 46,
+      "catalog_effective": "2020-07-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/公职人员政务处分法"
+      ]
+    },
+    {
+      "title": "中华人民共和国香港特别行政区维护国家安全法",
+      "department": "宪法相关法",
+      "serial": 47,
+      "catalog_effective": "2020-06-30",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/香港特别行政区维护国家安全法"
+      ]
+    },
+    {
+      "title": "中华人民共和国反外国制裁法",
+      "department": "宪法相关法",
+      "serial": 48,
+      "catalog_effective": "2021-06-10",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/反外国制裁法"
+      ]
+    },
+    {
+      "title": "中华人民共和国监察官法",
+      "department": "宪法相关法",
+      "serial": 49,
+      "catalog_effective": "2022-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/监察官法"
+      ]
+    },
+    {
+      "title": "中华人民共和国陆地国界法",
+      "department": "宪法相关法",
+      "serial": 50,
+      "catalog_effective": "2022-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/陆地国界法"
+      ]
+    },
+    {
+      "title": "中华人民共和国对外关系法",
+      "department": "宪法相关法",
+      "serial": 51,
+      "catalog_effective": "2023-07-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/对外关系法"
+      ]
+    },
+    {
+      "title": "中华人民共和国外国国家豁免法",
+      "department": "宪法相关法",
+      "serial": 52,
+      "catalog_effective": "2024-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/外国国家豁免法"
+      ]
+    },
+    {
+      "title": "中华人民共和国爱国主义教育法",
+      "department": "宪法相关法",
+      "serial": 53,
+      "catalog_effective": "2024-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/爱国主义教育法"
+      ]
+    },
+    {
+      "title": "中华人民共和国法治宣传教育法",
+      "department": "宪法相关法",
+      "serial": 54,
+      "catalog_effective": "2025-11-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/法治宣传教育法"
+      ]
+    },
+    {
+      "title": "中华人民共和国民族团结进步促进法",
+      "department": "宪法相关法",
+      "serial": 55,
+      "catalog_effective": "2026-07-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/民族团结进步促进法"
+      ]
+    },
+    {
+      "title": "中华人民共和国国家发展规划法",
+      "department": "宪法相关法",
+      "serial": 56,
+      "catalog_effective": "2026-03-12",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/国家发展规划法"
+      ]
+    },
+    {
+      "title": "中华人民共和国民法典",
+      "department": "民法商法",
+      "serial": 1,
+      "catalog_effective": "2021-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/民法典"
+      ]
+    },
+    {
+      "title": "中华人民共和国商标法",
+      "department": "民法商法",
+      "serial": 2,
+      "catalog_effective": "2019-11-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/商标法"
+      ]
+    },
+    {
+      "title": "中华人民共和国专利法",
+      "department": "民法商法",
+      "serial": 3,
+      "catalog_effective": "2021-06-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/专利法"
+      ]
+    },
+    {
+      "title": "中华人民共和国著作权法",
+      "department": "民法商法",
+      "serial": 4,
+      "catalog_effective": "2021-06-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/著作权法"
+      ]
+    },
+    {
+      "title": "中华人民共和国海商法",
+      "department": "民法商法",
+      "serial": 5,
+      "catalog_effective": "2026-05-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/海商法"
+      ]
+    },
+    {
+      "title": "中华人民共和国消费者权益保护法",
+      "department": "民法商法",
+      "serial": 6,
+      "catalog_effective": "2014-03-15",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/消费者权益保护法"
+      ]
+    },
+    {
+      "title": "中华人民共和国公司法",
+      "department": "民法商法",
+      "serial": 7,
+      "catalog_effective": "2024-07-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/公司法"
+      ]
+    },
+    {
+      "title": "中华人民共和国商业银行法",
+      "department": "民法商法",
+      "serial": 8,
+      "catalog_effective": "2015-10-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/商业银行法"
+      ]
+    },
+    {
+      "title": "中华人民共和国票据法",
+      "department": "民法商法",
+      "serial": 9,
+      "catalog_effective": "2004-08-28",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/票据法"
+      ]
+    },
+    {
+      "title": "中华人民共和国保险法",
+      "department": "民法商法",
+      "serial": 10,
+      "catalog_effective": "2015-04-24",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/保险法"
+      ]
+    },
+    {
+      "title": "中华人民共和国拍卖法",
+      "department": "民法商法",
+      "serial": 11,
+      "catalog_effective": "2015-04-24",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/拍卖法"
+      ]
+    },
+    {
+      "title": "中华人民共和国合伙企业法",
+      "department": "民法商法",
+      "serial": 12,
+      "catalog_effective": "2007-06-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/合伙企业法"
+      ]
+    },
+    {
+      "title": "中华人民共和国证券法",
+      "department": "民法商法",
+      "serial": 13,
+      "catalog_effective": "2020-03-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/证券法"
+      ]
+    },
+    {
+      "title": "中华人民共和国个人独资企业法",
+      "department": "民法商法",
+      "serial": 14,
+      "catalog_effective": "2000-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/个人独资企业法"
+      ]
+    },
+    {
+      "title": "中华人民共和国招标投标法",
+      "department": "民法商法",
+      "serial": 15,
+      "catalog_effective": "2017-12-28",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/招标投标法"
+      ]
+    },
+    {
+      "title": "中华人民共和国信托法",
+      "department": "民法商法",
+      "serial": 16,
+      "catalog_effective": "2001-10-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/信托法"
+      ]
+    },
+    {
+      "title": "中华人民共和国农村土地承包法",
+      "department": "民法商法",
+      "serial": 17,
+      "catalog_effective": "2019-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/农村土地承包法"
+      ]
+    },
+    {
+      "title": "中华人民共和国证券投资基金法",
+      "department": "民法商法",
+      "serial": 18,
+      "catalog_effective": "2015-04-24",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/证券投资基金法"
+      ]
+    },
+    {
+      "title": "中华人民共和国电子签名法",
+      "department": "民法商法",
+      "serial": 19,
+      "catalog_effective": "2019-04-23",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/电子签名法"
+      ]
+    },
+    {
+      "title": "中华人民共和国企业破产法",
+      "department": "民法商法",
+      "serial": 20,
+      "catalog_effective": "2007-06-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/企业破产法"
+      ]
+    },
+    {
+      "title": "中华人民共和国农民专业合作社法",
+      "department": "民法商法",
+      "serial": 21,
+      "catalog_effective": "2018-07-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/农民专业合作社法"
+      ]
+    },
+    {
+      "title": "中华人民共和国涉外民事关系法律适用法",
+      "department": "民法商法",
+      "serial": 22,
+      "catalog_effective": "2011-04-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/涉外民事关系法律适用法"
+      ]
+    },
+    {
+      "title": "中华人民共和国期货和衍生品法",
+      "department": "民法商法",
+      "serial": 23,
+      "catalog_effective": "2022-08-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/期货和衍生品法"
+      ]
+    },
+    {
+      "title": "中华人民共和国农村集体经济组织法",
+      "department": "民法商法",
+      "serial": 24,
+      "catalog_effective": "2025-05-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/农村集体经济组织法"
+      ]
+    },
+    {
+      "title": "中华人民共和国户口登记条例",
+      "department": "行政法",
+      "serial": 1,
+      "catalog_effective": "1958-01-09",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/户口登记条例"
+      ]
+    },
+    {
+      "title": "全国人民代表大会常务委员会关于批准《国务院关于安置老弱病残干部的暂行办法》的决议",
+      "department": "行政法",
+      "serial": 2,
+      "catalog_effective": "1978-05-24",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "决定/1978/全国人民代表大会常务委员会关于批准《国务院关于安置老弱病残干部的暂行办法》的决议.md"
+      ]
+    },
+    {
+      "title": "全国人民代表大会常务委员会关于批准《国务院关于老干部离职休养的暂行规定》的决议",
+      "department": "行政法",
+      "serial": 3,
+      "catalog_effective": "1980-09-29",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "决定/1980/第五届全国人民代表大会常务委员会关于批准《国务院关于老干部离职休养的暂行规定》的决议.md"
+      ]
+    },
+    {
+      "title": "中华人民共和国文物保护法",
+      "department": "行政法",
+      "serial": 4,
+      "catalog_effective": "2025-03-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/文物保护法"
+      ]
+    },
+    {
+      "title": "中华人民共和国海上交通安全法",
+      "department": "行政法",
+      "serial": 5,
+      "catalog_effective": "2021-09-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/海上交通安全法"
+      ]
+    },
+    {
+      "title": "中华人民共和国兵役法",
+      "department": "行政法",
+      "serial": 6,
+      "catalog_effective": "2021-10-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/兵役法"
+      ]
+    },
+    {
+      "title": "中华人民共和国药品管理法",
+      "department": "行政法",
+      "serial": 7,
+      "catalog_effective": "2019-12-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/药品管理法"
+      ]
+    },
+    {
+      "title": "中华人民共和国义务教育法",
+      "department": "行政法",
+      "serial": 8,
+      "catalog_effective": "2018-12-29",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/义务教育法"
+      ]
+    },
+    {
+      "title": "中华人民共和国国境卫生检疫法",
+      "department": "行政法",
+      "serial": 9,
+      "catalog_effective": "2025-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/国境卫生检疫法"
+      ]
+    },
+    {
+      "title": "中华人民共和国海关法",
+      "department": "行政法",
+      "serial": 10,
+      "catalog_effective": "2021-04-29",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/海关法"
+      ]
+    },
+    {
+      "title": "中华人民共和国档案法",
+      "department": "行政法",
+      "serial": 11,
+      "catalog_effective": "2021-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/档案法"
+      ]
+    },
+    {
+      "title": "中国人民解放军军官军衔条例",
+      "department": "行政法",
+      "serial": 12,
+      "catalog_effective": "1994-05-12",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/中国人民解放军军官军衔条例"
+      ]
+    },
+    {
+      "title": "中华人民共和国保守国家秘密法",
+      "department": "行政法",
+      "serial": 13,
+      "catalog_effective": "2024-05-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/保守国家秘密法"
+      ]
+    },
+    {
+      "title": "中华人民共和国现役军官法",
+      "department": "行政法",
+      "serial": 14,
+      "catalog_effective": "2000-12-28",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/现役军官法"
+      ]
+    },
+    {
+      "title": "中华人民共和国传染病防治法",
+      "department": "行政法",
+      "serial": 15,
+      "catalog_effective": "2025-09-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/传染病防治法"
+      ]
+    },
+    {
+      "title": "中华人民共和国军事设施保护法",
+      "department": "行政法",
+      "serial": 16,
+      "catalog_effective": "2021-08-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/军事设施保护法"
+      ]
+    },
+    {
+      "title": "中华人民共和国人民警察警衔条例",
+      "department": "行政法",
+      "serial": 17,
+      "catalog_effective": "2009-08-27",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/人民警察警衔条例"
+      ]
+    },
+    {
+      "title": "中华人民共和国测绘法",
+      "department": "行政法",
+      "serial": 18,
+      "catalog_effective": "2017-07-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/测绘法"
+      ]
+    },
+    {
+      "title": "中华人民共和国科学技术进步法",
+      "department": "行政法",
+      "serial": 19,
+      "catalog_effective": "2022-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/科学技术进步法"
+      ]
+    },
+    {
+      "title": "中华人民共和国教师法",
+      "department": "行政法",
+      "serial": 20,
+      "catalog_effective": "2009-08-27",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/教师法"
+      ]
+    },
+    {
+      "title": "中华人民共和国城市房地产管理法",
+      "department": "行政法",
+      "serial": 21,
+      "catalog_effective": "2020-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/城市房地产管理法"
+      ]
+    },
+    {
+      "title": "中华人民共和国监狱法",
+      "department": "行政法",
+      "serial": 22,
+      "catalog_effective": "2013-01-01",
+      "catalog_repeal": "",
+      "status": "version_review",
+      "candidates": [
+        "法律/监狱法"
+      ]
+    },
+    {
+      "title": "中华人民共和国人民警察法",
+      "department": "行政法",
+      "serial": 23,
+      "catalog_effective": "2013-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/人民警察法"
+      ]
+    },
+    {
+      "title": "中华人民共和国教育法",
+      "department": "行政法",
+      "serial": 24,
+      "catalog_effective": "2021-04-30",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/教育法"
+      ]
+    },
+    {
+      "title": "中华人民共和国体育法",
+      "department": "行政法",
+      "serial": 25,
+      "catalog_effective": "2023-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/体育法"
+      ]
+    },
+    {
+      "title": "中华人民共和国行政处罚法",
+      "department": "行政法",
+      "serial": 26,
+      "catalog_effective": "2021-07-15",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/行政处罚法"
+      ]
+    },
+    {
+      "title": "中华人民共和国律师法",
+      "department": "行政法",
+      "serial": 27,
+      "catalog_effective": "2018-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/律师法"
+      ]
+    },
+    {
+      "title": "中华人民共和国促进科技成果转化法",
+      "department": "行政法",
+      "serial": 28,
+      "catalog_effective": "2015-10-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/促进科技成果转化法"
+      ]
+    },
+    {
+      "title": "中华人民共和国职业教育法",
+      "department": "行政法",
+      "serial": 29,
+      "catalog_effective": "2022-05-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/职业教育法"
+      ]
+    },
+    {
+      "title": "中华人民共和国枪支管理法",
+      "department": "行政法",
+      "serial": 30,
+      "catalog_effective": "2015-04-24",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/枪支管理法"
+      ]
+    },
+    {
+      "title": "中华人民共和国人民防空法",
+      "department": "行政法",
+      "serial": 31,
+      "catalog_effective": "2009-08-27",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/人民防空法"
+      ]
+    },
+    {
+      "title": "中华人民共和国献血法",
+      "department": "行政法",
+      "serial": 32,
+      "catalog_effective": "1998-10-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/献血法"
+      ]
+    },
+    {
+      "title": "中华人民共和国防震减灾法",
+      "department": "行政法",
+      "serial": 33,
+      "catalog_effective": "2009-05-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/防震减灾法"
+      ]
+    },
+    {
+      "title": "中华人民共和国消防法",
+      "department": "行政法",
+      "serial": 34,
+      "catalog_effective": "2021-04-29",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/消防法"
+      ]
+    },
+    {
+      "title": "中华人民共和国高等教育法",
+      "department": "行政法",
+      "serial": 35,
+      "catalog_effective": "2018-12-29",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/高等教育法"
+      ]
+    },
+    {
+      "title": "中华人民共和国行政复议法",
+      "department": "行政法",
+      "serial": 36,
+      "catalog_effective": "2024-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/行政复议法"
+      ]
+    },
+    {
+      "title": "中华人民共和国气象法",
+      "department": "行政法",
+      "serial": 37,
+      "catalog_effective": "2016-11-07",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/气象法"
+      ]
+    },
+    {
+      "title": "中华人民共和国国防教育法",
+      "department": "行政法",
+      "serial": 38,
+      "catalog_effective": "2024-09-21",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/国防教育法"
+      ]
+    },
+    {
+      "title": "中华人民共和国人口与计划生育法",
+      "department": "行政法",
+      "serial": 39,
+      "catalog_effective": "2021-08-20",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/人口与计划生育法"
+      ]
+    },
+    {
+      "title": "中华人民共和国民办教育促进法",
+      "department": "行政法",
+      "serial": 40,
+      "catalog_effective": "2018-12-29",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/民办教育促进法"
+      ]
+    },
+    {
+      "title": "中华人民共和国海关关衔条例",
+      "department": "行政法",
+      "serial": 41,
+      "catalog_effective": "2003-02-28",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/海关关衔条例"
+      ]
+    },
+    {
+      "title": "中华人民共和国居民身份证法",
+      "department": "行政法",
+      "serial": 42,
+      "catalog_effective": "2012-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/居民身份证法"
+      ]
+    },
+    {
+      "title": "中华人民共和国行政许可法",
+      "department": "行政法",
+      "serial": 43,
+      "catalog_effective": "2019-04-23",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/行政许可法"
+      ]
+    },
+    {
+      "title": "中华人民共和国道路交通安全法",
+      "department": "行政法",
+      "serial": 44,
+      "catalog_effective": "2021-04-29",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/道路交通安全法"
+      ]
+    },
+    {
+      "title": "中华人民共和国公务员法",
+      "department": "行政法",
+      "serial": 45,
+      "catalog_effective": "2019-06-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/公务员法"
+      ]
+    },
+    {
+      "title": "中华人民共和国治安管理处罚法",
+      "department": "行政法",
+      "serial": 46,
+      "catalog_effective": "2026-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/治安管理处罚法"
+      ]
+    },
+    {
+      "title": "中华人民共和国公证法",
+      "department": "行政法",
+      "serial": 47,
+      "catalog_effective": "2018-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/公证法"
+      ]
+    },
+    {
+      "title": "中华人民共和国护照法",
+      "department": "行政法",
+      "serial": 48,
+      "catalog_effective": "2007-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/护照法"
+      ]
+    },
+    {
+      "title": "中华人民共和国突发事件应对法",
+      "department": "行政法",
+      "serial": 49,
+      "catalog_effective": "2024-11-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/突发事件应对法"
+      ]
+    },
+    {
+      "title": "中华人民共和国城乡规划法",
+      "department": "行政法",
+      "serial": 50,
+      "catalog_effective": "2019-04-23",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/城乡规划法"
+      ]
+    },
+    {
+      "title": "中华人民共和国禁毒法",
+      "department": "行政法",
+      "serial": 51,
+      "catalog_effective": "2008-06-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/禁毒法"
+      ]
+    },
+    {
+      "title": "中华人民共和国食品安全法",
+      "department": "行政法",
+      "serial": 52,
+      "catalog_effective": "2025-12-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/食品安全法"
+      ]
+    },
+    {
+      "title": "中华人民共和国人民武装警察法",
+      "department": "行政法",
+      "serial": 53,
+      "catalog_effective": "2020-06-21",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/人民武装警察法"
+      ]
+    },
+    {
+      "title": "中华人民共和国驻外外交人员法",
+      "department": "行政法",
+      "serial": 54,
+      "catalog_effective": "2010-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/驻外外交人员法"
+      ]
+    },
+    {
+      "title": "中华人民共和国国防动员法",
+      "department": "行政法",
+      "serial": 55,
+      "catalog_effective": "2010-07-01",
+      "catalog_repeal": "",
+      "status": "version_review",
+      "candidates": [
+        "法律/国防动员法"
+      ]
+    },
+    {
+      "title": "中华人民共和国非物质文化遗产法",
+      "department": "行政法",
+      "serial": 56,
+      "catalog_effective": "2011-06-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/非物质文化遗产法"
+      ]
+    },
+    {
+      "title": "中华人民共和国行政强制法",
+      "department": "行政法",
+      "serial": 57,
+      "catalog_effective": "2012-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/行政强制法"
+      ]
+    },
+    {
+      "title": "中华人民共和国出境入境管理法",
+      "department": "行政法",
+      "serial": 58,
+      "catalog_effective": "2013-07-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/出境入境管理法"
+      ]
+    },
+    {
+      "title": "中华人民共和国精神卫生法",
+      "department": "行政法",
+      "serial": 59,
+      "catalog_effective": "2018-04-27",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/精神卫生法"
+      ]
+    },
+    {
+      "title": "中华人民共和国反恐怖主义法",
+      "department": "行政法",
+      "serial": 60,
+      "catalog_effective": "2018-04-27",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/反恐怖主义法"
+      ]
+    },
+    {
+      "title": "中华人民共和国国防交通法",
+      "department": "行政法",
+      "serial": 61,
+      "catalog_effective": "2017-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/国防交通法"
+      ]
+    },
+    {
+      "title": "中华人民共和国电影产业促进法",
+      "department": "行政法",
+      "serial": 62,
+      "catalog_effective": "2017-03-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/电影产业促进法"
+      ]
+    },
+    {
+      "title": "中华人民共和国中医药法",
+      "department": "行政法",
+      "serial": 63,
+      "catalog_effective": "2017-07-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/中医药法"
+      ]
+    },
+    {
+      "title": "中华人民共和国公共文化服务保障法",
+      "department": "行政法",
+      "serial": 64,
+      "catalog_effective": "2017-03-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/公共文化服务保障法"
+      ]
+    },
+    {
+      "title": "中华人民共和国国家情报法",
+      "department": "行政法",
+      "serial": 65,
+      "catalog_effective": "2018-04-27",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/国家情报法"
+      ]
+    },
+    {
+      "title": "中华人民共和国核安全法",
+      "department": "行政法",
+      "serial": 66,
+      "catalog_effective": "2018-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/核安全法"
+      ]
+    },
+    {
+      "title": "中华人民共和国公共图书馆法",
+      "department": "行政法",
+      "serial": 67,
+      "catalog_effective": "2018-10-26",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/公共图书馆法"
+      ]
+    },
+    {
+      "title": "中华人民共和国消防救援衔条例",
+      "department": "行政法",
+      "serial": 68,
+      "catalog_effective": "2018-10-27",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/消防救援衔条例"
+      ]
+    },
+    {
+      "title": "中华人民共和国疫苗管理法",
+      "department": "行政法",
+      "serial": 69,
+      "catalog_effective": "2019-12-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/疫苗管理法"
+      ]
+    },
+    {
+      "title": "中华人民共和国密码法",
+      "department": "行政法",
+      "serial": 70,
+      "catalog_effective": "2020-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/密码法"
+      ]
+    },
+    {
+      "title": "中华人民共和国基本医疗卫生与健康促进法",
+      "department": "行政法",
+      "serial": 71,
+      "catalog_effective": "2020-06-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/基本医疗卫生与健康促进法"
+      ]
+    },
+    {
+      "title": "中华人民共和国社区矫正法",
+      "department": "行政法",
+      "serial": 72,
+      "catalog_effective": "2020-07-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/社区矫正法"
+      ]
+    },
+    {
+      "title": "中华人民共和国海警法",
+      "department": "行政法",
+      "serial": 73,
+      "catalog_effective": "2021-02-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/海警法"
+      ]
+    },
+    {
+      "title": "中华人民共和国反食品浪费法",
+      "department": "行政法",
+      "serial": 74,
+      "catalog_effective": "2021-04-29",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/反食品浪费法"
+      ]
+    },
+    {
+      "title": "中华人民共和国军人地位和权益保障法",
+      "department": "行政法",
+      "serial": 75,
+      "catalog_effective": "2021-08-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/军人地位和权益保障法"
+      ]
+    },
+    {
+      "title": "中华人民共和国医师法",
+      "department": "行政法",
+      "serial": 76,
+      "catalog_effective": "2022-03-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/医师法"
+      ]
+    },
+    {
+      "title": "全国人民代表大会常务委员会关于中国人民解放军现役士兵衔级制度的决定",
+      "department": "行政法",
+      "serial": 77,
+      "catalog_effective": "2022-03-31",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "决定/2022/全国人民代表大会常务委员会关于中国人民解放军现役士兵衔级制度的决定.md"
+      ]
+    },
+    {
+      "title": "中华人民共和国预备役人员法",
+      "department": "行政法",
+      "serial": 78,
+      "catalog_effective": "2023-03-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/预备役人员法"
+      ]
+    },
+    {
+      "title": "中华人民共和国学位法",
+      "department": "行政法",
+      "serial": 79,
+      "catalog_effective": "2025-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/学位法"
+      ]
+    },
+    {
+      "title": "中华人民共和国学前教育法",
+      "department": "行政法",
+      "serial": 80,
+      "catalog_effective": "2025-06-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/学前教育法"
+      ]
+    },
+    {
+      "title": "中华人民共和国突发公共卫生事件应对法",
+      "department": "行政法",
+      "serial": 81,
+      "catalog_effective": "2025-11-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/突发公共卫生事件应对法"
+      ]
+    },
+    {
+      "title": "全国人民代表大会常务委员会关于批准《广东省经济特区条例》的决议",
+      "department": "经济法",
+      "serial": 1,
+      "catalog_effective": "1980-08-26",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "决定/1980/第五届全国人民代表大会常务委员会关于批准《广东省经济特区条例》的决议.md"
+      ]
+    },
+    {
+      "title": "中华人民共和国个人所得税法",
+      "department": "经济法",
+      "serial": 2,
+      "catalog_effective": "2019-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/个人所得税法"
+      ]
+    },
+    {
+      "title": "中华人民共和国统计法",
+      "department": "经济法",
+      "serial": 3,
+      "catalog_effective": "2024-09-13",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/统计法"
+      ]
+    },
+    {
+      "title": "中华人民共和国会计法",
+      "department": "经济法",
+      "serial": 4,
+      "catalog_effective": "2024-07-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/会计法"
+      ]
+    },
+    {
+      "title": "中华人民共和国计量法",
+      "department": "经济法",
+      "serial": 5,
+      "catalog_effective": "2018-10-26",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/计量法"
+      ]
+    },
+    {
+      "title": "中华人民共和国邮政法",
+      "department": "经济法",
+      "serial": 6,
+      "catalog_effective": "2015-04-24",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/邮政法"
+      ]
+    },
+    {
+      "title": "中华人民共和国标准化法",
+      "department": "经济法",
+      "serial": 7,
+      "catalog_effective": "2018-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/标准化法"
+      ]
+    },
+    {
+      "title": "中华人民共和国进出口商品检验法",
+      "department": "经济法",
+      "serial": 8,
+      "catalog_effective": "2021-04-29",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/进出口商品检验法"
+      ]
+    },
+    {
+      "title": "中华人民共和国铁路法",
+      "department": "经济法",
+      "serial": 9,
+      "catalog_effective": "2015-04-24",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/铁路法"
+      ]
+    },
+    {
+      "title": "中华人民共和国烟草专卖法",
+      "department": "经济法",
+      "serial": 10,
+      "catalog_effective": "2015-04-24",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/烟草专卖法"
+      ]
+    },
+    {
+      "title": "中华人民共和国进出境动植物检疫法",
+      "department": "经济法",
+      "serial": 11,
+      "catalog_effective": "2009-08-27",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/进出境动植物检疫法"
+      ]
+    },
+    {
+      "title": "中华人民共和国税收征收管理法",
+      "department": "经济法",
+      "serial": 12,
+      "catalog_effective": "2015-04-24",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/税收征收管理法"
+      ]
+    },
+    {
+      "title": "中华人民共和国产品质量法",
+      "department": "经济法",
+      "serial": 13,
+      "catalog_effective": "2018-12-29",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/产品质量法"
+      ]
+    },
+    {
+      "title": "中华人民共和国农业技术推广法",
+      "department": "经济法",
+      "serial": 14,
+      "catalog_effective": "2024-04-26",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/农业技术推广法"
+      ]
+    },
+    {
+      "title": "中华人民共和国农业法",
+      "department": "经济法",
+      "serial": 15,
+      "catalog_effective": "2013-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/农业法"
+      ]
+    },
+    {
+      "title": "中华人民共和国反不正当竞争法",
+      "department": "经济法",
+      "serial": 16,
+      "catalog_effective": "2025-10-15",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/反不正当竞争法"
+      ]
+    },
+    {
+      "title": "中华人民共和国注册会计师法",
+      "department": "经济法",
+      "serial": 17,
+      "catalog_effective": "2014-08-31",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/注册会计师法"
+      ]
+    },
+    {
+      "title": "中华人民共和国台湾同胞投资保护法",
+      "department": "经济法",
+      "serial": 18,
+      "catalog_effective": "2020-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/台湾同胞投资保护法"
+      ]
+    },
+    {
+      "title": "中华人民共和国预算法",
+      "department": "经济法",
+      "serial": 19,
+      "catalog_effective": "2018-12-29",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/预算法"
+      ]
+    },
+    {
+      "title": "中华人民共和国对外贸易法",
+      "department": "经济法",
+      "serial": 20,
+      "catalog_effective": "2026-03-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/对外贸易法"
+      ]
+    },
+    {
+      "title": "中华人民共和国审计法",
+      "department": "经济法",
+      "serial": 21,
+      "catalog_effective": "2022-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/审计法"
+      ]
+    },
+    {
+      "title": "中华人民共和国广告法",
+      "department": "经济法",
+      "serial": 22,
+      "catalog_effective": "2021-04-29",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/广告法"
+      ]
+    },
+    {
+      "title": "中华人民共和国中国人民银行法",
+      "department": "经济法",
+      "serial": 23,
+      "catalog_effective": "2004-02-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/中国人民银行法"
+      ]
+    },
+    {
+      "title": "中华人民共和国民用航空法",
+      "department": "经济法",
+      "serial": 24,
+      "catalog_effective": "2026-07-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/民用航空法"
+      ]
+    },
+    {
+      "title": "中华人民共和国电力法",
+      "department": "经济法",
+      "serial": 25,
+      "catalog_effective": "2018-12-29",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/电力法"
+      ]
+    },
+    {
+      "title": "中华人民共和国公路法",
+      "department": "经济法",
+      "serial": 26,
+      "catalog_effective": "2017-11-05",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/公路法"
+      ]
+    },
+    {
+      "title": "中华人民共和国动物防疫法",
+      "department": "经济法",
+      "serial": 27,
+      "catalog_effective": "2021-05-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/动物防疫法"
+      ]
+    },
+    {
+      "title": "中华人民共和国防洪法",
+      "department": "经济法",
+      "serial": 28,
+      "catalog_effective": "2016-07-02",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/防洪法"
+      ]
+    },
+    {
+      "title": "中华人民共和国建筑法",
+      "department": "经济法",
+      "serial": 29,
+      "catalog_effective": "2019-04-23",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/建筑法"
+      ]
+    },
+    {
+      "title": "中华人民共和国价格法",
+      "department": "经济法",
+      "serial": 30,
+      "catalog_effective": "1998-05-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/价格法"
+      ]
+    },
+    {
+      "title": "中华人民共和国种子法",
+      "department": "经济法",
+      "serial": 31,
+      "catalog_effective": "2022-03-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/种子法"
+      ]
+    },
+    {
+      "title": "中华人民共和国政府采购法",
+      "department": "经济法",
+      "serial": 32,
+      "catalog_effective": "2014-08-31",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/政府采购法"
+      ]
+    },
+    {
+      "title": "中华人民共和国中小企业促进法",
+      "department": "经济法",
+      "serial": 33,
+      "catalog_effective": "2018-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/中小企业促进法"
+      ]
+    },
+    {
+      "title": "中华人民共和国港口法",
+      "department": "经济法",
+      "serial": 34,
+      "catalog_effective": "2018-12-29",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/港口法"
+      ]
+    },
+    {
+      "title": "中华人民共和国银行业监督管理法",
+      "department": "经济法",
+      "serial": 35,
+      "catalog_effective": "2007-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/银行业监督管理法"
+      ]
+    },
+    {
+      "title": "中华人民共和国农业机械化促进法",
+      "department": "经济法",
+      "serial": 36,
+      "catalog_effective": "2018-10-26",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/农业机械化促进法"
+      ]
+    },
+    {
+      "title": "中华人民共和国畜牧法",
+      "department": "经济法",
+      "serial": 37,
+      "catalog_effective": "2023-03-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/畜牧法"
+      ]
+    },
+    {
+      "title": "中华人民共和国农产品质量安全法",
+      "department": "经济法",
+      "serial": 38,
+      "catalog_effective": "2023-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/农产品质量安全法"
+      ]
+    },
+    {
+      "title": "中华人民共和国反洗钱法",
+      "department": "经济法",
+      "serial": 39,
+      "catalog_effective": "2025-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/反洗钱法"
+      ]
+    },
+    {
+      "title": "中华人民共和国企业所得税法",
+      "department": "经济法",
+      "serial": 40,
+      "catalog_effective": "2018-12-29",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/企业所得税法"
+      ]
+    },
+    {
+      "title": "中华人民共和国反垄断法",
+      "department": "经济法",
+      "serial": 41,
+      "catalog_effective": "2022-08-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/反垄断法"
+      ]
+    },
+    {
+      "title": "中华人民共和国企业国有资产法",
+      "department": "经济法",
+      "serial": 42,
+      "catalog_effective": "2009-05-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/企业国有资产法"
+      ]
+    },
+    {
+      "title": "中华人民共和国石油天然气管道保护法",
+      "department": "经济法",
+      "serial": 43,
+      "catalog_effective": "2010-10-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/石油天然气管道保护法"
+      ]
+    },
+    {
+      "title": "中华人民共和国车船税法",
+      "department": "经济法",
+      "serial": 44,
+      "catalog_effective": "2019-04-23",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/车船税法"
+      ]
+    },
+    {
+      "title": "中华人民共和国旅游法",
+      "department": "经济法",
+      "serial": 45,
+      "catalog_effective": "2018-10-26",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/旅游法"
+      ]
+    },
+    {
+      "title": "中华人民共和国航道法",
+      "department": "经济法",
+      "serial": 46,
+      "catalog_effective": "2016-07-02",
+      "catalog_repeal": "",
+      "status": "version_review",
+      "candidates": [
+        "法律/航道法"
+      ]
+    },
+    {
+      "title": "中华人民共和国资产评估法",
+      "department": "经济法",
+      "serial": 47,
+      "catalog_effective": "2016-12-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/资产评估法"
+      ]
+    },
+    {
+      "title": "中华人民共和国网络安全法",
+      "department": "经济法",
+      "serial": 48,
+      "catalog_effective": "2026-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/网络安全法"
+      ]
+    },
+    {
+      "title": "中华人民共和国环境保护税法",
+      "department": "经济法",
+      "serial": 49,
+      "catalog_effective": "2025-10-28",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/环境保护税法"
+      ]
+    },
+    {
+      "title": "中华人民共和国烟叶税法",
+      "department": "经济法",
+      "serial": 50,
+      "catalog_effective": "2018-07-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/烟叶税法"
+      ]
+    },
+    {
+      "title": "中华人民共和国船舶吨税法",
+      "department": "经济法",
+      "serial": 51,
+      "catalog_effective": "2018-10-26",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/船舶吨税法"
+      ]
+    },
+    {
+      "title": "中华人民共和国电子商务法",
+      "department": "经济法",
+      "serial": 52,
+      "catalog_effective": "2019-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/电子商务法"
+      ]
+    },
+    {
+      "title": "中华人民共和国耕地占用税法",
+      "department": "经济法",
+      "serial": 53,
+      "catalog_effective": "2019-09-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/耕地占用税法"
+      ]
+    },
+    {
+      "title": "中华人民共和国车辆购置税法",
+      "department": "经济法",
+      "serial": 54,
+      "catalog_effective": "2019-07-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/车辆购置税法"
+      ]
+    },
+    {
+      "title": "中华人民共和国外商投资法",
+      "department": "经济法",
+      "serial": 55,
+      "catalog_effective": "2020-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/外商投资法"
+      ]
+    },
+    {
+      "title": "中华人民共和国资源税法",
+      "department": "经济法",
+      "serial": 56,
+      "catalog_effective": "2020-09-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/资源税法"
+      ]
+    },
+    {
+      "title": "中华人民共和国城市维护建设税法",
+      "department": "经济法",
+      "serial": 57,
+      "catalog_effective": "2021-09-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/城市维护建设税法"
+      ]
+    },
+    {
+      "title": "中华人民共和国契税法",
+      "department": "经济法",
+      "serial": 58,
+      "catalog_effective": "2021-09-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/契税法"
+      ]
+    },
+    {
+      "title": "中华人民共和国出口管制法",
+      "department": "经济法",
+      "serial": 59,
+      "catalog_effective": "2020-12-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/出口管制法"
+      ]
+    },
+    {
+      "title": "中华人民共和国乡村振兴促进法",
+      "department": "经济法",
+      "serial": 60,
+      "catalog_effective": "2021-06-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/乡村振兴促进法"
+      ]
+    },
+    {
+      "title": "中华人民共和国数据安全法",
+      "department": "经济法",
+      "serial": 61,
+      "catalog_effective": "2021-09-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/数据安全法"
+      ]
+    },
+    {
+      "title": "中华人民共和国海南自由贸易港法",
+      "department": "经济法",
+      "serial": 62,
+      "catalog_effective": "2021-06-10",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/海南自由贸易港法"
+      ]
+    },
+    {
+      "title": "中华人民共和国印花税法",
+      "department": "经济法",
+      "serial": 63,
+      "catalog_effective": "2022-07-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/印花税法"
+      ]
+    },
+    {
+      "title": "中华人民共和国个人信息保护法",
+      "department": "经济法",
+      "serial": 64,
+      "catalog_effective": "2021-11-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/个人信息保护法"
+      ]
+    },
+    {
+      "title": "中华人民共和国粮食安全保障法",
+      "department": "经济法",
+      "serial": 65,
+      "catalog_effective": "2024-06-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/粮食安全保障法"
+      ]
+    },
+    {
+      "title": "中华人民共和国关税法",
+      "department": "经济法",
+      "serial": 66,
+      "catalog_effective": "2024-12-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/关税法"
+      ]
+    },
+    {
+      "title": "中华人民共和国增值税法",
+      "department": "经济法",
+      "serial": 67,
+      "catalog_effective": "2026-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/增值税法"
+      ]
+    },
+    {
+      "title": "中华人民共和国民营经济促进法",
+      "department": "经济法",
+      "serial": 68,
+      "catalog_effective": "2025-05-20",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/民营经济促进法"
+      ]
+    },
+    {
+      "title": "全国人民代表大会常务委员会关于批准《国务院关于工人退休、退职的暂行办法》的决议",
+      "department": "社会法",
+      "serial": 1,
+      "catalog_effective": "1978-05-24",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "决定/1978/全国人民代表大会常务委员会关于批准《国务院关于工人退休、退职的暂行办法》的决议.md"
+      ]
+    },
+    {
+      "title": "全国人民代表大会常务委员会关于批准《国务院关于职工探亲待遇的规定》的决议",
+      "department": "社会法",
+      "serial": 2,
+      "catalog_effective": "1981-03-06",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "决定/1981/第五届全国人民代表大会常务委员会关于批准《国务院关于职工探亲待遇的规定》的决议.md"
+      ]
+    },
+    {
+      "title": "中华人民共和国归侨侨眷权益保护法",
+      "department": "社会法",
+      "serial": 3,
+      "catalog_effective": "2009-08-27",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/归侨侨眷权益保护法"
+      ]
+    },
+    {
+      "title": "中华人民共和国残疾人保障法",
+      "department": "社会法",
+      "serial": 4,
+      "catalog_effective": "2018-10-26",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/残疾人保障法"
+      ]
+    },
+    {
+      "title": "中华人民共和国未成年人保护法",
+      "department": "社会法",
+      "serial": 5,
+      "catalog_effective": "2024-04-26",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/未成年人保护法"
+      ]
+    },
+    {
+      "title": "中华人民共和国工会法",
+      "department": "社会法",
+      "serial": 6,
+      "catalog_effective": "2022-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/工会法"
+      ]
+    },
+    {
+      "title": "中华人民共和国妇女权益保障法",
+      "department": "社会法",
+      "serial": 7,
+      "catalog_effective": "2023-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/妇女权益保障法"
+      ]
+    },
+    {
+      "title": "中华人民共和国矿山安全法",
+      "department": "社会法",
+      "serial": 8,
+      "catalog_effective": "2009-08-27",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/矿山安全法"
+      ]
+    },
+    {
+      "title": "中华人民共和国红十字会法",
+      "department": "社会法",
+      "serial": 9,
+      "catalog_effective": "2017-05-08",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/红十字会法"
+      ]
+    },
+    {
+      "title": "中华人民共和国劳动法",
+      "department": "社会法",
+      "serial": 10,
+      "catalog_effective": "2018-12-29",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/劳动法"
+      ]
+    },
+    {
+      "title": "中华人民共和国母婴保健法",
+      "department": "社会法",
+      "serial": 11,
+      "catalog_effective": "2017-11-05",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/母婴保健法"
+      ]
+    },
+    {
+      "title": "中华人民共和国老年人权益保障法",
+      "department": "社会法",
+      "serial": 12,
+      "catalog_effective": "2018-12-29",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/老年人权益保障法"
+      ]
+    },
+    {
+      "title": "中华人民共和国预防未成年人犯罪法",
+      "department": "社会法",
+      "serial": 13,
+      "catalog_effective": "2021-06-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/预防未成年人犯罪法"
+      ]
+    },
+    {
+      "title": "中华人民共和国公益事业捐赠法",
+      "department": "社会法",
+      "serial": 14,
+      "catalog_effective": "1999-09-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/公益事业捐赠法"
+      ]
+    },
+    {
+      "title": "中华人民共和国职业病防治法",
+      "department": "社会法",
+      "serial": 15,
+      "catalog_effective": "2018-12-29",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/职业病防治法"
+      ]
+    },
+    {
+      "title": "中华人民共和国安全生产法",
+      "department": "社会法",
+      "serial": 16,
+      "catalog_effective": "2021-09-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/安全生产法"
+      ]
+    },
+    {
+      "title": "中华人民共和国科学技术普及法",
+      "department": "社会法",
+      "serial": 17,
+      "catalog_effective": "2024-12-25",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/科学技术普及法"
+      ]
+    },
+    {
+      "title": "中华人民共和国劳动合同法",
+      "department": "社会法",
+      "serial": 18,
+      "catalog_effective": "2013-07-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/劳动合同法"
+      ]
+    },
+    {
+      "title": "中华人民共和国就业促进法",
+      "department": "社会法",
+      "serial": 19,
+      "catalog_effective": "2015-04-24",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/就业促进法"
+      ]
+    },
+    {
+      "title": "中华人民共和国社会保险法",
+      "department": "社会法",
+      "serial": 20,
+      "catalog_effective": "2018-12-29",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/社会保险法"
+      ]
+    },
+    {
+      "title": "中华人民共和国军人保险法",
+      "department": "社会法",
+      "serial": 21,
+      "catalog_effective": "2012-07-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/军人保险法"
+      ]
+    },
+    {
+      "title": "中华人民共和国特种设备安全法",
+      "department": "社会法",
+      "serial": 22,
+      "catalog_effective": "2014-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/特种设备安全法"
+      ]
+    },
+    {
+      "title": "中华人民共和国反家庭暴力法",
+      "department": "社会法",
+      "serial": 23,
+      "catalog_effective": "2016-03-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/反家庭暴力法"
+      ]
+    },
+    {
+      "title": "中华人民共和国慈善法",
+      "department": "社会法",
+      "serial": 24,
+      "catalog_effective": "2024-09-05",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/慈善法"
+      ]
+    },
+    {
+      "title": "中华人民共和国境外非政府组织境内活动管理法",
+      "department": "社会法",
+      "serial": 25,
+      "catalog_effective": "2017-11-05",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/境外非政府组织境内活动管理法"
+      ]
+    },
+    {
+      "title": "中华人民共和国退役军人保障法",
+      "department": "社会法",
+      "serial": 26,
+      "catalog_effective": "2021-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/退役军人保障法"
+      ]
+    },
+    {
+      "title": "中华人民共和国法律援助法",
+      "department": "社会法",
+      "serial": 27,
+      "catalog_effective": "2022-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/法律援助法"
+      ]
+    },
+    {
+      "title": "中华人民共和国家庭教育促进法",
+      "department": "社会法",
+      "serial": 28,
+      "catalog_effective": "2022-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/家庭教育促进法"
+      ]
+    },
+    {
+      "title": "中华人民共和国无障碍环境建设法",
+      "department": "社会法",
+      "serial": 29,
+      "catalog_effective": "2023-09-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/无障碍环境建设法"
+      ]
+    },
+    {
+      "title": "中华人民共和国危险化学品安全法",
+      "department": "社会法",
+      "serial": 30,
+      "catalog_effective": "2026-05-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/危险化学品安全法"
+      ]
+    },
+    {
+      "title": "中华人民共和国生态环境法典",
+      "department": "生态环境法",
+      "serial": 1,
+      "catalog_effective": "2026-08-15",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/生态环境法典"
+      ]
+    },
+    {
+      "title": "中华人民共和国森林法",
+      "department": "生态环境法",
+      "serial": 2,
+      "catalog_effective": "2020-07-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/森林法"
+      ]
+    },
+    {
+      "title": "中华人民共和国草原法",
+      "department": "生态环境法",
+      "serial": 3,
+      "catalog_effective": "2021-04-29",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/草原法"
+      ]
+    },
+    {
+      "title": "中华人民共和国渔业法",
+      "department": "生态环境法",
+      "serial": 4,
+      "catalog_effective": "2026-05-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/渔业法"
+      ]
+    },
+    {
+      "title": "中华人民共和国矿产资源法",
+      "department": "生态环境法",
+      "serial": 5,
+      "catalog_effective": "2025-07-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/矿产资源法"
+      ]
+    },
+    {
+      "title": "中华人民共和国土地管理法",
+      "department": "生态环境法",
+      "serial": 6,
+      "catalog_effective": "2020-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/土地管理法"
+      ]
+    },
+    {
+      "title": "中华人民共和国水法",
+      "department": "生态环境法",
+      "serial": 7,
+      "catalog_effective": "2016-07-02",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/水法"
+      ]
+    },
+    {
+      "title": "中华人民共和国野生动物保护法",
+      "department": "生态环境法",
+      "serial": 8,
+      "catalog_effective": "2023-05-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/野生动物保护法"
+      ]
+    },
+    {
+      "title": "中华人民共和国水土保持法",
+      "department": "生态环境法",
+      "serial": 9,
+      "catalog_effective": "2011-03-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/水土保持法"
+      ]
+    },
+    {
+      "title": "中华人民共和国煤炭法",
+      "department": "生态环境法",
+      "serial": 10,
+      "catalog_effective": "2016-11-07",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/煤炭法"
+      ]
+    },
+    {
+      "title": "中华人民共和国节约能源法",
+      "department": "生态环境法",
+      "serial": 11,
+      "catalog_effective": "2018-10-26",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/节约能源法"
+      ]
+    },
+    {
+      "title": "中华人民共和国防沙治沙法",
+      "department": "生态环境法",
+      "serial": 12,
+      "catalog_effective": "2018-10-26",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/防沙治沙法"
+      ]
+    },
+    {
+      "title": "中华人民共和国海域使用管理法",
+      "department": "生态环境法",
+      "serial": 13,
+      "catalog_effective": "2002-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/海域使用管理法"
+      ]
+    },
+    {
+      "title": "中华人民共和国可再生能源法",
+      "department": "生态环境法",
+      "serial": 14,
+      "catalog_effective": "2010-04-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/可再生能源法"
+      ]
+    },
+    {
+      "title": "中华人民共和国循环经济促进法",
+      "department": "生态环境法",
+      "serial": 15,
+      "catalog_effective": "2018-10-26",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/循环经济促进法"
+      ]
+    },
+    {
+      "title": "中华人民共和国海岛保护法",
+      "department": "生态环境法",
+      "serial": 16,
+      "catalog_effective": "2010-03-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/海岛保护法"
+      ]
+    },
+    {
+      "title": "中华人民共和国深海海底区域资源勘探开发法",
+      "department": "生态环境法",
+      "serial": 17,
+      "catalog_effective": "2016-05-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/深海海底区域资源勘探开发法"
+      ]
+    },
+    {
+      "title": "中华人民共和国生物安全法",
+      "department": "生态环境法",
+      "serial": 18,
+      "catalog_effective": "2024-04-26",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/生物安全法"
+      ]
+    },
+    {
+      "title": "中华人民共和国长江保护法",
+      "department": "生态环境法",
+      "serial": 19,
+      "catalog_effective": "2021-03-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/长江保护法"
+      ]
+    },
+    {
+      "title": "中华人民共和国湿地保护法",
+      "department": "生态环境法",
+      "serial": 20,
+      "catalog_effective": "2022-06-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/湿地保护法"
+      ]
+    },
+    {
+      "title": "中华人民共和国黑土地保护法",
+      "department": "生态环境法",
+      "serial": 21,
+      "catalog_effective": "2022-08-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/黑土地保护法"
+      ]
+    },
+    {
+      "title": "中华人民共和国黄河保护法",
+      "department": "生态环境法",
+      "serial": 22,
+      "catalog_effective": "2023-04-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/黄河保护法"
+      ]
+    },
+    {
+      "title": "中华人民共和国青藏高原生态保护法",
+      "department": "生态环境法",
+      "serial": 23,
+      "catalog_effective": "2023-09-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/青藏高原生态保护法"
+      ]
+    },
+    {
+      "title": "中华人民共和国能源法",
+      "department": "生态环境法",
+      "serial": 24,
+      "catalog_effective": "2025-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/能源法"
+      ]
+    },
+    {
+      "title": "中华人民共和国原子能法",
+      "department": "生态环境法",
+      "serial": 25,
+      "catalog_effective": "2026-01-15",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/原子能法"
+      ]
+    },
+    {
+      "title": "中华人民共和国国家公园法",
+      "department": "生态环境法",
+      "serial": 26,
+      "catalog_effective": "2026-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/国家公园法"
+      ]
+    },
+    {
+      "title": "中华人民共和国海洋环境保护法",
+      "department": "生态环境法",
+      "serial": 27,
+      "catalog_effective": "2024-01-01",
+      "catalog_repeal": "2026-08-15",
+      "status": "repealed_text",
+      "candidates": [
+        "法律/海洋环境保护法"
+      ]
+    },
+    {
+      "title": "中华人民共和国水污染防治法",
+      "department": "生态环境法",
+      "serial": 28,
+      "catalog_effective": "2018-01-01",
+      "catalog_repeal": "2026-08-15",
+      "status": "repeal_notice",
+      "candidates": [
+        "法律/水污染防治法"
+      ]
+    },
+    {
+      "title": "中华人民共和国大气污染防治法",
+      "department": "生态环境法",
+      "serial": 29,
+      "catalog_effective": "2018-10-26",
+      "catalog_repeal": "2026-08-15",
+      "status": "repealed_text",
+      "candidates": [
+        "法律/大气污染防治法"
+      ]
+    },
+    {
+      "title": "中华人民共和国环境保护法",
+      "department": "生态环境法",
+      "serial": 30,
+      "catalog_effective": "2015-01-01",
+      "catalog_repeal": "2026-08-15",
+      "status": "repeal_notice",
+      "candidates": [
+        "法律/环境保护法"
+      ]
+    },
+    {
+      "title": "中华人民共和国固体废物污染环境防治法",
+      "department": "生态环境法",
+      "serial": 31,
+      "catalog_effective": "2020-09-01",
+      "catalog_repeal": "2026-08-15",
+      "status": "repealed_text",
+      "candidates": [
+        "法律/固体废物污染环境防治法"
+      ]
+    },
+    {
+      "title": "中华人民共和国清洁生产促进法",
+      "department": "生态环境法",
+      "serial": 32,
+      "catalog_effective": "2012-07-01",
+      "catalog_repeal": "2026-08-15",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/清洁生产促进法"
+      ]
+    },
+    {
+      "title": "中华人民共和国环境影响评价法",
+      "department": "生态环境法",
+      "serial": 33,
+      "catalog_effective": "2018-12-29",
+      "catalog_repeal": "2026-08-15",
+      "status": "repealed_text",
+      "candidates": [
+        "法律/环境影响评价法"
+      ]
+    },
+    {
+      "title": "中华人民共和国放射性污染防治法",
+      "department": "生态环境法",
+      "serial": 34,
+      "catalog_effective": "2003-10-01",
+      "catalog_repeal": "2026-08-15",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/放射性污染防治法"
+      ]
+    },
+    {
+      "title": "中华人民共和国噪声污染防治法",
+      "department": "生态环境法",
+      "serial": 35,
+      "catalog_effective": "2022-06-05",
+      "catalog_repeal": "2026-08-15",
+      "status": "repeal_notice",
+      "candidates": [
+        "法律/噪声污染防治法"
+      ]
+    },
+    {
+      "title": "中华人民共和国土壤污染防治法",
+      "department": "生态环境法",
+      "serial": 36,
+      "catalog_effective": "2019-01-01",
+      "catalog_repeal": "2026-08-15",
+      "status": "repeal_notice",
+      "candidates": [
+        "法律/土壤污染防治法"
+      ]
+    },
+    {
+      "title": "中华人民共和国刑法",
+      "department": "刑法",
+      "serial": 1,
+      "catalog_effective": "2024-03-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/刑法"
+      ]
+    },
+    {
+      "title": "中华人民共和国反间谍法",
+      "department": "刑法",
+      "serial": 2,
+      "catalog_effective": "2023-07-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/反间谍法"
+      ]
+    },
+    {
+      "title": "中华人民共和国反有组织犯罪法",
+      "department": "刑法",
+      "serial": 3,
+      "catalog_effective": "2022-05-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/反有组织犯罪法"
+      ]
+    },
+    {
+      "title": "中华人民共和国反电信网络诈骗法",
+      "department": "刑法",
+      "serial": 4,
+      "catalog_effective": "2022-12-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/反电信网络诈骗法"
+      ]
+    },
+    {
+      "title": "中华人民共和国刑事诉讼法",
+      "department": "诉讼与非诉讼程序法",
+      "serial": 1,
+      "catalog_effective": "2018-10-26",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/刑事诉讼法"
+      ]
+    },
+    {
+      "title": "中华人民共和国行政诉讼法",
+      "department": "诉讼与非诉讼程序法",
+      "serial": 2,
+      "catalog_effective": "2017-07-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/行政诉讼法"
+      ]
+    },
+    {
+      "title": "中华人民共和国民事诉讼法",
+      "department": "诉讼与非诉讼程序法",
+      "serial": 3,
+      "catalog_effective": "2024-01-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/民事诉讼法"
+      ]
+    },
+    {
+      "title": "中华人民共和国仲裁法",
+      "department": "诉讼与非诉讼程序法",
+      "serial": 4,
+      "catalog_effective": "2026-03-01",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/仲裁法"
+      ]
+    },
+    {
+      "title": "中华人民共和国海事诉讼特别程序法",
+      "department": "诉讼与非诉讼程序法",
+      "serial": 5,
+      "catalog_effective": "2000-07-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/海事诉讼特别程序法"
+      ]
+    },
+    {
+      "title": "中华人民共和国引渡法",
+      "department": "诉讼与非诉讼程序法",
+      "serial": 6,
+      "catalog_effective": "2000-12-28",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/引渡法"
+      ]
+    },
+    {
+      "title": "中华人民共和国劳动争议调解仲裁法",
+      "department": "诉讼与非诉讼程序法",
+      "serial": 7,
+      "catalog_effective": "2008-05-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/劳动争议调解仲裁法"
+      ]
+    },
+    {
+      "title": "中华人民共和国农村土地承包经营纠纷调解仲裁法",
+      "department": "诉讼与非诉讼程序法",
+      "serial": 8,
+      "catalog_effective": "2010-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/农村土地承包经营纠纷调解仲裁法"
+      ]
+    },
+    {
+      "title": "中华人民共和国人民调解法",
+      "department": "诉讼与非诉讼程序法",
+      "serial": 9,
+      "catalog_effective": "2011-01-01",
+      "catalog_repeal": "",
+      "status": "date_unknown",
+      "candidates": [
+        "法律/人民调解法"
+      ]
+    },
+    {
+      "title": "中华人民共和国国际刑事司法协助法",
+      "department": "诉讼与非诉讼程序法",
+      "serial": 10,
+      "catalog_effective": "2018-10-26",
+      "catalog_repeal": "",
+      "status": "same_effective_date",
+      "candidates": [
+        "法律/国际刑事司法协助法"
+      ]
+    }
+  ],
+  "mirror_only": [
+    {
+      "path": "决定/1949/关于中华人民共和国国庆日的决议.md",
+      "title": "关于中华人民共和国国庆日的决议",
+      "effective": "1949-12-02",
+      "articles": 0,
+      "state": "text",
+      "sha256": "c74dd4ea6f5ebe5f2009d095d34a984109e31886cee9ee0edaad72f0fd64d61d"
+    },
+    {
+      "path": "决定/1949/关于中华人民共和国国都、纪年、国歌、国旗的决议.md",
+      "title": "关于中华人民共和国国都、纪年、国歌、国旗的决议",
+      "effective": "1949-09-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "746dc8a7aa6639742c1d044aca35f877e2e4e091a2ad496514db635a1847db5e"
+    },
+    {
+      "path": "决定/1955/全国人民代表大会常务委员会关于在中华人民共和国主席和副主席休假或者外出期间由全国人民代表大会常务委员会委员长接受外国使节的决定.md",
+      "title": "全国人民代表大会常务委员会关于在中华人民共和国主席和副主席休假或者外出期间由全国人民代表大会常务委员会委员长接受外国使节的决定",
+      "effective": "1955-12-28",
+      "articles": 0,
+      "state": "text",
+      "sha256": "4b66c62bddf4059ee868a1a994198e356c29077a91f58c74048c59b89faf691d"
+    },
+    {
+      "path": "决定/1958/中华人民共和国全国人民代表大会常务委员会关于批准中华人民共和国政府关于领海声明的决议（附：中华人民共和国政府关于领海的声明）.md",
+      "title": "中华人民共和国全国人民代表大会常务委员会关于批准中华人民共和国政府关于领海声明的决议（附：中华人民共和国政府关于领海的声明）",
+      "effective": "1958-09-04",
+      "articles": 0,
+      "state": "text",
+      "sha256": "fb4ea2fcdbbf74d5b62909c5c39c9e6cf78a52cebb4edae7402990626bea75d4"
+    },
+    {
+      "path": "决定/1979/全国人民代表大会常务委员会关于中华人民共和国建国以来制定的法律、法令效力问题的决议.md",
+      "title": "全国人民代表大会常务委员会关于中华人民共和国建国以来制定的法律、法令效力问题的决议",
+      "effective": "1979-11-29",
+      "articles": 0,
+      "state": "text",
+      "sha256": "fc7644be51965007a19fc489715de382ab06a5147716b26f3e88e9f0d32a1ab9"
+    },
+    {
+      "path": "决定/1981/全国人民代表大会常务委员会关于加强法律解释工作的决议.md",
+      "title": "全国人民代表大会常务委员会关于加强法律解释工作的决议",
+      "effective": "1981-06-10",
+      "articles": 0,
+      "state": "text",
+      "sha256": "e6fc0a8d0d8ca8f315b7c3d67120fd4ff0e3a87609170c8aaf1b02631e618916"
+    },
+    {
+      "path": "决定/1981/全国人民代表大会常务委员会关于授权广东省、福建省人民代表大会及其常务委员会制定所属经济特区的各项单行经济法规的决议.md",
+      "title": "全国人民代表大会常务委员会关于授权广东省、福建省人民代表大会及其常务委员会制定所属经济特区的各项单行经济法规的决议",
+      "effective": "1981-11-26",
+      "articles": 0,
+      "state": "text",
+      "sha256": "10541fbec39134b973412ce4344faff46b68ec38a7d6629fbc332ac9b34404da"
+    },
+    {
+      "path": "决定/1981/第五届全国人民代表大会第四次会议关于开展全民义务植树运动的决议.md",
+      "title": "第五届全国人民代表大会第四次会议关于开展全民义务植树运动的决议",
+      "effective": "1981-12-13",
+      "articles": 0,
+      "state": "text",
+      "sha256": "91bb0e6fe9866df12bf831cc629078bc637a10c8378eca44b2670531c12c0514"
+    },
+    {
+      "path": "决定/1982/全国人民代表大会常务委员会关于批准长江南通港、张家港对外国籍船舶开放的决定.md",
+      "title": "全国人民代表大会常务委员会关于批准长江南通港、张家港对外国籍船舶开放的决定",
+      "effective": "1982-11-19",
+      "articles": 0,
+      "state": "text",
+      "sha256": "3251dd01b94598736279edb424a89ef9b62cdbcddcad899b3a3388742f842522"
+    },
+    {
+      "path": "决定/1983/全国人民代表大会常务委员会关于国家安全机关行使公安机关的侦查、拘留、预审和执行逮捕的职权的决定.md",
+      "title": "全国人民代表大会常务委员会关于国家安全机关行使公安机关的侦查、拘留、预审和执行逮捕的职权的决定",
+      "effective": "1983-09-02",
+      "articles": 0,
+      "state": "text",
+      "sha256": "4b5256059a752278c8002591a6571617363554de3aafcb326ece81b8094c46e7"
+    },
+    {
+      "path": "决定/1983/全国人民代表大会常务委员会关于地区和市合并后市人民代表大会提前换届问题的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于地区和市合并后市人民代表大会提前换届问题的决定（失效）",
+      "effective": "1983-05-09",
+      "articles": 0,
+      "state": "text",
+      "sha256": "093d50325af9236fdd9e41bc9f6f3f7a5988e3bfa14add49ebe6c0e8b1671ab6"
+    },
+    {
+      "path": "决定/1983/全国人民代表大会常务委员会关于授权国务院对职工退休退职办法进行部分修改和补充的决定.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院对职工退休退职办法进行部分修改和补充的决定",
+      "effective": "1983-09-02",
+      "articles": 0,
+      "state": "text",
+      "sha256": "1da2583dd593a4a76cf5ea27551d7aaf7a7a8fd20d0ced0f3b0d3b975343a18a"
+    },
+    {
+      "path": "决定/1985/全国人民代表大会关于授权国务院在经济体制改革和对外开放方面可以制定暂行的规定或者条例的决定（失效）.md",
+      "title": "全国人民代表大会关于授权国务院在经济体制改革和对外开放方面可以制定暂行的规定或者条例的决定（失效）",
+      "effective": "1985-04-10",
+      "articles": 0,
+      "state": "text",
+      "sha256": "278b2b3a22b3ef53da02b0b6d7dae6b497afaaac073893c1d34cf9d09881400b"
+    },
+    {
+      "path": "决定/1985/全国人民代表大会常务委员会关于教师节的决定.md",
+      "title": "全国人民代表大会常务委员会关于教师节的决定",
+      "effective": "1985-01-21",
+      "articles": 0,
+      "state": "text",
+      "sha256": "53354e27fd50f5cd4c5062522f49ddf8ff56f4adf0913c9a949586027f0ef65a"
+    },
+    {
+      "path": "决定/1986/全国人民代表大会常务委员会关于批准长江南京港对外国籍船舶开放的决定.md",
+      "title": "全国人民代表大会常务委员会关于批准长江南京港对外国籍船舶开放的决定",
+      "effective": "1986-01-20",
+      "articles": 0,
+      "state": "text",
+      "sha256": "bd3957cf75d57cf7b4f2b3947a1066c0169d5ebe8ceb639cef300d446b8b0aa8"
+    },
+    {
+      "path": "决定/1987/全国人民代表大会常务委员会关于对中华人民共和国缔结或者参加的国际条约所规定的罪行行使刑事管辖权的决定.md",
+      "title": "全国人民代表大会常务委员会关于对中华人民共和国缔结或者参加的国际条约所规定的罪行行使刑事管辖权的决定",
+      "effective": "1987-06-23",
+      "articles": 0,
+      "state": "repealed_text",
+      "sha256": "570c7b74704f7b8cc284a04d831bc2da29f85ed1868510192c9c8fc90565095b"
+    },
+    {
+      "path": "决定/1987/全国人民代表大会常务委员会关于批准法制工作委员会关于对1978年底以前颁布的法律进行清理的情况和意见的报告的决定.md",
+      "title": "全国人民代表大会常务委员会关于批准法制工作委员会关于对1978年底以前颁布的法律进行清理的情况和意见的报告的决定",
+      "effective": "1987-11-24",
+      "articles": 0,
+      "state": "text",
+      "sha256": "0c2b2be2202033f0ffa9d6ef2c8875af7d83b9b4f9930cd31f272fb04f29959b"
+    },
+    {
+      "path": "决定/1988/全国人民代表大会常务委员会关于确认1955年至1965年期间授予的军官军衔的决定.md",
+      "title": "全国人民代表大会常务委员会关于确认1955年至1965年期间授予的军官军衔的决定",
+      "effective": "1988-07-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "417775aac4a6648dd021c4bd07683f3f30c9347c9f280e2b0f29a1812c2aacc3"
+    },
+    {
+      "path": "决定/1988/第七届全国人民代表大会第一次会议关于建立海南经济特区的决议.md",
+      "title": "第七届全国人民代表大会第一次会议关于建立海南经济特区的决议",
+      "effective": "1988-04-13",
+      "articles": 0,
+      "state": "text",
+      "sha256": "9a6e9ded54ab08578dc739014e165af9c279d2d9547e90b3322f8b063efa0b4a"
+    },
+    {
+      "path": "决定/1988/第七届全国人民代表大会第一次会议关于设立海南省的决定.md",
+      "title": "第七届全国人民代表大会第一次会议关于设立海南省的决定",
+      "effective": "1988-04-13",
+      "articles": 0,
+      "state": "text",
+      "sha256": "69e810d5eb415d512f7539a339cd14303d13d20e44f456c23f53557ad9937e05"
+    },
+    {
+      "path": "决定/1989/全国人民代表大会关于国务院提请审议授权深圳市制定深圳经济特区法规和规章的议案的决定.md",
+      "title": "全国人民代表大会关于国务院提请审议授权深圳市制定深圳经济特区法规和规章的议案的决定",
+      "effective": "1989-04-04",
+      "articles": 0,
+      "state": "text",
+      "sha256": "798771fdef3c928c18dd857b6f05f627dcce9feea85f0837e607fd90e66423c9"
+    },
+    {
+      "path": "决定/1990/全国人民代表大会关于批准香港特别行政区基本法起草委员会关于设立全国人民代表大会常务委员会香港特别行政区基本法委员会的建议的决定.md",
+      "title": "全国人民代表大会关于批准香港特别行政区基本法起草委员会关于设立全国人民代表大会常务委员会香港特别行政区基本法委员会的建议的决定",
+      "effective": "1990-04-04",
+      "articles": 0,
+      "state": "text",
+      "sha256": "4b350809913ebe547bcfd6e9342d004c1f0f0a5c08be3888843a473a66b63cab"
+    },
+    {
+      "path": "决定/1990/全国人民代表大会关于设立香港特别行政区的决定.md",
+      "title": "全国人民代表大会关于设立香港特别行政区的决定",
+      "effective": "1990-04-04",
+      "articles": 0,
+      "state": "text",
+      "sha256": "83230582c22a71c48be6c0e2f4ed31127cd1eddd4456ddbafde0c1de05409050"
+    },
+    {
+      "path": "决定/1990/全国人民代表大会常务委员会关于《中华人民共和国香港特别行政区基本法》英文本的决定.md",
+      "title": "全国人民代表大会常务委员会关于《中华人民共和国香港特别行政区基本法》英文本的决定",
+      "effective": "1990-06-28",
+      "articles": 0,
+      "state": "text",
+      "sha256": "a7faa0f4194e1923956e743ca7da69d7a195da45b05bb882db5ac4fbfbb3eae4"
+    },
+    {
+      "path": "决定/1991/全国人民代表大会常务委员会关于批准武汉、九江、芜湖港对外国籍船舶开放的决定.md",
+      "title": "全国人民代表大会常务委员会关于批准武汉、九江、芜湖港对外国籍船舶开放的决定",
+      "effective": "1991-10-30",
+      "articles": 0,
+      "state": "text",
+      "sha256": "d421c1d43037a821ff259eb760864f1337ad9b4fb2e8b46e055126c558263127"
+    },
+    {
+      "path": "决定/1992/全国人民代表大会常务委员会关于授权深圳市人民代表大会及其常务委员会和深圳市人民政府分别制定法规和规章在深圳经济特区实施的决定.md",
+      "title": "全国人民代表大会常务委员会关于授权深圳市人民代表大会及其常务委员会和深圳市人民政府分别制定法规和规章在深圳经济特区实施的决定",
+      "effective": "1992-07-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "3f6f099380556ba2ea5e61e0b3b5f45ace86355f7917681940c88a56acba8ed7"
+    },
+    {
+      "path": "决定/1993/全国人民代表大会关于《中华人民共和国澳门特别行政区基本法》的决定.md",
+      "title": "全国人民代表大会关于《中华人民共和国澳门特别行政区基本法》的决定",
+      "effective": "1993-03-31",
+      "articles": 0,
+      "state": "text",
+      "sha256": "876b576dd536de59e6a0d78c41fc78ca3b8dba26c2129589ab0ca1b0b49bf536"
+    },
+    {
+      "path": "决定/1993/全国人民代表大会关于批准澳门特别行政区基本法起草委员会关于设立全国人民代表大会常务委员会澳门特别行政区基本法委员会的建议的决定.md",
+      "title": "全国人民代表大会关于批准澳门特别行政区基本法起草委员会关于设立全国人民代表大会常务委员会澳门特别行政区基本法委员会的建议的决定",
+      "effective": "1993-03-31",
+      "articles": 0,
+      "state": "text",
+      "sha256": "b43f4cd56fbb7c0301b710c8a4b3d06beba73e29515ab4c5045887e883e033ab"
+    },
+    {
+      "path": "决定/1993/全国人民代表大会关于设立中华人民共和国澳门特别行政区的决定.md",
+      "title": "全国人民代表大会关于设立中华人民共和国澳门特别行政区的决定",
+      "effective": "1993-03-31",
+      "articles": 0,
+      "state": "text",
+      "sha256": "28e053028b868bac9d32202431e9858e92747e29407d7e9e6792a34b9b7a53eb"
+    },
+    {
+      "path": "决定/1993/全国人民代表大会常务委员会关于《中华人民共和国澳门特别行政区基本法》葡萄牙文本的决定.md",
+      "title": "全国人民代表大会常务委员会关于《中华人民共和国澳门特别行政区基本法》葡萄牙文本的决定",
+      "effective": "1993-07-02",
+      "articles": 0,
+      "state": "text",
+      "sha256": "e9f7395c92ff0295911663eddebcfa5a6cdd38284888ef23df56a6ac241b0d8a"
+    },
+    {
+      "path": "决定/1993/全国人民代表大会常务委员会关于中国人民解放军保卫部门对军队内部发生的刑事案件行使公安机关的侦查、拘留、预审和执行逮捕的职权的决定.md",
+      "title": "全国人民代表大会常务委员会关于中国人民解放军保卫部门对军队内部发生的刑事案件行使公安机关的侦查、拘留、预审和执行逮捕的职权的决定",
+      "effective": "1993-12-29",
+      "articles": 0,
+      "state": "text",
+      "sha256": "9fdbd96d15efdbaee2b15fd4b0fde82e2f9934401ac402a64a838fc62e4f134a"
+    },
+    {
+      "path": "决定/1993/全国人民代表大会常务委员会关于外商投资企业和外国企业适用增值税、消费税、营业税等税收暂行条例的决定.md",
+      "title": "全国人民代表大会常务委员会关于外商投资企业和外国企业适用增值税、消费税、营业税等税收暂行条例的决定",
+      "effective": "1993-12-29",
+      "articles": 0,
+      "state": "repealed_text",
+      "sha256": "66a73f198f6eb2eabf2dac06ab5a7843ea3eb7b656050d5573de995e3bc3d7ac"
+    },
+    {
+      "path": "决定/1993/全国人民代表大会常务委员会组成人员守则.md",
+      "title": "全国人民代表大会常务委员会组成人员守则",
+      "effective": "1993-07-02",
+      "articles": 0,
+      "state": "text",
+      "sha256": "985d43edf6dcf84d3572b04373d199907d85a432bfe3905903dcf45a3ebf89e1"
+    },
+    {
+      "path": "决定/1994/全国人民代表大会关于授权厦门市人民代表大会及其常务委员会和厦门市人民政府分别制定法规和规章在厦门经济特区实施的决定.md",
+      "title": "全国人民代表大会关于授权厦门市人民代表大会及其常务委员会和厦门市人民政府分别制定法规和规章在厦门经济特区实施的决定",
+      "effective": "1994-03-22",
+      "articles": 0,
+      "state": "text",
+      "sha256": "6ada9e00ddd35f1b00ea711f69221948f363b2cba7e4af994f229450c429d7cc"
+    },
+    {
+      "path": "决定/1995/全国人民代表大会常务委员会关于惩治破坏金融秩序犯罪的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于惩治破坏金融秩序犯罪的决定（失效）",
+      "effective": "1995-06-30",
+      "articles": 0,
+      "state": "text",
+      "sha256": "40d6339347ca0ea6206c684cec65801b2f848804c6d09681ad379920147539b0"
+    },
+    {
+      "path": "决定/1995/全国人民代表大会常务委员会关于惩治虚开、伪造和非法出售增值税专用发票犯罪的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于惩治虚开、伪造和非法出售增值税专用发票犯罪的决定（失效）",
+      "effective": "1995-10-30",
+      "articles": 0,
+      "state": "text",
+      "sha256": "dff14fb58b33dd3efe93635c91d96b025f68e2bcbac9eedb993d7007c34ef7aa"
+    },
+    {
+      "path": "决定/1996/全国人民代表大会关于授权汕头市和珠海市人民代表大会及其常务委员会、人民政府分别制定法规和规章在各自的经济特区实施的决定.md",
+      "title": "全国人民代表大会关于授权汕头市和珠海市人民代表大会及其常务委员会、人民政府分别制定法规和规章在各自的经济特区实施的决定",
+      "effective": "1996-03-17",
+      "articles": 0,
+      "state": "text",
+      "sha256": "a469f188904e5049fdd3892ebc40e0af58438a14300083bcec21e51ee1545121"
+    },
+    {
+      "path": "决定/1997/全国人民代表大会关于《中华人民共和国香港特别行政区基本法》的决定.md",
+      "title": "全国人民代表大会关于《中华人民共和国香港特别行政区基本法》的决定",
+      "effective": "1997-07-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "49b78af1a8c3e8e146af5403d2923ae5d0cbf74125b8e197bb64ae9b477edc55"
+    },
+    {
+      "path": "决定/1997/全国人民代表大会常务委员会关于《中华人民共和国香港特别行政区基本法》附件三所列全国性法律增减的决定.md",
+      "title": "全国人民代表大会常务委员会关于《中华人民共和国香港特别行政区基本法》附件三所列全国性法律增减的决定",
+      "effective": "1997-07-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "ecbf7bd39b5e7690ad0398cbf74a1dfaf1988a24cfbf884bddf1a4dfee6aaaa3"
+    },
+    {
+      "path": "决定/1997/全国人民代表大会常务委员会关于根据《中华人民共和国香港特别行政区基本法》第一百六十条处理香港原有法律的决定.md",
+      "title": "全国人民代表大会常务委员会关于根据《中华人民共和国香港特别行政区基本法》第一百六十条处理香港原有法律的决定",
+      "effective": "1997-02-23",
+      "articles": 0,
+      "state": "text",
+      "sha256": "a8409a5a0a1afcb5c93556379e96e0b0b1a65e2e8e9f5fbe86188ca47e4cd64c"
+    },
+    {
+      "path": "决定/1997/全国人民代表大会常务委员会关于省、自治区、直辖市人民代表大会代表名额的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于省、自治区、直辖市人民代表大会代表名额的决定（失效）",
+      "effective": "1997-05-09",
+      "articles": 0,
+      "state": "text",
+      "sha256": "9df0f19e53e5513045d05c29ee923b0e2e8ab1db48ea2e12eb09e6f5803905ad"
+    },
+    {
+      "path": "决定/1997/第八届全国人民代表大会第五次会议关于批准设立重庆直辖市的决定.md",
+      "title": "第八届全国人民代表大会第五次会议关于批准设立重庆直辖市的决定",
+      "effective": "1997-03-14",
+      "articles": 0,
+      "state": "text",
+      "sha256": "6796ecf1b7cec8444cb877254666d538cf2b1301ee7ec0ed87b23c5578c885c6"
+    },
+    {
+      "path": "决定/1998/全国人民代表大会常务委员会关于增加《中华人民共和国香港特别行政区基本法》附件三所列全国性法律的决定（1998）.md",
+      "title": "全国人民代表大会常务委员会关于增加《中华人民共和国香港特别行政区基本法》附件三所列全国性法律的决定（1998）",
+      "effective": "1998-11-04",
+      "articles": 0,
+      "state": "text",
+      "sha256": "217a6757f2fe54bf5af687f12f282ad47044ccf4b6d22ead328465641f2b911d"
+    },
+    {
+      "path": "决定/1998/全国人民代表大会常务委员会关于惩治骗购外汇、逃汇和非法买卖外汇犯罪的决定.md",
+      "title": "全国人民代表大会常务委员会关于惩治骗购外汇、逃汇和非法买卖外汇犯罪的决定",
+      "effective": "1998-12-29",
+      "articles": 0,
+      "state": "text",
+      "sha256": "610ad47164d45e380a8caaf3f8152c624fa583f496e9b1fcccd145b51f73f898"
+    },
+    {
+      "path": "决定/1998/全国人民代表大会常务委员会关于新疆维吾尔自治区生产建设兵团设置人民法院和人民检察院的决定.md",
+      "title": "全国人民代表大会常务委员会关于新疆维吾尔自治区生产建设兵团设置人民法院和人民检察院的决定",
+      "effective": "1998-12-29",
+      "articles": 0,
+      "state": "text",
+      "sha256": "f77fb0770796f2b5670799e4dc530a6962368cdc9920777eae52e57d15d8d211"
+    },
+    {
+      "path": "决定/1999/全国人民代表大会常务委员会关于加强中央预算审查监督的决定.md",
+      "title": "全国人民代表大会常务委员会关于加强中央预算审查监督的决定",
+      "effective": "1999-12-25",
+      "articles": 0,
+      "state": "text",
+      "sha256": "5aa08b72a1ac9bd8105383014148128e7b003d3fcbe96e88da5667d07c71125b"
+    },
+    {
+      "path": "决定/1999/全国人民代表大会常务委员会关于取缔邪教组织、防范和惩治邪教活动的决定.md",
+      "title": "全国人民代表大会常务委员会关于取缔邪教组织、防范和惩治邪教活动的决定",
+      "effective": "1999-10-30",
+      "articles": 0,
+      "state": "text",
+      "sha256": "97d7f748549d33395b76b60a2c0ae6181fcaafa7807ac2b282630e02f93346e9"
+    },
+    {
+      "path": "决定/1999/全国人民代表大会常务委员会关于增加《中华人民共和国澳门特别行政区基本法》附件三所列全国性法律的决定（1999）.md",
+      "title": "全国人民代表大会常务委员会关于增加《中华人民共和国澳门特别行政区基本法》附件三所列全国性法律的决定（1999）",
+      "effective": "1999-12-20",
+      "articles": 0,
+      "state": "text",
+      "sha256": "aea7f98ca8607d58da6aa3f05b228008a829ecf5c3d354d5963860126d26e77c"
+    },
+    {
+      "path": "决定/1999/全国人民代表大会常务委员会关于根据《中华人民共和国澳门特别行政区基本法》第一百四十五条处理澳门原有法律的决定.md",
+      "title": "全国人民代表大会常务委员会关于根据《中华人民共和国澳门特别行政区基本法》第一百四十五条处理澳门原有法律的决定",
+      "effective": "1999-10-31",
+      "articles": 0,
+      "state": "text",
+      "sha256": "b2b4b072e915cf976b99f7df4a0993f6dda1b32f578725202956e7f19bcc7ef4"
+    },
+    {
+      "path": "决定/2000/全国人民代表大会常务委员会关于加强经济工作监督的决定.md",
+      "title": "全国人民代表大会常务委员会关于加强经济工作监督的决定",
+      "effective": "2000-03-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "3817cb6675149ffc8dfc83afa9c0610817dedef5b7dc94e6455a88a3722de42c"
+    },
+    {
+      "path": "决定/2000/全国人民代表大会常务委员会关于维护互联网安全的决定.md",
+      "title": "全国人民代表大会常务委员会关于维护互联网安全的决定",
+      "effective": "2000-12-28",
+      "articles": 0,
+      "state": "text",
+      "sha256": "57113e3f808c9bb54079893a361b34e8e689a86d8a9a3f601031202a01369f8a"
+    },
+    {
+      "path": "决定/2001/全国人民代表大会常务委员会关于我国加入世界贸易组织的决定.md",
+      "title": "全国人民代表大会常务委员会关于我国加入世界贸易组织的决定",
+      "effective": "2001-11-09",
+      "articles": 0,
+      "state": "text",
+      "sha256": "1123dd2947c4107b1192372e569a3728a3146a965ab30a050b63da271be79e55"
+    },
+    {
+      "path": "决定/2001/全国人民代表大会常务委员会关于设立全民国防教育日的决定.md",
+      "title": "全国人民代表大会常务委员会关于设立全民国防教育日的决定",
+      "effective": "2001-08-31",
+      "articles": 0,
+      "state": "text",
+      "sha256": "5e338fb8b04cb37b6b55a65a38ab287edf20d7ebc88f8546cb6ceaa6932e5e9d"
+    },
+    {
+      "path": "决定/2003/全国人民代表大会常务委员会关于中国银行业监督管理委员会履行原由中国人民银行履行的监督管理职责的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于中国银行业监督管理委员会履行原由中国人民银行履行的监督管理职责的决定（失效）",
+      "effective": "2003-04-26",
+      "articles": 0,
+      "state": "text",
+      "sha256": "9a72499d88f12e7c1e1f5319eaed2e72f50381039138b24f9a0dd660651fd8c9"
+    },
+    {
+      "path": "决定/2004/全国人民代表大会常务委员会关于香港特别行政区2007年行政长官和2008年立法会产生办法有关问题的决定.md",
+      "title": "全国人民代表大会常务委员会关于香港特别行政区2007年行政长官和2008年立法会产生办法有关问题的决定",
+      "effective": "2004-04-26",
+      "articles": 0,
+      "state": "text",
+      "sha256": "ff22af8d134dc7f2c93370ef0c20cbd6288b825505c913f7a9c434b3f2954e11"
+    },
+    {
+      "path": "决定/2005/全国人民代表大会常务委员会关于增加《中华人民共和国澳门特别行政区基本法》附件三所列全国性法律的决定（2005）.md",
+      "title": "全国人民代表大会常务委员会关于增加《中华人民共和国澳门特别行政区基本法》附件三所列全国性法律的决定（2005）",
+      "effective": "2005-10-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "cf9b1aca6b79345a65b06a38b2ee8507d0b3765c52b60aa41487c65f66baed78"
+    },
+    {
+      "path": "决定/2005/全国人民代表大会常务委员会关于增加《中华人民共和国香港特别行政区基本法》附件三所列全国性法律的决定（2005）.md",
+      "title": "全国人民代表大会常务委员会关于增加《中华人民共和国香港特别行政区基本法》附件三所列全国性法律的决定（2005）",
+      "effective": "2005-10-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "18cc9ea8db5a00463feacd4c7c717eb3ac21d93b2e0827936731ade1d535ebac"
+    },
+    {
+      "path": "决定/2005/全国人民代表大会常务委员会关于完善人民陪审员制度的决定.md",
+      "title": "全国人民代表大会常务委员会关于完善人民陪审员制度的决定",
+      "effective": "2005-05-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "0fc6c6397a1dce22655471d1a348b41d1676f4f0e3264d29f0101bf5c63d799f"
+    },
+    {
+      "path": "决定/2005/全国人民代表大会常务委员会关于废止《中华人民共和国农业税条例》的决定.md",
+      "title": "全国人民代表大会常务委员会关于废止《中华人民共和国农业税条例》的决定",
+      "effective": "2005-12-29",
+      "articles": 0,
+      "state": "text",
+      "sha256": "f025fac20332adaa5e635d89382190c2d8c44fbba3efcd5f52453bb005fa68c5"
+    },
+    {
+      "path": "决定/2006/全国人民代表大会常务委员会关于授权香港特别行政区对深圳湾口岸港方口岸区实施管辖的决定.md",
+      "title": "全国人民代表大会常务委员会关于授权香港特别行政区对深圳湾口岸港方口岸区实施管辖的决定",
+      "effective": "2006-10-31",
+      "articles": 0,
+      "state": "text",
+      "sha256": "029ba0449bd536035e43eb46b92861806f7d4c25006419635e7a5793279ea8b2"
+    },
+    {
+      "path": "决定/2007/全国人民代表大会常务委员会关于香港特别行政区2012年行政长官和立法会产生办法及有关普选问题的决定.md",
+      "title": "全国人民代表大会常务委员会关于香港特别行政区2012年行政长官和立法会产生办法及有关普选问题的决定",
+      "effective": "2007-12-29",
+      "articles": 0,
+      "state": "text",
+      "sha256": "976bb0ad0dee73eff0c95089c9da6b479dfd82810ccf5d13a56e569e358d35ea"
+    },
+    {
+      "path": "决定/2009/全国人民代表大会常务委员会关于严惩拐卖、绑架妇女、儿童的犯罪分子的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于严惩拐卖、绑架妇女、儿童的犯罪分子的决定（失效）",
+      "effective": "2009-08-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "4f8e1bc2892d52d1b153242de02995a828b149e45eca1fb49bbc44db4590392f"
+    },
+    {
+      "path": "决定/2009/全国人民代表大会常务委员会关于严禁卖淫嫖娼的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于严禁卖淫嫖娼的决定（失效）",
+      "effective": "2009-08-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "76c5c1d55c249706d6fbcfcd2de3ea154e5cfe0caef73e18214d1afd30aad94f"
+    },
+    {
+      "path": "决定/2009/全国人民代表大会常务委员会关于修改部分法律的决定.md",
+      "title": "全国人民代表大会常务委员会关于修改部分法律的决定",
+      "effective": "2009-08-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "e246b22b454fc420eb094ee87d7e2a3c96283f0ee1d092dcf20e18dd959a44fe"
+    },
+    {
+      "path": "决定/2009/全国人民代表大会常务委员会关于废止部分法律的决定.md",
+      "title": "全国人民代表大会常务委员会关于废止部分法律的决定",
+      "effective": "2009-06-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "ec0cef1ed6eebd4421f1196c8afa519e9c4d6fd5995d8e7e156e289b7c93bb87"
+    },
+    {
+      "path": "决定/2009/全国人民代表大会常务委员会关于惩治走私、制作、贩卖、传播淫秽物品的犯罪分子的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于惩治走私、制作、贩卖、传播淫秽物品的犯罪分子的决定（失效）",
+      "effective": "2009-08-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "c369250178ea43bd728eedbb121c7f87f125084624008d045316b36752ed04a3"
+    },
+    {
+      "path": "决定/2009/全国人民代表大会常务委员会关于授权澳门特别行政区对设在横琴岛的澳门大学新校区实施管辖的决定.md",
+      "title": "全国人民代表大会常务委员会关于授权澳门特别行政区对设在横琴岛的澳门大学新校区实施管辖的决定",
+      "effective": "2009-06-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "32c6b5d3bc07ff04df67f17984dae89be061e24d8563a0506cb5618b4a138ac0"
+    },
+    {
+      "path": "决定/2009/全国人民代表大会常务委员会关于积极应对气候变化的决议.md",
+      "title": "全国人民代表大会常务委员会关于积极应对气候变化的决议",
+      "effective": "2009-08-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "bf0dc82091a3cadcf1b961ca7e100a9b2793fc7916b3a59b328101392b321f12"
+    },
+    {
+      "path": "决定/2010/全国人民代表大会常务委员会公告（中华人民共和国香港特别行政区基本法附件二香港特别行政区立法会的产生办法和表决程序修正案）.md",
+      "title": "全国人民代表大会常务委员会公告（中华人民共和国香港特别行政区基本法附件二香港特别行政区立法会的产生办法和表决程序修正案）",
+      "effective": "2010-08-28",
+      "articles": 0,
+      "state": "text",
+      "sha256": "2a7e8f70ac6e7b6afb2990264ef0e80e59f6ad969a72acca266601589bb7d8bd"
+    },
+    {
+      "path": "决定/2010/全国人民代表大会常务委员会关于批准《中华人民共和国香港特别行政区基本法附件一香港特别行政区行政长官的产生办法修正案》的决定（中华人民共和国香港特别行政区基本法附.md",
+      "title": "全国人民代表大会常务委员会关于批准《中华人民共和国香港特别行政区基本法附件一香港特别行政区行政长官的产生办法修正案》的决定（中华人民共和国香港特别行政区基本法附件一香港特别行政区行政长官的产生办法修正案）",
+      "effective": "2010-08-28",
+      "articles": 0,
+      "state": "text",
+      "sha256": "ac28590fbca3dabdcdea7a60b83a89768fd1ee87cb611e5fb629c1995721db7c"
+    },
+    {
+      "path": "决定/2012/全国人民代表大会常务委员会公告（中华人民共和国澳门特别行政区基本法附件二澳门特别行政区立法会的产生办法修正案）.md",
+      "title": "全国人民代表大会常务委员会公告（中华人民共和国澳门特别行政区基本法附件二澳门特别行政区立法会的产生办法修正案）",
+      "effective": "2012-06-30",
+      "articles": 0,
+      "state": "text",
+      "sha256": "f8c45dbce59236e37247e45082d0de0f988451b7115af47bf426aadb6f446a86"
+    },
+    {
+      "path": "决定/2012/全国人民代表大会常务委员会关于加强网络信息保护的决定.md",
+      "title": "全国人民代表大会常务委员会关于加强网络信息保护的决定",
+      "effective": "2012-12-28",
+      "articles": 0,
+      "state": "text",
+      "sha256": "314aa4bba259ca382427819fbb0412581451ec46a41074ae3bf45cad6062532d"
+    },
+    {
+      "path": "决定/2012/全国人民代表大会常务委员会关于批准《中华人民共和国澳门特别行政区基本法附件一澳门特别行政区行政长官的产生办法修正案》的决定（中华人民共和国澳门特别行政区基本法附.md",
+      "title": "全国人民代表大会常务委员会关于批准《中华人民共和国澳门特别行政区基本法附件一澳门特别行政区行政长官的产生办法修正案》的决定（中华人民共和国澳门特别行政区基本法附件一澳门特别行政区行政长官的产生办法修正案）",
+      "effective": "2012-06-30",
+      "articles": 0,
+      "state": "text",
+      "sha256": "39081b867d2e570c4a1995b76b1a2854abcac1b31d82b1ce4cf58e597199bbe5"
+    },
+    {
+      "path": "决定/2012/全国人民代表大会常务委员会关于授权国务院在广东省暂时调整部分法律规定的行政审批的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在广东省暂时调整部分法律规定的行政审批的决定（失效）",
+      "effective": "2012-12-28",
+      "articles": 0,
+      "state": "text",
+      "sha256": "0e1e5a967b9227c51c71ee30daf0a058470b66378baff5bfe2e6afbb86d48012"
+    },
+    {
+      "path": "决定/2012/全国人民代表大会常务委员会关于澳门特别行政区2013年立法会产生办法和2014年行政长官产生办法有关问题的决定.md",
+      "title": "全国人民代表大会常务委员会关于澳门特别行政区2013年立法会产生办法和2014年行政长官产生办法有关问题的决定",
+      "effective": "2012-02-29",
+      "articles": 0,
+      "state": "text",
+      "sha256": "b9433a3ec31ac51801bc8cf2e9f7e7164adfbd46b0b05104c487c3ee106321df"
+    },
+    {
+      "path": "决定/2013/全国人民代表大会常务委员会关于废止有关劳动教养法律规定的决定.md",
+      "title": "全国人民代表大会常务委员会关于废止有关劳动教养法律规定的决定",
+      "effective": "2013-12-28",
+      "articles": 0,
+      "state": "text",
+      "sha256": "d8fea152f5ee4093b6efbba3a72690a4e8ab8c332d19b082894c734c0a106bd5"
+    },
+    {
+      "path": "决定/2013/全国人民代表大会常务委员会关于授权国务院在中国（上海）自由贸易试验区暂时调整有关法律规定的行政审批的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在中国（上海）自由贸易试验区暂时调整有关法律规定的行政审批的决定（失效）",
+      "effective": "2013-10-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "da41b610a827f3ce01ee0e1b22a2459295f62c3fe1bac90ffc1259e903363be5"
+    },
+    {
+      "path": "决定/2013/全国人民代表大会常务委员会关于调整完善生育政策的决议（失效）.md",
+      "title": "全国人民代表大会常务委员会关于调整完善生育政策的决议（失效）",
+      "effective": "2013-12-28",
+      "articles": 0,
+      "state": "text",
+      "sha256": "135078772cfbb2f28ac616a93087a74463be12d550a170df6e03218496561bd6"
+    },
+    {
+      "path": "决定/2014/全国人民代表大会常务委员会关于在北京、上海、广州设立知识产权法院的决定.md",
+      "title": "全国人民代表大会常务委员会关于在北京、上海、广州设立知识产权法院的决定",
+      "effective": "2014-08-31",
+      "articles": 0,
+      "state": "text",
+      "sha256": "ced886a68a4edc56a11b7254183f90e441f4f1037f5cab4d08ccb815151679ed"
+    },
+    {
+      "path": "决定/2014/全国人民代表大会常务委员会关于授权最高人民法院、最高人民检察院在部分地区开展刑事案件速裁程序试点工作的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于授权最高人民法院、最高人民检察院在部分地区开展刑事案件速裁程序试点工作的决定（失效）",
+      "effective": "2014-06-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "9ac8e2b159fe90c8b581ef3abb3cfe26b40c00281c91917c90aa5c8bd51cf502"
+    },
+    {
+      "path": "决定/2014/全国人民代表大会常务委员会关于确定中国人民抗日战争胜利纪念日的决定.md",
+      "title": "全国人民代表大会常务委员会关于确定中国人民抗日战争胜利纪念日的决定",
+      "effective": "2014-02-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "00cc37456811cb0f58fe837c1347316e6f6deb4827ef3da44cf9b922579cde37"
+    },
+    {
+      "path": "决定/2014/全国人民代表大会常务委员会关于设立南京大屠杀死难者国家公祭日的决定.md",
+      "title": "全国人民代表大会常务委员会关于设立南京大屠杀死难者国家公祭日的决定",
+      "effective": "2014-02-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "d644801d1f26f8279e42e1566c50d770183339cf46cc8d7e64ac9d8214e0c6ee"
+    },
+    {
+      "path": "决定/2014/全国人民代表大会常务委员会关于设立国家宪法日的决定.md",
+      "title": "全国人民代表大会常务委员会关于设立国家宪法日的决定",
+      "effective": "2014-11-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "182b1c3ede8c8a193cae40a2fd6f73744b13251379aefaaf6de2c58a3d19c286"
+    },
+    {
+      "path": "决定/2014/全国人民代表大会常务委员会关于设立烈士纪念日的决定.md",
+      "title": "全国人民代表大会常务委员会关于设立烈士纪念日的决定",
+      "effective": "2014-08-31",
+      "articles": 0,
+      "state": "text",
+      "sha256": "0e5c938cbe77bd85c48f6b93c77d4e954d4c76c288b61633906f7277ccb6b517"
+    },
+    {
+      "path": "决定/2014/全国人民代表大会常务委员会关于香港特别行政区行政长官普选问题和2016年立法会产生办法的决定.md",
+      "title": "全国人民代表大会常务委员会关于香港特别行政区行政长官普选问题和2016年立法会产生办法的决定",
+      "effective": "2014-08-31",
+      "articles": 0,
+      "state": "text",
+      "sha256": "aa409d20d72dd42131329844362939e92fb301552e93ce373007f7181988a932"
+    },
+    {
+      "path": "决定/2015/全国人民代表大会常务委员会关于司法鉴定管理问题的决定.md",
+      "title": "全国人民代表大会常务委员会关于司法鉴定管理问题的决定",
+      "effective": "2015-04-24",
+      "articles": 0,
+      "state": "text",
+      "sha256": "397983e936759b20f39694945e8121966f566e4bfaca90f2cd1ac47e8484e1d9"
+    },
+    {
+      "path": "决定/2015/全国人民代表大会常务委员会关于授权国务院在中国（广东）自由贸易试验区、中国（天津）自由贸易试验区、中国（福建）自由贸易试验区以及中国（上海）自由贸易试验区扩展区.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在中国（广东）自由贸易试验区、中国（天津）自由贸易试验区、中国（福建）自由贸易试验区以及中国（上海）自由贸易试验区扩展区域暂时调整有关法律规定的行政审批的决定（失效）",
+      "effective": "2015-03-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "8b16fb2f7e045c1dc75371ba2e3be63f032c85508d2738ff72a57175b1c3fd8e"
+    },
+    {
+      "path": "决定/2015/全国人民代表大会常务委员会关于授权国务院在北京市大兴区等三十三个试点县（市、区）行政区域暂时调整实施有关法律规定的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在北京市大兴区等三十三个试点县（市、区）行政区域暂时调整实施有关法律规定的决定（失效）",
+      "effective": "2015-02-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "1837419afb044e798f1f89ee1e0dce88e80f529a775e048291157d4c9dfd5777"
+    },
+    {
+      "path": "决定/2015/全国人民代表大会常务委员会关于授权国务院在北京市大兴区等二百三十二个试点县（市、区）、天津市蓟县等五十九个试点县（市、区）行政区域分别暂时调整实施有关法律规定的.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在北京市大兴区等二百三十二个试点县（市、区）、天津市蓟县等五十九个试点县（市、区）行政区域分别暂时调整实施有关法律规定的决定（失效）",
+      "effective": "2015-12-28",
+      "articles": 0,
+      "state": "text",
+      "sha256": "5132ca6751090f79d62bf90883ddf3c436061b290478a8a046a0982413340c5c"
+    },
+    {
+      "path": "决定/2015/全国人民代表大会常务委员会关于授权国务院在广东省暂时调整部分法律规定的行政审批试行期届满后有关问题的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在广东省暂时调整部分法律规定的行政审批试行期届满后有关问题的决定（失效）",
+      "effective": "2015-12-28",
+      "articles": 0,
+      "state": "text",
+      "sha256": "ed193c32205d9fc5ec7453ee9aa76b8855cb2c6e40616ae0fc5b9153467d4f2f"
+    },
+    {
+      "path": "决定/2015/全国人民代表大会常务委员会关于授权国务院在部分地方开展药品上市许可持有人制度试点和有关问题的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在部分地方开展药品上市许可持有人制度试点和有关问题的决定（失效）",
+      "effective": "2015-11-05",
+      "articles": 0,
+      "state": "text",
+      "sha256": "8ebbc0122c02a3b11abeae8fa5de9b76ab5103b1948677ceeab54316f5c45c2b"
+    },
+    {
+      "path": "决定/2015/全国人民代表大会常务委员会关于授权在部分地区开展人民陪审员制度改革试点工作的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于授权在部分地区开展人民陪审员制度改革试点工作的决定（失效）",
+      "effective": "2015-04-24",
+      "articles": 0,
+      "state": "text",
+      "sha256": "e37e31ba31991a1b9b1330ccac054cd902ec738606b2957fae921697cefd5696"
+    },
+    {
+      "path": "决定/2015/全国人民代表大会常务委员会关于授权最高人民检察院在部分地区开展公益诉讼试点工作的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于授权最高人民检察院在部分地区开展公益诉讼试点工作的决定（失效）",
+      "effective": "2015-07-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "73124e017265b07febc18e273d190ed23ac10babc9cceffd28d4f86371bc2747"
+    },
+    {
+      "path": "决定/2015/全国人民代表大会常务委员会关于特赦部分服刑罪犯的决定.md",
+      "title": "全国人民代表大会常务委员会关于特赦部分服刑罪犯的决定",
+      "effective": "2015-08-29",
+      "articles": 0,
+      "state": "text",
+      "sha256": "34e7bcbac4a62d1ccec337de16ceca46bbb9975cbc5117900779273fb39283c1"
+    },
+    {
+      "path": "决定/2016/全国人民代表大会常务委员会关于在北京市、山西省、浙江省开展国家监察体制改革试点工作的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于在北京市、山西省、浙江省开展国家监察体制改革试点工作的决定（失效）",
+      "effective": "2016-12-26",
+      "articles": 0,
+      "state": "text",
+      "sha256": "4bfa8e4f31220333ee7dd767a03a580d612aec22658daec097e003d6fa5f3ce5"
+    },
+    {
+      "path": "决定/2016/全国人民代表大会常务委员会关于开展第七个五年法治宣传教育的决议（失效）.md",
+      "title": "全国人民代表大会常务委员会关于开展第七个五年法治宣传教育的决议（失效）",
+      "effective": "2016-04-28",
+      "articles": 0,
+      "state": "text",
+      "sha256": "57830789c6e9df1e7aae31ace3630725dd0bd013386de7e7deda2555c50cb327"
+    },
+    {
+      "path": "决定/2016/全国人民代表大会常务委员会关于成立辽宁省第十二届人民代表大会第七次会议筹备组的决定.md",
+      "title": "全国人民代表大会常务委员会关于成立辽宁省第十二届人民代表大会第七次会议筹备组的决定",
+      "effective": "2016-09-13",
+      "articles": 0,
+      "state": "text",
+      "sha256": "3e848b9d57c5dd9f14ef177c0fc9544cec8114fc20d6b144549423db55f205df"
+    },
+    {
+      "path": "决定/2016/全国人民代表大会常务委员会关于授权国务院在实施股票发行注册制改革中调整适用《中华人民共和国证券法》有关规定的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在实施股票发行注册制改革中调整适用《中华人民共和国证券法》有关规定的决定（失效）",
+      "effective": "2016-03-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "dafd33e260dab2105c4bdd63d705937a58e8e85b031c0c8b6795904aed4be8a6"
+    },
+    {
+      "path": "决定/2016/全国人民代表大会常务委员会关于授权国务院在部分地区和部分在京中央机关暂时调整适用《中华人民共和国公务员法》有关规定的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在部分地区和部分在京中央机关暂时调整适用《中华人民共和国公务员法》有关规定的决定（失效）",
+      "effective": "2016-12-26",
+      "articles": 0,
+      "state": "text",
+      "sha256": "8daf96fb80607dfafbcd56902d4af555dc7485d973c17097f850d4e84e134fbc"
+    },
+    {
+      "path": "决定/2016/全国人民代表大会常务委员会关于授权最高人民法院、最高人民检察院在部分地区开展刑事案件认罪认罚从宽制度试点工作的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于授权最高人民法院、最高人民检察院在部分地区开展刑事案件认罪认罚从宽制度试点工作的决定（失效）",
+      "effective": "2016-09-04",
+      "articles": 0,
+      "state": "text",
+      "sha256": "f0f404524ab7d8641c39659a90b051eeb23b042d312bcc818e57cedc35898824"
+    },
+    {
+      "path": "决定/2017/中华人民共和国澳门特别行政区选举第十三届全国人民代表大会代表的办法.md",
+      "title": "中华人民共和国澳门特别行政区选举第十三届全国人民代表大会代表的办法",
+      "effective": "2017-03-15",
+      "articles": 0,
+      "state": "text",
+      "sha256": "f797a226c1eb3ff6ce1445279747724b0e9d7e33f95cb872e1643ad1099bba4c"
+    },
+    {
+      "path": "决定/2017/中华人民共和国香港特别行政区选举第十三届全国人民代表大会代表的办法.md",
+      "title": "中华人民共和国香港特别行政区选举第十三届全国人民代表大会代表的办法",
+      "effective": "2017-03-15",
+      "articles": 0,
+      "state": "text",
+      "sha256": "5aa5786280d15b27755aeca0a7a09e5111e3aff65f54af58756c05e731512f3f"
+    },
+    {
+      "path": "决定/2017/全国人民代表大会常务委员会关于中国人民武装警察部队改革期间暂时调整适用相关法律规定的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于中国人民武装警察部队改革期间暂时调整适用相关法律规定的决定（失效）",
+      "effective": "2017-11-05",
+      "articles": 0,
+      "state": "text",
+      "sha256": "3a5af4e9595f258731ccc7ed863caec2217473e27e9dcfb9b0f694f88ea82c9a"
+    },
+    {
+      "path": "决定/2017/全国人民代表大会常务委员会关于军官制度改革期间暂时调整适用相关法律规定的决定.md",
+      "title": "全国人民代表大会常务委员会关于军官制度改革期间暂时调整适用相关法律规定的决定",
+      "effective": "2017-01-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "a4afe83ac522053a998ca35cc6b2e51f0ea98c0919c3a02d13bff6f6f2f74662"
+    },
+    {
+      "path": "决定/2017/全国人民代表大会常务委员会关于在全国各地推开国家监察体制改革试点工作的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于在全国各地推开国家监察体制改革试点工作的决定（失效）",
+      "effective": "2017-11-05",
+      "articles": 0,
+      "state": "text",
+      "sha256": "e734c47a170efb71e98910333481cebcce04a781d692658a15af1b14fb28ee3e"
+    },
+    {
+      "path": "决定/2017/全国人民代表大会常务委员会关于增加《中华人民共和国澳门特别行政区基本法》附件三所列全国性法律的决定（2017）.md",
+      "title": "全国人民代表大会常务委员会关于增加《中华人民共和国澳门特别行政区基本法》附件三所列全国性法律的决定（2017）",
+      "effective": "2017-11-04",
+      "articles": 0,
+      "state": "text",
+      "sha256": "a191829dcb213315a230083783305645ceab7921780bf747ed487b0fa4ca2757"
+    },
+    {
+      "path": "决定/2017/全国人民代表大会常务委员会关于增加《中华人民共和国香港特别行政区基本法》附件三所列全国性法律的决定（2017）.md",
+      "title": "全国人民代表大会常务委员会关于增加《中华人民共和国香港特别行政区基本法》附件三所列全国性法律的决定（2017）",
+      "effective": "2017-11-04",
+      "articles": 0,
+      "state": "text",
+      "sha256": "89fc5519aa7a7b76766f7e396aa6708d9057d4ed2070dcb37b72f8e4e53051bd"
+    },
+    {
+      "path": "决定/2017/全国人民代表大会常务委员会关于延长人民陪审员制度改革试点期限的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于延长人民陪审员制度改革试点期限的决定（失效）",
+      "effective": "2017-04-28",
+      "articles": 0,
+      "state": "text",
+      "sha256": "232a58eb877c914827b770f76459f24d9766f5e4a3b1e0ec8fff1489b69114ce"
+    },
+    {
+      "path": "决定/2017/全国人民代表大会常务委员会关于延长授权国务院在北京市大兴区等三十三个试点县（市、区）行政区域暂时调整实施有关法律规定期限的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于延长授权国务院在北京市大兴区等三十三个试点县（市、区）行政区域暂时调整实施有关法律规定期限的决定（失效）",
+      "effective": "2017-11-05",
+      "articles": 0,
+      "state": "text",
+      "sha256": "c0015cb41d9d1bb0012d43708dd424e9ab56292f416625354abd515ed015d16c"
+    },
+    {
+      "path": "决定/2017/全国人民代表大会常务委员会关于延长授权国务院在北京市大兴区等二百三十二个试点县（市、区）、天津市蓟州区等五十九个试点县（市、区）行政区域分别暂时调整实施有关法律.md",
+      "title": "全国人民代表大会常务委员会关于延长授权国务院在北京市大兴区等二百三十二个试点县（市、区）、天津市蓟州区等五十九个试点县（市、区）行政区域分别暂时调整实施有关法律规定期限的决定（失效）",
+      "effective": "2017-12-28",
+      "articles": 0,
+      "state": "text",
+      "sha256": "8ba079197de30e0d1c03e52d1b8309af89cb5f8d386b407eca4d6b5599b24421"
+    },
+    {
+      "path": "决定/2017/全国人民代表大会常务委员会关于批准《内地与香港特别行政区关于在广深港高铁西九龙站设立口岸实施“一地两检”的合作安排》的决定.md",
+      "title": "全国人民代表大会常务委员会关于批准《内地与香港特别行政区关于在广深港高铁西九龙站设立口岸实施“一地两检”的合作安排》的决定",
+      "effective": "2017-12-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "3d7479e8717e9492591ebd1a3de53c830087fa2c703cc000627e8f92ff215719"
+    },
+    {
+      "path": "决定/2017/全国人民代表大会常务委员会关于授权国务院在河北省邯郸市等十二个试点城市行政区域暂时调整适用《中华人民共和国社会保险法》有关规定的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在河北省邯郸市等十二个试点城市行政区域暂时调整适用《中华人民共和国社会保险法》有关规定的决定（失效）",
+      "effective": "2017-01-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "52d0adec1b47ef7ff6ebf84e9b833cdaceff647dca74fe17115395ca74943f63"
+    },
+    {
+      "path": "决定/2017/台湾省出席第十三届全国人民代表大会代表协商选举方案（失效）.md",
+      "title": "台湾省出席第十三届全国人民代表大会代表协商选举方案（失效）",
+      "effective": "2017-04-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "9486382b489b06d5f7b12c8fded1edfbfa6c4fd4d8a8a973dcd9af89e43ba766"
+    },
+    {
+      "path": "决定/2017/第十三届全国人民代表大会代表名额分配方案（失效）.md",
+      "title": "第十三届全国人民代表大会代表名额分配方案（失效）",
+      "effective": "2017-04-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "455aa5f8d236193087a0fb7696a89c675d06f7b11254faa2a0f5893dd1254d1a"
+    },
+    {
+      "path": "决定/2017/第十三届全国人民代表大会少数民族代表名额分配方案（失效）.md",
+      "title": "第十三届全国人民代表大会少数民族代表名额分配方案（失效）",
+      "effective": "2017-04-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "d0e68dabb3ca2cfabbe5df978298aa5ef1a3db18b1ebf21fba2facc568759ea5"
+    },
+    {
+      "path": "决定/2017/第十二届全国人民代表大会第五次会议关于第十三届全国人民代表大会代表名额和选举问题的决定（失效）.md",
+      "title": "第十二届全国人民代表大会第五次会议关于第十三届全国人民代表大会代表名额和选举问题的决定（失效）",
+      "effective": "2017-03-15",
+      "articles": 0,
+      "state": "text",
+      "sha256": "c15933422c1a70a01ecb3d62b8406f1943e658818d7ca381aa1b9d4f7cad4e24"
+    },
+    {
+      "path": "决定/2018/全国人民代表大会常务委员会关于专利等知识产权案件诉讼程序若干问题的决定.md",
+      "title": "全国人民代表大会常务委员会关于专利等知识产权案件诉讼程序若干问题的决定",
+      "effective": "2019-01-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "9edb09c562676c208117e5b66da2dbb32dcfd6ab557ba22af4ec685dd2625b40"
+    },
+    {
+      "path": "决定/2018/全国人民代表大会常务委员会关于中国海警局行使海上维权执法职权的决定.md",
+      "title": "全国人民代表大会常务委员会关于中国海警局行使海上维权执法职权的决定",
+      "effective": "2018-07-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "a672e2e58cb87bfb3edf06e558a0118d43994d06c76c74868700fddf1ef09445"
+    },
+    {
+      "path": "决定/2018/全国人民代表大会常务委员会关于全国人民代表大会宪法和法律委员会职责问题的决定.md",
+      "title": "全国人民代表大会常务委员会关于全国人民代表大会宪法和法律委员会职责问题的决定",
+      "effective": "2018-06-22",
+      "articles": 0,
+      "state": "text",
+      "sha256": "c67f24bfc33810d0b93b971df68263c1182592b71ab85d00938e2fc007484b91"
+    },
+    {
+      "path": "决定/2018/全国人民代表大会常务委员会关于全面加强生态环境保护依法推动打好污染防治攻坚战的决议.md",
+      "title": "全国人民代表大会常务委员会关于全面加强生态环境保护依法推动打好污染防治攻坚战的决议",
+      "effective": "2018-07-10",
+      "articles": 0,
+      "state": "text",
+      "sha256": "f0a7931b620e84865431e6bfb1bf1cf38f46e2831df1fcf0003a3bf1a123a908"
+    },
+    {
+      "path": "决定/2018/全国人民代表大会常务委员会关于国务院机构改革涉及法律规定的行政机关职责调整问题的决定.md",
+      "title": "全国人民代表大会常务委员会关于国务院机构改革涉及法律规定的行政机关职责调整问题的决定",
+      "effective": "2018-04-28",
+      "articles": 0,
+      "state": "text",
+      "sha256": "6dbd39e2987fe880454036ef2fa8327f0dd73bf75172ce76d5bee7860dcda243"
+    },
+    {
+      "path": "决定/2018/全国人民代表大会常务委员会关于实行宪法宣誓制度的决定.md",
+      "title": "全国人民代表大会常务委员会关于实行宪法宣誓制度的决定",
+      "effective": "2018-03-12",
+      "articles": 0,
+      "state": "text",
+      "sha256": "1c5372b1d03cee0e27475fd50be03628c0464c22ea8e402314cb30a41319a245"
+    },
+    {
+      "path": "决定/2018/全国人民代表大会常务委员会关于延长授权国务院在北京市大兴区等三十三个试点县（市、区）行政区域暂时调整实施有关法律规定期限的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于延长授权国务院在北京市大兴区等三十三个试点县（市、区）行政区域暂时调整实施有关法律规定期限的决定（失效）",
+      "effective": "2018-12-29",
+      "articles": 0,
+      "state": "text",
+      "sha256": "d5830892de49206175963bf572408fd0306469ace254f74de331be65cb82aa3d"
+    },
+    {
+      "path": "决定/2018/全国人民代表大会常务委员会关于延长授权国务院在实施股票发行注册制改革中调整适用《中华人民共和国证券法》有关规定期限的决定.md",
+      "title": "全国人民代表大会常务委员会关于延长授权国务院在实施股票发行注册制改革中调整适用《中华人民共和国证券法》有关规定期限的决定",
+      "effective": "2018-02-25",
+      "articles": 0,
+      "state": "text",
+      "sha256": "68762b921789ae99f7fc86f56c9c15352c0f03940529e097ef4d895cd96fb1bd"
+    },
+    {
+      "path": "决定/2018/全国人民代表大会常务委员会关于延长授权国务院在实施股票发行注册制改革中调整适用《中华人民共和国证券法》有关规定期限的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于延长授权国务院在实施股票发行注册制改革中调整适用《中华人民共和国证券法》有关规定期限的决定（失效）",
+      "effective": "2018-02-25",
+      "articles": 0,
+      "state": "text",
+      "sha256": "893487604c0fc4eab14613961ea1e516981c664cb44f5f34f2c93a31d3f3a489"
+    },
+    {
+      "path": "决定/2018/全国人民代表大会常务委员会关于延长授权国务院在部分地方开展药品上市许可持有人制度试点期限的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于延长授权国务院在部分地方开展药品上市许可持有人制度试点期限的决定（失效）",
+      "effective": "2018-11-05",
+      "articles": 0,
+      "state": "text",
+      "sha256": "ed788f78a6334de7654859e9f9e29861479c3b2329b10f450e3e7f7dc3ffacfa"
+    },
+    {
+      "path": "决定/2018/全国人民代表大会常务委员会关于设立上海金融法院的决定.md",
+      "title": "全国人民代表大会常务委员会关于设立上海金融法院的决定",
+      "effective": "2018-04-28",
+      "articles": 0,
+      "state": "text",
+      "sha256": "7b9772ef485a6285ed871295ec93d28495de82619d2d910a12433d3f60cdc18a"
+    },
+    {
+      "path": "决定/2018/第十三届全国人民代表大会第一次会议关于国务院机构改革方案的决定（附：国务院机构改革方案）.md",
+      "title": "第十三届全国人民代表大会第一次会议关于国务院机构改革方案的决定（附：国务院机构改革方案）",
+      "effective": "2018-03-17",
+      "articles": 0,
+      "state": "text",
+      "sha256": "663d0caf63e41dc7754df639d9d6c8d3bd61f4ba5f9f70de318f64c2f9b29f0d"
+    },
+    {
+      "path": "决定/2018/第十三届全国人民代表大会第一次会议关于第十三届全国人民代表大会专门委员会主任委员、副主任委员、委员人选的表决办法（失效）.md",
+      "title": "第十三届全国人民代表大会第一次会议关于第十三届全国人民代表大会专门委员会主任委员、副主任委员、委员人选的表决办法（失效）",
+      "effective": "2018-03-13",
+      "articles": 0,
+      "state": "text",
+      "sha256": "a2d9117c31d28593a8ee0af38f6cb4065d17176f9d8969234b31c5abbc6fcdb0"
+    },
+    {
+      "path": "决定/2018/第十三届全国人民代表大会第一次会议关于设立第十三届全国人民代表大会专门委员会的决定（失效）.md",
+      "title": "第十三届全国人民代表大会第一次会议关于设立第十三届全国人民代表大会专门委员会的决定（失效）",
+      "effective": "2018-03-13",
+      "articles": 0,
+      "state": "text",
+      "sha256": "345c87784a1f72b37d999cfa69733b3ead6d481c453f0a40565b4622c07d4163"
+    },
+    {
+      "path": "决定/2018/第十三届全国人民代表大会第一次会议选举和决定任命的办法（失效）.md",
+      "title": "第十三届全国人民代表大会第一次会议选举和决定任命的办法（失效）",
+      "effective": "2018-03-17",
+      "articles": 0,
+      "state": "text",
+      "sha256": "f152acea9009d8e592e0d145970b4e9118e3e9a6a008c05d1374a42e21c6997c"
+    },
+    {
+      "path": "决定/2019/全国人民代表大会常务委员会关于国家监察委员会制定监察法规的决定.md",
+      "title": "全国人民代表大会常务委员会关于国家监察委员会制定监察法规的决定",
+      "effective": "2019-10-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "b531e6b4a76883e489ec2814a977f0c5d41f545dba51d443bf2b9be5ecd67bda"
+    },
+    {
+      "path": "决定/2019/全国人民代表大会常务委员会关于在中华人民共和国成立七十周年之际对部分服刑罪犯予以特赦的决定.md",
+      "title": "全国人民代表大会常务委员会关于在中华人民共和国成立七十周年之际对部分服刑罪犯予以特赦的决定",
+      "effective": "2019-06-29",
+      "articles": 0,
+      "state": "text",
+      "sha256": "3d630872dd48294bda302e1e373c96f3897a723d027eb0308c69663a54527974"
+    },
+    {
+      "path": "决定/2019/全国人民代表大会常务委员会关于授予国家勋章和国家荣誉称号的决定.md",
+      "title": "全国人民代表大会常务委员会关于授予国家勋章和国家荣誉称号的决定",
+      "effective": "2019-09-17",
+      "articles": 0,
+      "state": "text",
+      "sha256": "dbf98110fed9a52a5e85b7fcc4b3d10f06e6df9e77af54a09f6eeb04cc50e918"
+    },
+    {
+      "path": "决定/2019/全国人民代表大会常务委员会关于授权国务院在自由贸易试验区暂时调整适用有关法律规定的决定.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在自由贸易试验区暂时调整适用有关法律规定的决定",
+      "effective": "2019-12-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "2606b69215793e37f12c43eb4b001fc0ed94b79a09c8214cbfd18863c6d9323f"
+    },
+    {
+      "path": "决定/2019/全国人民代表大会常务委员会关于授权国务院在自由贸易试验区暂时调整适用有关法律规定的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在自由贸易试验区暂时调整适用有关法律规定的决定（失效）",
+      "effective": "2019-12-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "1ffbb5e5cc8832ce253cbc88ae68cbf31634203125fc891ad02f435336b2e103"
+    },
+    {
+      "path": "决定/2019/全国人民代表大会常务委员会关于授权国务院提前下达部分新增地方政府债务限额的决定.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院提前下达部分新增地方政府债务限额的决定",
+      "effective": "2019-01-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "247e7948345e7b3ce1dfc8a70d205352b767363143add6ae65f97e8c7eab7399"
+    },
+    {
+      "path": "决定/2019/全国人民代表大会常务委员会关于授权最高人民法院在部分地区开展民事诉讼程序繁简分流改革试点工作的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于授权最高人民法院在部分地区开展民事诉讼程序繁简分流改革试点工作的决定（失效）",
+      "effective": "2019-12-29",
+      "articles": 0,
+      "state": "text",
+      "sha256": "1c57fd2ca63a6e38b9cbc6d33d7b6b1c7e71ca396925e283138f6073c9b54c83"
+    },
+    {
+      "path": "决定/2019/全国人民代表大会常务委员会关于授权澳门特别行政区对横琴口岸澳方口岸区及相关延伸区实施管辖的决定.md",
+      "title": "全国人民代表大会常务委员会关于授权澳门特别行政区对横琴口岸澳方口岸区及相关延伸区实施管辖的决定",
+      "effective": "2019-10-26",
+      "articles": 0,
+      "state": "text",
+      "sha256": "97314d914ff9e6d900d79e54ab366e525c00bf7e3ecb3e880095274635749924"
+    },
+    {
+      "path": "决定/2020/全国人民代表大会关于建立健全香港特别行政区维护国家安全的法律制度和执行机制的决定.md",
+      "title": "全国人民代表大会关于建立健全香港特别行政区维护国家安全的法律制度和执行机制的决定",
+      "effective": "2020-05-28",
+      "articles": 0,
+      "state": "text",
+      "sha256": "775d98e58f352df65cb5ada9ca920f7d3b052abb8f23632f5078690bababa958"
+    },
+    {
+      "path": "决定/2020/全国人民代表大会常务委员会关于全面禁止非法野生动物交易、革除滥食野生动物陋习、切实保障人民群众生命健康安全的决定.md",
+      "title": "全国人民代表大会常务委员会关于全面禁止非法野生动物交易、革除滥食野生动物陋习、切实保障人民群众生命健康安全的决定",
+      "effective": "2020-02-24",
+      "articles": 0,
+      "state": "text",
+      "sha256": "79810c1f59935009c53567e2b5e1be4616af042ab64c33d79e52b58eac4809a1"
+    },
+    {
+      "path": "决定/2020/全国人民代表大会常务委员会关于加强国有资产管理情况监督的决定.md",
+      "title": "全国人民代表大会常务委员会关于加强国有资产管理情况监督的决定",
+      "effective": "2020-12-26",
+      "articles": 0,
+      "state": "text",
+      "sha256": "d5d13071f0e3d823bbb38b4d8689a415c3022b5ad25843154e312fc52c481747"
+    },
+    {
+      "path": "决定/2020/全国人民代表大会常务委员会关于增加《中华人民共和国香港特别行政区基本法》附件三所列全国性法律的决定（2020）.md",
+      "title": "全国人民代表大会常务委员会关于增加《中华人民共和国香港特别行政区基本法》附件三所列全国性法律的决定（2020）",
+      "effective": "2020-06-30",
+      "articles": 0,
+      "state": "text",
+      "sha256": "d0b1e4af18d6345dd971819dbfe80bd62971cce40fde850a5252dfa4b8bd515e"
+    },
+    {
+      "path": "决定/2020/全国人民代表大会常务委员会关于授予在抗击新冠肺炎疫情斗争中作出杰出贡献的人士国家勋章和国家荣誉称号的决定.md",
+      "title": "全国人民代表大会常务委员会关于授予在抗击新冠肺炎疫情斗争中作出杰出贡献的人士国家勋章和国家荣誉称号的决定",
+      "effective": "2020-08-11",
+      "articles": 0,
+      "state": "text",
+      "sha256": "969b080efd24ac26760adac87011d1ed7a68a8ef13ebd9869519e5e8adb4b048"
+    },
+    {
+      "path": "决定/2020/全国人民代表大会常务委员会关于授权国务院在中国（海南）自由贸易试验区暂时调整适用有关法律规定的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在中国（海南）自由贸易试验区暂时调整适用有关法律规定的决定（失效）",
+      "effective": "2020-05-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "81874212d4fa693be55e7dc5bbb782517c6d8c923108bebf58e1bc1cc8341804"
+    },
+    {
+      "path": "决定/2020/全国人民代表大会常务委员会关于授权国务院在粤港澳大湾区内地九市开展香港法律执业者和澳门执业律师取得内地执业资质和从事律师职业试点工作的决定.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在粤港澳大湾区内地九市开展香港法律执业者和澳门执业律师取得内地执业资质和从事律师职业试点工作的决定",
+      "effective": "2020-08-11",
+      "articles": 0,
+      "state": "text",
+      "sha256": "46c3e3c52835271cc9e464ccf8c1bde3bd172c7f6312e7614193fe388c7ca563"
+    },
+    {
+      "path": "决定/2020/全国人民代表大会常务委员会关于推迟召开第十三届全国人民代表大会第三次会议的决定.md",
+      "title": "全国人民代表大会常务委员会关于推迟召开第十三届全国人民代表大会第三次会议的决定",
+      "effective": "2020-02-24",
+      "articles": 0,
+      "state": "text",
+      "sha256": "53cd20fa01e6c17f38c4f77a702cf43863bbacdcdc2fd012eabf2f3ec6e303d4"
+    },
+    {
+      "path": "决定/2020/全国人民代表大会常务委员会关于第十三届全国人民代表大会第三次会议召开时间的决定.md",
+      "title": "全国人民代表大会常务委员会关于第十三届全国人民代表大会第三次会议召开时间的决定",
+      "effective": "2020-04-29",
+      "articles": 0,
+      "state": "text",
+      "sha256": "d2905780b70d3b139403d5ade0747e8f6e040180c472c59e2acc747814235a0d"
+    },
+    {
+      "path": "决定/2020/全国人民代表大会常务委员会关于设立海南自由贸易港知识产权法院的决定.md",
+      "title": "全国人民代表大会常务委员会关于设立海南自由贸易港知识产权法院的决定",
+      "effective": "2021-01-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "430e2f0daf49c8c0ebe312f1794b8ddfe83fb4802a9a87b8b09e17ec980917bb"
+    },
+    {
+      "path": "决定/2020/全国人民代表大会常务委员会关于香港特别行政区立法会议员资格问题的决定.md",
+      "title": "全国人民代表大会常务委员会关于香港特别行政区立法会议员资格问题的决定",
+      "effective": "2020-11-11",
+      "articles": 0,
+      "state": "text",
+      "sha256": "e7a9ceda22c0ab6711a76e8e0aebd1c4589382f65d36904f25325b9f87b6cf13"
+    },
+    {
+      "path": "决定/2020/全国人民代表大会常务委员会关于香港特别行政区第六届立法会继续履行职责的决定.md",
+      "title": "全国人民代表大会常务委员会关于香港特别行政区第六届立法会继续履行职责的决定",
+      "effective": "2020-08-11",
+      "articles": 0,
+      "state": "text",
+      "sha256": "f10f3e39bac87d9acbf1f801dc04c5191d236758117e7ace0f17e630d369f89d"
+    },
+    {
+      "path": "决定/2021/全国人民代表大会关于完善香港特别行政区选举制度的决定.md",
+      "title": "全国人民代表大会关于完善香港特别行政区选举制度的决定",
+      "effective": "2021-03-11",
+      "articles": 0,
+      "state": "text",
+      "sha256": "21acf56e15566d6583b62939060dc53d30707790e509ec97d3ee012edbcceb52"
+    },
+    {
+      "path": "决定/2021/全国人民代表大会常务委员会关于加强中央预算审查监督的决定.md",
+      "title": "全国人民代表大会常务委员会关于加强中央预算审查监督的决定",
+      "effective": "2021-04-29",
+      "articles": 0,
+      "state": "text",
+      "sha256": "ef1ffc6a1fb4c9a362dd307ba346882ba7562c6a153a24bca6b3e0eba7dc9b51"
+    },
+    {
+      "path": "决定/2021/全国人民代表大会常务委员会关于加强经济工作监督的决定.md",
+      "title": "全国人民代表大会常务委员会关于加强经济工作监督的决定",
+      "effective": "2021-12-24",
+      "articles": 0,
+      "state": "text",
+      "sha256": "c6cd00342ffd2ebdf0b751185ca37039bd7797216d2c34c4b95a01c687d10913"
+    },
+    {
+      "path": "决定/2021/全国人民代表大会常务委员会关于开展第八个五年法治宣传教育的决议（失效）.md",
+      "title": "全国人民代表大会常务委员会关于开展第八个五年法治宣传教育的决议（失效）",
+      "effective": "2021-06-10",
+      "articles": 0,
+      "state": "text",
+      "sha256": "1b2d0620a948cdf3fa8258fab9d22726d3cdf595c6e58107752b0fdcc5ffbdfc"
+    },
+    {
+      "path": "决定/2021/全国人民代表大会常务委员会关于授权上海市人民代表大会及其常务委员会制定浦东新区法规的决定.md",
+      "title": "全国人民代表大会常务委员会关于授权上海市人民代表大会及其常务委员会制定浦东新区法规的决定",
+      "effective": "2021-06-10",
+      "articles": 0,
+      "state": "text",
+      "sha256": "bffb256a382d272ebf2f22a3c1b0dc82488eeb32da88c13e2620cc29a59f8073"
+    },
+    {
+      "path": "决定/2021/全国人民代表大会常务委员会关于授权国务院在自由贸易试验区暂时调整适用有关法律规定的决定.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在自由贸易试验区暂时调整适用有关法律规定的决定",
+      "effective": "2021-07-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "0d143bf85bfa272953486831f4436973e4dea1a03730c291e7ba074a6800378e"
+    },
+    {
+      "path": "决定/2021/全国人民代表大会常务委员会关于授权国务院在自由贸易试验区暂时调整适用有关法律规定的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在自由贸易试验区暂时调整适用有关法律规定的决定（失效）",
+      "effective": "2021-07-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "31246da2f0d86d924abf55684f67535b0195fce9eac723999bdda6b0091f2d69"
+    },
+    {
+      "path": "决定/2021/全国人民代表大会常务委员会关于授权国务院在营商环境创新试点城市暂时调整适用《中华人民共和国计量法》有关规定的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在营商环境创新试点城市暂时调整适用《中华人民共和国计量法》有关规定的决定（失效）",
+      "effective": "2021-10-23",
+      "articles": 0,
+      "state": "text",
+      "sha256": "15b17d386d6f397697e410ef7c95e26d2ecd708fb620fc66d2232542ea423f9f"
+    },
+    {
+      "path": "决定/2021/全国人民代表大会常务委员会关于授权国务院在部分地区开展房地产税改革试点工作的决定.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在部分地区开展房地产税改革试点工作的决定",
+      "effective": "2021-10-23",
+      "articles": 0,
+      "state": "text",
+      "sha256": "8772f0e2997fe4082870e0766850418602e812a3986a40d4b410ee7931424dd8"
+    },
+    {
+      "path": "决定/2021/全国人民代表大会常务委员会关于授权最高人民法院组织开展四级法院审级职能定位改革试点工作的决定（失效）.md",
+      "title": "全国人民代表大会常务委员会关于授权最高人民法院组织开展四级法院审级职能定位改革试点工作的决定（失效）",
+      "effective": "2021-08-20",
+      "articles": 0,
+      "state": "text",
+      "sha256": "1632368783ba7b6eae0ba53a61f6cecee9ad34230b8baa04a352e7b42d9a5551"
+    },
+    {
+      "path": "决定/2021/全国人民代表大会常务委员会关于深化国防动员体制改革期间暂时调整适用相关法律规定的决定.md",
+      "title": "全国人民代表大会常务委员会关于深化国防动员体制改革期间暂时调整适用相关法律规定的决定",
+      "effective": "2021-10-24",
+      "articles": 0,
+      "state": "text",
+      "sha256": "fc4c3848559b0b8b78098ba023064f47fdb71bcec5293184a4a2816674985f4f"
+    },
+    {
+      "path": "决定/2021/全国人民代表大会常务委员会关于设立北京金融法院的决定.md",
+      "title": "全国人民代表大会常务委员会关于设立北京金融法院的决定",
+      "effective": "2021-01-23",
+      "articles": 0,
+      "state": "text",
+      "sha256": "2a1406061fcfe62f5d6e9a65574f06258f34ff98b35093bcdda999c8ebcf2b04"
+    },
+    {
+      "path": "决定/2022/中华人民共和国澳门特别行政区选举第十四届全国人民代表大会代表的办法.md",
+      "title": "中华人民共和国澳门特别行政区选举第十四届全国人民代表大会代表的办法",
+      "effective": "2022-03-11",
+      "articles": 0,
+      "state": "text",
+      "sha256": "0a800da0609ca740893a3b87cd9495d5386cb12e60f6400e34aed9c5f321b1fc"
+    },
+    {
+      "path": "决定/2022/中华人民共和国香港特别行政区选举第十四届全国人民代表大会代表的办法.md",
+      "title": "中华人民共和国香港特别行政区选举第十四届全国人民代表大会代表的办法",
+      "effective": "2022-03-11",
+      "articles": 0,
+      "state": "text",
+      "sha256": "51ce3d78e84c035ad47d644667db491127c1cc0481b5f21762d3c2c9fa748ff9"
+    },
+    {
+      "path": "决定/2022/全国人民代表大会常务委员会关于设立成渝金融法院的决定.md",
+      "title": "全国人民代表大会常务委员会关于设立成渝金融法院的决定",
+      "effective": "2022-03-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "2cbd42111b1b7ba68fe009c873d6f947441993e3462e2bed6730be11bee8b62f"
+    },
+    {
+      "path": "决定/2022/台湾省出席第十四届全国人民代表大会代表协商选举方案.md",
+      "title": "台湾省出席第十四届全国人民代表大会代表协商选举方案",
+      "effective": "2022-04-20",
+      "articles": 0,
+      "state": "text",
+      "sha256": "8e0fc7a2c71d0e376bd1fc06826242380ec5963a220f39f4851d0d26bf3cb0a9"
+    },
+    {
+      "path": "决定/2022/第十三届全国人民代表大会第五次会议关于第十四届全国人民代表大会代表名额和选举问题的决定.md",
+      "title": "第十三届全国人民代表大会第五次会议关于第十四届全国人民代表大会代表名额和选举问题的决定",
+      "effective": "2022-03-11",
+      "articles": 0,
+      "state": "text",
+      "sha256": "764dd0e613ccb8b44b7d268f28cda8ca5d2407720a010f99ea0b5fe80a8d0066"
+    },
+    {
+      "path": "决定/2022/第十四届全国人民代表大会代表名额分配方案.md",
+      "title": "第十四届全国人民代表大会代表名额分配方案",
+      "effective": "2022-04-20",
+      "articles": 0,
+      "state": "text",
+      "sha256": "ef24630657b01f0c853579bee54802d0c904ba2a6516f2f5883bb09869d32b62"
+    },
+    {
+      "path": "决定/2022/第十四届全国人民代表大会少数民族代表名额分配方案.md",
+      "title": "第十四届全国人民代表大会少数民族代表名额分配方案",
+      "effective": "2022-04-20",
+      "articles": 0,
+      "state": "text",
+      "sha256": "3d77ea1c8a400b5940c49807c6c3b43afbda035f848150d29b84db2edb36560a"
+    },
+    {
+      "path": "决定/2023/全国人民代表大会常务委员会关于军队战时调整适用《中华人民共和国刑事诉讼法》部分规定的决定.md",
+      "title": "全国人民代表大会常务委员会关于军队战时调整适用《中华人民共和国刑事诉讼法》部分规定的决定",
+      "effective": "2023-02-25",
+      "articles": 0,
+      "state": "text",
+      "sha256": "f45a9298b936e8a3e74d55e38e3ff8e3176d373f42a33a24a2b66ec0ca1c72f5"
+    },
+    {
+      "path": "决定/2023/全国人民代表大会常务委员会关于完善和加强备案审查制度的决定.md",
+      "title": "全国人民代表大会常务委员会关于完善和加强备案审查制度的决定",
+      "effective": "2023-12-29",
+      "articles": 0,
+      "state": "text",
+      "sha256": "0c64dce3aff88e1593c17f33691c5aeb4d1975a9d8da17f9c75969a63f6df000"
+    },
+    {
+      "path": "决定/2023/全国人民代表大会常务委员会关于延长授权国务院在粤港澳大湾区内地九市开展香港法律执业者和澳门执业律师取得内地执业资质和从事律师职业试点工作期限的决定.md",
+      "title": "全国人民代表大会常务委员会关于延长授权国务院在粤港澳大湾区内地九市开展香港法律执业者和澳门执业律师取得内地执业资质和从事律师职业试点工作期限的决定",
+      "effective": "2023-09-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "70fd44568e764f2421f474d7dca674f7d56036ca3dd0778754ed78a1248a4613"
+    },
+    {
+      "path": "决定/2023/全国人民代表大会常务委员会关于授权澳门特别行政区对广东省珠海市拱北口岸东南侧相关陆地和海域实施管辖的决定.md",
+      "title": "全国人民代表大会常务委员会关于授权澳门特别行政区对广东省珠海市拱北口岸东南侧相关陆地和海域实施管辖的决定",
+      "effective": "2023-12-29",
+      "articles": 0,
+      "state": "text",
+      "sha256": "efba5001696234b7343cd661715b2bbdb42b1e326f614d4854656f2c680e7ea6"
+    },
+    {
+      "path": "决定/2023/全国人民代表大会常务委员会关于设立全国人民代表大会常务委员会代表工作委员会的决定.md",
+      "title": "全国人民代表大会常务委员会关于设立全国人民代表大会常务委员会代表工作委员会的决定",
+      "effective": "2023-06-28",
+      "articles": 0,
+      "state": "text",
+      "sha256": "574e6e2acd6a5f05902084ef694ebe337ff0f235a548cca5ca7ce42a50e4bf70"
+    },
+    {
+      "path": "决定/2023/全国人民代表大会常务委员会关于设立全国生态日的决定.md",
+      "title": "全国人民代表大会常务委员会关于设立全国生态日的决定",
+      "effective": "2023-06-28",
+      "articles": 0,
+      "state": "text",
+      "sha256": "3885318de1b6eaf369ae0b5c824d876d21386901bdc77412cf881c891d611e17"
+    },
+    {
+      "path": "决定/2023/全国人民代表大会常务委员会组成人员守则.md",
+      "title": "全国人民代表大会常务委员会组成人员守则",
+      "effective": "2023-04-26",
+      "articles": 0,
+      "state": "text",
+      "sha256": "7ea27da1d1d7a8d0499f42cb18ecdd4b1b179f6fb706c2d3d5f8731b71c00701"
+    },
+    {
+      "path": "决定/2023/第十四届全国人民代表大会常务委员会关于授权国务院提前下达部分新增地方政府债务限额的决定.md",
+      "title": "第十四届全国人民代表大会常务委员会关于授权国务院提前下达部分新增地方政府债务限额的决定",
+      "effective": "2023-10-24",
+      "articles": 0,
+      "state": "text",
+      "sha256": "d02e628a54936f815fdf1a97cbf3484cdd4de733065318fd58afae16a0aeb695"
+    },
+    {
+      "path": "决定/2023/第十四届全国人民代表大会第一次会议关于国务院机构改革方案的决定（附：国务院机构改革方案）.md",
+      "title": "第十四届全国人民代表大会第一次会议关于国务院机构改革方案的决定（附：国务院机构改革方案）",
+      "effective": "2023-03-10",
+      "articles": 0,
+      "state": "text",
+      "sha256": "c83ed1b0e9ce6b6d9e4fa6e9447e3c38d14287b48ac5a303bb4f727c6751767d"
+    },
+    {
+      "path": "决定/2023/第十四届全国人民代表大会第一次会议关于第十四届全国人民代表大会专门委员会主任委员、副主任委员、委员人选的表决办法.md",
+      "title": "第十四届全国人民代表大会第一次会议关于第十四届全国人民代表大会专门委员会主任委员、副主任委员、委员人选的表决办法",
+      "effective": "2023-03-05",
+      "articles": 0,
+      "state": "text",
+      "sha256": "92734c5bee0c3c1bdbf90d6d0f14cd9b1e1301fd5b98a65c211819f6a518bc13"
+    },
+    {
+      "path": "决定/2023/第十四届全国人民代表大会第一次会议关于设立第十四届全国人民代表大会专门委员会的决定.md",
+      "title": "第十四届全国人民代表大会第一次会议关于设立第十四届全国人民代表大会专门委员会的决定",
+      "effective": "2023-03-05",
+      "articles": 0,
+      "state": "text",
+      "sha256": "7e5b499264d3a5c1ee92d01a2fe85b2128ee5c389dc96848e89a7f0a1795d321"
+    },
+    {
+      "path": "决定/2023/第十四届全国人民代表大会第一次会议选举和决定任命的办法.md",
+      "title": "第十四届全国人民代表大会第一次会议选举和决定任命的办法",
+      "effective": "2023-03-10",
+      "articles": 0,
+      "state": "text",
+      "sha256": "50c57164e38bc0ad40fd9b5efcda5ed6395be8b8009ea7e875fb0bc310b0d556"
+    },
+    {
+      "path": "决定/2024/全国人民代表大会常务委员会关于在中华人民共和国成立七十五周年之际授予国家勋章和国家荣誉称号的决定.md",
+      "title": "全国人民代表大会常务委员会关于在中华人民共和国成立七十五周年之际授予国家勋章和国家荣誉称号的决定",
+      "effective": "2024-09-13",
+      "articles": 0,
+      "state": "text",
+      "sha256": "25fb44b6ea9a1d3677d31e15f0561977c718252856e5e97f09badc24344d61cc"
+    },
+    {
+      "path": "决定/2024/全国人民代表大会常务委员会关于延长授权国务院在营商环境创新试点城市暂时调整适用《中华人民共和国计量法》有关规定期限的决定.md",
+      "title": "全国人民代表大会常务委员会关于延长授权国务院在营商环境创新试点城市暂时调整适用《中华人民共和国计量法》有关规定期限的决定",
+      "effective": "2024-11-08",
+      "articles": 0,
+      "state": "text",
+      "sha256": "4111dc4d9db2e7bf526df1e8544513089e1794815341351247ce97ab344c04bf"
+    },
+    {
+      "path": "决定/2024/全国人民代表大会常务委员会关于授权国务院在海南自由贸易港暂时调整适用《中华人民共和国食品安全法》有关规定的决定.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在海南自由贸易港暂时调整适用《中华人民共和国食品安全法》有关规定的决定",
+      "effective": "2024-10-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "2b5feff9ea815f499a499c3a17423e04d71a8d9bce1d819e31e2f27a685e66b8"
+    },
+    {
+      "path": "决定/2025/全国人民代表大会常务委员会关于实施渐进式延迟法定退休年龄的决定.md",
+      "title": "全国人民代表大会常务委员会关于实施渐进式延迟法定退休年龄的决定",
+      "effective": "2025-01-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "c4e910647219a7ac6438d8ee05468bd961fce1562690b9a5780a4958c4acf237"
+    },
+    {
+      "path": "决定/2025/全国人民代表大会常务委员会关于批准《全国人民代表大会常务委员会法制工作委员会关于法律清理工作情况和处理意见的报告》的决定.md",
+      "title": "全国人民代表大会常务委员会关于批准《全国人民代表大会常务委员会法制工作委员会关于法律清理工作情况和处理意见的报告》的决定",
+      "effective": "2025-12-27",
+      "articles": 0,
+      "state": "text",
+      "sha256": "4819a82d7bdb275443a440fd92372f010dac035b7b0a3f64cc3032373888fddb"
+    },
+    {
+      "path": "决定/2025/全国人民代表大会常务委员会关于授权国务院在中国（新疆）自由贸易试验区暂时调整适用《中华人民共和国种子法》有关规定的决定.md",
+      "title": "全国人民代表大会常务委员会关于授权国务院在中国（新疆）自由贸易试验区暂时调整适用《中华人民共和国种子法》有关规定的决定",
+      "effective": "2025-05-01",
+      "articles": 0,
+      "state": "text",
+      "sha256": "348f94577b2a47f3ceb3e3fb86d2886e05ea407efb2b73ce7c5271cb4603e575"
+    },
+    {
+      "path": "决定/2025/全国人民代表大会常务委员会关于设立台湾光复纪念日的决定.md",
+      "title": "全国人民代表大会常务委员会关于设立台湾光复纪念日的决定",
+      "effective": "2025-10-24",
+      "articles": 0,
+      "state": "text",
+      "sha256": "36e474644f218f353a82923f3fb1acda76f157980fa63bf533a76bc2ae114e2a"
+    },
+    {
+      "path": "决定/2026/全国人民代表大会常务委员会关于授权香港特别行政区对皇岗口岸港方口岸区及相关延伸区实施管辖的决定.md",
+      "title": "全国人民代表大会常务委员会关于授权香港特别行政区对皇岗口岸港方口岸区及相关延伸区实施管辖的决定",
+      "effective": "2026-06-26",
+      "articles": 0,
+      "state": "text",
+      "sha256": "42c9ffd285843f21c22d3f83281a649383efc254d50eb0aae13fdf582a5747ab"
+    },
+    {
+      "path": "决定/2026/第十四届全国人民代表大会第四次会议关于批准《全国人民代表大会常务委员会关于法律清理工作情况和有关法律和决定处理意见的报告》的决定.md",
+      "title": "第十四届全国人民代表大会第四次会议关于批准《全国人民代表大会常务委员会关于法律清理工作情况和有关法律和决定处理意见的报告》的决定",
+      "effective": "2026-03-12",
+      "articles": 0,
+      "state": "text",
+      "sha256": "c45004da88bc770cf07a42d89b3bb45f7be48e698f272929d905e85d0d6b1a81"
+    },
+    {
+      "path": "法律/中外合作经营企业法",
+      "title": "中外合作经营企业法",
+      "effective": "",
+      "articles": 28,
+      "state": "text",
+      "sha256": "86c7c45a31c25b7a6887fe42e428607201d67d9f109832733e031b30ca08cfe1"
+    },
+    {
+      "path": "法律/中外合资经营企业法",
+      "title": "中外合资经营企业法",
+      "effective": "",
+      "articles": 17,
+      "state": "text",
+      "sha256": "10de682304c4113fa7d2a33943deb3e622872d4cf4e6a9d50152665c36e695f7"
+    },
+    {
+      "path": "法律/乡镇企业法",
+      "title": "乡镇企业法",
+      "effective": "",
+      "articles": 43,
+      "state": "text",
+      "sha256": "c56a0e2c9bb85b2c19baa73637755b2e28007aeb12cacc9bcf03b3df269a1275"
+    },
+    {
+      "path": "法律/侵权责任法",
+      "title": "侵权责任法",
+      "effective": "",
+      "articles": 92,
+      "state": "text",
+      "sha256": "1bced27647b631c0b9b3cbe1757b8305d54f1f6e73cbe8b6028799dd48b75f2c"
+    },
+    {
+      "path": "法律/全民所有制工业企业法",
+      "title": "全民所有制工业企业法",
+      "effective": "",
+      "articles": 69,
+      "state": "text",
+      "sha256": "f105949fb985e6bb7a4e370e691c61620bba206d52c69cb66c09d40b9bc84965"
+    },
+    {
+      "path": "法律/反跨境腐败法",
+      "title": "反跨境腐败法",
+      "effective": "",
+      "articles": 47,
+      "state": "text",
+      "sha256": "47e1e17ab7b206fdbd4cddc2fb7279a55f62b42b16fbefafdb329f81e83b7020"
+    },
+    {
+      "path": "法律/合同法",
+      "title": "合同法",
+      "effective": "",
+      "articles": 428,
+      "state": "text",
+      "sha256": "ad489d3ac7d396b73cb43c2079dcde70d53cf4c38d1ac13865afca6b1ccd90cd"
+    },
+    {
+      "path": "法律/外资企业法",
+      "title": "外资企业法",
+      "effective": "",
+      "articles": 25,
+      "state": "text",
+      "sha256": "9de67e091e6f665ffc8eceb667f06b59a2a1cc330def008d789e35e7b490cd35"
+    },
+    {
+      "path": "法律/婚姻法",
+      "title": "婚姻法",
+      "effective": "",
+      "articles": 51,
+      "state": "text",
+      "sha256": "e8e936ed156f0a32ea4e09e5353564d4332de5458ab0b40e4cf55d71ee91579e"
+    },
+    {
+      "path": "法律/学位条例",
+      "title": "学位条例",
+      "effective": "",
+      "articles": 20,
+      "state": "text",
+      "sha256": "9be6dc6c685f2c429cd2557a8f93615bacffb321862da23788508eaee68285b4"
+    },
+    {
+      "path": "法律/执业医师法",
+      "title": "执业医师法",
+      "effective": "",
+      "articles": 48,
+      "state": "text",
+      "sha256": "a46cdb24c38c58ba3d93c67c56ecab24c1f5e9ee19a630addcc8f272e0ef2c64"
+    },
+    {
+      "path": "法律/担保法",
+      "title": "担保法",
+      "effective": "",
+      "articles": 96,
+      "state": "text",
+      "sha256": "d3ce0bac037512eed123e72cf2ed8f9d40b3bfeb2e8007cd5c0bc97764d0878b"
+    },
+    {
+      "path": "法律/收养法",
+      "title": "收养法",
+      "effective": "",
+      "articles": 34,
+      "state": "text",
+      "sha256": "1cbd91977135e821f2e328e773977ed1cda72f6a5ba1b9da3317d3a87f0c51b0"
+    },
+    {
+      "path": "法律/民法总则",
+      "title": "民法总则",
+      "effective": "",
+      "articles": 206,
+      "state": "text",
+      "sha256": "5d01b91aebb6dce94bd5e7bee947bb4f7a1d3bec80465b4af77a14e048e39795"
+    },
+    {
+      "path": "法律/民法通则",
+      "title": "民法通则",
+      "effective": "",
+      "articles": 156,
+      "state": "text",
+      "sha256": "8bbab50d1e183cf5838986ab3c72f6c32285f26c2a1a331db578cec5b3afe202"
+    },
+    {
+      "path": "法律/物权法",
+      "title": "物权法",
+      "effective": "",
+      "articles": 247,
+      "state": "text",
+      "sha256": "fe13a723d64a280d6a0ad755fd5fbf14f9cab45f9d135433fb81cd10afd18435"
+    },
+    {
+      "path": "法律/环境噪声污染防治法",
+      "title": "环境噪声污染防治法",
+      "effective": "",
+      "articles": 64,
+      "state": "text",
+      "sha256": "a3c838f94d071d5f64500a334215dae91722c1b1aca0b70c2c6aa96547ddc70e"
+    },
+    {
+      "path": "法律/社会救助法",
+      "title": "中华人民共和国社会救助法",
+      "effective": "2026-07-01",
+      "articles": 78,
+      "state": "text",
+      "sha256": "7d3568a9edede86e7641f303e3131fbb31109bbd6c2ba4af39252c6d07640414"
+    },
+    {
+      "path": "法律/继承法",
+      "title": "继承法",
+      "effective": "",
+      "articles": 37,
+      "state": "text",
+      "sha256": "1c8fbd8029a4d92bd2a44af847fae5e13e614dc1078852a56d51c16640f552ff"
+    },
+    {
+      "path": "法律/预备役军官法",
+      "title": "预备役军官法",
+      "effective": "",
+      "articles": 66,
+      "state": "text",
+      "sha256": "90f2dc1315bdf131df65fb680dbfbe03dbfd117abba978f41c03b659398364c1"
+    }
+  ]
+}

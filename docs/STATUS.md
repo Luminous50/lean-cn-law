@@ -29,6 +29,8 @@
 
 可认领工作见[四阶段路线图](ROADMAP.md)，最新讨论与贡献见 [Issues](https://github.com/lean-cn-law/lean-cn-law/issues) 和 [Pull Requests](https://github.com/lean-cn-law/lean-cn-law/pulls)。**第三阶段优先招募认领**：① **M3.1 批量语料导入适配器（对接 `lexifina/china-law`）** 与 **大规模分片增量 Lake 构建**（尚未认领的核心基础设施）；② 核心架构深化任务 [#136](https://github.com/lean-cn-law/lean-cn-law/issues/136)、[#137](https://github.com/lean-cn-law/lean-cn-law/issues/137)、[#138](https://github.com/lean-cn-law/lean-cn-law/issues/138)、[#169](https://github.com/lean-cn-law/lean-cn-law/issues/169)。
 
+第三阶段财税专题：[税款追征期限与十万元边界](tax-recovery.md)。
+
 ## 三、仓库文档体系分工
 
 为避免长期规范与阶段性数字混杂，仓库文档按职责严格分层：

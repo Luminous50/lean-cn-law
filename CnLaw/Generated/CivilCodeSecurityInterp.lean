@@ -4,7 +4,7 @@ import CnLaw.Kernel.Basic
 # CnLaw.Generated.CivilCodeSecurityInterp — 最高人民法院关于适用《中华人民共和国民法典》有关担保制度的解释（自动生成结构骨架）
 
 来源：`corpus/civil_code_security_interp.md`
-共 71 条，151 款，38 项。
+共 71 条，151 款，35 项。
 请勿手工修改本文件；更新请运行 `python scripts/build_skeleton.py`。
 -/
 
@@ -374,7 +374,6 @@ def sec_36 : Sec :=
     articleNo := 36
     status := Status.inForce
     subs := [("1", Status.inForce), ("2", Status.inForce), ("3", Status.inForce), ("4", Status.inForce)]
-    childPaths := [[4, 1]]
     openTexture := [OpenTextureTag.indeterminateStandard]
     sourceFile := "corpus/civil_code_security_interp.md"
     lineNo := 183 }
@@ -465,7 +464,7 @@ def sec_45 : Sec :=
     articleNo := 45
     status := Status.inForce
     subs := [("1", Status.inForce), ("2", Status.inForce), ("3", Status.inForce)]
-    childPaths := [[2, 1], [2, 2], [2, 3], [3, 2]]
+    childPaths := [[2, 1], [2, 2], [2, 3]]
     openTexture := [OpenTextureTag.discretionaryMay]
     sourceFile := "corpus/civil_code_security_interp.md"
     lineNo := 237 }
@@ -536,7 +535,6 @@ def sec_52 : Sec :=
     articleNo := 52
     status := Status.inForce
     subs := [("1", Status.inForce), ("2", Status.inForce)]
-    childPaths := [[2, 3]]
     openTexture := []
     sourceFile := "corpus/civil_code_security_interp.md"
     lineNo := 275 }

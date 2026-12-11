@@ -1,4 +1,5 @@
 import CnLaw.Semantics.Succession
+import CnLaw.Semantics.CivilTimeLimits
 import CnLaw.Kernel.Interpretation
 
 /-! Civil Code Arts. 201, 203, 1121, 1124 and 1133; succession interpretation I
@@ -72,6 +73,22 @@ def assess (cal : ClosingCalendar) (reading : Reading) (death : Nat) (known : Kn
         | none => .unestablished
         | some last => if day ≤ last then .within else .late
 
+/-- Apply the independently verified clock comparison on the legally adjusted
+last day. A day strictly before the nominal deadline needs no calendar adjustment. -/
+def assessAt (cal : ClosingCalendar) (r : Reading) (death : Nat) (k : Knowledge)
+    (day : Nat) (afterClosing : Option Bool) : Window :=
+  match anchor r death k with
+  | none => .unestablished
+  | some first =>
+    if day < first then .beforeAnchor
+    else if day < first + 60 then .within
+    else match deadline cal first with
+      | none => .unestablished
+      | some last => match CivilTimeLimits.afterCutoff first last day afterClosing with
+        | none => .unestablished
+        | some true => .late
+        | some false => .within
+
 inductive PartyStep where
   | participating | joinAsCoPlaintiff | exclude | needsEvidence
   deriving DecidableEq, Repr
@@ -79,7 +96,9 @@ inductive PartyStep where
 def remainingParty (willing : Bool) : PartyStep :=
   if willing then .participating else .joinAsCoPlaintiff
 
-/-- For an heir, waiver is an established legally effective written waiver.
+/-- For an heir, waiver means a legally established effective waiver. The evidence
+may be a valid written statement or an oral waiver made in litigation and entered
+in a court record signed by the heir under Interpretation I, Art. 34.
 The legatee's sixty-day clock does not apply to this branch. -/
 def heirParty (effectiveWaiver willing : Bool) : PartyStep :=
   if effectiveWaiver then .exclude else remainingParty willing
@@ -100,27 +119,31 @@ def legacyParty (record : LegacyRecord) (asOf : Window) (willing : Bool) : Party
     | .within | .beforeAnchor => remainingParty willing
 
 inductive Declaration where
-  | noneEstablished | disputed | accepted (day : Nat) | waived (day : Nat)
+  | noneEstablished | disputed
+  | accepted (day : Nat) (afterClosing : Option Bool)
+  | waived (day : Nat) (afterClosing : Option Bool)
   deriving DecidableEq, Repr
 
 /-- The record is complete through the inquiry day, and any affirmative
-statement has legally taken effect on the supplied date. A contested record
-cannot be silently treated as no declaration. -/
+statement has legally taken effect on the supplied date and occurred before or at
+the inquiry. Same-day ordering is a separately verified fact. For each event on
+the adjusted last day, supply the verified comparison with the Art. 203 cutoff. -/
 def proceduralStep (cal : ClosingCalendar) (r : Reading) (death : Nat) (k : Knowledge)
-    (evidence : Declaration) (inquiry : Nat) (willing : Bool) : PartyStep :=
+    (evidence : Declaration) (inquiry : Nat) (inquiryAfterClosing : Option Bool)
+    (willing : Bool) : PartyStep :=
   if inquiry < death then .needsEvidence else
-    let asOf := assess cal r death k inquiry
-    let statement := fun (day : Nat) (action : LegacyRecord) =>
+    let asOf := assessAt cal r death k inquiry inquiryAfterClosing
+    let statement := fun (day : Nat) (afterClosing : Option Bool) (action : LegacyRecord) =>
       if inquiry < day then PartyStep.needsEvidence
-      else match assess cal r death k day with
+      else match assessAt cal r death k day afterClosing with
         | .within => legacyParty action asOf willing
         | .late => legacyParty .noDeclaration asOf willing
         | _ => .needsEvidence
     match evidence with
     | .disputed => .needsEvidence
     | .noneEstablished => legacyParty .noDeclaration asOf willing
-    | .accepted day => statement day .timelyAcceptance
-    | .waived day => statement day .timelyWaiver
+    | .accepted day clock => statement day clock .timelyAcceptance
+    | .waived day clock => statement day clock .timelyWaiver
 
 theorem role_and_silence (b : Beneficiary) :
     silenceOutcomeAfterDeadline (role b) = .accepted ↔ b = .statutoryHeir := by
@@ -164,8 +187,8 @@ theorem known_first_sixty (cal : ClosingCalendar) (r : Reading) (death first day
     assess cal r death k day = .within := by simp [assess, a, Nat.not_lt.mpr lo, hi]
 
 theorem disputed_is_unresolved (cal : ClosingCalendar) (r : Reading) (death day : Nat)
-    (k : Knowledge) (w : Bool) :
-    proceduralStep cal r death k .disputed day w = .needsEvidence := by
+    (k : Knowledge) (clock : Option Bool) (w : Bool) :
+    proceduralStep cal r death k .disputed day clock w = .needsEvidence := by
   simp [proceduralStep]
 
 theorem late_silence_only_with_evidence (w : Bool) (t : Window) :
@@ -178,14 +201,25 @@ theorem waiver_and_joinder (t : Window) (w : Bool) :
     heirParty true w = .exclude ∧ heirParty false false = .joinAsCoPlaintiff := by
   exact ⟨rfl, rfl, rfl, rfl⟩
 
+/-- When death is learned on the opening day, both readings use the same
+anchor. These are the day-level cutoffs when the final day is not postponed. -/
+theorem same_day_notice_boundary (cal : ClosingCalendar) (r : Reading) (death : Nat)
+    (noShift : deadline cal death = some (death + 60)) :
+    assess cal r death (.beforeDeath (some death)) (death + 60) = .within ∧
+    assess cal r death (.beforeDeath (some death)) (death + 61) = .late := by
+  have h : anchor r death (.beforeDeath (some death)) = some death := by
+    cases r <;> simp [anchor]
+  simpa [Nat.add_assoc] using
+    last_day_and_next cal r death death (death + 60) (.beforeDeath (some death)) h noShift
+
 /-- Ordinals relative to 10 January 2026: 11 March = 60, 26 March = 75,
 27 March = 76, 25 May = 135. Both nominal closing days are working days. -/
 theorem march_declaration :
     assess some .caseDeath 0 (.beforeDeath (some 75)) 76 = .late ∧
     assess some .draftNotice 0 (.beforeDeath (some 75)) 76 = .within ∧
     deadline some 0 = some 60 ∧ deadline some 75 = some 135 ∧
-    proceduralStep some .caseDeath 0 (.beforeDeath (some 75)) (.accepted 76) 140 false = .exclude ∧
-    proceduralStep some .draftNotice 0 (.beforeDeath (some 75)) (.accepted 76) 140 false =
+    proceduralStep some .caseDeath 0 (.beforeDeath (some 75)) (.accepted 76 none) 140 none false = .exclude ∧
+    proceduralStep some .draftNotice 0 (.beforeDeath (some 75)) (.accepted 76 none) 140 none false =
       .joinAsCoPlaintiff := by decide
 
 theorem disputed_readings_disagree :
@@ -193,6 +227,18 @@ theorem disputed_readings_disagree :
       (fun day => assess some .caseDeath 0 (.beforeDeath (some 75)) day = .within)
       (fun day => assess some .draftNotice 0 (.beforeDeath (some 75)) day = .within) := by
   exact ⟨76, by decide, Or.inr ⟨by decide, by decide⟩⟩
+
+theorem last_day_inquiry_and_declaration :
+    let knowledge := Knowledge.beforeDeath (some 0)
+    proceduralStep some .caseDeath 0 knowledge .noneEstablished 60 none false = .needsEvidence ∧
+    proceduralStep some .caseDeath 0 knowledge .noneEstablished 60 (some false) false =
+      .joinAsCoPlaintiff ∧
+    proceduralStep some .caseDeath 0 knowledge .noneEstablished 60 (some true) false = .exclude ∧
+    proceduralStep some .caseDeath 0 knowledge (.accepted 60 none) 61 none false = .needsEvidence ∧
+    proceduralStep some .caseDeath 0 knowledge (.accepted 60 (some false)) 61 none false =
+      .joinAsCoPlaintiff ∧
+    proceduralStep some .caseDeath 0 knowledge (.accepted 60 (some true)) 61 none false =
+      .exclude := by decide
 
 theorem holiday_boundary :
     let cal : ClosingCalendar := fun d => if d = 60 then some 62 else some d
