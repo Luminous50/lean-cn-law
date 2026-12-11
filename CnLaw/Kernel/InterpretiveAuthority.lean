@@ -67,11 +67,13 @@ structure ProcedureMarks where
   formIsRecognized : Bool := false
   deriving DecidableEq, Repr, Inhabited
 
-/-- 备案程序状态（独立于机关权限；窗口自发布起算，deadline 由调用方按日历核定） -/
+/-- 备案程序状态（独立于机关权限；窗口自发布起算，deadline 由调用方按日历核定）。
+    分离两个问题：查询时是否已取得证据 / 有无足够事实判断是否按期备案。晚取得证据 ≠ 逾期备案。 -/
 inductive FilingState where
-  | evidenceFiled
-  | withinWindowNoEvidence
-  | overdueNoEvidence
+  | evidenceFiled                 -- 查询日已取得证据，且可知日 ≤ 截止日（按期备案已确认）
+  | evidenceAvailableUnknownTiming -- 查询日已取得证据，但可知日 > 截止日（晚获知，不足以判定逾期）
+  | withinWindowNoEvidence        -- 查询日尚未取得证据，仍在窗口内
+  | overdueNoEvidence             -- 查询日尚未取得证据，且已过窗口
   | notApplicable
   deriving DecidableEq, Repr, Inhabited
 
@@ -149,13 +151,23 @@ def procedureOk (a : InterpretiveAuthorization) : Bool :=
   | .guidingPoint => p.passedJudicialCommittee && p.publishedAsOfficialGazette
   | .ruleMeaning | .otherLawApplication => p.numberMatchesForm
 
-/-- 备案状态：自发布起算；仅影响程序状态，不推断机关无权或解释失效 -/
+/-- 备案状态：先判查询日是否已取得证据，再判按期性；晚获知证据不等于逾期备案。 -/
 def filingStateAt (a : InterpretiveAuthorization) (day : Nat) : FilingState :=
   match a.matter with
   | .trialApplication | .procuratorateApplication =>
       match a.publication.evidenceKnownOn with
-      | some e => if e ≤ a.publication.filingDeadlineOn then .evidenceFiled else .overdueNoEvidence
-      | none => if day ≤ a.publication.filingDeadlineOn then .withinWindowNoEvidence else .overdueNoEvidence
+      | some e =>
+          if e ≤ day then
+            -- 查询日已取得证据：可判定按期性
+            if e ≤ a.publication.filingDeadlineOn then .evidenceFiled
+            else .evidenceAvailableUnknownTiming
+          else
+            -- 查询日尚未取得证据：仅按窗口判断
+            if day ≤ a.publication.filingDeadlineOn then .withinWindowNoEvidence
+            else .overdueNoEvidence
+      | none =>
+          if day ≤ a.publication.filingDeadlineOn then .withinWindowNoEvidence
+          else .overdueNoEvidence
   | _ => .notApplicable
 
 /-- 适用域覆盖：登记规范须登记程序；指导案例须经核实类案与业务范围 -/
@@ -192,10 +204,11 @@ def authorize (a : InterpretiveAuthorization) (day : Nat) : AuthorityFinding :=
                     | .undetermined => .pendingVerification
                     | .negated => .unauthorized .invalidProcedure
                     | .established =>
-                        match filingStateAt a day with
-                        | .evidenceFiled | .notApplicable => .authorized
-                        | .withinWindowNoEvidence => .authorizedPendingFiling
-                        | .overdueNoEvidence => .authorizedPendingFiling
+                    match filingStateAt a day with
+                    | .evidenceFiled | .notApplicable => .authorized
+                    | .evidenceAvailableUnknownTiming => .authorizedPendingFiling
+                    | .withinWindowNoEvidence => .authorizedPendingFiling
+                    | .overdueNoEvidence => .authorizedPendingFiling
 
 /-- 效力结合授权结论：无权/待核不因事项标签获得拘束力 -/
 def effectOf (a : InterpretiveAuthorization) (result : AuthorityFinding) : BindingEffect :=
@@ -223,12 +236,14 @@ structure AuthorizedCandidate (C : Type) where
   authorization : InterpretiveAuthorization
   candidate : Candidate C
 
-/-- Bool 形式的授权准入，便于回放中 decide；不含 Candidate 的 Prop 前提 -/
+/-- Bool 形式的授权准入：先校验核准依据绑定到被审查候选，再看授权结论。 -/
 def AuthorizedCandidate.authorizedForConclusion (ac : AuthorizedCandidate C) (day : Nat) : Bool :=
+  ac.candidate.basis == ac.authorization.basis &&
   bindingForConclusion ac.authorization day
 
 def AuthorizedCandidate.eligibleAt {C : Type} (ac : AuthorizedCandidate C)
     (day : Nat) (facts : C) : Prop :=
+  ac.candidate.basis = ac.authorization.basis ∧
   ac.candidate.eligibleAt day facts ∧
   bindingForConclusion ac.authorization day = true
 
@@ -290,5 +305,13 @@ theorem guidingPoint_not_forceOfLaw (a : InterpretiveAuthorization)
 theorem unauthorized_has_no_binding (a : InterpretiveAuthorization) (reason : UnauthorizedReason) :
     effectOf a (AuthorityFinding.unauthorized reason) = BindingEffect.none := by
   simp [effectOf]
+
+theorem eligible_requires_basis_binding {C : Type} (ac : AuthorizedCandidate C)
+    (day : Nat) (_facts : C)
+    (h : ac.candidate.basis ≠ ac.authorization.basis) :
+    ¬ ac.authorizedForConclusion day = true := by
+  intro hc
+  unfold AuthorizedCandidate.authorizedForConclusion at hc
+  simp [h] at hc
 
 end CnLaw.InterpretiveAuthority
