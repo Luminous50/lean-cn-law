@@ -1140,6 +1140,11 @@
       "effective_date": "2025-09-01",
       "authority_id": "labor_dispute_interp2",
       "authority_article": 21,
+      "authority_evidence": {
+        "paragraph": 1,
+        "sentence": "《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》（法释〔2020〕26号）第三十二条第一款同时废止。",
+        "source_sha256": "4ccd4c85abdb96c41183004340b8fae6e4ccf683e21a5b96d09c7263df6b2540"
+      },
       "law_id": "labor_dispute_interp1"
     }
   ],
@@ -1147,7 +1152,13 @@
     {
       "source": "labor_dispute_interp2#art21p1",
       "target": "labor_dispute_interp1#art32p1",
-      "words": "《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》（法释〔2020〕26号）第三十二条第一款"
+      "words": "《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》（法释〔2020〕26号）第三十二条第一款",
+      "repeal_authority": {
+        "source_file": "corpus/labor_dispute_interp2.md",
+        "line": 111,
+        "sentence": "《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》（法释〔2020〕26号）第三十二条第一款同时废止。",
+        "effective_date": "2025-09-01"
+      }
     }
   ],
   "external_ref_details": [

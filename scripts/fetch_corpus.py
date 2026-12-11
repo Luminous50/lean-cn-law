@@ -32,12 +32,20 @@ RAW_BASE = "https://raw.githubusercontent.com/LawRefBook/Laws/master/"
 
 
 @dataclass(frozen=True)
+class RepealAuthorityEvidence:
+    paragraph: int
+    sentence: str
+    source_sha256: str
+
+
+@dataclass(frozen=True)
 class ParagraphRepeal:
     article: int
     paragraph: int
     effective_date: str
     authority_id: str
     authority_article: int
+    authority_evidence: RepealAuthorityEvidence | None = None
 
 
 @dataclass(frozen=True)
@@ -461,7 +469,17 @@ SPECS: List[CorpusSpec] = [
             expected_text_sha256="41bfd84782086470e6039fbadb90bea38ec6092f234b9b625f7325e4c8cbf17e",
         ),
         document_number="法释〔2020〕26号",
-        repealed_paragraphs=(ParagraphRepeal(32, 1, "2025-09-01", "labor_dispute_interp2", 21),),
+        repealed_paragraphs=(
+            ParagraphRepeal(
+                32, 1, "2025-09-01", "labor_dispute_interp2", 21,
+                authority_evidence=RepealAuthorityEvidence(
+                    paragraph=1,
+                    sentence="《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》"
+                             "（法释〔2020〕26号）第三十二条第一款同时废止。",
+                    source_sha256="4ccd4c85abdb96c41183004340b8fae6e4ccf683e21a5b96d09c7263df6b2540",
+                ),
+            ),
+        ),
     ),
     CorpusSpec(
         id="labor_dispute_interp2",
@@ -1037,7 +1055,13 @@ def main() -> None:
         if spec.corpus_format != "single_md":
             entry["format"] = spec.corpus_format
         if spec.repealed_paragraphs:
-            entry["repealed_paragraphs"] = [asdict(r) for r in spec.repealed_paragraphs]
+            rows = []
+            for repeal in spec.repealed_paragraphs:
+                row = asdict(repeal)
+                if repeal.authority_evidence is None:
+                    del row["authority_evidence"]
+                rows.append(row)
+            entry["repealed_paragraphs"] = rows
         entries.append(entry)
         print(f"Fetched {spec.local_file}: {len(normalized.splitlines())} lines, sha256={sha256[:12]}...")
 

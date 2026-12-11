@@ -195,6 +195,7 @@ class ExtractedRef:
     is_external: bool = False
     resolved: bool = True
     resolution_note: str = ""
+    occurrence_count: int = 1
 
 
 def child_paths(article: Article) -> list[list[int]]:
@@ -278,9 +279,11 @@ def parse_single_markdown(
     law_id: str,
     path: pathlib.Path,
     rel_source: str,
+    *,
+    source_bytes: bytes | None = None,
 ) -> List[Article]:
     """Parse a LawRefBook/Laws single markdown file into structured Articles."""
-    raw = path.read_text(encoding="utf-8")
+    raw = path.read_text(encoding="utf-8") if source_bytes is None else source_bytes.decode("utf-8")
     lines = raw.splitlines()
     section_headings = _section_heading_lines(law_id, [(path, lines)], require_all=True)
     start_idx = 0
@@ -622,9 +625,10 @@ def extract_refs_for_corpus(
 ) -> List[ExtractedRef]:
     """Extract and resolve internal and cross-statute citations across all loaded corpora."""
     refs: List[ExtractedRef] = []
-    seen_edges: set[
-        tuple[str, ArticleNumber, int, str, ArticleNumber, Optional[int], bool, bool, str]
-    ] = set()
+    seen_edges: dict[
+        tuple[str, ArticleNumber, int, str, ArticleNumber, Optional[int], bool, bool, str],
+        ExtractedRef,
+    ] = {}
     last_suffix: Dict[str, Dict[int, int]] = {}
     for law_id, art_map in statute_articles.items():
         suffixes = {}
@@ -655,8 +659,9 @@ def extract_refs_for_corpus(
             ref.resolution_note,
         )
         if key in seen_edges:
+            seen_edges[key].occurrence_count += 1
             return
-        seen_edges.add(key)
+        seen_edges[key] = ref
         refs.append(ref)
 
     for law_id, art_map in statute_articles.items():

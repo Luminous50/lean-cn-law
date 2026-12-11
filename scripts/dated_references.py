@@ -2,7 +2,7 @@
 from datetime import date
 import json
 
-from parsers import child_paths
+from parsers import CHAIN_TOKEN_RE, CLAUSE_GROUP_RE, child_paths
 
 
 END_REASON_BY_EVENT = {
@@ -72,6 +72,51 @@ def collect_repeal_rows(editions, statutes, current_ids):
                 legacy_locations.add((corpus_id, article, paragraph))
             rows.append({**row, "law_id": corpus_id})
     return rows, legacy_locations
+
+
+def repeal_authority_evidence(ref, row, statutes, authority_digests):
+    """Locate a registered, unambiguous paragraph-to-paragraph repeal sentence."""
+    if row is None or row.get("end_reason", "repealed") != "repealed":
+        return None
+    if tuple(row.get("path", (row["paragraph"],))) != (row["paragraph"],):
+        return None
+
+    evidence = row.get("authority_evidence")
+    if not isinstance(evidence, dict):
+        return None
+    # The reviewed file binds the statement to its full context, including earlier paragraphs.
+    digest = authority_digests.get(ref.source_law_id)
+    if digest is None or digest != evidence.get("source_sha256"):
+        return None
+    paragraph = evidence.get("paragraph")
+    if type(paragraph) is not int or paragraph <= 0:
+        return None
+    if (ref.source_law_id, ref.source_article, ref.source_para) != (
+        row["authority_id"], row["authority_article"], paragraph,
+    ) or ref.occurrence_count != 1:
+        return None
+
+    # The supported sentence has one direct paragraph citation as its entire subject.
+    citation = CLAUSE_GROUP_RE.fullmatch(ref.words)
+    token = CHAIN_TOKEN_RE.fullmatch(citation["chain"]) if citation else None
+    if not token or not token["start"] or not token["para"] or token["end"]:
+        return None
+    sentence = evidence.get("sentence")
+    if sentence != f"{ref.words}同时废止。":
+        return None
+
+    article = statutes[ref.source_law_id][ref.source_article]
+    source = next(p for p in article.paragraphs if p.para_no == paragraph)
+    first_line = source.text.partition("\n")[0]
+    # Require the complete sentence on the paragraph's source line.
+    if sentence not in first_line:
+        return None
+    return {
+        "source_file": article.source_file,
+        "line": source.line_no,
+        "sentence": sentence,
+        "effective_date": row["effective_date"],
+    }
 
 
 def collect_dated_reference_data(
