@@ -105,6 +105,8 @@ class CorpusIndex:
                 articles = parse_unnumbered_reply(
                     law, path, entry["local_file"], multiline=kind == "unnumbered_sections",
                 )
+            elif kind in ("single_md", "enumerated_md"):
+                articles = parse_single_markdown(law, path, entry["local_file"], enumerated=kind == "enumerated_md")
             elif kind == "unnumbered_reply":
                 articles = parse_unnumbered_reply(law, path, entry["local_file"])
             elif kind == "unnumbered_notice":

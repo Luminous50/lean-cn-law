@@ -115,6 +115,7 @@ NUMERAL = r"[零〇一二三四五六七八九十百千万两0-9]+"
 ARTICLE_LABEL = rf"第{NUMERAL}条(?:之{NUMERAL})?"
 ARTICLE_LABEL_RE = re.compile(rf"第({NUMERAL})条(?:之({NUMERAL}))?")
 ARTICLE_RE = re.compile(rf"^(?P<label>{ARTICLE_LABEL})(?:\s+(?P<body>.*))?$")
+ENUMERATED_PROVISION_RE = re.compile(r"^(?P<label>[一二三四五六七八九十]+)、\s*\S.*$")
 
 
 def parse_article_identity(label: str) -> ArticleId:
@@ -288,6 +289,10 @@ def parse_single_markdown(
 ) -> List[Article]:
     """Parse a LawRefBook/Laws single markdown file into structured Articles."""
     raw = path.read_text(encoding="utf-8") if source_bytes is None else source_bytes.decode("utf-8")
+    enumerated: bool = False,
+) -> List[Article]:
+    """Parse numbered provisions, retaining labels like 一、 on enumerated notices."""
+    raw = path.read_text(encoding="utf-8")
     lines = raw.splitlines()
     section_headings = _section_heading_lines(law_id, [(path, lines)], require_all=True)
     start_idx = 0
@@ -317,14 +322,19 @@ def parse_single_markdown(
         if APPENDIX_STOP_RE.match(stripped):
             break
         heading_stripped = stripped.lstrip("#").strip() if HEADING_RE.match(stripped) else stripped
-        m = ARTICLE_RE.match(heading_stripped)
+        m = (ENUMERATED_PROVISION_RE if enumerated else ARTICLE_RE).match(heading_stripped)
         if m:
-            art_no = parse_article_label(m["label"])
+            if enumerated:
+                art_no = parse_cn_numeral(m["label"])
+                if art_no != len(articles) + (2 if cur_art is not None else 1):
+                    raise ValueError(f"{law_id}: nonconsecutive provision at {path}:{line_no}")
+            else:
+                art_no = parse_article_label(m["label"])
             if cur_art is not None:
                 cur_art.open_texture = detect_open_texture(cur_art.full_text)
                 articles.append(cur_art)
 
-            first_body = (m["body"] or "").strip()
+            first_body = heading_stripped if enumerated else (m["body"] or "").strip()
             paras: List[Paragraph] = []
             cur_para = None
             if first_body:
@@ -333,7 +343,7 @@ def parse_single_markdown(
             cur_art = Article(
                 law_id=law_id,
                 article_no=art_no,
-                header_raw=m["label"],
+                header_raw=m["label"] + "、" if enumerated else m["label"],
                 paragraphs=paras,
                 open_texture=[],
                 source_file=rel_source,
@@ -375,6 +385,8 @@ def parse_single_markdown(
     if cur_art is not None:
         cur_art.open_texture = detect_open_texture(cur_art.full_text)
         articles.append(cur_art)
+    if enumerated and not articles:
+        raise ValueError(f"{law_id}: no enumerated provisions in {path}")
 
     return articles
 

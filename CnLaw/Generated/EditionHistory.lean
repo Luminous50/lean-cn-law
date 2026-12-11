@@ -70,6 +70,7 @@ def versions : List Version := [
   ⟨"pension_transfer_measures", "pension_transfer_measures", "e57e8fe39126927ec19951506bc14566cf63151857613f46271ff26bfdb3d26c", 20100101, none⟩,
   ⟨"pension_transfer_opinions", "pension_transfer_opinions", "71dd2d1e183a7c3ad87b125eb8ebfba044ea6dfed3298f338a715ad5f02e3746", 20100926, none⟩,
   ⟨"personal_injury_interp", "personal_injury_interp", "d376c3675ede926f496c6ff69a38c4f49c1b6b2dc912b5081b6ef992e0beb1da", 20220501, none⟩,
+  ⟨"personal_pension_withdrawal_notice", "personal_pension_withdrawal_notice", "8259b1d2ddee86eaa0a0ff3fb004aa2f750c277187faeab31c5222a5353aca9a", 20250901, none⟩,
   ⟨"private_lending_interp", "private_lending_interp", "55572d29a91cbc092d11bc4183a7857fbe4187e1cebc3bab0871a4b04dd6bcdc", 20210101, none⟩,
   ⟨"property_service_interp", "property_service_interp", "f9a65c06dfeb9dd1d0cf95657a7c573787d667325c74add1bd6ba7e228b6c90d", 20210101, none⟩,
   ⟨"public_institution_personnel_interp", "public_institution_personnel_interp", "3c50b90c28d5c656742cb07eaeeb82a6269c52f74829fee4282fc7c63898f659", 20030905, none⟩,
