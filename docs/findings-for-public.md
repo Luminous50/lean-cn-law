@@ -585,6 +585,46 @@
 - **《物权编解释（一）》第 11 条防缩水底线与 6 个月兜底**：证明无事先约定时，即便转让人通知仅载明 5 天行使期，法定截止日仍自动抬升至通知送达日起满 15 日（[`interp1_art11_notice_floor_at_least_15`](../CnLaw/Semantics/CoOwnershipPreemption.lean)）；未通知且无法确定知情日（全 `none` 分支）时精确按权属转移日起 180 日（6 个月）计算，第 380 日受支持、第 381 日过期（[`interp1_art11_deadline_cliffs_concrete`](../CnLaw/Semantics/CoOwnershipPreemption.lean)）。
 - **排除规则与第 306 条竞合分配守恒**：验证继承/遗赠（解释第 9 条）、共有人内部转让（解释第 13 条）与实质性变更条件（解释第 12 条）的排除效力，并全称证明两名共有人按份额比例分配待转份额时所得之和加余数精确守恒（[`art306_competing_allocation_conserved`](../CnLaw/Semantics/CoOwnershipPreemption.lean)）。
 
+
+---
+
+### 《民法典》物权编增补核验：不动产异议登记、预告登记失效与善意取得阻断（第 220–221、311 条及物权编解释一第 4–5、14–15、20 条）
+
+本专题在 `CnLaw/Semantics/RegistryProtectionBonaFide.lean` 中对不动产异议登记 15 日失效、预告登记 90 日失效与债权消灭即时失效，以及二者连同查封限制、合同无效对不动产善意取得的法定阻断机制进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录）。
+
+- **15 日异议登记与 90 日预告登记双断崖**：核验异议登记未起诉时第 15 日仍有效并阻断善意取得、第 16 日起自动失效解除阻断；预告登记自具备本登记条件起第 90 日仍有效并阻断未经同意处分、第 91 日起失效；债权消灭时即使在当日亦立即失效（[`art220_objection_15day_cliff_concrete`](../CnLaw/Semantics/RegistryProtectionBonaFide.lean)、[`art221_prenotice_90day_cliff_concrete`](../CnLaw/Semantics/RegistryProtectionBonaFide.lean)、[`bona_fide_block_and_release_concrete`](../CnLaw/Semantics/RegistryProtectionBonaFide.lean)）。
+- **四重法定阻断全称证明**：全称证明有效异议登记、有效预告登记未经同意、登记簿查封限制（解释第 15 条第 1–3 项）以及转让合同无效/被撤销（解释第 20 条）任一情形触发时，受让人恒不能善意取得不动产所有权。
+
+
+---
+
+### 《民法典》物权编增补核验：动产善意取得、遗失物二年回复权与一年归国家（第 311–312、317–318 条）
+
+本专题在 `CnLaw/Semantics/LostPropertyAcquisition.lean` 中对委托物即时善意取得、遗失物二年回复权、拍卖/持证经营者有偿回复费用补偿与追偿守恒、拾得人侵占失权及招领公告一年归国家规则进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录）。
+
+- **遗失物二年（730 日）回复断崖与有偿回复守恒**：以 5 万元动产为例，若为委托物则善意受让人即时取得所有权；若为遗失物，权利人第 100 日知情后于第 830 日（恰满 730 日）追回仍可取回原物——若受让人经拍卖行或持证经营者购得，权利人须支付 5 万元并享有对无权处分人的等额 5 万元追偿权，私下渠道购得则支付 0 元；晚 1 天至第 831 日追回则超期由受让人确定取得（[`art311_art312_cliff_and_reimbursement_concrete`](../CnLaw/Semantics/LostPropertyAcquisition.lean)、[`art312_reimbursement_equals_recourse`](../CnLaw/Semantics/LostPropertyAcquisition.lean)）。
+- **拾得人侵占失权与一年（365 日）归国家断崖**：证明拾得人侵占遗失物时保管费与悬赏报酬请求权全部归零（[`art317_embezzlement_forfeits_all_claims`](../CnLaw/Semantics/LostPropertyAcquisition.lean)）；招领公告发布后第 365 日仍可认领、第 366 日无人认领即归国家所有，未发布公告（`none`）恒不归国家（[`art318_one_year_escheat_cliff_concrete`](../CnLaw/Semantics/LostPropertyAcquisition.lean)）。
+
+
+---
+
+### 《民法典》物权编增补核验：流押/流质清算转化、留置权 60 日宽限期与最高额抵押确定（第 401、413、419、423、428、453、455 条）
+
+本专题在 `CnLaw/Semantics/SecurityLiquidationAndLimits.lean` 中对担保物权实现阶段的流押/流质条款转化与多退少补双守恒、留置权 60 日宽限期及鲜活易腐例外、抵押权主债权诉讼时效边界以及最高额抵押 2 年确定规则进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录）。
+
+- **流押/流质条款零影响不变性与清算双守恒**：全称证明履行期届满前订立流押（第 401 条）或流质（第 428 条）条款既不能直接取得所有权、亦不消灭优先受偿权，且严格满足“受偿额 + 退还余额 = 变价款”与“受偿额 + 债务人补足额 = 债权额”双守恒（如 60 万元债权对应 100 万元担保物，债权人仅得 60 万元、须退还 40 万元，[`art401_art428_forfeiture_clause_invariance`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)、[`art413_art455_liquidation_double_conservation`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)）。
+- **留置权 60 日宽限期、抵押权时效与最高额抵押 2 年确定断崖**：验证非易腐动产无约定时第 59 日禁变现、第 60 日可变现而鲜活易腐动产豁免宽限期（[`art453_lien_60day_and_perishable_cliff_concrete`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)）；抵押权逾主债权时效不予保护（[`art419_mortgage_limitation_protection`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)）；最高额抵押无约定期限时第 729 日请求不确定、第 730 日（满 2 年）请求确定，发生查封/破产等法定事由则即时确定（[`art423_max_mortgage_2year_cliff_concrete`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)）。
+
+
+---
+
+### 《民法典》物权编增补核验：用益物权期限、居住权设立消灭及占有 1 年除斥期间（第 235、332、359、368–370、462 条）
+
+本专题在 `CnLaw/Semantics/UsufructHabitationPossession.lean` 中对农村土地承包经营权法定年限阶梯、建设用地使用权届满续期二分、居住权登记设立/不得转让继承/死亡与届满消灭及与抵押权登记顺位交互，以及占有返还原物 1 年除斥期间进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录）。
+
+- **用益物权法定年限阶梯与居住权强制边界**：证明耕地 30 年 ⊆ 草地 30–50 年 ⊆ 林地 30–70 年包含阶梯，住宅建设用地届满自动续期、非住宅依法办理（[`art332_art359_usufruct_terms_and_renewal_concrete`](../CnLaw/Semantics/UsufructHabitationPossession.lean)、[`art332_rural_term_inclusion_ladder`](../CnLaw/Semantics/UsufructHabitationPossession.lean)）；证明未登记（`none`）居住权恒未设立、不得转让继承不可意定排除、居住权人死亡恒消灭，且与抵押权严格按登记日先后确定顺位（[`art369_transfer_and_inheritance_always_prohibited`](../CnLaw/Semantics/UsufructHabitationPossession.lean)、[`habitation_mortgage_strict_registration_order`](../CnLaw/Semantics/UsufructHabitationPossession.lean)）。
+- **第 462 条第 2 款占有 1 年除斥期间抗中止不变性**：证明占有返还原物请求权于第 365 日存续、第 366 日起即便主张任意天数中止/中断仍绝对消灭，而所有权人依第 235 条的返还原物请求权不受该 1 年除斥期间消灭（[`art462_exclusion_period_immune_to_suspension`](../CnLaw/Semantics/UsufructHabitationPossession.lean)、[`art462_vs_art235_one_year_cliff_concrete`](../CnLaw/Semantics/UsufructHabitationPossession.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
@@ -642,6 +682,10 @@
 ### 平年换一次单位时的年休假折算边界
 
 全年连续就业且一直处于5天档的职工，若在平年的两家企业分别工作151和214个日历日，两段各自向下取整后均为2天。如果职工已在原单位休了2天，离职时未休年休假的计薪天数为0。新单位按折算结果安排且职工休完2天时，全年实际休4天。若两段改为146天和219天，且分别安排并休完2天和3天，全年实际休5天。Lean 核验了全部切分点。个案补休或付款责任仍待法学复核。[法条与适用前提](legal-mapping.md#企业职工同年度换单位的年休假折算) · [线索 #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)
+
+### 跨省就业后的养老金领取地
+
+规则核验：已达到领取条件、当前基本养老保险关系在非户籍地 C 时，A、B、C 依次累计缴费180、120、119个月，选 B。C 满120个月则选 C。该变化来自法定顺位与门槛，不记作漏洞。[Lean 定理与算例](../CnLaw/Semantics/PensionBenefitLocation.lean)
 
 ## 债权人分次收款如何扣减两层债务
 
