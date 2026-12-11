@@ -635,6 +635,17 @@
 - **打印遗嘱逐页签名与日期全称守门**：证明打印遗嘱只要任意一页缺少遗嘱人签名、合格见证人不足 2 人签名或年月日不完整（`Option Nat` 为 `none`），整份遗嘱即不满足第 1136 条；具体核验 3 页打印遗嘱第 2 页缺遗嘱人签名或仅 1 名见证人签名均无效（[`art1136_printed_missing_page2_signature_invalid_concrete`](../CnLaw/Semantics/WillFormalityRequirements.lean)、[`art1136_printed_any_invalid_page_invalidates_will`](../CnLaw/Semantics/WillFormalityRequirements.lean)）。
 - **口头遗嘱双条件失效与第 1140 条见证人排除**：证明危急情况消除且遗嘱人能够以书面或录音录像形式立遗嘱时，所立口头遗嘱恒无效，而危急存续或消除后仍无能力改立时继续有效（[`art1138_oral_invalid_when_emergency_ended_and_capable`](../CnLaw/Semantics/WillFormalityRequirements.lean)、[`art1138_oral_survives_if_emergency_ongoing_or_incapable_concrete`](../CnLaw/Semantics/WillFormalityRequirements.lean)）；同时证明无/限制民事行为能力人、继承人/受遗赠人及其利害关系人恒不计入合格见证人人数（[`art1140_disqualified_witness_never_counts`](../CnLaw/Semantics/WillFormalityRequirements.lean)、[`art1139_1140_notarized_and_witness_exclusion_concrete`](../CnLaw/Semantics/WillFormalityRequirements.lean)）。
 
+
+---
+
+### 《民法典》合同编增补核验：保证合同核心规则（第 686–702 条及担保制度解释第 32 条）
+
+本专题在 `CnLaw/Semantics/SuretyshipContract.lean` 中对保证方式默认推定为一般保证、先诉抗辩权及四项法定除外、保证期间 6 个月兜底与“直至本息还清为止”约定不明规则、第 693–694 条双分支失效与诉讼时效起算、第 695–697 条主合同加减债与债务转移/加入边界、第 690 条最高额保证限额以及第 699/701/702 条共同保证与保证人抗辩权进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录）。与既有 `MixedJointGuarantee.lean`（以第 392 条混合共同担保为背景、以外部核定日历届满日建模第 692–694 条保证期间）互补：本模块在全章统一模型内以 180 日近似给出可判定数字锚，并新增第 686、687、690、695、697、699、701、702 条及《担保制度解释》第 32 条核验。
+
+- **第 686–687 条默认一般保证与先诉抗辩权**：证明无约定或约定不明时法定推定为一般保证，核验一般保证人在未经审判仲裁并强制执行前享有先诉抗辩权，以及债务人下落不明无财产、受理破产、财产不足举证、书面放弃四项法定除外及连带保证不享有先诉抗辩权（[`art686_default_mode_is_general`](../CnLaw/Semantics/SuretyshipContract.lean)、[`art687_prior_execution_defense_and_exceptions_concrete`](../CnLaw/Semantics/SuretyshipContract.lean)）。
+- **第 692–694 条及解释第 32 条保证期间 180 日断崖与双分支失效**：证明“直至主债务本息还清时为止”与早于/等于主债务履行期届满的约定均重置为主债务届满日起 180 日（6 个月平年整日近似），核验第 280 日受支持 vs 第 281 日消灭、一般保证仅请求未诉仲或连带保证仅诉仲未请求均导致保证责任消灭，以及全 `none` 未行权恒消灭（[`interp32_until_paid_off_falls_back_180`](../CnLaw/Semantics/SuretyshipContract.lean)、[`art692_art693_180day_cliff_and_dual_branch_concrete`](../CnLaw/Semantics/SuretyshipContract.lean)）。
+- **第 690/695/697/699/701/702 条责任边界全称证明**：全称证明未经书面同意加重债务不担责而减轻债务自动惠及、未经同意债务转移免责而第三人加入债务不受影响、最高额保证不超过限额、债务人放弃抗辩不影响保证人援引归零及抵销/撤销权相应扣减（[`art695_unconsented_increase_capped_reduction_passes`](../CnLaw/Semantics/SuretyshipContract.lean)、[`art699_701_702_defenses_and_cosurety_concrete`](../CnLaw/Semantics/SuretyshipContract.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

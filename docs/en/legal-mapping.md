@@ -1135,3 +1135,18 @@ Corpus source: `corpus/civil_code_succession.md` (Arts. 1134–1140). Positive r
 | Arts. 1137–1139: audio-video identity/date recording, oral will dual-condition expiry, and notarized will handling | `isFormallyValidWill` | `art1137_audiovideo_requires_identity_date_and_witnesses`, `art1138_oral_invalid_when_emergency_ended_and_capable`, `art1138_oral_survives_if_emergency_ongoing_or_incapable_concrete`, `art1139_1140_notarized_and_witness_exclusion_concrete` |
 
 **Scope boundaries:** Testator capacity and absence of fraud/coercion (Art. 1143), mandatory share reservation (Art. 1141), multiple-will priority (Art. 1142), handwriting/media authenticity, and calendar-date validity remain external determinations.
+---
+
+## Civil Code Suretyship Contract Core Rules (`CnLaw/Semantics/SuretyshipContract.lean`)
+
+Corpus sources: `corpus/civil_code_contracts.md` (Arts. 686–690, 692–697, 699–702) and `corpus/civil_code_security_interp.md` (Art. 32). Positive rule verification (10 public theorems), complementary to `MixedJointGuarantee.lean` (which models Art. 392 mixed collateral and Arts. 692–694 using externally verified calendar expiry dates); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 686–687: default general suretyship presumption, defense of prior execution, and four statutory exceptions | `resolveGuaranteeMode`, `hasDefenseOfPriorExecution` | `art686_default_mode_is_general`, `art687_prior_execution_defense_and_exceptions_concrete` |
+| Art. 692 & Security Interp. Art. 32: "until paid off" and early/equal agreed periods reset to 180 days; `dueDay = none` fallback | `effectiveGuaranteePeriodEnd` | `interp32_until_paid_off_falls_back_180`, `art692_early_agreed_resets_to_180_and_none_due` |
+| Arts. 693–694: 180-day cliffs, general/joint dual-branch extinguishment, limitation start triggers, and unclaimed `none` extinguishment | `evaluateGuaranteePeriod` | `art692_art693_180day_cliff_and_dual_branch_concrete`, `art693_unclaimed_always_extinguishes` |
+| Arts. 690, 695, 697: maximum-amount cap, unconsented increase/reduction asymmetry, debt transfer release, and third-party joinder invariance | `maxAmountSuretyCap`, `evaluateMainContractChange` | `art690_max_amount_never_exceeds_cap`, `art695_unconsented_increase_capped_reduction_passes`, `art697_unconsented_transfer_released_joinder_unaffected` |
+| Arts. 699, 701, 702: co-surety agreed vs. unallocated shares, debtor defense survival despite waiver, and setoff/rescission reduction | `evaluateCoSuretyAndDefenses` | `art699_701_702_defenses_and_cosurety_concrete` |
+
+**Scope boundaries:** Six months is modeled as 180 calendar days (common-year arithmetic approximation); contract validity (e.g., ultra vires corporate guarantees), grace-period reasonableness (Art. 692(3)), Art. 698 asset valuation, and Art. 700 recourse accounting remain external determinations.
