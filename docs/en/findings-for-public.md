@@ -585,6 +585,10 @@ Suppose two purchased inventory lots have already been credited and the current-
 
 Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input credit and additional credit remain separate; the synthetic second period yields 40 fen payable. The check does not validate eligibility, rounding or filing.
 
+## Worked example of enterprise annuity vesting on changing jobs
+
+The same illustrative plan vests one eighth per completed year. After six years, RMB 3,000 of RMB 4,000 in credited employer contributions and returns vests on ordinary voluntary resignation with no other full-vesting ground. Changing only the reason to dismissal by the employer without worker fault vests all RMB 4,000 under Art. 20 item (3). Personal contributions and returns vest in both cases. Transfer or retention under Art. 22 does not change the vested amount. This is a rule check. [Lean](../../CnLaw/Semantics/EnterpriseAnnuity.lean)
+
 ## VAT rate treatment under Articles 12 and 13
 
 For 9% and 13%, a verified single transaction with the 9% activity principal uses 9%. Verified multiple transactions with sales amounts not separately accounted for use 13%. Merely missing evidence does not trigger the higher rate. [Lean](../../CnLaw/Semantics/VatRateEdges.lean) · [模型边界 / Scope](../vat-rate-edges.md)
