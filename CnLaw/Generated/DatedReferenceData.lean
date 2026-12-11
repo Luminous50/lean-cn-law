@@ -67,6 +67,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "legislation_law_2015", 20150315, some (20230315, .superseded)⟩,
   ⟨.corpus "mineral_resources_interp", 20260201, none⟩,
   ⟨.corpus "online_consumer_interp1", 20220315, none⟩,
+  ⟨.corpus "pension_system_transition", 20140701, none⟩,
   ⟨.corpus "personal_injury_interp", 20220501, none⟩,
   ⟨.corpus "private_lending_interp", 20210101, none⟩,
   ⟨.corpus "property_service_interp", 20210101, none⟩,
@@ -75,9 +76,12 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "road_traffic_safety_law", 20210429, none⟩,
   ⟨.corpus "road_traffic_safety_law_impl", 20171007, none⟩,
   ⟨.corpus "sale_contract_interp", 20210101, none⟩,
+  ⟨.corpus "social_insurance_law", 20181229, none⟩,
   ⟨.corpus "trade_union_law_interp", 20210101, none⟩,
   ⟨.corpus "traffic_accident_interp1", 20210101, none⟩,
   ⟨.corpus "traffic_accident_interp2", 20260630, none⟩,
+  ⟨.corpus "unemployment_benefit_measures", 20240614, none⟩,
+  ⟨.corpus "unemployment_insurance_regulation", 19990122, none⟩,
   ⟨.corpus "work_injury_admin_interp", 20140901, none⟩,
 ]
 

@@ -577,6 +577,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+### A two-period VAT general method check
+
+Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input credit and additional credit remain separate; the synthetic second period yields 40 fen payable. The check does not validate eligibility, rounding or filing.
+
 ## Worked example of enterprise annuity vesting on changing jobs
 
 The same illustrative plan vests one eighth per completed year. After six years, RMB 3,000 of RMB 4,000 in credited employer contributions and returns vests on ordinary voluntary resignation with no other full-vesting ground. Changing only the reason to dismissal by the employer without worker fault vests all RMB 4,000 under Art. 20 item (3). Personal contributions and returns vest in both cases. Transfer or retention under Art. 22 does not change the vested amount. This is a rule check. [Lean](../../CnLaw/Semantics/EnterpriseAnnuity.lean)
@@ -628,6 +632,10 @@ After a court upholds subrogation, the debtor’s counterparty pays the creditor
 ## Establishing a statutory deposit and recovering it
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)
+
+## Statutory age alone does not end a contract during flexible delayed retirement
+
+Under a valid delay agreement, employment continues until the agreed end or an earlier end by mutual agreement. Basic pension benefits begin in the month after the approved retirement month. Omitting the delay rule falsely flags both termination and continuation in the same month. The full model excludes that false positive and registers no legislative defect. [Provisions, scope, and replay](legal-mapping.md#when-employment-ends-during-flexible-delayed-retirement)
 
 ## Renewal after two fixed-term contracts
 
