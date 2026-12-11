@@ -14,6 +14,8 @@ import CnLaw.Generated.AnnualLeaveRegulation
 import CnLaw.Generated.AnnualLeaveMeasures
 import CnLaw.Generated.GradualRetirementDecision
 import CnLaw.Generated.FlexibleRetirementInterimMeasures
+import CnLaw.Generated.PensionTransferMeasures
+import CnLaw.Generated.PensionTransferOpinions
 import CnLaw.Generated.IncomeTaxLaw
 import CnLaw.Generated.IncomeTaxImpl
 import CnLaw.Generated.CivilCodeContracts
@@ -41,6 +43,7 @@ import CnLaw.Semantics.DelayedRetirementTermination
 import CnLaw.Semantics.AnnualLeave
 import CnLaw.Semantics.AnnualLeaveTransfer
 import CnLaw.Semantics.FlexibleRetirement
+import CnLaw.Semantics.PensionBenefitLocation
 
 import CnLaw.Semantics.UnemploymentBenefitDuration
 import CnLaw.Semantics.VatRateEdges
@@ -146,6 +149,7 @@ import CnLaw.Semantics.CollectiveDistributionRemedies
 import CnLaw.Semantics.WheelchairRegistration
 import CnLaw.Semantics.VatGeneralMainline
 import CnLaw.Semantics.VatFilingBaseline
+import CnLaw.Semantics.VatInputCredit
 
 import CnLaw.Semantics.PensionSystemTransition
 
@@ -155,3 +159,4 @@ import CnLaw.Semantics.RegistryProtectionBonaFide
 import CnLaw.Semantics.LostPropertyAcquisition
 import CnLaw.Semantics.SecurityLiquidationAndLimits
 import CnLaw.Semantics.UsufructHabitationPossession
+import CnLaw.Semantics.WillFormalityRequirements

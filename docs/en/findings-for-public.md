@@ -621,6 +621,16 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 - **Usufruct Term Ladder & Habitation Right Boundaries**: Proves the statutory inclusion ladder `arable (30y) ⊆ grassland (30–50y) ⊆ forest (30–70y)` and residential auto-renewal ([`art332_rural_term_inclusion_ladder`](../../CnLaw/Semantics/UsufructHabitationPossession.lean)), establishes that unregistered (`none`) habitation rights never activate, transfer/inheritance remains universally prohibited regardless of attempted clauses, death always extinguishes the right, and habitation vs. mortgage priority follows strict registration order ([`art369_transfer_and_inheritance_always_prohibited`](../../CnLaw/Semantics/UsufructHabitationPossession.lean), [`habitation_mortgage_strict_registration_order`](../../CnLaw/Semantics/UsufructHabitationPossession.lean)).
 - **Art. 462(2) 1-Year Exclusion Period Immunity to Tolling**: Proves that possession recovery survives on day 365 and extinguishes on day 366 regardless of any claimed suspension days, while the owner's Art. 235 vindication claim is unaffected ([`art462_exclusion_period_immune_to_suspension`](../../CnLaw/Semantics/UsufructHabitationPossession.lean), [`art462_vs_art235_one_year_cliff_concrete`](../../CnLaw/Semantics/UsufructHabitationPossession.lean)).
 
+
+---
+
+### Civil Code Succession Book Verification: Six Statutory Will Formalities & Witness Disqualification (Arts. 1134–1140)
+
+`CnLaw/Semantics/WillFormalityRequirements.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) covering all six statutory will forms (holographic, scribed, printed, audio-video, oral, notarized) together with Article 1140 witness disqualifications.
+
+- **Per-Page Printed Will Enforcement (Art. 1136)**: Universally proves that any single non-compliant page (missing testator signature, fewer than 2 qualified witness signatures, or incomplete `Option Nat` year/month/day) or an empty page list invalidates the entire printed will, anchored by a concrete 3-page test where page 2 lacks a testator or second witness signature ([`art1136_printed_missing_page2_signature_invalid_concrete`](../../CnLaw/Semantics/WillFormalityRequirements.lean), [`art1136_printed_any_invalid_page_invalidates_will`](../../CnLaw/Semantics/WillFormalityRequirements.lean)).
+- **Oral Will Dual-Condition Expiry & Witness Exclusions (Arts. 1138, 1140)**: Proves that an oral will becomes invalid whenever the emergency has ended and the testator is able to make a written or audio-video will (while surviving if the emergency continues or the testator remains unable), and proves that all three categories under Art. 1140 are excluded from the two-witness count across scribed, audio-video, and oral wills ([`art1138_oral_invalid_when_emergency_ended_and_capable`](../../CnLaw/Semantics/WillFormalityRequirements.lean), [`art1140_disqualified_witness_never_counts`](../../CnLaw/Semantics/WillFormalityRequirements.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.
@@ -646,6 +656,10 @@ For 9% and 13%, a verified single transaction with the 9% activity principal use
 ## Exact output-tax calculation at ordinary positive rates
 
 RMB 100 at 13% gives RMB 13 of mathematical output tax. A fractional-fen line is not rounded by this check. Actual 0B01 remains linked to the after-deduction rows of the schedule. [Lean](../../CnLaw/Semantics/VatDomesticOutput.lean) · [模型边界 / Scope](../vat-domestic-output.md)
+
+## How do verified domestic special VAT invoices feed 0B02?
+
+For two eligible special VAT invoices with RMB 13 and RMB 9 of VAT confirmed for deduction this period, general-item 0B02 is RMB 22 if there are no other input amounts or input tax for immediate refund items. Invoices with duplicate canonical IDs in the list, incomplete evidence, and mixed uses requiring allocation are rejected by this model. Missing information is not zero. The model does not verify invoices or determine legal eligibility. [Lean](../../CnLaw/Semantics/VatInputCredit.lean)
 
 ## How does a court determine interest on a private loan?
 
@@ -678,6 +692,10 @@ Suppose an agency refuses work-injury benefits because the worker has sued the t
 ### Annual leave after one employer change in a 365-day year
 
 A continuously employed worker in the five-day band spends 151 calendar days with one employer and 214 with another. Each period rounds down to two days. If the worker already took two days with the former employer, zero days are payable as untaken leave when leaving. If the new employer schedules its two days and the worker takes them, actual leave totals four days. A split of 146 and 219 days yields five days of actual leave if the worker takes the full allocations of two and three. Lean checks every split. Any claim for additional leave or payment in an individual case remains for legal review. [Provisions and assumptions](legal-mapping.md#annual-leave-proration-when-an-employee-changes-employers-within-a-year) · [Issue #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)
+
+### Pension benefit location after cross-province employment
+
+Rule check: once the person qualifies for benefits, with the current basic pension relationship in non-household province C and 180, 120 and 119 credited months in A, B and C respectively, B is selected. At 120 months in C, C is selected. This follows the statutory order and threshold and is not classified as a defect. [Lean theorems and example](../../CnLaw/Semantics/PensionBenefitLocation.lean)
 
 ## How successive receipts discharge both debts
 

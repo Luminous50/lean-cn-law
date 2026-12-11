@@ -113,6 +113,33 @@ import CnLaw
 #print axioms CnLaw.Generated.annual_leave_regulation_increasing_ok
 #print axioms CnLaw.Generated.annual_leave_measures_numbering_ok
 #print axioms CnLaw.Generated.annual_leave_measures_increasing_ok
+#print axioms CnLaw.Generated.pension_transfer_measures_numbering_ok
+#print axioms CnLaw.Generated.pension_transfer_measures_increasing_ok
+#print axioms CnLaw.Generated.pension_transfer_opinions_numbering_ok
+#print axioms CnLaw.Generated.pension_transfer_opinions_increasing_ok
+
+#print axioms CnLaw.Semantics.PensionBenefitLocation.placement_at_household
+#print axioms CnLaw.Semantics.PensionBenefitLocation.placement_for_approved_transfer
+#print axioms CnLaw.Semantics.PensionBenefitLocation.placement_retains_iff
+#print axioms CnLaw.Semantics.PensionBenefitLocation.placement_age_boundary
+#print axioms CnLaw.Semantics.PensionBenefitLocation.temporary_keeps_original
+#print axioms CnLaw.Semantics.PensionBenefitLocation.transfer_moves_relationship
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolve_none_iff
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolve_household
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolve_current
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolve_former_iff
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolve_fallback_iff
+#print axioms CnLaw.Semantics.PensionBenefitLocation.current_119_120
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolve_empty_history
+#print axioms CnLaw.Semantics.PensionBenefitLocation.abc_chooses_b_then_c
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolveBenefit_ordinary
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolveBenefit_temporaryOnly
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolveBenefit_unverified_relationship
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolveBenefit_missing_eligibility_household
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolveBenefit_unconfirmed_eligibility
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolveBenefit_ignores_filing_household
+#print axioms CnLaw.Semantics.PensionBenefitLocation.temporaryOnlyExample_chooses_h
+#print axioms CnLaw.Semantics.PensionBenefitLocation.movedHouseholdExample_chooses_b
 #print axioms CnLaw.Generated.income_tax_law_numbering_ok
 #print axioms CnLaw.Generated.income_tax_law_increasing_ok
 #print axioms CnLaw.Generated.income_tax_impl_numbering_ok
@@ -1679,6 +1706,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.VatGeneralMainline.convert_exact
 #print axioms CnLaw.Semantics.VatGeneralMainline.used_exact
 #print axioms CnLaw.Semantics.VatGeneralMainline.runWithAnnex_eq
+#print axioms CnLaw.Semantics.VatInputCredit.accepted_iff
+#print axioms CnLaw.Semantics.VatInputCredit.rejected_iff
+#print axioms CnLaw.Semantics.VatInputCredit.accepted_invoice_supported
+#print axioms CnLaw.Semantics.VatInputCredit.accepted_no_duplicate_ids
+#print axioms CnLaw.Semantics.VatInputCredit.accepted_matches_form
+#print axioms CnLaw.Semantics.VatInputCredit.runWithVerifiedInput_eq
+#print axioms CnLaw.Semantics.VatInputCredit.runWithVerifiedInput_rejects
 
 #print axioms CnLaw.Semantics.VatFilingBaseline.invalid_refused
 #print axioms CnLaw.Semantics.VatFilingBaseline.unknown_refused
@@ -1882,3 +1916,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_exclusion_period_immune_to_suspension
 #print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_none_claim_not_alive
 #print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_vs_art235_one_year_cliff_concrete
+
+-- 《民法典》第 1134–1140 条六类遗嘱形式要件、打印遗嘱逐页签名与见证人资格排除
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1140_disqualified_witness_never_counts
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1134_holographic_requires_all_three_and_ymd
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1135_scribed_requires_two_qualified_witnesses
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1136_printed_missing_page2_signature_invalid_concrete
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1136_printed_any_invalid_page_invalidates_will
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1136_printed_empty_pages_invalid
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1137_audiovideo_requires_identity_date_and_witnesses
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1138_oral_invalid_when_emergency_ended_and_capable
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1138_oral_survives_if_emergency_ongoing_or_incapable_concrete
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1139_1140_notarized_and_witness_exclusion_concrete
