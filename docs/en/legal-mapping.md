@@ -1645,3 +1645,17 @@ Corpus sources: `corpus/civil_code_contracts.md` (Arts. 641–643) and `corpus/s
 | Art. 643(1): cure within the redemption period (Art. 201 next-day counting; open window when no period is fixed); Art. 643(2): resale after expiry, successful redemption blocks resale, liquidation surplus/shortfall branches and monetary conservation | `RedemptionInput`, `redemptionPossible`, `mayResellToThirdParty`, `ResaleLiquidation`, `liquidateResale` | `art643_1_redemption_period_discipline`, `art643_2_redemption_blocks_resale`, `art643_2_liquidation_conserved` |
 
 **Scope boundaries:** Cure-notice validity and the reasonable-period determination, the concrete redemption-period agreement (carried as an `Option Nat` parameter), the reasonableness of the resale price, third-party good-faith acquisition barring retrieval under Interpretation Art. 26(2), and the procedural mechanics of referring to security-interest enforcement remain external determinations; amounts are non-negative integer yuan and the redemption period uses whole-day ordinal approximation.
+---
+
+## Personal Injury Compensation: Tiered Disability/Death Compensation, Funeral Expenses and Dependent Life Support (`CnLaw/Semantics/PersonalInjuryDamages.lean`)
+
+Corpus source: `corpus/personal_injury_interp.md` (Arts. 12, 14, 15, 16, 17). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 12(1): disability compensation 20-year tiering, one-year reduction per year above 60, 5 years at 75+, nothing due before determination | `compensationYears`, `disabilityCompensation` | `interp12_15_17_years_age_cliffs_concrete`, `interp12_15_17_years_bounded_5_to_20`, `interp12_disability_compensation_both_branches`, `interp12_15_tiered_amounts_concrete` |
+| Art. 14: funeral expenses = monthly average wage × six months in total | `funeralExpenses` | `interp14_funeral_expenses_six_months_concrete` |
+| Art. 15: death compensation 20-year tiering with the same age reduction and the 20-year cap | `deathCompensation` | `interp12_15_tiered_amounts_concrete`, `interp15_death_compensation_capped_at_20_year_income` |
+| Arts. 16 & 17(1)(2nd sent.): dependent life support counted into disability/death compensation, minors computed to age 18, adult tiered support and the dependent qualification test | `dependentSupportYears`, `dependentLifeSupportAmount` | `interp17_dependent_minor_years_to_eighteen`, `interp17_dependent_adult_qualified_years`, `interp17_dependent_adult_unqualified_none`, `interp17_dependent_amounts_concrete` |
+
+**Scope boundaries:** Income, consumption expenditure and monthly average wage standards are government statistics per Art. 22 and are supplied as explicit parameters; Art. 12(2) discretionary adjustments, Art. 17(2) support shares and annual caps, Art. 18 residence-based standard selection, the fact-finding point for age assessment, and Arts. 19-21 continued payment and periodic payment remain external determinations.

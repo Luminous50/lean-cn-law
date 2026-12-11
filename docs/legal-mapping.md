@@ -1645,3 +1645,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 643 条第 1 款：回赎期限内消除取回事由可请求回赎（第 201 条次日起算口径，期限未定回赎存续）；第 2 款：到期未回赎可再出卖、回赎成功阻断再出卖，清算返还剩余与不足清偿分支及金额守恒 | `RedemptionInput`, `redemptionPossible`, `mayResellToThirdParty`, `ResaleLiquidation`, `liquidateResale` | `art643_1_redemption_period_discipline`, `art643_2_redemption_blocks_resale`, `art643_2_liquidation_conserved` |
 
 **建模边界：**催告效力与“合理期限”长短、合理回赎期限的具体约定或指定（以 `Option Nat` 参数承载）、再出卖“合理价格”认定、买卖合同解释第 26 条第 2 款第三人善意取得阻断取回的个案认定以及“参照适用担保物权的实现程序”的具体程序规则均属外部范围；金额以非负整数元计量，回赎期限按自然日序数整日近似。
+---
+
+## 《人身损害赔偿解释》残疾赔偿金、死亡赔偿金、丧葬费与被扶养人生活费（`CnLaw/Semantics/PersonalInjuryDamages.lean`）
+
+语料依据：`corpus/personal_injury_interp.md`（第 12、14、15、16、17 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 12 条第 1 款：残疾赔偿金二十年分段、六十周岁以上每增一岁减一年、七十五周岁以上五年、未定残本项金额尚不发生 | `compensationYears`, `disabilityCompensation` | `interp12_15_17_years_age_cliffs_concrete`, `interp12_15_17_years_bounded_5_to_20`, `interp12_disability_compensation_both_branches`, `interp12_15_tiered_amounts_concrete` |
+| 第 14 条：丧葬费 = 上一年度职工月平均工资 × 六个月总额 | `funeralExpenses` | `interp14_funeral_expenses_six_months_concrete` |
+| 第 15 条：死亡赔偿金二十年分段与同构年龄递减、二十年上限 | `deathCompensation` | `interp12_15_tiered_amounts_concrete`, `interp15_death_compensation_capped_at_20_year_income` |
+| 第 16 条、第 17 条第 1 款、第 2 款前句：被扶养人生活费计入残疾/死亡赔偿金、未成年人计算至十八周岁、成年被扶养人二十年同构分段与被扶养人范围要件 | `dependentSupportYears`, `dependentLifeSupportAmount` | `interp17_dependent_minor_years_to_eighteen`, `interp17_dependent_adult_qualified_years`, `interp17_dependent_adult_unqualified_none`, `interp17_dependent_amounts_concrete` |
+
+**建模边界：**收入、消费支出与职工月平均工资依第 22 条属政府统计数据，作为显式参数输入；第 12 条第 2 款酌情调整、第 17 条第 2 款后两句扶养份额与年赔偿总额上限、第 18 条住所地或经常居住地标准选择、年龄评估时点事实认定及第 19-21 条继续给付与定期金由外部处理。

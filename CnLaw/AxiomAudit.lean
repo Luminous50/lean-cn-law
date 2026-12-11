@@ -2640,3 +2640,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.RetentionOfTitleSale.art643_1_redemption_period_discipline
 #print axioms CnLaw.Semantics.RetentionOfTitleSale.art643_2_redemption_blocks_resale
 #print axioms CnLaw.Semantics.RetentionOfTitleSale.art643_2_liquidation_conserved
+
+-- 《人身损害赔偿解释》残疾赔偿金、死亡赔偿金二十年分段、丧葬费六个月与被扶养人生活费计算（第 12、14、15、17 条）
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp12_15_17_years_age_cliffs_concrete
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp12_15_17_years_bounded_5_to_20
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp12_disability_compensation_both_branches
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp12_15_tiered_amounts_concrete
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp15_death_compensation_capped_at_20_year_income
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp14_funeral_expenses_six_months_concrete
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_minor_years_to_eighteen
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_adult_qualified_years
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_adult_unqualified_none
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_amounts_concrete
