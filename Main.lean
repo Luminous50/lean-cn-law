@@ -701,7 +701,6 @@ def main : IO Unit := do
     IO.println s!"    - 基准 4000000，目录内自付 {covered}、目录外 {outside}：{describeMedical (assessMedical (pensionCase covered outside))}"
   IO.println s!"    - 省级收入基准缺失：{describeMedical (assessMedical { pensionCase 4_000_001 0 with income := none })}"
   IO.println ""
-  showLaborOvertime
   showArbitrationFinality
   showConstructionWageAdvance
   let allowance := 500_000
@@ -712,6 +711,5 @@ def main : IO Unit := do
     IO.println s!"    - 工伤保险条例第35条第（三）项：原月伤残津贴 {formatFen allowance}，月基本养老金 {formatFen payment.basicPensionFen}。原津贴停发后支付 {formatFen payment.continuingAllowanceFen}，基金补差 {formatFen payment.fundSupplementFen}，合计 {formatFen payment.totalFen}。"
   showMedicalLeave
   showShanghaiTransitionalPension
-  showEmployeePensionPaymentMonths
   showBreastfeedingProtection
   IO.println "======================================================================"

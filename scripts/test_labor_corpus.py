@@ -7,14 +7,15 @@ import unittest
 from dataclasses import asdict
 
 from build_skeleton import historical_ref_details
-from court_sources import OfficialSource, _OfficialRedirectHandler, _validate_url, extract_official_text
 from court_sources import (
     OfficialSource, _OfficialRedirectHandler, _validate_url, extract_official_pdf_text, extract_official_text,
 )
 from fetch_corpus import SPECS
-from parsers import Article, Paragraph, child_paths, extract_refs_for_corpus, parse_single_markdown, parse_unnumbered_reply
 from norm_sources import CorpusIndex
-from parsers import UNNUMBERED_PARSERS, child_paths, extract_refs_for_corpus, parse_single_markdown
+from parsers import (
+    Article, Paragraph, UNNUMBERED_PARSERS, child_paths,
+    extract_refs_for_corpus, parse_single_markdown, parse_unnumbered_reply,
+)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
