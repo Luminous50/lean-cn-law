@@ -74,6 +74,11 @@ def main : IO Unit := do
   IO.println s!"      已核实解释（二）适用且生效。劳动者请求续订、单位不同意、无法定排除情形，应订立无固定期限合同：{repr (mustSignOpenEndedAt 20250901 (some ⟨renewal, true⟩))}"
   IO.println s!"      仅作历史对照，双方同意口径在同一事实上的结果：{mustSignOpenEndedWithArt10 .mutualConsentOnly renewal}"
 
+  let wages := CnLaw.Semantics.LaborArbitrationLimitation.wageExample
+  let adjustments := CnLaw.Semantics.LaborArbitrationLimitation.adjustmentExample
+  IO.println s!"    - 调解仲裁法第27条欠薪算例（在职、终止满一年截止前、次日）：{repr wages}"
+  IO.println s!"    - 同条普通争议算例（期内中断、中止92天、届满后才主张）：{repr adjustments}"
+
   for months in [60, 120, 240] do
     let some x := CnLaw.Semantics.AnnualLeaveTransfer.compareForService ⟨12, months, some false⟩ (months + 11) 151 2
       | throw (IO.userError "已核实年休假工龄和151/214日切分应得到结果")
