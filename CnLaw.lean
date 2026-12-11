@@ -147,3 +147,4 @@ import CnLaw.Semantics.VatGeneralMainline
 import CnLaw.Semantics.PensionSystemTransition
 
 import CnLaw.Semantics.OrganizationAuthority
+import CnLaw.Semantics.VatInputTransfer

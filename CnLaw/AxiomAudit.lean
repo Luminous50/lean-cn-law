@@ -1790,3 +1790,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.OrganizationAuthority.ftz_2021_empirical_accounting_two_editions_and_isolation
 #print axioms CnLaw.Semantics.OrganizationAuthority.hypothetical_code_and_post_expiry_branches_regression
 #print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_org_bridge_regression
+#print axioms CnLaw.Semantics.VatInputTransfer.rows_iff
+#print axioms CnLaw.Semantics.VatInputTransfer.rejected_iff
+#print axioms CnLaw.Semantics.VatInputTransfer.accepted_lot
+#print axioms CnLaw.Semantics.VatInputTransfer.accepted_no_duplicates
+#print axioms CnLaw.Semantics.VatInputTransfer.accepted_matches_form
+#print axioms CnLaw.Semantics.VatInputTransfer.run_eq
+#print axioms CnLaw.Semantics.VatInputTransfer.mismatch_rejected
