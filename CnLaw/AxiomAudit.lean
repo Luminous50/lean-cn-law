@@ -266,6 +266,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.two_employer_examples
 
 -- Individual Income Tax Law semantics & patch theorems
+#print axioms CnLaw.Semantics.VatDomesticOutput.sameRate_add
+#print axioms CnLaw.Semantics.VatDomesticOutput.amount_mono
+#print axioms CnLaw.Semantics.VatDomesticOutput.exactFen_iff
+#print axioms CnLaw.Semantics.VatDomesticOutput.rejects_iff
+#print axioms CnLaw.Semantics.VatDomesticOutput.zero
+#print axioms CnLaw.Semantics.VatDomesticOutput.checkedTotal_append
+
 #print axioms CnLaw.Semantics.IncomeTax.child_deduction_exact
 #print axioms CnLaw.Semantics.IncomeTax.child_deduction_annual_bound
 #print axioms CnLaw.Semantics.IncomeTax.shared_elderly_valid_cap

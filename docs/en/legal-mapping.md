@@ -528,6 +528,10 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+### Exact output-tax calculation at ordinary positive rates
+
+Independently recomputes tax-exclusive RMB sales times a verified 6%, 9% or 13% ordinary rate in the positive general-method slice without schedule deductions. Does not classify activity, prescribe rounding or populate 0B01. [Lean](../../CnLaw/Semantics/VatDomesticOutput.lean) · [模型边界 / Scope](../vat-domestic-output.md)
+
 ## Private lending: interest during the term and after default (Articles 24 and 28)
 
 | Provision | Rule | Lean model | Theorems |
