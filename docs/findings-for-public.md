@@ -691,3 +691,7 @@
 ## 增值税正式新表的跨期留抵
 
 假定销项 100 元，0B05 为 −15 元，则 0B06 为 −15 元，0B07 为 115 元，0B08 为零。下一期从零开始结转。普通正余额和这个负数例共用同一套公式；不表示个案最终应缴 115 元。 [Lean](../CnLaw/Semantics/VatCreditCarryforward.lean) · [模型边界 / Model scope](vat-credit-carryforward.md)
+
+## 非居民企业股权转让分期收款的成本回收
+
+同一笔转让成本为 100，先收 40：尚余成本 60，应税所得为零。下一笔收 60 仍为零；若改为收 61，则只有超出的 1 计入。选择成本先回收且同一笔交易总实收不变时，Lean 证明累计基数不随拆期改变；外部核验交易身份后，入口拒绝编号不一致的回款。 [Lean](../CnLaw/Semantics/NonresidentEquityInstallments.lean) · [模型边界 / Model scope](nonresident-equity-installments.md)
