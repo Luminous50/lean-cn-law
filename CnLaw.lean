@@ -117,3 +117,5 @@ import CnLaw.Semantics.VatCreditCarryforward
 import CnLaw.Semantics.NonresidentEquityInstallments
 
 import CnLaw.Semantics.CollectiveDistributionRemedies
+
+import CnLaw.Semantics.WheelchairRegistration
