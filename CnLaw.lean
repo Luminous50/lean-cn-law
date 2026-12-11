@@ -111,3 +111,7 @@ import CnLaw.Semantics.ConsumerFraud
 
 import CnLaw.Semantics.ShanghaiMaternityBenefit
 import CnLaw.Semantics.LandAppreciationTail
+
+import CnLaw.Semantics.VatCreditCarryforward
+
+import CnLaw.Semantics.NonresidentEquityInstallments
