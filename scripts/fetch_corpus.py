@@ -1283,6 +1283,27 @@ SPECS.extend([
             expected_text_sha256="9e17647cbba97e3dee9c94b70fbb833009f29193a73a525dee7343b2c57b5989",
         ),
     ),
+    CorpusSpec(
+        id="women_workers_protection",
+        local_file="women_workers_protection.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="女职工劳动保护特别规定",
+        title_en="Special Provisions on Labor Protection of Female Employees",
+        norm_level="adminRegulation",
+        enacted_date="2012-04-18",
+        amended_date="2012-04-28",
+        effective_date="2012-04-28",
+        expected_start_article=1,
+        official_source=OfficialSource(
+            url="https://xzfg.moj.gov.cn/front/law/detail?LawID=343",
+            body_selector="class:law-chapter",
+            start_marker="(2012年4月18日",
+            end_marker="(二)作业场所空气中锰",
+            expected_text_sha256="680a584b401d9c70f9dcb529636d85eadc16ca1f787a7699538f332e02e05518",
+        ),
+        document_number="中华人民共和国国务院令第619号",
+    ),
 ])
 
 
