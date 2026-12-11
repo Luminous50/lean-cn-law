@@ -661,6 +661,16 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 - **Art. 564 One-Year & Demand-Grace Cutoffs**: Anchors knowledge on day 100 to verify day-465 exercise is `.alive` vs. day-466 `.extinguished`, and a day-200 demand with 30-day grace cuts off at day 230 (`.alive`) vs. day 231 (`.extinguished`), universally proving shorter demand grace extinguishes the right earlier and `exerciseDay = none` returns `.unexercised` ([`art564_one_year_and_demand_cliff_concrete`](../../CnLaw/Semantics/ContractTermination.lean), [`art564_demand_grace_shortens_one_year`](../../CnLaw/Semantics/ContractTermination.lean)).
 - **Arts. 563, 565 & 566 Notice/Litigation Effective Dates & Consequences**: Verifies advance-notice requirement for indefinite continuing contracts, plain notice arrival vs. cure-deadline auto-termination (blocked if performed within cure) vs. confirmed lawsuit/arbitration copy service date, and default breach-liability and guarantor-liability survival rules ([`art565_notice_cure_and_litigation_concrete`](../../CnLaw/Semantics/ContractTermination.lean), [`art566_breach_and_guarantor_default_rules`](../../CnLaw/Semantics/ContractTermination.lean)).
 
+
+---
+
+### Civil Code Marriage & Family Book Verification: Litigation Divorce Separation Periods, Refiling & Filing Bars (Arts. 1079–1082)
+
+`CnLaw/Semantics/DivorceLitigation.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries; complementary to `DivorceRegistration.lean` and `DivorceCoolingOff.lean`, covering litigation divorce only).
+
+- **Art. 1079 Two-Year Separation & One-Year Post-Denial Refiling Cliffs**: Uses common-year arithmetic approximations (730 / 365 days) to verify day 729 (`false`) vs. day 730 (`true`) for separation due to discord, and day 364 (`false`) vs. day 365 (`true`) for post-denial separation, while universally proving missing-spouse and post-denial refiling grants as well as the mediation-failure gate ([`art1079_separation_2yr_and_refiling_1yr_concrete`](../../CnLaw/Semantics/DivorceLitigation.lean), [`art1079_post_denial_one_year_grants_divorce`](../../CnLaw/Semantics/DivorceLitigation.lean)).
+- **Arts. 1080–1082 Dissolution Triggers, Military Spouse Consent & Husband Filing Bar**: Verifies marriage dissolution events, active-military consent / major-fault exception, and the husband's filing bar during pregnancy, 365 days post-childbirth (day 365 vs. 366), and 180 days post-termination (day 180 vs. 181), plus both statutory exceptions ([`art1082_bar_and_exceptions_concrete`](../../CnLaw/Semantics/DivorceLitigation.lean), [`art1081_military_consent_or_major_fault`](../../CnLaw/Semantics/DivorceLitigation.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.
