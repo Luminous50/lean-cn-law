@@ -290,6 +290,33 @@ import CnLaw
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.no_clawback
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.two_employer_examples
 
+-- Gradual statutory retirement schedules and flexible pension thresholds.
+#print axioms CnLaw.Generated.gradual_retirement_decision_numbering_ok
+#print axioms CnLaw.Generated.gradual_retirement_decision_increasing_ok
+#print axioms CnLaw.Generated.flexible_retirement_interim_measures_numbering_ok
+#print axioms CnLaw.Generated.flexible_retirement_interim_measures_increasing_ok
+#print axioms CnLaw.Semantics.FlexibleRetirement.calendarMonth_none_iff
+#print axioms CnLaw.Semantics.FlexibleRetirement.calendarMonth_round_trip
+#print axioms CnLaw.Semantics.FlexibleRetirement.statutory_before_reform
+#print axioms CnLaw.Semantics.FlexibleRetirement.statutory_first_step
+#print axioms CnLaw.Semantics.FlexibleRetirement.statutory_capped
+#print axioms CnLaw.Semantics.FlexibleRetirement.minimum_baseline
+#print axioms CnLaw.Semantics.FlexibleRetirement.minimum_ramp
+#print axioms CnLaw.Semantics.FlexibleRetirement.minimum_cap
+#print axioms CnLaw.Semantics.FlexibleRetirement.minimum_strict_from_2029
+#print axioms CnLaw.Semantics.FlexibleRetirement.assess_none_iff
+#print axioms CnLaw.Semantics.FlexibleRetirement.date_allowed_early_iff
+#print axioms CnLaw.Semantics.FlexibleRetirement.date_allowed_at_or_after_iff
+#print axioms CnLaw.Semantics.FlexibleRetirement.early_limit_iff
+#print axioms CnLaw.Semantics.FlexibleRetirement.delayed_limit_iff
+#print axioms CnLaw.Semantics.FlexibleRetirement.assess_early
+#print axioms CnLaw.Semantics.FlexibleRetirement.assess_at_or_after
+#print axioms CnLaw.Semantics.FlexibleRetirement.assess_credited_boundary
+#print axioms CnLaw.Semantics.FlexibleRetirement.delayed_across_rising_year
+#print axioms CnLaw.Semantics.FlexibleRetirement.december_payment_rollover
+#print axioms CnLaw.Semantics.FlexibleRetirement.early_december_threshold
+#print axioms CnLaw.Semantics.FlexibleRetirement.acceptance
+
 -- Individual Income Tax Law semantics & patch theorems
 #print axioms CnLaw.Semantics.VatRateEdges.split_exact
 #print axioms CnLaw.Semantics.VatRateEdges.nonseparate_max

@@ -9,6 +9,8 @@ import CnLaw.Generated.LaborContractLawImpl
 import CnLaw.Generated.LaborArbitrationLaw
 import CnLaw.Generated.AnnualLeaveRegulation
 import CnLaw.Generated.AnnualLeaveMeasures
+import CnLaw.Generated.GradualRetirementDecision
+import CnLaw.Generated.FlexibleRetirementInterimMeasures
 import CnLaw.Generated.IncomeTaxLaw
 import CnLaw.Generated.IncomeTaxImpl
 import CnLaw.Generated.CivilCodeContracts
@@ -30,6 +32,7 @@ import CnLaw.Semantics.LaborContract
 import CnLaw.Semantics.FirstHireDoubleWage
 import CnLaw.Semantics.AnnualLeave
 import CnLaw.Semantics.AnnualLeaveTransfer
+import CnLaw.Semantics.FlexibleRetirement
 import CnLaw.Semantics.VatRateEdges
 
 import CnLaw.Semantics.VatDomesticOutput
