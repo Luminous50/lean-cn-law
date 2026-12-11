@@ -101,8 +101,10 @@ class CorpusIndex:
                 articles = parse_china_law_dir(law, path, rel_root=root)
             elif kind == "single_md":
                 articles = parse_single_markdown(law, path, entry["local_file"])
-            elif kind == "unnumbered_reply":
-                articles = parse_unnumbered_reply(law, path, entry["local_file"])
+            elif kind in {"unnumbered_reply", "unnumbered_sections"}:
+                articles = parse_unnumbered_reply(
+                    law, path, entry["local_file"], multiline=kind == "unnumbered_sections",
+                )
             else:
                 raise ValueError(f"Unsupported pinned corpus format: {kind}")
             self.parsed[law] = {a.article_no: a for a in articles}
@@ -113,9 +115,10 @@ class CorpusIndex:
                 self.articles[key] = art
 
         archived = manifest.get("historical_editions", [])
-        repeal_rows, _ = collect_repeal_rows(entries, self.parsed, {row["id"] for row in current})
+        self.current_statutes = {entry["id"]: self.parsed[entry["id"]] for entry in current}
+        self.repeal_rows, _ = collect_repeal_rows(entries, self.parsed, set(self.current_statutes))
         _, _, self.windows = collect_dated_reference_data(
-            current, self.parsed, repeal_rows, [], historical_editions=archived, edition_events=events,
+            current, self.parsed, self.repeal_rows, [], historical_editions=archived, edition_events=events,
         )
 
     @lru_cache(maxsize=256)

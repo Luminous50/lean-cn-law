@@ -14,6 +14,8 @@ open CnLaw.Semantics.LaborDispute
 open CnLaw.Semantics.CivilProcedureAndCompensation
 open CnLaw.Semantics.CompanyLaw
 open CnLaw.Semantics.PrivateLending
+open CnLaw.Semantics.PensionBenefitLocation
+  (abcClaim resolveBenefit temporaryOnlyExample movedHouseholdExample)
 
 private def formatFen (fen : Nat) : String :=
   let yuan := fen / 100
@@ -37,6 +39,22 @@ private def formatExactFen (num den : Nat) : String :=
   else
     let g := Nat.gcd num den
     s!"{num / g}/{den / g} 分"
+
+open CnLaw.Semantics.LaborDispatchRatio in
+private def showDispatchRatio : IO Unit := do
+  let atCap : Counts := ⟨90, 10, 0, 0⟩
+  let describe := fun (result : CnLaw.Semantics.LaborDispatchRatio.Result) => match result with
+    | .withinCap r => s!"{r.numerator}/{r.denominator} 未超限"
+    | .aboveCap r => s!"{r.numerator}/{r.denominator} 超限"
+    | .exempt _ => "比例限制不适用"
+    | .noWorkforce => "用工总量为零，不计算比例"
+    | .requiresReview => "待核定"
+    | .outsideModel => "不在模型范围内"
+  let ordinary := fun c => describe (assess .ordinary (some c))
+  IO.println "《劳务派遣暂行规定》第4、25、27条：同一已核定用工单位的比例"
+  IO.println s!"    - 90名直签加10名派遣：{ordinary atCap}；另增1名派遣：{ordinary { atCap with declaredDispatch := 11 }}"
+  IO.println s!"    - 另有1名真正外包人员：{ordinary { atCap with genuineOutsourcing := 1 }}；如果查明实为派遣：{ordinary { atCap with confirmedAsDispatch := 1 }}"
+  IO.println s!"    - 已核定为外国企业常驻代表机构的派遣使用：{describe (assess (.exempt .foreignEnterpriseResidentRepresentativeOffice) none)}"
 
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
@@ -78,6 +96,14 @@ def main : IO Unit := do
   let adjustments := CnLaw.Semantics.LaborArbitrationLimitation.adjustmentExample
   IO.println s!"    - 调解仲裁法第27条欠薪算例（在职、终止满一年截止前、次日）：{repr wages}"
   IO.println s!"    - 同条普通争议算例（期内中断、中止92天、届满后才主张）：{repr adjustments}"
+
+  let plan := CnLaw.Semantics.EnterpriseAnnuity.VestingPlan.exampleEightYears
+  let annuity := CnLaw.Semantics.EnterpriseAnnuity.exampleBalances
+  let resigned := CnLaw.Semantics.EnterpriseAnnuity.settle plan 72 [] annuity
+  let dismissed := CnLaw.Semantics.EnterpriseAnnuity.settle plan 72 [.employerTerminationWithoutWorkerFault] annuity
+  let employerShare := fun w : CnLaw.Semantics.EnterpriseAnnuity.WorkerEquity =>
+    formatExactFen w.employerNum w.den
+  IO.println s!"    - 企业年金第19–22条：示例方案每满一年归属八分之一。满6年普通主动离职，企业缴费及收益归属 {employerShare resigned.worker}；非因职工过错由企业解除，归属 {employerShare dismissed.worker}。"
 
   for months in [60, 120, 240] do
     let some x := CnLaw.Semantics.AnnualLeaveTransfer.compareForService ⟨12, months, some false⟩ (months + 11) 151 2
@@ -418,6 +444,20 @@ def main : IO Unit := do
   IO.println s!"    - 1分钱交易：{repr (consumerResult (some 1))}；零基数：{repr (consumerResult (some 0))}；基数待核：{repr (consumerResult none)}"
   IO.println s!"    - 仅以无误导且不影响质量的材料瑕疵为据：{repr (CnLaw.Semantics.ConsumerFraud.evaluate (some { consumerFacts with soleMaterialDefectBasis := true }) (some 16667))}；退款与其他法律救济另核。"
 
+  IO.println "国办发〔2009〕66号第6条：跨省就业后的基本养老金领取地"
+  let pensionLocation := CnLaw.Semantics.PensionBenefitLocation.resolve
+  let some (.formerTenYears ⟨2, 120⟩) := pensionLocation (abcClaim 119)
+    | throw (IO.userError "C累计119个月时应选B")
+  let some (.currentTenYears 3) := pensionLocation (abcClaim 120)
+    | throw (IO.userError "C累计120个月时应选C")
+  IO.println "    - 已满足领取条件，A累计180个月、B累计120个月，当前关系在C。C累计119个月选B，满120个月选C。"
+  let some (.temporaryOnlyConsolidation 0) := resolveBenefit temporaryOnlyExample
+    | throw (IO.userError "经核实只有临时账户时应归集到户籍地H")
+  let some (.formerTenYears ⟨2, 120⟩) := resolveBenefit movedHouseholdExample
+    | throw (IO.userError "资格时户籍在H, 办理前迁到C时仍应选B")
+  IO.println "    - 只有B、C两地临时账户：归集到户籍地H。"
+  IO.println "    - 资格时户籍在H，办理前迁到C；当前一般关系在C且119个月，原B满120个月，仍选B。"
+
   IO.println "重新就业后再次失业的失业保险金期限（单位：月）"
   let assessDuration := CnLaw.Semantics.UnemploymentBenefitDuration.assess
   let describeDuration : CnLaw.Semantics.UnemploymentBenefitDuration.Outcome → String
@@ -441,4 +481,40 @@ def main : IO Unit := do
   IO.println s!"    - 职保转居保：职保账户全额划转{formatFen toResident.transferredFen}；合计{toResident.credited.length}个月，其中居保来源{l.residentOnly.length}个月。"
   IO.println s!"    - 居保转职保：居保账户全额划转{formatFen toEmployee.transferredFen}；仅计职保{toEmployee.credited.length}个月。"
   IO.println s!"    - 两向均退还居民个人缴费{formatExactFen toResident.personalRefundTwelfths 12}、集体补助{formatExactFen toResident.collectiveRefundTwelfths 12}；清退后转入方账户为{formatExactFen toResident.destinationAfterTwelfths 12}。"
+
+  showDispatchRatio
+  IO.println "《民法典》第301/305-306条按份共有处分门槛与优先购买权分层期限"
+  IO.println s!"    - 100份中66份 vs 67份处分: {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 66, 100, 0, 0⟩} vs {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 67, 100, 0, 0⟩}"
+  IO.println s!"    - 第306条二人竞合按40:20比例分30份: {repr (CnLaw.Semantics.CoOwnershipPreemption.allocateCompetingPreemption 30 40 20)}"
+  IO.println "《民法典》第220-221/311条异议登记15日与预告登记90日失效及善意取得阻断"
+  let obj100 : CnLaw.Semantics.RegistryProtectionBonaFide.ObjectionReg := ⟨some 100, none⟩
+  let pn100 : CnLaw.Semantics.RegistryProtectionBonaFide.PreNoticeReg := ⟨some 50, false, some 100, none⟩
+  IO.println s!"    - 异议登记(第100日未起诉) 第115日 vs 第116日有效: {CnLaw.Semantics.RegistryProtectionBonaFide.isObjectionValid obj100 115} vs {CnLaw.Semantics.RegistryProtectionBonaFide.isObjectionValid obj100 116}"
+  IO.println s!"    - 预告登记(第100日可本登) 第190日 vs 第191日有效: {CnLaw.Semantics.RegistryProtectionBonaFide.isPreNoticeValid pn100 190} vs {CnLaw.Semantics.RegistryProtectionBonaFide.isPreNoticeValid pn100 191}"
+  IO.println "《民法典》第311-312/317-318条动产善意取得、遗失物2年回复与1年归国家"
+  let lpBase : CnLaw.Semantics.LostPropertyAcquisition.MovableTransferCase :=
+    { origin := .lost, contractValid := true, goodFaith := true, reasonablePrice := true, delivered := true,
+      viaAuctionOrLicensedDealer := true, pricePaidFen := 5_000_000,
+      knownTransfereeDay := some 100, recoveryClaimDay := some 830 }
+  IO.println s!"    - 拍卖行购得遗失物第830日 vs 第831日追回: {repr (CnLaw.Semantics.LostPropertyAcquisition.evaluateMovableTransfer lpBase)} vs {repr (CnLaw.Semantics.LostPropertyAcquisition.evaluateMovableTransfer { lpBase with recoveryClaimDay := some 831 })}"
+  IO.println s!"    - 招领公告第100日发布，第465日 vs 第466日归属: {repr (CnLaw.Semantics.LostPropertyAcquisition.evaluatePublicNoticeEscheat (some 100) 465 false)} vs {repr (CnLaw.Semantics.LostPropertyAcquisition.evaluatePublicNoticeEscheat (some 100) 466 false)}"
+  IO.println "《民法典》第401/413/419/423/428/453条流押流质清算、留置60日与最高额确定"
+  IO.println s!"    - 60万债权/100万担保物含流押条款清算: {repr (CnLaw.Semantics.SecurityLiquidationAndLimits.settleWithForfeitureRule .mortgage true 60_000_000 100_000_000)}"
+  IO.println s!"    - 留置权无约定非易腐第59日 vs 第60日变现: {CnLaw.Semantics.SecurityLiquidationAndLimits.canRealizeLien ⟨false, none, 59, true⟩} vs {CnLaw.Semantics.SecurityLiquidationAndLimits.canRealizeLien ⟨false, none, 60, true⟩}"
+  IO.println "《民法典》第332/359/368-370/462条用益物权期限、居住权及占有1年除斥期间"
+  IO.println s!"    - 居住权(第100日) vs 抵押权(第200日/第50日): {repr (CnLaw.Semantics.UsufructHabitationPossession.compareHabitationAndMortgage (some 100) (some 200))} / {repr (CnLaw.Semantics.UsufructHabitationPossession.compareHabitationAndMortgage (some 100) (some 50))}"
+  IO.println s!"    - 第462条占有返还第365日 vs 第366日(含100日中止主张): {CnLaw.Semantics.UsufructHabitationPossession.isPossessionRecoveryAlive 100 (some 465) 0} vs {CnLaw.Semantics.UsufructHabitationPossession.isPossessionRecoveryAlive 100 (some 466) 100}"
+  IO.println "《民法典》第1134-1140条六类遗嘱形式要件、打印遗嘱逐页签名与口头遗嘱失效"
+  let wOk : CnLaw.Semantics.WillFormalityRequirements.WitnessCandidate := ⟨false, false, false⟩
+  let dtOk : CnLaw.Semantics.WillFormalityRequirements.WillDate := ⟨some 2026, some 12, some 11⟩
+  let pOk : CnLaw.Semantics.WillFormalityRequirements.PrintedPageRecord := ⟨true, 2, dtOk⟩
+  let pBad : CnLaw.Semantics.WillFormalityRequirements.PrintedPageRecord := ⟨false, 2, dtOk⟩
+  IO.println s!"    - 第1136条打印遗嘱第2页缺签名 vs 全3页齐全: {CnLaw.Semantics.WillFormalityRequirements.isFormallyValidWill (.printed [wOk, wOk] [pOk, pBad, pOk])} vs {CnLaw.Semantics.WillFormalityRequirements.isFormallyValidWill (.printed [wOk, wOk] [pOk, pOk, pOk])}"
+  IO.println s!"    - 第1138条口头遗嘱危急消除且能改立 vs 危急消除仍无能力改立: {CnLaw.Semantics.WillFormalityRequirements.isFormallyValidWill (.oral true [wOk, wOk] true true)} vs {CnLaw.Semantics.WillFormalityRequirements.isFormallyValidWill (.oral true [wOk, wOk] true false)}"
+  IO.println "《民法典》第686-702条保证方式推定、保证期间180日断崖与主合同变动"
+  IO.println s!"    - 第686条无约定/约定不明默认方式: {repr (CnLaw.Semantics.SuretyshipContract.resolveGuaranteeMode .noneOrUnclear)}"
+  IO.println s!"    - 解释第32条「直至本息还清为止」第280日 vs 第281日: {repr (CnLaw.Semantics.SuretyshipContract.evaluateGuaranteePeriod .general (some 100) .untilPaidOff (some 280) none (some 350))} vs {repr (CnLaw.Semantics.SuretyshipContract.evaluateGuaranteePeriod .general (some 100) .untilPaidOff (some 281) none (some 350))}"
+  IO.println "《民法典》第1077条离婚冷静期全Option日期模型与双30日双向边界（依第201条第1款次日起算）"
+  IO.println s!"    - 第100日受理、第100日 vs 第101日 vs 第130日 vs 第131日单方撤回有效: {CnLaw.Semantics.DivorceCoolingOff.isValidUnilateralWithdrawal 100 (some 100)} / {CnLaw.Semantics.DivorceCoolingOff.isValidUnilateralWithdrawal 100 (some 101)} / {CnLaw.Semantics.DivorceCoolingOff.isValidUnilateralWithdrawal 100 (some 130)} / {CnLaw.Semantics.DivorceCoolingOff.isValidUnilateralWithdrawal 100 (some 131)}"
+  IO.println s!"    - 第二段第160日 vs 第161日领证申请状态: {repr (CnLaw.Semantics.DivorceCoolingOff.evaluateDivorceCoolingOff ⟨some 100, none, some 160, true, 160⟩)} vs {repr (CnLaw.Semantics.DivorceCoolingOff.evaluateDivorceCoolingOff ⟨some 100, none, none, true, 161⟩)}"
   IO.println "======================================================================"

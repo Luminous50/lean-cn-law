@@ -195,6 +195,7 @@ class ExtractedRef:
     is_external: bool = False
     resolved: bool = True
     resolution_note: str = ""
+    occurrence_count: int = 1
 
 
 def child_paths(article: Article) -> list[list[int]]:
@@ -278,9 +279,11 @@ def parse_single_markdown(
     law_id: str,
     path: pathlib.Path,
     rel_source: str,
+    *,
+    source_bytes: bytes | None = None,
 ) -> List[Article]:
     """Parse a LawRefBook/Laws single markdown file into structured Articles."""
-    raw = path.read_text(encoding="utf-8")
+    raw = path.read_text(encoding="utf-8") if source_bytes is None else source_bytes.decode("utf-8")
     lines = raw.splitlines()
     section_headings = _section_heading_lines(law_id, [(path, lines)], require_all=True)
     start_idx = 0
@@ -359,7 +362,9 @@ def parse_single_markdown(
     return articles
 
 
-def parse_unnumbered_reply(law_id: str, path: pathlib.Path, rel_source: str) -> List[Article]:
+def parse_unnumbered_reply(
+    law_id: str, path: pathlib.Path, rel_source: str, *, multiline: bool = False,
+) -> List[Article]:
     """Keep explicit 一、二、 blocks without fabricating an official article number."""
     lines = path.read_text(encoding="utf-8").splitlines()
     markers = [i for i, line in enumerate(lines) if line.strip() == "<!-- INFO END -->"]
@@ -372,6 +377,9 @@ def parse_unnumbered_reply(law_id: str, path: pathlib.Path, rel_source: str) -> 
         m = re.match(r"^([一二三四五六七八九十]+)、", line.strip())
         if not m:
             if paras:
+                if multiline:
+                    paras[-1].text += "\n" + line.strip()
+                    continue
                 raise ValueError(f"Unscoped text after reply sections in {path}:{i}")
             continue  # The named addressee and preamble remain in the corpus.
         number = parse_cn_numeral(m.group(1))
@@ -380,7 +388,8 @@ def parse_unnumbered_reply(law_id: str, path: pathlib.Path, rel_source: str) -> 
         paras.append(Paragraph(len(paras) + 1, line.strip(), line_no=i))
     if not paras:
         raise ValueError(f"No reply sections in {path}")
-    article = Article(law_id, 0, "批复正文（无条号）", paras, [], rel_source, paras[0].line_no)
+    title = "规范正文（无条号）" if multiline else "批复正文（无条号）"
+    article = Article(law_id, 0, title, paras, [], rel_source, paras[0].line_no)
     article.open_texture = detect_open_texture(article.full_text)
     return [article]
 
@@ -489,11 +498,14 @@ def parse_china_law_dir(
 
 # Regexes for Chinese statutory cross-references
 SELF_SCOPE_MAP = {
+    "administrative_penalty_law": "本法",
+    "legal_aid_law": "本法",
     "consumer_protection_law": "本法",
     "consumer_protection_impl": "本条例",
     "legislation_law": "本法",
     "labor_contract_law": "本法",
     "labor_contract_law_impl": "本条例",
+    "labor_dispatch_interim_rules": "本规定",
     "labor_arbitration_law": "本法",
     "income_tax_law": "本法",
     "income_tax_impl": "本条例",
@@ -511,16 +523,20 @@ SELF_SCOPE_MAP = {
     "work_injury_admin_interp": "本规定",
     "public_institution_personnel_interp": "本规定",
     "beneficial_ownership_measures": "本办法",
+    "enterprise_annuity_measures": "本办法",
 }
 
 SELF_SCOPE_MAP.update(civil_self_scopes())
 SELF_SCOPE_WORDS = {"本法", "本条例", "本编", "本解释", "本规定", "本办法"}
 
 CROSS_STATUTE_PREFIXES = {
+    "行政处罚法": "administrative_penalty_law",
+    "法律援助法": "legal_aid_law",
     "消费者权益保护法": "consumer_protection_law",
     "企业破产法": "enterprise_bankruptcy_law",
     "劳动合同法实施条例": "labor_contract_law_impl",
     "劳动合同法": "labor_contract_law",
+    "劳务派遣暂行规定": "labor_dispatch_interim_rules",
     "劳动争议调解仲裁法": "labor_arbitration_law",
     "调解仲裁法": "labor_arbitration_law",
     "个人所得税法": "income_tax_law",
@@ -574,7 +590,7 @@ ITEM_LABEL = rf"第(?:{NUMERAL}|（{NUMERAL}）|\({NUMERAL}\))项"
 ITEM_CHAIN = rf"(?:{ITEM_LABEL}(?:{CITATION_JOINER}{ITEM_LABEL})*)?"
 ARTICLE_CLAUSE = rf"{ARTICLE_LABEL}(?:至{ARTICLE_LABEL})?(?:{PARAGRAPH_LABEL})?{ITEM_CHAIN}"
 CLAUSE_GROUP_RE = re.compile(
-    rf"《?(?:中华人民共和国)?(?P<statute>{STATUTE_NAMES})》?(?:（法释〔[0-9]{{4}}〕[0-9]+号）)?"
+    rf"《?(?:中华人民共和国)?(?P<statute>{STATUTE_NAMES})》?(?:（(?P<document_number>法释〔[0-9]{{4}}〕[0-9]+号)）)?"
     rf"(?P<chain>{ARTICLE_CLAUSE}(?:{CITATION_JOINER}(?:{ARTICLE_CLAUSE}|{PARAGRAPH_LABEL}{ITEM_CHAIN}))*)"
 )
 # The traffic regulation uses unqualified article numbers after these verbs
@@ -610,12 +626,15 @@ def article_range(
 
 def extract_refs_for_corpus(
     statute_articles: Dict[str, Dict[ArticleNumber, Article]],
+    *,
+    preserve_mentions: bool = False,
 ) -> List[ExtractedRef]:
-    """Extract and resolve internal and cross-statute citations across all loaded corpora."""
+    """Extract citations, coalescing matching edges unless source wording matters."""
     refs: List[ExtractedRef] = []
-    seen_edges: set[
-        tuple[str, ArticleNumber, int, str, ArticleNumber, Optional[int], bool, bool, str]
-    ] = set()
+    seen_edges: dict[
+        tuple[str, ArticleNumber, int, str, ArticleNumber, Optional[int], bool, bool, str],
+        ExtractedRef,
+    ] = {}
     last_suffix: Dict[str, Dict[int, int]] = {}
     for law_id, art_map in statute_articles.items():
         suffixes = {}
@@ -631,6 +650,9 @@ def extract_refs_for_corpus(
     }
 
     def append_ref(ref: ExtractedRef) -> None:
+        if preserve_mentions:
+            refs.append(ref)
+            return
         key = (
             ref.source_law_id,
             ref.source_article,
@@ -646,8 +668,9 @@ def extract_refs_for_corpus(
             ref.resolution_note,
         )
         if key in seen_edges:
+            seen_edges[key].occurrence_count += 1
             return
-        seen_edges.add(key)
+        seen_edges[key] = ref
         refs.append(ref)
 
     for law_id, art_map in statute_articles.items():

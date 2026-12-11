@@ -7,6 +7,7 @@ namespace CnLaw.Generated.EditionHistory
 open CnLaw.Edition
 
 def versions : List Version := [
+  ⟨"administrative_penalty_law", "administrative_penalty_law", "9df1b80f67efb88beac162d8139b3f5be3bd8f98a0011de41154c39e4e89adcf", 20210715, none⟩,
   ⟨"annual_leave_measures", "annual_leave_measures", "bdc74b0217748d7210c6f760f387cc5649a0185a1f0b0b276373e3790e068805", 20080918, none⟩,
   ⟨"annual_leave_regulation", "annual_leave_regulation", "4cc0cfd3e36c8208337d08351c728eea9c614f0747173bede0f714fb0c5474e0", 20080101, none⟩,
   ⟨"bankruptcy_interp2", "bankruptcy_interp2", "6926b99a0a09c27bf3aa5f3271c9602a1e9fcedff53d61ff7c9b02bd264a0b23", 20210101, none⟩,
@@ -41,6 +42,7 @@ def versions : List Version := [
   ⟨"criminal_law_general", "criminal_law_general", "0128ce021a6855201cf43d80729eecd80dd25be0210b4a8afc84df6e5f310527", 20240301, none⟩,
   ⟨"ecological_punitive_interp", "ecological_punitive_interp", "c08b96845875f2b417069feec124525dae9005f472412931c05aceee18bce633", 20260815, none⟩,
   ⟨"ecological_tort_interp", "ecological_tort_interp", "83a825a10a3574030d37295d97e0da71e4f6de586ffaeca7da09e5a67a5b223a", 20260815, none⟩,
+  ⟨"enterprise_annuity_measures", "enterprise_annuity_measures", "5aef772159c52fc9be30725616c6ddd8f9e4ca46db5a91dd8feb5be499cec99f", 20180201, none⟩,
   ⟨"enterprise_bankruptcy_law", "enterprise_bankruptcy_law", "1f33e8f164cb67787f6cde3f2912a32db50b60db7425ea087b74a4ea1214a485", 20070601, none⟩,
   ⟨"facial_recognition_rules", "facial_recognition_rules", "09a1b4e7faf1ee8541eba152061c26905964fd9ce53aaa0414dc4c559dde650b", 20210801, none⟩,
   ⟨"flexible_retirement_interim_measures", "flexible_retirement_interim_measures", "a148c332bfca31683da69259cbd6a62b3c61a2d592917d25594a36cc7872ad55", 20250101, none⟩,
@@ -53,13 +55,17 @@ def versions : List Version := [
   ⟨"labor_contract_law", "labor_contract_law", "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428", 20130701, none⟩,
   ⟨"labor_contract_law", "labor_contract_law_2007", "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0", 20080101, some (20130701, .superseded)⟩,
   ⟨"labor_contract_law_impl", "labor_contract_law_impl", "fa82debe3041fe1265755258280c5403cdcbba8b40bcb6b162655a714c0aeed0", 20080918, none⟩,
+  ⟨"labor_dispatch_interim_rules", "labor_dispatch_interim_rules", "43274183740f705652605473c741b0d3f00d252931e4a5a9461f8052cec6b4ee", 20140301, none⟩,
   ⟨"labor_dispute_interp1", "labor_dispute_interp1", "db612c418a0359ef1b28521be10a03a2569c999e89940246b1a89cd69b4d21d9", 20210101, none⟩,
   ⟨"labor_dispute_interp2", "labor_dispute_interp2", "4ccd4c85abdb96c41183004340b8fae6e4ccf683e21a5b96d09c7263df6b2540", 20250901, none⟩,
+  ⟨"legal_aid_law", "legal_aid_law", "6cbd9fe995b5060e06d3d867d180efb5578600af03072cb8227d6cd94721ea6d", 20220101, none⟩,
   ⟨"legislation_law", "legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", 20230315, none⟩,
   ⟨"legislation_law", "legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", 20150315, some (20230315, .superseded)⟩,
   ⟨"mineral_resources_interp", "mineral_resources_interp", "04a399788b506e07d37b96a09001e407d2556050babe70f0f76820b450695de8", 20260201, none⟩,
   ⟨"online_consumer_interp1", "online_consumer_interp1", "c960c06803a7f82e87a8dabbaaae222f2d5e7ecbce2eb9ad7163c7008d22b036", 20220315, none⟩,
   ⟨"pension_system_transition", "pension_system_transition", "3fc087ffe19f96cb569289c529b15301c9eadff1506f0ee9c8c81cf23be7bf2c", 20140701, none⟩,
+  ⟨"pension_transfer_measures", "pension_transfer_measures", "e57e8fe39126927ec19951506bc14566cf63151857613f46271ff26bfdb3d26c", 20100101, none⟩,
+  ⟨"pension_transfer_opinions", "pension_transfer_opinions", "71dd2d1e183a7c3ad87b125eb8ebfba044ea6dfed3298f338a715ad5f02e3746", 20100926, none⟩,
   ⟨"personal_injury_interp", "personal_injury_interp", "d376c3675ede926f496c6ff69a38c4f49c1b6b2dc912b5081b6ef992e0beb1da", 20220501, none⟩,
   ⟨"private_lending_interp", "private_lending_interp", "55572d29a91cbc092d11bc4183a7857fbe4187e1cebc3bab0871a4b04dd6bcdc", 20210101, none⟩,
   ⟨"property_service_interp", "property_service_interp", "f9a65c06dfeb9dd1d0cf95657a7c573787d667325c74add1bd6ba7e228b6c90d", 20210101, none⟩,

@@ -4,7 +4,7 @@
 Sources:
 - Direct public notices of the Supreme People’s Court and official government reprints.
 - LawRefBook/Laws (verbatim mirror of 国家法律法规数据库 flk.npc.gov.cn)
-- Cross-mapped to lexifina/china-law paths for future global-law integration.
+- Pinned lexifina/china-law Git directories checked against independent official article pins.
 """
 
 from __future__ import annotations
@@ -14,11 +14,18 @@ import hashlib
 import json
 import pathlib
 import subprocess
+import sys
 import urllib.parse
 import urllib.request
 from dataclasses import asdict, dataclass
 from typing import List
 
+from corpus_checksums import read_verified_corpus
+from corpus_publish import publish_batch
+from pinned_mirror import (
+    COMMIT, PinnedSource, catalog_matches, pinned_specs, prepare_pinned_entry, verify_article_bodies,
+    validate_candidate, verify_mirror_files,
+)
 from tax_schedules import SCHEDULE_SOURCE, with_official_schedules
 import retirement_appendices
 from civil_sources import civil_specs
@@ -32,12 +39,20 @@ RAW_BASE = "https://raw.githubusercontent.com/LawRefBook/Laws/master/"
 
 
 @dataclass(frozen=True)
+class RepealAuthorityEvidence:
+    paragraph: int
+    sentence: str
+    source_sha256: str
+
+
+@dataclass(frozen=True)
 class ParagraphRepeal:
     article: int
     paragraph: int
     effective_date: str
     authority_id: str
     authority_article: int
+    authority_evidence: RepealAuthorityEvidence | None = None
 
 
 @dataclass(frozen=True)
@@ -59,6 +74,7 @@ class CorpusSpec:
     corpus_format: str = "single_md"
     repealed_paragraphs: tuple[ParagraphRepeal, ...] = ()
     historical_edition_of: str | None = None
+    pinned_source: PinnedSource | None = None
 
 
 SPECS: List[CorpusSpec] = [
@@ -177,6 +193,28 @@ SPECS: List[CorpusSpec] = [
         parent_law_id="labor_contract_law",
     ),
     CorpusSpec(
+        id="labor_dispatch_interim_rules",
+        local_file="labor_dispatch_interim_rules.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="劳务派遣暂行规定",
+        title_en="Interim Provisions on Labor Dispatch",
+        norm_level="departmentalRule",
+        enacted_date="2013-12-20",
+        amended_date="2014-01-24",
+        effective_date="2014-03-01",
+        expected_start_article=1,
+        parent_law_id="labor_contract_law",
+        official_source=OfficialSource(
+            url="https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20240813/t0035_1427021.html",
+            body_selector="id:ivs_content",
+            start_marker="第一章总则",
+            end_marker="第二十九条",
+            expected_text_sha256="6465a9216c139a97131be2e876426d000c7082f1be20687c60c2fe939562841d",
+        ),
+        document_number="中华人民共和国人力资源和社会保障部令第22号",
+    ),
+    CorpusSpec(
         id="labor_arbitration_law",
         local_file="labor_arbitration_law.md",
         lawrefbook_path="",
@@ -240,6 +278,72 @@ SPECS: List[CorpusSpec] = [
             expected_text_sha256="a47fbc14b8cd41203fbc822d4de934c95a898b66daf2c918a03e4556764ed40d",
         ),
         document_number="中华人民共和国人力资源和社会保障部令第1号",
+    ),
+    CorpusSpec(
+        id="enterprise_annuity_measures",
+        local_file="enterprise_annuity_measures.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="企业年金办法",
+        title_en="Measures for Enterprise Annuities",
+        norm_level="departmentalRule",
+        enacted_date="2017-12-18",
+        amended_date="2017-12-18",
+        effective_date="2018-02-01",
+        expected_start_article=1,
+        official_source=OfficialSource(
+            url="https://www.gov.cn/zhengce/2022-08/31/content_5711313.htm",
+            body_selector="id:UCAP-CONTENT",
+            start_marker="第一章",
+            end_marker="本办法施行之日已经生效的企业年金方案",
+            expected_text_sha256="fade77188b1a036fca8251d8d3603a27b200f0c054ec6741ef35ccf0a6bad937",
+        ),
+        document_number="人力资源社会保障部、财政部令第36号",
+    ),
+    CorpusSpec(
+        id="pension_transfer_measures",
+        local_file="pension_transfer_measures.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="城镇企业职工基本养老保险关系转移接续暂行办法",
+        title_en="Interim Measures for the Transfer and Continuation of Basic Pension Insurance for Urban Enterprise Employees",
+        norm_level="normativeDocument",
+        enacted_date="2009-12-28",
+        amended_date="2009-12-28",
+        effective_date="2010-01-01",
+        expected_start_article=1,
+        official_source=OfficialSource(
+            url="https://www.beijing.gov.cn/zhengce/gwywj/201001/t20100101_781119.html",
+            body_selector="class:TRS_UEDITOR",
+            start_marker="第一条",
+            end_marker="第十三条",
+            expected_text_sha256="619d6bc5f5848f62efef3de452ab9c499b0791edd25d34b26f2cb184e26ac4f6",
+        ),
+        document_number="国办发〔2009〕66号",
+    ),
+    CorpusSpec(
+        id="pension_transfer_opinions",
+        local_file="pension_transfer_opinions.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="关于城镇企业职工基本养老保险关系转移接续若干具体问题的意见",
+        title_en="Opinions on Specific Issues in Transferring Basic Pension Insurance for Urban Enterprise Employees",
+        norm_level="normativeDocument",
+        enacted_date="2010-09-26",
+        amended_date="2010-09-26",
+        effective_date="2010-09-26",
+        expected_start_article=0,
+        parent_law_id="pension_transfer_measures",
+        corpus_format="unnumbered_sections",
+        official_source=OfficialSource(
+            url="https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201009/t20100926_781284.html",
+            body_selector="class:TRS_UEDITOR",
+            start_marker="一、关于统筹基金",
+            end_marker="参保人员在《暂行办法》实施前已办理了基本养老保险关系转移接续手续",
+            mark_headings=False,
+            expected_text_sha256="14bd3ec04964cac6f58b453e4b3b65301e39c5a466afe744fb64ddb248b2cd3b",
+        ),
+        document_number="人社部发〔2010〕70号",
     ),
     CorpusSpec(
         id="income_tax_law",
@@ -373,7 +477,17 @@ SPECS: List[CorpusSpec] = [
             expected_text_sha256="41bfd84782086470e6039fbadb90bea38ec6092f234b9b625f7325e4c8cbf17e",
         ),
         document_number="法释〔2020〕26号",
-        repealed_paragraphs=(ParagraphRepeal(32, 1, "2025-09-01", "labor_dispute_interp2", 21),),
+        repealed_paragraphs=(
+            ParagraphRepeal(
+                32, 1, "2025-09-01", "labor_dispute_interp2", 21,
+                authority_evidence=RepealAuthorityEvidence(
+                    paragraph=1,
+                    sentence="《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》"
+                             "（法释〔2020〕26号）第三十二条第一款同时废止。",
+                    source_sha256="4ccd4c85abdb96c41183004340b8fae6e4ccf683e21a5b96d09c7263df6b2540",
+                ),
+            ),
+        ),
     ),
     CorpusSpec(
         id="labor_dispute_interp2",
@@ -826,6 +940,9 @@ SPECS.extend([
 ])
 
 
+SPECS.extend(pinned_specs(CorpusSpec))
+
+
 def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
     encoded = urllib.parse.quote(lawrefbook_path, safe="/")
     raw_url = RAW_BASE + encoded
@@ -854,119 +971,194 @@ def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
             return out.decode("utf-8"), blob_url
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--only", nargs="+", choices=[s.id for s in SPECS],
-                        help="Refresh these entries, verifying SHA-256 of all other entries.")
-    parser.add_argument("--official-html-dir", type=pathlib.Path,
-                        help="Read <corpus-id>.html snapshots (plus income_tax_schedules.html or "
-                             "retirement_appendices.html for the respective appendices).")
-    args = parser.parse_args()
-    selected = args.only
-    manifest_path = CORPUS_DIR / "manifest.json"
-    previous = {}
-    if selected:
-        prior = json.loads(manifest_path.read_text(encoding="utf-8"))
-        previous = {c["id"]: c for c in prior["corpora"] + prior.get("historical_editions", [])}
-    CORPUS_DIR.mkdir(parents=True, exist_ok=True)
-    entries = []
-    pending: list[tuple[pathlib.Path, bytes]] = []
-    for spec in SPECS:
-        if selected and spec.id not in selected:
-            if spec.id not in previous:
-                raise ValueError(f"Unfetched corpus entry {spec.id}: include it in --only")
-            entry = previous[spec.id]
-            if hashlib.sha256((ROOT / entry["local_file"]).read_bytes()).hexdigest() != entry["sha256"]:
-                raise ValueError(f"Existing corpus SHA-256 mismatch: {spec.id}")
-            entries.append(entry)
-            continue
-        if spec.official_source:
-            if args.official_html_dir:
-                snapshot = args.official_html_dir / f"{spec.id}.html"
-                if not spec.official_source.expected_text_sha256:
-                    raise ValueError(f"Offline source must be pinned: {spec.id}")
-                body = extract_official_text(
-                    spec.official_source, snapshot.read_text(encoding="utf-8-sig"),
-                )
-            else:
-                body = fetch_official_text(spec.official_source)
-            source_url = spec.official_source.url
-            text = (
-                f"# {spec.title_zh}\n\n"
-                f"来源：{source_url}\n\n"
-                f"文号：{spec.document_number or '见官方原文'}；版本日期：{spec.amended_date}；"
-                f"生效日期：{spec.effective_date}。\n\n"
-                f"<!-- INFO END -->\n\n{body}"
-            )
-        else:
-            text, source_url = fetch_raw_text(spec.lawrefbook_path)
-        if spec.id == "income_tax_law":
-            if args.official_html_dir:
-                snapshot = args.official_html_dir / "income_tax_schedules.html"
-                appendix = extract_official_text(SCHEDULE_SOURCE, snapshot.read_text(encoding="utf-8-sig"))
-            else:
-                appendix = fetch_official_text(SCHEDULE_SOURCE)
-            text = with_official_schedules(text, appendix)
-        if spec.id == retirement_appendices.CORPUS_ID:
-            appendix_html = (
-                (args.official_html_dir / "retirement_appendices.html").read_text(encoding="utf-8-sig")
-                if args.official_html_dir else fetch_official_html(retirement_appendices.SOURCE_URL)
-            )
-            text += "\n" + retirement_appendices.extract_appendices(appendix_html)
-        normalized = text.replace("\r\n", "\n").replace("\r", "\n")
-        if not normalized.endswith("\n"):
-            normalized += "\n"
-        out_path = CORPUS_DIR / spec.local_file
-        data = normalized.encode("utf-8")
-        pending.append((out_path, data))
-        sha256 = hashlib.sha256(data).hexdigest()
-        entry = {
-            "id": spec.id,
-            "local_file": f"corpus/{spec.local_file}",
-            "lawrefbook_path": spec.lawrefbook_path,
-            "china_law_path": spec.china_law_path,
-            "source_url": source_url,
-            "title_zh": spec.title_zh,
-            "title_en": spec.title_en,
-            "norm_level": spec.norm_level,
-            "enacted_date": spec.enacted_date,
-            "amended_date": spec.amended_date,
-            "effective_date": spec.effective_date,
-            "expected_start_article": spec.expected_start_article,
-            "parent_law_id": spec.parent_law_id,
-            "sha256": sha256,
-            "bytes": len(data),
-            "lines": normalized.count("\n"),
-        }
-        if spec.id == "income_tax_law":
-            entry["schedule_source_url"] = SCHEDULE_SOURCE.url
-        if spec.id == retirement_appendices.CORPUS_ID:
-            entry["appendix_source_url"] = retirement_appendices.SOURCE_URL
-        if spec.document_number:
-            entry["document_number"] = spec.document_number
-        if spec.historical_edition_of:
-            entry["historical_edition_of"] = spec.historical_edition_of
-        if spec.corpus_format != "single_md":
-            entry["format"] = spec.corpus_format
-        if spec.repealed_paragraphs:
-            entry["repealed_paragraphs"] = [asdict(r) for r in spec.repealed_paragraphs]
-        entries.append(entry)
-        print(f"Fetched {spec.local_file}: {len(normalized.splitlines())} lines, sha256={sha256[:12]}...")
+def entry_metadata(spec: CorpusSpec, source_url: str, **checksums) -> dict:
+    entry = {
+        "id": spec.id,
+        "local_file": f"corpus/{spec.local_file}",
+        "lawrefbook_path": spec.lawrefbook_path,
+        "china_law_path": spec.china_law_path,
+        "source_url": source_url,
+        "title_zh": spec.title_zh,
+        "title_en": spec.title_en,
+        "norm_level": spec.norm_level,
+        "enacted_date": spec.enacted_date,
+        "amended_date": spec.amended_date,
+        "effective_date": spec.effective_date,
+        "expected_start_article": spec.expected_start_article,
+        "parent_law_id": spec.parent_law_id,
+        **checksums,
+    }
+    if spec.id == "income_tax_law":
+        entry["schedule_source_url"] = SCHEDULE_SOURCE.url
+    if spec.id == retirement_appendices.CORPUS_ID:
+        entry["appendix_source_url"] = retirement_appendices.SOURCE_URL
+    if spec.document_number:
+        entry["document_number"] = spec.document_number
+    if spec.historical_edition_of:
+        entry["historical_edition_of"] = spec.historical_edition_of
+    if spec.corpus_format != "single_md":
+        entry["format"] = spec.corpus_format
+    if spec.repealed_paragraphs:
+        rows = []
+        for repeal in spec.repealed_paragraphs:
+            row = asdict(repeal)
+            if repeal.authority_evidence is None:
+                del row["authority_evidence"]
+            rows.append(row)
+        entry["repealed_paragraphs"] = rows
+    return entry
 
+
+def verify_pinned_entry(spec: CorpusSpec, entry: dict, verified: dict[str, bytes],
+                        matches: dict[str, dict]) -> None:
+    expected = entry_metadata(spec, spec.pinned_source.url)
+    expected["mirror_commit"] = COMMIT
+    for key, value in expected.items():
+        if entry.get(key) != value:
+            raise ValueError(f"{spec.id}: manifest does not match registered {key}")
+    verify_article_bodies(spec, {pathlib.PurePosixPath(path).name: data for path, data in verified.items()})
+    verify_mirror_files(spec, entry["files_sha256"], validate_candidate(spec, matches))
+
+
+def fetch_markdown(spec: CorpusSpec, html_dir: pathlib.Path | None) -> tuple[str, str]:
+    if spec.official_source:
+        if html_dir:
+            snapshot = html_dir / f"{spec.id}.html"
+            if not spec.official_source.expected_text_sha256:
+                raise ValueError(f"Offline source must be pinned: {spec.id}")
+            body = extract_official_text(spec.official_source, snapshot.read_text(encoding="utf-8-sig"))
+        else:
+            body = fetch_official_text(spec.official_source)
+        source_url = spec.official_source.url
+        text = (
+            f"# {spec.title_zh}\n\n"
+            f"来源：{source_url}\n\n"
+            f"文号：{spec.document_number or '见官方原文'}；版本日期：{spec.amended_date}；"
+            f"生效日期：{spec.effective_date}。\n\n"
+            f"<!-- INFO END -->\n\n{body}"
+        )
+    else:
+        text, source_url = fetch_raw_text(spec.lawrefbook_path)
+    if spec.id == "income_tax_law":
+        if html_dir:
+            snapshot = html_dir / "income_tax_schedules.html"
+            appendix = extract_official_text(SCHEDULE_SOURCE, snapshot.read_text(encoding="utf-8-sig"))
+        else:
+            appendix = fetch_official_text(SCHEDULE_SOURCE)
+        text = with_official_schedules(text, appendix)
+    if spec.id == retirement_appendices.CORPUS_ID:
+        appendix_html = (
+            (html_dir / "retirement_appendices.html").read_text(encoding="utf-8-sig")
+            if html_dir else fetch_official_html(retirement_appendices.SOURCE_URL)
+        )
+        text += "\n" + retirement_appendices.extract_appendices(appendix_html)
+    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+    if not normalized.endswith("\n"):
+        normalized += "\n"
+    return normalized, source_url
+
+
+def refresh_corpus(selected: set[str], mirror: pathlib.Path | None, html_dir: pathlib.Path | None) -> None:
+    manifest_path = CORPUS_DIR / "manifest.json"
+    old_manifest = manifest_path.read_bytes() if manifest_path.exists() else None
+    prior = json.loads(old_manifest) if old_manifest is not None else {}
+    previous = {}
+    for entry in prior.get("corpora", []) + prior.get("historical_editions", []):
+        if entry["id"] in previous:
+            raise ValueError(f"Duplicate corpus ID in manifest: {entry['id']}")
+        previous[entry["id"]] = entry
+    owners = {}
+    for entry in previous.values():
+        path = entry["local_file"].casefold()
+        if path in owners:
+            raise ValueError(f"{entry['id']}: corpus path is also registered to {owners[path]}: {path}")
+        owners[path] = entry["id"]
+    entries = []
+    pending: dict[pathlib.Path, bytes | dict[str, bytes]] = {}
+    matches = catalog_matches() if any(spec.pinned_source for spec in SPECS) else {}
+    for spec in SPECS:
+        previous_entry = previous.pop(spec.id, None)
+        target = CORPUS_DIR / spec.local_file
+        path = f"corpus/{spec.local_file}".casefold()
+        if owners.get(path, spec.id) != spec.id:
+            raise ValueError(f"{spec.id}: corpus path is registered to {owners[path]}: {path}")
+        if spec.pinned_source and spec.id in selected and not mirror:
+            raise ValueError(f"{spec.id}: --mirror is required to refresh this pinned entry")
+        if (selected and spec.id not in selected) or (spec.pinned_source and not mirror):
+            if previous_entry is None:
+                raise ValueError(f"Unfetched corpus entry {spec.id}: include it in --only"
+                                 + (" with --mirror" if spec.pinned_source else ""))
+            verified = read_verified_corpus(ROOT, previous_entry)
+            if spec.pinned_source:
+                verify_pinned_entry(spec, previous_entry, verified, matches)
+            entries.append(previous_entry)
+            continue
+
+        if spec.pinned_source:
+            checksums, files = prepare_pinned_entry(mirror, spec, matches)
+            entry = entry_metadata(spec, spec.pinned_source.url, **checksums)
+            if target.exists() or target.is_symlink():
+                if not previous_entry or previous_entry.get("local_file") != entry["local_file"]:
+                    raise ValueError(f"{spec.id}: existing directory has no matching manifest entry: {target}")
+                read_verified_corpus(ROOT, previous_entry)
+                if previous_entry["sha256"] != entry["sha256"]:
+                    pending[target] = files
+            else:
+                pending[target] = files
+        else:
+            if target.is_symlink() or (target.exists() and not target.is_file()):
+                raise ValueError(f"{spec.id}: expected a regular corpus file: {target}")
+            text, source_url = fetch_markdown(spec, html_dir)
+            data = text.encode("utf-8")
+            entry = entry_metadata(
+                spec, source_url, sha256=hashlib.sha256(data).hexdigest(),
+                bytes=len(data), lines=text.count("\n"),
+            )
+            if not target.is_file() or target.read_bytes() != data:
+                pending[target] = data
+        entries.append(entry)
+
+    # Preserve verified entries registered by other contributors in the same manifest.
+    for entry in previous.values():
+        read_verified_corpus(ROOT, entry)
+        entries.append(entry)
     manifest = {
+        **prior,
         "schema_version": "0.1.0",
         "source_authority": "国家法律法规数据库 via LawRefBook/Laws；最高人民法院官方发布及政府转载（见各条 source_url）",
         "lexifina_alignment": "lexifina/china-law",
         "corpora": [entry for entry in entries if "historical_edition_of" not in entry],
         "historical_editions": [entry for entry in entries if "historical_edition_of" in entry],
     }
-    manifest_path = CORPUS_DIR / "manifest.json"
     manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-    for path, data in pending:
-        path.write_bytes(data)
-    manifest_path.write_bytes(manifest_bytes)
-    print(f"Wrote {manifest_path}")
+    publish_batch(CORPUS_DIR, old_manifest, manifest_bytes, pending)
+    print(f"Verified {len(entries)} corpus entries; updated {len(pending)} corpus paths.")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", nargs="+", choices=[s.id for s in SPECS],
+                        help="Refresh these entries, verifying SHA-256 of all other entries.")
+    parser.add_argument("--mirror", type=pathlib.Path,
+                        help=f"Local lexifina/china-law checkout at {COMMIT} for pinned entries.")
+    parser.add_argument("--official-html-dir", type=pathlib.Path,
+                        help="Read <corpus-id>.html snapshots (plus income_tax_schedules.html or "
+                             "retirement_appendices.html for the respective appendices).")
+    args = parser.parse_args()
+    CORPUS_DIR.mkdir(parents=True, exist_ok=True)
+    lock = CORPUS_DIR / ".fetch-lock"
+    try:
+        lock.mkdir()
+    except FileExistsError as error:
+        raise ValueError(f"Corpus refresh already in progress: {lock}") from error
+    try:
+        refresh_corpus(set(args.only or []), args.mirror, args.official_html_dir)
+    finally:
+        lock.rmdir()
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        sys.exit(str(error))

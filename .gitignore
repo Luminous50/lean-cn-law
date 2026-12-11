@@ -6,3 +6,10 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.tmp
+
+# Strictly local offline references (e.g. copyrighted legal commentaries for
+# doctrinal cross-checks; NEVER commit copyrighted books to GitHub)
+local_refs/
+
+# Local read-only mirrors & batch pipeline caches (e.g. pinned lexifina/china-law)
+.cache/

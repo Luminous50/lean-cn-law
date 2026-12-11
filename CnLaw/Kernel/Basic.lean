@@ -156,18 +156,70 @@ def live (s : Sec) (path : String) : Bool :=
 def count (s : Sec) (path : String) : Nat :=
   (s.subs.filter (fun x => x.1 == path)).length
 
-/-- 检验任意深度结构路径 `path` 是否存在于本条原文结构中。
-`[]` 为条文自身，`[n + 1]` 为编号款，更深路径对照原文解析出的 `childPaths`。 -/
-def hasPath (s : Sec) (path : StructuralPath) : Bool :=
+/-- 核对单个路径的原始登记；深层路径必须另外验证祖先。 -/
+private def recordedPath (s : Sec) (path : StructuralPath) : Bool :=
   match path with
   | [] => true
   | [n + 1] => s.has (toString (n + 1))
   | _ => s.childPaths.contains path
 
+/-- 检验路径及所有祖先是否存在，且各层均为正序数。
+原文登记是输入，不应仅凭一个孤立的深层路径认定该位置存在。 -/
+def hasPath (s : Sec) (path : StructuralPath) : Bool :=
+  path.all (fun n => decide (0 < n)) &&
+  (List.range (path.length + 1)).all (fun n => s.recordedPath (path.take n))
+
 theorem hasPath_nil (s : Sec) : s.hasPath [] = true := rfl
 
 theorem hasPath_paragraph (s : Sec) (n : Nat) :
-    s.hasPath [n + 1] = s.has (toString (n + 1)) := rfl
+    s.hasPath [n + 1] = s.has (toString (n + 1)) := by
+  simp [hasPath, recordedPath, List.range_succ]
+
+theorem hasPath_positive {s : Sec} {path : StructuralPath}
+    (h : s.hasPath path = true) : ∀ n ∈ path, 0 < n := by
+  intro n hn
+  exact of_decide_eq_true (List.all_eq_true.mp (Bool.and_eq_true_iff.mp h).1 n hn)
+
+/-- 合法路径的任意前缀仍为合法路径。 -/
+theorem hasPath_take {s : Sec} {path : StructuralPath}
+    (h : s.hasPath path = true) (k : Nat) :
+    s.hasPath (path.take k) = true := by
+  obtain ⟨hpos, hprefix⟩ := Bool.and_eq_true_iff.mp h
+  apply Bool.and_eq_true_iff.mpr
+  constructor
+  · apply List.all_eq_true.mpr
+    intro n hn
+    exact List.all_eq_true.mp hpos n (List.mem_of_mem_take hn)
+  · apply List.all_eq_true.mpr
+    intro n hn
+    have hle : n ≤ (path.take k).length := by
+      have := List.mem_range.mp hn
+      omega
+    rw [List.length_take] at hle
+    have hnk : n ≤ k := Nat.le_trans hle (Nat.min_le_left _ _)
+    have hnp : n ≤ path.length := Nat.le_trans hle (Nat.min_le_right _ _)
+    rw [List.take_take, Nat.min_eq_left hnk]
+    apply List.all_eq_true.mp hprefix n
+    exact List.mem_range.mpr (Nat.lt_succ_of_le hnp)
+
+/-- 合法的深层定位必须具有原文登记，不能凭空补造。 -/
+theorem hasPath_deep_mem {s : Sec} {a b : Nat} {rest : StructuralPath}
+    (h : s.hasPath (a :: b :: rest) = true) : a :: b :: rest ∈ s.childPaths := by
+  have hp := (Bool.and_eq_true_iff.mp h).2
+  have him := List.mem_range.mpr (Nat.lt_succ_self (a :: b :: rest).length)
+  have hrec := List.all_eq_true.mp hp _ him
+  simpa [recordedPath] using hrec
+
+-- 合成结构回归：孤立的深层登记、零序数均不可作为合法定位。
+private def pathFixture : Sec :=
+  { id := "fixture", lawId := "fixture_law", articleNo := 1
+    status := .inForce, subs := [("1", .inForce)]
+    childPaths := [[1, 2], [1, 2, 3], [1, 4, 5], [1, 0], [0]] }
+
+example : pathFixture.hasPath [1, 2, 3] = true := by decide
+example : pathFixture.hasPath [1, 4, 5] = false := by decide
+example : pathFixture.hasPath [1, 0] = false := by decide
+example : pathFixture.hasPath [0] = false := by decide
 
 theorem live_has {s : Sec} {p : String} (h : s.live p = true) : s.has p = true := by
   unfold live at h
@@ -281,7 +333,7 @@ theorem structuralPath_hasPath {l : Loc} {path : StructuralPath}
         cases h
         have hhas : l.sec.has l.path = true := valid_has hv
         have hp : toString (i + 1) = l.path := beq_iff_eq.mp heq
-        simpa [Sec.hasPath, hp] using hhas
+        simpa [Sec.hasPath_paragraph, hp] using hhas
       · cases h
 
 end Loc

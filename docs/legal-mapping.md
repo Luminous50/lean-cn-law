@@ -540,6 +540,10 @@
 
 在税率已核定、无附表额外扣除的正向一般项目中，精确复算人民币不含税销售额乘 6%、9% 或 13%。不核定商品归类、不规定舍入，也不把乘法结果直接写入 0B01。 [Lean](../CnLaw/Semantics/VatDomesticOutput.lean) · [模型边界 / Scope](vat-domestic-output.md)
 
+## 增值税法第16、22条：已核定专票与主表 0B02
+
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第16、22条；[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第11条、第12条第1项；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（六）及附列资料（二）正表。一般项目本期 0B02 为 2A00 税额减 2C01 税额。仅处理同一纳税人、同一适用所属期、金额为正且整分的境内非农产品专票；外部核实其归入 2A01、本期抵扣用途、一般项目资格、无跨期重复抵扣和资料完整，且其余 2A 税额与 2C01 确认均为零。不推定缺失为零，不处理红字、混合用途分摊或另行计算的 0B04 进项转出。 [Lean](../CnLaw/Semantics/VatInputCredit.lean) · `accepted_matches_form`、`accepted_no_duplicate_ids`、`rejected_iff`
+
 ## 民间借贷的借期内利息与逾期责任（第 24、28 条）
 
 | 条款 | 核验规则 | Lean 模型 | 定理 |
@@ -652,6 +656,28 @@
 `five_day_band_split` 核验平年、全年连续就业、年内只换一次单位、全年处于5天档的每个切分点。原单位日历日数为73、146、219或292时，两段折算整天数之和为5，其余切分点为4。原单位工作151天并已休2天时，离职时另付工资报酬的计薪天数为0。新单位的214天折算为2天，安排并休完这2天时，全年实际休4天。实际休假天数须依据安排与休假记录判断。[验收线索 #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)
 
 人社厅函〔2009〕149号释明跨单位连续工作资格和累计工作时间。芜湖人社问答和中国就业网刊载的北仑仲裁案例分别说明资格与折算，但在2026年12月11日核对的这几份材料中未见同年度跨单位承接小数余量的规则。一天差额在此作为算术边界记录，补休或付款责任及其法学定性仍待复核。[人社部复函（江苏人社厅转发）](https://jshrss.jiangsu.gov.cn/art/2009/11/19/art_77279_9074962.html) · [芜湖人社问答](https://rsj.wuhu.gov.cn/ztzl/rsfy/8467328.html) · [中国就业网案例](https://chinajob.mohrss.gov.cn/c/2021-11-09/329686.shtml)
+
+## 跨省就业后的基本养老金领取地
+
+《城镇企业职工基本养老保险关系转移接续暂行办法》（国办发〔2009〕66号）自2010年1月1日起施行。第五条区分基本养老保险关系的转移与临时缴费账户的设立，第六条用于确定已达到待遇领取条件的参保人的省级待遇领取地。[政府公布文本](https://www.beijing.gov.cn/zhengce/gwywj/201001/t20100101_781119.html) · [锁定语料](../corpus/pension_transfer_measures.md) · [Lean 模型](../CnLaw/Semantics/PensionBenefitLocation.lean) · [#301](https://github.com/lean-cn-law/lean-cn-law/issues/301)
+
+| 条款 | 核验规则 | Lean 定理 |
+|---|---|---|
+| 第五条第（一）至（三）项 | 返回户籍地就业参保，或者已核实符合批准调动例外，均转移关系。对在非户籍地新参保且适用年龄规则的人员，男满50周岁或女满40周岁时，基本关系留在原参保地，新地只设临时账户。未满相应年龄则转移关系。 | `placement_at_household`、`placement_for_approved_transfer`、`placement_retains_iff`、`placement_age_boundary`、`temporary_keeps_original`、`transfer_moves_relationship` |
+| 第六条第（一）项 | 基本关系在户籍地，由户籍地办理，不以当地满120个月为条件。 | `resolve_household` |
+| 第六条第（二）项 | 基本关系不在户籍地，且当前关系所在地累计缴费满120个月，由当前关系所在地办理。 | `resolve_current`、`current_119_120` |
+| 第六条第（三）项 | 当前关系在非户籍地且当地不满120个月，按时间由近及远查找第一个累计满120个月的原参保省份。 | `resolve_former_iff`、`abc_chooses_b_then_c` |
+| 第六条第（四）项 | 当前关系在非户籍地且所有候选省份均不满120个月，归集到户籍地，即使户籍地没有参保记录。 | `resolve_fallback_iff`、`resolve_empty_history` |
+| 人社部发〔2010〕70号附件第四点 | 已核实没有一般关系且至少有一个临时缴费账户的，由户籍地归集归并，并在办理转入手续时登记参保信息。一般关系状况待查时不得走此分支。 | `resolveBenefit_temporaryOnly`、`resolveBenefit_unverified_relationship` |
+| 同附件第五点 | 达到待遇领取条件后、办理手续前迁户籍，按达到领取条件的年龄时点的户籍确定。该户籍待查时不能以办理时户籍替代。 | `resolveBenefit_ignores_filing_household`、`resolveBenefit_missing_eligibility_household` |
+
+**输入与适用范围。** 第五条只核验一次已查实的跨省就业参保对现有基本关系的影响，使用该次参保时已核实的户籍和年龄。非户籍目的地限于没有既存一般关系的新参保。第六条入口 `resolveBenefit` 接受已核实的当前一般关系和完整的原一般参保地清单，或已核实只有临时账户的状态。每省一条累计缴费月数记录，原参保省份按末次一般参保先后由近及远排列。只有临时账户的省份不参加普通顺位排序。临时账户存续期间迁入建账地的，按附件第五点从迁入次月起转换为基本养老保险关系，输入前须查明转换是否已生效。资格未确认、资格年龄时点户籍待查、关系状态不明或普通路径省份重复均不出具结果，不等于法定拒付。
+
+缴费月数含依法计入当地的视同缴费月数，模型不核定归属、清理重复缴费或计算待遇金额。附件第七点的过渡情形另行办理：在2010年1月1日前已办理转移、此后未再因跨省流动就业转移基本关系的，由当前关系所在地办理，不套用上述普通顺位。模型也不判定退休资格、继续缴费地或经办流程。与人社部规〔2016〕5号不一致的规定，以该通知为准（第九部分）。其第一、三、八部分分别细化视同缴费归属、临时账户管理、户籍地归集责任。[2010年意见官方文本](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201009/t20100926_781284.html) · [锁定语料](../corpus/pension_transfer_opinions.md) · [2016年人社部通知](https://www.beijing.gov.cn/zhengce/zhengcefagui/201905/t20190522_59694.html)
+
+**算例。** 非户籍地 A、B、C 先后累计缴费180、120、119个月，当前一般关系在 C，选最近满120个月的 B，而非缴费最多的 A。C 增加1个月至120个月，改选 C。这是顺位和法定门槛的核验，不记作漏洞。
+
+**评审回归。** 已满足领取条件且 B、C 两地均只有临时账户的，归集到户籍地 H（`temporaryOnlyExample_chooses_h`）。若资格年龄时点的户籍在 H，办理前迁入 C，当前一般关系在 C 且仅119个月、原 B 有120个月，仍选 B（`movedHouseholdExample_chooses_b`）。
 
 ## 代位权的请求范围与实际受偿
 
@@ -890,6 +916,25 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 两个验收例均于 2026-06-01 入职且无例外。2026-08-05 补签的，计算 2026-07-01 至 2026-08-04，8 月 1–2 日未工作、3–4 日工作，得到 1 整月和 2 个实际工作日（`august_fifth_example`）。至 2027-06-01 仍未签的，计算 2026 年 7 月至 2027 年 5 月共 11 整月，自 2027-06-01 起适用合同拟制、可请求补订且不续计二倍工资（`anniversary_example`）。
 
+## 《企业年金办法》第 19–22 条：权益归属与换岗账户处理
+
+人力资源社会保障部、财政部令第 36 号于 2017 年 12 月 18 日公布，自 2018 年 2 月 1 日起施行。第 32 条同时废止《企业年金试行办法》，并要求不一致的既有方案自施行之日起一年内变更。本次锁定整部 32 条正式文本，语义核验只覆盖第 19–22 条。 [人社部规章库 PDF](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230641789213268.pdf) · [中国政府网转载](https://www.gov.cn/zhengce/2022-08/31/content_5711313.htm) · [锁定语料](../corpus/enterprise_annuity_measures.md) · [Lean 模块](../CnLaw/Semantics/EnterpriseAnnuity.lean) · [认领 #303](https://github.com/lean-cn-law/lean-cn-law/issues/303)
+
+| 条款 | 核验规则 | 模型与定理 |
+| --- | --- | --- |
+| 第 19 条第 1、2 款 | 个人缴费及其投资收益自始全归个人。已计入个人账户的企业缴费及其投资收益可按约定自始全归个人，或随本企业工龄增加逐步归属，最长八年完全归属。法律没有统一的逐年比例。 | `VestingPlan`、`personal_always_vested`、`from_outset_full`、`agreed_rate_nondecreasing`、`full_at_or_after_eight_years` |
+| 第 20 条第（一）至（五）项 | 任一事由成立即完全归属。分别记录达到法定退休年龄、完全丧失劳动能力、死亡、第 12 条方案终止、非因职工过错由企业解除、因企业违法由职工解除、合同期满因企业原因不续订、方案约定的其他情形。无成立事由才按方案的工龄归属比例。 | `FullVestingGround`、`ground_overrides_schedule`、`agreed_rate_without_ground`、`full_rate_vests_only_allocated` |
+| 第 21 条第 1、2 款 | 暂未分配的企业部分与已入个人账户但未归属的企业部分，连同各自收益，计入企业年金企业账户，不是退还企业的自有资产。后续按方案确定的比例和办法计入职工个人账户。模型核验给定的再分配记账总额不超过企业账户余额，不推定计划比例、受领人或时点。 | `settle`、`settlement_conserves`、`one_fen_split_exactly`、`credits_rejected_iff`、`credits_conserve` |
+| 第 22 条第 1、2 款 | 换单位后新单位已建立企业年金或职业年金的，个人账户权益应随同转入对应年金。新单位两种年金均未建立，或处于升学、参军、失业期间，可暂由原管理机构继续管理，或由法人受托机构发起的集合计划的保留账户管理。此保留分支中，原受托人是企业年金理事会的，由企业与职工协商选择法人受托机构。 | `accountTreatment`、`must_transfer_iff`、`corporate_retention_without_receiving_plan`、`council_retention_requires_agreement`、`account_handling_preserves_worker_equity` |
+
+验收例固定一份每满一年归属八分之一的示例方案。第六年末，个人缴费 1,000 元及收益 200 元在两案均全归个人。已入账户的企业缴费 3,200 元及收益 800 元，在普通主动离职且无其他完全归属事由时归属 3,000 元，其余 1,000 元计入企业年金企业账户。改为非因职工过错由企业解除，适用第 20 条第（三）项，企业部分 4,000 元全归个人。新单位有接收计划时，两案个人账户权益分别为 4,200 和 5,200 元，均依第 22 条转移。八分之一是例设，不是法定比例。 [机检算例](../CnLaw/Semantics/EnterpriseAnnuity.lean)
+
+模型以已核定的完整本企业工龄月、按整月节点生效的归属表和已查明的事由为输入。未查明不等于无事由。使用按缴费来源区分的非负账户净额，投资盈亏已反映在各余额，不另算收益或损失，也不对分数分取整。未建模的事项包括第 23 条方案终止后的账户处理、个案能否参加新计划、实际划拨、税和待遇领取。
+
+配套经办规则核对至 2026 年 12 月 11 日。《企业年金基金管理办法》第 69 条补充企业年金转移及集合计划保留账户；人社部规〔2017〕1 号第六部分及第七部分第（四）项，以及人社厅发〔2017〕7 号第 10、15、16 条另规定企业年金与职业年金的衔接及经办。人社厅函〔2026〕89 号第 4、6、7 条规定归属比例与转移金额确认、基金项目及争议处理，第 11 条将企业年金与职业年金互转交由前述规则处理；该规程自 2027 年 1 月 1 日实施。本模型不提前适用这些经办流程。 [基金管理办法](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229553899666697.pdf#page=26) · [人社部规〔2017〕1 号](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202008/t20200818_1985413.html) · [人社厅发〔2017〕7 号](https://jlsi.jl.gov.cn/zcfgjjd/jgsydwylbx/201703/t20170315_7254213.html) · [人社厅函〔2026〕89 号](https://rsj.panjin.gov.cn/2026_07/27_08/content-569698.html)
+
+这是现行规则核验，不登记为立法缺陷。
+
 ## 《劳动争议调解仲裁法》第 27 条：申请仲裁时效
 
 法律自 2008 年 5 月 1 日起施行。本次收录全部 54 条，语义核验只覆盖第 27 条。另核人社部《劳动人事争议仲裁办案规则》第 26–28 条。第 27 条所问的是申请是否在时效期间内。诉讼中能否提出仲裁时效抗辩仍由《劳动争议司法解释（二）》第 20 条的独立模型处理。[法律语料](../corpus/labor_arbitration_law.md) · [国家信访局转载全文](https://www.gjxfj.gov.cn/gjxfj/fgwj/flfg/webinfo/2014/05/1601761496835395.htm) · [办案规则](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229545889175624.pdf) · [解释（二）](../corpus/labor_dispute_interp2.md)
@@ -1005,3 +1050,128 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 适用边界：与既有 `CompanyLaw.lean`（第 52 条第 2 款+第 66 条第 3 款表决权分母多解释复核及按分最大余数法补缴算法）及 `CompanyTransactions.lean`（第 266 条第 2 款存量公司过渡）互不重叠；5 年及 6 个月自然历法届满日由调用方依《民法典》第 201–203 条核定后传入；会议召集通知、失权股东兼任董事回避争议、非货币出资评估交付及第 49–51 条赔偿责任另行核定，不新增 `SEMANTIC_FAULTS`。
 
 第 51 条的催缴义务独立于第 52 条失权所需的宽限期。失权通知与股东异议分别使用核定的截止日期和时刻。处置模型接收已核实依法完成的事件，其他股东补缴须查明两种处置均未按期完成。2026 年登记材料规范适用时，公告第 45 日若恰为六个月末日，期限内已无申请日。
+
+## 劳务派遣 10% 上限与第 25 条豁免
+
+《劳动合同法》2012 年修正本自 2013 年 7 月 1 日起施行。第 66 条第 3 款授权国务院劳动行政部门规定比例。《劳务派遣暂行规定》为人社部令第 22 号，2014 年 1 月 24 日公布，3 月 1 日起施行。入库正文共 29 条，以上海市人社局官方转载为来源，与税务总局法规库全文交叉核对。仅在常态比例规则经核定适用时才计算比例，经核定的第 25 条豁免单独输出。模型不计算第 28 条的过渡调整或既有协议继续履行。第 26 条所列排除情形也不作比例判定。 [第 66 条官方文本](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) · [上海市人社局全文](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20240813/t0035_1427021.html) · [税务总局法规库](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5195227/content.html) · [语料快照](../corpus/labor_dispatch_interim_rules.md)
+
+| 法条 | 规则及输入边界 | Lean 声明 |
+|---|---|---|
+| 《劳动合同法》第 66 条第 3 款、暂行规定第 4 条第 1–3 款 | 以依法可以与劳动者订立劳动合同的用人单位为核算主体。采用同一主体、同一时点、去重后的人数，分母为单位订立劳动合同人数加使用的被派遣劳动者人数。分母为正时，精确比较 `10 × 派遣人数 ≤ 用工总量`。零用工总量不计算比例。 | `Counts.workforce`、`ExactRatio`、`ordinary_within_cap_iff`、`ordinary_above_cap_iff`、`ordinary_no_workforce_iff` |
+| 暂行规定第 25 条 | 明列外国企业常驻代表机构、外国金融机构驻华代表机构，以及船员用人单位以派遣形式使用国际远洋海员。豁免仅覆盖依法核定的派遣使用范围，不是比例达标或整体合法。其他情形不能仅凭条文中的“等”推定为豁免。普通与豁免派遣并存而核算口径未定时，保留待复核，不推定全单位豁免，也不自行从分子或分母扣人。 | `Article25Basis`、`Scope`、`art25_exemption`、`unconfirmed_scope_requires_review` |
+| 暂行规定第 27 条 | 以承揽、外包等名义但已查明按派遣用工形式使用的人员，同时计入分子和分母。真正外包人员不计入。模型不认定外包性质，证据或人数未核定时不把未知人数当作零。 | `Counts.dispatched`、`art27_counts_both`、`genuine_outsourcing_irrelevant`、`ordinary_needs_counts` |
+
+90 名直签加 10 名派遣为 `10/100 = 10%`，未超限。增 1 名派遣（包括另 1 名已查明实为派遣的名义外包人员）是 `11/101 > 10%`。如额外 1 人属于真正外包，仍为 `10/100`。`at_cap_then_one_more` 证明任何正用工总量恰达上限时，同一单位直签人数不变，增加 1 名按第 27 条计入的派遣人员即超限。第 25 条也涉及岗位“三性”限制，但模型仅核验比例，不判断岗位、合同、处罚或个案责任。这是现行规则核验，不新增缺陷或修法建议。 [Lean 模型](../CnLaw/Semantics/LaborDispatchRatio.lean) · [人社部劳动关系司答记者问](https://rst.ln.gov.cn/rst/zxzx/ldgx/2C16CCA86098493D85AE5710378542C6/index.shtml) · [议题 #304](https://github.com/lean-cn-law/lean-cn-law/issues/304)
+---
+
+## 《民法典》按份共有处分与优先购买权分层规则（`CnLaw/Semantics/CoOwnershipPreemption.lean`）
+
+语料依据：`corpus/civil_code_property.md`（第 301、305、306 条）与 `corpus/civil_code_property_interp1.md`（第 9、11、12、13 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 301 条：按份共有 2/3 精确交叉乘法边界、共同共有全体同意及零总份额防御 | `isDisposalApproved` | `art301_two_thirds_and_joint_concrete`, `art301_zero_total_share_rejected` |
+| 解释第 11 条第 1–4 项：通知短于 15 日自动抬升至 15 日底线、全 `none` 兜底 180 日与四层截止日断崖 | `preemptionDeadlineDay`, `evaluatePreemption` | `interp1_art11_notice_floor_at_least_15`, `interp1_art11_all_none_fallback_180`, `interp1_art11_deadline_cliffs_concrete` |
+| 解释第 9、12、13 条：继承/遗赠排除、内部转让排除、实质变更拒绝与未主张 `none` 分支 | `evaluatePreemption` | `interp1_art9_inheritance_excluded`, `interp1_art13_internal_transfer_excluded`, `interp1_art12_material_alteration_and_none_claim` |
+| 第 306 条第 2 款：两名以上共有人竞合按原有份额比例分配守恒与具体算例 | `allocateCompetingPreemption` | `art306_competing_allocation_conserved`, `art306_competing_allocation_concrete` |
+
+**建模边界：**“同等条件”综合认定（解释第 10 条）、共有人“另有约定”之合同效力、6 个月自然月日历差异（模型按 180 日计）与仅诉请撤销合同之救济限制（解释第 12 条第 2 项）由外部审查。
+---
+
+## 《民法典》不动产异议登记、预告登记与善意取得阻断（`CnLaw/Semantics/RegistryProtectionBonaFide.lean`）
+
+语料依据：`corpus/civil_code_property.md`（第 220、221、311 条）与 `corpus/civil_code_property_interp1.md`（第 4、5、14、15、20 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 220 条第 2 款：异议登记 15 日未起诉失效断崖与全称失效定理 | `isObjectionValid` | `art220_objection_15day_cliff_concrete`, `art220_no_lawsuit_after_15_days_expires` |
+| 第 221 条、解释第 4–5 条：预告登记 90 日失效断崖、未经同意不生物权效力与债权消灭即时失效 | `isPreNoticeValid`, `preNoticeAllowsPropertyEffect` | `art221_prenotice_90day_cliff_concrete`, `art221_valid_prenotice_unconsented_blocks_both`, `interp1_art5_extinguished_claim_invalidates_prenotice` |
+| 解释第 15、20 条：有效异议登记、查封限制与无效/被撤销合同绝对阻断善意取得 | `isImmovableTransfereeGoodFaith`, `immovableBonaFideAcquires` | `interp1_art15_valid_objection_blocks_bona_fide`, `interp1_art15_seizure_blocks_bona_fide`, `interp1_art20_invalid_contract_blocks_bona_fide` |
+| `Option.none` 未登记/未具备本登记条件分支与阻断解除完整联验算例 | `isObjectionValid`, `isPreNoticeValid`, `immovableBonaFideAcquires` | `option_none_registry_branches`, `bona_fide_block_and_release_concrete` |
+
+**建模边界：**异议登记不当赔偿与无权处分赔偿数额、“合理的价格”及受让人其他实际知情/重大过失事实认定、具备本登记条件之日判断属外部审查事项。
+---
+
+## 《民法典》动产善意取得与遗失物回复规则（`CnLaw/Semantics/LostPropertyAcquisition.lean`）
+
+语料依据：`corpus/civil_code_property.md`（第 311、312、314、317、318 条）与 `corpus/civil_code_property_interp1.md`（第 14、16、20 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 311、312 条：委托物即时善意取得 vs 遗失物 730 日回复断崖与有偿/无偿回复具体算例 | `evaluateMovableTransfer` | `art311_art312_cliff_and_reimbursement_concrete` |
+| 第 312 条：2 年内回复全称保护、未知情 `none` 分支永不超期与补偿额=追偿额守恒 | `evaluateMovableTransfer` | `art312_lost_property_recoverable_within_2_years`, `art312_unknown_transferee_never_expires`, `art312_reimbursement_equals_recourse` |
+| 第 311 条：欠缺善意时即便超 2 年仍不得善意取得 | `evaluateMovableTransfer` | `art311_missing_good_faith_blocks_acquisition` |
+| 第 317 条：拾得人侵占失权（保管费与悬赏归零）与诚实拾得保护 | `evaluateFinderClaim` | `art317_embezzlement_forfeits_all_claims`, `art317_honest_finder_preserves_claims` |
+| 第 318 条：招领公告 365 日 vs 366 日归国家断崖、未公告 `none` 分支与 1 年内全称保护 | `evaluatePublicNoticeEscheat` | `art318_one_year_escheat_cliff_concrete`, `art318_no_notice_never_escheats`, `art318_within_365_days_never_escheats` |
+
+**建模边界：**“合理的价格”与交易习惯重大过失认定、平年 730/365 日与闰年自然日历差异、动产原有担保物权消灭例外（第 313 条）及漂流物/埋藏物特别规则（第 319 条）不在本模块内。
+---
+
+## 《民法典》流押流质清算、留置宽限期与最高额抵押确定（`CnLaw/Semantics/SecurityLiquidationAndLimits.lean`）
+
+语料依据：`corpus/civil_code_property.md`（第 401、413、419、423、428、453、455 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 401、413、428、455 条：流押/流质条款零影响不变性、多退少补双守恒与具体清算算例 | `settleWithForfeitureRule` | `art401_art428_forfeiture_clause_invariance`, `art413_art455_liquidation_double_conservation`, `art401_art413_liquidation_concrete` |
+| 第 453 条：留置权 60 日宽限期断崖、未满 60 日全称禁变现与鲜活易腐豁免 | `requiredLienGraceDays`, `canRealizeLien` | `art453_lien_60day_and_perishable_cliff_concrete`, `art453_non_perishable_none_blocked_before_60`, `art453_perishable_waives_grace` |
+| 第 419 条：抵押权主债权诉讼时效边界与未行使 `none` 分支 | `isMortgageProtectedByCourt` | `art419_mortgage_limitation_protection` |
+| 第 423 条：最高额抵押满 2 年（730 日）确定断崖、双 `none` 未确定分支与法定事由即时确定 | `isMaxMortgageCrystallized` | `art423_max_mortgage_2year_cliff_concrete`, `art423_none_period_none_request_uncrystallized`, `art423_statutory_event_immediately_crystallizes` |
+
+**建模边界：**履行期届满后以物抵债协议、主债权诉讼时效中止中断、2 年平年 730 日与闰年差异以及拍卖变卖程序费用由外部审查。
+---
+
+## 《民法典》用益物权期限、居住权与占有 1 年除斥期间（`CnLaw/Semantics/UsufructHabitationPossession.lean`）
+
+语料依据：`corpus/civil_code_property.md`（第 235、332、359、366–371、462 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 332、359 条：耕地/草地/林地承包年限阶梯、包含关系与住宅自动续期二分 | `isValidRuralContractTerm`, `evaluateConstructionLandRenewal` | `art332_art359_usufruct_terms_and_renewal_concrete`, `art332_rural_term_inclusion_ladder` |
+| 第 368–370 条：未登记 `none` 未设立、不得转让继承绝对禁止、死亡恒消灭及期限/出租算例 | `isHabitationActive`, `habitationDispositionPermissions` | `art368_unregistered_habitation_never_active`, `art369_transfer_and_inheritance_always_prohibited`, `art370_death_always_extinguishes_habitation`, `art368_to_370_habitation_and_mortgage_priority_concrete` |
+| 居住权与抵押权登记顺位：先居后抵对抗抵押、先抵后居抵押优先 | `compareHabitationAndMortgage` | `habitation_mortgage_strict_registration_order` |
+| 第 462 条第 2 款 vs 第 235 条：1 年除斥期间免疫中止延长、`none` 未主张分支与第 365 vs 366 日断崖 | `isPossessionRecoveryAlive`, `isOwnerVindicationBarredByArt462` | `art462_exclusion_period_immune_to_suspension`, `art462_none_claim_not_alive`, `art462_vs_art235_one_year_cliff_concrete` |
+
+**建模边界：**住宅续期费用减免细则、非住宅续期审批、遗嘱设立居住权（第 371 条）效力审查、平年 365 日与闰年差异及妨害排除/损害赔偿请求权不在本模块内。
+---
+
+## 《民法典》六类遗嘱形式要件与见证人资格排除（`CnLaw/Semantics/WillFormalityRequirements.lean`）
+
+语料依据：`corpus/civil_code_succession.md`（第 1134–1140 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1140 条：无见证能力人、继承人/受遗赠人及利害关系人三类见证人排除 | `isQualifiedWitness`, `countQualifiedWitnesses` | `art1140_disqualified_witness_never_counts`, `art1139_1140_notarized_and_witness_exclusion_concrete` |
+| 第 1134–1135 条：自书遗嘱三要件与年月日 `Option Nat` 完备性；代书遗嘱 2 名合格见证人门槛 | `hasCompleteYMD`, `isFormallyValidWill` | `art1134_holographic_requires_all_three_and_ymd`, `art1135_scribed_requires_two_qualified_witnesses` |
+| 第 1136 条：打印遗嘱逐页签名与日期全称校验、第 2 页缺签名算例及空页拒绝 | `isValidPrintedPage`, `isFormallyValidWill` | `art1136_printed_missing_page2_signature_invalid_concrete`, `art1136_printed_any_invalid_page_invalidates_will`, `art1136_printed_empty_pages_invalid` |
+| 第 1137–1139 条：录音录像姓名/肖像要件、口头遗嘱“危急消除 + 能改立”双条件失效与公证遗嘱办理 | `isFormallyValidWill` | `art1137_audiovideo_requires_identity_date_and_witnesses`, `art1138_oral_invalid_when_emergency_ended_and_capable`, `art1138_oral_survives_if_emergency_ongoing_or_incapable_concrete`, `art1139_1140_notarized_and_witness_exclusion_concrete` |
+
+**建模边界：**遗嘱人完全民事行为能力与意思表示真实（第 1143 条）、必留份保留（第 1141 条）、数份遗嘱内容抵触以最后为准（第 1142 条）、笔迹/音视频真伪鉴定及公历日期合法性由外部审查。
+---
+
+## 《民法典》保证合同核心规则（`CnLaw/Semantics/SuretyshipContract.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 686–690、692–697、699–702 条）与 `corpus/civil_code_security_interp.md`（第 32 条）。本专题为现行规则正面实现核验（10 条公开定理），与 `MixedJointGuarantee.lean`（以第 392 条混合共同担保为背景、以外部核定日历届满日建模第 692–694 条）互补，不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 686–687 条：无约定/约定不明默认一般保证、先诉抗辩权及四项法定除外 | `resolveGuaranteeMode`, `hasDefenseOfPriorExecution` | `art686_default_mode_is_general`, `art687_prior_execution_defense_and_exceptions_concrete` |
+| 第 692 条、解释第 32 条：“直至本息还清为止”及早于/等于主债务届满日重置为 180 日与 `dueDay = none` 兜底 | `effectiveGuaranteePeriodEnd` | `interp32_until_paid_off_falls_back_180`, `art692_early_agreed_resets_to_180_and_none_due` |
+| 第 693–694 条：180 日断崖、一般/连带行权方式双分支失效、诉讼时效起算及双 `none` 恒消灭 | `evaluateGuaranteePeriod` | `art692_art693_180day_cliff_and_dual_branch_concrete`, `art693_unclaimed_always_extinguishes` |
+| 第 690、695、697 条：最高额限额截断、未经同意加减债分流、债务转移免责与第三人加入不受影响 | `maxAmountSuretyCap`, `evaluateMainContractChange` | `art690_max_amount_never_exceeds_cap`, `art695_unconsented_increase_capped_reduction_passes`, `art697_unconsented_transfer_released_joinder_unaffected` |
+| 第 699、701、702 条：按份/连带共同保证份额、债务人放弃抗辩后保证人仍可援引与抵销/撤销扣减 | `evaluateCoSuretyAndDefenses` | `art699_701_702_defenses_and_cosurety_concrete` |
+
+**建模边界：**6 个月按 180 日平年整日算术近似；保证合同效力（如越权担保）、宽限期合理长度（第 692 条第 3 款）、第 698 条财产举证估值及第 700 条内部追偿份额由外部审查。
+---
+
+## 《民法典》离婚冷静期全 `Option Nat` 日期状态机（`CnLaw/Semantics/DivorceCoolingOff.lean`）
+
+语料依据：`corpus/civil_code_family.md`（第 1077 条）与 `corpus/civil_code_general.md`（第 201 条第 1 款）。本专题为现行规则正面实现核验（10 条公开定理，与采用相对天数并含节假日顺延的 `DivorceRegistration.lean` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1077 条：全 `none` 未申请兜底与两段 30 日窗口严格互斥 | `evaluateDivorceCoolingOff`, `isValidUnilateralWithdrawal`, `isValidJointCertApplication` | `art1077_all_none_no_application`, `art1077_windows_strictly_disjoint` |
+| 第 1077 条第 1 款、第 201 条第 1 款：受理当日（第 100 日）不计入、第 101–130 日撤回有效与第 131 日失效断崖、有效撤回阻断发证 | `isValidUnilateralWithdrawal`, `evaluateDivorceCoolingOff` | `art1077_phase1_30day_withdrawal_cliff_concrete`, `art1077_valid_withdrawal_blocks_certificate`, `art1077_late_withdrawal_ignored_under_para1` |
+| 第 1077 条第 2 款：第二段 30 日（第 131–160 日 vs 第 161 日）领证断崖、未申请视为撤回、过早/逾期拒绝及双方亲自到场要件 | `isValidJointCertApplication`, `evaluateDivorceCoolingOff` | `art1077_phase2_30day_cert_cliff_concrete`, `art1077_no_joint_apply_after_60_deemed_withdrawn`, `art1077_single_party_cannot_apply_for_cert`, `art1077_early_cert_apply_during_cooling_rejected`, `art1077_late_cert_apply_after_60_rejected` |
+
+**建模边界：**法定节假日顺延（《民法典》第 203 条，见 `DivorceRegistration.lean`）、第 1076 条书面离婚协议内容审查及第 1078 条婚姻登记机关实质审查由外部处理。

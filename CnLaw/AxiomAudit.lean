@@ -107,10 +107,39 @@ import CnLaw
 #print axioms CnLaw.Generated.labor_contract_law_increasing_ok
 #print axioms CnLaw.Generated.labor_contract_law_impl_numbering_ok
 #print axioms CnLaw.Generated.labor_contract_law_impl_increasing_ok
+#print axioms CnLaw.Generated.labor_dispatch_interim_rules_numbering_ok
+#print axioms CnLaw.Generated.labor_dispatch_interim_rules_increasing_ok
 #print axioms CnLaw.Generated.annual_leave_regulation_numbering_ok
 #print axioms CnLaw.Generated.annual_leave_regulation_increasing_ok
 #print axioms CnLaw.Generated.annual_leave_measures_numbering_ok
 #print axioms CnLaw.Generated.annual_leave_measures_increasing_ok
+#print axioms CnLaw.Generated.pension_transfer_measures_numbering_ok
+#print axioms CnLaw.Generated.pension_transfer_measures_increasing_ok
+#print axioms CnLaw.Generated.pension_transfer_opinions_numbering_ok
+#print axioms CnLaw.Generated.pension_transfer_opinions_increasing_ok
+
+#print axioms CnLaw.Semantics.PensionBenefitLocation.placement_at_household
+#print axioms CnLaw.Semantics.PensionBenefitLocation.placement_for_approved_transfer
+#print axioms CnLaw.Semantics.PensionBenefitLocation.placement_retains_iff
+#print axioms CnLaw.Semantics.PensionBenefitLocation.placement_age_boundary
+#print axioms CnLaw.Semantics.PensionBenefitLocation.temporary_keeps_original
+#print axioms CnLaw.Semantics.PensionBenefitLocation.transfer_moves_relationship
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolve_none_iff
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolve_household
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolve_current
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolve_former_iff
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolve_fallback_iff
+#print axioms CnLaw.Semantics.PensionBenefitLocation.current_119_120
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolve_empty_history
+#print axioms CnLaw.Semantics.PensionBenefitLocation.abc_chooses_b_then_c
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolveBenefit_ordinary
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolveBenefit_temporaryOnly
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolveBenefit_unverified_relationship
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolveBenefit_missing_eligibility_household
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolveBenefit_unconfirmed_eligibility
+#print axioms CnLaw.Semantics.PensionBenefitLocation.resolveBenefit_ignores_filing_household
+#print axioms CnLaw.Semantics.PensionBenefitLocation.temporaryOnlyExample_chooses_h
+#print axioms CnLaw.Semantics.PensionBenefitLocation.movedHouseholdExample_chooses_b
 #print axioms CnLaw.Generated.income_tax_law_numbering_ok
 #print axioms CnLaw.Generated.income_tax_law_increasing_ok
 #print axioms CnLaw.Generated.income_tax_impl_numbering_ok
@@ -296,6 +325,21 @@ import CnLaw
 #print axioms CnLaw.Semantics.NonFullTimeWork.weekly_boundary
 #print axioms CnLaw.Semantics.NonFullTimeWork.payment_cycle_boundary
 #print axioms CnLaw.Semantics.NonFullTimeWork.independent_checks_example
+
+-- Labor dispatch ratio (Interim Provisions Arts. 4, 25 and 27)
+#print axioms CnLaw.Semantics.LaborDispatchRatio.ordinary_needs_counts
+#print axioms CnLaw.Semantics.LaborDispatchRatio.unconfirmed_scope_requires_review
+#print axioms CnLaw.Semantics.LaborDispatchRatio.outside_scope_not_assessed
+#print axioms CnLaw.Semantics.LaborDispatchRatio.art25_exemption
+#print axioms CnLaw.Semantics.LaborDispatchRatio.ordinary_no_workforce_iff
+#print axioms CnLaw.Semantics.LaborDispatchRatio.ordinary_within_cap_iff
+#print axioms CnLaw.Semantics.LaborDispatchRatio.ordinary_above_cap_iff
+#print axioms CnLaw.Semantics.LaborDispatchRatio.genuine_outsourcing_irrelevant
+#print axioms CnLaw.Semantics.LaborDispatchRatio.art27_counts_both
+#print axioms CnLaw.Semantics.LaborDispatchRatio.no_dispatch_with_positive_direct
+#print axioms CnLaw.Semantics.LaborDispatchRatio.dispatch_only_above_cap
+#print axioms CnLaw.Semantics.LaborDispatchRatio.at_cap_then_one_more
+#print axioms CnLaw.Semantics.LaborDispatchRatio.acceptance
 
 -- First-hire double-wage period (including Interpretation (II) Arts. 6, 7, 9)
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.assess_none_iff
@@ -1344,6 +1388,9 @@ import CnLaw
 -- Unified structural paths and provision-level validity (Issue #136)
 #print axioms CnLaw.Sec.hasPath_nil
 #print axioms CnLaw.Sec.hasPath_paragraph
+#print axioms CnLaw.Sec.hasPath_positive
+#print axioms CnLaw.Sec.hasPath_take
+#print axioms CnLaw.Sec.hasPath_deep_mem
 #print axioms CnLaw.Loc.structuralPath_hasPath
 #print axioms CnLaw.DatedReference.pathPrefix_refl
 #print axioms CnLaw.DatedReference.pathPrefix_length_le
@@ -1361,6 +1408,7 @@ import CnLaw
 #print axioms CnLaw.DatedReference.resolveProvision_determined_sound
 #print axioms CnLaw.DatedReference.resolveProvisionWith_inForce_ancestors_authorized
 #print axioms CnLaw.DatedReference.resolveProvision_inForce_all_ancestors_inForce
+#print axioms CnLaw.DatedReference.resolveProvisionWith_inForce_unique_ancestor_authorized
 #print axioms CnLaw.DatedReference.resolveProvision_unknown_iff_no_match
 #print axioms CnLaw.DatedReference.resolveProvision_sibling_isolation
 #print axioms CnLaw.DatedReference.resolveProvision_direct_overrides_corpus
@@ -1547,6 +1595,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConsumerFraud.acceptance_examples
 #print axioms CnLaw.Generated.consumer_protection_law_numbering_ok
 #print axioms CnLaw.Generated.consumer_protection_law_increasing_ok
+#print axioms CnLaw.Generated.administrative_penalty_law_numbering_ok
+#print axioms CnLaw.Generated.administrative_penalty_law_increasing_ok
+#print axioms CnLaw.Generated.legal_aid_law_numbering_ok
+#print axioms CnLaw.Generated.legal_aid_law_increasing_ok
 #print axioms CnLaw.Generated.consumer_protection_impl_numbering_ok
 #print axioms CnLaw.Generated.consumer_protection_impl_increasing_ok
 
@@ -1670,6 +1722,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.VatGeneralMainline.convert_exact
 #print axioms CnLaw.Semantics.VatGeneralMainline.used_exact
 #print axioms CnLaw.Semantics.VatGeneralMainline.runWithAnnex_eq
+#print axioms CnLaw.Semantics.VatInputCredit.accepted_iff
+#print axioms CnLaw.Semantics.VatInputCredit.rejected_iff
+#print axioms CnLaw.Semantics.VatInputCredit.accepted_invoice_supported
+#print axioms CnLaw.Semantics.VatInputCredit.accepted_no_duplicate_ids
+#print axioms CnLaw.Semantics.VatInputCredit.accepted_matches_form
+#print axioms CnLaw.Semantics.VatInputCredit.runWithVerifiedInput_eq
+#print axioms CnLaw.Semantics.VatInputCredit.runWithVerifiedInput_rejects
 
 -- 城乡养老保险制度衔接暂行办法第5–7条
 #print axioms CnLaw.Generated.pension_system_transition_numbering_ok
@@ -1726,3 +1785,196 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_art224_window_squeeze_universal
 #print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_art224_max_announce_delay_squeeze
 #print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_full_lifecycle_concrete
+
+-- Organization, temporal territory, and cross-norm authority model (Issue #138)
+#print axioms CnLaw.Organization.FactStatus.and_eq_established_iff
+#print axioms CnLaw.Organization.FactStatus.and_undetermined_not_established
+#print axioms CnLaw.Organization.FactStatus.or_eq_negated_iff
+#print axioms CnLaw.Organization.FactStatus.all_eq_established_iff
+#print axioms CnLaw.Organization.intervalContains_end_excluded
+#print axioms CnLaw.Organization.intervalsOverlap_adjacent_false
+#print axioms CnLaw.Organization.intervalsOverlap_of_common_day
+#print axioms CnLaw.Organization.resolveTerritoryAt_active_sound
+#print axioms CnLaw.Organization.resolveTerritoryAt_malformed_conflict
+#print axioms CnLaw.Organization.referenceArea_without_relation_unanchored
+#print axioms CnLaw.Organization.resolveCodeAt_active_sound
+#print axioms CnLaw.Organization.noRetiredCodeReuseSince_rejects_post_cutover_reuse
+#print axioms CnLaw.Organization.resolveOrgAt_active_sound
+#print axioms CnLaw.Organization.resolveOrgAt_malformed_conflict
+#print axioms CnLaw.Organization.resolveOrgAt_overlap_conflict
+#print axioms CnLaw.Organization.hasActiveRelationAt_sound
+#print axioms CnLaw.Organization.evaluateAuthority_authorized_sound
+#print axioms CnLaw.Organization.distinct_actor_without_chain_never_authorized
+#print axioms CnLaw.Organization.specific_delegation_no_redelegation
+#print axioms CnLaw.Organization.undetermined_facts_never_authorized
+#print axioms CnLaw.Organization.inactive_grantee_never_authorized
+#print axioms CnLaw.Organization.unanchored_territory_never_authorized
+#print axioms CnLaw.Organization.evaluateAuthorityWithTerritories_territory_conflict
+#print axioms CnLaw.Organization.dynamicDivision_ended_not_anchored
+#print axioms CnLaw.Organization.fixedHistorical_before_begins_unanchored
+#print axioms CnLaw.Organization.resolveGrantById_unique_sound
+#print axioms CnLaw.Organization.tempAdjustment_outside_territory_unmodified
+#print axioms CnLaw.Organization.tempAdjustment_conflicting_duplicate_ref_case
+#print axioms CnLaw.Organization.tempAdjustment_unanchored_ref_area_not_saved_by_sibling
+#print axioms CnLaw.Organization.tempAdjustment_before_begins_unmodified
+#print axioms CnLaw.Organization.tempAdjustment_respects_text_notInForce
+#print axioms CnLaw.Organization.tempAdjustment_post_expiry_not_presumed
+#print axioms CnLaw.Organization.tempAdjustment_restored_unmodified_even_if_territory_unknown
+#print axioms CnLaw.Organization.tempAdjustment_unknown_territory_stays_undetermined
+#print axioms CnLaw.Organization.evaluateAdjustmentWithTerritories_unrelated_unmodified
+#print axioms CnLaw.Organization.evaluateAdjustmentWithTerritories_territory_conflict
+#print axioms CnLaw.Organization.verifyBoundaryExceptionAt_sound
+#print axioms CnLaw.Organization.resolveProvisionWithOrgCerts_inForce_ancestors_certified
+#print axioms CnLaw.Organization.evaluateProvisionApplicability_two_distinct_active_conflict
+#print axioms CnLaw.Organization.evaluateProvisionValidityAndApplicability_textValidity
+#print axioms CnLaw.Organization.evaluateProvisionValidityAndApplicability_caseApplicability
+#print axioms CnLaw.Organization.evaluateProvisionValidityAndApplicability_textFailures
+#print axioms CnLaw.Organization.evaluateProvisionValidityAndApplicabilityWithOrgCerts_textValidity
+#print axioms CnLaw.Organization.evaluateProvisionValidityAndApplicabilityWithOrgCerts_caseApplicability
+#print axioms CnLaw.Semantics.OrganizationAuthority.nextYmdDay_exact_bound
+#print axioms CnLaw.Semantics.OrganizationAuthority.orgTypeOfDepartment_agrees_with_legislation_art91
+#print axioms CnLaw.Semantics.OrganizationAuthority.matterKeyOfReserved_injective
+#print axioms CnLaw.Semantics.OrganizationAuthority.bridged_art12_authorized_implies_legislation_art12
+#print axioms CnLaw.Semantics.OrganizationAuthority.bridged_art12_prohibits_redelegation
+#print axioms CnLaw.Semantics.OrganizationAuthority.adminDivisionCodeAction2025_art6_iff
+#print axioms CnLaw.Semantics.OrganizationAuthority.recommended_standard_not_authority_source
+#print axioms CnLaw.Semantics.OrganizationAuthority.shanghai_2015_2016_merger_empirical_regression
+#print axioms CnLaw.Semantics.OrganizationAuthority.csrc_2023_reform_and_2024_organic_law_regression
+#print axioms CnLaw.Semantics.OrganizationAuthority.substantive_entrustment_and_art12_adapter_regression
+#print axioms CnLaw.Semantics.OrganizationAuthority.externalAmendment_predecessor_iff_successor
+#print axioms CnLaw.Semantics.OrganizationAuthority.ftz_2021_empirical_accounting_two_editions_and_isolation
+#print axioms CnLaw.Semantics.OrganizationAuthority.ftz_2021_joint_provision_evaluation
+#print axioms CnLaw.Semantics.OrganizationAuthority.hypothetical_code_and_post_expiry_branches_regression
+#print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_org_bridge_regression
+#print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_joint_evaluation
+
+-- Enterprise annuity vesting and account treatment under Articles 19–22.
+#print axioms CnLaw.Generated.enterprise_annuity_measures_numbering_ok
+#print axioms CnLaw.Generated.enterprise_annuity_measures_increasing_ok
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.agreed_rate_without_ground
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.agreed_rate_nondecreasing
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.from_outset_full
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.ground_overrides_schedule
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.full_at_or_after_eight_years
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.personal_always_vested
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.settlement_conserves
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.full_rate_vests_only_allocated
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.zero_rate_keeps_employer_in_enterprise
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.zero_balances
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.one_fen_split_exactly
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.credits_rejected_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.credits_conserve
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.credits_exhaust_balance
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.must_transfer_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.corporate_retention_without_receiving_plan
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.council_retention_requires_agreement
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.account_handling_preserves_worker_equity
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.six_year_resignation_vs_employer_termination
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.illustrative_vesting_deadline_boundary
+
+-- 《民法典》第 301、305–306 条及《物权编解释（一）》第 9、11–13 条按份共有处分与优先购买权
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.art301_two_thirds_and_joint_concrete
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.art301_zero_total_share_rejected
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.interp1_art11_notice_floor_at_least_15
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.interp1_art11_all_none_fallback_180
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.interp1_art11_deadline_cliffs_concrete
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.interp1_art9_inheritance_excluded
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.interp1_art13_internal_transfer_excluded
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.interp1_art12_material_alteration_and_none_claim
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.art306_competing_allocation_conserved
+#print axioms CnLaw.Semantics.CoOwnershipPreemption.art306_competing_allocation_concrete
+
+-- 《民法典》第 220、221、311 条及《物权编解释（一）》第 4、5、14、15、20 条异议/预告登记与善意取得阻断
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.art220_objection_15day_cliff_concrete
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.art221_prenotice_90day_cliff_concrete
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.interp1_art15_valid_objection_blocks_bona_fide
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.art221_valid_prenotice_unconsented_blocks_both
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.interp1_art15_seizure_blocks_bona_fide
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.interp1_art20_invalid_contract_blocks_bona_fide
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.interp1_art5_extinguished_claim_invalidates_prenotice
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.option_none_registry_branches
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.art220_no_lawsuit_after_15_days_expires
+#print axioms CnLaw.Semantics.RegistryProtectionBonaFide.bona_fide_block_and_release_concrete
+
+-- 《民法典》第 311、312、317、318 条动产善意取得、遗失物二年回复与一年归国家规则
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art311_art312_cliff_and_reimbursement_concrete
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art312_lost_property_recoverable_within_2_years
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art312_unknown_transferee_never_expires
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art312_reimbursement_equals_recourse
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art311_missing_good_faith_blocks_acquisition
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art317_embezzlement_forfeits_all_claims
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art317_honest_finder_preserves_claims
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art318_one_year_escheat_cliff_concrete
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art318_no_notice_never_escheats
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art318_within_365_days_never_escheats
+
+-- 《民法典》第 401、413、419、423、428、453、455 条流押流质清算、留置宽限期与最高额抵押确定
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art401_art428_forfeiture_clause_invariance
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art413_art455_liquidation_double_conservation
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art401_art413_liquidation_concrete
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art453_lien_60day_and_perishable_cliff_concrete
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art453_non_perishable_none_blocked_before_60
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art453_perishable_waives_grace
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art419_mortgage_limitation_protection
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art423_max_mortgage_2year_cliff_concrete
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art423_none_period_none_request_uncrystallized
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art423_statutory_event_immediately_crystallizes
+
+-- 《民法典》第 235、332、359、368–370、462 条用益物权期限、居住权与占有 1 年除斥期间
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.art332_art359_usufruct_terms_and_renewal_concrete
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.art332_rural_term_inclusion_ladder
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.art368_unregistered_habitation_never_active
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.art369_transfer_and_inheritance_always_prohibited
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.art370_death_always_extinguishes_habitation
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.art368_to_370_habitation_and_mortgage_priority_concrete
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.habitation_mortgage_strict_registration_order
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_exclusion_period_immune_to_suspension
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_none_claim_not_alive
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_vs_art235_one_year_cliff_concrete
+
+-- 《民法典》第 1134–1140 条六类遗嘱形式要件、打印遗嘱逐页签名与见证人资格排除
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1140_disqualified_witness_never_counts
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1134_holographic_requires_all_three_and_ymd
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1135_scribed_requires_two_qualified_witnesses
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1136_printed_missing_page2_signature_invalid_concrete
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1136_printed_any_invalid_page_invalidates_will
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1136_printed_empty_pages_invalid
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1137_audiovideo_requires_identity_date_and_witnesses
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1138_oral_invalid_when_emergency_ended_and_capable
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1138_oral_survives_if_emergency_ongoing_or_incapable_concrete
+#print axioms CnLaw.Semantics.WillFormalityRequirements.art1139_1140_notarized_and_witness_exclusion_concrete
+
+-- 《民法典》第 686–702 条及《担保制度解释》第 32 条保证方式推定、保证期间与主合同变动
+#print axioms CnLaw.Semantics.SuretyshipContract.art686_default_mode_is_general
+#print axioms CnLaw.Semantics.SuretyshipContract.art687_prior_execution_defense_and_exceptions_concrete
+#print axioms CnLaw.Semantics.SuretyshipContract.interp32_until_paid_off_falls_back_180
+#print axioms CnLaw.Semantics.SuretyshipContract.art692_early_agreed_resets_to_180_and_none_due
+#print axioms CnLaw.Semantics.SuretyshipContract.art692_art693_180day_cliff_and_dual_branch_concrete
+#print axioms CnLaw.Semantics.SuretyshipContract.art693_unclaimed_always_extinguishes
+#print axioms CnLaw.Semantics.SuretyshipContract.art695_unconsented_increase_capped_reduction_passes
+#print axioms CnLaw.Semantics.SuretyshipContract.art697_unconsented_transfer_released_joinder_unaffected
+#print axioms CnLaw.Semantics.SuretyshipContract.art690_max_amount_never_exceeds_cap
+#print axioms CnLaw.Semantics.SuretyshipContract.art699_701_702_defenses_and_cosurety_concrete
+
+-- 《民法典》第 1077 条离婚冷静期全 Option 日期状态机与双 30 日双向边界（结合第 201 条第 1 款）
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_all_none_no_application
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_phase1_30day_withdrawal_cliff_concrete
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_phase2_30day_cert_cliff_concrete
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_valid_withdrawal_blocks_certificate
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_late_withdrawal_ignored_under_para1
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_no_joint_apply_after_60_deemed_withdrawn
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_single_party_cannot_apply_for_cert
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_early_cert_apply_during_cooling_rejected
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_late_cert_apply_after_60_rejected
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_windows_strictly_disjoint
+
+
+-- Interpretive authority layer (有权/无权解释判定).
+#print axioms CnLaw.InterpretiveAuthority.local_court_never_authorized
+#print axioms CnLaw.InterpretiveAuthority.draft_carrier_not_authorized
+#print axioms CnLaw.InterpretiveAuthority.wrong_document_number_not_authorized
+#print axioms CnLaw.InterpretiveAuthority.pending_filing_is_not_incompetent
+#print axioms CnLaw.InterpretiveAuthority.pending_filing_keeps_binding_effect
+#print axioms CnLaw.InterpretiveAuthority.guidingPoint_not_forceOfLaw
+#print axioms CnLaw.InterpretiveAuthority.unauthorized_has_no_binding
+#print axioms CnLaw.InterpretiveAuthority.eligible_requires_basis_binding

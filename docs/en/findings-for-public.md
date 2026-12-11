@@ -571,6 +571,86 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 ---
 
+
+---
+
+### Civil Code Property Book Verification: Co-Ownership 2/3 Disposal Threshold & Preemptive Right Deadlines (Arts. 301, 305–306 & Property Interp. I Arts. 9, 11–13)
+
+`CnLaw/Semantics/CoOwnershipPreemption.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) of the two-thirds share threshold for co-owned property disposal, the four-tier statutory preemptive-right deadline hierarchy, statutory exclusions, and proportional allocation among competing co-owners.
+
+- **Exact 2/3 Cross-Multiplication Threshold & 15-Day Anti-Shortening Floor**: Uses exact `3 * consentingShare ≥ 2 * totalShare` arithmetic (66/100 rejected, 67/100 and 2/3 approved, joint co-ownership requiring unanimity) and proves that under Property Interp. I Art. 11(2) a notice specifying fewer than 15 days is floored at `deliveryDay + 15`, while the all-`none` unnotified fallback resolves to `transferDay + 180` ([`art301_two_thirds_and_joint_concrete`](../../CnLaw/Semantics/CoOwnershipPreemption.lean), [`interp1_art11_deadline_cliffs_concrete`](../../CnLaw/Semantics/CoOwnershipPreemption.lean)).
+- **Exclusions & Proportional Allocation Conservation**: Proves exclusions for inheritance/legacy (Art. 9), internal co-owner transfers (Art. 13), and material term alterations (Art. 12), and establishes universal conservation `allocA + allocB + rem = transferredShare` under Art. 306(2) ([`art306_competing_allocation_conserved`](../../CnLaw/Semantics/CoOwnershipPreemption.lean)).
+
+
+---
+
+### Civil Code Property Book Verification: Objection & Pre-Notice Registration Expiry and Bona Fide Acquisition Bars (Arts. 220–221, 311 & Property Interp. I Arts. 4–5, 14–15, 20)
+
+`CnLaw/Semantics/RegistryProtectionBonaFide.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) of the 15-day objection-registration expiry, the 90-day pre-notice registration expiry and claim-extinguishment termination, and their statutory blocking effects on immovable bona fide acquisition.
+
+- **15-Day Objection & 90-Day Pre-Notice Cliffs**: Verifies exact day-15 vs. day-16 objection expiry when no lawsuit is filed, day-90 vs. day-91 pre-notice expiry when no final registration is applied for, immediate termination upon claim extinguishment, and the synchronized blocking and lifting of bona fide acquisition ([`art220_objection_15day_cliff_concrete`](../../CnLaw/Semantics/RegistryProtectionBonaFide.lean), [`art221_prenotice_90day_cliff_concrete`](../../CnLaw/Semantics/RegistryProtectionBonaFide.lean), [`bona_fide_block_and_release_concrete`](../../CnLaw/Semantics/RegistryProtectionBonaFide.lean)).
+- **Universal Statutory Bars**: Proves that any active objection registration, unconsented active pre-notice registration, recorded judicial seizure (Interp. I Art. 15(1)–(3)), or void/revoked transfer contract (Interp. I Art. 20) universally defeats immovable bona fide acquisition.
+
+
+---
+
+### Civil Code Property Book Verification: Movable Bona Fide Acquisition, 2-Year Lost Property Recovery & 1-Year State Escheat (Arts. 311–312, 317–318)
+
+`CnLaw/Semantics/LostPropertyAcquisition.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) of immediate bona fide acquisition for entrusted movables, the 2-year recovery right for lost property, auction/licensed-dealer reimbursement and recourse conservation, finder embezzlement forfeiture, and 1-year state escheat after public notice.
+
+- **2-Year (730-Day) Recovery Cliff & Reimbursement-Recourse Equality**: Contrasts immediate acquisition for entrusted movables against lost property where an owner who learns of the transferee on day 100 can recover on day 830 (reimbursing 50,000 RMB with an equal 50,000 RMB recourse claim if bought at auction/licensed dealer, or 0 RMB via private sale) but loses recovery on day 831 ([`art311_art312_cliff_and_reimbursement_concrete`](../../CnLaw/Semantics/LostPropertyAcquisition.lean), [`art312_reimbursement_equals_recourse`](../../CnLaw/Semantics/LostPropertyAcquisition.lean)).
+- **Embezzlement Forfeiture & 1-Year (365-Day) Escheat Cliff**: Proves that finder embezzlement zeroes both custody expenses and promised rewards ([`art317_embezzlement_forfeits_all_claims`](../../CnLaw/Semantics/LostPropertyAcquisition.lean)), and that unclaimed lost property escheats to the State on day 366 (never on day 365 or when `noticePublishedDay = none`) ([`art318_one_year_escheat_cliff_concrete`](../../CnLaw/Semantics/LostPropertyAcquisition.lean)).
+
+
+---
+
+### Civil Code Property Book Verification: Forfeiture-Clause Conversion, 60-Day Lien Grace, Mortgage Limitation & Max-Amount Crystallization (Arts. 401, 413, 419, 423, 428, 453, 455)
+
+`CnLaw/Semantics/SecurityLiquidationAndLimits.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) of forfeiture-clause liquidation conversion and double conservation, the 60-day lien grace period with its perishable exception, mortgage main-claim limitation protection, and 2-year maximum-amount mortgage crystallization.
+
+- **Forfeiture-Clause Invariance & Double Conservation**: Proves that pre-maturity forfeiture clauses (Arts. 401, 428) neither transfer direct title nor extinguish statutory priority, and universally preserve both `payout + surplus = proceeds` and `payout + deficiency = debt` (e.g., 600,000 RMB debt on 1,000,000 RMB collateral returns 400,000 RMB surplus to the owner, [`art401_art428_forfeiture_clause_invariance`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean), [`art413_art455_liquidation_double_conservation`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)).
+- **60-Day Lien Grace, Art. 419 Limitation & Art. 423 2-Year Crystallization Cliffs**: Verifies day-59 vs. day-60 lien realization and day-0 perishable waiver ([`art453_lien_60day_and_perishable_cliff_concrete`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)), Art. 419 limitation expiry ([`art419_mortgage_limitation_protection`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)), and Art. 423 day-729 vs. day-730 crystallization with immediate statutory-event override ([`art423_max_mortgage_2year_cliff_concrete`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)).
+
+
+---
+
+### Civil Code Property Book Verification: Usufruct Terms, Habitation Right & 1-Year Possession Exclusion Period (Arts. 235, 332, 359, 368–370, 462)
+
+`CnLaw/Semantics/UsufructHabitationPossession.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) of rural land contract term ladders, residential automatic renewal, habitation right registration/non-transferability/extinguishment and mortgage priority, and the 1-year exclusion period for possession recovery.
+
+- **Usufruct Term Ladder & Habitation Right Boundaries**: Proves the statutory inclusion ladder `arable (30y) ⊆ grassland (30–50y) ⊆ forest (30–70y)` and residential auto-renewal ([`art332_rural_term_inclusion_ladder`](../../CnLaw/Semantics/UsufructHabitationPossession.lean)), establishes that unregistered (`none`) habitation rights never activate, transfer/inheritance remains universally prohibited regardless of attempted clauses, death always extinguishes the right, and habitation vs. mortgage priority follows strict registration order ([`art369_transfer_and_inheritance_always_prohibited`](../../CnLaw/Semantics/UsufructHabitationPossession.lean), [`habitation_mortgage_strict_registration_order`](../../CnLaw/Semantics/UsufructHabitationPossession.lean)).
+- **Art. 462(2) 1-Year Exclusion Period Immunity to Tolling**: Proves that possession recovery survives on day 365 and extinguishes on day 366 regardless of any claimed suspension days, while the owner's Art. 235 vindication claim is unaffected ([`art462_exclusion_period_immune_to_suspension`](../../CnLaw/Semantics/UsufructHabitationPossession.lean), [`art462_vs_art235_one_year_cliff_concrete`](../../CnLaw/Semantics/UsufructHabitationPossession.lean)).
+
+
+---
+
+### Civil Code Succession Book Verification: Six Statutory Will Formalities & Witness Disqualification (Arts. 1134–1140)
+
+`CnLaw/Semantics/WillFormalityRequirements.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) covering all six statutory will forms (holographic, scribed, printed, audio-video, oral, notarized) together with Article 1140 witness disqualifications.
+
+- **Per-Page Printed Will Enforcement (Art. 1136)**: Universally proves that any single non-compliant page (missing testator signature, fewer than 2 qualified witness signatures, or incomplete `Option Nat` year/month/day) or an empty page list invalidates the entire printed will, anchored by a concrete 3-page test where page 2 lacks a testator or second witness signature ([`art1136_printed_missing_page2_signature_invalid_concrete`](../../CnLaw/Semantics/WillFormalityRequirements.lean), [`art1136_printed_any_invalid_page_invalidates_will`](../../CnLaw/Semantics/WillFormalityRequirements.lean)).
+- **Oral Will Dual-Condition Expiry & Witness Exclusions (Arts. 1138, 1140)**: Proves that an oral will becomes invalid whenever the emergency has ended and the testator is able to make a written or audio-video will (while surviving if the emergency continues or the testator remains unable), and proves that all three categories under Art. 1140 are excluded from the two-witness count across scribed, audio-video, and oral wills ([`art1138_oral_invalid_when_emergency_ended_and_capable`](../../CnLaw/Semantics/WillFormalityRequirements.lean), [`art1140_disqualified_witness_never_counts`](../../CnLaw/Semantics/WillFormalityRequirements.lean)).
+
+
+---
+
+### Civil Code Contracts Book Verification: Suretyship Core Rules (Arts. 686–702 & Security Interp. Art. 32)
+
+`CnLaw/Semantics/SuretyshipContract.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) complementary to `MixedJointGuarantee.lean` (which focuses on Art. 392 mixed collateral and models Arts. 692–694 with externally determined calendar expiry dates): this module provides a unified chapter-wide model with 180-day decidable anchors and adds verification for Arts. 686, 687, 690, 695, 697, 699, 701, 702, and Security Interp. Art. 32.
+
+- **Default General Suretyship & 180-Day Guarantee-Period Cliffs**: Proves that omitted/unclear mode clauses default to general suretyship (Art. 686), verifies the four Art. 687 exceptions, and establishes that "until paid off" (Security Interp. Art. 32) and early/equal agreed periods reset to `dueDay + 180`, with exact day-280 vs. day-281 cliffs and dual-branch extinguishment when the wrong remedy is used or no action is taken ([`art686_default_mode_is_general`](../../CnLaw/Semantics/SuretyshipContract.lean), [`art692_art693_180day_cliff_and_dual_branch_concrete`](../../CnLaw/Semantics/SuretyshipContract.lean)).
+- **Modification, Transfer, Cap & Defense Bounds**: Universally proves unconsented increases are capped while reductions pass through (Art. 695), unconsented debt transfers release the surety while third-party joinder leaves liability intact (Art. 697), maximum-amount suretyship never exceeds its cap (Art. 690), and debtor defenses survive debtor waiver (Art. 701) alongside Art. 702 setoff/rescission reductions ([`art695_unconsented_increase_capped_reduction_passes`](../../CnLaw/Semantics/SuretyshipContract.lean), [`art699_701_702_defenses_and_cosurety_concrete`](../../CnLaw/Semantics/SuretyshipContract.lean)).
+
+
+---
+
+### Civil Code Marriage & Family Book Verification: Divorce Cooling-Off Period Full `Option Nat` State Machine (Arts. 1077 & 201(1))
+
+`CnLaw/Semantics/DivorceCoolingOff.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) complementary to `DivorceRegistration.lean`: both model Article 1077, with the existing module using relative day offsets plus Art. 203 statutory holiday extensions, while this module uses absolute `Option Nat` dates (`[appDay + 1, appDay + 30]` under Art. 201(1) and `[appDay + 31, appDay + 60]`) to cover all-`none`, late-withdrawal, and early-application branches.
+
+- **Dual 30-Day Start/End Cliffs & Window Disjointness**: Anchors receipt on day 100 under Art. 201(1) (excluding the receipt day itself) to verify day-100 withdrawal is `false`, day-101 through day-130 unilateral withdrawal is `true` and blocks certificate issuance, day-131 withdrawal no longer falls under para. 1, days 131–160 allow joint certificate application, day-161 / `none` triggers deemed withdrawal, and the two 30-day windows are universally disjoint ([`art1077_phase1_30day_withdrawal_cliff_concrete`](../../CnLaw/Semantics/DivorceCoolingOff.lean), [`art1077_phase2_30day_cert_cliff_concrete`](../../CnLaw/Semantics/DivorceCoolingOff.lean), [`art1077_windows_strictly_disjoint`](../../CnLaw/Semantics/DivorceCoolingOff.lean)).
+- **All-`none` Fallback & Personal-Appearance Guard**: Universally proves `applicationReceivedDay = none` yields `.noApplication`, `bothInPerson = false` blocks joint certificate application, and a timely unilateral withdrawal always blocks certificate issuance ([`art1077_all_none_no_application`](../../CnLaw/Semantics/DivorceCoolingOff.lean), [`art1077_valid_withdrawal_blocks_certificate`](../../CnLaw/Semantics/DivorceCoolingOff.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.
@@ -581,6 +661,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input credit and additional credit remain separate; the synthetic second period yields 40 fen payable. The check does not validate eligibility, rounding or filing.
 
+## Worked example of enterprise annuity vesting on changing jobs
+
+The same illustrative plan vests one eighth per completed year. After six years, RMB 3,000 of RMB 4,000 in credited employer contributions and returns vests on ordinary voluntary resignation with no other full-vesting ground. Changing only the reason to dismissal by the employer without worker fault vests all RMB 4,000 under Art. 20 item (3). Personal contributions and returns vest in both cases. Transfer or retention under Art. 22 does not change the vested amount. This is a rule check. [Lean](../../CnLaw/Semantics/EnterpriseAnnuity.lean)
+
 ## VAT rate treatment under Articles 12 and 13
 
 For 9% and 13%, a verified single transaction with the 9% activity principal uses 9%. Verified multiple transactions with sales amounts not separately accounted for use 13%. Merely missing evidence does not trigger the higher rate. [Lean](../../CnLaw/Semantics/VatRateEdges.lean) · [模型边界 / Scope](../vat-rate-edges.md)
@@ -588,6 +672,10 @@ For 9% and 13%, a verified single transaction with the 9% activity principal use
 ## Exact output-tax calculation at ordinary positive rates
 
 RMB 100 at 13% gives RMB 13 of mathematical output tax. A fractional-fen line is not rounded by this check. Actual 0B01 remains linked to the after-deduction rows of the schedule. [Lean](../../CnLaw/Semantics/VatDomesticOutput.lean) · [模型边界 / Scope](../vat-domestic-output.md)
+
+## How do verified domestic special VAT invoices feed 0B02?
+
+For two eligible special VAT invoices with RMB 13 and RMB 9 of VAT confirmed for deduction this period, general-item 0B02 is RMB 22 if there are no other input amounts or input tax for immediate refund items. Invoices with duplicate canonical IDs in the list, incomplete evidence, and mixed uses requiring allocation are rejected by this model. Missing information is not zero. The model does not verify invoices or determine legal eligibility. [Lean](../../CnLaw/Semantics/VatInputCredit.lean)
 
 ## How does a court determine interest on a private loan?
 
@@ -620,6 +708,10 @@ Suppose an agency refuses work-injury benefits because the worker has sued the t
 ### Annual leave after one employer change in a 365-day year
 
 A continuously employed worker in the five-day band spends 151 calendar days with one employer and 214 with another. Each period rounds down to two days. If the worker already took two days with the former employer, zero days are payable as untaken leave when leaving. If the new employer schedules its two days and the worker takes them, actual leave totals four days. A split of 146 and 219 days yields five days of actual leave if the worker takes the full allocations of two and three. Lean checks every split. Any claim for additional leave or payment in an individual case remains for legal review. [Provisions and assumptions](legal-mapping.md#annual-leave-proration-when-an-employee-changes-employers-within-a-year) · [Issue #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)
+
+### Pension benefit location after cross-province employment
+
+Rule check: once the person qualifies for benefits, with the current basic pension relationship in non-household province C and 180, 120 and 119 credited months in A, B and C respectively, B is selected. At 120 months in C, C is selected. This follows the statutory order and threshold and is not classified as a defect. [Lean theorems and example](../../CnLaw/Semantics/PensionBenefitLocation.lean)
 
 ## How successive receipts discharge both debts
 
@@ -724,3 +816,7 @@ For one transfer with basis 100, a first receipt of 40 leaves basis 60 and no ta
 ## Legacy acceptance and parties to proceedings
 
 In the hypothetical 75-day delay, the same 27 March declaration has opposite outcomes under the two anchor readings. If the gift was known before death but the notice-of-death date is missing, the case reading still uses death and the draft reading remains unresolved. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#legacy-acceptance-and-parties-to-proceedings)
+
+## Labor Dispatch 10% Cap
+
+This verifies the existing rule. With 90 direct hires and 10 dispatched workers, the ratio is exactly 10%. Adding one dispatched worker raises it to 11/101, above the cap. Nominally outsourced staff found to be dispatched count in both numerator and denominator. Genuine outsourcing is excluded, and statutory ratio exemptions are treated separately. [Provisions, proofs and scope](legal-mapping.md#labor-dispatch-10-cap-and-article-25-exemptions)

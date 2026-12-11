@@ -3,10 +3,12 @@ import hashlib
 import json
 import pathlib
 import unittest
+from dataclasses import asdict
 
+from build_skeleton import historical_ref_details
 from court_sources import OfficialSource, _OfficialRedirectHandler, _validate_url, extract_official_text
 from fetch_corpus import SPECS
-from parsers import parse_single_markdown, parse_unnumbered_reply
+from parsers import Article, Paragraph, child_paths, extract_refs_for_corpus, parse_single_markdown, parse_unnumbered_reply
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -78,12 +80,14 @@ class CourtSourceTests(unittest.TestCase):
 
 class LaborSnapshotTests(unittest.TestCase):
     counts = {
+        "labor_dispatch_interim_rules": 29,
         "labor_dispute_interp1": 54,
         "labor_dispute_interp2": 21,
         "public_institution_service_reply": 0,
         "trade_union_law_interp": 8,
         "work_injury_admin_interp": 10,
         "public_institution_personnel_interp": 3,
+        "enterprise_annuity_measures": 32,
     }
 
     def test_pinned_official_bodies_and_numbering(self):
@@ -111,17 +115,180 @@ class LaborSnapshotTests(unittest.TestCase):
                                  ["一", "二"])
         self.assertEqual(ids, set(self.counts))
 
+    def test_dispatch_quota_paragraphs_and_references(self):
+        statute_ids = ("labor_dispatch_interim_rules", "labor_contract_law")
+        articles = {
+            statute_id: {
+                article.article_no: article
+                for article in parse_single_markdown(
+                    statute_id, ROOT / "corpus" / f"{statute_id}.md", f"corpus/{statute_id}.md",
+                )
+            }
+            for statute_id in statute_ids
+        }
+        dispatch, labor = statute_ids
+        self.assertEqual(
+            [len(articles[dispatch][n].paragraphs) for n in (4, 25, 27, 28, 29)], [3, 1, 1, 3, 1],
+        )
+        self.assertEqual(len(articles[labor][66].paragraphs), 3)
+        resolved = {(r.source_article, r.source_para, r.target_law_id, r.target_article, r.target_para)
+                    for r in extract_refs_for_corpus(articles)
+                    if r.source_law_id == dispatch and r.resolved and not r.is_external}
+        self.assertIn((4, 2, dispatch, 4, 1), resolved)
+        self.assertIn((13, 1, dispatch, 12, 1), resolved)
+        self.assertIn((24, 1, labor, 92, 2), resolved)
+
+    def test_enterprise_annuity_positions_and_termination_reference(self):
+        law = "enterprise_annuity_measures"
+        relative = f"corpus/{law}.md"
+        articles = {a.article_no: a for a in parse_single_markdown(law, ROOT / relative, relative)}
+        self.assertEqual([len(articles[n].paragraphs) for n in range(19, 23)], [2, 1, 2, 2])
+        self.assertEqual(child_paths(articles[20]), [[1, n] for n in range(1, 6)])
+        self.assertEqual(len(articles[32].paragraphs), 2)
+        self.assertIn((20, 1, 12, None), [
+            (r.source_article, r.source_para, r.target_article, r.target_para)
+            for r in extract_refs_for_corpus({law: articles})
+            if r.resolved and r.target_law_id == law
+        ])
+
     def test_partial_repeal_is_structural_and_historical(self):
         snapshot = json.loads((ROOT / "reports/skeleton_audit.json").read_text(encoding="utf-8"))
-        expected = {"law_id": "labor_dispute_interp1", "article": 32, "paragraph": 1,
-                    "effective_date": "2025-09-01", "authority_id": "labor_dispute_interp2",
-                    "authority_article": 21}
-        self.assertIn(expected, snapshot["repealed_paragraphs"])
-        self.assertFalse(any(r["law_id"] == expected["law_id"] and r["article"] == 32
-                             and r["paragraph"] != 1 for r in snapshot["repealed_paragraphs"]))
-        self.assertIn(("labor_dispute_interp2#art21p1", "labor_dispute_interp1#art32p1"),
-                      [(r["source"], r["target"]) for r in snapshot["historical_ref_details"]])
+        law = "labor_dispute_interp1"
+        authority = "labor_dispute_interp2"
+        spec = next(s for s in SPECS if s.id == law)
+        (repeal,) = [row for row in snapshot["repealed_paragraphs"] if row["law_id"] == law]
+        self.assertEqual(repeal, {"law_id": law, **asdict(spec.repealed_paragraphs[0])})
+        self.assertEqual((repeal["article"], repeal["paragraph"]), (32, 1))
+        (ref,) = [row for row in snapshot["historical_ref_details"]
+                  if row["source"] == f"{authority}#art21p1" and row["target"] == f"{law}#art32p1"]
+        evidence = ref["repeal_authority"]
+        self.assertEqual(evidence["source_file"], f"corpus/{authority}.md")
+        self.assertEqual(evidence["line"], 111)
+        self.assertEqual(evidence["sentence"], repeal["authority_evidence"]["sentence"])
+        source_bytes = (ROOT / evidence["source_file"]).read_bytes()
+        self.assertEqual(hashlib.sha256(source_bytes).hexdigest(),
+                         repeal["authority_evidence"]["source_sha256"])
+        self.assertIn(evidence["sentence"], source_bytes.decode("utf-8").splitlines()[evidence["line"] - 1])
+        self.assertEqual(evidence["effective_date"], "2025-09-01")
         self.assertGreaterEqual(snapshot["totals"]["in_scope_resolved_refs"], 171)
+
+
+class RepealAuthorityTests(unittest.TestCase):
+    target = "labor_dispute_interp1"
+    authority = "labor_dispute_interp2"
+    citation = ("《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》"
+                "（法释〔2020〕26号）第三十二条第一款")
+    repeal_sentence = f"{citation}同时废止。"
+    ordinary_sentence = f"适用{citation}。"
+
+    @staticmethod
+    def source_bytes(paragraphs, article=21):
+        return ("\n" * 10 + f"第{article}条 " + "\n\n".join(paragraphs) + "\n").encode("utf-8")
+
+    def report(self, paragraphs, *, article=21, sentence=None, reviewed_source=None,
+               authority_paragraph=1, **overrides):
+        source_file = pathlib.Path("synthetic.md")
+        supplied = self.source_bytes(paragraphs, article)
+        reviewed = supplied if reviewed_source is None else reviewed_source
+        (source,) = parse_single_markdown(
+            self.authority, source_file, source_file.name, source_bytes=supplied,
+        )
+        target = Article(self.target, 32, "",
+                         [Paragraph(1, "目标。", items=["（一）子项。"]), Paragraph(2, "同条第二款。")],
+                         [], "target.md", 1)
+        statutes = {self.authority: {article: source}, self.target: {32: target}}
+        row = {
+            "law_id": self.target, "article": 32, "paragraph": 1,
+            "authority_id": self.authority, "authority_article": 21,
+            "effective_date": "2025-09-01",
+            "authority_evidence": {
+                "paragraph": authority_paragraph,
+                "sentence": sentence or self.repeal_sentence,
+                "source_sha256": hashlib.sha256(reviewed).hexdigest(),
+            },
+            **overrides,
+        }
+        refs = [r for r in extract_refs_for_corpus(statutes) if r.resolved and not r.is_external]
+        digests = {self.authority: hashlib.sha256(supplied).hexdigest()}
+        return historical_ref_details(refs, [row], statutes, digests)
+
+    def test_exact_paragraph_and_target(self):
+        preceding = "此前公告使用“有关规定”一词。"
+        first, second = self.report([preceding + self.repeal_sentence, self.ordinary_sentence])
+        self.assertEqual(first["repeal_authority"]["line"], 11)
+        self.assertEqual(first["repeal_authority"]["sentence"], self.repeal_sentence)
+        self.assertNotIn("repeal_authority", second)
+        self.assertEqual(second["words"], self.citation)
+
+    def test_missing_or_unproven_evidence_preserves_reference(self):
+        for paragraphs, options in (
+            ([self.ordinary_sentence], {"article": 20}),
+            ([self.repeal_sentence], {"article": 20}),
+            ([self.ordinary_sentence], {}),
+            ([self.ordinary_sentence], {"sentence": self.ordinary_sentence}),
+            ([self.repeal_sentence], {"authority_evidence": None}),
+            ([self.repeal_sentence], {"sentence": f"{self.citation}废止。"}),
+            ([self.repeal_sentence], {"authority_paragraph": 2}),
+            ([self.repeal_sentence], {"end_reason": "superseded"}),
+            ([self.repeal_sentence], {"end_reason": "expired"}),
+            ([self.repeal_sentence], {"path": [1, 1]}),
+            ([f"{self.citation}第一项同时废止。"], {
+                "sentence": f"{self.citation}第一项同时废止。",
+            }),
+        ):
+            with self.subTest(paragraphs=paragraphs, options=options):
+                (ref,) = self.report(paragraphs, **options)
+                self.assertEqual(ref["target"], f"{self.target}#art32p1")
+                self.assertIn("words", ref)
+                self.assertNotIn("repeal_authority", ref)
+
+    def test_context_drift_preserves_unannotated_reference(self):
+        reviewed = self.source_bytes([self.repeal_sentence])
+        contexts = (
+            f"引述：{self.repeal_sentence}",
+            f"此前公告载明：“此处引录其他材料。{self.repeal_sentence}”",
+            f"附注（此处引录其他材料。{self.repeal_sentence}）",
+            f"附注〔此处引录其他材料。{self.repeal_sentence}〕",
+            f"附注【此处引录其他材料。{self.repeal_sentence}】",
+            f"附注〝此处引录其他材料。{self.repeal_sentence}〞",
+            f"附注（【此处引录其他材料。{self.repeal_sentence}】）",
+        )
+        for context in contexts:
+            with self.subTest(context=context):
+                (ref,) = self.report([context], reviewed_source=reviewed)
+                self.assertEqual(ref["words"], self.citation)
+                self.assertNotIn("repeal_authority", ref)
+
+    def test_identical_source_paragraph_with_changed_earlier_context(self):
+        unchanged_paragraph = self.repeal_sentence
+        approved = ["本解释自2025年9月1日起施行。", unchanged_paragraph]
+        reviewed = self.source_bytes(approved)
+        (ref,) = self.report(approved, reviewed_source=reviewed, authority_paragraph=2)
+        self.assertEqual(ref["repeal_authority"]["line"], 13)
+
+        (ref,) = self.report(["此前公告载明：“", unchanged_paragraph],
+                             reviewed_source=reviewed, authority_paragraph=2)
+        self.assertEqual(ref["source"], f"{self.authority}#art21p2")
+        self.assertEqual(ref["words"], self.citation)
+        self.assertNotIn("repeal_authority", ref)
+
+    def test_coalesced_repetitions_preserve_first_citation_without_annotation(self):
+        other_wording = self.citation.replace("《", "").replace("》", "")
+        for text, first_words in (
+            (f"适用{other_wording}。{self.repeal_sentence}", other_wording),
+            (f"{self.repeal_sentence}适用{other_wording}。", self.citation),
+            (self.repeal_sentence * 2, self.citation),
+        ):
+            with self.subTest(text=text):
+                (ref,) = self.report([text])
+                self.assertEqual(ref["words"], first_words)
+                self.assertNotIn("repeal_authority", ref)
+
+    def test_coordinated_targets_are_not_single_paragraph_evidence(self):
+        sentence = f"{self.citation}、第二款同时废止。"
+        refs = self.report([sentence], sentence=sentence)
+        self.assertEqual(len(refs), 2)
+        self.assertTrue(all("repeal_authority" not in ref for ref in refs))
 
 
 if __name__ == "__main__":

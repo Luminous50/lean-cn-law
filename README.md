@@ -8,10 +8,14 @@
 [![Pages](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law.github.io/pages.yml?branch=main&label=Pages)](https://lean-cn-law.github.io/)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-181830.svg)](lean-toolchain)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-1854C0.svg)](LICENSE)
+[![Awesome Formal Law: #1 CN](https://img.shields.io/badge/awesome--formal--law-Listed_%231_CN-2e7d32.svg)](https://github.com/lexifina/awesome-formal-law)
+[![GitHub Stars](https://img.shields.io/github/stars/lean-cn-law/lean-cn-law?style=flat&color=f59e0b)](https://github.com/lean-cn-law/lean-cn-law/stargazers)
 
 LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化与机器验证项目**，旨在逐步为现行法律、行政法规与司法解释建立可机检的逻辑与数学模型，在法律适用与修订前发现隐蔽的计算断崖、条文盲区与逻辑冲突，并检验修法草案的完备性。
 
-目前已完成第一期试点（v0.1，6 部权威文本、284 条）。第二阶段已贯通《民法典》七编及附则全部 1,260 条，并完成《公司法》《企业破产法》《刑法》总则重点规则与 32 件劳动及民事司法文本的专题核验。全库现有 **54 份现行语料（民法典分编、附则分列）、3,083 条编号条文 + 1 份无条号批复、986 处库内有效互引 + 1 处历史定位、129 个模型库及入口 `.lean` 文件、1,024 条公开定理与 22 项登记发现（16 项沿用定性、6 项待复核）**。最新进展与在审工作见 [项目现状与在审队列](docs/STATUS.md)，长期规划见 [演进路线图](docs/ROADMAP.md) 与 [第二期研究报告](https://lean-cn-law.github.io/research/phase-2.html)。
+目前已完成第一期试点（v0.1，6 部权威文本、284 条）与第二阶段（v0.2，《民法典》全 1,260 条及商刑支柱主干），正在推进第三阶段全量批量编译与全网体检。<!-- status-summary:start -->
+全库现有 **72 份现行语料（含 2 个历史版本）、3,919 条编号条文 + 2 处无条号正文节点、1,117 处库内有效互引 + 0 处历史定位、207 个 `.lean` 源文件、1,790 条全量通过公理审计的公开定理与 16 项登记发现（0 项沿用定性、0 项待复核）**，并已入选 [`lexifina/awesome-formal-law`](https://github.com/lexifina/awesome-formal-law) 中国区首位。
+<!-- status-summary:end --> 最新实时仪表盘见 [项目状态页](docs/STATUS.md)，文档总览见 [文档导航](docs/README.md)，长期规划见 [演进路线图](docs/ROADMAP.md) 与 [第二期研究报告](https://lean-cn-law.github.io/research/phase-2.html)。
 
 ---
 
