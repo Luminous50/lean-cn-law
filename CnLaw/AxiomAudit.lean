@@ -397,6 +397,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.art15_scope_iff
 
 -- Labor dispute judicial interpretations: bounded rule cases
+#print axioms CnLaw.Semantics.NoncompeteCompensation.national_fallback
+#print axioms CnLaw.Semantics.NoncompeteCompensation.national_valid_amount
+#print axioms CnLaw.Semantics.NoncompeteCompensation.unresolved_amount
+#print axioms CnLaw.Semantics.NoncompeteCompensation.fallback_after_finding
+#print axioms CnLaw.Semantics.NoncompeteCompensation.shenzhen_floor
+#print axioms CnLaw.Semantics.NoncompeteCompensation.claim_due_iff
+#print axioms CnLaw.Semantics.NoncompeteCompensation.equal_months
+#print axioms CnLaw.Semantics.NoncompeteCompensation.unresolved_or_outside_iff
+#print axioms CnLaw.Semantics.NoncompeteCompensation.release_request_iff
+#print axioms CnLaw.Semantics.NoncompeteCompensation.shanghai_eleven_months
+#print axioms CnLaw.Semantics.NoncompeteCompensation.exact_boundaries
+
 #print axioms CnLaw.Semantics.LaborDispute.repeal_boundary
 #print axioms CnLaw.Semantics.LaborDispute.repeal_preserves_paragraph_two
 #print axioms CnLaw.Semantics.LaborDispute.repeal_paragraph_one_from_20250901
@@ -712,6 +724,24 @@ import CnLaw
 #print axioms CnLaw.Semantics.PrivateLending.overdueInterest_no_claim
 #print axioms CnLaw.Semantics.PrivateLending.overdueInterest_before_default
 #print axioms CnLaw.Semantics.PrivateLending.overdueInterest_first_day
+
+-- Owner roll and delivered paper ballots: local silence rules.
+#print axioms CnLaw.Semantics.OwnersBallots.area_source_priority
+#print axioms CnLaw.Semantics.OwnersBallots.missing_area_iff
+#print axioms CnLaw.Semantics.OwnersBallots.same_voter_preserves_area
+#print axioms CnLaw.Semantics.OwnersBallots.missing_evidence_blocks_count
+#print axioms CnLaw.Semantics.OwnersBallots.before_deadline
+#print axioms CnLaw.Semantics.OwnersBallots.abstention_and_silence
+#print axioms CnLaw.Semantics.OwnersBallots.missing_silence_rule
+#print axioms CnLaw.Semantics.OwnersBallots.title_grouping_example
+#print axioms CnLaw.Semantics.OwnersBallots.incomplete_register_examples
+#print axioms CnLaw.Semantics.OwnersBallots.renewal_register_counts
+#print axioms CnLaw.Semantics.OwnersBallots.three_renewal_tallies
+#print axioms CnLaw.Semantics.OwnersBallots.unequal_areas_and_unresolved_majorities
+#print axioms CnLaw.Semantics.OwnersBallots.paper_majority_conflict
+#print axioms CnLaw.Semantics.OwnersBallots.renewal_decisions
+
+-- Private Lending Judicial Interpretation (2020 2nd Amendment) Arts. 25-27, 29
 #print axioms CnLaw.Semantics.PrivateLending.art25_protected_le_bounds
 #print axioms CnLaw.Semantics.PrivateLending.art25_protected_eq_agreed_iff
 #print axioms CnLaw.Semantics.PrivateLending.art26_actual_principal_some_iff
@@ -1334,6 +1364,32 @@ import CnLaw
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.outside_notice_window_stays_open
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.substantive_conditions_unconfirmed_stay_open
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.audit_entry_closed_in_two_steps
+
+-- 《公司法》第 68、73、120、124、125、139 条董事会双过半与上市公司关联董事回避
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_none_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_approved_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_quorum_not_met_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_rejected_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_approval_implies_quorum
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_attending_majority_insufficient
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.ordinary_even_board_split_deadlock
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_none_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_refer_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_quorum_not_met_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_approved_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_rejected_iff
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_unrelated_total_lt_three_always_refers
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_zero_related_agrees_with_ordinary
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_three_to_two_recusal_organ_shift
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_three_unrelated_attendance_three_to_two_shift
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_four_unrelated_three_present_requires_unanimous
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_related_nonrecusal_rejected
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.related_absence_agrees_with_recusal
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.related_absence_does_not_shift_decision_organ
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_related_proxy_rejected
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_counts_consistent
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.tallySeats_produces_valid_tally
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_level_fifth_director_four_way_contrast
 
 -- Quarterly land appreciation tax for ordinary-standard residential tail sales.
 #print axioms CnLaw.Semantics.LandAppreciationTail.quarter_exempt_iff

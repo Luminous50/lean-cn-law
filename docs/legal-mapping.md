@@ -762,6 +762,40 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 国务院《社会保险经办条例》第 20、31 条规定生育津贴申领及证明材料事项。沪医保规〔2026〕5 号自 2026 年 7 月 1 日起实施，有效至 2027 年 6 月 30 日。适用该通知的从业妇女，核实第一部分的参保缴费、医疗机构及其他法定条件后，按第六部分核验身份、生育及医疗证明。可依法调取的材料无需重复提供，允许告知承诺的生育证明适用该程序。缴费不足、基金与单位支付责任、具体给付金额另核。回放另设假设的 2026 年申请，以校验旧证明和婚姻状况不改变该通知范围内的检查；申请时点及适用依据仍需查明。[国务院条例](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html) · [2026 年上海通知](https://www.shanghai.gov.cn/gwk/search/content/79e981546eaf4727ae47502f4de955b8) · [浦东现行办事页面](https://zwdt.sh.gov.cn/govPortals/bsfw/item/1ec26fae-2a0d-418b-9db6-c7ac5c00e8c6) · [Lean 模型](../CnLaw/Semantics/ShanghaiMaternityBenefit.lean)
 
+## 业主名册与未回票的计票边界
+
+适用场景为2026年12月一个住宅小区对续聘物业服务人作出的普通单项纸质表决。输入包括完整名册、全小区统一的身份编号和面积单位、经核实的明示表决、有效送达及截止事实。稳定身份、共有代表、代理、会议召集及其他程序由外部依法核定。[《民法典》第140、278条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [区分所有权司法解释第8、9条（2020年修正）](../corpus/condominium_ownership_interp.md)
+
+| 依据 | 输入和结果 | 代码 |
+| --- | --- | --- |
+| 司法解释第9条 | 按其允许的口径，同一买受人持有三套计一人，三套面积相加。建设单位的未售及已售未交付部分合并计一人。重复房号、争议身份或同一人的多套表态不一时待核。 | `countRegister`、`title_grouping_example` |
+| 司法解释第8条 | 依次用登记面积、确认尚未登记时的实测面积、确认尚未实测时的合同面积。优先证据未知、选用面积缺失或为零时待核。 | `parcelArea`、`missing_area_iff`、`missing_evidence_blocks_count` |
+| 《东莞市物业管理条例》第17条 | 明示弃权的业主计入参与人数和面积，未投票者不计入参与。 | `abstention_and_silence` |
+| 上海《业主大会议事规则示范文本》第13条 | 以小区已依法采用的处理条款为准。有效送达、截止未表态，才按选项不计参与、计为弃权或随多数。自定选项、选项不明、送达待查均须外部核定。 | `tally`、`missing_silence_rule` |
+| 《民法典》第278条 | 将名册得到的两个维度交给已有的参与和同意门槛。100名等面积业主中35赞同、25反对、40未回，按不计参与、随多数、视为弃权得到参与/同意60/35、100/75、100/35。 | `decision`、`three_renewal_tallies` |
+
+每个专有部分有一张纸票。“随多数”仅在同一意见按已表态的业主人数、专有面积及原始纸票张数都严格过半时给出结果。一位业主的三套房各1面积单位并均投反对，另两位各10面积单位并投赞成。赞成在人头和面积上占优，票张却为2比3，随多数返回待核。平票、三种口径分歧或其他未明条件均须依实际规则解释。该限定是计算的适用范围。第278条的数量结果不能证明决议效力。在假设算例中，所有明示票均有效，所有未回票均已有效送达，续聘事项不涉特别程序。原议题另列的海悦花园案涉及2021年业主表决，上海二中院案号为（2022）沪02民初16号。2026年市级示范文本仅供依法采用其选项的小区使用。[东莞条例（2024年6月1日施行）](https://dgrd.dg.gov.cn/dgrd/ggtz/202404/c8388556f9874bf6a574b507d6149ab6.shtml) · [沪房物业〔2026〕85号及附件](https://fgj.sh.gov.cn/wyglgw/20260625/f2fddba1721d4bb89b37deeef47248a7.html) · [模型](../CnLaw/Semantics/OwnersBallots.lean) · [原议题 #174](https://github.com/lean-cn-law/lean-cn-law/issues/174)
+
+## 离职竞业限制补偿
+
+离职竞业义务的效力、已履行的月份及劳动者的支付请求由事实认定。全国解释（一）第36条适用于约定竞业而未约定离职补偿的情形，月额取离职前十二个月平均工资的30%与履行地最低工资中的较高者。第37条下有效的金额约定经核定后按约执行，另有约定需先审查。仅有低额比例时可保留待裁判状态。只有补偿条款被认定无效且裁判采纳第36条补充计算时，才进入该金额分支。已约定补偿但金额待查时，仍须查明约定。解释（二）第13条自2025年9月1日施行，现行审查所需的秘密接触和限制相称性判断作为前提，上海案例的裁判早于该解释。
+
+上海二中院（2023）沪02民终6942号中，法院结合统一预拟且反复使用的格式条款、24个月的期限、100万元违约金及每月2,590元补偿，认定补偿标准条款无效。约定金额约为工资的5.8%，这一案件事实本身不足以确定条款效力。2021年8月至2022年6月的11个月，按45,000元的30%得每月13,500元，减已付2,590元，补差共120,010元。后来完全未付的期间另计。模型逐月计算已证明的正差额，实际结算舍入、跨月冲账和不足整月的金额须另有依据。
+
+深圳条例第2条限定于特区内企业技术秘密保护，第21条列明适用人员。在第24条范围内，未约定或约定低于离职前十二个月平均工资一半，采用一半；约定恰好达到或高于该标准时保留约定。在约定限制和补偿、离职后因用人单位原因三个月未付款的情形，解释（一）第38条支持劳动者的解除请求。本项函数只判定全国解释第38条的请求条件。深圳条例第25条另规定未按月支付后，劳动者在违反约定之日起30日内可要求一次付清未付补偿并继续履行；未在30日内作该要求的，可通知解除。实际请求、通知和解除日期须另行确定。 [解释（一）第36至38条](https://www.court.gov.cn/zixun/xiangqing/282121.html) · [解释（二）第13条](https://www.court.gov.cn/fabu/xiangqing/472691.html) · [上海二中院案例](https://m.thepaper.cn/newsDetail_forward_27013295) · [深圳条例第2、24条](https://www.sz.gov.cn/zfgb/2020/gb1164/content/post_8047987.html)
+
+[NoncompeteCompensation](../CnLaw/Semantics/NoncompeteCompensation.lean) · [#175](https://github.com/lean-cn-law/lean-cn-law/issues/175)
+
+## 《公司法》董事会双过半与上市公司关联董事回避（`CnLaw/Semantics/CompanyBoardRecusal.lean`，共 24 条公开语义定理）
+
+| 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
+|---|---|---|---|
+| 《公司法》第68条第1款、第73条第2–3款、第120条第2款、第124条第1–2款 | 普通董事会过半出席与全体过半通过充要条件、4 人董事会出席过半非全体过半反例、偶数董事会 `k:k` 对半僵局 | `OrdinaryBoardTally`, `OrdinaryBoardResult`, `ordinaryBoardVote` | `ordinary_none_iff`, `ordinary_approved_iff`, `ordinary_quorum_not_met_iff`, `ordinary_rejected_iff`, `ordinary_approval_implies_quorum`, `ordinary_attending_majority_insufficient`, `ordinary_even_board_split_deadlock` |
+| 《公司法》第139条（对照第124条） | 上市公司关联董事回避双门槛、零关联等价性、无关联董事不足三人强制移交股东会，以及从三人减至两人时决策机关切换的两组对偶定理 | `ListedRecusalTally`, `DecisionOrgan`, `Art139Outcome`, `art139BoardVote` | `art139_none_iff`, `art139_refer_iff`, `art139_quorum_not_met_iff`, `art139_approved_iff`, `art139_rejected_iff`, `art139_unrelated_total_lt_three_always_refers`, `art139_zero_related_agrees_with_ordinary`, `art139_three_to_two_recusal_organ_shift`, `art139_three_unrelated_attendance_three_to_two_shift`, `art139_four_unrelated_three_present_requires_unanimous` |
+| 《公司法》第125条第1款、第139条第2句 | 按已核实的参会和书面委托计票、关联董事投票和代理禁令，以及关联董事缺席与回避的计票等价 | `SeatAction`, `DirectorSeat`, `tallySeats`, `evalListedBoardSeats` | `seat_related_nonrecusal_rejected`, `seat_related_proxy_rejected`, `seat_counts_consistent`, `tallySeats_produces_valid_tally`, `seat_level_fifth_director_four_way_contrast` |
+
+适用边界：以公司依法设三人以上董事会（不含第 75、128 条单名董事公司）、会议经合法召集通知、关联关系、代理人为实际出席的其他董事、书面授权范围及席位未重复代理均已经核实为前提；不涉及第 135 条重大资产/担保及第 162 条股份回购等特别门槛，不新增 `SEMANTIC_FAULTS`。
+
 ## 普通标准住宅尾盘分季申报
 
 国家税务总局 2026 年第 3 号公告第六至八项适用于 2026 年 1 月 1 日前税务机关尚未出具清算受理通知书的项目。在有账可查、依法查账计征的项目中，按项目、所属季度和已核实的普通标准住宅类别归集完整的不含增值税收入与扣除额。单位面积扣除额以税务机关审核结果为依据，剔除清算时的相关转让税金，再据实扣除当次尾盘转让税金。审核结论出具前应递延申报的收入按第六项归入审核后的首个申报期。若有这类收入须归入某期，该期整体交由第六项的规则另行处理。[总局公告](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5246543/content.html) · [实施细则第 10、11 条](https://zhejiang.chinatax.gov.cn/art/1995/1/27/art_8409_11964.html)

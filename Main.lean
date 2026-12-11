@@ -65,6 +65,8 @@ def main : IO Unit := do
 
   IO.println ""
   IO.println "[2] 专题一：《劳动合同法》现行计算与修法补丁对比"
+  let arrears := CnLaw.Semantics.NoncompeteCompensation.periodShortfall (1350000 * 120) (List.replicate 11 259000)
+  IO.println s!"    - 离职竞业补偿：11个已付月份的差额 = {arrears / 120 / 100} 元"
   let renewal : Art14RenewalCase :=
     { actualConsecutive := 1, art10Applies := true, events := [⟨.negotiatedExtension 12, true⟩],
       noArt39Or40Exclusion := true, employeeChoice := .proposesRenewal, employerConsentsRenewal := false }
@@ -285,6 +287,14 @@ def main : IO Unit := do
     IO.println s!"    - 第571条：欠100件，合法提存后视为交付 {delivery.delivered} 件，剩余 {delivery.outstanding} 件"
   IO.println ""
   IO.println "[12] 《民法典》第278条业主共同决定的数量门槛"
+  let records := CnLaw.Semantics.OwnersBallots.renewalParcels
+  for (label, rule) in [("东莞未回票不计参与", CnLaw.Semantics.OwnersBallots.LocalRule.dongguan),
+      ("上海已选随多数", .shanghai (some .followMajority)), ("上海已选视为弃权", .shanghai (some .abstain))] do
+    let some b := CnLaw.Semantics.OwnersBallots.tally true rule records
+      | throw (IO.userError "百户验收名册应可计票")
+    let some passed := numericalResult .propertyServiceProvider b
+      | throw (IO.userError "归集后的数字应满足输入约束")
+    IO.println s!"    - 续聘物业，{label}：{b.owners.participating}人参与、{b.owners.approving}人同意，等面积算例的数量门槛通过={passed}"
   let ownersVote := uniformBallot 120 80 45
   IO.println "    - 已依法计数的120名等面积业主，80名有效参与、45名同意:"
   IO.println s!"      * 使用维修资金: {repr (numericalResult .useMaintenanceFunds ownersVote)}；筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds ownersVote)}"
