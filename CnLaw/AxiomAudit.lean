@@ -1932,3 +1932,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.SuretyshipContract.art697_unconsented_transfer_released_joinder_unaffected
 #print axioms CnLaw.Semantics.SuretyshipContract.art690_max_amount_never_exceeds_cap
 #print axioms CnLaw.Semantics.SuretyshipContract.art699_701_702_defenses_and_cosurety_concrete
+
+-- 《民法典》第 1077 条离婚冷静期全 Option 日期状态机与双 30 日双向边界（结合第 201 条第 1 款）
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_all_none_no_application
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_phase1_30day_withdrawal_cliff_concrete
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_phase2_30day_cert_cliff_concrete
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_valid_withdrawal_blocks_certificate
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_late_withdrawal_ignored_under_para1
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_no_joint_apply_after_60_deemed_withdrawn
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_single_party_cannot_apply_for_cert
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_early_cert_apply_during_cooling_rejected
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_late_cert_apply_after_60_rejected
+#print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_windows_strictly_disjoint

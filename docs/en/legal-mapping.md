@@ -1150,3 +1150,16 @@ Corpus sources: `corpus/civil_code_contracts.md` (Arts. 686–690, 692–697, 69
 | Arts. 699, 701, 702: co-surety agreed vs. unallocated shares, debtor defense survival despite waiver, and setoff/rescission reduction | `evaluateCoSuretyAndDefenses` | `art699_701_702_defenses_and_cosurety_concrete` |
 
 **Scope boundaries:** Six months is modeled as 180 calendar days (common-year arithmetic approximation); contract validity (e.g., ultra vires corporate guarantees), grace-period reasonableness (Art. 692(3)), Art. 698 asset valuation, and Art. 700 recourse accounting remain external determinations.
+---
+
+## Civil Code Divorce Cooling-Off Full `Option Nat` State Machine (`CnLaw/Semantics/DivorceCoolingOff.lean`)
+
+Corpus sources: `corpus/civil_code_family.md` (Art. 1077) and `corpus/civil_code_general.md` (Art. 201(1)). Positive rule verification (10 public theorems, complementary to `DivorceRegistration.lean`, which uses relative day offsets with statutory holiday extensions); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1077: all-`none` no-application fallback and strict disjointness of the two 30-day windows | `evaluateDivorceCoolingOff`, `isValidUnilateralWithdrawal`, `isValidJointCertApplication` | `art1077_all_none_no_application`, `art1077_windows_strictly_disjoint` |
+| Arts. 1077(1) & 201(1): receipt day (day 100) excluded, phase-1 30-day withdrawal cliff (days 101–130 vs. 131), timely withdrawal blocking certificate, and late withdrawal ignored under para. 1 | `isValidUnilateralWithdrawal`, `evaluateDivorceCoolingOff` | `art1077_phase1_30day_withdrawal_cliff_concrete`, `art1077_valid_withdrawal_blocks_certificate`, `art1077_late_withdrawal_ignored_under_para1` |
+| Art. 1077(2): phase-2 30-day certificate cliff (days 131–160 vs. 161), deemed withdrawal on `none`, early/late rejection, and both-in-person requirement | `isValidJointCertApplication`, `evaluateDivorceCoolingOff` | `art1077_phase2_30day_cert_cliff_concrete`, `art1077_no_joint_apply_after_60_deemed_withdrawn`, `art1077_single_party_cannot_apply_for_cert`, `art1077_early_cert_apply_during_cooling_rejected`, `art1077_late_cert_apply_after_60_rejected` |
+
+**Scope boundaries:** Statutory holiday extensions (Civil Code Art. 203, covered in `DivorceRegistration.lean`), Art. 1076 written agreement review, and Art. 1078 registrar substantive verification remain external determinations.
