@@ -39,6 +39,9 @@ from parsers import (  # noqa: E402
 
 MODULE_NAMES: Dict[str, str] = {
     "insurance_law_2015_article_56": "InsuranceLawArticle56",
+
+    "consumer_protection_law": "ConsumerProtectionLaw",
+    "consumer_protection_impl": "ConsumerProtectionImpl",
     "legislation_law": "LegislationLaw",
     "legislation_law_2015": "LegislationLaw2015",
     "labor_contract_law": "LaborContractLaw",

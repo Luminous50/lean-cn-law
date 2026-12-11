@@ -1295,3 +1295,31 @@ import CnLaw
 #print axioms CnLaw.Semantics.StateCompensationDiscretion.either_exception_suffices
 #print axioms CnLaw.Semantics.StateCompensationDiscretion.above_half_with_missing_evidence_stays_open
 #print axioms CnLaw.Semantics.StateCompensationDiscretion.monetary_relief_unknown
+
+-- Consumer Rights Protection Law Art. 55(1), Regulations Art. 49 (phase 3).
+#print axioms CnLaw.Semantics.ConsumerFraud.additional_floor
+#print axioms CnLaw.Semantics.ConsumerFraud.additional_triple_lower_bound
+#print axioms CnLaw.Semantics.ConsumerFraud.additional_floor_iff
+#print axioms CnLaw.Semantics.ConsumerFraud.additional_triple_iff
+#print axioms CnLaw.Semantics.ConsumerFraud.additional_monotone
+#print axioms CnLaw.Semantics.ConsumerFraud.additional_one_fen_bound
+#print axioms CnLaw.Semantics.ConsumerFraud.additional_threshold_examples
+#print axioms CnLaw.Semantics.ConsumerFraud.benign_defect_iff
+#print axioms CnLaw.Semantics.ConsumerFraud.evaluate_unknown_facts
+#print axioms CnLaw.Semantics.ConsumerFraud.evaluate_eligible
+#print axioms CnLaw.Semantics.ConsumerFraud.evaluate_eligible_missing_base
+#print axioms CnLaw.Semantics.ConsumerFraud.evaluate_award_iff
+#print axioms CnLaw.Semantics.ConsumerFraud.evaluate_none_iff
+#print axioms CnLaw.Semantics.ConsumerFraud.evaluate_nonconsumer
+#print axioms CnLaw.Semantics.ConsumerFraud.evaluate_special_law
+#print axioms CnLaw.Semantics.ConsumerFraud.evaluate_excluded
+#print axioms CnLaw.Semantics.ConsumerFraud.evaluate_no_fraud
+#print axioms CnLaw.Semantics.ConsumerFraud.evaluate_not_requested
+#print axioms CnLaw.Semantics.ConsumerFraud.acceptance_examples
+#print axioms CnLaw.Generated.consumer_protection_law_numbering_ok
+#print axioms CnLaw.Generated.consumer_protection_law_increasing_ok
+#print axioms CnLaw.Generated.consumer_protection_impl_numbering_ok
+#print axioms CnLaw.Generated.consumer_protection_impl_increasing_ok
+
+#print axioms CnLaw.Semantics.ConsumerFraud.independent_basis_not_benign
+#print axioms CnLaw.Semantics.ConsumerFraud.independent_fraud_with_unrelated_typo

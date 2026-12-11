@@ -57,6 +57,8 @@ def corpusDigest? : String → Option String
   | "civil_code_tort" => some "ce526dd7aadba1d8cf201b994a473a8ea5591d93ff3d842b0aa66a34ce0ad77c"
   | "civil_code_supplementary" => some "e3cd6c133271edc2f682f08a1b32b68c9f2c228ab0ae4b5aa6d1ce9f96085a53"
   | "insurance_law_2015_article_56" => some "91e1fc865010654e6286ae163f4b227cc7c94efc6fbf0719b174519ad5015aff"
+  | "consumer_protection_law" => some "88373eb7ee5cd3e3f156b20b2e192f3dd3601a035a3e4591ec56500498e151b9"
+  | "consumer_protection_impl" => some "8d99e00519e06e7c542f6208e321d5be4f8681457dbd1f2a57bb0cff3dc54e58"
   | "legislation_law_2015" => some "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6"
   | "labor_contract_law_2007" => some "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0"
   | _ => none
