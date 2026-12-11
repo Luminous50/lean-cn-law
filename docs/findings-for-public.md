@@ -770,6 +770,17 @@
 - **第十四条第一款第（六）项三要素缺一不可**：上下班途中（法释〔2014〕9号第六条四种情形枚举 × 合理时间/合理路线外部事实）、交通事故、非本人主要责任（交警等有权机构认定的外部布尔）三项同时成立方认定为工伤，任一不成立即不认定；全称证明四种通勤情形在合理时间与合理路线成立时结论无差异（[`commute_accident_all_branches_concrete`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`commute_pattern_all_four_admissible`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`recognized_commute_iff_three_elements`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)）。
 - **第十六条第一款第（一）项排除优先与双轨互斥**：故意犯罪一经认定即不得认定为工伤或者视同工伤（排除优先于第十四条、第十五条实体要件），并全称证明突发疾病轨与通勤事故轨互斥、同一事件不可能既被视同又被认定（[`conclusion_paths_and_exclusion_anchors`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`intentional_crime_excludes_both_tracks`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`track_predicates_disjoint`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`conclude_mutually_exclusive`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)）。
 
+
+---
+
+### 《民法典》合同编买卖章增补核验：分期付款买卖五分之一解除悬崖、催告规则与双选择权（第 634 条）
+
+本专题在 `CnLaw/Semantics/InstallmentSaleTermination.lean` 中对《民法典》第 634 条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录；与同批聚焦第 641–643 条所有权保留取回权悬崖的 `RetentionOfTitleSale` 分工互补、条文不重叠）。
+
+- **第 634 条第 1 款五分之一硬悬崖与催告程序门槛**：以精确整数交叉乘法 `5 × 未付到期价款 ≥ 全部价款`（避免浮点）建模量的门槛，以催告日 + 合理期限（依第 201 条第 1 款自次日起算、届满日含当日）建模程序门槛，核验总价 1,000,000 元下到期未付 199,999 元（悬崖之下，双选择权不成立）与 200,000 元（恰达五分之一，双选择权成立）双向边界，以及合理期限第 129 日（未届满）与第 130 日（届满日当日可行权）单日边界、未催告与合理期限 `none` 的 `none` 兜底分支，并全称证明悬崖量的门槛单调（未付数额增加不减损权利）与届满日当日可行权（[`art634_one_fifth_cliff_boundary_concrete`](../CnLaw/Semantics/InstallmentSaleTermination.lean)、[`art634_grace_period_boundary_concrete`](../CnLaw/Semantics/InstallmentSaleTermination.lean)、[`art634_cliff_monotone`](../CnLaw/Semantics/InstallmentSaleTermination.lean)、[`art634_remedy_available_on_grace_end_day`](../CnLaw/Semantics/InstallmentSaleTermination.lean)）。
+- **第 634 条第 1 款双选择权互斥与加速到期守恒**：全称证明要件齐备时出卖人所选分支有效、要件欠缺时任何抉择均不发生行权效果（`none`），请求支付全部价款的数额与已支付部分之和恒等于全部价款（加速到期不产生超出合同价款的请求；总价 1,000,000 元、已付 600,000 元时请求额恰为 400,000 元），且加速到期与解除两分支后果不得兼得（[`art634_elect_seller_remedy_iff`](../CnLaw/Semantics/InstallmentSaleTermination.lean)、[`art634_full_payment_claim_conserved`](../CnLaw/Semantics/InstallmentSaleTermination.lean)、[`art634_dual_remedy_mutually_exclusive`](../CnLaw/Semantics/InstallmentSaleTermination.lean)）。
+- **第 634 条第 2 款使用费请求以主张为前提**：解除分支下出卖人主张使用费的请求额依其主张确定，未主张使用费（`none`）的仅解除合同而不产生任何使用费请求——使用费请求额不得被默认填补（[`art634_acceleration_and_termination_consequences_concrete`](../CnLaw/Semantics/InstallmentSaleTermination.lean)、[`art634_termination_without_use_fee_claim`](../CnLaw/Semantics/InstallmentSaleTermination.lean)、[`art634_use_fee_claim_passthrough`](../CnLaw/Semantics/InstallmentSaleTermination.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

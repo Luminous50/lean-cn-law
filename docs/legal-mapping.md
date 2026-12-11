@@ -1686,3 +1686,16 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第十六条第一款第（一）项：故意犯罪的不得认定为工伤或者视同工伤（排除优先）；双轨结论唯一且互斥 | `WorkInjuryEvent`, `InjuryKind`, `InjuryConclusion`, `concludeWorkInjury` | `conclusion_paths_and_exclusion_anchors`, `intentional_crime_excludes_both_tracks`, `track_predicates_disjoint`, `conclude_mutually_exclusive` |
 
 **建模边界：**48小时窗口以发病（送医）时点为第 0 分钟、按闭区间 [0, 2880] 分钟建模（时长算术，非自然历日期间，与 `CivilTimeLimits.lean`/`DivorceCoolingOff.lean` 的历日口径互不冲突）；合理时间、合理路线、非本人主要责任、交通事故、故意犯罪均以布尔参数承载为外部认定结果，其中非本人主要责任与故意犯罪依法释〔2014〕9号第一条应以有权机构出具的事故责任认定书、结论性意见和人民法院生效裁判等法律文书为依据；工伤保险待遇给付数额与项目、第十五条第（二）（三）项视同情形、第十六条第（二）（三）项排除情形均不在本模块建模。
+---
+
+## 《民法典》分期付款买卖五分之一解除悬崖与双选择权（`CnLaw/Semantics/InstallmentSaleTermination.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 634 条两款）。本专题为现行规则正面实现核验（16 条公开定理，与同批 `RetentionOfTitleSale`（第 641–643 条取回权悬崖）及既有 `ContractTermination`（第 563–566 条解除一般规则）分工互补、条文不重叠），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 634 条第 1 款：五分之一硬悬崖（精确整数交叉乘法）、催告与合理期限届满（第 201 条第 1 款次日起算、届满日含当日）三重要件判定及 `none` 兜底 | `sellerDualRightEstablished`, `electSellerRemedy` | `art634_one_fifth_cliff_boundary_concrete`, `art634_grace_period_boundary_concrete`, `art634_below_one_fifth_no_remedy`, `art634_grace_period_none_blocks_remedy`, `art634_prerequisites_exhaustive`, `art634_established_election_stands`, `art634_elect_seller_remedy_iff`, `art634_cliff_monotone`, `art634_remedy_available_on_grace_end_day` |
+| 第 634 条第 1 款：请求支付全部价款（加速到期）请求权数额守恒与双分支后果互斥 | `fullPaymentClaim`, `accelerationConsequence`, `exerciseDualRemedy` | `art634_full_payment_claim_concrete`, `art634_full_payment_claim_conserved`, `art634_acceleration_and_termination_consequences_concrete`, `art634_acceleration_keeps_contract_alive`, `art634_dual_remedy_mutually_exclusive` |
+| 第 634 条第 2 款：解除后果中使用费请求以出卖人主张为前提、请求额依主张确定 | `terminationConsequence` | `art634_termination_without_use_fee_claim`, `art634_use_fee_claim_passthrough` |
+
+**建模边界：**合理期限为显式参数（长短裁量属外部事实认定）；分期付款的认定（买卖合同解释第 27 条：至少分三次支付）、使用费数额的确定（同解释第 28 条第 2 款参照租金标准）及解除后第 566 条恢复原状、损害赔偿清算均属外部范围，不在本模块建模；期间按平年整日偏移近似，不替代个案的闰年或自然年日历核算。
