@@ -59,3 +59,44 @@
 4. **PR 审查流程与文档体系**
    - 先在关联 issue 写下认领范围和验收例。PR 就绪后，由一名独立审查者覆盖法条、形式化与工程、立法技术与双语表达三个维度，作者按反馈修订；维护者完整审阅外部 Fork 的差异后核准 CI。
    - 项目最高准则见 [`AGENTS.md`](AGENTS.md)；完整目录架构、单部法规 5 步指南与第三阶段批量流水线规范见 [`docs/developer-guide.md`](docs/developer-guide.md)；维护者审查规范见 [`docs/maintainer-playbook.md`](docs/maintainer-playbook.md)；阶段状态与决策记录见 [`docs/STATUS.md`](docs/STATUS.md) 与 [`docs/decisions.md`](docs/decisions.md)；PR 清单见 [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md)。
+
+### 按法律部门构建试点模块
+
+在仓库根目录可单独指定以下 Lake 目标。两个目标均复用 `CnLaw.Kernel.Basic`，原有 Lean 导入路径继续适用。
+
+| 命令 | 首批覆盖模块 |
+|---|---|
+| `lake build CnLawSocialLaw` | `CnLaw.Generated.LaborContractLaw`（《劳动合同法》） |
+| `lake build CnLawCivilCommercialLaw` | `CnLaw.Generated.CivilCodeContracts`（《民法典》合同编） |
+
+部门名称表示试点范围。提交前仍须运行默认的 `lake build`、`lake exe cnlaw-audit` 和上述四项检查。
+
+在包含试点改动的提交上，从仓库根目录用 POSIX shell 运行以下命令。两次构建分别从干净的检出开始，检查本目标模块、共用内核和另一目标独有模块的 `.olean` 产物。
+
+```sh
+(
+  set -eu
+  scratch=$(mktemp -d)
+  git worktree add --detach "$scratch/social" HEAD
+  git worktree add --detach "$scratch/civil" HEAD
+  (
+    cd "$scratch/social"
+    test ! -e .lake/build
+    lake build CnLawSocialLaw
+    test -f .lake/build/lib/lean/CnLaw/Generated/LaborContractLaw.olean
+    test -f .lake/build/lib/lean/CnLaw/Kernel/Basic.olean
+    test ! -e .lake/build/lib/lean/CnLaw/Generated/CivilCodeContracts.olean
+  )
+  (
+    cd "$scratch/civil"
+    test ! -e .lake/build
+    lake build CnLawCivilCommercialLaw
+    test -f .lake/build/lib/lean/CnLaw/Generated/CivilCodeContracts.olean
+    test -f .lake/build/lib/lean/CnLaw/Kernel/Basic.olean
+    test ! -e .lake/build/lib/lean/CnLaw/Generated/LaborContractLaw.olean
+  )
+  git worktree remove "$scratch/social"
+  git worktree remove "$scratch/civil"
+  rmdir "$scratch"
+)
+```

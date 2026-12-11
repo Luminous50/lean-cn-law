@@ -173,7 +173,7 @@ The main agent actually ran the complete `python scripts/verify.py`: SHA-256 che
 - **Formalization and engineering**. An independent Lean proof established that extracting the shared threshold preserves the original Article 116 function for all inputs. A separate exact rational comparison generated 1,369 pairs of meeting tallies. Both thresholds were met in 361 cases, 600 fell short and 408 had missing or inconsistent data. All six new theorems were registered in the repository-wide audit, which covered 473 public theorems at commit `40c0581`.
 - **Legislative drafting and bilingual site**. The review checked the 210/300 general vote, the 59/90 and 60/90 class votes and the misleading pooled result of 269/390 against the executable example and both language editions. Both Phase-1 research reports match the main branch byte for byte. All three independent reviews returned `VERDICT: CONVERGED`.
 
-## Stage III review · When the refund is due after notice on day seven
+### Stage III review · When the refund is due after notice on day seven
 
 Review checked four statutory exclusions, per-order confirmation, necessary inspection and both clocks. A replay with seller receipt preceding dispatch was rejected. `VERDICT: CONVERGED`. [#229](https://github.com/lean-cn-law/lean-cn-law/issues/229)
 
@@ -192,3 +192,7 @@ Following [doctrinal review #160](https://github.com/lean-cn-law/lean-cn-law/iss
 ## Establishing a statutory deposit and recovering it
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187) · [Civil Code, Arts. 570–574](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)
+
+## Five boundaries in lease terms and subletting
+
+An independent reviewer checked Civil Code Articles 705, 707 and 716–718 and Article 3 of the urban house lease interpretation as amended in 2020. The review reproduced a twelve-month sublet with eight months left on the head lease and identified ambiguity between missing objection records and confirmed silence. The revision distinguishes those states and checks an objection at business closing time against one made a minute later on the same day. The reviewer also verified the requirements for extending a temporary building's use period, the audit registration of all 15 public theorems and both language editions. The review concluded with `VERDICT: CONVERGED`. [Issue #165](https://github.com/lean-cn-law/lean-cn-law/issues/165) · [Provision-to-proof mapping](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#lease-terms-and-subletting)
