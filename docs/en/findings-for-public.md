@@ -627,6 +627,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+### VAT monthly and quarterly period and filing baseline
+
+For verified domestic quarterly filing, a liability date of 31 March 2026 is in Q1. Its unadjusted baseline is 15 April, while the [official 2026 schedule](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/swzsgl/202512/t478680.html) gives 20 April. The model does not determine the actual deadline or lateness. [Lean](../../CnLaw/Semantics/VatFilingBaseline.lean)
+
 ### A two-period VAT general method check
 
 Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input credit and additional credit remain separate; the synthetic second period yields 40 fen payable. The check does not validate eligibility, rounding or filing.

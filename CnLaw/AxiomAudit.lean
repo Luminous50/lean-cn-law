@@ -1680,6 +1680,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.VatGeneralMainline.used_exact
 #print axioms CnLaw.Semantics.VatGeneralMainline.runWithAnnex_eq
 
+#print axioms CnLaw.Semantics.VatFilingBaseline.invalid_refused
+#print axioms CnLaw.Semantics.VatFilingBaseline.unknown_refused
+#print axioms CnLaw.Semantics.VatFilingBaseline.unsupported_refused
+#print axioms CnLaw.Semantics.VatFilingBaseline.accepted_iff
+#print axioms CnLaw.Semantics.VatFilingBaseline.nominal_day_fifteen
+#print axioms CnLaw.Semantics.VatFilingBaseline.period_contains_input_month
+#print axioms CnLaw.Semantics.VatFilingBaseline.nominal_next_month
+
 -- 城乡养老保险制度衔接暂行办法第5–7条
 #print axioms CnLaw.Generated.pension_system_transition_numbering_ok
 #print axioms CnLaw.Generated.pension_system_transition_increasing_ok

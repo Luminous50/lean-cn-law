@@ -528,6 +528,10 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## VAT monthly and quarterly period and filing baseline
+
+Under [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) art. 30 (paras. 1, 2 and 4) and art. 38 and the [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html) art. 43, inputs are a verified domestic liability date from 2026 onward and an applicable full Gregorian month or quarter already determined by the competent authority. Output is the period endpoints and the unadjusted fifteenth day after it. The model does not determine the basis or liability date, and excludes customs, per-transaction and short cycles, unusual transition periods, holiday extensions and actual filing deadlines. [Lean](../../CnLaw/Semantics/VatFilingBaseline.lean)
+
 ### VAT general method workflow on the new return
 
 Implementation: `CnLaw.Semantics.VatGeneralMainline`. [SAT Announcement 2026 No. 24, attachments 1 and 2](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html). Scope: confirmed general items under the general method with the whole 0B10 cell zero; Annex I reconciliation is limited to complete ordinary domestic 6%, 9%, and 13% rows with no deductions and exact fen.
