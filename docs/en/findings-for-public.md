@@ -742,3 +742,7 @@ In the hypothetical 75-day delay, the same 27 March declaration has opposite out
 ## Labor Dispatch 10% Cap
 
 This verifies the existing rule. With 90 direct hires and 10 dispatched workers, the ratio is exactly 10%. Adding one dispatched worker raises it to 11/101, above the cap. Nominally outsourced staff found to be dispatched count in both numerator and denominator. Genuine outsourcing is excluded, and statutory ratio exemptions are treated separately. [Provisions, proofs and scope](legal-mapping.md#labor-dispatch-10-cap-and-article-25-exemptions)
+
+## Specialized training service period penalty cap
+
+This verifies the existing rule. With RMB 24,000 of qualifying costs and 18 of 36 months served, once uniform allocation and a qualifying trigger are established, an agreed RMB 20,000 yields a claim ceiling of RMB 12,000 and an agreed RMB 10,000 yields a ceiling of RMB 10,000. Termination by the worker under Article 38 is not a service-period breach. For employer termination the model separates Article 26 listed grounds, termination without worker fault and cases pending verification. [Provisions, assumptions and proofs](legal-mapping.md#remaining-share-cap-on-specialized-training-service-period-penalties)

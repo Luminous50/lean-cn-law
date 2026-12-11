@@ -1826,3 +1826,26 @@ import CnLaw
 #print axioms CnLaw.Semantics.CoOwnershipPreemption.interp1_art12_material_alteration_and_none_claim
 #print axioms CnLaw.Semantics.CoOwnershipPreemption.art306_competing_allocation_conserved
 #print axioms CnLaw.Semantics.CoOwnershipPreemption.art306_competing_allocation_concrete
+
+-- Specialized training service-period penalty under Article 22 and Regulations Articles 16 and 26.
+#print axioms CnLaw.Semantics.TrainingServicePeriod.provisions_pinned
+#print axioms CnLaw.Semantics.TrainingServicePeriod.agreement_scope_gates
+#print axioms CnLaw.Semantics.TrainingServicePeriod.agreement_evidence_gates
+#print axioms CnLaw.Semantics.TrainingServicePeriod.agreement_checks_iff
+#print axioms CnLaw.Semantics.TrainingServicePeriod.scope_gates
+#print axioms CnLaw.Semantics.TrainingServicePeriod.departure_gates
+#print axioms CnLaw.Semantics.TrainingServicePeriod.employer_art26_same_caps
+#print axioms CnLaw.Semantics.TrainingServicePeriod.trigger_needs_agreement
+#print axioms CnLaw.Semantics.TrainingServicePeriod.trigger_without_agreed_penalty
+#print axioms CnLaw.Semantics.TrainingServicePeriod.stipulated_needs_fees_and_allocation
+#print axioms CnLaw.Semantics.TrainingServicePeriod.invalid_duration_iff
+#print axioms CnLaw.Semantics.TrainingServicePeriod.assessed_bounds
+#print axioms CnLaw.Semantics.TrainingServicePeriod.claim_cap_iff
+#print axioms CnLaw.Semantics.TrainingServicePeriod.assessed_claim_iff
+#print axioms CnLaw.Semantics.TrainingServicePeriod.no_service_yet
+#print axioms CnLaw.Semantics.TrainingServicePeriod.service_completed
+#print axioms CnLaw.Semantics.TrainingServicePeriod.zero_money
+#print axioms CnLaw.Semantics.TrainingServicePeriod.one_fen_threshold
+#print axioms CnLaw.Semantics.TrainingServicePeriod.claim_cap_nonincreasing
+#print axioms CnLaw.Semantics.TrainingServicePeriod.half_served_examples
+#print axioms CnLaw.Semantics.TrainingServicePeriod.over_fee_agreement_example
