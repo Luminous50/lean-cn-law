@@ -13,6 +13,30 @@ abbrev Calendar := Nat → Duration → Option Nat
 def lastDay (calendar : Calendar) (start : Nat) (duration : Duration) : Option Nat :=
   (calendar start duration).map (start + ·)
 
+/-- Compare an event's Gregorian day to the legally adjusted last eligible day.
+On the last day, supply the verified comparison with closing time. The
+deadline itself counts as in time. Dates outside the known chronology or
+missing last-day evidence leave the answer open. -/
+def afterCutoff (start last event : Nat) (afterClosingOnLastDay : Option Bool) : Option Bool :=
+  if event < start ∨ last ≤ start then none
+  else if event = last then afterClosingOnLastDay
+  else some (decide (last < event))
+
+/-- Clock comparison in minutes on the last day, including 24:00.
+The caller supplies the applicable end of business or midnight. -/
+def afterClosing (minute cutoff : Nat) : Option Bool :=
+  if minute ≤ 1440 ∧ cutoff ≤ 1440 then some (decide (cutoff < minute)) else none
+
+theorem after_cutoff_later (start last event : Nat) (clock : Option Bool)
+    (period : start < last) (later : last < event) :
+    afterCutoff start last event clock = some true := by
+  simp [afterCutoff, Nat.not_le.mpr period, Nat.ne_of_gt later,
+    show ¬ event < start by omega, later]
+
+theorem cutoff_day_needs_clock (start last : Nat) (period : start < last) :
+    afterCutoff start last last none = none := by
+  simp [afterCutoff, Nat.not_le.mpr period, Nat.not_lt.mpr (Nat.le_of_lt period)]
+
 inductive RevocationGround where
   | fraudOrOther (knownOrOughtToKnow : Nat)
   | materialMistake (knownOrOughtToKnow : Nat)

@@ -21,10 +21,11 @@ lean-cn-law/
 │   ├── fetch_corpus.py     # Fetches verbatim texts and maintains corpus/manifest.json
 │   ├── parsers.py          # Multi-format statutory parser (single-file, per-article dirs, unnumbered replies)
 │   ├── build_skeleton.py   # Generates Lean skeletons, chunked allRefsOk_append proofs, reports/, and results/
-│   ├── build_site.py       # Reproduces bilingual research reports and builds docs pages (--check)
+│   ├── build_site.py       # Builds bilingual research reports (live repo metrics) and docs pages (--check)
 │   ├── sync_contributors.py # Syncs commit, PR, issue, conversation and inline comment authors to the site and READMEs
 │   ├── test_labor_corpus.py # Official extraction & partial-repeal regression tests
 │   ├── tests/              # Unit tests for court sources, contributor sync, and repository infrastructure
+│   ├── lean_inventory.lean # Native Lean parsing and compiled metadata for theorem/audit inventories
 │   └── verify.py           # Unified end-to-end verification pipeline
 ├── reports/                # Machine-generated skeleton audit JSON
 ├── results/                # Structured findings tables aligned with lexifina/lean-us-law SCHEMA.md
@@ -47,13 +48,23 @@ lean-cn-law/
 
 `CnLaw.CorpusPosition.pin` looks up an existing `Loc` in the generated skeleton. The resulting `TextPosition` carries the corpus ID, manifest SHA-256, `ArticleId` and path within the article. Criminal Law Article 17-1 has ID `⟨17, 1⟩` and path `[]`. Article 17 paragraph 1 has ID `⟨17, 0⟩` and path `[1]`.
 
-`CorpusPosition.resolveAt` queries the recorded effective windows on a given date. It currently handles articles and paragraphs. An unknown text version, a provision without a recorded window or a deeper path returns `unknownTarget`. For example, the recorded window for Article 32(1) of Labor Disputes Interpretation I ends on 1 September 2025, while Article 32(2) remains within its window. [Interface and checked examples](../../CnLaw/Semantics/CorpusPosition.lean)
+`CorpusPosition.resolveAt` queries text validity at any structural depth—article, paragraph, item, subitem, or deeper—on a given calendar day, keeping text validity separate from case-specific intertemporal applicability. It verifies the snapshot SHA-256 digest and structural existence first, then resolves by most-specific matching scope while enforcing that child validity intervals remain within every enclosing ancestor's interval by default (unverified early commencements or post-termination extensions return `conflict`; genuine statutory exceptions are passed via `CorpusPosition.resolveAtWith` using an independently verified `BoundaryException` predicate so arbitrary source strings never self-authorize). Instrument-wide commencement or termination is inherited with an explicit `inherited` basis, while non-conflicting partial repeals or delayed commencements override only the targeted subtree without affecting sibling provisions. Results distinguish `notYetInForce`, `inForce`, `superseded`, `repealed`, `expired`, `unknown` (`unverifiedDigest`, `nonexistentPosition`, `missingValidityData`), and `conflict`. For example, Income Tax Implementation Regulations Article 6(1)(5)(4) (`[1, 5, 4]`) explicitly inherits the regulation's commencement window, while Labor Disputes Interpretation I Article 32(1) resolves to `repealed` (`direct`) on 1 September 2025 as Article 32(2) and the article root remain `inForce` (`inherited`). The legacy article/paragraph adapter remains available as `CorpusPosition.resolveLegacyAt`. [Interface and checked examples](../../CnLaw/Semantics/CorpusPosition.lean)
 
 `CorpusPosition.pinPath` validates the full path in a current or archived text. Income Tax Implementation Regulations Article 6(1)(5)(4) has path `[1, 5, 4]`. There is no fifth subitem. The generator reads printed item and subitem labels. Relative references to the preceding article follow the order of that edition. Ordinary and inserted articles share an `ArticleId` representation. Existing Python integer keys and Lean `Loc` calls remain supported.
 
+Citation chains accept “、”, “和”, “或者”, “以及” and “及”. A following paragraph label without an article number inherits the most recent article; a new statute name starts a separate target scope. For example, Construction Contract Interpretation I Article 1(2) refers to Civil Code Article 153(1) and Article 791(2)–(3). [SPC text](https://www.court.gov.cn/zixun/xiangqing/282111.html)
+
+Relative references such as “前两款” and “前三款” expand to the immediately preceding paragraphs in the same article. If too few paragraphs precede the citation, an unresolved diagnostic is retained; the range is neither shortened nor converted into a valid reference. A citation inside an item uses its containing paragraph. Both full-width `（一）` and ASCII `(一)` item labels belong to the preceding paragraph. For example, Article 16 of the General Contract Rules Interpretation has three paragraphs and five items under paragraph 1; the reference to the preceding two paragraphs in paragraph 3 targets paragraphs 1 and 2. [SPC text](https://www.court.gov.cn/zixun/xiangqing/419382.html)
+
+Subsection headings that resemble item labels are recorded explicitly in the source inventory under `section_headings`, with their exact wording and following article. They are excluded from article paragraphs and items. In the Security Interpretation, the headings before Articles 37, 46 and 53 must not create item paths `[4, 1]` under Article 36, `[3, 2]` under Article 45 or `[2, 3]` under Article 52. A single-file corpus must contain each registered heading exactly once at its recorded boundary. Per-article directories may omit headings, but any that appear are checked for position and uniqueness. Ordinary unregistered items remain intact, and corpus bytes and digests are unchanged. [SPC text](https://www.court.gov.cn/zixun/xiangqing/282721.html)
+
 `CorpusPosition.pinAt` selects the text in force on a date before locating its provision. Article 57 of the 2007 Labor Contract Law took effect on 1 January 2008. The 2012 amendment was adopted on 28 December and the old text stayed in force through 30 June 2013. The revised article and its four new items take effect on 1 July. Transitional rules for individual contracts are stated in the amending decision. Archived texts are fetched and verified under `historical_editions` in the manifest. Current coverage counts use `corpora`. The event records changes to four articles, with separate digests for old and new positions. [Amending decision](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html) · [Event data](../../corpus/edition_events.json)
 
+Every current text is registered from its recorded edition effective date, even when no amendment event has been collected. For example, the 2023 Company Law edition starts on 1 July 2024, rather than its original enactment or amendment publication date. Explicit events still determine the end of an old edition; an archived text without an event is not presumed to remain in force. Edition selection locates a recorded snapshot, without inventing missing history or deciding provision-level validity or temporal application to a case.
+
 The generic time and position modules depend only on `Kernel`. `Generated.EditionHistory` is built from corpus metadata and legislative events. Domain semantics import these modules as needed. To add an edition, record its text, effective date and links, then regenerate with `build_skeleton.py`. Unrelated laws need no semantic changes.
+
+The history generator rejects duplicate source or target positions within a change, and duplicate source-to-target links within an event, including repeated insertions or deletions. Distinct links may still share endpoints to support splits, mergers and many-to-many changes; errors identify the event and change entry. This check only ensures that recorded links are not repeated. It does not prove completeness or fidelity to the official amending decision, and an empty event change list is not treated as deletion.
 
 ## 2. Development Environment & Verification Pipeline
 
@@ -71,14 +82,22 @@ python scripts/verify.py
 ```
 
 `scripts/verify.py` executes 8 sequential stages:
-1. Verifies SHA-256 digests for all corpus files and pinned civil interpretation editions (`corpus/manifest.json`);
+1. Verifies whole-file SHA-256 digests for current and historical corpus files against `corpus/manifest.json`; for texts with an official source in `fetch_corpus.SPECS`, also checks pinned body digests and source/version metadata, while retaining the civil-interpretation-specific checks;
 2. Runs the `scripts/tests/` unit test suite;
 3. Runs offline sync checks `build_skeleton.py --check` and `sync_contributors.py --check`;
 4. Runs `scripts/test_*.py` extraction regression tests;
 5. Strips Lean comments and string literals and asserts zero `sorry`, `admit`, `native_decide`, or custom `axiom` declarations across all `.lean` files;
-6. Verifies 1-to-1 registration of every public theorem and every `SEMANTIC_FAULTS` declaration in `CnLaw/AxiomAudit.lean`;
-7. Builds the entire project (`lake build`) and executes `lake exe cnlaw-audit`;
-8. Runs `lake env lean CnLaw/AxiomAudit.lean` and asserts axiom dependencies remain strictly within `{propext, Classical.choice, Quot.sound}` with zero `sorryAx` or `Lean.ofReduceBool`.
+6. Enumerates every source module under `CnLaw/` plus root `CnLaw.lean` and `Main.lean`, then builds explicit Lake targets so files absent from the root module's imports cannot be missed;
+7. Uses `scripts/lean_inventory.lean`, Lean's native parser, and compiled declaration metadata to check explicit public theorems, active `#print axioms` commands, and `SEMANTIC_FAULTS`, then runs `lake exe cnlaw-audit`;
+8. Runs `lake env lean CnLaw/AxiomAudit.lean` and checks that every registered declaration actually produces an audit result, including declarations with no axioms. Empty output, missing results, and malformed records fail verification; dependencies must remain strictly within `{propext, Classical.choice, Quot.sound}` with zero `sorryAx` or `Lean.ofReduceBool`.
+
+The theorem inventory uses canonical names supplied by Lean and supports multiline declarations, Unicode and `«escaped names»`, namespaces, and `_root_`. Private theorems, structure proof-field projections, and compiler-generated auxiliary theorems are excluded from the explicit public inventory. Every explicit public source declaration must match its compiled declaration location; missing matches fail verification. Supported commands include standard declarations and the listed namespace, section, mutual, and `in` forms. Custom command macros, `run_cmd`, and other unsupported commands fail explicitly instead of being skipped. This check does not claim to support arbitrary Lean metaprogramming.
+
+`CnLaw/AxiomAudit.lean` is a manifest containing only imports, comments, and `#print axioms` commands. Definitions, string containers, and other commands are rejected. Register fully qualified declaration names; Lean's parser performs canonicalization, so `Example.«plain»` and `Example.plain` denote the same name, whereas `Example.«a.b»` and `Example.a.b` are distinct. Runtime results are matched against these canonical names.
+
+Offline verification compares local official bodies with `OfficialSource.expected_text_sha256`. Updating both a corpus file and its manifest SHA does not bypass this independent body pin. Missing required source records or pins, malformed body delimiters, and source/version metadata drift fail verification without network access. Mirror texts without an independent official-body pin retain whole-file SHA verification and their existing specialized checks.
+
+Citation deduplication distinguishes the source, target, resolution status and diagnostic. Valid and invalid references to the same endpoint are retained separately, and distinct errors receive distinct mechanical finding IDs. Repeated references with the same diagnostic still collapse, so reordering citations cannot hide an error behind a valid reference.
 
 ---
 
@@ -95,9 +114,9 @@ This repository supports two parallel engineering tracks: the **5-step single-st
    - For `Option`-returning rules, enforce fail-closed defensive guards (e.g., class separation, positive-claim checks) and prove universal theorems for both `none` branches and boundary values.
 4. **Register Audit & Structured Findings**: Import the new module in `CnLaw.lean`, `Main.lean`, and `CnLaw/AxiomAudit.lean`; add any formally proved defects to `SEMANTIC_FAULTS` in `scripts/build_skeleton.py` and regenerate.
 5. **Sync Bilingual Documentation & Verify**:
-   - Place Stage III additions **below `<!-- phase:v0.3 -->`** in `docs/findings-for-public.md`, `docs/amendment-proposals.md`, and `docs/legal-mapping.md` (both ZH and `docs/en/`). Add the marker when writing the first Stage III entry;
+   - Add Stage III findings, amendment proposals and provision mappings below `<!-- phase:v0.3 -->` in `docs/findings-for-public.md`, `docs/amendment-proposals.md` and `docs/legal-mapping.md` and their English counterparts. The `v0.2.0` tag pins both published research reports.
    - Keep development PRs separate from illustrated public reports (`site/public/`);
-   - Run `python scripts/build_site.py`. The Phase-2 report reads the snapshot totals in `scripts/phase2_report_metrics.json`. `compute_repo_metrics()` reports current repository coverage;
+   - Run `python scripts/build_site.py` to generate the bilingual Phase-3 report and check the published archives.
    - Run `build_skeleton.py --check`, `build_site.py --check`, `sync_contributors.py --check`, and `verify.py`.
 
 ### Track B: Stage III Batch Pipeline Constraints (M3.1–M3.5)
@@ -110,6 +129,12 @@ For automated batch compilation across national laws, administrative regulations
 4. **Case-Law Calibration Boundary for Layer 3**: Use judicial interpretations, SPC Guiding Cases, the People's Court Case Library, and publicly available anonymized judgments strictly to calibrate statutory models and document judicial splits—never to auto-grade individual court decisions.
 
 `OpenTextureTag` records explicit evaluative language matched by the parser for legal review. An unflagged article may still raise a question such as whether a particular allowance counts as wages. Accept that classification as an input, then prove the rule and consequences that follow. Document the interpretation, factual premises and scope in the legal mapping. [Open-texture discussion #20](https://github.com/lean-cn-law/lean-cn-law/issues/20)
+
+#### Extracting explicit definitions (M3.2)
+
+Run `python scripts/extract_definitions.py` from the repository root to produce UTF-8 JSON offline. The script scans numbered articles under `corpora` in the corpus manifest and recognizes paragraph openings that say a term “as used in this law, instrument or book” means or includes something. Each record retains the paragraph text, its parsed items, the provision locator, the source line and the corpus version. The output carries any paragraph repeal recorded in the manifest and lists unnumbered replies under `skipped_unnumbered`.
+
+For example, Company Law Article 2 yields the term for “company”, and Criminal Law Article 91 retains all three items under the definition of public property. `same_term_candidates` lists identical forms found in at least two corpus entries for manual comparison. This first version covers the explicit paragraph openings above. Implicit definitions across provisions and the meaning of terms require review of the source text. [Company Law](../../corpus/company_law.md) · [Criminal Law, General Provisions](../../corpus/criminal_law_general.md)
 
 ---
 

@@ -4,9 +4,7 @@ namespace CnLaw.Edition
 
 abbrev Day := DatedReference.Day
 
-inductive EndReason where
-  | superseded | repealed | expired
-  deriving Repr, DecidableEq
+abbrev EndReason := DatedReference.EndReason
 
 structure Version where
   instrument : String

@@ -6,24 +6,62 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Regenerate Lean skeleton, reports and bilingual site
+        id: regenerate
+        run: |
+          python scripts/build_skeleton.py
+          python scripts/build_site.py
+
+          git add -- CnLaw/Generated reports results \
+            site/docs site/en/docs site/research site/en/research site/reports
+          patch="$RUNNER_TEMP/generated-files.patch"
+          git diff --cached --binary > "$patch"
+          if [ -s "$patch" ]; then
+            git diff --cached --name-only
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload generated files patch
+        if: steps.regenerate.outputs.changed == 'true'
+        id: upload-generated-patch
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-files-patch
+          path: ${{ runner.temp }}/generated-files.patch
+          if-no-files-found: error
+          overwrite: true
+
+      - name: Require generated files to be in sync
+        if: steps.regenerate.outputs.changed == 'true'
+        env:
+          PATCH_URL: ${{ steps.upload-generated-patch.outputs.artifact-url }}
+        run: |
+          printf 'Download [generated-files-patch](%s), extract it, and apply `generated-files.patch` with `git apply`.\n' \
+            "$PATCH_URL" >> "$GITHUB_STEP_SUMMARY"
+          echo '::error::Generated files are out of date. Apply the patch linked in the run summary and commit the generated changes.'
+          exit 1
+
       - name: Reproduce boundary witnesses with Z3
         run: |
           python -m pip install -r scripts/search-requirements.txt
           python scripts/search_boundaries.py --check
-
-      - name: Verify generated bilingual site pages are synced
-        run: python3 scripts/build_site.py --check
 
       - name: Verify contributor wall is synced with contributors.json
         run: python3 scripts/sync_contributors.py --check

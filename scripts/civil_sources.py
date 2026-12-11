@@ -46,6 +46,29 @@ def civil_self_scopes() -> dict[str, str | list[str]]:
     return {item["id"]: item["self_scope"] for item in _entries()}
 
 
+def civil_section_headings() -> dict[str, dict[str, str]]:
+    """Explicit printed headings that resemble items, with their following article."""
+    result = {}
+    for entry in _entries():
+        rows = entry.get("section_headings", [])
+        if not isinstance(rows, list):
+            raise ValueError(f'{entry["id"]}: section_headings must be a list')
+        headings = {}
+        for row in rows:
+            if not isinstance(row, dict) or set(row) != {"text", "before_article"}:
+                raise ValueError(f'{entry["id"]}: invalid section heading metadata')
+            text, before = row["text"], row["before_article"]
+            if any(not isinstance(value, str) or not value or value != value.strip()
+                   or "\n" in value or "\r" in value for value in (text, before)):
+                raise ValueError(f'{entry["id"]}: invalid section heading text or article')
+            if text in headings:
+                raise ValueError(f'{entry["id"]}: duplicate section heading {text!r}')
+            headings[text] = before
+        if headings:
+            result[entry["id"]] = headings
+    return result
+
+
 def verify_civil_corpus(root: Path, manifest_entries: list[dict]) -> None:
     """Fail closed on lost records, title/version drift or changed official paragraphs."""
     import hashlib

@@ -11,7 +11,7 @@
 
 LEAN-CHINA-LAW is **China's first open-source initiative to formalize statutory law in Lean 4 with machine-checked verification**, progressively building executable logical and mathematical models across PRC statutes, administrative regulations, and judicial interpretations to uncover hidden arithmetic cliffs, textual blind spots, and unintended traps, and to test legislative amendments before they take effect.
 
-Following the completed Phase-1 pilot (`v0.1`: 6 texts, 284 articles), Stage II now covers all 1,260 articles in the seven *Civil Code* books and supplementary provisions, selected rules in the *Company Law*, *Enterprise Bankruptcy Law* and *Criminal Law* General Provisions, and 32 labor and civil judicial texts. The verified main-branch snapshot `dbb68f9` covers **52 current corpus entries (Civil Code books and supplement counted separately), 3,054 numbered articles plus 1 unnumbered reply, 915 live in-corpus cross-references plus 1 historical location, 117 `.lean` files, 853 public theorems, and 22 cataloged findings**. See [Project Status & Active Queue](docs/en/STATUS.md) for the live snapshot, the [Evolution Roadmap](docs/en/ROADMAP.md) for claimable milestones, and the [Phase-2 Research Report](https://lean-cn-law.github.io/en/research/phase-2.html) for full module details.
+Following the completed Phase-1 pilot (`v0.1`: 6 texts, 284 articles), Stage II now covers all 1,260 articles in the seven *Civil Code* books and supplementary provisions, selected rules in the *Company Law*, *Enterprise Bankruptcy Law* and *Criminal Law* General Provisions, and 32 labor and civil judicial texts. Cumulative repository coverage now stands at **52 current corpus entries (Civil Code books and supplement counted separately), 3,054 numbered articles plus 1 unnumbered reply, 915 live in-corpus cross-references plus 1 historical location, 118 `.lean` files, 878 public theorems, and 22 cataloged findings (18 classifications retained, 4 under review)**. See [Project Status & Active Queue](docs/en/STATUS.md) for the live snapshot, the [Evolution Roadmap](docs/en/ROADMAP.md) for claimable milestones, and the [Phase-2 Research Report](https://lean-cn-law.github.io/en/research/phase-2.html) for full module details.
 
 ---
 
@@ -19,7 +19,7 @@ Following the completed Phase-1 pilot (`v0.1`: 6 texts, 284 articles), Stage II 
 
 - **What Lean 4 Is**: Lean 4 is an **interactive theorem prover** at the frontier of mathematics and verification—vividly demonstrated in late 2026 when mathematician Levent Alpöge and Claude produced a ~17-million-line Lean 4 formal proof of the **Riemann Hypothesis and Generalized Riemann Hypothesis** independently machine-verified within days, before pushing AI-assisted formalization toward the **abc conjecture** (with formal statements released ahead of full proof verification). Unlike conventional testing (which only checks samples) or standalone LLMs (which remain prone to hallucination), Lean's incorruptible kernel proves properties across **infinitely many inputs**—or pinpoints exact counterexamples hiding at a 1 RMB boundary.
 - **Legal Formalization with Jurisprudential Restraint**: We translate rigid statutory mechanics (formulas, caps, tax schedules, succession tiers, cross-references) into unambiguous Lean types and functions, while explicitly flagging **open-textured clauses** (such as "serious circumstances" or "reasonable period") as human-discretion preserves—never usurping judicial equity.
-- **Four-Layer Zero-Trust Architecture**: (1) **Verbatim Corpus & SHA-256 Anchoring** pinned to official PRC repositories; (2) **Normative Skeleton Proofs** verifying contiguous numbering and live internal cross-references (Phase-1 baseline: 284 articles / 90 refs; cumulative: 3,054 articles + 1 reply / 915 live in-corpus refs); (3) **Exact Arithmetic Semantics** banning floating-point math in favor of integer fen/months (`Nat`) and exact rationals (`Frac`), proving defects, positive invariants, and pre-enactment amendment patches; and (4) **Pure Lean 4.36.0 Axiom Audit** with zero Mathlib, zero `sorry`, and `#print axioms` for every public theorem, including the 91 in the Phase-1 baseline.
+- **Four-Layer Zero-Trust Architecture**: (1) **Verbatim Corpus & SHA-256 Anchoring** pinned to official PRC repositories; (2) **Normative Skeleton Proofs** verifying contiguous numbering and live internal cross-references (Phase-1 baseline: 284 articles / 90 refs; cumulative: 3,054 articles + 1 reply / 915 live in-corpus refs); (3) **Exact Arithmetic Semantics & Multi-Interpretation Layer** banning floating-point math in favor of integer fen/months (`Nat`) and exact rationals, while separating competing legal readings and normative authorities in `CnLaw/Kernel/Interpretation.lean` to prove logical divergences, positive invariants, and pre-enactment amendment patches; and (4) **Pure Lean 4.36.0 Axiom Audit** with zero Mathlib, zero `sorry`, and `#print axioms` across all 91 Phase-1 baseline and 878 cumulative public theorems.
 - **Why Now (LLMs × Lean 4)**: Large language models finally break the centuries-old manual cost barrier of formalizing national codes, while Lean 4's kernel eliminates AI hallucination with mathematical certainty—unlocking **Legislative Pre-Flight Verification** and a **deterministic backbone for trustworthy Legal AI**. Read the full interactive guide: [**What Is Lean: Principles, Architecture & Vision**](https://lean-cn-law.github.io/en/docs/about-lean.html).
 
 ---
@@ -33,21 +33,25 @@ In plain terms, we translate the rigid rules of active PRC statutes into machine
 - **Test draft amendments before they take effect**: Mathematically verify whether a proposed statutory change or judicial interpretation truly fixes the problem without breaking settled cases.
 - **Build a reliable rule layer for Legal AI**: Keep machine-checkable hard rules cleanly separate from human judicial discretion, giving future Legal AI a foundation that never miscalculates or invents citations.
 
-### A Real Example: A Defaulting Major Shareholder Loses Equity, Yet Compliant Shareholders Can Never Vote to Cancel It
+### A Real Example: Unsecured Creditors Unanimously Vote "No," Yet a Bankruptcy Resolution Passes at "150%"
 
-Two provisions in China's 2023 revised *Company Law* each look completely reasonable on their own ([Official text in corpus](corpus/company_law.md#L259)):
+Two provisions in China's active 2006 *Enterprise Bankruptcy Law* each look straightforward on their own ([Official text in corpus](corpus/enterprise_bankruptcy_law.md#L305)):
 
-- **Article 52(2)**: When a shareholder fails to pay subscribed capital on time and loses that equity ("forfeiture"), the company must transfer it or **reduce registered capital and cancel the equity** within six months; otherwise, the remaining compliant shareholders must cover the unpaid amount pro rata.
-- **Article 66(3)**: Any resolution by a limited liability company to **reduce registered capital** requires approval by shareholders holding **at least two-thirds of total voting rights**.
+- **Article 59(3)**: Creditors holding security over specific debtor property are excluded from voting **only** on settlement agreements and estate-distribution plans—on all other general matters (such as property realization or management plans), they **retain full voting rights**.
+- **Article 64(1)**: A creditors' meeting resolution passes by a headcount majority of voting creditors present whose represented claims account for **at least one half of total unsecured claims**.
 
-Put the two articles together and a real gap appears: **the statute never says whether forfeited equity is removed from the voting-rights total.**
+Put the two articles together and a sharp **cross-provision logical mismatch** emerges: **the numerator includes voting secured creditors, while the denominator counts only unsecured claims.**
 
-Suppose a major shareholder subscribed 40% of capital, refused to pay, and forfeited that equity—leaving compliant shareholders with 60% of voting rights. If the forfeited equity stays in the denominator, even **100% unanimous approval** by all compliant shareholders (60% < 2/3) can never pass the capital-reduction vote. If no buyer appears within six months, innocent minority shareholders are forced to pay for the defaulting shareholder's shares.
+Suppose all five eligible creditors attend a vote on a property realization plan: three secured creditors (RMB 5 million each, RMB 15 million total) vote **yes**, and two unsecured creditors (RMB 6 million and RMB 4 million, RMB 10 million total) unanimously vote **no**. Two textually plausible readings produce opposite outcomes on the exact same ballot:
 
-In Lean 4, we mathematically proved two things ([View Lean proofs](CnLaw/Semantics/CompanyLaw.lean#L444)):
+- **Reading A (count all affirmative voters in the numerator)**: Headcount is 3/5 (> 50%), and affirmative claims are 15M ÷ 10M = **150% ≥ 50%**, so the resolution **passes**—with zero unsecured creditor support and a ratio absurdly exceeding 100%.
+- **Reading B (restrict the numerator to unsecured claims)**: The numerator drops to 0 and the resolution **fails**—stripping secured creditors of all claim-amount weight even though Article 59(3) grants them voting rights.
 
-- **The deadlock is unavoidable**: Whenever forfeited equity exceeds one-third of total voting rights and remains in the denominator, unanimous approval by compliant shareholders can never pass—no matter the capital size or ownership split.
-- **The fix works universally**: Once a judicial interpretation or amendment excludes forfeited equity from the voting-rights total, unanimous approval by remaining shareholders passes for every possible ownership structure.
+Using Lean 4, we not only proved this divergence under the active 2006 Act, but also **pre-flight tested Article 81 of the NPC Standing Committee's August 2026 Second-Reading Revision Draft** ([Active statute proofs](CnLaw/Semantics/Bankruptcy.lean#L377) · [2026 Draft verification](CnLaw/Semantics/BankruptcyDraft20260828.lean#L22)):
+
+- **Exact logical divergence**: Proved that the two readings yield opposite outcomes on the same ballot (`art64_secured_voter_amount_divergence`).
+- **Draft fix verified with zero regression**: Draft Article 81 aligns the denominator with total claims eligible to vote on that motion; Lean 4 proves the ratio can never exceed 100% (`art64_patched_ratio_le_one`) and agrees identically with both readings of the 2006 Act whenever no secured creditors vote (`art64_patched_agrees_when_no_secured`).
+- **New draft boundary uncovered in advance**: Lean 4 also surfaces a sharp boundary in the 2026 draft—adding one absent creditor holding RMB 10 million flips the outcome depending on whether that absent creditor is eligible to vote on the motion (`art81_absent_eligible_amount_boundary`).
 
 For more machine-verified findings and draft proposals, see the [Phase-2 Research Report](https://lean-cn-law.github.io/en/research/phase-2.html).
 
@@ -81,6 +85,14 @@ Legal scholars, lawmakers, practitioners, and interested readers can contribute 
 Please help me contribute to https://github.com/lean-cn-law/lean-cn-law. Clone the repository and read AGENTS.md, docs/en/STATUS.md, and docs/en/ROADMAP.md first. Avoid overlapping with work already under review, pick one high-value, concrete incremental contribution from the roadmap (such as formalizing a new statute, checking a provision's boundary logic, or reviewing an existing finding), confirm the choice with me briefly, then implement it following repository standards, pass all verification checks, and open a PR.
 ```
 
+3. **Join the Community WeChat Group (Legal Specialists & Maintainers Welcome)**: Community contributions are growing rapidly, and we warmly welcome legal scholars, practitioners, and open-source maintainers to join doctrinal review, PR audits, and Stage III pipeline work via the **Lean CN Law Community** WeChat group:
+
+<p>
+  <img src="site/assets/wechat-group-qr.png" width="220" alt="Lean CN Law Community WeChat Group QR Code">
+</p>
+
+> WeChat group QR codes expire after 7 days; if it has expired, please drop a quick note in [GitHub Issues](https://github.com/lean-cn-law/lean-cn-law/issues) so we can refresh it.
+
 ---
 
 ## 5. Related Open-Source Projects
@@ -106,7 +118,7 @@ This is the hardest part of the project. For the Riemann Hypothesis, a reviewer 
 
 We use **funnel-style review**. We first use AI to cross-check the translation, then publish the counterexamples, arithmetic cliffs or conflicting citations we find, together with the source provision, model assumptions and reproducible proof. Legal specialists and the open-source community can then focus on concrete questions: could this situation arise in practice? Does the provision need clarification, or did our translation miss a premise?
 
-For example, our first model of the simultaneous-death presumption in Civil Code Article 1121 checked whether one person had other heirs. Readers pointed out that the clause calls for comparing both people. That observation gives us a direct check on the code: take the other person's circumstances into account and see whether the model can still presume that each died first. See the [review in #19](https://github.com/lean-cn-law/lean-cn-law/issues/19) and the [proposed revision in #25](https://github.com/lean-cn-law/lean-cn-law/pull/25).
+For example, our first model of the simultaneous-death presumption in Civil Code Article 1121 checked whether one person had other heirs. Readers pointed out that the clause calls for comparing both people. That observation gives us a direct check on the code: take the other person's circumstances into account and see whether the model can still presume that each died first. See the [review in #19](https://github.com/lean-cn-law/lean-cn-law/issues/19) and the [proposed revision in #25](https://github.com/lean-cn-law/lean-cn-law/pull/25). Likewise, for the *Company Law* Articles 52 and 66 forfeiture voting denominator, legal reviewers pointed out both systematic interpretation and SAMR Notice GuoshijianzhuFa [2026] No. 5 Annex 2 (effective 1 May 2026), which excludes forfeited equity and uses remaining voting rights unless the articles provide otherwise. We promptly moved that entry out of confirmed totals and added the generic multi-interpretation kernel `CnLaw/Kernel/Interpretation.lean` to prevent single-branch literal readings from being reported as unconditional defects (see [#160](https://github.com/lean-cn-law/lean-cn-law/issues/160), [#169](https://github.com/lean-cn-law/lean-cn-law/issues/169), and [Project Decisions](docs/decisions.md)).
 
 **Q3: Can this project automatically decide cases or grade past court judgments?**
 
@@ -158,13 +170,19 @@ This project is co-built equally by the open-source community. We sincerely than
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/ChenfaZheng">
+        <img src="https://avatars.githubusercontent.com/u/80394200?v=4&amp;s=96" width="64" height="64" alt="ChenfaZheng" /><br />
+        <sub><b>@ChenfaZheng</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="145">
       <a href="https://github.com/congwen-dotcom">
         <img src="https://avatars.githubusercontent.com/u/319395646?v=4&amp;s=96" width="64" height="64" alt="congwen-dotcom" /><br />
         <sub><b>@congwen-dotcom</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/crazywoola">
         <img src="https://avatars.githubusercontent.com/u/100913391?v=4&amp;s=96" width="64" height="64" alt="crazywoola" /><br />
@@ -184,6 +202,14 @@ This project is co-built equally by the open-source community. We sincerely than
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/Luminous50">
+        <img src="https://avatars.githubusercontent.com/u/367756206?v=4&amp;s=96" width="64" height="64" alt="Luminous50" /><br />
+        <sub><b>@Luminous50</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="145">
       <a href="https://github.com/maix00">
         <img src="https://avatars.githubusercontent.com/u/59402841?v=4&amp;s=96" width="64" height="64" alt="maix00" /><br />
         <sub><b>@maix00</b></sub>
@@ -195,8 +221,6 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@mengmengjiang1999</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/messyqokee">
         <img src="https://avatars.githubusercontent.com/u/59786486?v=4&amp;s=96" width="64" height="64" alt="messyqokee" /><br />
@@ -215,10 +239,18 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@Penryn-wu</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/picasso250">
         <img src="https://avatars.githubusercontent.com/u/1884104?v=4&amp;s=96" width="64" height="64" alt="picasso250" /><br />
         <sub><b>@picasso250</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/RichardHuang0001">
+        <img src="https://avatars.githubusercontent.com/u/92980576?v=4&amp;s=96" width="64" height="64" alt="RichardHuang0001" /><br />
+        <sub><b>@RichardHuang0001</b></sub>
       </a>
     </td>
     <td align="center" width="145">
@@ -227,8 +259,6 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@scruple2026</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Sierror0908">
         <img src="https://avatars.githubusercontent.com/u/168181687?v=4&amp;s=96" width="64" height="64" alt="Sierror0908" /><br />
@@ -241,6 +271,8 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@taohuang1998th-droid</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/tongkeliu">
         <img src="https://avatars.githubusercontent.com/u/119164437?v=4&amp;s=96" width="64" height="64" alt="tongkeliu" /><br />
@@ -259,8 +291,6 @@ This project is co-built equally by the open-source community. We sincerely than
         <sub><b>@WenjieChenfromChina</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/xueli142">
         <img src="https://avatars.githubusercontent.com/u/186011366?v=4&amp;s=96" width="64" height="64" alt="xueli142" /><br />
@@ -271,6 +301,14 @@ This project is co-built equally by the open-source community. We sincerely than
       <a href="https://github.com/YinkaiYu">
         <img src="https://avatars.githubusercontent.com/u/104674783?v=4&amp;s=96" width="64" height="64" alt="YinkaiYu" /><br />
         <sub><b>@YinkaiYu</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="145">
+      <a href="https://github.com/zaenzhang">
+        <img src="https://avatars.githubusercontent.com/u/23573175?v=4&amp;s=96" width="64" height="64" alt="zaenzhang" /><br />
+        <sub><b>@zaenzhang</b></sub>
       </a>
     </td>
     <td align="center" width="145">

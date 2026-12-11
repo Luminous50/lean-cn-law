@@ -38,6 +38,34 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "annual_leave_regulation",
+      "title_zh": "职工带薪年休假条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 10,
+      "paragraphs": 15,
+      "items": 5,
+      "open_texture_articles": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "annual_leave_measures",
+      "title_zh": "企业职工带薪年休假实施办法",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 19,
+      "paragraphs": 28,
+      "items": 0,
+      "open_texture_articles": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "income_tax_law",
       "title_zh": "中华人民共和国个人所得税法",
       "norm_level": "nationalLaw",
@@ -342,7 +370,7 @@
       "china_law_path": "",
       "articles": 71,
       "paragraphs": 151,
-      "items": 38,
+      "items": 35,
       "open_texture_articles": 18,
       "open_texture_breakdown": {
         "indeterminateStandard": 5,
@@ -357,8 +385,8 @@
       "norm_level": "judicialInterpretation",
       "china_law_path": "",
       "articles": 69,
-      "paragraphs": 157,
-      "items": 23,
+      "paragraphs": 152,
+      "items": 28,
       "open_texture_articles": 40,
       "open_texture_breakdown": {
         "discretionaryMay": 32,
@@ -841,15 +869,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 52,
-    "articles": 3054,
+    "corpora_count": 54,
+    "articles": 3083,
     "unnumbered_sections": 1,
-    "paragraphs": 4656,
-    "items": 1365,
-    "open_texture_articles": 1089,
+    "paragraphs": 4694,
+    "items": 1372,
+    "open_texture_articles": 1091,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 915,
-    "in_scope_resolved_refs": 915,
+    "resolved_refs": 986,
+    "in_scope_resolved_refs": 986,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,
@@ -858,12 +886,12 @@
   },
   "repealed_paragraphs": [
     {
-      "law_id": "labor_dispute_interp1",
       "article": 32,
       "paragraph": 1,
       "effective_date": "2025-09-01",
       "authority_id": "labor_dispute_interp2",
-      "authority_article": 21
+      "authority_article": 21,
+      "law_id": "labor_dispute_interp1"
     }
   ],
   "historical_ref_details": [

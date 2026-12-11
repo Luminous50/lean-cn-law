@@ -37,3 +37,29 @@ For each counterexample, state the edition, interpretation and factual assumptio
 - **Decision (EN)**: Following completion of Stage II, Stage III transitions from manual statute-by-statute formalization to a `lean-us-law`/`china-law`-inspired **four-layer automated batch compilation and funnel-verification pipeline (M3.1–M3.5)**: Layer 0 batch corpus mirroring; Layer 1 zero-LLM deterministic skeletons, citation graphs, definition extractors, and temporal/hierarchy checks; Layer 2 batch LLM reading into typed `Norm` IR guarded by three fail-closed anti-hallucination gates (valid path, verbatim quote match, indexed citation) plus logic screening and batch Z3 search; and Layer 3 funnel-style deep proofs calibrated against judicial interpretations, SPC Guiding Cases, the People's Court Case Library, and publicly available anonymized judgments (strictly for model calibration and documenting judicial splits, never for auto-grading individual judgments).
 - **理由 / Rationale**：中国现行全国性法律、行政法规与两高司法解释体量达数千件，必须以自动化批量编译扩大全网体检视野，同时以内核防幻觉门禁与漏斗式法学/案例校准守住学术诚实与证明严谨度。
 - **适用范围 / Scope**：自 [PR #139](https://github.com/lean-cn-law/lean-cn-law/pull/139) 合入起指导第三阶段全部研发与审查，具体里程碑见 [`docs/ROADMAP.md`](ROADMAP.md)（[English](en/ROADMAP.md)），开发与审查要求同步落实于 [`docs/developer-guide.md`](developer-guide.md) 与 [`docs/maintainer-playbook.md`](maintainer-playbook.md)。
+
+## 2026-12-11 · 公司法失权减资复核勘误、多解释语义内核与首页逻辑示范更新 / Company Law Forfeiture Review, Multi-Interpretation Kernel & Flagship Logical Example
+
+- **决定（ZH）**：
+  1. 采纳 [法学复核 #160](https://github.com/lean-cn-law/lean-cn-law/issues/160) 与 [多解释架构建议 #169](https://github.com/lean-cn-law/lean-cn-law/issues/169) 的专业意见：针对《公司法》第 52 条第 2 款与第 66 条第 3 款失权减资表决分母问题（登记编号 `98879a7ec5f6`），鉴于国家市场监督管理总局国市监注发〔2026〕5号附件 2《经营主体登记提交材料规范（2026年版）》第 9 页第 3 项（7）③已明确自 2026 年 5 月 1 日起扣除失权股权、以剩余有效表决权计三分之二（章程另有规定的从其规定），保留原有未扣减分母条件定理作对照，将该登记项移入 `underReview`（移出已确认空白统计，第 52 条第 2 款补缴分母与按分尾差问题留待后续复核）。
+  2. 在通用内核新增 `CnLaw/Kernel/Interpretation.lean` 多解释语义层，并在审查手册强制要求**跨规范联核须覆盖行政规范性文件与登记提交材料规范**，避免仅凭单一字面分支反例宣称无条件法定漏洞。
+  3. 将中英文 `README` 首页主打示范案例更换为更具逻辑说服力且已获 2026 年 8 月《企业破产法（修订草案二次审议稿）》第 81 条呼应的**《企业破产法》第 59 条第 3 款与第 64 条第 1 款表决分子/分母逻辑错位**。
+- **Decision (EN)**:
+  1. Accept the doctrinal review in [Issue #160](https://github.com/lean-cn-law/lean-cn-law/issues/160) and [Issue #169](https://github.com/lean-cn-law/lean-cn-law/issues/169) regarding *Company Law* Arts. 52(2) and 66(3) (`98879a7ec5f6`): given SAMR Notice GuoshijianzhuFa [2026] No. 5 Annex 2 (p. 9, item 3(7)③, effective 1 May 2026), which excludes forfeited equity and computes the two-thirds threshold over remaining voting rights unless the articles provide otherwise, retain the unadjusted-denominator theorem as a conditional contrast and move `98879a7ec5f6` to `underReview` (removed from confirmed totals; Art. 52(2) pro-rata backfill rounding remains open for follow-up review).
+  2. Introduce the generic multi-interpretation kernel `CnLaw/Kernel/Interpretation.lean` and require cross-norm checks in the maintainer playbook to cover administrative normative documents and registration specifications in addition to judicial interpretations, preventing single-branch literal counterexamples from being reported as unconditional statutory defects.
+  3. Replace the bilingual `README` flagship example with the logical numerator/denominator mismatch in *Enterprise Bankruptcy Law* Arts. 59(3) and 64(1), corroborated by Article 81 of the August 2026 second-reading revision draft.
+- **理由 / Rationale**：落实“漏斗式把关”与学术诚实铁律，把社区专业法学反馈沉淀为可复用的内核防线与审查标准。
+- **适用范围 / Scope**：适用于全库缺陷登记、审查手册与后续第三阶段语义建模；第一期归档报告保持原貌。
+
+## 2026-12-11 · 第二期报告封存归档（`v0.2.0`）、第三阶段优先事项与社区协作 / Freezing Phase-2 Archive (`v0.2.0`), Stage III Priorities & Community Collaboration
+
+- **决定（ZH）**：
+  1. 本轮第二期法学勘误落地后，正式封存 `site/research/phase-2.html`（及英文版）并标记 `v0.2.0`，后续第三阶段新增内容统一写入 `<!-- phase:v0.3 -->` 分区与第三期报告页，不再修改一、二期归档。
+  2. 第三阶段坚持“基建防线优先 + 社区赛道并行”，重点公开招募 **M3.1 `lexifina/china-law` 批量导入适配器与大规模分片构建**认领；全部接纳并优先推进 `#136`（条文路径与条款效力）、`#137`（历史版本与沿革完整性）、`#138`（组织法、机构沿革与地域时态权限）与 `#169`（多解释语义建模）四项架构基础任务；同意 [PR #141](https://github.com/lean-cn-law/lean-cn-law/pull/141) 在 CI 中自动生成过期产物补丁的只读设计方向（经完整代码审阅后放行 CI 并合入）。
+  3. 开放社区交流群并纳入 README 与官网入口，诚邀法学专业人士、实务工作者与开源维护者加入共建。
+- **Decision (EN)**:
+  1. Following this Phase-2 doctrinal errata update, freeze `site/research/phase-2.html` (ZH/EN) at tag `v0.2.0`; place all subsequent Stage III increments under `<!-- phase:v0.3 -->` and a Stage III report page without altering Phase-1 or Phase-2 archives.
+  2. Run Stage III on dual tracks with infrastructure prioritized, actively calling for claims on **M3.1 batch `lexifina/china-law` ingestion and sharded Lake builds**; accept and prioritize all four architectural follow-ups (`#136`, `#137`, `#138`, `#169`); approve the read-only CI artifact-patch design of [PR #141](https://github.com/lean-cn-law/lean-cn-law/pull/141) pending full diff review and CI verification.
+  3. Publish the community discussion group in `README` and the portal to welcome legal specialists and open-source maintainers.
+- **理由 / Rationale**：明确归档边界以消除高频并行 PR 的冲突摩擦，夯实第三阶段长期演进所需的统一内核与协作入口。
+- **适用范围 / Scope**：适用于 `v0.2.0` 归档切分、第三阶段全部 PR/Issue 分流与社区共建。

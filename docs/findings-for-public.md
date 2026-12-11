@@ -163,11 +163,12 @@
 
 ### 对已登记发现的法学复核
 
-22 条登记中，19 条沿用原定性。第一期列为“立法技术瑕疵”的代通知金、同日遗嘱与同时死亡推定三项保留登记编号，移出已确认瑕疵统计，定性待复核。[第一期报告存档](../site/research/phase-1.html#findings) · [社区复核 #27](https://github.com/lean-cn-law/lean-cn-law/issues/27) · [现行分类统计](../results/summary.json)
+22 条登记中，18 条沿用原定性。第一期列为“立法技术瑕疵”的代通知金、同日遗嘱与同时死亡推定三项，以及第二期登记的公司法失权减资表决分母项，共 4 项保留登记编号，移出已确认统计，定性待复核。[第一期报告存档](../site/research/phase-1.html#findings) · [社区复核 #27](https://github.com/lean-cn-law/lean-cn-law/issues/27) · [法学复核 #160](https://github.com/lean-cn-law/lean-cn-law/issues/160) · [多解释架构 #169](https://github.com/lean-cn-law/lean-cn-law/issues/169) · [现行分类统计](../results/summary.json)
 
 - **代通知金与经济补偿（`bd47a752954c`，定性待复核）。** 劳动合同法第 40 条允许在规定条件下以额外支付一个月工资代替提前三十日书面通知，实施条例第 20 条取上一个月的工资标准。经济补偿依据劳动合同法第 47 条第 3 款取十二个月平均工资。Lean 算例证明，上月工资低于此前平均水平时，两笔给付的基数可以不同。两条规定分别处理通知和补偿；是否存在需要修法的实务损害，仍需结合具体解除事由、工资构成及裁判依据复核。[劳动合同法](../corpus/labor_contract_law.md) · [实施条例](../corpus/labor_contract_law_impl.md)
 - **同日抵触遗嘱（`7947be8b21d0`，定性待复核）。** 民法典第 1142 条第 3 款采用最后遗嘱。Lean 构造了两个落款同日、受益人不同的例子，只比较落款的年月日，两份都无法被判为更晚。设立先后还可由见证、录音录像等证据查明。需要复核的是证据穷尽后仍无法区分的案件，其举证规则和处理后果。转入法定继承是项目曾验证的一种候选方案。[民法典第 1134–1137、1142 条](../corpus/civil_code_succession.md)
 - **同时死亡推定（`a74b04053355`，定性待复核）。** 旧模型忽略配对中的另一人，产生互推先死的结果。修正后的成对模型在双方均无其他继承人时返回未确定。下文说明模型更正、案例前提与仍待复核的法学问题。[反馈 #19](https://github.com/lean-cn-law/lean-cn-law/issues/19)
+- **失权股权减资表决分母（`98879a7ec5f6`，定性待复核）。** 社区法学复核（[#160](https://github.com/lean-cn-law/lean-cn-law/issues/160)、[#169](https://github.com/lean-cn-law/lean-cn-law/issues/169)）指出：一方面第 66 条以表决权而非注册资本计票，需结合第 52、58、65 条作体系理解；另一方面国家市场监督管理总局于 2026 年 1 月 6 日印发[国市监注发〔2026〕5号](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/djzcj/art/2026/art_3321d681741f48cfa3a8e6ef4b15cccd.html)，其附件 2《经营主体登记提交材料规范（2026年版）》[第 9 页第 3 项（7）③](https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/b16a7109d54e4cf6aff0a2b893ef6fc7.pdf#page=9)已明确自 2026 年 5 月 1 日起，有限责任公司因股东失权减少注册资本的决议扣除失权股权、以剩余表决权计三分之二（章程另有规定的从其规定）。该文件属行政登记规范而非司法解释，但已明确登记实务口径，原有未扣减分母定理仅作条件对照保留；仓库已新增通用多解释内核 `CnLaw/Kernel/Interpretation.lean`，在 `CompanyLaw.lean` 第十二节形式化区分表决权与注册资本、施行日前后及章程例外，并证明单分支死锁不构成跨现行解释的稳健结论（`art52_art66_deadlock_not_robust`）。第 52 条第 2 款六个月未转让注销后的按比例补缴分母与按分尾差规则仍留待后续复核。
 - **全年一次性奖金（`1f03e093e401`）。** 六处税后奖金倒挂对应居民个人选择单独计税的情形，规则来源为财政部、税务总局公告 2023 年第 30 号这一税收规范性文件，执行至 2027 年 12 月 31 日。定理核验的是该政策公式，纳税人也可选择并入当年综合所得计税。[财政部、税务总局公告](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/202308/t468460.html)
 
 ### 专题四：《企业破产法》清偿顺位与表决门槛
@@ -307,14 +308,14 @@
   - 未按期实缴 **100 万元**：情节严重法定区间为 **5 万–15 万元**，上限仍低于一般情形的 **20 万元**。只要未出资额低于 **1,333,333.34 元**，法定区间上限倒挂就持续存在。
 - **Lean 4 证明**：[`art252_discrete_bounds_iff`](../CnLaw/Semantics/CompanyLaw.lean)、[`art252_disjoint_penalty_inversion`](../CnLaw/Semantics/CompanyLaw.lean) 与 [`art252_ceiling_inversion`](../CnLaw/Semantics/CompanyLaw.lean)。
 
-#### 19. 【司法解释待填补空白】第52条第2款、第66条第3款：股权失权后的减资表决分母与补缴分摊口径未明
+#### 19. 【定性待复核 · 登记口径已回应】第52条第2款、第66条第3款：失权减资表决分母多解释复核与补缴分摊边界
 - **法条原文**（《公司法》第五十二条第二款、第六十六条第三款）：
   > “依照前款规定丧失的股权应当依法转让，或者相应减少注册资本并注销该股权；六个月内未转让或者注销的，由公司其他股东按照其出资比例足额缴纳相应出资。”
   > “股东会作出修改公司章程、增加或者减少注册资本的决议，以及公司合并、分立、解散或者变更公司形式的决议，应当经代表三分之二以上表决权的股东通过。”
-- **两项待明确规则**：
-  1. **减资表决权分母是否扣减失权股权**：这是一个条件命题——**若**将已失权股权留在第 66 条第 3 款表决权分母中，一旦失权超过三分之一（如 **40%**），哪怕其余 **60%** 守约股东全票赞成，也永远达不到 `2/3`（实际可通过解释扣减失权股权表决权化解）；
-  2. **按出资比例补缴的分母与按“分”尾差分配规则**：若按原总资本比例计算（例如甲 30 万、乙 30 万、丙 40 万且丙失权，甲乙各按 30% 合计仅缴 24 万元），必然与“足额缴纳”矛盾；且无其他有效出资股东时（`others.sum = 0`）无法补缴。在存在其他有出资股东（`others.sum > 0`）的前提下，按其相对出资比例重归一化时，精确有理数总和等于应补缴总额；按“分”向下取整后采用**最大余数法（Hamilton 方法，余数相等按原列表顺序）**分配 1 分尾差，可以同时保证：**零权重股东分得 0 分**（`[0, 1, 1]` 分 1 分得 `[0, 1, 0]`）、**每户实缴额位于其精确比例份额向下取整与向上取整的闭区间内（含端点）**（`[2, 1, 1]` 分 2 分得 `[1, 1, 0]`、`[1, 2]` 分 1 分得 `[0, 1]`），且**全公司实缴总额精确守恒**（`[1, 1, 1]` 分 100 分得 `[34, 33, 33]`）。
-- **Lean 4 证明**：[`art52_art66_reduction_deadlock_if_unadjusted`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_backfill_empty_others_impossible`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_raw_ratio_shortfall`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_renormalized_rational_conserved`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_exact_fen_conserved`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_exact_fen_pointwise_bracket`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_exact_fen_zero_weight_pays_zero`](../CnLaw/Semantics/CompanyLaw.lean) 与 [`art52_backfill_concrete`](../CnLaw/Semantics/CompanyLaw.lean)。
+- **复核更正与余留边界**：
+  1. **减资表决权分母（已由 2026 年登记规范明确，原条件定理留作对照）**：原有定理证明的是一个条件命题——**若**将已失权股权留在第 66 条第 3 款表决权分母中，一旦失权超过三分之一（如 **40%**），其余 **60%** 守约股东全票赞成仍达不到 `2/3`。经 [#160](https://github.com/lean-cn-law/lean-cn-law/issues/160)、[#169](https://github.com/lean-cn-law/lean-cn-law/issues/169) 社区法学复核，国家市场监管总局国市监注发〔2026〕5号附件 2《经营主体登记提交材料规范（2026年版）》第 9 页第 3 项（7）③自 2026 年 5 月 1 日起已明确：有限责任公司因股东失权减少注册资本的决议，**扣除失权股权、以剩余有效表决权计三分之二，章程另有规定的从其规定**。修订模型已在 `CnLaw.Kernel.Interpretation` 框架下区分注册资本与表决权权重、施行日前后及章程例外，证明该单分支死锁在现行登记口径下不再构成跨解释稳健结论（`art52_art66_deadlock_not_robust`），故 `98879a7ec5f6` 移入待复核统计；
+  2. **按出资比例补缴的分母与按“分”尾差分配规则（仍待后续司法解释与案例复核）**：若按原总资本比例计算（例如甲 30 万、乙 30 万、丙 40 万且丙失权，甲乙各按 30% 合计仅缴 24 万元），必然与“足额缴纳”矛盾；且无其他有效出资股东时（`others.sum = 0`）无法补缴。在存在其他有出资股东（`others.sum > 0`）的前提下，按其相对出资比例重归一化时，精确有理数总和等于应补缴总额；按“分”向下取整后采用**最大余数法（Hamilton 方法，余数相等按原列表顺序）**分配 1 分尾差，可以同时保证：**零权重股东分得 0 分**（`[0, 1, 1]` 分 1 分得 `[0, 1, 0]`）、**每户实缴额位于其精确比例份额向下取整与向上取整的闭区间内（含端点）**（`[2, 1, 1]` 分 2 分得 `[1, 1, 0]`、`[1, 2]` 分 1 分得 `[0, 1]`），且**全公司实缴总额精确守恒**（`[1, 1, 1]` 分 100 分得 `[34, 33, 33]`）。
+- **Lean 4 证明**：[`art52_art66_reduction_deadlock_if_unadjusted`](../CnLaw/Semantics/CompanyLaw.lean)（条件对照）、[`art52_art66_effective_unanimous_passes`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_art66_deadlock_not_robust`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_art66_charter_override_controls`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_backfill_empty_others_impossible`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_raw_ratio_shortfall`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_renormalized_rational_conserved`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_exact_fen_conserved`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_exact_fen_pointwise_bracket`](../CnLaw/Semantics/CompanyLaw.lean)、[`art52_exact_fen_zero_weight_pays_zero`](../CnLaw/Semantics/CompanyLaw.lean) 与 [`art52_backfill_concrete`](../CnLaw/Semantics/CompanyLaw.lean)。
 
 #### 20. 【司法解释待填补空白】第15条第3款：全员回避时“出席会议的其他股东”为空集，一人股份公司尚无衔接条款
 - **法条原文**（《公司法》第十五条第三款）：
@@ -578,6 +579,21 @@
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
 
 <!-- phase:v0.3 -->
+
+## 已开始的第三阶段核验
+
+- **跨版本条文定位。** 《劳动合同法》已经用 2007 年原文本和 2012 年修正版验证 2013 年 7 月 1 日的版本切换。[案例与证明](https://github.com/lean-cn-law/lean-cn-law/pull/54)
+- **跨条文冲突与误报复核。** 劳动合同保护性续延用于检验一般规则与例外能否正确衔接。继承模型的对照用例复现了遗漏前提产生的误报，并验证修订后的模型排除了该结果。[两组可复现实例](rule-pairs.md)
+
+## 第三阶段（v0.3）规则核验
+
+### 平年换一次单位时的年休假折算边界
+
+全年连续就业且一直处于5天档的职工，若在平年的两家企业分别工作151和214个日历日，两段各自向下取整后均为2天。如果职工已在原单位休了2天，离职时未休年休假的计薪天数为0。新单位按折算结果安排且职工休完2天时，全年实际休4天。若两段改为146天和219天，且分别安排并休完2天和3天，全年实际休5天。Lean 核验了全部切分点。个案补休或付款责任仍待法学复核。[法条与适用前提](legal-mapping.md#企业职工同年度换单位的年休假折算) · [线索 #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)
+
+## 合同提存的成立、领取与取回
+
+欠100件且依法提存40件时，视为已交付40件。核验原物与变价路径、领取时的担保以及五年未行使领取权时的法定例外。 [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#合同提存的成立领取与取回)
 
 ## 同样35票同意，为什么续聘物业的数量结果会变？
 

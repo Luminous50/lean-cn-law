@@ -1,4 +1,5 @@
 import CnLaw.Kernel.Basic
+import CnLaw.Kernel.Interpretation
 
 /-!
 # CnLaw.Semantics.CompanyLaw — 《中华人民共和国公司法》（2023年修订）语义模型核验与补丁定理
@@ -14,9 +15,10 @@ import CnLaw.Kernel.Basic
 - **第二部分（第4–10节）**形式化核验 1 项排期模型观察（不计入缺陷表）与 6 项入库条文边界及备选补丁性质：
   - 排期模型观察（第115条第1款与第159条第2款，未证成为立法瑕疵，不计入缺陷统计）；
   - 2 项 `legislativeDefect`（第265条第（二）项严格字面 50% 漏空、第252条法定罚款区间潜在倒挂）；
-  - 3 项 `interpretiveGap`（第52条第2款+第66条第3款条件僵局与按分最大余数法精确补缴、第15条第3款特定回避场景与联动《担保制度解释》第10条空白、第152条第1款普通股股本数量占比静态累计与动态滚雪球稀释对照）；
+  - 3 项原登记 `interpretiveGap`（第52条第2款+第66条第3款见第12节法学复核勘误：减资表决分母已有国市监注发〔2026〕5号登记规范回应，现列为 `underReview`，保留按分最大余数法精确补缴分析；第15条第3款特定回避场景与联动《担保制度解释》第10条空白；第152条第1款普通股股本数量占比静态累计与动态滚雪球稀释对照）；
   - 1 项 `constructiveLeave`（第116条第2、3款限定前提下无最低出席门槛 vs 第103条成立大会）。
 - **第11节**核验减资议案依第116条第3款和第146条第1款应同时满足的两场表决门槛。
+- **第12节**基于 `CnLaw.Interpretation` 多解释内核，对照第52、58、65、66条与国市监注发〔2026〕5号登记规范（2026年5月1日起施行），区分表决权权重与注册资本、施行日前后及章程另有规定，验证失权减资表决单分支反例不构成现行跨解释稳健僵局。
 -/
 
 namespace CnLaw.Semantics.CompanyLaw
@@ -1114,5 +1116,265 @@ theorem art146_pooling_counterexample :
     jscResolutionPasses true (g.eligible + c.eligible) (g.present + c.present) (g.yes + c.yes) = true ∧
     art146CapitalReductionVote (some g) (some c) = some false ∧
     art146CapitalReductionVote (some g) (some { c with yes := 60 }) = some true := by decide
+
+/-! ## 十二、多解释语义核验：第52条第2款、第58条、第65条、第66条第3款与国市监注发〔2026〕5号失权减资表决 -/
+
+/--
+有限责任公司因股东失权减少注册资本的表决情形（响应 #160 与 #169 法学复核）：
+- 显式区分**注册资本（`registeredCapitalFen`）**与**表决权权重（`totalVotingRights`、`forfeitedVotingRights`、`yesVotingRights`）**，
+  对应第 65 条“按照出资比例行使表决权；但是，公司章程另有规定的除外”及第 66 条以表决权而非注册资本计票；
+- 记录登记机关办理变更登记的日期 `registrationDate`（`YYYYMMDD`），用于核对 2026 年 5 月 1 日起启用的登记材料规范；
+- 显式保留章程另有规定的分支 `charterOverride : Option Bool`；
+- 数值表决门槛满足与否，**不**自动推出通知、债权人公告、变更登记等其余法定程序要件均已满足。
+-/
+structure ForfeitureVoteCase where
+  registrationDate : Nat
+  registeredCapitalFen : Nat
+  totalVotingRights : Nat
+  forfeitedVotingRights : Nat
+  yesVotingRights : Nat
+  charterOverride : Option Bool := none
+  deriving DecidableEq, Repr
+
+/-- 市场监管总局国市监注发〔2026〕5号附件2《经营主体登记提交材料规范（2026年版）》统一启用日期。 -/
+def samr2026EffectiveDate : Nat := 20260501
+
+/-- 失权减资登记材料规范的法源依据元数据。 -/
+def forfeitureSamr2026Basis : CnLaw.Interpretation.AuthorityBasis :=
+  { kind := .adminNormative
+    sourceTitle := "国家市场监督管理总局《经营主体登记提交材料规范（2026年版）》"
+    documentNumber := "国市监注发〔2026〕5号附件2第9页第3项（7）③"
+    effectiveDate := some samr2026EffectiveDate
+    endDate := none
+    scopeNote := "有限责任公司因股东失权减少注册资本决议的登记口径：扣除失权股权、以剩余有效表决权计三分之二，章程另有规定的从其规定；属行政登记规范，不替代个案全面司法审查及其他法定程序" }
+
+/-- 表决权计票良构性：失权表决权不超过总表决权，且其余有效股东的赞成表决权不超过剩余有效表决权。 -/
+def ForfeitureVoteCase.consistent (c : ForfeitureVoteCase) : Prop :=
+  c.forfeitedVotingRights ≤ c.totalVotingRights ∧
+  c.yesVotingRights ≤ c.totalVotingRights - c.forfeitedVotingRights
+
+/-- 原条件对照口径（反事实/已被登记口径排除）：假设已失权表决权仍计入分母，但仍要求票数不超过总表决权。 -/
+def art52_66_unadjustedHolds (c : ForfeitureVoteCase) : Prop :=
+  c.forfeitedVotingRights ≤ c.totalVotingRights ∧
+  c.yesVotingRights ≤ c.totalVotingRights ∧
+  c.totalVotingRights > 0 ∧
+  3 * c.yesVotingRights ≥ 2 * c.totalVotingRights
+
+/--
+现行登记与体系口径（交叉相乘形式）：章程另有规定的从其规定；否则要求计票良构、
+扣除失权股权对应的表决权后剩余有效表决权为正，且满足 `3 * yes ≥ 2 * eff`。
+-/
+def art52_66_effectiveHolds (c : ForfeitureVoteCase) : Prop :=
+  match c.charterOverride with
+  | some b => b = true
+  | none =>
+    let eff := c.totalVotingRights - c.forfeitedVotingRights
+    c.consistent ∧ eff > 0 ∧ 3 * c.yesVotingRights ≥ 2 * eff
+
+/-- 同一规则的等价向上取整阈值表达（用于验证语义等价写法不产生误报冲突）。 -/
+def art52_66_effectiveCeilForm (c : ForfeitureVoteCase) : Prop :=
+  match c.charterOverride with
+  | some b => b = true
+  | none =>
+    let eff := c.totalVotingRights - c.forfeitedVotingRights
+    c.consistent ∧ eff > 0 ∧ (2 * eff + 2) / 3 ≤ c.yesVotingRights
+
+/-- 候选解释一：原未扣减分母条件模型（保留供历史对照，不进入现行有效登记规则集）。 -/
+def forfeitureUnadjustedCandidate : CnLaw.Interpretation.Candidate ForfeitureVoteCase :=
+  { id := "company-52-66-unadjusted-literal"
+    provisionId := "/cn/law/company_law/art52/p2+art66/p3"
+    methods := [.literal]
+    basis :=
+      { kind := .counterfactualOrDraft
+        sourceTitle := "《公司法》第52条第2款、第66条第3款未扣减分母假设对照"
+        scopeNote := "仅作条件蕴涵对照，未纳入2026年登记口径与体系解释" }
+    status := .supersededByAuthority
+    applies := fun c => c.charterOverride = none
+    holds := art52_66_unadjustedHolds }
+
+/-- 候选解释二：结合第52、58、65、66条体系理解与国市监注发〔2026〕5号登记口径的现行有效表决权模型（适用域直接绑定 `basis.activeOn`）。 -/
+def forfeitureSamr2026Candidate : CnLaw.Interpretation.Candidate ForfeitureVoteCase :=
+  { id := "company-52-66-samr-2026-effective-voting"
+    provisionId := "/cn/law/company_law/art52/p2+art66/p3"
+    methods := [.systematic, .purposive]
+    basis := forfeitureSamr2026Basis
+    status := .activeAuthoritative
+    applies := fun c => forfeitureSamr2026Basis.activeOn c.registrationDate = true
+    holds := art52_66_effectiveHolds }
+
+/-- 挂载在同一法条标识上的双分支候选解释列表。 -/
+def forfeitureCandidates : List (CnLaw.Interpretation.Candidate ForfeitureVoteCase) :=
+  [forfeitureUnadjustedCandidate, forfeitureSamr2026Candidate]
+
+/-- 登记规范生效边界：2026年4月30日尚未启用，2026年5月1日起进入适用区间。 -/
+theorem art52_art66_samr2026_active_boundaries :
+    forfeitureSamr2026Basis.activeOn 20260430 = false ∧
+    forfeitureSamr2026Basis.activeOn 20260501 = true := by
+  decide
+
+/-- 适用域隔离验证：2026年5月1日启用前（如 2026年4月30日），国市监注发〔2026〕5号候选不覆盖该历史域。 -/
+theorem art52_art66_samr2026_not_applicable_before_effective_date :
+    ¬ forfeitureSamr2026Candidate.appliesTo (fun c => c.registrationDate = 20260430) := by
+  intro happ
+  have h := happ ⟨20260430, 100_000_000, 100, 40, 60, none⟩ rfl
+  simp [forfeitureSamr2026Candidate, forfeitureSamr2026Basis,
+    CnLaw.Interpretation.AuthorityBasis.activeOn, samr2026EffectiveDate] at h
+
+/-- 交叉相乘与向上取整阈值两种等价写法在全域语义等价。 -/
+theorem art52_art66_effective_equiv_ceil :
+    CnLaw.Interpretation.EquivalentOn (fun _ => True)
+      art52_66_effectiveHolds art52_66_effectiveCeilForm := by
+  intro c _
+  cases hch : c.charterOverride with
+  | some b =>
+    simp [art52_66_effectiveHolds, art52_66_effectiveCeilForm, hch]
+  | none =>
+    simp only [art52_66_effectiveHolds, art52_66_effectiveCeilForm, hch]
+    constructor <;> intro ⟨hcons, heff, hcmp⟩ <;> exact ⟨hcons, heff, by omega⟩
+
+/-- 等价数学表达不会触发 `Interpretation.DisagreeOn` 误报冲突。 -/
+theorem art52_art66_effective_no_false_conflict :
+    ¬ CnLaw.Interpretation.DisagreeOn (fun _ => True)
+      art52_66_effectiveHolds art52_66_effectiveCeilForm :=
+  CnLaw.Interpretation.not_disagree_of_equivalent _ _ _ art52_art66_effective_equiv_ceil
+
+/-- 扣除失权股权后，只要仍有有效表决权且章程未另作否定安排，剩余有效表决权全体赞成恒通过三分之二门槛。 -/
+theorem art52_art66_effective_unanimous_passes (c : ForfeitureVoteCase)
+    (hch : c.charterOverride = none)
+    (hrem : c.forfeitedVotingRights < c.totalVotingRights)
+    (hun : c.yesVotingRights = c.totalVotingRights - c.forfeitedVotingRights) :
+    art52_66_effectiveHolds c := by
+  simp only [art52_66_effectiveHolds, ForfeitureVoteCase.consistent, hch, hun]
+  omega
+
+/-- 全称边界（一）：当全部表决权均已失权或输入失权数不小于总数时（无剩余有效表决权），减资表决恒不成立。 -/
+theorem art52_art66_effective_zero_remaining_false (c : ForfeitureVoteCase)
+    (hch : c.charterOverride = none)
+    (hzero : c.totalVotingRights ≤ c.forfeitedVotingRights) :
+    ¬ art52_66_effectiveHolds c := by
+  simp only [art52_66_effectiveHolds, ForfeitureVoteCase.consistent, hch]
+  omega
+
+/-- 全称边界（二）：若计票畸形（赞成票超过剩余有效表决权，例如误将已失权票计入赞成票），表决恒不成立。 -/
+theorem art52_art66_effective_exceeds_remaining_false (c : ForfeitureVoteCase)
+    (hch : c.charterOverride = none)
+    (hover : c.totalVotingRights - c.forfeitedVotingRights < c.yesVotingRights) :
+    ¬ art52_66_effectiveHolds c := by
+  simp only [art52_66_effectiveHolds, ForfeitureVoteCase.consistent, hch]
+  omega
+
+/-- 全称反面验证：即使扣减失权分母，赞成票严格不足剩余有效表决权三分之二时，减资决议仍不通过。 -/
+theorem art52_art66_effective_below_two_thirds_false (c : ForfeitureVoteCase)
+    (hch : c.charterOverride = none)
+    (hshort : 3 * c.yesVotingRights < 2 * (c.totalVotingRights - c.forfeitedVotingRights)) :
+    ¬ art52_66_effectiveHolds c := by
+  simp only [art52_66_effectiveHolds, ForfeitureVoteCase.consistent, hch]
+  omega
+
+/-- 紧致临界算例（总表决权 100、失权 40、剩余 60）：39 票赞成不通过，40 票恰达三分之二通过，畸形 80 票（超剩余）被拒。 -/
+theorem art52_art66_effective_threshold_boundary :
+    ¬ art52_66_effectiveHolds ⟨20260501, 100_000_000, 100, 40, 39, none⟩ ∧
+    art52_66_effectiveHolds ⟨20260501, 100_000_000, 100, 40, 40, none⟩ ∧
+    ¬ art52_66_effectiveHolds ⟨20260501, 100_000_000, 100, 40, 80, none⟩ := by
+  refine ⟨?_, ?_, ?_⟩
+  · simp [art52_66_effectiveHolds, ForfeitureVoteCase.consistent]
+  · simp [art52_66_effectiveHolds, ForfeitureVoteCase.consistent]
+  · simp [art52_66_effectiveHolds, ForfeitureVoteCase.consistent]
+
+/-- 章程另有规定时（第65条及国市监注发〔2026〕5号附件2），模型直接尊从章程约定的表决结果。 -/
+theorem art52_art66_charter_override_controls (c : ForfeitureVoteCase) (b : Bool)
+    (hch : c.charterOverride = some b) :
+    art52_66_effectiveHolds c ↔ b = true := by
+  simp [art52_66_effectiveHolds, hch]
+
+/-- 第66条按表决权权重计票：在表决权结构不变时，改变注册资本数额不影响表决门槛判定。 -/
+theorem art52_art66_voting_rights_independent_of_capital (c : ForfeitureVoteCase) (newCapFen : Nat) :
+    art52_66_effectiveHolds { c with registeredCapitalFen := newCapFen } ↔
+      art52_66_effectiveHolds c := by
+  cases hch : c.charterOverride <;> simp [art52_66_effectiveHolds, ForfeitureVoteCase.consistent, hch]
+
+/-- 失权比例超过三分之一且其余有效表决权全票赞成时，未扣减对照口径与现行有效口径在共同适用域上产生真实语义分歧。 -/
+theorem art52_art66_branches_disagree_above_one_third :
+    CnLaw.Interpretation.DisagreeOn
+      (fun c =>
+        forfeitureSamr2026Candidate.applies c ∧
+        c.charterOverride = none ∧
+        c.forfeitedVotingRights < c.totalVotingRights ∧
+        3 * c.forfeitedVotingRights > c.totalVotingRights ∧
+        c.yesVotingRights = c.totalVotingRights - c.forfeitedVotingRights)
+      art52_66_unadjustedHolds art52_66_effectiveHolds := by
+  refine ⟨⟨20260501, 100_000_000, 100, 40, 60, none⟩, ?_, ?_⟩
+  · simp [forfeitureSamr2026Candidate, forfeitureSamr2026Basis,
+      CnLaw.Interpretation.AuthorityBasis.activeOn, samr2026EffectiveDate]
+  · right
+    refine ⟨?_, ?_⟩
+    · simp [art52_66_effectiveHolds, ForfeitureVoteCase.consistent]
+    · simp [art52_66_unadjustedHolds]
+
+/--
+防误报核心结论：在国市监注发〔2026〕5号启用后的适用域（`forfeitureSamr2026Candidate.applies`）上，
+“失权超三分之一必然导致减资死锁”不再是跨现行解释稳健成立的性质（`¬ RobustPropertyOn`）。
+-/
+theorem art52_art66_deadlock_not_robust :
+    ¬ CnLaw.Interpretation.RobustPropertyOn
+      forfeitureSamr2026Candidate.applies
+      forfeitureCandidates
+      (fun R =>
+        ∀ c : ForfeitureVoteCase,
+          forfeitureSamr2026Candidate.applies c →
+          c.charterOverride = none →
+          c.forfeitedVotingRights < c.totalVotingRights →
+          3 * c.forfeitedVotingRights > c.totalVotingRights →
+          c.yesVotingRights = c.totalVotingRights - c.forfeitedVotingRights →
+          ¬ R c) := by
+  apply CnLaw.Interpretation.single_branch_failure_refutes_robustOn
+    forfeitureSamr2026Candidate.applies forfeitureCandidates forfeitureSamr2026Candidate
+  · simp [forfeitureCandidates]
+  · rfl
+  · intro _ hx
+    exact hx
+  · intro hdead
+    let sample : ForfeitureVoteCase := ⟨20260501, 100_000_000, 100, 40, 60, none⟩
+    have happ : forfeitureSamr2026Candidate.applies sample := by
+      simp [forfeitureSamr2026Candidate, forfeitureSamr2026Basis,
+        CnLaw.Interpretation.AuthorityBasis.activeOn, samr2026EffectiveDate, sample]
+    have hpass : art52_66_effectiveHolds sample := by
+      simp [art52_66_effectiveHolds, ForfeitureVoteCase.consistent, sample]
+    exact hdead sample happ rfl (by decide) (by decide) rfl hpass
+
+/-- The same two candidates leave this older registration case unresolved. -/
+theorem art52_art66_older_registration_conclusion_open (c : ForfeitureVoteCase)
+    (hday : c.registrationDate < samr2026EffectiveDate) (outcome : Prop) :
+    ¬ CnLaw.Interpretation.ConclusionAt forfeitureCandidates c.registrationDate c outcome := by
+  intro h
+  obtain ⟨cand, hmem, helig⟩ := h.1
+  simp [forfeitureCandidates] at hmem
+  rcases hmem with rfl | rfl
+  · simp [CnLaw.Interpretation.Candidate.eligibleAt, forfeitureUnadjustedCandidate,
+      CnLaw.Interpretation.Candidate.isCurrent,
+      CnLaw.Interpretation.CandidateStatus.inCurrentRuleSet] at helig
+  · have hinactive : forfeitureSamr2026Basis.activeOn c.registrationDate = false :=
+      CnLaw.Interpretation.authority_activeOn_before_start_false
+        forfeitureSamr2026Basis samr2026EffectiveDate c.registrationDate rfl hday
+    exact CnLaw.Interpretation.inactive_source_not_eligible
+      forfeitureSamr2026Candidate c.registrationDate c hinactive helig
+
+/-- On and after the change, eligible branches give the effective-vote result. -/
+theorem art52_art66_registration_conclusion (c : ForfeitureVoteCase)
+    (hday : samr2026EffectiveDate ≤ c.registrationDate) :
+    CnLaw.Interpretation.ConclusionAt forfeitureCandidates c.registrationDate c
+      (art52_66_effectiveHolds c) := by
+  have helig : forfeitureSamr2026Candidate.eligibleAt c.registrationDate c := by
+    simp [CnLaw.Interpretation.Candidate.eligibleAt, forfeitureSamr2026Candidate,
+      CnLaw.Interpretation.Candidate.isCurrent, CnLaw.Interpretation.CandidateStatus.inCurrentRuleSet,
+      forfeitureSamr2026Basis, CnLaw.Interpretation.AuthorityBasis.activeOn, hday]
+  refine ⟨⟨forfeitureSamr2026Candidate, by simp [forfeitureCandidates], helig⟩, ?_⟩
+  intro cand hmem h
+  simp [forfeitureCandidates] at hmem
+  rcases hmem with rfl | rfl
+  · simp [CnLaw.Interpretation.Candidate.eligibleAt, forfeitureUnadjustedCandidate,
+      CnLaw.Interpretation.Candidate.isCurrent,
+      CnLaw.Interpretation.CandidateStatus.inCurrentRuleSet] at h
+  · exact Iff.rfl
 
 end CnLaw.Semantics.CompanyLaw

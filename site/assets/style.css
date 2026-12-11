@@ -668,6 +668,61 @@ main, .site-footer {
   color: var(--ink-muted);
 }
 
+/* Community WeChat Group Callout */
+.community-wechat {
+  margin-top: 44px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.community-wechat-copy {
+  max-width: 600px;
+}
+
+.community-wechat-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+.community-wechat-desc {
+  margin: 0 0 8px;
+  font-size: 15.5px;
+  line-height: 1.78;
+  color: var(--ink-muted);
+}
+
+.community-wechat-note {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  opacity: 0.85;
+}
+
+.community-wechat-qr {
+  flex: 0 0 auto;
+  width: 176px;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 6px;
+}
+
+@media (max-width: 680px) {
+  .community-wechat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+}
+
 /* ==========================================================================
    Long-Form Editorial Page (Reports & Online Docs)
    ========================================================================== */

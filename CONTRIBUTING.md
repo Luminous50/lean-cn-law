@@ -37,23 +37,25 @@
 1. **聚焦范围、与公众报告分离**
    - **一个 PR 只聚焦一个明确目标**（例如推进第三阶段 M3.1–M3.4 批量编译/扫描基建、为一个特定条款编写 Lean 4 深度边界模型、开展司法解释/案例反演复核，或改进测试与文档）。
    - **不要在开发 PR 中混入图文公众报告**（`site/public/`）；通俗图文长文请另开专门 PR 或 Issue 协同完成。
-   - 第二阶段（v0.2）在 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md`（及英文版）的新增内容**必须放在 `<!-- phase:v0.2 -->` 标记下方**，不得改动第一期研究报告归档。
+   - 第三阶段的研究发现、修法建议和法条映射分别更新到 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md` 及英文版的 `<!-- phase:v0.3 -->` 分区。第一、二期研究报告以 `v0.2.0` 标签中的文件为归档基准。
 2. **法条忠实度与形式化质量要求**
    - **逐字核对原文**：所有新增或修订条文引用必须以 `corpus/*.md` 与国家官方数据库原文为准，禁止编造或删改。
    - 提交新发现时，写明核对过的生效司法解释、实施条例或细则及对应条款，说明它们已解决、部分回应或尚未回应哪个具体场景。未查到适用条款时，注明检索来源与日期。
    - **精确算术表达**：金额统一使用整数“分”（`Nat`），比例/继承份额采用正分母有理数，杜绝浮点近似。
    - **防御性校验与全称定理**：对外公开的函数（尤其是返回 `Option` 的规则判定）应拦截非法输入（如混入不应属于该表决组的担保债权人、零债权条目等），并为 `none` 分支与零值/一分钱边界补充全称量化定理（避免空真与遗漏分支）。
    - **纯内核零妥协**：严禁出现 `sorry`、`admit`、`native_decide`、自定义 `axiom` 或全局 `set_option maxRecDepth`；所有新增公开定理必须逐一登记到 `CnLaw/AxiomAudit.lean`。
-3. **提交前本地必跑核验（Windows 请保持 LF 换行）**
+3. **自动生成与本地核验（Windows 请保持 LF 换行）**
+   - GitHub Actions 会依次重新生成 Lean 骨架、报表和双语站点。若 CI 提示生成文件未同步，从该次运行的摘要下载 `generated-files-patch`，解压后在 PR 分支的仓库根目录用 `git apply` 应用 `generated-files.patch`，再提交生成的变更。若补丁无法应用，先同步 `main`，再下载新一轮 CI 生成的补丁。
+   - `CnLaw/Generated/`、`reports/`、`results/` 与自动生成的 HTML 页面只通过生成脚本更新。
    - 确保已安装与 [`lean-toolchain`](lean-toolchain) 一致的 Lean `v4.36.0` 与 Python 3.10+。
-   - 在提交或由 `Draft` 转为 `Ready for review` 前，请在本地依次跑通：
+   - 在提交审查或由 `Draft` 转为 `Ready for review` 前，请在本地依次跑通：
      ```sh
      python scripts/build_skeleton.py --check
      python scripts/build_site.py --check
      python scripts/sync_contributors.py --check
      python scripts/verify.py
      ```
-   - 若修改了 `docs/` Markdown，请先运行 `python scripts/build_site.py` 重新生成 HTML 页面；若修改了语料或 `scripts/build_skeleton.py`，请运行 `python scripts/build_skeleton.py` 更新自动生成文件（严禁手改 `CnLaw/Generated/`、`reports/` 与 `results/`）。
+   - 判例回放放在 `scripts/judgments/` 目录直属的 `.lean` 文件中，注明裁判来源和要核对的争点。每个脚本提供 `main : IO UInt32`，以非零退出码表示核对失败。回放可用匿名 `example` 或私有定理；可复用的公开定理放在 `CnLaw/` 并登记到公理审计。统一核验在完成公理审计后按文件名运行回放，报告首个失败文件并停止。单独复测时，在仓库根目录执行 `lake build`，再执行 `lake env lean --run scripts/judgments/<文件名>.lean`。
 4. **PR 审查流程与文档体系**
    - 先在关联 issue 写下认领范围和验收例。PR 就绪后，由一名独立审查者覆盖法条、形式化与工程、立法技术与双语表达三个维度，作者按反馈修订；维护者完整审阅外部 Fork 的差异后核准 CI。
    - 项目最高准则见 [`AGENTS.md`](AGENTS.md)；完整目录架构、单部法规 5 步指南与第三阶段批量流水线规范见 [`docs/developer-guide.md`](docs/developer-guide.md)；维护者审查规范见 [`docs/maintainer-playbook.md`](docs/maintainer-playbook.md)；阶段状态与决策记录见 [`docs/STATUS.md`](docs/STATUS.md) 与 [`docs/decisions.md`](docs/decisions.md)；PR 清单见 [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md)。

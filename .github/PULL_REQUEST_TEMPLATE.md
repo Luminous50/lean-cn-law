@@ -11,7 +11,7 @@ Briefly describe the scope of this PR (e.g., statute skeleton addition, bounded 
 ## 合入前核查清单 / Pre-Review Checklist
 - [ ] **法条原文逐字核对**：所有法条引文均逐字核对自 `corpus/*.md` 或权威官方数据源，无编造或篡改；诚实区分立法瑕疵（`legislativeDefect`）、解释空白（`interpretiveGap`）与有意留白（`constructiveLeave`）
 - [ ] **新增发现适用 / For new findings**：列明已核对的配套解释、实施细则及条款，说明已填补、部分回应或仍待明确的场景；未查到时注明检索来源和日期。List the provisions checked and what they resolve or leave open, or note the source and date of an unsuccessful search.
-- [ ] **生成文件与第一期归档隔离**：未手动修改 `CnLaw/Generated/`、`reports/`、`results/`；第二阶段增量严格位于 `<!-- phase:v0.2 -->` 下方且保持第一期研究报告归档零预期外改动
+- [ ] **生成文件与研究报告归档**：通过脚本更新生成文件，第三阶段研究增量位于 `<!-- phase:v0.3 -->` 分区，一、二期研究报告与 `v0.2.0` 归档一致。
 - [ ] **职责分离（Dev vs Public）**：若为工程/形式化开发 PR，**未混入**图文公众报告（`site/public/`）
 - [ ] **纯内核与公理审计**：`CnLaw/` 与 `Main.lean` 不包含 `sorry`、`admit`、`native_decide`、自定义 `axiom` 或全局 `maxRecDepth`；全部公开定理均已登记至 `CnLaw/AxiomAudit.lean`
 - [ ] **换行与本地全量核验（LF）**：文件均为 LF (`\n`) 换行；以下命令已在本地全部通过：
@@ -19,4 +19,4 @@ Briefly describe the scope of this PR (e.g., statute skeleton addition, bounded 
   - `python scripts/build_site.py --check`
   - `python scripts/sync_contributors.py --check`
   - `python scripts/verify.py`
-- [ ] **文档与审计日志同步**：涉及新增模型或规则边界时，已同步更新 `docs/findings-for-public.md`、`docs/legal-mapping.md`（及 `docs/en/` 英文版）并重新运行 `python scripts/build_site.py`（审查收敛后将一并计入 `docs/audit-log.md`）
+- [ ] **文档与审计日志同步**：涉及新增模型或规则边界时，已同步更新 `docs/findings-for-public.md`、`docs/legal-mapping.md`（及 `docs/en/` 英文版）并纳入同步生成的 HTML（审查收敛后将一并计入 `docs/audit-log.md`）

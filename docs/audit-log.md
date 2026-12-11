@@ -182,6 +182,14 @@
 
 根据[社区复核 #27](https://github.com/YinkaiYu/lean-cn-law/issues/27)与[讨论 #21](https://github.com/YinkaiYu/lean-cn-law/issues/21)，收录2020年修正的《破产法规定（二）》48条与主法施行时尚未审结案件规定16条并固定正文指纹。第24条第3款对返还非正常收入形成的债权已有明文，模型分流各类收入，复用主法第113条第3款的工资基准，区分工资部分和可作普通债权清偿的金额。过渡规定第15条限定于相关未决案件的董监高欠薪。规定（二）第10条明确两种转入程序的参照日，联合模型复用主法回溯窗口，验证日期选择、支持范围及未决分支。返还额低于平均工资基准、其他一般欠薪、参照日及其后行为不在相应证明范围内。[条文与证明映射](legal-mapping.md)
 
+## 《公司法》失权减资表决分母法学复核与通用多解释内核（2026-12-11）
+
+根据[法学复核 #160](https://github.com/lean-cn-law/lean-cn-law/issues/160)与[多解释架构建议 #169](https://github.com/lean-cn-law/lean-cn-law/issues/169)，复核并修正《公司法》第 52 条第 2 款与第 66 条第 3 款登记项（`98879a7ec5f6`）：国家市场监督管理总局国市监注发〔2026〕5号附件 2《经营主体登记提交材料规范（2026年版）》第 9 页第 3 项（7）③已明确自 2026 年 5 月 1 日起，有限责任公司因股东失权减少注册资本的决议扣除失权股权、以剩余有效表决权计三分之二（章程另有规定的从其规定）。经人类维护者决定（见[项目决策记录](decisions.md)）：（1）保留原未扣减分母定理作条件对照，将 `98879a7ec5f6` 移入 `underReview`（移出已确认统计）；（2）新增通用多解释内核 `CnLaw/Kernel/Interpretation.lean`（12 条通用定理，含适用域隔离 `out_of_scope_branch_isolated`），并在 `CompanyLaw.lean` 第十二节新增 13 条定理，补齐计票良构性、零剩余与不足三分之二反面边界，区分表决权权重与注册资本、2026 年 5 月 1 日施行界点及章程例外，证明单分支字面死锁在现行登记口径下不具稳健性（`art52_art66_deadlock_not_robust`）；（3）更新维护者手册强制联核行政规范性文件与登记规范，并将首页示范案例更换为《企业破产法》第 59 条第 3 款与第 64 条第 1 款逻辑错位及 2026 年二审稿第 81 条对照。[条文与证明映射](legal-mapping.md)
+
+## 合同提存的成立、领取与取回
+
+欠100件且依法提存40件时，视为已交付40件。核验原物与变价路径、领取时的担保以及五年未行使领取权时的法定例外。 [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187) · [《民法典》第570至574条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#合同提存的成立领取与取回)
+
 ## 业主表决的名册与未回票
 
 核对业主身份归并、面积证据顺位、东莞明示弃权与沉默、上海已采用的示范选项及第278条双重门槛。百户原始名册按三种口径得到60人参与35人同意、100人参与75人同意、100人参与35人同意。人数、面积与原始票张数的多数分歧时，随多数的结果留待核实。任意位置缺少身份、面积、票据或沉默票的送达证据，整份名册计票均返回待核。 [议题 #174](https://github.com/lean-cn-law/lean-cn-law/issues/174) · [第三阶段条文映射](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#业主名册与未回票的计票边界) · [Lean 证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/OwnersBallots.lean)

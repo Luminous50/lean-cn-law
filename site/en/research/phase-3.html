@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phase-3 Research Report (In Progress) — LEAN-CHINA-LAW</title>
+  <meta name="author" content="Yin-Kai Yu (余荫铠)">
+  <meta name="description" content="Findings, legal review, amendment proposals, and Lean proofs from Stage III.">
+  <link rel="canonical" href="https://lean-cn-law.github.io/en/research/phase-3.html">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css?v=20261210a">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="Back to LEAN-CHINA-LAW Portal">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+  <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+  <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+  <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+</svg>
+<span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN<span class="bm-dash">-</span></span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid"><span class="bm-dash">-</span>LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="../index.html">Portal</a>
+        <a href="../docs/about-lean.html">About Lean</a>
+        <a href="../public/phase-1.html">Public Reports</a>
+        <a href="../research/phase-1.html" aria-current="page">Research Reports</a>
+        <a href="../docs/roadmap.html">Roadmap</a>
+        <a href="../docs/contributing.html">Contribute</a>
+        <a class="lang-switch" href="../../research/phase-3.html" aria-label="切换中文">中文</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle reading theme">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">Pneuma</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="Contents">
+      <a class="toc-back" href="../index.html">← Back to Portal</a>
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+          <li><a href="#findings">Findings and review</a></li>
+          <li><a href="#amendments">Amendment proposals</a></li>
+          <li><a href="#mapping">Provisions and proofs</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>Phase-3 Research Report (In Progress)</h1>
+        <p class="article-lead">Findings, legal review, amendment proposals, and Lean proofs from Stage III. <a href="phase-2.html">Phase-2 Research Report (v0.2.0 archive)</a></p>
+      </header>
+      <section id="findings"><h2>Findings and review</h2><h3>Initial Stage III verification</h3>
+<ul><li><strong>Dated provision lookup.</strong> The 2007 Labor Contract Law text and its 2012 amendment verify the edition switch on July 1, 2013. <a href="https://github.com/lean-cn-law/lean-cn-law/pull/54" target="_blank" rel="noopener">Example and proofs</a></li><li><strong>Cross-provision conflicts and false positives.</strong> A protective extension of an employment contract tests how a general rule interacts with its exception. A succession example reproduces a false positive caused by a missing assumption and verifies that the corrected model rules it out. <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/rule-pairs.md" target="_blank" rel="noopener">Reproducible examples</a></li></ul>
+<h3>Stage III (v0.3) rule checks</h3>
+<h4>Annual leave after one employer change in a 365-day year</h4>
+<p>A continuously employed worker in the five-day band spends 151 calendar days with one employer and 214 with another. Each period rounds down to two days. If the worker already took two days with the former employer, zero days are payable as untaken leave when leaving. If the new employer schedules its two days and the worker takes them, actual leave totals four days. A split of 146 and 219 days yields five days of actual leave if the worker takes the full allocations of two and three. Lean checks every split. Any claim for additional leave or payment in an individual case remains for legal review. <a href="#mapping">Provisions and assumptions</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/170" target="_blank" rel="noopener">Issue #170</a></p>
+<h3>Establishing a statutory deposit and recovering it</h3>
+<p>Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it" target="_blank" rel="noopener">Rules, examples and assumptions</a></p>
+<h3>How can the same 35 approvals give different renewal outcomes?</h3>
+<p>Suppose 100 owners each have one equal-area unit. Of them, 35 approve renewal, 25 oppose it, and 40 receive a ballot but do not respond by the deadline. Under Dongguan Art. 17, 60 participate, below the two-thirds quorum. In a Shanghai compound that lawfully adopted the expressed-majority option beforehand, this example gives 100 participants and 75 approvals. Both thresholds are met. Under an adopted abstention option, 100 participate and only 35 approve, below the required majority. <a href="https://dgrd.dg.gov.cn/dgrd/ggtz/202404/c8388556f9874bf6a574b507d6149ab6.shtml" target="_blank" rel="noopener">Dongguan ordinance</a> · <a href="https://fgj.sh.gov.cn/wyglgw/20260625/f2fddba1721d4bb89b37deeef47248a7.html" target="_blank" rel="noopener">Shanghai model rules, Art. 13</a></p>
+<p>An actual compound also needs evidence of area, ownership, the applicable rules and delivery. The majority-following calculation returns an unresolved result if headcount and area diverge. This also happens if both favor approval but an owner casts three opposing unit ballots and a majority of original paper ballots favors rejection. This example checks the voting quantities. <a href="https://github.com/lean-cn-law/lean-cn-law/issues/174" target="_blank" rel="noopener">Issue and 100-owner example</a></p></section>
+<section id="amendments"><h2>Amendment proposals</h2><p>No entries in this section yet.</p></section>
+<section id="mapping"><h2>Provisions and proofs</h2><h3>Checking a case conclusion after legal review</h3>
+<p>Identify the facts, date, jurisdiction and any findings reserved for the competent authority. <code>Candidate.eligibleAt</code> checks the interpretation's review status, the source's effective dates and its applicability to the case. <code>ConclusionAt</code> requires at least one eligible interpretation and checks that <strong>every</strong> eligible interpretation yields the stated conclusion. A local rule or exception enters the comparison for the cases it covers.</p>
+<p>The first real regression comes from Company Law issues #160 and #169. The model selects the registration specification by the date the registration authority processes the change. That date can differ from the date of the shareholders’ resolution. For registrations processed before May 1, 2026, this candidate set leaves the conclusion open. From that date, the same candidates reproduce the voting result after excluding forfeited equity, using the verified articles of association when they provide otherwise. The proof addresses the voting condition under those sources and facts. <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CompanyLaw.lean" target="_blank" rel="noopener">Company Law proof</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Kernel/Interpretation.lean" target="_blank" rel="noopener">Generic comparison</a> <a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/djzcj/art/2026/art_3321d681741f48cfa3a8e6ef4b15cccd.html" target="_blank" rel="noopener">SAMR notice, section II(1)</a> · <a href="https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/b16a7109d54e4cf6aff0a2b893ef6fc7.pdf#page=9" target="_blank" rel="noopener">Annex 2, p. 9</a></p>
+<h3>Regional differences in initial survivor pension assessments</h3>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/issues/171" target="_blank" rel="noopener">#171</a> compares identical household facts in different provinces. The model assumes confirmed eligibility, jurisdiction, applicable edition and assessment base for an ordinary spouse and dependent children whose nominal shares meet or exceed the national cap. The nominal rates under the national regulation are 40 percent for the spouse and 30 percent for each other ordinary dependent. <a href="https://www.court.gov.cn/shenpan/xiangqing/2182.html" target="_blank" rel="noopener">Work Injury Insurance Regulation, Article 39</a></p>
+<div class="table-scroll"><table><thead><tr><th>Initial assessment rule</th><th>RMB 13,000 monthly base, spouse and three children</th></tr></thead><tbody><tr><td>Guangdong scales each share proportionally</td><td>RMB 4,000 spouse, RMB 3,000 per child</td></tr><tr><td>Shanxi deducts equal shares of the excess</td><td>RMB 4,225 spouse, RMB 2,925 per child</td></tr><tr><td>Shaanxi gives priority to the spouse, then divides the rest equally</td><td>RMB 5,200 spouse, RMB 2,600 per child</td></tr></tbody></table></div>
+<p>The formal model uses exact fractions and proves conservation of the total for one spouse and at least two children. With two children, all three examples return RMB 5,200, 3,900 and 3,900. The <code>ConclusionAt</code> interface leaves the result open when the province is unknown. Delegated authority and practical treatment of fractional fen remain questions for legal review. <a href="https://www.shantou.gov.cn/stsshbxjj/zwgk/sbzc/gfxwj/content/post_2455534.html" target="_blank" rel="noopener">Guangdong, Articles 152 and 210</a> · <a href="https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/202301/t20230131_7894880.shtml" target="_blank" rel="noopener">Shanxi, section V(3)</a> · <a href="https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=34" target="_blank" rel="noopener">Shaanxi, Article 80</a> · <a href="https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=18" target="_blank" rel="noopener">Issuance date</a> · <a href="https://www.shaanxi.gov.cn/zfxxgk/zfgb/2025/d4q/202504/P020250424578720819580.pdf#page=46" target="_blank" rel="noopener">Commencement, Article 165</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/SurvivorPension.lean" target="_blank" rel="noopener">Lean proofs</a></p>
+<h3>Annual leave proration when an employee changes employers within a year</h3>
+<p>Article 3 of the Regulations on Paid Annual Leave for Employees (State Council Order No. 514, effective 1 January 2008) sets annual bands of 5, 10 and 15 days. Article 5 of the Implementing Measures for Paid Annual Leave for Enterprise Employees (Ministry of Human Resources and Social Security Order No. 1, effective 18 September 2008) prorates leave by the calendar days remaining with the new employer. Article 12 uses calendar days elapsed with the former employer and subtracts days already scheduled to calculate the days payable as untaken leave on termination. Both formulas use 365 as the denominator and discard fractions of a day. Article 12(3) preserves any excess leave already scheduled, and Article 13 preserves more favorable terms. <code>termination_pay_exact</code> checks the exact formula, and <code>termination_pay_zero_iff</code> and <code>termination_accounted_days</code> check the zero-payment and excess-leave boundaries. <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/annual_leave_regulation.md" target="_blank" rel="noopener">Regulations</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/annual_leave_measures.md" target="_blank" rel="noopener">Implementing Measures</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/AnnualLeave.lean" target="_blank" rel="noopener">Model and theorems</a></p>
+<p><code>five_day_band_split</code> covers every switch date in a 365-day year with continuous employment, one employer change, and a constant five-day band. The two whole-day allocations add up to five if the former employment lasted 73, 146, 219 or 292 calendar days. All other splits yield four. If the employee spent 151 calendar days with the former employer and already took two days off, zero days are payable as untaken leave on termination. The remaining 214 days yield two days at the new employer, for four days actually taken if these two days are scheduled and taken. Actual leave depends on the scheduling and leave records. <a href="https://github.com/lean-cn-law/lean-cn-law/issues/170" target="_blank" rel="noopener">Acceptance case #170</a></p>
+<p>Ministry Office Letter No. 149 of 2009 explains continuity of employment across employers and cumulative service. Wuhu's official guidance and the Beilun arbitration example published by China Employment explain eligibility and proration. The materials reviewed on 11 December 2026 did not identify a rule for carrying fractional days between employers in the same year. The proof records the one-day arithmetic difference. Any entitlement to additional leave or payment and the legal classification of the difference remain for review. <a href="https://jshrss.jiangsu.gov.cn/art/2009/11/19/art_77279_9074962.html" target="_blank" rel="noopener">Ministry letter republished by Jiangsu</a> · <a href="https://rsj.wuhu.gov.cn/ztzl/rsfy/8467328.html" target="_blank" rel="noopener">Wuhu guidance</a> · <a href="https://chinajob.mohrss.gov.cn/c/2021-11-09/329686.shtml" target="_blank" rel="noopener">China Employment example</a></p>
+<h3>Establishing a statutory deposit and recovering it</h3>
+<p>Article 570 requires difficulty performing and a statutory ground, including unjustified refusal, a missing creditor, no identified heir or administrator after death, no identified guardian after loss of capacity, or another ground supplied by law. Unsuitable goods or excessive deposit cost permit lawful sale and deposit of the price. Under Article 571 receipt by the deposit authority establishes the deposit. Article 531 and conformity of the tendered goods are separate prerequisites. Where performance in part is permissible, of a homogeneous obligation of 100 units, 40 lawfully deposited count as delivered and 60 remain. For a sale, the covered quantity refers to the original goods.</p>
+<p>Article 572 requires timely notice to the appropriate creditor, heir, estate administrator, guardian or property custodian. The duty subsists when the appropriate addressee is unknown. A deceased creditor cannot personally receive notice. Risk of damage or loss and ordinary deposit fees fall on the creditor; fruits belong to the creditor. Under Article 574(1), a mature debt owed to the depositor and the depositor’s request bar collection until performance or provision of security.</p>
+<p>The five-year inquiry uses a certified Gregorian deadline including applicable adjustments. Article 203 sets the cutoff at midnight or the end of business, as applicable. The shared <code>CivilTimeLimits.afterCutoff</code> leaves an unresolved last-day time open. After five years without exercise or a statutory exception, the state takes the deposit net of fees. A written waiver enables recovery with payment of fees when it was made to the authority while the collection right still existed and the deposit remains legally available. Physical custody can outlast that right. Art. 26 of the Notarial Deposit Rules supplies the written form for notarial deposits. The five-year period follows Art. 574 of the Civil Code. Notice and valuation require separate findings. <a href="https://www.moj.gov.cn/policyManager/attach/downloadFile?realfilename=5316f6e9c8a349158e8704fd4b5c160b-2021-12-28.pdf" target="_blank" rel="noopener">Notarial Deposit Rules</a> <a href="https://www.court.gov.cn/zixun/xiangqing/233181.html" target="_blank" rel="noopener">Civil Code, Arts. 570–574</a></p>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/StatutoryDeposit.lean" target="_blank" rel="noopener">StatutoryDeposit</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/187" target="_blank" rel="noopener">#187</a></p>
+<h3>Owner registers and unreturned ballots</h3>
+<p>The example is a December 2026 single-issue paper vote to renew a property manager in a residential compound. Inputs include a complete register with stable identities and consistent area units, verified express ballots, proof of delivery and the deadline. Joint owners' representatives, proxies, meeting procedure and other legal prerequisites require external verification. <a href="https://www.court.gov.cn/zixun/xiangqing/233181.html" target="_blank" rel="noopener">Civil Code Arts. 140 and 278</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/condominium_ownership_interp.md" target="_blank" rel="noopener">SPC condominium interpretation, 2020 revision, Arts. 8–9</a></p>
+<div class="table-scroll"><table><thead><tr><th>Provision</th><th>Input and result</th><th>Lean declaration</th></tr></thead><tbody><tr><td>Interpretation Art. 9</td><td>Under the permitted method one buyer with three units counts once, with all areas added. A developer's unsold and sold-but-undelivered units count together. Duplicate unit IDs, disputed identities or inconsistent marks within an owner's group require review.</td><td><code>countRegister</code>, <code>title_grouping_example</code></td></tr><tr><td>Interpretation Art. 8</td><td>Use registered area, surveyed area if unregistered, then contract area if no survey yet. Unresolved higher-priority evidence, missing selected area or zero area yields no result.</td><td><code>parcelArea</code>, <code>missing_area_iff</code>, <code>missing_evidence_blocks_count</code></td></tr><tr><td>Dongguan Property Management Ordinance Art. 17</td><td>Express abstention counts towards participation in both dimensions. Uncast votes contribute to neither participation measure.</td><td><code>abstention_and_silence</code></td></tr><tr><td>Shanghai model rules of procedure Art. 13</td><td>Apply the option lawfully adopted by the compound. After effective delivery and expiry, its rules may exclude silence, count it as abstention or follow the expressed majority. A custom clause, missing selection or unverified delivery requires review.</td><td><code>tally</code>, <code>missing_silence_rule</code></td></tr><tr><td>Civil Code Art. 278</td><td>Pass both measures to the existing quorum and consent tests. Among 100 equal-area owners, 35 approve, 25 oppose and 40 are silent. Exclusion, following the majority and abstention give 60/35, 100/75 and 100/35 participating/approving respectively.</td><td><code>decision</code>, <code>three_renewal_tallies</code></td></tr></tbody></table></div>
+<p>Each private unit carries one paper ballot. The example resolves the expressed majority only when the same position exceeds half by owner headcount, area and original paper ballots. One owner opposes with three one-area units, while two other owners each approve with a ten-area unit. Approval leads by headcount and area but loses the paper count 2–3, so the majority remains unresolved. Ties, divergence or unresolved criteria go back to the adopted rules. This limits the calculation. Article 278 quantities alone cannot establish the validity of a resolution. The example assumes valid express ballots, effective delivery to the silent owners and an ordinary renewal motion. The Haiyue Garden case cited in the issue concerned a 2021 vote, Shanghai No. 2 Intermediate People's Court case (2022) Hu 02 Min Chu No. 16. The 2026 municipal template supplies options that a compound may lawfully adopt. <a href="https://dgrd.dg.gov.cn/dgrd/ggtz/202404/c8388556f9874bf6a574b507d6149ab6.shtml" target="_blank" rel="noopener">Dongguan ordinance effective 1 June 2024</a> · <a href="https://fgj.sh.gov.cn/wyglgw/20260625/f2fddba1721d4bb89b37deeef47248a7.html" target="_blank" rel="noopener">Shanghai notice 85 of 2026 and attachment</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/OwnersBallots.lean" target="_blank" rel="noopener">Model</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/174" target="_blank" rel="noopener">Issue #174</a></p></section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>Contributors</strong>: Co-built equally by the open-source community, with sincere thanks to every contributor.</p>
+        <div class="footer-contributors" data-contributors-root="../../" aria-label="Contributors">
+          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">All contributors →</a>
+        </div>
+        <p>All content is strictly for legislative research, scholarship, and public discussion, and does not constitute formal legal, tax, or HR advice.</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../../" type="button" title="Cycle epigraph and tribute">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+</svg>
+          <span class="epigraph-text">As water flows, so justice holds its balance.</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Portal</a><a href="../public/phase-1.html">Phase-1 Public Report</a><a href="../research/phase-1.html">Phase-1 Research Report</a><a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/app.js?v=20261210a"></script>
+</body>
+</html>

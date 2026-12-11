@@ -11,7 +11,7 @@
    - 面向语料收录、语义建模与技术文档的常规开发 PR（改动 `corpus/`、`CnLaw/`、`scripts/`、`docs/findings-for-public.md`、`docs/legal-mapping.md`、`docs/amendment-proposals.md` 等）**不得顺带撰写或改动图文公众报告**（`site/public/`）。
    - 公众科普长文应使用独立 PR 或 Issue 协同打磨，确保技术核验进度不被文字排版阻滞。
 3. **第一期归档纯度红线**
-   - 在 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md`（及对应 `docs/en/` 英文版）中，第三阶段增量置于 `<!-- phase:v0.3 -->` 标记下方。第二期报告从 `<!-- phase:v0.2 -->` 至该标记截取内容。
+   - 涉及第二阶段（v0.2）及后续增量更新时，在 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md`（及对应 `docs/en/` 英文版）中的所有新增内容**必须置于 `<!-- phase:v0.2 -->` 标记下方**。
    - 合入前须检查 `site/research/phase-1.html` 与 `site/en/research/phase-1.html` 对 `main` 保持零预期外差异。
 4. **堆叠 PR（Stacked PR）安全合并策略**
    - 若开放中的后续 PR（如 PR #B）以先发 PR 的分支（如 PR #A）为 `base`，**先合入 PR #A 时严禁传递 `--delete-branch`**。
@@ -29,7 +29,7 @@
 1. **法定原文忠实度审查（Statutory Fidelity）**
    - 读者指出反例在实务中显然不成立时，从反例回查对应的 Lean 定义：哪一个条件来自原文，哪一个是建模时补入或省略的？结合相关司法解释、案例及其适用范围核对。修正翻译后，用原反例重跑，并选一个本来就应适用该条的场景，验证修订后的模型仍能得出应有结果。在勘误里写清哪个前提改变了结论。
    - 对照 `corpus/*.md` 逐字原文与生效日期，核查法条引用、时间边界、局部废止条款（如 `Status.repealed`）、表决组类别隔离（例如 `v.secured` 担保债权人与普通债权组隔离）与条文适用前提（如请求前提、例外条件顺序）。
-   - 审查新发现时，复查作者列出的配套解释和实施细则，对照生效版本、适用对象及例外逐项验证结论。已填补的情形改记为规则核验；部分回应的仅保留其余场景。涉及既有发现的公开定性调整，按第三节提交人类维护者决定。
+   - 审查新发现时，复查作者列出的配套解释、行政法规、**部门规章、行政规范性文件与登记提交材料规范**（如市场监管总局登记规范等）及实施细则，对照生效版本、适用对象及例外逐项验证结论。已填补的情形改记为规则核验；部分回应的仅保留其余场景；存在多种可接受法学解释（文义、体系、目的等）时，使用 `CnLaw/Kernel/Interpretation.lean` 将各候选分支与法源依据分开建模，严禁仅凭单一字面分支反例宣称无条件法定漏洞。涉及既有发现的公开定性调整，按第三节提交人类维护者决定。
    - 严格区分 `legislativeDefect`（立法技术瑕疵）、`interpretiveGap`（规范解释空白）与 `constructiveLeave`（有意留白/制度阶梯），禁止把故意留白夸大为漏洞。
 2. **形式化与工程严谨性审查（Formalization & Engineering）**
    - **数学与逻辑边界**：检查分支是否真无遗漏、不存在空真（vacuous truth）、`Option` 防御性 `none` 分支与零值/边界值是否均有**全称量化定理**覆盖。
@@ -90,4 +90,4 @@
    - 若需屏蔽特定自动化代理账号（例如 GitHub 上 `type == "User"` 的 `codex`、`claude`、`copilot` 等），只需在 `site/assets/contributors.json` 的 `exclude` 数组中登记即可（不收录非人类账号）。
 2. **跨会话无缝交接**：
    - 如需关闭已解决的关联 Issue，先核对合入提交与所有承诺条文/定理已全部在 `main` 落地，并在 Issue 中用通俗准确的中文总结贡献者成果后关闭。
-   - 第二期研究报告的统计取自 `scripts/phase2_report_metrics.json`，其中记录了统计所用的 Git 提交。当前全库统计由 `compute_repo_metrics()` 从 `reports/skeleton_audit.json` 与 `CnLaw/AxiomAudit.lean` 聚合。增补新模块时，同步更新相关模块说明、门户卡片摘要与 [`docs/audit-log.md`](audit-log.md)。
+   - 站点第二期研究报告与首页的覆盖统计由 `scripts/build_site.py` 中的 `compute_repo_metrics()` 直接从 `reports/skeleton_audit.json` 与 `CnLaw/AxiomAudit.lean` 实时聚合；增补新模块时，只需同步更新相关模块说明、门户卡片摘要与 [`docs/audit-log.md`](audit-log.md)。

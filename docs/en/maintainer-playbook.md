@@ -10,7 +10,7 @@ This playbook guides repository maintainers and AI coding agents through PR tria
 2. **Separate Dev PRs from Illustrated Public Reports**
    - Engineering and formalization PRs (`corpus/`, `CnLaw/`, `scripts/`, `docs/findings-for-public.md`, `docs/legal-mapping.md`, `docs/amendment-proposals.md`) must **not** bundle illustrated public reports (`site/public/`). Keep popular-science reports in dedicated PRs or issues so formal verification never stalls on editorial layout.
 3. **Preserve Phase-1 Archive Purity**
-   - Place new Stage III sections below `<!-- phase:v0.3 -->` in `docs/findings-for-public.md`, `docs/amendment-proposals.md`, and `docs/legal-mapping.md` (both ZH and `docs/en/`). The Phase-2 report uses the text between the v0.2 and v0.3 markers.
+   - For Stage II (v0.2) and later increments, all new sections in `docs/findings-for-public.md`, `docs/amendment-proposals.md`, and `docs/legal-mapping.md` (both ZH and `docs/en/`) **must go below `<!-- phase:v0.2 -->`**.
    - Confirm before merge that `site/research/phase-1.html` and `site/en/research/phase-1.html` remain free of unintended diffs against `main`.
 4. **Stacked PR Merge Safety**
    - If another open PR (PR #B) targets the branch of an earlier PR (PR #A), **never pass `--delete-branch` when merging PR #A**.
@@ -28,7 +28,7 @@ To keep fast-moving community PRs flowing without compromising rigor, each subst
 1. **Statutory Fidelity**
    - When a reviewer says a counterexample could not arise in practice, trace it back to the Lean definition. Identify the condition the statute supplies and any assumption the translation added or omitted. Check relevant judicial interpretations and cases within their scope. After correcting the translation, rerun the original counterexample and one case where the rule should still apply. Record which premise changed the result in the correction.
    - Verify verbatim quotations, effective dates, and partial repeals (`Status.repealed`) directly against `corpus/*.md`.
-   - For new findings, review the cited interpretations and implementing rules against their effective versions, scope and exceptions. Record a resolved scenario as verification of the rule, and narrow a partially resolved finding to its outstanding scenario. Refer changes to the public classification of an existing finding to the human maintainer under Section 3.
+   - For new findings, review the cited judicial interpretations, administrative regulations, **departmental rules, administrative normative documents, and registration specifications** (such as SAMR filing rules) against their effective versions, scope, and exceptions. Record a resolved scenario as rule verification, and narrow a partially resolved finding to its outstanding scenario. Whenever competing legal interpretations (literal, systematic, purposive, etc.) exist, model each candidate branch with its authority provenance in `CnLaw/Kernel/Interpretation.lean`—never report a single-branch literal counterexample as an unconditional statutory defect. Refer changes to the public classification of an existing finding to the human maintainer under Section 3.
    - Check legal preconditions such as voting-class separation (e.g., excluding `v.secured = true` secured creditors from ordinary creditor voting groups), prior-paragraph conditions, and exception evaluation order.
    - Distinguish honestly among `legislativeDefect`, `interpretiveGap`, and `constructiveLeave`—never misclassify intentional legislative discretion as a defect.
 2. **Formalization & Engineering**
@@ -88,5 +88,5 @@ To keep fast-moving community PRs flowing without compromising rigor, each subst
    - New conversation comments trigger a refresh. Inline review comments on PRs from forks are picked up on the next push to `main` or the daily refresh.
    - Content pages in `site/` load contributors dynamically via [`site/assets/app.js`](../../site/assets/app.js) from `site/assets/contributors.json`, eliminating manual edits across HTML files.
 2. **Live Metrics & Issue Closure**:
-   - The Phase-2 research report uses `scripts/phase2_report_metrics.json`, which records the source Git commit. `compute_repo_metrics()` aggregates current totals from `reports/skeleton_audit.json` and `CnLaw/AxiomAudit.lean`. When adding new formal modules, update the module narrative, homepage card summary, and [`docs/en/audit-log.md`](audit-log.md).
+   - Phase-2 research report counts in `scripts/build_site.py` are computed dynamically via `compute_repo_metrics()` from `reports/skeleton_audit.json` and `CnLaw/AxiomAudit.lean`. When adding new formal modules, update the module narrative, homepage card summary, and [`docs/en/audit-log.md`](audit-log.md).
    - Before closing an associated Issue, verify that all promised articles and theorems are landed on `main`, and post a concise thank-you summary in the Issue thread.

@@ -40,6 +40,8 @@ MODULE_NAMES: Dict[str, str] = {
     "labor_contract_law": "LaborContractLaw",
     "labor_contract_law_2007": "LaborContractLaw2007",
     "labor_contract_law_impl": "LaborContractLawImpl",
+    "annual_leave_regulation": "AnnualLeaveRegulation",
+    "annual_leave_measures": "AnnualLeaveMeasures",
     "income_tax_law": "IncomeTaxLaw",
     "income_tax_impl": "IncomeTaxImpl",
     "civil_code_general": "CivilCodeGeneral",
@@ -381,17 +383,17 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "family": "logic",
         "kind": "ambiguity-or-gap",
         "basis": "proved",
-        "reviewStatus": "confirmed",
+        "reviewStatus": "underReview",
         "taxonomy": "interpretiveGap",
         "citation_zh": "《公司法》第五十二条第二款（结合第六十六条第三款）",
         "provision_id": "/cn/law/company_law/art52/p2",
         "words": "依照前款规定丧失的股权应当依法转让，或者相应减少注册资本并注销该股权；六个月内未转让或者注销的，由公司其他股东按照其出资比例足额缴纳相应出资。",
         "target_citation": "《公司法》第六十六条第三款",
-        "explanation_zh": "一是条件僵局：若失权股权仍留在第66条第3款表决权分母内，失权超1/3时其余股东全票也达不到2/3；二是“按其出资比例足额缴纳”未明确分母与按分尾差规则——按原总资本分摊必然缺口，无其他出资股东时无法补缴；在存在其他有出资股东的前提下，按相对比例并采用最大余数法分配尾差，可以同时保证零权重分得零、每户位于[向下取整, 向上取整]闭区间内（含端点）且总额精确守恒。",
-        "explanation_en": "First, if forfeited equity remains in the Art. 66(3) denominator, >1/3 forfeiture blocks even 100% consent of compliant holders; second, Art. 52(2) leaves unspecified the backfill denominator and fen-rounding rule (raw total capital falls short; given positive remaining weights, renormalized proportions with largest-remainder allocation ensure zero weight pays zero, each charge lies in its closed [floor, ceil] interval, and total collections conserve the shortfall).",
+        "explanation_zh": "原条件定理证明：若失权股权仍留在第66条第3款分母内，失权超1/3时其余股东全票也达不到2/3。经社区法学复核（#160、#169），国家市场监管总局国市监注发〔2026〕5号附件2《经营主体登记提交材料规范（2026年版）》第9页第3项（7）③已明确自2026年5月1日起，失权减资决议扣除失权股权、以剩余有效表决权计三分之二（章程另有规定的从其规定），多解释模型已证明该死锁在现行登记口径下不稳健（art52_art66_deadlock_not_robust），故本项移入待复核；第52条第2款按比例补缴的分母重归一化与按分最大余数法尾差规则仍留待后续司法解释与案例复核。",
+        "explanation_en": "The original conditional theorem proved that if forfeited equity remained in the Art. 66(3) denominator, >1/3 forfeiture would block unanimous consent. Following doctrinal review (#160, #169), SAMR Notice GuoshijianzhuFa [2026] No. 5 Annex 2 (p. 9, item 3(7)③, effective 1 May 2026) specifies excluding forfeited equity and computing the 2/3 threshold over remaining voting rights unless the articles provide otherwise; the multi-interpretation model proves the deadlock is not robust under current registration practice (art52_art66_deadlock_not_robust), so this entry is moved to underReview while the Art. 52(2) pro-rata backfill denominator and fen-remainder rules remain open for judicial review.",
         "lean_decl": "CnLaw.Semantics.CompanyLaw.art52_art66_reduction_deadlock_if_unadjusted",
         "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
-        "featured": True,
+        "featured": False,
     },
     {
         "seed": "company-15-all-recused-empty-set-gap",
@@ -782,6 +784,32 @@ def render_skeleton_proofs(
     return "\n".join(lines)
 
 
+def build_reference_fault(ref: ExtractedRef, source_prefix: str) -> Dict[str, Any]:
+    """Keep distinct unresolved diagnoses addressable in the generated findings."""
+    seed = json.dumps(
+        ["ref", ref.source_law_id, str(ref.source_article), ref.source_para,
+         ref.target_law_id, str(ref.target_article), ref.target_para, ref.resolution_note],
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    return {
+        "seed": seed,
+        "family": "reference",
+        "kind": "dangling-ref",
+        "basis": "mechanical",
+        "taxonomy": "legislativeDefect",
+        "citation_zh": f"{ref.source_law_id}{article_label(ref.source_article)}第{ref.source_para}款",
+        "provision_id": f"/cn/{source_prefix}/{ref.source_law_id}/art{ref.source_article}/p{ref.source_para}",
+        "words": ref.words,
+        "target_citation": f"{ref.target_law_id}{article_label(ref.target_article)}",
+        "explanation_zh": ref.resolution_note,
+        "explanation_en": ref.resolution_note,
+        "lean_decl": "CnLaw.Generated.all_resolved_refs_sound",
+        "lean_file": "CnLaw/Generated/SkeletonProofs.lean",
+        "featured": False,
+    }
+
+
 def build_fault_rows(mechanical_faults: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     rows: List[Dict[str, Any]] = []
     for item in mechanical_faults + SEMANTIC_FAULTS:
@@ -974,20 +1002,18 @@ def main() -> int:
         )
 
     # Snapshot liveness is not the same thing as locating a historical reference.
-    repeal_rows = []
-    repealed_locations = set()
-    for c in corpora:
-        for row in c.get("repealed_paragraphs", []):
-            article, paragraph = row["article"], row["paragraph"]
-            location = (c["id"], article, paragraph)
-            if location in repealed_locations or not any(
-                p.para_no == paragraph for p in statutes[c["id"]][article].paragraphs
-            ):
-                raise ValueError(f"Bad/duplicate paragraph repeal location: {location}")
-            if row["authority_article"] not in statutes[row["authority_id"]]:
-                raise ValueError(f"Missing authority article for repeal: {row}")
-            repealed_locations.add(location)
-            repeal_rows.append({"law_id": c["id"], **row})
+    archived = manifest.get("historical_editions", [])
+    editions = corpora + archived
+    for c in archived:
+        arts = parse_single_markdown(c["id"], ROOT / c["local_file"], c["local_file"])
+        parsed_articles[c["id"]] = arts
+    from dated_references import collect_repeal_rows, render_dated_references
+
+    all_statutes = {
+        id_: {article.article_no: article for article in articles}
+        for id_, articles in parsed_articles.items()
+    }
+    repeal_rows, repealed_locations = collect_repeal_rows(editions, all_statutes, set(statutes))
 
     def has_repealed_endpoint(r: ExtractedRef) -> bool:
         return (
@@ -1005,24 +1031,7 @@ def main() -> int:
     mechanical_faults: List[Dict[str, Any]] = []
     for ur in unresolved_refs:
         src_prefix = level_path_prefix.get(norm_level_by_id.get(ur.source_law_id, ""), "law")
-        mechanical_faults.append(
-            {
-                "seed": f"ref-{ur.source_law_id}-{ur.source_article}-{ur.source_para}-{ur.target_law_id}-{ur.target_article}-{ur.target_para or 0}",
-                "family": "reference",
-                "kind": "dangling-ref",
-                "basis": "mechanical",
-                "taxonomy": "legislativeDefect",
-                "citation_zh": f"{ur.source_law_id}{article_label(ur.source_article)}第{ur.source_para}款",
-                "provision_id": f"/cn/{src_prefix}/{ur.source_law_id}/art{ur.source_article}/p{ur.source_para}",
-                "words": ur.words,
-                "target_citation": f"{ur.target_law_id}{article_label(ur.target_article)}",
-                "explanation_zh": ur.resolution_note,
-                "explanation_en": ur.resolution_note,
-                "lean_decl": "CnLaw.Generated.all_resolved_refs_sound",
-                "lean_file": "CnLaw/Generated/SkeletonProofs.lean",
-                "featured": False,
-            }
-        )
+        mechanical_faults.append(build_reference_fault(ur, src_prefix))
     for ni in numbering_issues_all:
         lid = ni["law_id"]
         expected_label = label_for_report_key(ni["expected"])
@@ -1070,11 +1079,6 @@ def main() -> int:
         )
 
     outputs: Dict[pathlib.Path, str] = {}
-    archived = manifest.get("historical_editions", [])
-    editions = corpora + archived
-    for c in archived:
-        arts = parse_single_markdown(c["id"], ROOT / c["local_file"], c["local_file"])
-        parsed_articles[c["id"]] = arts
     from edition_history import render_history
 
     events = json.loads((ROOT / "corpus" / "edition_events.json").read_text(encoding="utf-8"))
@@ -1101,10 +1105,13 @@ def main() -> int:
         corpora, statutes, parsed_articles, in_scope_resolved, historical_refs
     )
 
-    from dated_references import render_dated_references
-
     outputs[ROOT / "CnLaw" / "Generated" / "DatedReferenceData.lean"] = render_dated_references(
-        corpora, statutes, repeal_rows, historical_refs
+        corpora,
+        all_statutes,
+        repeal_rows,
+        historical_refs,
+        historical_editions=archived,
+        edition_events=events,
     )
 
     audit_report = {

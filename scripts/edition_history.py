@@ -38,8 +38,28 @@ def render_history(editions, archived, articles, events, modules):
         return (f"⟨{lean_string(ident)}, {lean_string(meta[ident]['sha256'])}, "
                 f"⟨{base}, {suffix}⟩, {path}⟩")
 
+    def render_change_side(positions, allowed, event_id, change_index, side):
+        seen = {}
+        rendered = []
+        for position_index, position in enumerate(positions):
+            rendered.append(render_position(position, allowed))
+            ident, base, suffix, path = position
+            key = (ident, base, suffix, tuple(path))
+            if key in seen:
+                raise ValueError(
+                    f"Duplicate provision position in {event_id} at "
+                    f"changes[{change_index}].{side}[{position_index}] "
+                    f"(already at {side}[{seen[key]}]): {position}"
+                )
+            seen[key] = position_index
+        return list(seen), lean_list(rendered)
+
     old_ends = {}
-    histories = set()
+    # Current editions already have a recorded commencement date, even when
+    # their legislative history has not been ingested. Archived editions still
+    # need an explicit event; do not guess an open-ended historical interval.
+    archived_ids = {entry["id"] for entry in archived}
+    histories = set(meta) - archived_ids
     seen_events = set()
     introduced = set()
     event_rows = []
@@ -72,11 +92,24 @@ def render_history(editions, archived, articles, events, modules):
                 raise ValueError("Enactment cannot terminate a previous edition")
             old_ends[key] = f"some ({effective}, .{end_reason[kind]})"
         changes = []
-        for change in event["changes"]:
+        seen_links = {}
+        for change_index, change in enumerate(event["changes"]):
             if not (change["from"] or change["to"]):
                 raise ValueError(f"Empty provision change in {ident}")
-            before = lean_list(render_position(p, old) for p in change["from"])
-            after = lean_list(render_position(p, new) for p in change["to"])
+            before_keys, before = render_change_side(change["from"], old, ident, change_index, "from")
+            after_keys, after = render_change_side(change["to"], new, ident, change_index, "to")
+            # Event.successors expands each change to all before/after pairs.
+            # Reusing one endpoint is valid for splits/mergers; repeating a pair
+            # is not. None also gives insertions and removals a unique link key.
+            for source in before_keys or [None]:
+                for target in after_keys or [None]:
+                    link = (source, target)
+                    if link in seen_links:
+                        raise ValueError(
+                            f"Duplicate provision link in {ident} at changes[{change_index}] "
+                            f"(already at changes[{seen_links[link]}]): {source} -> {target}"
+                        )
+                    seen_links[link] = change_index
             changes.append(f"⟨{before}, {after}⟩")
         authority = "none"
         if event.get("authority_position"):

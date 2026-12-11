@@ -7,14 +7,16 @@ Site architecture (two serialized publication tracks + cross-phase project pages
     - site/public/phase-1.html       Phase-1 Public Report (hand-authored)
     - site/docs/about-lean.html      Interactive Lean 4 Primer (hand-authored)
     - site/research/phase-1.html     Phase-1 Research Report (auto-composed from docs/*.md)
-    - site/research/phase-2.html     Phase-2 Research Report (v0.2 increments from docs/*.md)
+    - site/research/phase-2.html     Phase-2 Research Report (published archive)
+    - site/research/phase-3.html     Phase-3 Research Report (v0.3 increments from docs/*.md)
     - site/docs/{roadmap,contributing,audit-log,labor-judicial-interpretations,civil-judicial-interpretations}.html (auto-rendered from Markdown)
   English (site/en/):
     - site/en/index.html             English Portal homepage (hand-authored)
     - site/en/public/phase-1.html    English Phase-1 Public Report (hand-authored)
     - site/en/docs/about-lean.html   English Interactive Lean 4 Primer (hand-authored)
     - site/en/research/phase-1.html  English Phase-1 Research Report (auto-composed from docs/en/*.md)
-    - site/en/research/phase-2.html  English Phase-2 Research Report (v0.2 increments from docs/en/*.md)
+    - site/en/research/phase-2.html  English Phase-2 Research Report (published archive)
+    - site/en/research/phase-3.html  English Phase-3 Research Report (v0.3 increments from docs/en/*.md)
     - site/en/docs/{roadmap,contributing,audit-log,labor-judicial-interpretations,civil-judicial-interpretations}.html (auto-rendered from English Markdown)
   Plus legacy compatibility redirects for earlier URLs.
 """
@@ -22,6 +24,7 @@ Site architecture (two serialized publication tracks + cross-phase project pages
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -210,6 +213,8 @@ def rewrite_href(href: str, src_path: Path, lang: str, in_research_page: bool = 
             "legal-mapping.md": "#mapping",
             "docs/legal-mapping.md": "#mapping",
             "docs/en/legal-mapping.md": "#mapping",
+            "rule-pairs.md": "https://github.com/lean-cn-law/lean-cn-law/blob/main/"
+                             + ("docs/en/rule-pairs.md" if lang == "en" else "docs/rule-pairs.md"),
             "audit-log.md": "../docs/audit-log.html",
             "docs/audit-log.md": "../docs/audit-log.html",
             "docs/en/audit-log.md": "../docs/audit-log.html",
@@ -760,12 +765,6 @@ def split_by_phase(md: str, marker: str = "<!-- phase:v0.2 -->") -> tuple[str, s
     return p1, p2
 
 
-def read_phase2_markdown(source: Path) -> str:
-    text = source.read_text(encoding="utf-8")
-    before_phase3 = re.split(r"^[ \t]*<!-- phase:v0\.3 -->[ \t]*$", text, maxsplit=1, flags=re.M)[0]
-    return split_by_phase(strip_leading_blockquotes(before_phase3))[1]
-
-
 def strip_leading_section_number(md: str) -> str:
     """Strip standalone Markdown section numbers (e.g. '四、' or 'IV. ') from top-level '## ' headings for embedded rendering."""
     return re.sub(r"^##\s+(?:[一二三四五六七八九十]+、|[IVX]+\.\s+)", "## ", md, flags=re.M)
@@ -1062,195 +1061,46 @@ def compute_repo_metrics() -> dict[str, int]:
     }
 
 
-def load_phase2_metrics() -> dict[str, int]:
-    snapshot = ROOT / "scripts" / "phase2_report_metrics.json"
-    return json.loads(snapshot.read_text(encoding="utf-8"))["metrics"]
-
-
-def render_phase2_research_zh() -> str:
-    m = load_phase2_metrics()
-    findings_src = ROOT / "docs" / "findings-for-public.md"
-    amendments_src = ROOT / "docs" / "amendment-proposals.md"
-    mapping_src = ROOT / "docs" / "legal-mapping.md"
-
-    findings_md = strip_trailing_next_step(read_phase2_markdown(findings_src))
-    amendments_md = read_phase2_markdown(amendments_src)
-    mapping_md = read_phase2_markdown(mapping_src)
-    amendments_md = strip_leading_section_number(amendments_md)
-    mapping_md = strip_leading_section_number(mapping_md)
-
-    part1_md, part2_md = split_findings_two_parts(findings_md)
-    _, html_skeleton, _ = markdown_to_html(part1_md, findings_src, "zh", heading_shift=1, in_research_page=True, id_prefix="sk")
-    _, html_findings, _ = markdown_to_html(part2_md, findings_src, "zh", heading_shift=0, in_research_page=True, id_prefix="fd")
-    _, html_amendments, _ = markdown_to_html(amendments_md, amendments_src, "zh", heading_shift=1, in_research_page=True, id_prefix="am")
-    _, html_mapping, _ = markdown_to_html(mapping_md, mapping_src, "zh", heading_shift=1, in_research_page=True, id_prefix="mp")
-    html_findings = re.sub(r"^\s*<hr>\s*", "", html_findings)
-
-    toc = [
-        ("skeleton", "一、v0.2 新增语料覆盖与结构静态核验"),
-        ("findings", "二、v0.2 经 Lean 4 证明的核心发现与法学甄别"),
-        ("amendments", "三、修法与司法解释建议草案对照表"),
-        ("mapping", "四、法条与 Lean 4 形式化声明双向映射"),
-        ("audit", "五、纯内核公理审计与多视角独立复核"),
+def render_phase3_research(lang: str) -> str:
+    zh = lang == "zh"
+    doc_dir = ROOT / "docs" if zh else ROOT / "docs" / "en"
+    sections = [
+        ("findings", "findings-for-public.md", "研究发现与复核" if zh else "Findings and review"),
+        ("amendments", "amendment-proposals.md", "修法建议" if zh else "Amendment proposals"),
+        ("mapping", "legal-mapping.md", "法条与证明映射" if zh else "Provisions and proofs"),
     ]
-
-    body_html = f"""
-      <section id="skeleton">
-        <h2>一、v0.2 新增语料覆盖与结构静态核验</h2>
-        {html_skeleton}
-      </section>
-
-      <section id="findings">
-        <h2>二、v0.2 经 Lean 4 证明的核心发现与法学甄别</h2>
-        {html_findings}
-      </section>
-
-      <section id="amendments">
-        <h2>三、修法与司法解释建议草案对照表</h2>
-        <div class="editorial-note">
-          <p><strong>研究草案声明：</strong>以下条文草案均系面向立法与司法研究机关的学术与立法技术建议稿，不具有现行法律效力。对具备明确算术公式或序结构的缺陷，均已在 Lean 4 中完成形式化重写与全称补丁证明；对涉及利益分配与交易安全的价值权衡条款，并列呈现不同政策选项供立法与司法研判。</p>
-        </div>
-        {html_amendments}
-      </section>
-
-      <section id="mapping">
-        <h2>四、法条与 Lean 4 形式化声明双向映射</h2>
-        {html_mapping}
-      </section>
-
-      <section id="audit">
-        <h2>五、纯内核公理审计与多视角独立复核</h2>
-        <p>
-          本页统计含《受益所有人信息管理办法》的两条结构定理。以下列举第二阶段（v0.2）已合入成果中的九项：其一为《企业破产法》专题（<strong>{m['bankruptcy_total']} 条公开定理</strong>：{m['bankruptcy_semantic']} 条语义定理 + {m['bankruptcy_structure']} 条主法与配套解释骨架定理）；其二为 6 份劳动与人事争议司法解释增补（<strong>34 条公开定理</strong>：<code>CnLaw/Semantics/LaborDispute.lean</code> 中的 <strong>{m['labor_semantic']} 条语义定理</strong> + <strong>16 条骨架及历史引用定理</strong>）；其三为 26 件民法典配套及相关民事司法解释增补（<strong>{m['civil_total']} 条公开定理</strong>：<code>CnLaw/Semantics/CivilProcedureAndCompensation.lean</code> 中的 <strong>{m['civil_semantic']} 条语义定理</strong> + <strong>52 条骨架编号定理</strong>）；其四为《劳动合同法》第20条与《实施条例》第15条试用期工资底线（{m['probation_wage']} 条定理），以及第14条与劳动争议解释（二）第10条的连续订约认定和续订条件（{m['art10_renewal']} 条定理）；其五为《中华人民共和国公司法》（2023 修订）专题（<strong>{m['company_total']} 条公开定理</strong>：公司法模块中的 <strong>{m['company_semantic']} 条语义定理</strong> + <strong>2 条骨架定理</strong>，包括资本制度、6 项登记发现、股份回购与多类别表决）；其六为《中华人民共和国刑法》第一编总则的年龄、追诉、并罚和时际适用等专题（{m['criminal_articles']} 个条号，含第 17 条之一与第 37 条之一，<strong>{m['criminal_total']} 条公开定理</strong>：{m['criminal_semantic']} 条刑法语义定理 + 2 条骨架定理）；其七为部分废止条款的按日期引用时间窗核验（<code>CnLaw/Semantics/DatedLaborReference.lean</code> 中的 <strong>{m['dated_labor_semantic']} 条语义定理</strong>，衔接《劳动争议解释（二）》第 21 条与《解释（一）》第 32 条第 1 款废止边界）；其八为《民法典》合同编（526 条）的第 586—588 条定金与第 560—561 条普通还款抵充专题（{m['deposit_semantic']} 条定金语义定理、{m['payment_semantic']} 条清偿抵充定理、2 条骨架定理）；其九为《民法典》物权编（258 条）与第278条业主表决门槛（{m['voting_semantic']} 条语义定理、2 条骨架定理）；另有个税专项附加扣除模型校正（<strong>{m['income_tax_v02']} 条语义定理</strong>）；共用内核基础设施引理包括 <code>ArticleId.followedBy_before</code>、<code>allRefsOk_append</code>、<code>articlesContiguousFrom_go_append</code>、<code>articlesContiguousFrom_append</code>、<code>articlesStrictlyIncreasing_of_numbering_ok</code>、<code>DatedReference.unique_sound</code>、<code>DatedReference.exactEndExcluded</code> 等。连同第一期 {PHASE1_THEOREMS} 条基线，全库现累计 <strong>{m['total_theorems']} 条公开定理</strong>（{m['total_corpora']} 份现行语料（民法典分编及附则分列）、{m['total_articles']:,} 条编号条文与 {m['total_unnumbered']} 份无条号批复正文、{m['live_refs']} 处现行有效体内互引、{m['historical_refs']} 处已废止条款历史定位及 {m['external_refs']} 处指向尚未收录条文的外部引用），全部在纯 <strong>Lean 4.36.0</strong>（无外部数学库依赖）下通过 {m['lean_files']} 个 <code>.lean</code> 源码文件全量编译，保持零 <code>sorry</code>、零 <code>admit</code>、零自定义 <code>axiom</code>；经 <code>CnLaw/AxiomAudit.lean</code> 全量审计，所有定理的公理依赖严格限定于标准逻辑公理集合 <code>{{propext, Classical.choice, Quot.sound}}</code>。全部 {m['total_corpora']} 份官方语料均执行 SHA-256 指纹核对，金额计算均采用整数“分”表达，刑期计算采用整数“月”表达，法定比例阈值采用精确整数交叉相乘（涉离散分摊时显式建模最大余数法尾差分配规则）。
-        </p>
-        <p>
-          本专题另含《民法典》第414条第1款两笔抵押权清偿顺位增量（<code>CnLaw/Semantics/MortgagePriority.lean</code> 中的 <strong>{m['mortgage_semantic']} 条语义定理</strong>）：区分登记时间先后、登记优先与未登记债权比例，核验精确分配、守恒、不超额和严格顺位；同刻序号、适用前提未确认及零债权均交回审查，不新增法律缺陷。
-        </p>
-        <p>
-          上述增量模块由社区贡献者 <strong>Zhen Fan (Zhen1999)</strong>、<strong>Xinyuan (weartem13)</strong>、<strong>WenjieChenfromChina</strong>、<strong>Albert</strong>、<strong>Jiayi Fang (asecond001)</strong>、<strong>LianghongMo</strong> 等提交，并由多位独立只读复核者从法定原文忠实度、形式化与工程严谨性、立法技术与双语站点三路完成多轮对抗性交叉审查后合入（详见<a href="../docs/labor-judicial-interpretations.html">《劳动与人事争议：司法解释增补》</a>、<a href="../docs/civil-judicial-interpretations.html">《民法典配套及相关司法解释》</a>及<a href="../docs/audit-log.html">《多轮独立复核与收敛记录》</a>）。第一期试点成果（6 部文本、284 条、11 项发现、91 条定理）仍完整归档于<a href="phase-1.html">《第一期研究报告》</a>；后续覆盖《民法典》语义全编与《刑法》总则更多条款的规划见<a href="../docs/roadmap.html">《演进路线图》</a>。
-        </p>
-      </section>
-    """
-
-    lead_html = (
-        '<p class="article-lead">第二阶段完成了《民法典》七编及附则全部 1,260 条的编号和引用核验，并对各编代表性规则建立了可执行模型。'
-        '商刑专题覆盖公司出资与股份回购、企业破产清偿与重整、刑事责任年龄、追诉与数罪并罚。劳动及民事司法解释参与联核。'
-        'Z3 搜索边界输入，Lean 独立复验所得反例。<a href="../docs/roadmap.html">阶段验收清单</a>列出每项成果及其适用范围。</p>'
-        '<p class="article-lead">如需查阅第一期三部民生法律试点成果，请转至<a href="phase-1.html">第一期研究报告（v0.1 归档） →</a>。</p>'
+    body = []
+    toc = []
+    for anchor, filename, label in sections:
+        src = doc_dir / filename
+        _, md = split_by_phase(src.read_text(encoding="utf-8"), "<!-- phase:v0.3 -->")
+        if md:
+            _, content, _ = markdown_to_html(
+                md, src, lang=lang, in_research_page=True,
+                heading_shift=1, id_prefix=anchor,
+            )
+        else:
+            content = "<p>本分区暂无条目。</p>" if zh else "<p>No entries in this section yet.</p>"
+        body.append(f'<section id="{anchor}"><h2>{label}</h2>{content}</section>')
+        toc.append((anchor, label))
+    title = "第三期研究报告（进行中）" if zh else "Phase-3 Research Report (In Progress)"
+    description = (
+        "记录第三阶段的研究发现、法学复核、修法建议和 Lean 证明。"
+        if zh else "Findings, legal review, amendment proposals, and Lean proofs from Stage III."
     )
-
+    archive_label = "第二期研究报告（v0.2.0 归档）" if zh else "Phase-2 Research Report (v0.2.0 archive)"
     return render_shell(
-        lang="zh",
-        title="第二期研究报告（v0.2）：民法典全编、商事与刑法总则专题及司法解释核验",
-        description="核验民法典七编及附则 1,260 条、商事与刑法总则重点规则、劳动及民事司法解释，并用 Z3 搜索候选、在 Lean 中复验。",
-        canonical_rel="research/phase-2.html",
+        lang=lang,
+        title=title,
+        description=description,
+        canonical_rel="research/phase-3.html" if zh else "en/research/phase-3.html",
         nav_active="research",
-        lang_switch_href="../en/research/phase-2.html",
-        h1="第二期研究报告（v0.2）：民法典全编、商事与刑法总则专题及司法解释核验",
-        lead_html=lead_html,
-        meta_items=[
-            "贡献者：Zhen Fan (Zhen1999)、Xinyuan (weartem13)、WenjieChenfromChina、Albert、Jiayi Fang (asecond001)、LianghongMo、余荫铠（Yin-Kai Yu）",
-            "研究报告系列 第二期（v0.2）",
-            "2026年12月",
-            f"相对第一期基线的全库增量：{m['v02_corpora']} 部文本 / {m['v02_articles']:,} 条+{m['total_unnumbered']}批复 / {m['v02_refs']}+{m['historical_refs']} 互引 / {m['v02_theorems']} 条定理（全库累计 {m['total_corpora']} 份语料 / {m['total_articles']:,} 条+{m['total_unnumbered']}批复 / {m['total_theorems']} 条定理，零 sorry）",
-        ],
+        lang_switch_href="../en/research/phase-3.html" if zh else "../../research/phase-3.html",
+        h1=title,
+        lead_html=f'<p class="article-lead">{description} <a href="phase-2.html">{archive_label}</a></p>',
+        meta_items=[],
         toc=toc,
-        body_html=body_html,
-        author_meta="Zhen Fan (Zhen1999), Xinyuan (weartem13), WenjieChenfromChina, Albert, Jiayi Fang (asecond001), LianghongMo, 余荫铠 (Yin-Kai Yu)",
-    )
-
-
-def render_phase2_research_en() -> str:
-    m = load_phase2_metrics()
-    findings_src = ROOT / "docs" / "en" / "findings-for-public.md"
-    amendments_src = ROOT / "docs" / "en" / "amendment-proposals.md"
-    mapping_src = ROOT / "docs" / "en" / "legal-mapping.md"
-
-    findings_md = strip_trailing_next_step(read_phase2_markdown(findings_src))
-    amendments_md = read_phase2_markdown(amendments_src)
-    mapping_md = read_phase2_markdown(mapping_src)
-    amendments_md = strip_leading_section_number(amendments_md)
-    mapping_md = strip_leading_section_number(mapping_md)
-
-    part1_md, part2_md = split_findings_two_parts(findings_md)
-    _, html_skeleton, _ = markdown_to_html(part1_md, findings_src, "en", heading_shift=1, in_research_page=True, id_prefix="sk")
-    _, html_findings, _ = markdown_to_html(part2_md, findings_src, "en", heading_shift=0, in_research_page=True, id_prefix="fd")
-    _, html_amendments, _ = markdown_to_html(amendments_md, amendments_src, "en", heading_shift=1, in_research_page=True, id_prefix="am")
-    _, html_mapping, _ = markdown_to_html(mapping_md, mapping_src, "en", heading_shift=1, in_research_page=True, id_prefix="mp")
-    html_findings = re.sub(r"^\s*<hr>\s*", "", html_findings)
-
-    toc = [
-        ("skeleton", "I. v0.2 Corpus Coverage & Structural Audit"),
-        ("findings", "II. v0.2 Formally Proved Findings & Taxonomy"),
-        ("amendments", "III. Legislative Amendment Proposals"),
-        ("mapping", "IV. Statute-to-Theorem Mapping Index"),
-        ("audit", "V. Kernel Axiom Audit & Independent Reviews"),
-    ]
-
-    body_html = f"""
-      <section id="skeleton">
-        <h2>I. v0.2 Incremental Corpus Coverage &amp; Structural Static Audit</h2>
-        {html_skeleton}
-      </section>
-
-      <section id="findings">
-        <h2>II. v0.2 Formally Proved Findings &amp; Legal Taxonomy</h2>
-        {html_findings}
-      </section>
-
-      <section id="amendments">
-        <h2>III. Legislative &amp; Judicial Amendment Proposals</h2>
-        <div class="editorial-note">
-          <p><strong>Academic Draft Notice:</strong> All proposed statutory and judicial wording below represents scholarly legislative-drafting proposals and carries no binding legal force. Every arithmetic formula or ordering defect is paired with a universally quantified Lean 4 patch proof; where provisions implicate competing creditor interests or transactional certainty, alternative policy options are presented side by side.</p>
-        </div>
-        {html_amendments}
-      </section>
-
-      <section id="mapping">
-        <h2>IV. Bidirectional Statute-to-Theorem Mapping Index</h2>
-        {html_mapping}
-      </section>
-
-      <section id="audit">
-        <h2>V. Pure Kernel Axiom Audit &amp; Multi-Perspective Reviews</h2>
-        <p>
-          Totals include two structural theorems for the beneficial ownership measures. The following nine examples are drawn from the verified Stage II (v0.2) contributions: the <em>Enterprise Bankruptcy Law</em> module (<strong>{m['bankruptcy_total']} new public theorems</strong>: {m['bankruptcy_semantic']} semantic + {m['bankruptcy_structure']} structural across the Act and its interpretations), six labor and public-institution judicial interpretations (<strong>34 new public theorems</strong>: <strong>{m['labor_semantic']} semantic theorems</strong> in <code>CnLaw/Semantics/LaborDispute.lean</code> and <strong>16 skeleton/historical-location theorems</strong> in <code>CnLaw/Generated/SkeletonProofs.lean</code>), 26 <em>Civil Code</em> and related civil judicial interpretations (<strong>{m['civil_total']} new public theorems</strong>: <strong>{m['civil_semantic']} semantic theorems</strong> in <code>CnLaw/Semantics/CivilProcedureAndCompensation.lean</code> and <strong>52 skeleton theorems</strong>), the <em>Labor Contract Law</em> Art. 20 vs. <em>Implementing Regulation</em> Art. 15 probationary wage floor ({m['probation_wage']} theorems) and the two-contract and renewal conditions under Art. 14 and Labor Dispute Interpretation (II) Art. 10 ({m['art10_renewal']} theorems), the <em>Company Law of the PRC</em> (2023 Revision) module (<strong>{m['company_total']} new public theorems</strong>: <strong>{m['company_semantic']} semantic theorems</strong> across the company law modules, including the capital rules, 6 cataloged findings, repurchases and multi-class votes, plus <strong>2 skeleton theorems</strong>), Part I (General Provisions) of the <em>Criminal Law of the PRC</em> covering age, prosecution periods, combined sentencing and temporal application ({m['criminal_articles']} official article numbers including inserted Arts. 17-1 and 37-1; <strong>{m['criminal_total']} new public theorems</strong>: <strong>{m['criminal_semantic']} semantic theorems</strong> across the criminal law modules + 2 skeleton theorems), dated reference windows for explicit partial-repeal clauses (<strong>{m['dated_labor_semantic']} semantic theorems</strong> in <code>CnLaw/Semantics/DatedLaborReference.lean</code> linking SPC Labor Interpretation II Art. 21 and Interpretation I Art. 32(1)), and the Civil Code Contracts Book (526 articles, {m['deposit_semantic']} earnest-money theorems, {m['payment_semantic']} ordinary payment-allocation theorems and 2 skeleton theorems), and the Real Rights Book (258 articles, {m['voting_semantic']} voting-threshold theorems and 2 skeleton theorems), the special additional income-tax deduction model correction (<strong>{m['income_tax_v02']} semantic theorems</strong>), alongside shared kernel infrastructure lemmas (including <code>ArticleId.followedBy_before</code>, <code>allRefsOk_append</code>, <code>articlesContiguousFrom_go_append</code>, <code>articlesContiguousFrom_append</code>, <code>articlesStrictlyIncreasing_of_numbering_ok</code>, <code>DatedReference.unique_sound</code>, <code>DatedReference.exactEndExcluded</code>). Combined with the {PHASE1_THEOREMS} Phase-1 baseline theorems, the repository now totals <strong>{m['total_theorems']} public theorems</strong> across {m['lean_files']} Lean 4 files covering {m['total_corpora']} current corpus entries (Civil Code books and supplementary provisions counted separately) ({m['total_articles']:,} numbered articles plus {m['total_unnumbered']} unnumbered reply, {m['live_refs']} live in-corpus cross-references, {m['historical_refs']} historical repealed-paragraph reference, and {m['external_refs']} external references to uningested provisions), compiling cleanly under pure <strong>Lean 4.36.0</strong> with zero external dependencies, zero <code>sorry</code>, zero <code>admit</code>, and zero custom <code>axiom</code> declarations. Verified via <code>CnLaw/AxiomAudit.lean</code>, axiom dependencies remain strictly bounded to <code>{{propext, Classical.choice, Quot.sound}}</code>, and every corpus file passes SHA-256 verification prior to each build; monetary amounts use exact integer fen, prison terms use exact integer months, statutory ratio thresholds use exact integer cross-multiplication, and discrete apportionments explicitly model Largest-Remainder (Hamilton) remainder allocation.
-        </p>
-        <p>
-          This report also models priority between two mortgages under <em>Civil Code</em> Article 414(1) (<strong>{m['mortgage_semantic']} semantic theorems</strong> in <code>CnLaw/Semantics/MortgagePriority.lean</code>): chronological registration order, registered-over-unregistered priority and exact proportional distribution between unregistered claims, with proofs of conservation, caps and strict priority. Equal sequence numbers, unconfirmed applicability and zero claims require review; no legal-defect finding is added.
-        </p>
-        <p>
-          These Stage II increments were contributed by community authors including <strong>Zhen Fan (Zhen1999)</strong>, <strong>Xinyuan (weartem13)</strong>, <strong>WenjieChenfromChina</strong>, <strong>Albert</strong>, <strong>Jiayi Fang (asecond001)</strong>, and <strong>LianghongMo</strong>, and refined through multi-round independent adversarial audits across statutory fidelity, formal rigor, and bilingual clarity prior to merge (see <a href="../docs/labor-judicial-interpretations.html">Labor &amp; Public-Institution Judicial Interpretations</a>, <a href="../docs/civil-judicial-interpretations.html">Civil Code &amp; Related Judicial Interpretations</a>, and the <a href="../docs/audit-log.html">Multi-Round Audit &amp; Convergence Log</a>). The Phase-1 pilot (6 texts, 284 articles, 11 findings, 91 theorems) remains archived intact in the <a href="phase-1.html">Phase-1 Research Report</a>; upcoming deeper semantic coverage of the <em>Civil Code</em> and additional General Provisions of the <em>Criminal Law</em> is tracked in the <a href="../docs/roadmap.html">Evolution Roadmap</a>.
-        </p>
-      </section>
-    """
-
-    lead_html = (
-        '<p class="article-lead">Stage II verified the numbering and references of all 1,260 Civil Code articles across seven books and the supplementary provisions, '
-        'with executable models of selected rules in each book. Commercial and criminal topics cover company capital and share repurchases, bankruptcy distributions '
-        'and reorganization, criminal responsibility by age, prosecution periods and combined sentences. Labour and civil judicial interpretations were cross-checked. '
-        'Z3 searches for boundary inputs and Lean verifies the resulting counterexamples. The <a href="../docs/roadmap.html">milestone checklist</a> links each result and its scope.</p>'
-        '<p class="article-lead">For the completed Phase-1 pilot across three everyday statutes, see the <a href="phase-1.html">Phase-1 Research Report (v0.1 Archive) →</a>.</p>'
-    )
-
-    return render_shell(
-        lang="en",
-        title="Phase-2 Research Report (v0.2): The Civil Code, Commercial and Criminal Law, and Judicial Interpretations",
-        description="Structural verification of all 1,260 Civil Code articles, models of selected commercial and criminal rules, judicial interpretations, and a reproducible Z3-to-Lean boundary search.",
-        canonical_rel="en/research/phase-2.html",
-        nav_active="research",
-        lang_switch_href="../../research/phase-2.html",
-        h1="Phase-2 Research Report (v0.2): The Civil Code, Commercial and Criminal Law, and Judicial Interpretations",
-        lead_html=lead_html,
-        meta_items=[
-            "Contributors: Zhen Fan (Zhen1999), Xinyuan (weartem13), WenjieChenfromChina, Albert, Jiayi Fang (asecond001), LianghongMo, Yin-Kai Yu (余荫铠)",
-            "Research Reports Series — Phase 2 (v0.2)",
-            "December 2026",
-            f"Repository growth since the Phase 1 baseline: {m['v02_corpora']} Texts / {m['v02_articles']:,} Arts + {m['total_unnumbered']} Reply / {m['v02_refs']}+{m['historical_refs']} Refs / {m['v02_theorems']} Theorems (Cumulative: {m['total_corpora']} Corpus Entries / {m['total_articles']:,} Arts + {m['total_unnumbered']} Reply / {m['total_theorems']} Theorems, 0 sorry)",
-        ],
-        toc=toc,
-        body_html=body_html,
-        author_meta="Zhen Fan (Zhen1999), Xinyuan (weartem13), WenjieChenfromChina, Albert, Jiayi Fang (asecond001), LianghongMo, Yin-Kai Yu (余荫铠)",
+        body_html="\n".join(body),
     )
 
 
@@ -1303,10 +1153,28 @@ def phase1_archive_urls(page: str) -> str:
     )
 
 
+# SHA-256 of the published research pages at v0.2.0.
+ARCHIVE_DIGESTS = {
+    "site/research/phase-1.html": "b324c79bca60b376238fcd2a821e649a6ae9d52deb3c3699ba44c787a9b8b72b",
+    "site/research/phase-2.html": "f7b9e8d74ba42f7019aa7266fd95a4c391a7573ad8d78a8ce624d5b431fbe917",
+    "site/en/research/phase-1.html": "27114f2538984c285f7c90654351e0437b6377a1b750a578436113b9ba080fa1",
+    "site/en/research/phase-2.html": "c77c6a4113ac2ff68e8d45feb0739e2f7e5cd019720bfb05e2fa2c5d0eae1d5c",
+}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build synchronized bilingual site pages (ZH & EN)")
     parser.add_argument("--check", action="store_true", help="Verify generated HTML files are up to date")
     args = parser.parse_args()
+
+    archives_changed = []
+    for rel, expected in ARCHIVE_DIGESTS.items():
+        archive = ROOT / rel
+        if not archive.is_file() or hashlib.sha256(archive.read_bytes()).hexdigest() != expected:
+            archives_changed.append(rel)
+    if archives_changed:
+        print("Published archives differ from v0.2.0:", ", ".join(archives_changed), file=sys.stderr)
+        return 1
 
     for d in [
         SITE_DIR / "docs",
@@ -1318,10 +1186,8 @@ def main() -> int:
         d.mkdir(parents=True, exist_ok=True)
 
     outputs: list[tuple[Path, str]] = [
-        (SITE_DIR / "research" / "phase-1.html", phase1_archive_urls(render_phase1_research_zh())),
-        (SITE_DIR / "research" / "phase-2.html", render_phase2_research_zh()),
-        (EN_SITE_DIR / "research" / "phase-1.html", phase1_archive_urls(render_phase1_research_en())),
-        (EN_SITE_DIR / "research" / "phase-2.html", render_phase2_research_en()),
+        (SITE_DIR / "research" / "phase-3.html", render_phase3_research("zh")),
+        (EN_SITE_DIR / "research" / "phase-3.html", render_phase3_research("en")),
     ]
     for spec in ZH_DOC_SPECS + EN_DOC_SPECS:
         outputs.append((spec["out"], render_doc_page(spec)))

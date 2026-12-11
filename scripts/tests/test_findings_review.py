@@ -6,7 +6,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "results"
-REVIEWED_IDS = {"bd47a752954c", "7947be8b21d0", "a74b04053355"}
+REVIEWED_IDS = {"bd47a752954c", "7947be8b21d0", "a74b04053355", "98879a7ec5f6"}
 
 
 class FindingsReviewTests(unittest.TestCase):
@@ -43,3 +43,5 @@ class FindingsReviewTests(unittest.TestCase):
                 self.assertNotIn(finding, archive)
             self.assertIn("/issues/27", current)
             self.assertNotIn("/issues/27", archive)
+            self.assertIn("/issues/160", current)
+            self.assertNotIn("/issues/160", archive)

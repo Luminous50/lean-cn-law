@@ -11,7 +11,7 @@
 
 LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化与机器验证项目**，旨在逐步为现行法律、行政法规与司法解释建立可机检的逻辑与数学模型，在法律适用与修订前发现隐蔽的计算断崖、条文盲区与逻辑冲突，并检验修法草案的完备性。
 
-目前已完成第一期试点（v0.1，6 部权威文本、284 条）。第二阶段已贯通《民法典》七编及附则全部 1,260 条，并完成《公司法》《企业破产法》《刑法》总则重点规则与 32 件劳动及民事司法文本的专题核验。主干快照 `dbb68f9` 核验了 **52 份现行语料（民法典分编、附则分列）、3,054 条编号条文 + 1 份无条号批复、915 处库内有效互引 + 1 处历史定位、117 个 `.lean` 文件、853 条公开定理与 22 项登记发现**。最新进展与在审工作见 [项目现状与在审队列](docs/STATUS.md)，长期规划见 [演进路线图](docs/ROADMAP.md) 与 [第二期研究报告](https://lean-cn-law.github.io/research/phase-2.html)。
+目前已完成第一期试点（v0.1，6 部权威文本、284 条）。第二阶段已贯通《民法典》七编及附则全部 1,260 条，并完成《公司法》《企业破产法》《刑法》总则重点规则与 32 件劳动及民事司法文本的专题核验。全库现有 **52 份现行语料（民法典分编、附则分列）、3,054 条编号条文 + 1 份无条号批复、915 处库内有效互引 + 1 处历史定位、118 个 `.lean` 文件、878 条公开定理与 22 项登记发现（18 项沿用定性、4 项待复核）**。最新进展与在审工作见 [项目现状与在审队列](docs/STATUS.md)，长期规划见 [演进路线图](docs/ROADMAP.md) 与 [第二期研究报告](https://lean-cn-law.github.io/research/phase-2.html)。
 
 ---
 
@@ -19,7 +19,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 - **什么是 Lean 4**：Lean 4 是数学与计算机科学前沿的**交互式定理证明器**（2026 年底，数学家 Levent Alpöge 与 Claude 基于 Lean 4 给出了约 1,700 万行、数日内即获社区机器验真的**黎曼猜想与广义黎曼猜想**完整形式化证明，并进一步推进 **abc 猜想**等数论难题的形式化）。普通软件测试只能检查抽样样例，大语言模型则存在概率幻觉；而 Lean 内核能从底层公理出发，一次性证明一条规则对**无穷多种输入永远成立**，或将藏在极窄临界缝隙（如“月薪多 1 元”）中的反例精准逼出。
 - **什么是法律形式化与边界克制**：将官方成文法中的刚性算式、门槛、顺位与引用关系转译为精确的类型与函数，同时恪守法学“开放纹理（Open Texture）”边界——凡“情节严重”“合理期限”等需要法官衡平裁量的条文，显式标记为保留区，绝不让机器越界替代人工裁量。
-- **LEAN-CHINA-LAW 的四层零信任架构**：① **权威语料防篡改层**（逐字收录国家法律法规数据库等官方原文 + SHA-256 指纹锁定）→ ② **规范骨架层**（内核证明全库编号连续与体内交叉引用全部有效：第一期基线 284 条 / 90 处互引，全库累计已达 3,054 条 + 1 份批复 / 915 处体内有效互引）→ ③ **精确算术语义层**（禁用浮点数，纯整数“分”/“月”与精确分数 `Frac` 建模，同时证明漏洞反例、正面守恒律与修法草案补丁）→ ④ **零依赖公理审计层**（纯 Lean 4.36.0、零 Mathlib、零 `sorry`/自定义公理，第一期基线为 91 条，全库公开定理逐条通过 `#print axioms` 审计）。
+- **LEAN-CHINA-LAW 的四层零信任架构**：① **权威语料防篡改层**（逐字收录国家法律法规数据库等官方原文 + SHA-256 指纹锁定）→ ② **规范骨架层**（内核证明全库编号连续与体内交叉引用全部有效：第一期基线 284 条 / 90 处互引，全库累计已达 3,054 条 + 1 份批复 / 915 处体内有效互引）→ ③ **精确算术语义与多解释层**（禁用浮点数，纯整数“分”/“月”与精确分数建模，并在 `CnLaw/Kernel/Interpretation.lean` 显式区分竞争法学解释与配套规范，同时证明逻辑分歧、正面守恒律与修法草案补丁）→ ④ **零依赖公理审计层**（纯 Lean 4.36.0、零 Mathlib、零 `sorry`/自定义公理，第一期 91 条基线及全库 878 条公开定理全部通过 `#print axioms` 审计）。
 - **为什么是今天（大模型 × Lean 4 的历史窗口）**：大语言模型打破了过去三百年手工形式化法典的人力瓶颈，Lean 4 内核则以 100% 确定性消灭大模型幻觉。两者结合，首次让“为中国成文法体系建立立法事前风洞与可信法律 AI 确定性底座”成为可落地的开源基础设施。完整原理与三组交互演示详见 [**《认识 Lean：原理、架构与前景》**](https://lean-cn-law.github.io/docs/about-lean.html)。
 
 ---
@@ -33,21 +33,25 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 - **给修法草案做“事前演练”**：在法律修订或司法解释出台之前，先用数学证明检验修改方案能不能真正堵住漏洞，同时又不会误伤原本没问题的情形。
 - **为法律 AI 打好可靠底座**：把机器能算清的硬规则和需要法官结合情理判断的弹性空间分开，让未来的法律 AI 算账不出错、引条不瞎编。
 
-### 一个真实案例：大股东拒不出资被“踢出局”，守约股东却永远凑不够减资票
+### 一个真实案例：无担保债权人全票反对，破产决议却能以“150% 占比”通过？
 
-2023 年修订的《公司法》里有两条单独看都很合理的规定（见[《公司法》第 52 条、第 66 条原文](corpus/company_law.md#L259)）：
+现行 2006 年《中华人民共和国企业破产法》里有两条单独看都很清楚的规定（见[《企业破产法》第 59 条、第 64 条原文](corpus/enterprise_bankruptcy_law.md#L305)）：
 
-- **第 52 条第 2 款**：股东到期不交出资，公司发催缴通知后可以让他“失权”（丧失这部分股权）；丧失的股权必须在 6 个月内转让，或者“**相应减少注册资本并注销该股权**”，否则由其他守约股东按比例替他补缴。
-- **第 66 条第 3 款**：有限责任公司要“**减少注册资本**”，必须经过代表**三分之二以上表决权**的股东表决通过。
+- **第 59 条第 3 款**：对债务人特定财产享有担保权的债权人，只对“通过和解协议”和“通过破产财产的分配方案”两项**没有表决权**——对其余一般事项（如财产变价方案、管理方案等）**照常享有表决权**。
+- **第 64 条第 1 款**：债权人会议的决议，由出席会议的有表决权的债权人过半数通过，并且“**其所代表的债权额占无财产担保债权总额的二分之一以上**”。
 
-两条合在一起看，漏洞立刻暴露出来：**法条没有写明，算表决权总数时要不要扣掉已经失权的股权。**
+两条联立起来，立刻暴露出一个典型的**跨条文逻辑口径错位**：**分子里的“有表决权债权人”包含担保债权人，分母却只算“无财产担保债权总额”！**
 
-假设一名大股东认缴了 40% 股权却拒不出资，被公司依法通知失权，剩下的守约股东加起来只占 60% 表决权。如果按字面把失权股权继续留在分母里，哪怕全部守约股东 100% 投赞成票（60% 小于三分之二），减资注销的决议在逻辑上也永远通不过。如果 6 个月内找不到买家接盘，这笔本该由违约大股东承担的出资，反而会倒逼无辜的守约小股东按比例兜底。
+假设一场破产财产变价方案表决，5 户有权债权人全部出席：3 户担保债权人（各 500 万元，共 1,500 万元）全部投赞成票，2 户无担保债权人（600 万元、400 万元，共 1,000 万元）**全部投反对票**。按两种都有文义依据的读法去算，结论完全相反：
 
-借助 Lean 4，我们用数学方法严格证明了两件事（[查看 Lean 证明](CnLaw/Semantics/CompanyLaw.lean#L444)）：
+- **读法 A（分子计入全部赞成者）**：赞成人数 3/5 过半，赞成债权额 1,500 万 ÷ 无担保总额 1,000 万 = **150% ≥ 50%**，决议**通过**——不仅无担保债权人无一同意，连“所占比例”都荒谬地超过了 100%；
+- **读法 B（为了不超 100%，把分子限缩为仅无担保债权）**：分子变为 0，决议**不通过**——但担保债权人的表决权在金额门槛上凭空归零，只剩“人头”意义。
 
-- **死锁必然发生**：只要失权股权超过总表决权的三分之一、且未从分母中扣减，无论注册资本和持股比例怎么分配，守约股东全票赞成也永远过不了关。
-- **补丁彻底有效**：只要司法解释或修法明确把已失权股权从表决权总数中剔除，对任意股权结构，全体守约股东一致同意就一定能顺利通过减资决议。
+借助 Lean 4，我们不仅证明了现行法上的逻辑分歧，还对 **2026 年 8 月全国人大常委会公布的《企业破产法（修订草案二次审议稿）》第 81 条**做了“事前压力测试”（[查看现行法证明](CnLaw/Semantics/Bankruptcy.lean#L377) · [查看二审稿验证](CnLaw/Semantics/BankruptcyDraft20260828.lean#L22)）：
+
+- **严格定位逻辑分歧**：证明上述两种解读在同一场投票上推出截然相反的结论（`art64_secured_voter_amount_divergence`）。
+- **验证二审稿补丁有效且零回归**：二审稿第 81 条将分母改回“对该事项有表决权的债权总额”；Lean 4 证明同口径后比例恒不超过 100%（`art64_patched_ratio_le_one`），且在没有担保债权人参与表决的普通情形下与现行法完全一致（`art64_patched_agrees_when_no_secured`）。
+- **提前测出草案新边界**：Lean 4 同时标出二审稿的实务边界——若另有一名持有 1,000 万元债权的**缺席**债权人，其是否对该议案享有表决权会直接改变分母（2,500 万 vs 3,500 万）并翻转决议通过与否（`art81_absent_eligible_amount_boundary`）。
 
 更多经机器验证的案例与修法建议，见[第二期研究报告](https://lean-cn-law.github.io/research/phase-2.html)。
 
@@ -86,6 +90,15 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 请帮我参与开源项目 https://github.com/lean-cn-law/lean-cn-law 的共建。请先拉取仓库并阅读 AGENTS.md、docs/STATUS.md 和 docs/ROADMAP.md，避开已在审的工作，结合路线图主动为我挑一个高价值、可落地的增量贡献方向（例如补齐一部新法规的形式化验证、排查某条法条的边界逻辑，或复核已有发现），向我简单确认后按仓库规范完成修改、跑通全部核验并帮我提交 PR。
 ```
 
+### 方式三：加入微信交流群（诚邀法学专业人士与维护者）
+当前社区贡献十分活跃，维护团队急需更多**法学研究者、实务律师、立法/司法工作者与开源维护者**共同参与法条复核、PR 评审与第三阶段批量流水线建设。欢迎扫码加入 **Lean CN Law 社区微信群**：
+
+<p>
+  <img src="site/assets/wechat-group-qr.png" width="220" alt="Lean CN Law 社区微信群二维码">
+</p>
+
+> 微信群二维码 7 天内有效（若已过期，欢迎在 [GitHub Issues](https://github.com/lean-cn-law/lean-cn-law/issues) 留言提醒我们刷新）。
+
 ---
 
 ## 五、与其他开源项目的关系
@@ -111,7 +124,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 所以我们采取**漏斗式把关**。先让 AI 交叉检查翻译，再把模型中找到的反例、算术断崖或冲突引用列出来，附上法条、建模前提和可复现的证明。这样，法学专家和开源社区可以把精力放在具体问题上：这个场景在实务中成立吗？是法条确有需要改进的地方，还是我们翻译时漏掉了前提？
 
-比如《民法典》第 1121 条的同时死亡推定，初版模型只看一方有没有其他继承人。读者指出，这句话要把双方放在一起读。这个意见可以直接拿来查代码：补上对另一方的判断，再看原来的“双方都被推定先死”还能不能推出。复核过程见 [#19](https://github.com/lean-cn-law/lean-cn-law/issues/19)，修订稿见 [#25](https://github.com/lean-cn-law/lean-cn-law/pull/25)。
+比如《民法典》第 1121 条的同时死亡推定，初版模型只看一方有没有其他继承人。读者指出，这句话要把双方放在一起读。这个意见可以直接拿来查代码：补上对另一方的判断，再看原来的“双方都被推定先死”还能不能推出。复核过程见 [#19](https://github.com/lean-cn-law/lean-cn-law/issues/19)，修订稿见 [#25](https://github.com/lean-cn-law/lean-cn-law/pull/25)。再如《公司法》第 52 条、第 66 条失权减资表决分母问题，法学社区指出须结合体系解释，并查明市场监管总局国市监注发〔2026〕5号登记规范（2026 年 5 月 1 日起施行）已明确扣除失权股权、以剩余表决权计三分之二（章程另有规定的从其规定）。我们随即将其移出已确认空白统计，并沉淀为通用多解释内核 `CnLaw/Kernel/Interpretation.lean`，从结构上防止单一字面读法被误报为无条件漏洞（见 [#160](https://github.com/lean-cn-law/lean-cn-law/issues/160)、[#169](https://github.com/lean-cn-law/lean-cn-law/issues/169) 与[决策记录](docs/decisions.md)）。
 
 **Q3：这个项目能用来“自动判案”，或者检查过去的判决书对不对吗？**
 
@@ -163,13 +176,19 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/ChenfaZheng">
+        <img src="https://avatars.githubusercontent.com/u/80394200?v=4&amp;s=96" width="64" height="64" alt="ChenfaZheng" /><br />
+        <sub><b>@ChenfaZheng</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="145">
       <a href="https://github.com/congwen-dotcom">
         <img src="https://avatars.githubusercontent.com/u/319395646?v=4&amp;s=96" width="64" height="64" alt="congwen-dotcom" /><br />
         <sub><b>@congwen-dotcom</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/crazywoola">
         <img src="https://avatars.githubusercontent.com/u/100913391?v=4&amp;s=96" width="64" height="64" alt="crazywoola" /><br />
@@ -189,6 +208,14 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/Luminous50">
+        <img src="https://avatars.githubusercontent.com/u/367756206?v=4&amp;s=96" width="64" height="64" alt="Luminous50" /><br />
+        <sub><b>@Luminous50</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="145">
       <a href="https://github.com/maix00">
         <img src="https://avatars.githubusercontent.com/u/59402841?v=4&amp;s=96" width="64" height="64" alt="maix00" /><br />
         <sub><b>@maix00</b></sub>
@@ -200,8 +227,6 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@mengmengjiang1999</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/messyqokee">
         <img src="https://avatars.githubusercontent.com/u/59786486?v=4&amp;s=96" width="64" height="64" alt="messyqokee" /><br />
@@ -220,10 +245,18 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@Penryn-wu</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/picasso250">
         <img src="https://avatars.githubusercontent.com/u/1884104?v=4&amp;s=96" width="64" height="64" alt="picasso250" /><br />
         <sub><b>@picasso250</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
+      <a href="https://github.com/RichardHuang0001">
+        <img src="https://avatars.githubusercontent.com/u/92980576?v=4&amp;s=96" width="64" height="64" alt="RichardHuang0001" /><br />
+        <sub><b>@RichardHuang0001</b></sub>
       </a>
     </td>
     <td align="center" width="145">
@@ -232,8 +265,6 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@scruple2026</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Sierror0908">
         <img src="https://avatars.githubusercontent.com/u/168181687?v=4&amp;s=96" width="64" height="64" alt="Sierror0908" /><br />
@@ -246,6 +277,8 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@taohuang1998th-droid</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/tongkeliu">
         <img src="https://avatars.githubusercontent.com/u/119164437?v=4&amp;s=96" width="64" height="64" alt="tongkeliu" /><br />
@@ -264,8 +297,6 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@WenjieChenfromChina</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/xueli142">
         <img src="https://avatars.githubusercontent.com/u/186011366?v=4&amp;s=96" width="64" height="64" alt="xueli142" /><br />
@@ -276,6 +307,14 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
       <a href="https://github.com/YinkaiYu">
         <img src="https://avatars.githubusercontent.com/u/104674783?v=4&amp;s=96" width="64" height="64" alt="YinkaiYu" /><br />
         <sub><b>@YinkaiYu</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="145">
+      <a href="https://github.com/zaenzhang">
+        <img src="https://avatars.githubusercontent.com/u/23573175?v=4&amp;s=96" width="64" height="64" alt="zaenzhang" /><br />
+        <sub><b>@zaenzhang</b></sub>
       </a>
     </td>
     <td align="center" width="145">

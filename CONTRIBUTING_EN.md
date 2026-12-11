@@ -37,14 +37,16 @@ As our contributor base and statutory corpus grow, please follow these standards
 1. **Keep PRs Focused & Separate Dev Work from Public Reports**
    - Keep each PR scoped to one clear goal (a Stage III M3.1–M3.4 batch-compiler/scanner slice, a focused Lean 4 statutory model, a judicial-interpretation or case-law calibration review, or tooling/docs improvements).
    - **Do not include illustrated public reports (`site/public/`) inside development PRs**; handle public-facing visual articles in dedicated PRs or issues.
-   - All Stage II (v0.2) additions in `docs/findings-for-public.md`, `docs/amendment-proposals.md`, and `docs/legal-mapping.md` (and their `docs/en/` counterparts) **must be placed below `<!-- phase:v0.2 -->`** so the Phase-1 research archive remains untouched.
+   - Add Stage III findings, amendment proposals and provision mappings below `<!-- phase:v0.3 -->` in `docs/findings-for-public.md`, `docs/amendment-proposals.md` and `docs/legal-mapping.md` and their English counterparts. The `v0.2.0` tag pins both published research reports.
 2. **Statutory Fidelity & Formalization Quality**
    - **Verbatim grounding**: Quote only verified statutory text matching `corpus/*.md` and official PRC databases.
    - For a new finding, cite the applicable judicial interpretations and implementing rules checked, including the provisions. Identify which part of the scenario they resolve or leave open. If you find no applicable provision, record the source searched and the date.
    - **Exact arithmetic**: Represent currency in integer fen (`Nat`) and inheritance shares/ratios with explicit denominators—no floating-point arithmetic.
    - **Defensive preconditions & universal proofs**: Validate inputs fail-closed (for example, excluding unwaived secured creditors or zero-claim rows from ordinary creditor voting groups) and prove universal theorems for both `none` branches and boundary cases (such as `0` and 1-fen edges).
    - **Pure kernel proofs**: Zero `sorry`, `admit`, `native_decide`, custom `axiom` declarations, or global `set_option maxRecDepth` overrides; register every public theorem in `CnLaw/AxiomAudit.lean`.
-3. **Required Local Checks Before Marking a PR Ready (Use LF Line Endings)**
+3. **Automated Generation and Required Local Checks (Use LF Line Endings)**
+   - GitHub Actions regenerates the Lean skeleton, reports, and bilingual site in that order. If CI reports out-of-date files, download `generated-files-patch` from the run summary, extract it, and use `git apply` to apply `generated-files.patch` from the repository root on your PR branch. Commit the generated changes. If the patch fails to apply, update your branch from `main` and download the patch from the new CI run.
+   - Update `CnLaw/Generated/`, `reports/`, `results/`, and generated HTML pages only through the generators.
    - Ensure the pinned Lean toolchain (`v4.36.0` in [`lean-toolchain`](lean-toolchain)) and Python 3.10+ are installed.
    - Run all four checks cleanly before requesting review:
      ```sh
@@ -53,7 +55,7 @@ As our contributor base and statutory corpus grow, please follow these standards
      python scripts/sync_contributors.py --check
      python scripts/verify.py
      ```
-   - Never hand-edit `CnLaw/Generated/`, `reports/`, or `results/`; regenerate them via `python scripts/build_skeleton.py` and regenerate HTML pages via `python scripts/build_site.py` when editing `docs/`.
+   - Place judgment replays directly under `scripts/judgments/` as `.lean` files. Cite the decision and the issue being checked. Each script provides `main : IO UInt32` and returns a nonzero exit code on disagreement. Use anonymous `example` declarations or private theorems in replays. Put reusable public theorems in `CnLaw/` and register them in the axiom audit. After the axiom audit, the verifier runs replays in filename order, reports the first failing file, and stops. To rerun one from the repository root, run `lake build` followed by `lake env lean --run scripts/judgments/<filename>.lean`.
 4. **Review Process & Documentation System**
    - Claim a scope and acceptance example in the linked issue. Once ready, one independent reviewer covers statutory fidelity, formal and engineering quality, and legislative technique and bilingual communication. The author addresses findings. Maintainers inspect the entire external fork diff before approving CI.
    - Read [`AGENTS.md`](AGENTS.md) for supreme principles, [`docs/en/developer-guide.md`](docs/en/developer-guide.md) for architecture, the 5-step statute recipe, and Stage III batch-pipeline rules, [`docs/en/maintainer-playbook.md`](docs/en/maintainer-playbook.md) for maintainer protocols, [`docs/en/STATUS.md`](docs/en/STATUS.md) and [`docs/decisions.md`](docs/decisions.md) for current status and recorded choices, and [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) for the PR checklist.
