@@ -44,6 +44,7 @@ MODULE_NAMES: Dict[str, str] = {
     "legal_aid_law": "LegalAidLaw",
     "pension_system_transition": "PensionSystemTransition",
     "social_insurance_law": "SocialInsuranceLaw",
+    "enterprise_pension_survivor_measures": "EnterprisePensionSurvivorMeasures",
     "unemployment_insurance_regulation": "UnemploymentInsuranceRegulation",
     "unemployment_benefit_measures": "UnemploymentBenefitMeasures",
     "disability_allowance_measures": "DisabilityAllowanceMeasures",

@@ -144,6 +144,10 @@ HEADING_RE = re.compile(r"^#{1,6}\s+")
 APPENDIX_STOP_RE = re.compile(r"^(?:#{1,6}\s*)?(?:个人所得税税率表[一二]|附表|附件|附录)(?:[一二三四五六七八九十0-9\s（(：:]|$)")
 NOT_XIANGDANG_YU_RE = re.compile(r"相当(?!于)")
 SECTION_HEADINGS = civil_section_headings()
+# Number of unnumbered continuation blocks under a printed item in a pinned edition.
+# Art. 5(i) has four tier blocks. Art. 5(ii) remains a sibling, and the final
+# month-count sentence is an independent paragraph applying to both items.
+ITEM_CONTINUATION_COUNTS = {("enterprise_pension_survivor_measures", 5, 1, 1): 4}
 
 
 OPEN_TEXTURE_RULES: List[Tuple[str, List[str]]] = [
@@ -295,11 +299,18 @@ def parse_single_markdown(
     articles: List[Article] = []
     cur_art: Optional[Article] = None
     cur_para: Optional[Paragraph] = None
+    item_continuations = 0
 
     for idx in range(start_idx, len(lines)):
         line_no = idx + 1
         stripped = lines[idx].strip()
         if not stripped:
+            continue
+        if item_continuations:
+            if not cur_para or ARTICLE_RE.match(stripped) or ITEM_RE.match(stripped):
+                raise ValueError(f"{law_id}:{line_no}: missing an item continuation block")
+            cur_para.items[-1] += "\n" + stripped
+            item_continuations -= 1
             continue
         if (path, idx) in section_headings:
             continue
@@ -336,12 +347,16 @@ def parse_single_markdown(
         if cur_art is None:
             continue
 
-        if ITEM_RE.match(stripped):
+        if item := ITEM_RE.match(stripped):
             if cur_para is None:
                 cur_para = Paragraph(para_no=1, text=stripped, line_no=line_no)
                 cur_art.paragraphs.append(cur_para)
             else:
                 cur_para.items.append(stripped)
+                item_no = parse_cn_numeral(item.group(1) or item.group(2))
+                item_continuations = ITEM_CONTINUATION_COUNTS.get(
+                    (law_id, cur_art.article_no, cur_para.para_no, item_no), 0
+                )
         elif SUBITEM_RE.match(stripped):
             if cur_para is None:
                 cur_para = Paragraph(para_no=1, text=stripped, line_no=line_no)
@@ -355,6 +370,8 @@ def parse_single_markdown(
             cur_para = Paragraph(para_no=next_para_no, text=stripped, line_no=line_no)
             cur_art.paragraphs.append(cur_para)
 
+    if item_continuations:
+        raise ValueError(f"{law_id}: missing item continuation blocks at end of file")
     if cur_art is not None:
         cur_art.open_texture = detect_open_texture(cur_art.full_text)
         articles.append(cur_art)

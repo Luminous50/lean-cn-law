@@ -401,6 +401,8 @@ import CnLaw
 -- Unemployment insurance corpus and benefit duration after reemployment.
 #print axioms CnLaw.Generated.social_insurance_law_numbering_ok
 #print axioms CnLaw.Generated.social_insurance_law_increasing_ok
+#print axioms CnLaw.Generated.enterprise_pension_survivor_measures_numbering_ok
+#print axioms CnLaw.Generated.enterprise_pension_survivor_measures_increasing_ok
 #print axioms CnLaw.Generated.unemployment_insurance_regulation_numbering_ok
 #print axioms CnLaw.Generated.unemployment_insurance_regulation_increasing_ok
 #print axioms CnLaw.Generated.unemployment_benefit_measures_numbering_ok
@@ -423,6 +425,21 @@ import CnLaw
 #print axioms CnLaw.Semantics.UnemploymentBenefitDuration.payable_months_bounded
 #print axioms CnLaw.Semantics.UnemploymentBenefitDuration.target_provisions_pinned
 #print axioms CnLaw.Semantics.UnemploymentBenefitDuration.acceptance_examples
+
+#print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.pension_tiers
+#print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.pension_monotone
+#print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.pension_max_iff
+#print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.pension_extra_month
+#print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.assess_none_iff
+#print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.assessment_nominal
+#print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.assess_under_five
+#print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.assess_at_least_five
+#print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.cap_boundary
+#print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.zero_and_one_fen
+#print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.zero_cap
+#print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.five_year_boundary
+#print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.target_provisions_pinned
+#print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.acceptance_examples
 
 -- Annual leave: eligibility and exact whole-year transfer comparison.
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.statutory_days_eligible
