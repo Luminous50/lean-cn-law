@@ -577,6 +577,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+### A two-period VAT general method check
+
+Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input credit and additional credit remain separate; the synthetic second period yields 40 fen payable. The check does not validate eligibility, rounding or filing.
+
 ## VAT rate treatment under Articles 12 and 13
 
 For 9% and 13%, a verified single transaction with the 9% activity principal uses 9%. Verified multiple transactions with sales amounts not separately accounted for use 13%. Merely missing evidence does not trigger the higher rate. [Lean](../../CnLaw/Semantics/VatRateEdges.lean) · [模型边界 / Scope](../vat-rate-edges.md)
@@ -624,6 +628,10 @@ After a court upholds subrogation, the debtor’s counterparty pays the creditor
 ## Establishing a statutory deposit and recovering it
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)
+
+## Statutory age alone does not end a contract during flexible delayed retirement
+
+Under a valid delay agreement, employment continues until the agreed end or an earlier end by mutual agreement. Basic pension benefits begin in the month after the approved retirement month. Omitting the delay rule falsely flags both termination and continuation in the same month. The full model excludes that false positive and registers no legislative defect. [Provisions, scope, and replay](legal-mapping.md#when-employment-ends-during-flexible-delayed-retirement)
 
 ## Renewal after two fixed-term contracts
 
