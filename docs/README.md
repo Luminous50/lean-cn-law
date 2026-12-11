@@ -29,14 +29,13 @@
 | [`docs/ROADMAP.md`](ROADMAP.md) | 四阶段战略演进蓝图、M3.1–M3.5 批量流水线里程碑与 15 条专题认领赛道 |
 | [`docs/STATUS.md`](STATUS.md) | **自动同步的实时仪表盘**（由 `scripts/sync_registry.py --sync-status` 生成，勿手改数字） |
 
-## 四、核心研究报告、学术论文初稿与跨法复核记录
+## 四、核心研究报告、内部技术报告与跨法复核记录
 
 | 文档 | 定位 |
 |---|---|
-| [`paper/main.tex`](../paper/main.tex) / [`paper/main.md`](../paper/main.md) | **英文顶会/顶刊学术论文完整初稿**（附 4 张确定性矢量插图 [`paper/figures/`](../paper/figures/) 与已验证 BibTeX） |
-| [`reports/cn_flagship_showcase.md`](../reports/cn_flagship_showcase.md) | **中文核心成果与方法精选手册**（零代码通俗导读 + 310 部全网体检、修法预测力与深度漏洞精选） |
-| [`reports/national_310_static_audit.md`](../reports/national_310_static_audit.md) | 全国 310 部现行法律首次零大模型确定性静态体检报告（附[九大部门法专家评审包](../reports/expert_review_packets/)） |
-| [`reports/legislative_predictive_power.md`](../reports/legislative_predictive_power.md) | 基于 `lexifina/china-law` 立法史的修法预测力实证回测报告（对齐 `STANDARDS.md` 第 5 节） |
+| [`reports/national_310_static_audit.md`](../reports/national_310_static_audit.md) | **内部技术报告**：全国 310 部现行法律首次零大模型确定性静态体检（附[九大部门法专家评审包](../reports/expert_review_packets/)） |
+| [`reports/legislative_predictive_power.md`](../reports/legislative_predictive_power.md) | **内部技术报告**：基于 `lexifina/china-law` 立法史的修法预测力实证回测 |
+| [`reports/china_law_upstream_errata.md`](../reports/china_law_upstream_errata.md) | 上游 `lexifina/china-law` 310 部对账与勘误清单（已反哺至 `lexifina/china-law#1`） |
 | [`docs/findings-for-public.md`](findings-for-public.md) | 现行登记发现与法学三类定性总表（同步渲染至在线站点） |
 | [`docs/legal-mapping.md`](legal-mapping.md) | 法条条文 ↔ Lean 4 定理全量双向映射索引 |
 | [`docs/amendment-proposals.md`](amendment-proposals.md) | 候选修法补丁与 2026 年《企业破产法》二审稿事前压力测试对照 |

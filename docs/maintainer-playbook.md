@@ -107,4 +107,15 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
    - 若需屏蔽特定自动化代理账号（例如 GitHub 上 `type == "User"` 的 `codex`、`claude`、`copilot` 等），只需在 `site/assets/contributors.json` 的 `exclude` 数组中登记即可（不收录非人类账号）。
 2. **跨会话无缝交接**：
    - 如需关闭已解决的关联 Issue，先核对合入提交与所有承诺条文/定理已全部在 `main` 落地，并在 Issue 中用通俗准确的中文总结贡献者成果后关闭。
-   - 站点第二期研究报告与首页的覆盖统计由 `scripts/build_site.py` 中的 `compute_repo_metrics()` 直接从 `reports/skeleton_audit.json` 与 `CnLaw/AxiomAudit.lean` 实时聚合；增补新模块时，只需同步更新相关模块说明、门户卡片摘要与 [`docs/audit-log.md`](audit-log.md)。
+   - 站点研究报告与首页的覆盖统计由 `scripts/build_site.py` 中的 `compute_repo_metrics()` 直接从 `reports/skeleton_audit.json` 与 `CnLaw/AxiomAudit.lean` 实时聚合；增补新模块时，只需同步更新相关模块说明与 [`docs/audit-log.md`](audit-log.md)。
+
+---
+
+## 六、角色分工与公众报告极简审美红线
+
+1. **按专业背景移交审查**：
+   - 涉及实质法学口径分歧、疑难案例裁断或公开定性变更的 PR 与 Issue，**仅移交给法学背景维护者/Owner（如 `@Penryn-wu`、`@taohuang1998th-droid`）与部门法专家**，不得派发给物理/工程背景维护者（如 `@LianghongMo` 等）。
+   - 纯工程基础设施 PR，以及条文明确、有官方司法解释佐证且通过独立三维审查的建模 PR，由工程维护者直接解冲突、验证并合入。
+2. **公众报告与在线配图审美标准（严格对齐原站点书卷风格）**：
+   - **视觉克制**：沿用 `Noto Serif SC` + `Cormorant Garamond` 书卷排版，禁止堆砌 AIGC 式大字宣传卡片；图表严禁把标题画进图片内部（标题置于正文 `<figcaption>`），严禁在图片或正文中塞入大段小字说明书（参考 [`site/figures/labor-severance-cliff.svg`](../site/figures/labor-severance-cliff.svg)）。
+   - **读者友好与自信表达**：公众报告面向从未读过仓库代码的外部读者，完整讲清前因后果、不用内部代码黑话、少打牵强比喻；只展示经 Lean 4 证明且法理稳固的硬核成果，自信克制地呈现价值，不堆砌多余的防御性免责套话。
