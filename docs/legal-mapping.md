@@ -533,3 +533,14 @@
 先确定待比较的事实、日期、适用地区和需要由有权机关确认的条件。`Candidate.eligibleAt` 同时检查候选解释的复核状态、依据的生效区间及对该案的适用性。`ConclusionAt` 要求至少有一条可适用的解释，并检查**所有**这类解释对该案是否给出同一结论。适用面只覆盖一部分案件的地方规则或特别规则，也会参与它所覆盖的个案。
 
 首个实际回归来自公司法 #160、#169。模型按登记机关办理变更登记的日期选取材料规范。该日期与股东会作出决议的日期可以不同。对 2026 年 5 月 1 日前办理的登记，这组候选保留待查。自该日起，用同一组候选可复验扣除失权股权后的表决结果，章程另有规定时沿用已核实的章程输入。核验的是给定依据与事实下的表决条件。[公司法证明](../CnLaw/Semantics/CompanyLaw.lean) · [通用比较](../CnLaw/Kernel/Interpretation.lean) [总局通知第二部分第（一）项](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/djzcj/art/2026/art_3321d681741f48cfa3a8e6ef4b15cccd.html) · [附件二第 9 页](https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20261/b16a7109d54e4cf6aff0a2b893ef6fc7.pdf#page=9)
+
+### 居民企业所得税年度汇算
+
+依据[国家税务总局公告2025年第1号](https://12366.chinatax.gov.cn/bzds/common/common01.html)采用的 A100000 行次与相关附表。具体政策依据、表式版本和适用限制见[年度汇算验收](domestic-annual-tax-acceptance.md)；下列形式化均位于 `CnLaw.Semantics.DomesticAnnualTaxPipeline`。
+
+| 申报位置 | 本模型核验内容 | Lean 声明 |
+| --- | --- | --- |
+| A105000 及相关附表 → A100000 第20、21、24行 | 核验调增、调减至调整后所得的衔接；视同销售收入与成本分别列示 | `tax_base_reconciles`、`deemed_sales_rows_separate` |
+| A100000 第24、25行 | 项目全免扣除受调整后正所得限制；正常亏损不因第25行为零而被拒绝 | `full_exemption_limit_iff`、`ordinary_losses_not_rejected` |
+| A106000 → A100000 第26行及年度结转 | 按模型适用窗口连接期初、本年扣减和下一年度，含端到端亏损算例 | `balances_and_next_year`、`acceptance_loss_from_one_year_to_next` |
+| A100000 年度结算 | 对补税、零额、退税分支提供可运行的验收例；未建模事项不据此推断 | `acceptance_pay_zero_refund` |
