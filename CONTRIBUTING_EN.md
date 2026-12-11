@@ -62,41 +62,19 @@ As our contributor base and statutory corpus grow, please follow these standards
 
 ### Build the pilot modules by legal department
 
-Run either Lake target from the repository root. Both targets build the shared `CnLaw.Kernel.Basic` dependency, and the existing Lean import paths still apply.
+Run any of the following Lake targets from the repository root. The table lists the current pilot module for each legal department. Each target builds the shared `CnLaw.Kernel.Basic` dependency and uses the existing Lean import paths.
 
-| Command | Initial module |
+| Command | Pilot module |
 |---|---|
 | `lake build CnLawSocialLaw` | `CnLaw.Generated.LaborContractLaw` (Labor Contract Law) |
 | `lake build CnLawCivilCommercialLaw` | `CnLaw.Generated.CivilCodeContracts` (Civil Code, Book on Contracts) |
+| `lake build CnLawCriminalLaw` | `CnLaw.Generated.CriminalLawGeneral` (Criminal Law, General Provisions) |
+| `lake build CnLawEconomicLaw` | `CnLaw.Generated.IncomeTaxLaw` (Individual Income Tax Law) |
 
-The department names identify these pilot scopes. Before submitting a change, still run the default `lake build`, `lake exe cnlaw-audit`, and the four checks above.
-
-From the repository root at a commit containing the pilot targets, run these commands in a POSIX shell. Each build starts from a separate clean checkout. The checks verify that the target module and shared kernel produce `.olean` files and that the other target's module is absent.
+Run the same build isolation check as CI from the repository root. The script uses the current working tree's sources and starts each target in its own empty build directory. It checks that the target module and shared kernel produce `.olean` files and that no `.olean` files were produced for the other three pilot modules or their submodules, such as the Civil Code contracts shards.
 
 ```sh
-(
-  set -eu
-  scratch=$(mktemp -d)
-  git worktree add --detach "$scratch/social" HEAD
-  git worktree add --detach "$scratch/civil" HEAD
-  (
-    cd "$scratch/social"
-    test ! -e .lake/build
-    lake build CnLawSocialLaw
-    test -f .lake/build/lib/lean/CnLaw/Generated/LaborContractLaw.olean
-    test -f .lake/build/lib/lean/CnLaw/Kernel/Basic.olean
-    test ! -e .lake/build/lib/lean/CnLaw/Generated/CivilCodeContracts.olean
-  )
-  (
-    cd "$scratch/civil"
-    test ! -e .lake/build
-    lake build CnLawCivilCommercialLaw
-    test -f .lake/build/lib/lean/CnLaw/Generated/CivilCodeContracts.olean
-    test -f .lake/build/lib/lean/CnLaw/Kernel/Basic.olean
-    test ! -e .lake/build/lib/lean/CnLaw/Generated/LaborContractLaw.olean
-  )
-  git worktree remove "$scratch/social"
-  git worktree remove "$scratch/civil"
-  rmdir "$scratch"
-)
+python scripts/check_department_builds.py
 ```
+
+Before submitting a change, still run the default `lake build`, `lake exe cnlaw-audit`, and the four checks above.
