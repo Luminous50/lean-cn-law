@@ -1046,3 +1046,74 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 暂行规定第 27 条 | 以承揽、外包等名义但已查明按派遣用工形式使用的人员，同时计入分子和分母。真正外包人员不计入。模型不认定外包性质，证据或人数未核定时不把未知人数当作零。 | `Counts.dispatched`、`art27_counts_both`、`genuine_outsourcing_irrelevant`、`ordinary_needs_counts` |
 
 90 名直签加 10 名派遣为 `10/100 = 10%`，未超限。增 1 名派遣（包括另 1 名已查明实为派遣的名义外包人员）是 `11/101 > 10%`。如额外 1 人属于真正外包，仍为 `10/100`。`at_cap_then_one_more` 证明任何正用工总量恰达上限时，同一单位直签人数不变，增加 1 名按第 27 条计入的派遣人员即超限。第 25 条也涉及岗位“三性”限制，但模型仅核验比例，不判断岗位、合同、处罚或个案责任。这是现行规则核验，不新增缺陷或修法建议。 [Lean 模型](../CnLaw/Semantics/LaborDispatchRatio.lean) · [人社部劳动关系司答记者问](https://rst.ln.gov.cn/rst/zxzx/ldgx/2C16CCA86098493D85AE5710378542C6/index.shtml) · [议题 #304](https://github.com/lean-cn-law/lean-cn-law/issues/304)
+---
+
+## 《民法典》按份共有处分与优先购买权分层规则（`CnLaw/Semantics/CoOwnershipPreemption.lean`）
+
+语料依据：`corpus/civil_code_property.md`（第 301、305、306 条）与 `corpus/civil_code_property_interp1.md`（第 9、11、12、13 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 301 条：按份共有 2/3 精确交叉乘法边界、共同共有全体同意及零总份额防御 | `isDisposalApproved` | `art301_two_thirds_and_joint_concrete`, `art301_zero_total_share_rejected` |
+| 解释第 11 条第 1–4 项：通知短于 15 日自动抬升至 15 日底线、全 `none` 兜底 180 日与四层截止日断崖 | `preemptionDeadlineDay`, `evaluatePreemption` | `interp1_art11_notice_floor_at_least_15`, `interp1_art11_all_none_fallback_180`, `interp1_art11_deadline_cliffs_concrete` |
+| 解释第 9、12、13 条：继承/遗赠排除、内部转让排除、实质变更拒绝与未主张 `none` 分支 | `evaluatePreemption` | `interp1_art9_inheritance_excluded`, `interp1_art13_internal_transfer_excluded`, `interp1_art12_material_alteration_and_none_claim` |
+| 第 306 条第 2 款：两名以上共有人竞合按原有份额比例分配守恒与具体算例 | `allocateCompetingPreemption` | `art306_competing_allocation_conserved`, `art306_competing_allocation_concrete` |
+
+**建模边界：**“同等条件”综合认定（解释第 10 条）、共有人“另有约定”之合同效力、6 个月自然月日历差异（模型按 180 日计）与仅诉请撤销合同之救济限制（解释第 12 条第 2 项）由外部审查。
+---
+
+## 《民法典》不动产异议登记、预告登记与善意取得阻断（`CnLaw/Semantics/RegistryProtectionBonaFide.lean`）
+
+语料依据：`corpus/civil_code_property.md`（第 220、221、311 条）与 `corpus/civil_code_property_interp1.md`（第 4、5、14、15、20 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 220 条第 2 款：异议登记 15 日未起诉失效断崖与全称失效定理 | `isObjectionValid` | `art220_objection_15day_cliff_concrete`, `art220_no_lawsuit_after_15_days_expires` |
+| 第 221 条、解释第 4–5 条：预告登记 90 日失效断崖、未经同意不生物权效力与债权消灭即时失效 | `isPreNoticeValid`, `preNoticeAllowsPropertyEffect` | `art221_prenotice_90day_cliff_concrete`, `art221_valid_prenotice_unconsented_blocks_both`, `interp1_art5_extinguished_claim_invalidates_prenotice` |
+| 解释第 15、20 条：有效异议登记、查封限制与无效/被撤销合同绝对阻断善意取得 | `isImmovableTransfereeGoodFaith`, `immovableBonaFideAcquires` | `interp1_art15_valid_objection_blocks_bona_fide`, `interp1_art15_seizure_blocks_bona_fide`, `interp1_art20_invalid_contract_blocks_bona_fide` |
+| `Option.none` 未登记/未具备本登记条件分支与阻断解除完整联验算例 | `isObjectionValid`, `isPreNoticeValid`, `immovableBonaFideAcquires` | `option_none_registry_branches`, `bona_fide_block_and_release_concrete` |
+
+**建模边界：**异议登记不当赔偿与无权处分赔偿数额、“合理的价格”及受让人其他实际知情/重大过失事实认定、具备本登记条件之日判断属外部审查事项。
+---
+
+## 《民法典》动产善意取得与遗失物回复规则（`CnLaw/Semantics/LostPropertyAcquisition.lean`）
+
+语料依据：`corpus/civil_code_property.md`（第 311、312、314、317、318 条）与 `corpus/civil_code_property_interp1.md`（第 14、16、20 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 311、312 条：委托物即时善意取得 vs 遗失物 730 日回复断崖与有偿/无偿回复具体算例 | `evaluateMovableTransfer` | `art311_art312_cliff_and_reimbursement_concrete` |
+| 第 312 条：2 年内回复全称保护、未知情 `none` 分支永不超期与补偿额=追偿额守恒 | `evaluateMovableTransfer` | `art312_lost_property_recoverable_within_2_years`, `art312_unknown_transferee_never_expires`, `art312_reimbursement_equals_recourse` |
+| 第 311 条：欠缺善意时即便超 2 年仍不得善意取得 | `evaluateMovableTransfer` | `art311_missing_good_faith_blocks_acquisition` |
+| 第 317 条：拾得人侵占失权（保管费与悬赏归零）与诚实拾得保护 | `evaluateFinderClaim` | `art317_embezzlement_forfeits_all_claims`, `art317_honest_finder_preserves_claims` |
+| 第 318 条：招领公告 365 日 vs 366 日归国家断崖、未公告 `none` 分支与 1 年内全称保护 | `evaluatePublicNoticeEscheat` | `art318_one_year_escheat_cliff_concrete`, `art318_no_notice_never_escheats`, `art318_within_365_days_never_escheats` |
+
+**建模边界：**“合理的价格”与交易习惯重大过失认定、平年 730/365 日与闰年自然日历差异、动产原有担保物权消灭例外（第 313 条）及漂流物/埋藏物特别规则（第 319 条）不在本模块内。
+---
+
+## 《民法典》流押流质清算、留置宽限期与最高额抵押确定（`CnLaw/Semantics/SecurityLiquidationAndLimits.lean`）
+
+语料依据：`corpus/civil_code_property.md`（第 401、413、419、423、428、453、455 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 401、413、428、455 条：流押/流质条款零影响不变性、多退少补双守恒与具体清算算例 | `settleWithForfeitureRule` | `art401_art428_forfeiture_clause_invariance`, `art413_art455_liquidation_double_conservation`, `art401_art413_liquidation_concrete` |
+| 第 453 条：留置权 60 日宽限期断崖、未满 60 日全称禁变现与鲜活易腐豁免 | `requiredLienGraceDays`, `canRealizeLien` | `art453_lien_60day_and_perishable_cliff_concrete`, `art453_non_perishable_none_blocked_before_60`, `art453_perishable_waives_grace` |
+| 第 419 条：抵押权主债权诉讼时效边界与未行使 `none` 分支 | `isMortgageProtectedByCourt` | `art419_mortgage_limitation_protection` |
+| 第 423 条：最高额抵押满 2 年（730 日）确定断崖、双 `none` 未确定分支与法定事由即时确定 | `isMaxMortgageCrystallized` | `art423_max_mortgage_2year_cliff_concrete`, `art423_none_period_none_request_uncrystallized`, `art423_statutory_event_immediately_crystallizes` |
+
+**建模边界：**履行期届满后以物抵债协议、主债权诉讼时效中止中断、2 年平年 730 日与闰年差异以及拍卖变卖程序费用由外部审查。
+---
+
+## 《民法典》用益物权期限、居住权与占有 1 年除斥期间（`CnLaw/Semantics/UsufructHabitationPossession.lean`）
+
+语料依据：`corpus/civil_code_property.md`（第 235、332、359、366–371、462 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 332、359 条：耕地/草地/林地承包年限阶梯、包含关系与住宅自动续期二分 | `isValidRuralContractTerm`, `evaluateConstructionLandRenewal` | `art332_art359_usufruct_terms_and_renewal_concrete`, `art332_rural_term_inclusion_ladder` |
+| 第 368–370 条：未登记 `none` 未设立、不得转让继承绝对禁止、死亡恒消灭及期限/出租算例 | `isHabitationActive`, `habitationDispositionPermissions` | `art368_unregistered_habitation_never_active`, `art369_transfer_and_inheritance_always_prohibited`, `art370_death_always_extinguishes_habitation`, `art368_to_370_habitation_and_mortgage_priority_concrete` |
+| 居住权与抵押权登记顺位：先居后抵对抗抵押、先抵后居抵押优先 | `compareHabitationAndMortgage` | `habitation_mortgage_strict_registration_order` |
+| 第 462 条第 2 款 vs 第 235 条：1 年除斥期间免疫中止延长、`none` 未主张分支与第 365 vs 366 日断崖 | `isPossessionRecoveryAlive`, `isOwnerVindicationBarredByArt462` | `art462_exclusion_period_immune_to_suspension`, `art462_none_claim_not_alive`, `art462_vs_art235_one_year_cliff_concrete` |
+
+**建模边界：**住宅续期费用减免细则、非住宅续期审批、遗嘱设立居住权（第 371 条）效力审查、平年 365 日与闰年差异及妨害排除/损害赔偿请求权不在本模块内。

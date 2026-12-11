@@ -1046,3 +1046,74 @@ The 2012 revision of the Labor Contract Law took effect on July 1, 2013. Article
 | Interim Provisions Art. 27 | Workers presented as contractors or outsourced staff but found to be used in the form of labor dispatch count in both numerator and denominator. Genuine outsourcing counts in neither. The model does not classify the work arrangement. Unverified evidence or headcount is not treated as zero. | `Counts.dispatched`, `art27_counts_both`, `genuine_outsourcing_irrelevant`, `ordinary_needs_counts` |
 
 With 90 direct hires and 10 dispatched workers, `10/100 = 10%` is within the cap. One more dispatched worker, including a nominally outsourced worker found to be dispatched, gives `11/101 > 10%`. One more genuinely outsourced worker leaves the ratio at `10/100`. The theorem `at_cap_then_one_more` proves that at any positive workforce exactly at the cap, one further worker counted under Article 27 breaches it if direct headcount stays fixed. Article 25 also addresses temporary, auxiliary and substitute positions. The model checks only the ratio, not job classification, contracts, sanctions or case-specific liability. This verifies existing rules and adds neither a defect finding nor a proposed amendment. [Lean model](../../CnLaw/Semantics/LaborDispatchRatio.lean) · [MOHRSS Labor Relations Department Q&A](https://rst.ln.gov.cn/rst/zxzx/ldgx/2C16CCA86098493D85AE5710378542C6/index.shtml) · [Issue #304](https://github.com/lean-cn-law/lean-cn-law/issues/304)
+---
+
+## Civil Code Co-Ownership Disposal & Preemptive Right Rules (`CnLaw/Semantics/CoOwnershipPreemption.lean`)
+
+Corpus sources: `corpus/civil_code_property.md` (Arts. 301, 305, 306) and `corpus/civil_code_property_interp1.md` (Arts. 9, 11, 12, 13). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 301: exact 2/3 cross-multiplication threshold, unanimous joint disposal, and zero-total-share guard | `isDisposalApproved` | `art301_two_thirds_and_joint_concrete`, `art301_zero_total_share_rejected` |
+| Interp. I Art. 11(1)–(4): 15-day notice floor, all-`none` 180-day fallback, and four-tier deadline cliffs | `preemptionDeadlineDay`, `evaluatePreemption` | `interp1_art11_notice_floor_at_least_15`, `interp1_art11_all_none_fallback_180`, `interp1_art11_deadline_cliffs_concrete` |
+| Interp. I Arts. 9, 12, 13: inheritance/legacy exclusion, internal transfer exclusion, material-alteration rejection, and `none` claim branch | `evaluatePreemption` | `interp1_art9_inheritance_excluded`, `interp1_art13_internal_transfer_excluded`, `interp1_art12_material_alteration_and_none_claim` |
+| Art. 306(2): competing co-owner proportional allocation conservation and concrete anchors | `allocateCompetingPreemption` | `art306_competing_allocation_conserved`, `art306_competing_allocation_concrete` |
+
+**Scope boundaries:** Holistic "equivalent terms" assessment (Interp. I Art. 10), validity of override agreements, calendar-month variation for 6 months (modeled as 180 days), and Art. 12(2) contract-rescission limits remain external determinations.
+---
+
+## Civil Code Objection/Pre-Notice Registration & Bona Fide Acquisition Bars (`CnLaw/Semantics/RegistryProtectionBonaFide.lean`)
+
+Corpus sources: `corpus/civil_code_property.md` (Arts. 220, 221, 311) and `corpus/civil_code_property_interp1.md` (Arts. 4, 5, 14, 15, 20). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 220(2): 15-day objection registration expiry cliff and universal expiry theorem | `isObjectionValid` | `art220_objection_15day_cliff_concrete`, `art220_no_lawsuit_after_15_days_expires` |
+| Art. 221 & Interp. I Arts. 4–5: 90-day pre-notice expiry cliff, unconsented disposal invalidity, and immediate claim-extinguishment termination | `isPreNoticeValid`, `preNoticeAllowsPropertyEffect` | `art221_prenotice_90day_cliff_concrete`, `art221_valid_prenotice_unconsented_blocks_both`, `interp1_art5_extinguished_claim_invalidates_prenotice` |
+| Interp. I Arts. 15, 20: active objection, judicial seizure, and invalid/revoked contract universally bar bona fide acquisition | `isImmovableTransfereeGoodFaith`, `immovableBonaFideAcquires` | `interp1_art15_valid_objection_blocks_bona_fide`, `interp1_art15_seizure_blocks_bona_fide`, `interp1_art20_invalid_contract_blocks_bona_fide` |
+| `Option.none` unregistered/not-yet-registrable branches and integrated block-and-release anchor | `isObjectionValid`, `isPreNoticeValid`, `immovableBonaFideAcquires` | `option_none_registry_branches`, `bona_fide_block_and_release_concrete` |
+
+**Scope boundaries:** Damages for improper objection registration or unauthorized disposal, "reasonable price" and other subjective bad-faith findings, and factual determination of when final registration becomes possible remain external determinations.
+---
+
+## Civil Code Movable Bona Fide Acquisition & Lost Property Recovery (`CnLaw/Semantics/LostPropertyAcquisition.lean`)
+
+Corpus sources: `corpus/civil_code_property.md` (Arts. 311, 312, 314, 317, 318) and `corpus/civil_code_property_interp1.md` (Arts. 14, 16, 20). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 311, 312: entrusted immediate acquisition vs. lost-property 730-day cliff and auction vs. private reimbursement anchor | `evaluateMovableTransfer` | `art311_art312_cliff_and_reimbursement_concrete` |
+| Art. 312: universal recovery within 2 years, unknown-transferee `none` non-expiry, and reimbursement-recourse equality | `evaluateMovableTransfer` | `art312_lost_property_recoverable_within_2_years`, `art312_unknown_transferee_never_expires`, `art312_reimbursement_equals_recourse` |
+| Art. 311: lack of good faith bars acquisition even beyond 2 years | `evaluateMovableTransfer` | `art311_missing_good_faith_blocks_acquisition` |
+| Art. 317: finder embezzlement forfeiture vs. honest finder preservation of expenses and reward | `evaluateFinderClaim` | `art317_embezzlement_forfeits_all_claims`, `art317_honest_finder_preserves_claims` |
+| Art. 318: 365 vs. 366-day state escheat cliff, `none` no-notice guard, and universal protection within 365 days | `evaluatePublicNoticeEscheat` | `art318_one_year_escheat_cliff_concrete`, `art318_no_notice_never_escheats`, `art318_within_365_days_never_escheats` |
+
+**Scope boundaries:** Factual "reasonable price" and trade-custom negligence assessments, leap-year calendar differences (730/365-day model), Art. 313 prior-encumbrance extinction exceptions, and Art. 319 drift/buried objects remain external.
+---
+
+## Civil Code Forfeiture Conversion, 60-Day Lien Grace & Max-Amount Crystallization (`CnLaw/Semantics/SecurityLiquidationAndLimits.lean`)
+
+Corpus sources: `corpus/civil_code_property.md` (Arts. 401, 413, 419, 423, 428, 453, 455). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 401, 413, 428, 455: forfeiture-clause invariance, surplus/deficiency double conservation, and concrete settlement anchor | `settleWithForfeitureRule` | `art401_art428_forfeiture_clause_invariance`, `art413_art455_liquidation_double_conservation`, `art401_art413_liquidation_concrete` |
+| Art. 453: 60-day lien grace cliff, universal pre-60 block, and perishable-goods waiver | `requiredLienGraceDays`, `canRealizeLien` | `art453_lien_60day_and_perishable_cliff_concrete`, `art453_non_perishable_none_blocked_before_60`, `art453_perishable_waives_grace` |
+| Art. 419: mortgage main-claim limitation cutoff and `none` unexercised branch | `isMortgageProtectedByCourt` | `art419_mortgage_limitation_protection` |
+| Art. 423: 2-year (730-day) crystallization cliff, dual-`none` uncrystallized branch, and immediate statutory-event crystallization | `isMaxMortgageCrystallized` | `art423_max_mortgage_2year_cliff_concrete`, `art423_none_period_none_request_uncrystallized`, `art423_statutory_event_immediately_crystallizes` |
+
+**Scope boundaries:** Post-maturity debt-for-property agreements, main-claim limitation tolling, leap-year calendar differences (730-day model), and auction procedural costs remain external determinations.
+---
+
+## Civil Code Usufruct Terms, Habitation Right & 1-Year Possession Exclusion (`CnLaw/Semantics/UsufructHabitationPossession.lean`)
+
+Corpus sources: `corpus/civil_code_property.md` (Arts. 235, 332, 359, 366–371, 462). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 332, 359: arable/grassland/forest term ladder, inclusion relation, and residential auto-renewal split | `isValidRuralContractTerm`, `evaluateConstructionLandRenewal` | `art332_art359_usufruct_terms_and_renewal_concrete`, `art332_rural_term_inclusion_ladder` |
+| Arts. 368–370: unregistered `none` non-activation, mandatory non-transfer/non-inheritance bar, death extinguishment, and lease proviso anchor | `isHabitationActive`, `habitationDispositionPermissions` | `art368_unregistered_habitation_never_active`, `art369_transfer_and_inheritance_always_prohibited`, `art370_death_always_extinguishes_habitation`, `art368_to_370_habitation_and_mortgage_priority_concrete` |
+| Habitation vs. mortgage registration priority: prior habitation survives mortgage; prior mortgage prevails | `compareHabitationAndMortgage` | `habitation_mortgage_strict_registration_order` |
+| Art. 462(2) vs. Art. 235: 1-year exclusion period immune to suspension, `none` claim branch, and day-365 vs. day-366 cliff | `isPossessionRecoveryAlive`, `isOwnerVindicationBarredByArt462` | `art462_exclusion_period_immune_to_suspension`, `art462_none_claim_not_alive`, `art462_vs_art235_one_year_cliff_concrete` |
+
+**Scope boundaries:** Residential renewal fee rules, non-residential renewal approvals, testamentary habitation validity (Art. 371), leap-year calendar differences (365-day model), and nuisance/damages remedies remain external.
