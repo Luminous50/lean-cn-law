@@ -65,6 +65,8 @@ def main : IO Unit := do
 
   IO.println ""
   IO.println "[2] 专题一：《劳动合同法》现行计算与修法补丁对比"
+  let arrears := CnLaw.Semantics.NoncompeteCompensation.periodShortfall (1350000 * 120) (List.replicate 11 259000)
+  IO.println s!"    - 离职竞业补偿：11个已付月份的差额 = {arrears / 120 / 100} 元"
   let renewal : Art14RenewalCase :=
     { actualConsecutive := 1, art10Applies := true, events := [⟨.negotiatedExtension 12, true⟩],
       noArt39Or40Exclusion := true, employeeChoice := .proposesRenewal, employerConsentsRenewal := false }
@@ -188,10 +190,22 @@ def main : IO Unit := do
   IO.println s!"    - 第87条第2款第3项（提请批准时普通债权清算可获 {formatFen floorFen}）:"
   IO.println s!"      * 普通债权组未通过，等额{itemResult ordinaryGroup floorFen}，少一分{itemResult ordinaryGroup (floorFen - 1)}"
   IO.println s!"      * 普通债权组已通过，少一分{itemResult assentingGroup (floorFen - 1)}"
-  IO.println s!"    - 第113条第3款（职工监事月薪 4,000 元、平均工资 6,000 元、欠薪 6 个月）: 实欠 {formatFen (6 * 400_000)}, 字面口径 {formatFen (execWageLiteralFen 6 600_000)}, 补丁口径 {formatFen (execWagePriorityFen 6 400_000 600_000)}"
+  IO.println s!"    - 第113条第3款普通欠薪：{repr (reviewExecutiveWageClaim (.ordinaryArrears 6 400000 600000))}（金额为分，等候法学复核）"
+  IO.println s!"    - 已核实适用司法解释第24条的返还工资性收入：{repr (reviewExecutiveWageClaim (.returnedUnderArticle24 .returnedWagesDuringGeneralArrears 4500000 6 600000))}"
   IO.println s!"    - 第31条临界期（行为后第 350 日申请）: 第 360 日受理可撤销={withinAvoidanceWindow 365 0 360}, 第 370 日受理可撤销={withinAvoidanceWindow 365 0 370}"
   IO.println ""
   IO.println "[6] 专题五：劳动与人事争议司法解释适用边界核验"
+  let .needsCivilEvidence := CnLaw.Semantics.ThirdPartyWorkInjury.reviewRecognitionGround
+      true .priorSuit ⟨none, none⟩
+    | throw (IO.userError "应核实是否已向第三人起诉")
+  IO.println "    - 以已向第三人起诉为由拒绝认定，案卷未载明起诉情况：须核实起诉事实。"
+  let reviewMedical := fun paidFen =>
+    CnLaw.Semantics.ThirdPartyWorkInjury.reviewPaymentRefusal true true
+      ⟨some true, none⟩ (.medical 1_000_000 (some paidFen))
+  for paidFen in [400_000, 0] do
+    let .medical excepted balance := reviewMedical paidFen
+      | throw (IO.userError "第八条第三款算例应进入医疗费审查")
+    IO.println s!"    - 第三人致工伤并已被起诉，同一笔医疗费1万元。已付医疗费例外 {formatFen excepted}，待按待遇条件核验 {formatFen balance}。"
   IO.println s!"    - 解释（一）第 32 条（2025-09-01 仅第 1 款废止）: 8 月 31 日第 1 款={repr (interp1Article32ParagraphStatus 1 20250831)}, 9 月 1 日第 1 款={repr (interp1Article32ParagraphStatus 1 20250901)}, 第 2 款={repr (interp1Article32ParagraphStatus 2 20250901)}"
   IO.println s!"    - 解释（二）第 18 条继续履行工资（非双方均有过错 vs 双方均过错）: {repr (continuationWageDecision true true true false [41000, 39000, 42000])} vs {repr (continuationWageDecision true true true true [41000])}"
   IO.println s!"    - 解释（二）第 20 条时效抗辩（一/二审新证据 vs 再审未按前款提出）: {repr (limitationDefense (.firstOrSecondInstance true true))} vs {repr (limitationDefense (.retrial false))}"
@@ -273,6 +287,14 @@ def main : IO Unit := do
     IO.println s!"    - 第571条：欠100件，合法提存后视为交付 {delivery.delivered} 件，剩余 {delivery.outstanding} 件"
   IO.println ""
   IO.println "[12] 《民法典》第278条业主共同决定的数量门槛"
+  let records := CnLaw.Semantics.OwnersBallots.renewalParcels
+  for (label, rule) in [("东莞未回票不计参与", CnLaw.Semantics.OwnersBallots.LocalRule.dongguan),
+      ("上海已选随多数", .shanghai (some .followMajority)), ("上海已选视为弃权", .shanghai (some .abstain))] do
+    let some b := CnLaw.Semantics.OwnersBallots.tally true rule records
+      | throw (IO.userError "百户验收名册应可计票")
+    let some passed := numericalResult .propertyServiceProvider b
+      | throw (IO.userError "归集后的数字应满足输入约束")
+    IO.println s!"    - 续聘物业，{label}：{b.owners.participating}人参与、{b.owners.approving}人同意，等面积算例的数量门槛通过={passed}"
   let ownersVote := uniformBallot 120 80 45
   IO.println "    - 已依法计数的120名等面积业主，80名有效参与、45名同意:"
   IO.println s!"      * 使用维修资金: {repr (numericalResult .useMaintenanceFunds ownersVote)}；筹集维修资金: {repr (numericalResult .raiseMaintenanceFunds ownersVote)}"
@@ -379,4 +401,11 @@ def main : IO Unit := do
   let dates : CnLaw.Semantics.TaxRecovery.Dates := ⟨1, 100, 200, 101⟩
   let classify := fun amount => CnLaw.Semantics.TaxRecovery.classify amount dates
   IO.println s!"    - 99,999.99 元: {repr (classify 9_999_999)}；100,000.00 元: {repr (classify 10_000_000)}（仅满足延长条件）"
+
+  IO.println "消费欺诈增加赔偿（第55条第1款、条例第49条；仅限已查明的有偿交易）"
+  let consumerFacts := CnLaw.Semantics.ConsumerFraud.ordinaryClaim
+  let consumerResult := fun p => CnLaw.Semantics.ConsumerFraud.evaluate (some consumerFacts) p
+  IO.println s!"    - 价款166.66元：{repr (consumerResult (some 16666))}；166.67元：{repr (consumerResult (some 16667))}（金额单位：分，仅增加赔偿）"
+  IO.println s!"    - 1分钱交易：{repr (consumerResult (some 1))}；零基数：{repr (consumerResult (some 0))}；基数待核：{repr (consumerResult none)}"
+  IO.println s!"    - 仅以无误导且不影响质量的材料瑕疵为据：{repr (CnLaw.Semantics.ConsumerFraud.evaluate (some { consumerFacts with soleMaterialDefectBasis := true }) (some 16667))}；退款与其他法律救济另核。"
   IO.println "======================================================================"

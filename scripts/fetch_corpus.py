@@ -606,6 +606,35 @@ SPECS.append(CorpusSpec(
     ),
 ))
 
+# Consumer fraud: official full-text editions, issue #189.
+SPECS.extend([
+    CorpusSpec(
+        id='consumer_protection_law', local_file='consumer_protection_law.md',
+        lawrefbook_path="", china_law_path="", title_zh='中华人民共和国消费者权益保护法',
+        title_en='Consumer Rights Protection Law of the PRC', norm_level='nationalLaw',
+        enacted_date='1993-10-31', amended_date='2013-10-25', effective_date='2014-03-15',
+        expected_start_article=1, document_number='中华人民共和国主席令第七号',
+        parent_law_id=None,
+        official_source=OfficialSource(
+            url='https://nync.ln.gov.cn/nync/index/lnsnyfzfwzx/zcfg/E881B0F5E554459297B7D07DA96041B0/index.shtml', body_selector="class:TRS_Editor",
+            start_marker="第一条", end_marker='第六十三条',
+            expected_text_sha256='5038038e417a6521fde53645642f96dff64285885d4c2c7a2da78fabab81f07a',
+        ),
+    ),
+    CorpusSpec(
+        id='consumer_protection_impl', local_file='consumer_protection_impl.md',
+        lawrefbook_path="", china_law_path="", title_zh='中华人民共和国消费者权益保护法实施条例',
+        title_en='Implementing Regulations for the Consumer Rights Protection Law of the PRC', norm_level='adminRegulation',
+        enacted_date='2024-03-15', amended_date='2024-03-15', effective_date='2024-07-01',
+        expected_start_article=1, document_number='中华人民共和国国务院令第778号',
+        parent_law_id='consumer_protection_law',
+        official_source=OfficialSource(
+            url='https://www.mee.gov.cn/zcwj/gwywj/202403/t20240320_1068830.shtml', body_selector="class:TRS_Editor",
+            start_marker="第一条", end_marker='第五十三条',
+            expected_text_sha256='0174b36229325afcc1dde1061776ab280bc361de4243067b7639f35bffe234c7',
+        ),
+    ),
+])
 
 def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
     encoded = urllib.parse.quote(lawrefbook_path, safe="/")

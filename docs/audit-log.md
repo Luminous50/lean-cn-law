@@ -200,6 +200,14 @@
 
 提交前，独立审查者核对了[模型与案例 c04cacc](https://github.com/zaenzhang/lean-cn-law/commit/c04cacc68d062a7a04cbe072fece79713e92e318)的法条依据、Lean 证明和中英说明。该版本的两案七项检查均通过，882条公开定理通过公理审计。
 
+## 第三人致工伤：工伤认定与医疗费支付
+
+[PR #200](https://github.com/lean-cn-law/lean-cn-law/pull/200) 按《最高人民法院关于审理工伤保险行政案件若干问题的规定》第八条区分申请受理、工伤认定和待遇审核。枣庄案用于核对尚待查明的逐笔医疗费。金川案中，经办机构按已获民事赔偿扣减伤残待遇，其理由超出第三款的模型范围。
+
+独立复核了[提交 `a9bd195`](https://github.com/lean-cn-law/lean-cn-law/pull/200/commits/a9bd1956671c482abb80c38fd937519dfd983884) 的条文依据、Lean 证明、两件裁判的适用边界及中英文说明。15 条新增定理全部登记，全库 868 条公开定理通过公理审计，77 项 Python 测试通过。两案脚本分别改错一项预期后均返回失败。
+
+统一验证脚本运行借贷、税务告知与工伤三个专题的判例。三个专题的法条映射均已写入中英文第三期报告。第一、二期中英文研究报告均与 `v0.2.0` 原文逐字节一致。
+
 ## 合同提存的成立、领取与取回
 
 欠100件且依法提存40件时，视为已交付40件。核验原物与变价路径、领取时的担保以及五年未行使领取权时的法定例外。 [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187) · [《民法典》第570至574条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#合同提存的成立领取与取回)
@@ -217,3 +225,24 @@
 对经核实的连续工龄、累计工龄和年度排除分别建模。原单位151日、新单位214日时，10天档分别折得4天和5天，15天档分别折得6天和8天。平年只换一次单位时，三个档位都仅在第73、146、219、292日切分保全整天。把前段余数承接一次可在数学上恢复全年份额，其中原单位折得6天却已安排8天时，假设承接后的后段9天与已安排天数合计为17。 [议题 #170](https://github.com/lean-cn-law/lean-cn-law/issues/170) · [第三阶段条文映射](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#跨单位年休假的档位与余数) · [Lean 证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/AnnualLeaveTransfer.lean)
 
 独立复核逐项比对法源，并将三个档位的两段折算与社区五天档贡献中的通用公式交叉证明一致。对年内跨档、已多安排休假、首末切分及双语归档复核后，结论为 `VERDICT: CONVERGED`。
+
+## 第三阶段 · 消费欺诈增加赔偿边界（2026-12-11，认领 #189）
+
+范围为《消费者权益保护法》第55条第1款与实施条例第49条。新增63条法律、53条条例的官方全文骨架及21项语义定理；不新增漏洞定性，不改图文公众报告。两份文本从官方网页重新抓取，正文摘要分别为 `5038038e417a6521fde53645642f96dff64285885d4c2c7a2da78fabab81f07a` 与 `0174b36229325afcc1dde1061776ab280bc361de4243067b7639f35bffe234c7`。
+
+一名未参与撰写的独立只读审查者按法源、形式化与工程、中英表达三维复核完整差异，初审要求两项整改：
+
+1. 将材料瑕疵条件收窄为 `soleMaterialDefectBasis`（本次请求仅以该材料瑕疵为据），避免同一交易中无关的无害错字遮蔽独立欺诈；补全称证明与独立欺诈仍获算赔偿的例子。
+2. 官方文本的36个半角中文项号此前误编为款；保留原文，修复成对半角/全角项号解析和路径。真实回归核对法律63条、103款、36项，第25、56条“前款”均回指第1款。同一修复还纠正既有合同编通则解释第16条的3款5项，全篇为152款28项；没有改变该解释原文。
+
+整改后核验包含12项新增回归、完整流水线、878项公开定理公理审计、Z3既有边界复现，以及独立整数算法生成的1,536组事实/金额对照（全部由Lean内核检查）。独立审查者重新联网获取两份官方文本，与正文逐字节一致，并独立重算31项第二期归档指标。第一、二期中英研究报告均与基线 `69f8f9d75b94818fa7c3e977c619a88ca2c79cae` 逐字节相同。归档隔离实现沿用 [PR #177](https://github.com/lean-cn-law/lean-cn-law/pull/177) 的方案，来源提交独立记录。独立审查者复核全部最终变更、12项专项回归、生成同步和双语日志后确认 `VERDICT: CONVERGED`；维护者负责合入决策与外部Fork CI核准。
+
+## 业主表决的名册与未回票
+
+核对业主身份归并、面积证据顺位、东莞明示弃权与沉默、上海已采用的示范选项及第278条双重门槛。百户原始名册按三种口径得到60人参与35人同意、100人参与75人同意、100人参与35人同意。人数、面积与原始票张数的多数分歧时，随多数的结果留待核实。任意位置缺少身份、面积、票据或沉默票的送达证据，整份名册计票均返回待核。 [议题 #174](https://github.com/lean-cn-law/lean-cn-law/issues/174) · [第三阶段条文映射](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#业主名册与未回票的计票边界) · [Lean 证明](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/OwnersBallots.lean)
+
+独立复核核对了三份法源、纸票2比3与其余两个多数方向相反的算例，以及任意位置证据缺失的全称证明。复算全部31项归档指标，并逐字节对照两期中英报告后，结论为 `VERDICT: CONVERGED`。
+
+## 离职竞业限制补偿
+
+上海案例11个月的竞业补偿差额为120,010元。模型分别核验全国默认标准、深圳特区门槛及欠付后可请求解除的条件。 [#175](https://github.com/lean-cn-law/lean-cn-law/issues/175) · [解释（一）第36至38条](https://www.court.gov.cn/zixun/xiangqing/282121.html) · [解释（二）第13条](https://www.court.gov.cn/fabu/xiangqing/472691.html) · [上海二中院案例](https://m.thepaper.cn/newsDetail_forward_27013295) · [深圳条例第2、24条](https://www.sz.gov.cn/zfgb/2020/gb1164/content/post_8047987.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#离职竞业限制补偿)
