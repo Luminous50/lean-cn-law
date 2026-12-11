@@ -574,6 +574,17 @@
 
 ---
 
+
+---
+
+### 《民法典》物权编增补核验：按份共有处分门槛与优先购买权分层规则（第 301、305–306 条及物权编解释一第 9、11–13 条）
+
+本专题在 `CnLaw/Semantics/CoOwnershipPreemption.lean` 中对按份共有重大处分“三分之二以上份额”精确门槛、优先购买权四层行使期间、继承/内部转让排除规则及多人竞合比例分配守恒进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录）。
+
+- **第 301 条三分之二精确交叉乘法边界**：以 `3 * consentingShare ≥ 2 * totalShare` 避免整数除法截断，验证 100 份中 66 份不通过、67 份通过，3 份中恰好 2 份通过，共同共有缺 1 人即不通过（[`art301_two_thirds_and_joint_concrete`](../CnLaw/Semantics/CoOwnershipPreemption.lean)）。
+- **《物权编解释（一）》第 11 条防缩水底线与 6 个月兜底**：证明无事先约定时，即便转让人通知仅载明 5 天行使期，法定截止日仍自动抬升至通知送达日起满 15 日（[`interp1_art11_notice_floor_at_least_15`](../CnLaw/Semantics/CoOwnershipPreemption.lean)）；未通知且无法确定知情日（全 `none` 分支）时精确按权属转移日起 180 日（6 个月）计算，第 380 日受支持、第 381 日过期（[`interp1_art11_deadline_cliffs_concrete`](../CnLaw/Semantics/CoOwnershipPreemption.lean)）。
+- **排除规则与第 306 条竞合分配守恒**：验证继承/遗赠（解释第 9 条）、共有人内部转让（解释第 13 条）与实质性变更条件（解释第 12 条）的排除效力，并全称证明两名共有人按份额比例分配待转份额时所得之和加余数精确守恒（[`art306_competing_allocation_conserved`](../CnLaw/Semantics/CoOwnershipPreemption.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

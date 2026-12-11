@@ -571,6 +571,16 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 ---
 
+
+---
+
+### Civil Code Property Book Verification: Co-Ownership 2/3 Disposal Threshold & Preemptive Right Deadlines (Arts. 301, 305–306 & Property Interp. I Arts. 9, 11–13)
+
+`CnLaw/Semantics/CoOwnershipPreemption.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) of the two-thirds share threshold for co-owned property disposal, the four-tier statutory preemptive-right deadline hierarchy, statutory exclusions, and proportional allocation among competing co-owners.
+
+- **Exact 2/3 Cross-Multiplication Threshold & 15-Day Anti-Shortening Floor**: Uses exact `3 * consentingShare ≥ 2 * totalShare` arithmetic (66/100 rejected, 67/100 and 2/3 approved, joint co-ownership requiring unanimity) and proves that under Property Interp. I Art. 11(2) a notice specifying fewer than 15 days is floored at `deliveryDay + 15`, while the all-`none` unnotified fallback resolves to `transferDay + 180` ([`art301_two_thirds_and_joint_concrete`](../../CnLaw/Semantics/CoOwnershipPreemption.lean), [`interp1_art11_deadline_cliffs_concrete`](../../CnLaw/Semantics/CoOwnershipPreemption.lean)).
+- **Exclusions & Proportional Allocation Conservation**: Proves exclusions for inheritance/legacy (Art. 9), internal co-owner transfers (Art. 13), and material term alterations (Art. 12), and establishes universal conservation `allocA + allocB + rem = transferredShare` under Art. 306(2) ([`art306_competing_allocation_conserved`](../../CnLaw/Semantics/CoOwnershipPreemption.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.
