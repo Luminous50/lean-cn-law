@@ -33,6 +33,7 @@ import CnLaw.Semantics.AnnualLeaveTransfer
 import CnLaw.Semantics.IncomeTax
 import CnLaw.Semantics.TaxRecovery
 import CnLaw.Semantics.Succession
+import CnLaw.Semantics.LegacyAcceptance
 import CnLaw.Semantics.Bankruptcy
 import CnLaw.Semantics.ReorganizationPlan
 import CnLaw.Semantics.LaborDispute
@@ -117,4 +118,6 @@ import CnLaw.Semantics.VatCreditCarryforward
 import CnLaw.Semantics.NonresidentEquityInstallments
 
 import CnLaw.Semantics.CollectiveDistributionRemedies
+
+import CnLaw.Semantics.WheelchairRegistration
 import CnLaw.Semantics.OrganizationAuthority
