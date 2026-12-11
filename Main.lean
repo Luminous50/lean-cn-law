@@ -54,6 +54,17 @@ private def showDispatchRatio : IO Unit := do
   IO.println s!"    - 另有1名真正外包人员：{ordinary { atCap with genuineOutsourcing := 1 }}；如果查明实为派遣：{ordinary { atCap with confirmedAsDispatch := 1 }}"
   IO.println s!"    - 已核定为外国企业常驻代表机构的派遣使用：{describe (assess (.exempt .foreignEnterpriseResidentRepresentativeOffice) none)}"
 
+open CnLaw.Semantics.MedicalLeave in
+private def showMedicalLeave : IO Unit := do
+  let audit := assess (some true) (some exampleService) (some exampleWindow)
+  let some before := audit (some (exampleSpans.take 1))
+    | throw (IO.userError "首次病休算例应可核定")
+  let some after := audit (some exampleSpans)
+    | throw (IO.userError "分段病休累计算例应可核定")
+  IO.println "《企业职工患病或非因工负伤医疗期规定》第3、4条：实际工龄8年，本单位工龄2年"
+  IO.println s!"    - 医疗期{after.band.quotaMonths}个月，观察窗口{after.band.windowMonths}个月。"
+  IO.println s!"    - 首次病休{before.creditedUnits}个月，返岗后再休{after.creditedUnits - before.creditedUnits}个月，累计{after.creditedUnits}个月，医疗期额度已用满：{after.exhausted}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -467,6 +478,7 @@ def main : IO Unit := do
   IO.println s!"    - 两向均退还居民个人缴费{formatExactFen toResident.personalRefundTwelfths 12}、集体补助{formatExactFen toResident.collectiveRefundTwelfths 12}；清退后转入方账户为{formatExactFen toResident.destinationAfterTwelfths 12}。"
 
   showDispatchRatio
+  showMedicalLeave
   IO.println "《民法典》第301/305-306条按份共有处分门槛与优先购买权分层期限"
   IO.println s!"    - 100份中66份 vs 67份处分: {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 66, 100, 0, 0⟩} vs {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 67, 100, 0, 0⟩}"
   IO.println s!"    - 第306条二人竞合按40:20比例分30份: {repr (CnLaw.Semantics.CoOwnershipPreemption.allocateCompetingPreemption 30 40 20)}"

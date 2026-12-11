@@ -136,7 +136,9 @@
 <h3>遗赠接受期限与诉讼当事人</h3>
 <p>假设受遗赠人迟75天得知死讯，3月27日的同一表示在两种起算依据下结果相反。生前已知遗赠且仅缺获悉死讯日期时，案例口径仍采用死亡日，草案口径保留待认定。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#遗赠接受期限与诉讼当事人" target="_blank" rel="noopener">条文、算例与适用前提</a></p>
 <h3>劳务派遣 10% 上限</h3>
-<p>现行规则核验。90 名直签加 10 名派遣恰为 10%，再增 1 名派遣即为 11/101，超过上限。已查明实为派遣的名义外包同时计入分子和分母。真正外包不计入，法定比例豁免另列。 <a href="#mapping">法条、证明与适用范围</a></p></section>
+<p>现行规则核验。90 名直签加 10 名派遣恰为 10%，再增 1 名派遣即为 11/101，超过上限。已查明实为派遣的名义外包同时计入分子和分母。真正外包不计入，法定比例豁免另列。 <a href="#mapping">法条、证明与适用范围</a></p>
+<h3>非因工病休的医疗期累计</h3>
+<p>现行规则核验。实际工作 8 年、本单位工作 2 年，医疗期额度 3 个月，观察窗口 6 个月。窗口内两次经核定的病休 1 个月和 2 个月相加恰好用满，中途返岗不清零。 <a href="#mapping">法条、证明与适用范围</a></p></section>
 <section id="amendments"><h2>修法建议</h2><h3>无固定期限劳动合同续订的复核与旧方案</h3>
 <p>旧版表格中的劳动合同续订措辞方案保留作历史比较。最高法典型案例和 2025 年解释已回应其主要场景，当前模型按施行日期和个案范围选择规则。提出进一步改写法条时，需指出仍未覆盖的具体问题与相应个案证据。 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/239" target="_blank" rel="noopener">#239</a></p>
 <h3>年休假折算余数的一次承接比较</h3>
@@ -354,7 +356,12 @@
 <h3>《民法典》动产善意取得与遗失物回复规则（<code>CnLaw/Semantics/LostPropertyAcquisition.lean</code>）</h3>
 <p>语料依据：<code>corpus/civil_code_property.md</code>（第 311、312、314、317、318 条）与 <code>corpus/civil_code_property_interp1.md</code>（第 14、16、20 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 <code>SEMANTIC_FAULTS</code> 或修法草案。</p>
 <div class="table-scroll"><table><thead><tr><th>法定条款项 / 核验目的</th><th>建模符号</th><th>证明定理</th></tr></thead><tbody><tr><td>第 311、312 条：委托物即时善意取得 vs 遗失物 730 日回复断崖与有偿/无偿回复具体算例</td><td><code>evaluateMovableTransfer</code></td><td><code>art311_art312_cliff_and_reimbursement_concrete</code></td></tr><tr><td>第 312 条：2 年内回复全称保护、未知情 <code>none</code> 分支永不超期与补偿额=追偿额守恒</td><td><code>evaluateMovableTransfer</code></td><td><code>art312_lost_property_recoverable_within_2_years</code>, <code>art312_unknown_transferee_never_expires</code>, <code>art312_reimbursement_equals_recourse</code></td></tr><tr><td>第 311 条：欠缺善意时即便超 2 年仍不得善意取得</td><td><code>evaluateMovableTransfer</code></td><td><code>art311_missing_good_faith_blocks_acquisition</code></td></tr><tr><td>第 317 条：拾得人侵占失权（保管费与悬赏归零）与诚实拾得保护</td><td><code>evaluateFinderClaim</code></td><td><code>art317_embezzlement_forfeits_all_claims</code>, <code>art317_honest_finder_preserves_claims</code></td></tr><tr><td>第 318 条：招领公告 365 日 vs 366 日归国家断崖、未公告 <code>none</code> 分支与 1 年内全称保护</td><td><code>evaluatePublicNoticeEscheat</code></td><td><code>art318_one_year_escheat_cliff_concrete</code>, <code>art318_no_notice_never_escheats</code>, <code>art318_within_365_days_never_escheats</code></td></tr></tbody></table></div>
-<p><strong>建模边界：</strong>“合理的价格”与交易习惯重大过失认定、平年 730/365 日与闰年自然日历差异、动产原有担保物权消灭例外（第 313 条）及漂流物/埋藏物特别规则（第 319 条）不在本模块内。</p></section>
+<p><strong>建模边界：</strong>“合理的价格”与交易习惯重大过失认定、平年 730/365 日与闰年自然日历差异、动产原有担保物权消灭例外（第 313 条）及漂流物/埋藏物特别规则（第 319 条）不在本模块内。</p>
+<h3>非因工病休的医疗期额度与累计窗口</h3>
+<p>《企业职工患病或非因工负伤医疗期规定》（劳部发〔1994〕479 号，1994 年 12 月 1 日公布，1995 年 1 月 1 日起施行）全文九条以人社部规章 PDF 为准。入库时只移除页眉页脚并合并视觉换行，保留原文字词、标点与第 3 条的两项结构。 <a href="https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229611332535578.pdf#page=1" target="_blank" rel="noopener">人社部原文</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/medical_leave_regulation.md" target="_blank" rel="noopener">语料快照</a></p>
+<div class="table-scroll"><table><thead><tr><th>法条</th><th>核验规则</th><th>Lean 声明</th></tr></thead><tbody><tr><td>第 3 条第（一）、（二）项</td><td>实际工作年限与在本单位工作年限分别输入，共决定六档医疗期。用精确年数比较，不向下取整。相邻档次的“以上／以下”用到同一数值，本模型不代替适用机关选定相等点的口径。恰满总工龄 10 年、恰满本单位 5 年，以及在适用第（二）项时恰满本单位 10、15、20 年，均转人工核定。</td><td><code>art3Band</code>、<code>art3_under_ten</code>、<code>art3_over_ten</code>、<code>art3_exact_total_ten</code></td></tr><tr><td>第 4 条</td><td>额度与观察窗口分别为 3／6、6／12、9／15、12／18、18／24、24／30 个月。同一窗口内多段已核定的病休时长精确相加。中途返岗的时段不计入，也不清零。累计达到额度即用满，少一个记账单位则未用满。</td><td><code>all_quota_window_pairs</code>、<code>assess_result</code>、<code>assess_return_to_work_keeps_balance</code>、<code>threshold_exact_and_one_unit_short</code></td></tr></tbody></table></div>
+<p>劳部发〔1995〕236 号第一部分说明从首次病休的第一天起累计，病休期间包含公休、假日和法定节日。核验器接受已据适用规则核定的窗口起止、病休记录和精确时长，不把自然月换成固定天数。跨边界病休须先核定窗口内部分再传入。按先后排列且不重叠的记录才能进入累计，缺少适用范围、工龄、窗口或完整台账均不视为零病休。地区特别规则、特殊疾病延长、跨窗口重启、病假待遇及解除劳动合同均不在模型判定范围。 <a href="https://www.lg.gov.cn/zwfw/zdfw/sb/zcfg/content/post_2837855.html" target="_blank" rel="noopener">劳部发〔1995〕236 号全文</a> · <a href="https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_10319021.html" target="_blank" rel="noopener">广州市人社局对实施通知的说明</a></p>
+<p>验收算例中，实际工作 8 年、本单位工作 2 年，适用医疗期 3 个月、观察窗口 6 个月。窗口内先病休 1 个月，返岗后再病休 2 个月，累计 3 个月恰好用满额度。这是现行一般规则的核验，不新增缺陷或修法建议。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/MedicalLeave.lean" target="_blank" rel="noopener">Lean 模型与证明</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/351" target="_blank" rel="noopener">议题 #351</a></p></section>
     </article>
   </main>
 

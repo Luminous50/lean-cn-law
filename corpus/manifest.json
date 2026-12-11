@@ -4,6 +4,25 @@
   "lexifina_alignment": "lexifina/china-law",
   "corpora": [
     {
+      "id": "medical_leave_regulation",
+      "local_file": "corpus/medical_leave_regulation.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229611332535578.pdf",
+      "title_zh": "企业职工患病或非因工负伤医疗期规定",
+      "title_en": "Provisions on the Medical Leave Period for Enterprise Employees with Illness or Non-Work Injury",
+      "norm_level": "departmentalRule",
+      "enacted_date": "1994-12-01",
+      "amended_date": "1994-12-01",
+      "effective_date": "1995-01-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "11e0f1a2f57b07b22e2dc4f6a606659d12888f94e48b5cba9958e5d5c7448bb5",
+      "bytes": 2730,
+      "lines": 29,
+      "document_number": "劳部发〔1994〕479号"
+    },
+    {
       "id": "pension_system_transition",
       "local_file": "corpus/pension_system_transition.md",
       "lawrefbook_path": "",

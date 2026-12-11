@@ -113,6 +113,8 @@ import CnLaw
 #print axioms CnLaw.Generated.annual_leave_regulation_increasing_ok
 #print axioms CnLaw.Generated.annual_leave_measures_numbering_ok
 #print axioms CnLaw.Generated.annual_leave_measures_increasing_ok
+#print axioms CnLaw.Generated.medical_leave_regulation_numbering_ok
+#print axioms CnLaw.Generated.medical_leave_regulation_increasing_ok
 #print axioms CnLaw.Generated.income_tax_law_numbering_ok
 #print axioms CnLaw.Generated.income_tax_law_increasing_ok
 #print axioms CnLaw.Generated.income_tax_impl_numbering_ok
@@ -1850,3 +1852,30 @@ import CnLaw
 #print axioms CnLaw.Semantics.LostPropertyAcquisition.art318_one_year_escheat_cliff_concrete
 #print axioms CnLaw.Semantics.LostPropertyAcquisition.art318_no_notice_never_escheats
 #print axioms CnLaw.Semantics.LostPropertyAcquisition.art318_within_365_days_never_escheats
+
+-- 《企业职工患病或非因工负伤医疗期规定》第 3、4 条
+#print axioms CnLaw.Semantics.MedicalLeave.quota_lt_window
+#print axioms CnLaw.Semantics.MedicalLeave.all_quota_window_pairs
+#print axioms CnLaw.Semantics.MedicalLeave.art3_rejects_bad_service
+#print axioms CnLaw.Semantics.MedicalLeave.art3_under_ten
+#print axioms CnLaw.Semantics.MedicalLeave.art3_over_ten
+#print axioms CnLaw.Semantics.MedicalLeave.art3_exact_total_ten
+#print axioms CnLaw.Semantics.MedicalLeave.art3_exact_employer_five
+#print axioms CnLaw.Semantics.MedicalLeave.art3_other_employer_endpoints
+#print axioms CnLaw.Semantics.MedicalLeave.used_append
+#print axioms CnLaw.Semantics.MedicalLeave.return_to_work_keeps_credit
+#print axioms CnLaw.Semantics.MedicalLeave.ledger_rejects_outside_or_overlap
+#print axioms CnLaw.Semantics.MedicalLeave.ledger_rejects_empty_span
+#print axioms CnLaw.Semantics.MedicalLeave.ledger_rejects_zero_sick_credit
+#print axioms CnLaw.Semantics.MedicalLeave.ledger_accepts_last_span_at_end
+#print axioms CnLaw.Semantics.MedicalLeave.threshold_reached_iff
+#print axioms CnLaw.Semantics.MedicalLeave.threshold_exact_and_one_unit_short
+#print axioms CnLaw.Semantics.MedicalLeave.assess_unconfirmed_scope
+#print axioms CnLaw.Semantics.MedicalLeave.assess_missing_service
+#print axioms CnLaw.Semantics.MedicalLeave.assess_missing_window
+#print axioms CnLaw.Semantics.MedicalLeave.assess_missing_ledger
+#print axioms CnLaw.Semantics.MedicalLeave.assess_result
+#print axioms CnLaw.Semantics.MedicalLeave.assess_return_to_work_keeps_balance
+#print axioms CnLaw.Semantics.MedicalLeave.assess_invalid_window_or_ledger
+#print axioms CnLaw.Semantics.MedicalLeave.assess_confirmed_no_credit
+#print axioms CnLaw.Semantics.MedicalLeave.example_eight_and_two

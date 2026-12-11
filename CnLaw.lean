@@ -12,6 +12,7 @@ import CnLaw.Generated.LaborArbitrationLaw
 import CnLaw.Generated.EnterpriseAnnuityMeasures
 import CnLaw.Generated.AnnualLeaveRegulation
 import CnLaw.Generated.AnnualLeaveMeasures
+import CnLaw.Generated.MedicalLeaveRegulation
 import CnLaw.Generated.GradualRetirementDecision
 import CnLaw.Generated.FlexibleRetirementInterimMeasures
 import CnLaw.Generated.IncomeTaxLaw
@@ -40,6 +41,7 @@ import CnLaw.Semantics.FirstHireDoubleWage
 import CnLaw.Semantics.DelayedRetirementTermination
 import CnLaw.Semantics.AnnualLeave
 import CnLaw.Semantics.AnnualLeaveTransfer
+import CnLaw.Semantics.MedicalLeave
 import CnLaw.Semantics.FlexibleRetirement
 
 import CnLaw.Semantics.UnemploymentBenefitDuration

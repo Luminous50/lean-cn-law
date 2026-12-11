@@ -22,7 +22,9 @@ from typing import List
 from tax_schedules import SCHEDULE_SOURCE, with_official_schedules
 import retirement_appendices
 from civil_sources import civil_specs
-from court_sources import OfficialSource, extract_official_text, fetch_official_html, fetch_official_text
+from court_sources import (
+    OfficialSource, extract_official_pdf_text, extract_official_text, fetch_official_html, fetch_official_text,
+)
 
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -62,6 +64,27 @@ class CorpusSpec:
 
 
 SPECS: List[CorpusSpec] = [
+    CorpusSpec(
+        id="medical_leave_regulation",
+        local_file="medical_leave_regulation.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="企业职工患病或非因工负伤医疗期规定",
+        title_en="Provisions on the Medical Leave Period for Enterprise Employees with Illness or Non-Work Injury",
+        norm_level="departmentalRule",
+        enacted_date="1994-12-01",
+        amended_date="1994-12-01",
+        effective_date="1995-01-01",
+        expected_start_article=1,
+        document_number="劳部发〔1994〕479号",
+        official_source=OfficialSource(
+            url="https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229611332535578.pdf",
+            start_marker="第一条",
+            end_marker="第九条",
+            expected_text_sha256="c9939b9055ad84b1e840122da60f86853b2ffc99e6c98687dd73599ce3335715",
+            pdf_running_lines=("人力资源社会保障部规章", "人力资源社会保障部发布"),
+        ),
+    ),
     CorpusSpec(
         id="pension_system_transition",
         local_file="pension_system_transition.md",
@@ -904,6 +927,8 @@ def main() -> None:
     parser.add_argument("--official-html-dir", type=pathlib.Path,
                         help="Read <corpus-id>.html snapshots (plus income_tax_schedules.html or "
                              "retirement_appendices.html for the respective appendices).")
+    parser.add_argument("--official-pdf-text-dir", type=pathlib.Path,
+                        help="Read <corpus-id>.txt from official PDFs instead of downloading and extracting them.")
     args = parser.parse_args()
     selected = args.only
     manifest_path = CORPUS_DIR / "manifest.json"
@@ -924,7 +949,10 @@ def main() -> None:
             entries.append(entry)
             continue
         if spec.official_source:
-            if args.official_html_dir:
+            if spec.official_source.pdf_running_lines and args.official_pdf_text_dir:
+                snapshot = args.official_pdf_text_dir / f"{spec.id}.txt"
+                body = extract_official_pdf_text(spec.official_source, snapshot.read_text(encoding="utf-8-sig"))
+            elif args.official_html_dir and not spec.official_source.pdf_running_lines:
                 snapshot = args.official_html_dir / f"{spec.id}.html"
                 if not spec.official_source.expected_text_sha256:
                     raise ValueError(f"Offline source must be pinned: {spec.id}")
