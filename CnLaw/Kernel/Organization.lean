@@ -1285,31 +1285,48 @@ private def combineApplicabilities (results : List CaseApplicability) : CaseAppl
     | [res] => res
     | _ :: _ :: _ => .conflict
 
-/-- Coupled provision-level case applicability query:
-1. Resolves nationwide text validity on the exact `(cid, art, path, d)` via `resolveProvisionWith`;
-2. Evaluates each `(adj, ctx)` pair with its own adjustment-specific territorial context and
-   provision/matter/date-first territory anchoring (requiring `ctx.day == d`);
-3. Combines results across adjustments while keeping nationwide text validity strictly intact
-   and insulating queries from unrelated territory archive conflicts. -/
+/-- Nationwide text validity with its original basis, paired with the territorial
+applicability of that text to the case. -/
+structure ProvisionEvaluation where
+  textValidity : ValidityAnswer
+  caseApplicability : CaseApplicability
+  deriving DecidableEq, Repr
+
+/-- Resolve text validity once for an edition-local address and day, then use that
+answer to evaluate territorial applicability. An address alone does not verify a corpus
+snapshot or the existence of the provision in it. -/
+def evaluateProvisionValidityAndApplicability (verify : BoundaryException → Bool)
+    (exceptions : List BoundaryException) (rows : List ProvisionWindow)
+    (orgs : List OrgRecord) (territories : List TerritoryRecord)
+    (terrRels : List TerritoryRelation)
+    (entries : List (TempAdjustment × CaseContext))
+    (addr : ProvisionAddr) (d : Day) : ProvisionEvaluation :=
+  let textAnswer := resolveProvisionWith verify exceptions rows addr.corpusId addr.article addr.path d
+  let caseAnswer : CaseApplicability :=
+    match textAnswer with
+    | .unknown r => .textValidityUnknown r
+    | .conflict => .textValidityConflict
+    | .determined st _ =>
+      if st != .inForce then
+        .textNotInForce st
+      else if entries.any (fun p => p.2.day != d) then
+        .conflict
+      else
+        let results := entries.map (fun (adj, ctx) =>
+          evaluateAdjustmentWithTerritories textAnswer orgs territories terrRels
+            adj addr.corpusId addr.article addr.path ctx)
+        combineApplicabilities results
+  ⟨textAnswer, caseAnswer⟩
+
+/-- Applicability-only projection of the edition-local query. -/
 def evaluateProvisionWithAdjustments (verify : BoundaryException → Bool)
     (exceptions : List BoundaryException) (rows : List ProvisionWindow)
     (orgs : List OrgRecord) (territories : List TerritoryRecord)
     (terrRels : List TerritoryRelation)
     (entries : List (TempAdjustment × CaseContext))
     (cid : String) (art : ArticleId) (path : StructuralPath) (d : Day) : CaseApplicability :=
-  let textAnswer := resolveProvisionWith verify exceptions rows cid art path d
-  match textAnswer with
-  | .unknown r => .textValidityUnknown r
-  | .conflict => .textValidityConflict
-  | .determined st _ =>
-    if st != .inForce then
-      .textNotInForce st
-    else if entries.any (fun p => p.2.day != d) then
-      .conflict
-    else
-      let results := entries.map (fun (adj, ctx) =>
-        evaluateAdjustmentWithTerritories textAnswer orgs territories terrRels adj cid art path ctx)
-      combineApplicabilities results
+  (evaluateProvisionValidityAndApplicability verify exceptions rows orgs territories terrRels
+    entries ⟨cid, art, path⟩ d).caseApplicability
 
 /-- Multi-adjustment evaluator given a pre-resolved `textAnswer` and per-adjustment contexts. -/
 def evaluateProvisionApplicability (textAnswer : ValidityAnswer)
@@ -1412,8 +1429,20 @@ def resolveValidityWithOrgCerts (digestFor : String → Option String) (statutes
     (verifyBoundaryExceptionAt orgs territories terrRels delegations grants certs d)
     exceptions rows d
 
-/-- Unified single-date-source provision applicability query combining organizational
-boundary-exception certificates AND regional temporary adjustments under one single `d`. -/
+/-- Joint edition-local query using the same day for certificate verification,
+nationwide validity resolution, and regional adjustment evaluation. -/
+def evaluateProvisionValidityAndApplicabilityWithOrgCerts
+    (orgs : List OrgRecord) (territories : List TerritoryRecord)
+    (terrRels : List TerritoryRelation) (delegations : List DelegationLink)
+    (grants : List AuthorityGrant) (certs : List BoundaryExceptionCert)
+    (exceptions : List BoundaryException) (rows : List ProvisionWindow)
+    (entries : List (TempAdjustment × CaseContext))
+    (addr : ProvisionAddr) (d : Day) : ProvisionEvaluation :=
+  evaluateProvisionValidityAndApplicability
+    (verifyBoundaryExceptionAt orgs territories terrRels delegations grants certs d)
+    exceptions rows orgs territories terrRels entries addr d
+
+/-- Applicability-only projection of the joint query with same-day certificates. -/
 def evaluateProvisionWithOrgCertsAndAdjustments
     (orgs : List OrgRecord) (territories : List TerritoryRecord)
     (terrRels : List TerritoryRelation) (delegations : List DelegationLink)
@@ -1421,11 +1450,76 @@ def evaluateProvisionWithOrgCertsAndAdjustments
     (exceptions : List BoundaryException) (rows : List ProvisionWindow)
     (entries : List (TempAdjustment × CaseContext))
     (cid : String) (art : ArticleId) (path : StructuralPath) (d : Day) : CaseApplicability :=
-  evaluateProvisionWithAdjustments
-    (verifyBoundaryExceptionAt orgs territories terrRels delegations grants certs d)
-    exceptions rows orgs territories terrRels entries cid art path d
+  (evaluateProvisionValidityAndApplicabilityWithOrgCerts orgs territories terrRels
+    delegations grants certs exceptions rows entries ⟨cid, art, path⟩ d).caseApplicability
 
 /-! ## 8. Kernel Soundness, Isolation & Negative Rejection Theorems -/
+
+/-- The complete text answer is independent of the case entries and territorial evaluation. -/
+theorem evaluateProvisionValidityAndApplicability_textValidity
+    (verify : BoundaryException → Bool) (exceptions : List BoundaryException)
+    (rows : List ProvisionWindow) (orgs : List OrgRecord) (territories : List TerritoryRecord)
+    (terrRels : List TerritoryRelation) (entries : List (TempAdjustment × CaseContext))
+    (addr : ProvisionAddr) (d : Day) :
+    (evaluateProvisionValidityAndApplicability verify exceptions rows orgs territories terrRels
+      entries addr d).textValidity =
+    resolveProvisionWith verify exceptions rows addr.corpusId addr.article addr.path d := rfl
+
+theorem evaluateProvisionValidityAndApplicability_caseApplicability
+    (verify : BoundaryException → Bool) (exceptions : List BoundaryException)
+    (rows : List ProvisionWindow) (orgs : List OrgRecord) (territories : List TerritoryRecord)
+    (terrRels : List TerritoryRelation) (entries : List (TempAdjustment × CaseContext))
+    (addr : ProvisionAddr) (d : Day) :
+    (evaluateProvisionValidityAndApplicability verify exceptions rows orgs territories terrRels
+      entries addr d).caseApplicability =
+    evaluateProvisionWithAdjustments verify exceptions rows orgs territories terrRels
+      entries addr.corpusId addr.article addr.path d := rfl
+
+/-- Nationwide validity failures take precedence over every territorial result,
+including invalid local contexts. -/
+theorem evaluateProvisionValidityAndApplicability_textFailures
+    (verify : BoundaryException → Bool) (exceptions : List BoundaryException)
+    (rows : List ProvisionWindow) (orgs : List OrgRecord) (territories : List TerritoryRecord)
+    (terrRels : List TerritoryRelation) (entries : List (TempAdjustment × CaseContext))
+    (addr : ProvisionAddr) (d : Day) :
+    let result := evaluateProvisionValidityAndApplicability verify exceptions rows orgs territories
+      terrRels entries addr d
+    (∀ reason, result.textValidity = .unknown reason →
+      result.caseApplicability = .textValidityUnknown reason) ∧
+    (result.textValidity = .conflict → result.caseApplicability = .textValidityConflict) ∧
+    (∀ status basis, result.textValidity = .determined status basis → status ≠ .inForce →
+      result.caseApplicability = .textNotInForce status) := by
+  dsimp only [evaluateProvisionValidityAndApplicability]
+  refine ⟨?_, ?_, ?_⟩
+  · intro reason h
+    rw [h]
+  · intro h
+    rw [h]
+  · intro status basis h hstatus
+    simp [h, hstatus, bne_iff_ne]
+
+/-- The same-day certificate query preserves the existing national resolver's full answer. -/
+theorem evaluateProvisionValidityAndApplicabilityWithOrgCerts_textValidity
+    (orgs : List OrgRecord) (territories : List TerritoryRecord)
+    (terrRels : List TerritoryRelation) (delegations : List DelegationLink)
+    (grants : List AuthorityGrant) (certs : List BoundaryExceptionCert)
+    (exceptions : List BoundaryException) (rows : List ProvisionWindow)
+    (entries : List (TempAdjustment × CaseContext)) (addr : ProvisionAddr) (d : Day) :
+    (evaluateProvisionValidityAndApplicabilityWithOrgCerts orgs territories terrRels
+      delegations grants certs exceptions rows entries addr d).textValidity =
+    resolveProvisionWithOrgCerts orgs territories terrRels delegations grants certs
+      exceptions rows addr.corpusId addr.article addr.path d := rfl
+
+theorem evaluateProvisionValidityAndApplicabilityWithOrgCerts_caseApplicability
+    (orgs : List OrgRecord) (territories : List TerritoryRecord)
+    (terrRels : List TerritoryRelation) (delegations : List DelegationLink)
+    (grants : List AuthorityGrant) (certs : List BoundaryExceptionCert)
+    (exceptions : List BoundaryException) (rows : List ProvisionWindow)
+    (entries : List (TempAdjustment × CaseContext)) (addr : ProvisionAddr) (d : Day) :
+    (evaluateProvisionValidityAndApplicabilityWithOrgCerts orgs territories terrRels
+      delegations grants certs exceptions rows entries addr d).caseApplicability =
+    evaluateProvisionWithOrgCertsAndAdjustments orgs territories terrRels delegations grants certs
+      exceptions rows entries addr.corpusId addr.article addr.path d := rfl
 
 /-- Soundness of `resolveTerritoryAt`: any `.active rec` result comes from `records`,
 matches `tid`, has a valid half-open interval, and covers `d`. -/
