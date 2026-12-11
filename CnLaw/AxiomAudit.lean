@@ -1848,7 +1848,7 @@ import CnLaw
 #print axioms CnLaw.InterpretiveAuthority.pending_filing_keeps_binding_effect
 #print axioms CnLaw.InterpretiveAuthority.guidingPoint_not_forceOfLaw
 #print axioms CnLaw.InterpretiveAuthority.unauthorized_has_no_binding
-=======
+
 -- 《民法典》第 311、312、317、318 条动产善意取得、遗失物二年回复与一年归国家规则
 #print axioms CnLaw.Semantics.LostPropertyAcquisition.art311_art312_cliff_and_reimbursement_concrete
 #print axioms CnLaw.Semantics.LostPropertyAcquisition.art312_lost_property_recoverable_within_2_years
