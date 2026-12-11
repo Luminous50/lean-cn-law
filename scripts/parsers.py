@@ -587,7 +587,7 @@ ITEM_LABEL = rf"第(?:{NUMERAL}|（{NUMERAL}）|\({NUMERAL}\))项"
 ITEM_CHAIN = rf"(?:{ITEM_LABEL}(?:{CITATION_JOINER}{ITEM_LABEL})*)?"
 ARTICLE_CLAUSE = rf"{ARTICLE_LABEL}(?:至{ARTICLE_LABEL})?(?:{PARAGRAPH_LABEL})?{ITEM_CHAIN}"
 CLAUSE_GROUP_RE = re.compile(
-    rf"《?(?:中华人民共和国)?(?P<statute>{STATUTE_NAMES})》?(?:（法释〔[0-9]{{4}}〕[0-9]+号）)?"
+    rf"《?(?:中华人民共和国)?(?P<statute>{STATUTE_NAMES})》?(?:（(?P<document_number>法释〔[0-9]{{4}}〕[0-9]+号)）)?"
     rf"(?P<chain>{ARTICLE_CLAUSE}(?:{CITATION_JOINER}(?:{ARTICLE_CLAUSE}|{PARAGRAPH_LABEL}{ITEM_CHAIN}))*)"
 )
 # The traffic regulation uses unqualified article numbers after these verbs
@@ -623,8 +623,10 @@ def article_range(
 
 def extract_refs_for_corpus(
     statute_articles: Dict[str, Dict[ArticleNumber, Article]],
+    *,
+    preserve_mentions: bool = False,
 ) -> List[ExtractedRef]:
-    """Extract and resolve internal and cross-statute citations across all loaded corpora."""
+    """Extract citations, coalescing matching edges unless source wording matters."""
     refs: List[ExtractedRef] = []
     seen_edges: set[
         tuple[str, ArticleNumber, int, str, ArticleNumber, Optional[int], bool, bool, str]
@@ -644,6 +646,9 @@ def extract_refs_for_corpus(
     }
 
     def append_ref(ref: ExtractedRef) -> None:
+        if preserve_mentions:
+            refs.append(ref)
+            return
         key = (
             ref.source_law_id,
             ref.source_article,
