@@ -186,11 +186,37 @@ For example, Company Law Article 2 yields the term for “company”, and Crimin
 
 ---
 
-### Compiling one part of the Contracts Book
+### Building individual parts of the Contracts Book and Company Law
 
 Articles 463–988 occupy five Lean source files with up to 120 articles each. Run `lake build CnLaw.Generated.CivilCodeContracts.Part001` to compile the first part and its dependencies. Run `lake build CnLaw.Generated.CivilCodeContracts` to compile all five parts and the established aggregation module. Existing imports expose `sec_463`, `sec_988` and `sections` in the original namespace.
 
-`python3 scripts/build_skeleton.py --check` checks both file contents and obsolete generated parts. Running it without `--check` regenerates changed files. Article 602 cites Article 510 across a part boundary. The numbering and reference proofs retain their 64-entry proof chunks.
+Company Law has three parts covering Articles 1–120, 121–240 and 241–266. Run `lake build CnLaw.Generated.CompanyLaw.Part001` to build the first part and its dependencies, or `lake build CnLaw.Generated.CompanyLaw` to build all three parts and the established aggregation module. The existing import still exposes `sec_1` through `sec_266`, `sections` and `statute`. Article 120 cites Article 128 and Article 251 cites Article 40 across part boundaries.
+
+Run the following commands in separate temporary copies of the source, each with a fresh `.lake/build`, to verify the single-part and aggregate builds.
+
+```sh
+LAKE_ARTIFACT_CACHE=false lake -v build --no-cache CnLaw.Generated.CompanyLaw.Part001
+LAKE_ARTIFACT_CACHE=false lake -v build --no-cache CnLaw.Generated.CompanyLaw
+```
+
+The first copy should contain only `Part001.olean` for Company Law. The second should contain an `.olean` for each of the three parts and the aggregation module. Record their modification times under `.lake/build/lib/lean/CnLaw/Generated/` in the second copy. In that copy's root, run the following commands to move the blank line preceding Article 121 to after its first paragraph. This preserves the article text and changes only `sec_121.lineNo` in the generated Part002. Compare the build log and modification times to verify that Lake rebuilt Part002 and the aggregation module and reused the other two parts.
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+
+path = Path("corpus/company_law.md")
+lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+i = next(i for i, line in enumerate(lines) if line.startswith("第一百二十一条 "))
+assert lines[i - 1] == lines[i + 1] == "\n"
+lines[i - 1], lines[i] = lines[i], lines[i - 1]
+path.write_bytes("".join(lines).encode("utf-8"))
+PY
+python3 scripts/build_skeleton.py
+LAKE_ARTIFACT_CACHE=false lake -v build --no-cache CnLaw.Generated.CompanyLaw
+```
+
+`python3 scripts/build_skeleton.py --check` checks file contents and flags obsolete generated parts. Running it without `--check` rewrites changed files and removes obsolete generated parts. Contracts Book Article 602 cites Article 510 across a part boundary. The numbering and reference proofs for both statutes retain their 64-entry proof chunks.
 
 ## 4. Common Engineering Conventions & Pitfalls
 
