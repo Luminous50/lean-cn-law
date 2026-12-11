@@ -14,6 +14,8 @@ open CnLaw.Semantics.LaborDispute
 open CnLaw.Semantics.CivilProcedureAndCompensation
 open CnLaw.Semantics.CompanyLaw
 open CnLaw.Semantics.PrivateLending
+open CnLaw.Semantics.PensionBenefitLocation
+  (abcClaim resolveBenefit temporaryOnlyExample movedHouseholdExample)
 
 private def formatFen (fen : Nat) : String :=
   let yuan := fen / 100
@@ -441,6 +443,20 @@ def main : IO Unit := do
   IO.println s!"    - 价款166.66元：{repr (consumerResult (some 16666))}；166.67元：{repr (consumerResult (some 16667))}（金额单位：分，仅增加赔偿）"
   IO.println s!"    - 1分钱交易：{repr (consumerResult (some 1))}；零基数：{repr (consumerResult (some 0))}；基数待核：{repr (consumerResult none)}"
   IO.println s!"    - 仅以无误导且不影响质量的材料瑕疵为据：{repr (CnLaw.Semantics.ConsumerFraud.evaluate (some { consumerFacts with soleMaterialDefectBasis := true }) (some 16667))}；退款与其他法律救济另核。"
+
+  IO.println "国办发〔2009〕66号第6条：跨省就业后的基本养老金领取地"
+  let pensionLocation := CnLaw.Semantics.PensionBenefitLocation.resolve
+  let some (.formerTenYears ⟨2, 120⟩) := pensionLocation (abcClaim 119)
+    | throw (IO.userError "C累计119个月时应选B")
+  let some (.currentTenYears 3) := pensionLocation (abcClaim 120)
+    | throw (IO.userError "C累计120个月时应选C")
+  IO.println "    - 已满足领取条件，A累计180个月、B累计120个月，当前关系在C。C累计119个月选B，满120个月选C。"
+  let some (.temporaryOnlyConsolidation 0) := resolveBenefit temporaryOnlyExample
+    | throw (IO.userError "经核实只有临时账户时应归集到户籍地H")
+  let some (.formerTenYears ⟨2, 120⟩) := resolveBenefit movedHouseholdExample
+    | throw (IO.userError "资格时户籍在H, 办理前迁到C时仍应选B")
+  IO.println "    - 只有B、C两地临时账户：归集到户籍地H。"
+  IO.println "    - 资格时户籍在H，办理前迁到C；当前一般关系在C且119个月，原B满120个月，仍选B。"
 
   IO.println "重新就业后再次失业的失业保险金期限（单位：月）"
   let assessDuration := CnLaw.Semantics.UnemploymentBenefitDuration.assess

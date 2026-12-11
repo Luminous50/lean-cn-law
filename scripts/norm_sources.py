@@ -101,8 +101,10 @@ class CorpusIndex:
                 articles = parse_china_law_dir(law, path, rel_root=root)
             elif kind == "single_md":
                 articles = parse_single_markdown(law, path, entry["local_file"])
-            elif kind == "unnumbered_reply":
-                articles = parse_unnumbered_reply(law, path, entry["local_file"])
+            elif kind in {"unnumbered_reply", "unnumbered_sections"}:
+                articles = parse_unnumbered_reply(
+                    law, path, entry["local_file"], multiline=kind == "unnumbered_sections",
+                )
             else:
                 raise ValueError(f"Unsupported pinned corpus format: {kind}")
             self.parsed[law] = {a.article_no: a for a in articles}
