@@ -56,6 +56,8 @@ import CnLaw.Semantics.CreditorSubrogation
 
 import CnLaw.Semantics.OwnersVoting
 import CnLaw.Semantics.DoubleInsurance
+
+import CnLaw.Semantics.OwnersBallots
 import CnLaw.Semantics.PrivateLending
 import CnLaw.Semantics.FiveYearLossCarryforward
 import CnLaw.Semantics.CriminalSentenceMerge
