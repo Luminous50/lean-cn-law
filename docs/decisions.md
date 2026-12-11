@@ -77,3 +77,10 @@ For each counterexample, state the edition, interpretation and factual assumptio
 - **Decision**: Yinkai Yu confirmed that M3.1 retains priority for the national catalogue, batch importer and sharded builds. M3.5 will run parallel departmental and local pilots, starting from the existing leads in #223 and #230.
 - **理由 / Rationale**：按明确的地域、版本与授权范围比较同一事实，可检验两级规则衔接，也可在全国基础建成前积累能复用的法学复核案例。 / Comparing identical facts across documented territorial and temporal scopes tests how levels of regulation fit together and gives contributors reusable legal review cases.
 - **出处 / Source**：[Penryn-wu 的专题建议 #239](https://github.com/lean-cn-law/lean-cn-law/issues/239) · [第三阶段路线图](ROADMAP.md)
+
+## 2026-12-11 · 破产普通欠薪算例转入法学复核 / Ordinary bankruptcy wage arrears moved to doctrinal review
+
+- **决定**：余荫铠确认将 `5a5903d5a125` 转为待法学复核，保留算例、证明与历史归档，待真实案件或权威解释支持后再定性。
+- **Decision**: Yinkai Yu confirmed that `5a5903d5a125` should be marked under review. The example, proof and published archives remain available. Classification awaits case evidence or authoritative guidance.
+- **理由 / Rationale**：第 24 条的规定覆盖返还工资性收入形成的特定债权，普通欠薪的字面替换证明没有确定实际债权如何核定。 / Article 24 addresses a specific claim arising from returned wage income. The literal-substitution proof does not establish how ordinary arrears would be recognized.
+- **出处 / Source**：[Penryn-wu 的法学复核 #239](https://github.com/lean-cn-law/lean-cn-law/issues/239) · [最高法规定（二）第 24 条](https://www.court.gov.cn/fabu/xiangqing/282631.html)

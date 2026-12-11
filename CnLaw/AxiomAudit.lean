@@ -374,6 +374,9 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.art87_priority_accepts_liquidation
 #print axioms CnLaw.Semantics.Bankruptcy.art87_priority_one_fen_boundary
 #print axioms CnLaw.Semantics.Bankruptcy.art113_exec_wage_literal_exceeds_actual_debt
+#print axioms CnLaw.Semantics.Bankruptcy.ordinary_arrears_remain_under_review
+#print axioms CnLaw.Semantics.Bankruptcy.reviewed_returned_wages_iff
+#print axioms CnLaw.Semantics.Bankruptcy.executive_wage_same_values_distinct_claims
 #print axioms CnLaw.Semantics.Bankruptcy.art113_exec_wage_concrete_supervisor
 #print axioms CnLaw.Semantics.Bankruptcy.exec_wage_patched_le_actual
 #print axioms CnLaw.Semantics.Bankruptcy.exec_wage_patched_split_conserved
