@@ -2,6 +2,9 @@
 namespace CnLaw.Generated
 
 def corpusDigest? : String → Option String
+  | "social_insurance_law" => some "c783f211b630497a43254a13369dd9e84867b83adbbd415dee10ef15b9874e26"
+  | "unemployment_insurance_regulation" => some "c431739a5aa7714ad7cc0897ef3bdd0d87c6898573a0c14008a3561f1fe01630"
+  | "unemployment_benefit_measures" => some "69494bc6afaa9b5800f9a3f082b5a49095ac4abbb61331c82f6974af4bfef7db"
   | "labor_contract_law" => some "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428"
   | "labor_contract_law_impl" => some "fa82debe3041fe1265755258280c5403cdcbba8b40bcb6b162655a714c0aeed0"
   | "labor_arbitration_law" => some "2501af39ba4bfc9402123cd3f5143043cc155da3c5aa4febe15e7e0e3f2a5e12"

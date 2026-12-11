@@ -296,6 +296,32 @@ import CnLaw
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.anniversary_example
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.leading_and_trailing_example
 
+-- Unemployment insurance corpus and benefit duration after reemployment.
+#print axioms CnLaw.Generated.social_insurance_law_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_law_increasing_ok
+#print axioms CnLaw.Generated.unemployment_insurance_regulation_numbering_ok
+#print axioms CnLaw.Generated.unemployment_insurance_regulation_increasing_ok
+#print axioms CnLaw.Generated.unemployment_benefit_measures_numbering_ok
+#print axioms CnLaw.Generated.unemployment_benefit_measures_increasing_ok
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.nationalCeiling_tiers
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.nationalCeiling_monotone
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.balanceOnReemployment_some_iff
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.balanceOnReemployment_invalid_iff
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.combinedMonths_bounds
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.combinedMonths_boundary
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.new_award_exact
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.new_award_missing
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.old_balance_invalid
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.short_reemployment_exact
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.short_conflicting_award
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.short_route_needs_review
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.eligibility_missing
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.eligibility_failed
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.month_evidence_missing
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.payable_months_bounded
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.target_provisions_pinned
+#print axioms CnLaw.Semantics.UnemploymentBenefitDuration.acceptance_examples
+
 -- Annual leave: eligibility and exact whole-year transfer comparison.
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.statutory_days_eligible
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.uncertain_or_inconsistent
