@@ -581,6 +581,16 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 - **Exact 2/3 Cross-Multiplication Threshold & 15-Day Anti-Shortening Floor**: Uses exact `3 * consentingShare ≥ 2 * totalShare` arithmetic (66/100 rejected, 67/100 and 2/3 approved, joint co-ownership requiring unanimity) and proves that under Property Interp. I Art. 11(2) a notice specifying fewer than 15 days is floored at `deliveryDay + 15`, while the all-`none` unnotified fallback resolves to `transferDay + 180` ([`art301_two_thirds_and_joint_concrete`](../../CnLaw/Semantics/CoOwnershipPreemption.lean), [`interp1_art11_deadline_cliffs_concrete`](../../CnLaw/Semantics/CoOwnershipPreemption.lean)).
 - **Exclusions & Proportional Allocation Conservation**: Proves exclusions for inheritance/legacy (Art. 9), internal co-owner transfers (Art. 13), and material term alterations (Art. 12), and establishes universal conservation `allocA + allocB + rem = transferredShare` under Art. 306(2) ([`art306_competing_allocation_conserved`](../../CnLaw/Semantics/CoOwnershipPreemption.lean)).
 
+
+---
+
+### Civil Code Property Book Verification: Objection & Pre-Notice Registration Expiry and Bona Fide Acquisition Bars (Arts. 220–221, 311 & Property Interp. I Arts. 4–5, 14–15, 20)
+
+`CnLaw/Semantics/RegistryProtectionBonaFide.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) of the 15-day objection-registration expiry, the 90-day pre-notice registration expiry and claim-extinguishment termination, and their statutory blocking effects on immovable bona fide acquisition.
+
+- **15-Day Objection & 90-Day Pre-Notice Cliffs**: Verifies exact day-15 vs. day-16 objection expiry when no lawsuit is filed, day-90 vs. day-91 pre-notice expiry when no final registration is applied for, immediate termination upon claim extinguishment, and the synchronized blocking and lifting of bona fide acquisition ([`art220_objection_15day_cliff_concrete`](../../CnLaw/Semantics/RegistryProtectionBonaFide.lean), [`art221_prenotice_90day_cliff_concrete`](../../CnLaw/Semantics/RegistryProtectionBonaFide.lean), [`bona_fide_block_and_release_concrete`](../../CnLaw/Semantics/RegistryProtectionBonaFide.lean)).
+- **Universal Statutory Bars**: Proves that any active objection registration, unconsented active pre-notice registration, recorded judicial seizure (Interp. I Art. 15(1)–(3)), or void/revoked transfer contract (Interp. I Art. 20) universally defeats immovable bona fide acquisition.
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.

@@ -153,3 +153,4 @@ import CnLaw.Semantics.PensionSystemTransition
 
 import CnLaw.Semantics.OrganizationAuthority
 import CnLaw.Semantics.CoOwnershipPreemption
+import CnLaw.Semantics.RegistryProtectionBonaFide
