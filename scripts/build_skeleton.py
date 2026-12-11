@@ -38,6 +38,9 @@ from parsers import (  # noqa: E402
 
 
 MODULE_NAMES: Dict[str, str] = {
+    "social_insurance_law": "SocialInsuranceLaw",
+    "unemployment_insurance_regulation": "UnemploymentInsuranceRegulation",
+    "unemployment_benefit_measures": "UnemploymentBenefitMeasures",
     "insurance_law_2015_article_56": "InsuranceLawArticle56",
 
     "consumer_protection_law": "ConsumerProtectionLaw",
@@ -50,6 +53,8 @@ MODULE_NAMES: Dict[str, str] = {
     "labor_arbitration_law": "LaborArbitrationLaw",
     "annual_leave_regulation": "AnnualLeaveRegulation",
     "annual_leave_measures": "AnnualLeaveMeasures",
+    "gradual_retirement_decision": "GradualRetirementDecision",
+    "flexible_retirement_interim_measures": "FlexibleRetirementInterimMeasures",
     "income_tax_law": "IncomeTaxLaw",
     "income_tax_impl": "IncomeTaxImpl",
     "road_traffic_safety_law": "RoadTrafficSafetyLaw",

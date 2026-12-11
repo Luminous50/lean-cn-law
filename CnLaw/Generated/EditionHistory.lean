@@ -43,6 +43,8 @@ def versions : List Version := [
   ⟨"ecological_tort_interp", "ecological_tort_interp", "83a825a10a3574030d37295d97e0da71e4f6de586ffaeca7da09e5a67a5b223a", 20260815, none⟩,
   ⟨"enterprise_bankruptcy_law", "enterprise_bankruptcy_law", "1f33e8f164cb67787f6cde3f2912a32db50b60db7425ea087b74a4ea1214a485", 20070601, none⟩,
   ⟨"facial_recognition_rules", "facial_recognition_rules", "09a1b4e7faf1ee8541eba152061c26905964fd9ce53aaa0414dc4c559dde650b", 20210801, none⟩,
+  ⟨"flexible_retirement_interim_measures", "flexible_retirement_interim_measures", "a148c332bfca31683da69259cbd6a62b3c61a2d592917d25594a36cc7872ad55", 20250101, none⟩,
+  ⟨"gradual_retirement_decision", "gradual_retirement_decision", "6329e98d80b0f91a3ce0ac2b235acdc88633dddb7bf767a5029da7152e59540f", 20250101, none⟩,
   ⟨"income_tax_impl", "income_tax_impl", "a446e421817436caf81febc10edf2b320f9a74a7c30779f57624f47803003b43", 20190101, none⟩,
   ⟨"income_tax_law", "income_tax_law", "09f7537808cedd341e04822c4f26442ae5b85d37462619beff5fe3e61359beb3", 20190101, none⟩,
   ⟨"insurance_law_2015_article_56", "insurance_law_2015_article_56", "91e1fc865010654e6286ae163f4b227cc7c94efc6fbf0719b174519ad5015aff", 20150424, none⟩,
@@ -65,9 +67,12 @@ def versions : List Version := [
   ⟨"road_traffic_safety_law", "road_traffic_safety_law", "11e91bdb5e06c449a1ba092e9b855503cda0551fdc3b146b4f1ec05993e65d0d", 20210429, none⟩,
   ⟨"road_traffic_safety_law_impl", "road_traffic_safety_law_impl", "a5d54cbc2fcf44e0c3050cc645a048188090b53f78dacdfe08258e9c1b4fd17d", 20171007, none⟩,
   ⟨"sale_contract_interp", "sale_contract_interp", "7f4d49926b5999ad00a140e751f2c1dedf047555ce658b18e09fb47b57df01d4", 20210101, none⟩,
+  ⟨"social_insurance_law", "social_insurance_law", "c783f211b630497a43254a13369dd9e84867b83adbbd415dee10ef15b9874e26", 20181229, none⟩,
   ⟨"trade_union_law_interp", "trade_union_law_interp", "7ccf5462b5964e7374cde5b35b90a166bc32fd0b022a8f50529c97120b0a35ff", 20210101, none⟩,
   ⟨"traffic_accident_interp1", "traffic_accident_interp1", "65ebc39af05c5b398920a0754dc7ff79f1cc0fc38044cf544e7d51f4f9ca33ef", 20210101, none⟩,
   ⟨"traffic_accident_interp2", "traffic_accident_interp2", "5e693cd99ec3688b851c5ff0b175fe66437e2a9f3d847a519e9951eaf9fa984a", 20260630, none⟩,
+  ⟨"unemployment_benefit_measures", "unemployment_benefit_measures", "69494bc6afaa9b5800f9a3f082b5a49095ac4abbb61331c82f6974af4bfef7db", 20240614, none⟩,
+  ⟨"unemployment_insurance_regulation", "unemployment_insurance_regulation", "c431739a5aa7714ad7cc0897ef3bdd0d87c6898573a0c14008a3561f1fe01630", 19990122, none⟩,
   ⟨"work_injury_admin_interp", "work_injury_admin_interp", "5895c4733255e95ea4e446be3c3ec1d8eb16f35c201e1295e144551b6bed5e84", 20140901, none⟩]
 
 def events : List Event := [

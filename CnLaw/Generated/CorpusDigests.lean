@@ -2,6 +2,9 @@
 namespace CnLaw.Generated
 
 def corpusDigest? : String → Option String
+  | "social_insurance_law" => some "c783f211b630497a43254a13369dd9e84867b83adbbd415dee10ef15b9874e26"
+  | "unemployment_insurance_regulation" => some "c431739a5aa7714ad7cc0897ef3bdd0d87c6898573a0c14008a3561f1fe01630"
+  | "unemployment_benefit_measures" => some "69494bc6afaa9b5800f9a3f082b5a49095ac4abbb61331c82f6974af4bfef7db"
   | "labor_contract_law" => some "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428"
   | "labor_contract_law_impl" => some "fa82debe3041fe1265755258280c5403cdcbba8b40bcb6b162655a714c0aeed0"
   | "labor_arbitration_law" => some "2501af39ba4bfc9402123cd3f5143043cc155da3c5aa4febe15e7e0e3f2a5e12"
@@ -62,6 +65,8 @@ def corpusDigest? : String → Option String
   | "consumer_protection_impl" => some "8d99e00519e06e7c542f6208e321d5be4f8681457dbd1f2a57bb0cff3dc54e58"
   | "road_traffic_safety_law" => some "11e91bdb5e06c449a1ba092e9b855503cda0551fdc3b146b4f1ec05993e65d0d"
   | "road_traffic_safety_law_impl" => some "a5d54cbc2fcf44e0c3050cc645a048188090b53f78dacdfe08258e9c1b4fd17d"
+  | "gradual_retirement_decision" => some "6329e98d80b0f91a3ce0ac2b235acdc88633dddb7bf767a5029da7152e59540f"
+  | "flexible_retirement_interim_measures" => some "a148c332bfca31683da69259cbd6a62b3c61a2d592917d25594a36cc7872ad55"
   | "legislation_law_2015" => some "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6"
   | "labor_contract_law_2007" => some "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0"
   | _ => none
