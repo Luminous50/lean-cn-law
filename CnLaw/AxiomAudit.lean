@@ -200,6 +200,8 @@ import CnLaw
 #print axioms CnLaw.Generated.trade_union_law_interp_increasing_ok
 #print axioms CnLaw.Generated.work_injury_admin_interp_numbering_ok
 #print axioms CnLaw.Generated.work_injury_admin_interp_increasing_ok
+#print axioms CnLaw.Generated.work_injury_regulation_article_17_numbering_ok
+#print axioms CnLaw.Generated.work_injury_regulation_article_17_increasing_ok
 #print axioms CnLaw.Generated.public_institution_personnel_interp_numbering_ok
 #print axioms CnLaw.Generated.public_institution_personnel_interp_increasing_ok
 #print axioms CnLaw.Generated.civil_code_time_effect_numbering_ok
@@ -704,6 +706,27 @@ import CnLaw
 #print axioms CnLaw.Semantics.ThirdPartyWorkInjury.medical_zero_and_one_fen
 #print axioms CnLaw.Semantics.ThirdPartyWorkInjury.proceedings_examples
 #print axioms CnLaw.Semantics.ThirdPartyWorkInjury.medical_bill_examples
+
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.employer_none_iff
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.employer_ordinary_iff
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.employer_approved_iff
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.employer_boundary
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.excluded_offsets_exact
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.excluded_offsets_unique
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.excluded_bounded
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.counted_plus_excluded
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.excluded_congr
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.excluded_duplicate
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.excluded_reorder
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.excluded_empty
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.excluded_next_day
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.counted_next_day
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.direct_none_iff
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.direct_unavailable_iff
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.direct_assessed
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.direct_same_day
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.direct_boundary
+#print axioms CnLaw.Semantics.WorkInjuryFilingPeriod.overlap_acceptance
 -- Selected civil judicial interpretation rules
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.ordinaryTimeBasis_invalid_order
 #print axioms CnLaw.Semantics.CivilProcedureAndCompensation.ordinaryTimeBasis_retrial_before_fact_end
