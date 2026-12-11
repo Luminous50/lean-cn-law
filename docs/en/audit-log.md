@@ -181,13 +181,35 @@ The main agent actually ran the complete `python scripts/verify.py`: SHA-256 che
 
 [Community review #27](https://github.com/YinkaiYu/lean-cn-law/issues/27) and [issue #21](https://github.com/YinkaiYu/lean-cn-law/issues/21) led to pinning all 48 articles of Interpretation II as amended in 2020 and the 16 articles on cases pending when the 2006 Act took effect. Article 24(3) explicitly addresses claims formed by returning abnormal income: the model distinguishes the income categories and checks the Article 113(3) wage reference and the amount eligible as ordinary debt. Transitional Article 15 is restricted to executive wages in the specified pending cases. Article 10 supplies two special avoidance reference dates. The model reuses the original statutory window and checks the chosen date, the supported period and the uncertainty branches. Below-reference returned wages, other ordinary wage arrears and conduct on or after the reference date remain outside these particular proofs. [Provision-to-proof mapping](legal-mapping.md)
 
+### Stage III review · How successive receipts discharge both debts
+
+Independent review covered protected earnings, the recipient and proportional distribution. A cumulative receipt of 12 fen is rejected under an award of 10 fen. `VERDICT: CONVERGED`. [#227](https://github.com/lean-cn-law/lean-cn-law/issues/227)
+
 ## Company Law forfeiture voting denominator doctrinal review & multi-interpretation kernel (2026-12-11)
 
 Following [doctrinal review #160](https://github.com/lean-cn-law/lean-cn-law/issues/160) and [multi-interpretation architecture #169](https://github.com/lean-cn-law/lean-cn-law/issues/169), we reviewed and corrected finding `98879a7ec5f6` (*Company Law* Arts. 52(2) and 66(3)): SAMR Notice GuoshijianzhuFa (2026) No. 5 Annex 2 (p. 9, item 3(7)③, effective 1 May 2026) expressly excludes forfeited equity and computes the two-thirds capital-reduction threshold over remaining voting rights unless the articles provide otherwise. By human maintainer decision (see [Project Decisions](../decisions.md)): (1) the original unadjusted-denominator theorem is retained as a conditional contrast while `98879a7ec5f6` is moved to `underReview` (removed from confirmed totals); (2) a generic multi-interpretation kernel `CnLaw/Kernel/Interpretation.lean` (12 general theorems including scope isolation `out_of_scope_branch_isolated`) and Section 12 of `CompanyLaw.lean` (13 theorems) add tally well-formedness guards, zero-remaining and below-two-thirds rejection boundaries, separate voting rights from registered capital, commencement dates, and charter overrides, and prove the single-branch deadlock is not robust under active registration practice (`art52_art66_deadlock_not_robust`); and (3) the maintainer playbook now requires cross-checking administrative normative documents and registration rules, and the README flagship example has been updated to the *Enterprise Bankruptcy Law* Arts. 59(3) & 64(1) logical mismatch alongside the August 2026 second-reading draft Art. 81 comparison. [Provision-to-proof mapping](legal-mapping.md)
 
+### Stage III review · Where Article 65(4) of the Legislation Law came from
+
+Review checked decision items 1, 19 and 24. Item 19 adds Article 65(4). Former Article 72(1) has one formal successor. The sole paragraph of new Article 80 can also be addressed directly. `VERDICT: CONVERGED`. [#137](https://github.com/lean-cn-law/lean-cn-law/issues/137)
+
 ## Establishing a statutory deposit and recovering it
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [#187](https://github.com/lean-cn-law/lean-cn-law/issues/187) · [Civil Code, Arts. 570–574](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)
+
+## Five boundaries in lease terms and subletting
+
+An independent reviewer checked Civil Code Articles 705, 707 and 716–718 and Article 3 of the urban house lease interpretation as amended in 2020. The review reproduced a twelve-month sublet with eight months left on the head lease and identified ambiguity between missing objection records and confirmed silence. The revision distinguishes those states and checks an objection at business closing time against one made a minute later on the same day. The reviewer also verified the requirements for extending a temporary building's use period, the audit registration of all 15 public theorems and both language editions. The review concluded with `VERDICT: CONVERGED`. [Issue #165](https://github.com/lean-cn-law/lean-cn-law/issues/165) · [Provision-to-proof mapping](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#lease-terms-and-subletting)
+
+## Dividing the estate, protecting necessary shares and paying debts
+
+An independent reviewer compared Civil Code Articles 1153, 1159 and 1161–1163 with Succession Interpretation I and the Supreme People's Court's second estate-administration case. The initial review found that using the heir's entire receipt to compute compulsory payment could consume the necessary reserve. The revised rule takes the debt allocated to that heir and the reserve included in the receipt. If the whole receipt is protected, the compulsory charge is zero. The reviewer checked fractional-fen allocations, insufficient assets, unresolved renunciation, voluntary payments, all 15 theorem registrations and both language editions. The review concluded with `VERDICT: CONVERGED`. [Issue #166](https://github.com/lean-cn-law/lean-cn-law/issues/166) · [Provision-to-proof mapping](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#dividing-an-estate-and-paying-its-taxes-and-debts)
+
+## Eligibility and remainders across employers
+
+The checks separate continuous service, credited service and annual exclusions. A 151/214-day split gives 4 and 5 days in the 10-day band, and 6 and 8 in the 15-day band. Across the three statutory bands, splits at 73, 146, 219 and 292 days retain the whole-year total. Transferring the old remainder once restores the arithmetic total. If the former employer arranged 8 against its prorated 6, adding the 9 in the hypothetical second segment gives 17. [Issue #170](https://github.com/lean-cn-law/lean-cn-law/issues/170) · [Phase 3 provision mapping](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#annual-leave-bands-and-remainders-across-employers) · [Lean proofs](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/AnnualLeaveTransfer.lean)
+
+An independent review checked the statutes, proved agreement with the formulas in the community's five-day contribution for all three bands, and rechecked a midyear band change, leave already arranged in excess, first and last cuts and both archived language editions. The review returned `VERDICT: CONVERGED`.
 
 ## Post-employment non-compete compensation
 

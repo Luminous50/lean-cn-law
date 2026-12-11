@@ -61,6 +61,42 @@ structure Event where
 def Event.successors (event : Event) (p : TextPosition) : List TextPosition :=
   (event.changes.filter (fun c => c.before.contains p)).flatMap Change.after
 
+/-- Reverse lookup along the same explicit provision changes. -/
+def Event.predecessors (event : Event) (p : TextPosition) : List TextPosition :=
+  (event.changes.filter (fun c => c.after.contains p)).flatMap Change.before
+
+theorem predecessor_iff_successor (event : Event) (old new : TextPosition) :
+    old ∈ event.predecessors new ↔ new ∈ event.successors old := by
+  simp only [Event.predecessors, Event.successors, List.mem_flatMap,
+    List.mem_filter, List.contains_iff_mem]
+  constructor <;> rintro ⟨change, ⟨present, matched⟩, linked⟩ <;>
+    exact ⟨change, ⟨present, linked⟩, matched⟩
+
+/-- Unlike the legacy list lookup, a missing source and an explicit removal have
+different results. Existing callers of `successors` retain the flattened list. -/
+def Event.successors? (event : Event) (source : TextPosition) : Option (List TextPosition) :=
+  match event.changes.filter (fun c => c.before.contains source) with
+  | [] => none
+  | c :: cs => some (c.after ++ cs.flatMap Change.after)
+
+theorem successors?_agrees (event : Event) (p : TextPosition) :
+    (event.successors? p).getD [] = event.successors p := by
+  unfold Event.successors? Event.successors
+  cases event.changes.filter (fun c => c.before.contains p) <;> rfl
+
+theorem recorded_removal (event : Event) (p : TextPosition) (c : Change)
+    (h : event.changes.filter (fun row => row.before.contains p) = [c]) (removed : c.after = []) :
+    event.successors? p = some [] := by
+  unfold Event.successors?
+  rw [h]
+  simp [removed]
+
+/-- An unrecorded destination is unknown. A recorded insertion has a known empty origin list. -/
+def Event.origins? (event : Event) (target : TextPosition) : Option (List TextPosition) :=
+  match event.changes.filter (fun c => c.after.contains target) with
+  | [] => none
+  | c :: cs => some (c.before ++ cs.flatMap Change.before)
+
 /-- A unique result is an edition of the requested law that was in force that day. -/
 theorem unique_sound {vs : List Version} {law : String} {day : Day} {v : Version}
     (h : lookup vs law day = .unique v) :
@@ -93,6 +129,17 @@ theorem successor_iff (event : Event) (p q : TextPosition) :
     exact ⟨c, hc, hp, hq⟩
   · rintro ⟨c, hc, hp, hq⟩
     exact ⟨c, ⟨hc, hp⟩, hq⟩
+
+/-- Projecting the evidence-aware query gives the original predecessor list. -/
+theorem origins?_agrees (event : Event) (p : TextPosition) :
+    (event.origins? p).getD [] = event.predecessors p := by
+  unfold Event.origins? Event.predecessors
+  cases event.changes.filter (fun c => c.after.contains p) <;> rfl
+
+theorem successor_iff_origin (event : Event) (p q : TextPosition) :
+    q ∈ event.successors p ↔ p ∈ (event.origins? q).getD [] := by
+  rw [origins?_agrees]
+  exact (predecessor_iff_successor event p q).symm
 
 /-- The end date is excluded from a nonempty historical version interval. -/
 theorem end_date_excluded (v : Version) (day : Day) (reason : EndReason)

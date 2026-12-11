@@ -384,23 +384,35 @@ def parse_unnumbered_reply(law_id: str, path: pathlib.Path, rel_source: str) -> 
     return [article]
 
 
+def china_law_article_paths(dir_path: pathlib.Path) -> List[pathlib.Path]:
+    """List the article files consumed from a lexifina/china-law directory."""
+    return sorted(
+        (p for p in dir_path.glob("第*条*.md")
+         if p.is_file() and (p.stem.endswith("条") or ARTICLE_LABEL_RE.fullmatch(p.stem))),
+        key=lambda p: (0, *article_parts(parse_article_label(p.stem)), "")
+        if ARTICLE_LABEL_RE.fullmatch(p.stem) else (1, 0, 0, p.name),
+    )
+
+
 def parse_china_law_dir(
     law_id: str,
     dir_path: pathlib.Path,
     rel_root: Optional[pathlib.Path] = None,
 ) -> List[Article]:
     """Parse a lexifina/china-law per-article directory (第001条.md, ...)."""
-    candidates = sorted(
-        (p for p in dir_path.glob("第*条*.md")
-         if p.stem.endswith("条") or ARTICLE_LABEL_RE.fullmatch(p.stem)),
-        key=lambda p: (0, *article_parts(parse_article_label(p.stem)), "")
-        if ARTICLE_LABEL_RE.fullmatch(p.stem) else (1, 0, 0, p.name),
-    )
-    documents = [(p, p.read_text(encoding="utf-8").splitlines()) for p in candidates]
+    documents = [
+        (p, p.read_text(encoding="utf-8").splitlines())
+        for p in china_law_article_paths(dir_path)
+    ]
     section_headings = _section_heading_lines(law_id, documents, require_all=False)
 
     articles: List[Article] = []
     for art_file, lines in documents:
+        rel_path = (
+            art_file.relative_to(rel_root).as_posix()
+            if rel_root is not None and art_file.is_relative_to(rel_root)
+            else art_file.as_posix()
+        )
         start_idx = 0
         for idx, ln in enumerate(lines):
             if "<!-- INFO END -->" in ln:
@@ -422,21 +434,20 @@ def parse_china_law_dir(
                 continue
             if APPENDIX_STOP_RE.match(stripped):
                 break
-            if art_no is None:
-                title = stripped.lstrip("#").strip()
-                m = ARTICLE_RE.match(title)
-                if not m:
-                    continue
-                header_raw = m["label"]
+            title = ARTICLE_RE.match(stripped.lstrip("#").strip())
+            if title:
+                if art_no is not None:
+                    raise ValueError(f"{rel_path}:{line_no}: expected one article per Markdown file")
+                header_raw = title["label"]
                 art_no = parse_article_label(header_raw)
                 header_line_no = line_no
-                first_body = (m["body"] or "").strip()
+                first_body = (title["body"] or "").strip()
                 if first_body:
                     cur_para = Paragraph(para_no=1, text=first_body, line_no=line_no)
                     paras.append(cur_para)
                 continue
 
-            if HEADING_RE.match(stripped):
+            if art_no is None or HEADING_RE.match(stripped):
                 continue
 
             if ITEM_RE.match(stripped):
@@ -461,11 +472,6 @@ def parse_china_law_dir(
             raise ValueError(f"文件 {art_file} 中缺少条号")
         if ARTICLE_LABEL_RE.fullmatch(art_file.stem) and parse_article_label(art_file.stem) != art_no:
             raise ValueError(f"正文条号 {header_raw} 与文件名 {art_file.name} 不一致")
-        rel_path = (
-            art_file.relative_to(rel_root).as_posix()
-            if rel_root is not None and art_file.is_relative_to(rel_root)
-            else art_file.as_posix()
-        )
         art = Article(
             law_id=law_id,
             article_no=art_no,

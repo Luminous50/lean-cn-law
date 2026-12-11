@@ -44,6 +44,14 @@ lean-cn-law/
 
 ---
 
+### 重现 2026 年 3 月 12 日全国法律目录对账
+
+全国人大目录收录宪法一件及八个部门的法律，按原顺序分别为 56、24、81、68、30、36、4、10 件，合计 310 件。附件和历次宪法修正案随所属正文登记。补充表列出各文本施行日期，部分日期晚于目录当日。目录第 27 至 36 项生态环境法律的废止脚注按法名登记，2026 年 8 月 15 日与《生态环境法典》第 1242 条一致。目录成员资格、施行日期和十二月镜像所见文本是三个独立事实。[全国人大目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf) · [政府转载的日期表](https://www.yjx.gov.cn/yjxzfxxgk/yjxwhlygdhtyjzfwj/20260424/1659706.html)
+
+运行 `python3 scripts/statute_catalog.py --check` 可离线复现[目录与双向差异](../reports/statute_catalog_20260312.json)。对照范围是固定提交的 `宪法`、`法律` 和 `决定`。镜像中 521 个条目包括单文件决定和整部法律目录。同名候选并列待核，已复核的三个名称差异及依据载于[来源登记](../corpus/catalog/sources.json)。匹配结果中有 168 件施行日期相同，130 件缺少可对比日期，4 件日期不同，另 8 件在后来的镜像中有废止标记，其中 4 件保有旧版条文，完整性待核，4 件仅有告示。日期相同只证明元数据相符；镜像独有条目也可能来自两个快照的时间差。
+
+核对实际文件时，将镜像检出到 `8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f`，保留上述三个目录，再运行 `python3 scripts/statute_catalog.py --mirror /path/to/china-law --check`。目录型文本按相对文件名及正文的 SHA-256 摘要排序，保留附录、序言与插入条号。单文件决定锁定元数据头以下的正文。单独重建官方清单时，用 `pdftotext -raw` 提取上述 PDF，将结果和日期表 HTML 传给 `python3 scripts/npc_catalog.py npc.txt dates.html`。两个输入清单的摘要与来源一并登记。
+
 ### 固定引用所用的文本版本
 
 `CnLaw.CorpusPosition.pin` 接收已有的 `Loc`，在生成骨架中查找条号及款位，返回含语料 ID、清单 SHA-256、`ArticleId` 和条内路径的 `TextPosition`。刑法第十七条之一的条号是 `⟨17, 1⟩`、路径为 `[]`；第十七条第一款的条号是 `⟨17, 0⟩`、路径为 `[1]`。
@@ -82,7 +90,7 @@ python scripts/verify.py
 ```
 
 `scripts/verify.py` 会按序执行 8 项核验：
-1. 现行及历史语料整文件 SHA-256 核验（对比 `corpus/manifest.json`）；对 `fetch_corpus.SPECS` 中配置官方来源的文本，另行核对固定正文指纹及来源、版本元数据，并保留民事司法解释专项检查；
+1. 现行及历史语料整文件 SHA-256 核验（对比 `corpus/manifest.json`），逐一核对逐条语料目录中的所有文件；对 `fetch_corpus.SPECS` 中配置官方来源的文本，另行核对固定正文指纹及来源、版本元数据，并保留民事司法解释专项检查；
 2. `scripts/tests/` 单元测试套件；
 3. `build_skeleton.py --check` 与 `sync_contributors.py --check`（离线同步一致性检查）；
 4. `scripts/test_*.py` 语料抓取回归测试；
@@ -96,6 +104,10 @@ python scripts/verify.py
 `CnLaw/AxiomAudit.lean` 是仅含导入、注释和 `#print axioms` 的审计清单；定义、字符串载体或其他命令均会被拒绝。使用完整声明名登记审计；Lean 原生解析器负责名称规范化，例如 `Example.«plain»` 与 `Example.plain` 相同，而 `Example.«a.b»` 与 `Example.a.b` 不同。实际输出按规范名称逐项核对。
 
 官方正文指纹来自 `OfficialSource.expected_text_sha256`，离线核验直接比对本地正文，即使语料和 manifest 文件 SHA 一起更新，正文变化仍须与固定指纹一致。缺少应有的来源记录或指纹、正文分隔符异常，以及来源或版本元数据漂移都会失败；核验过程不访问网络。没有配置独立官方正文指纹的镜像文本继续接受整文件 SHA 和既有专项检查。
+
+登记逐条语料时，将 `format` 设为 `per_article_dir`、`local_file` 设为目录路径，并在 `files_sha256` 对象中记录每个文件相对于该目录的路径（例如 `第001条.md`、`attachments/notice.pdf`）及整文件 SHA-256。骨架和引用原文仍从目录顶层的法条 Markdown 读取。版本级 `sha256` 对该对象的 UTF-8 字节计算，使用 `json.dumps(files_sha256, ensure_ascii=False, sort_keys=True, separators=(",", ":"))` 序列化且不添加末尾换行。任何文件缺失、新增或内容变化时，核验会给出仓库相对路径。
+
+单文件和逐条语料的 `local_file` 均使用仓库相对路径，`files_sha256` 中的成员路径以语料目录为基准。使用正斜杠分隔路径，省略 `.`、`..` 和盘符。语料入口、其仓库内的上级目录及逐条目录的成员不得使用符号链接或 Windows 重解析点。
 
 引用去重同时区分来源、目标、解析状态与错误诊断。同一端点的合法引用和非法引用分别保留，不同错误各有独立的机械发现 ID；同一诊断的重复引用仍合并。因此，调整两处引用的排列顺序不会把错误诊断隐藏在合法引用之后。
 
@@ -138,6 +150,12 @@ python scripts/verify.py
 
 ---
 
+### 单独编译合同编
+
+第 463 至 988 条分为五个 Lean 文件，每片最多 120 条。运行 `lake build CnLaw.Generated.CivilCodeContracts.Part001` 可仅编译第一片及其依赖。运行 `lake build CnLaw.Generated.CivilCodeContracts` 可编译全部五片和原有汇总模块。既有调用仍可导入该汇总模块，通过同一命名空间访问 `sec_463`、`sec_988` 和 `sections`。
+
+`python3 scripts/build_skeleton.py --check` 同时核对内容和已移除的生成片。去掉 `--check` 可重新生成；只重写内容发生变化的文件。第 602 条跨片引用第 510 条，条号连续性和引用证明仍按每组 64 项核验。
+
 ## 四、常见工程排障与约定
 
 - **换行符**：Windows 下编辑后务必确保文件为 LF（`\n`）换行，避免触发 `--check` 失败或破坏 WSL 下的 `lean-toolchain`。
@@ -158,3 +176,25 @@ lake build
 《立法法》第 27、44、52 条的搜索条件是赞成票超过出席人数的一半，同时未超过全体人数的一半。约束另取至少三分之二出席且有反对或弃权者的情形。最小人数例是全体 4 人、出席 3 人、赞成 2 人，在线性的整数约束中可以复现，无须指定会议规模。示例检验表决分母。年终奖示例在所有非负整数分上搜索，多发一分钱会使单独计税模型的税后净额降低的输入共有六个。求解器每找到一个输入，就排除它并继续搜索；Lean 独立证明每一对输入的净额关系。法学复核时应保留“居民个人符合单独计税条件并选择该方式”的前提。[2023 年《立法法》](../corpus/legislation_law.md) · [财政部、税务总局公告 2023 年第 30 号第一项及附表](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html)
 
 两个跨条文算例沿用相同的复现命令，分别核验期满续延的例外和旧继承模型中的互斥推定。[规则、事实和核验结果](rule-pairs.md)
+
+## 离线核验候选规范
+
+每行一个 JSON 对象组成一批待核规则。运行下列命令可以检查同一份输入，并把合格记录生成 Lean 文件。示例中的第1、2行通过，第3行将相邻款的“劳务关系”误作本款引文，第4行在2025年9月1日引用当日已废止的第32条第1款。程序保留两条合格记录，每条错误均报告原始行号、字段和原因。只要有拒绝项，两种输出模式的退出码都是 1。空批与全数通过返回 0。
+
+```sh
+python3 scripts/norm_batch.py scripts/tests/fixtures/norm_candidates.jsonl
+python3 scripts/norm_batch.py scripts/tests/fixtures/norm_candidates.jsonl --emit lean > NormSample.lean
+lake env lean NormSample.lean
+```
+
+| 输入 | 约定 |
+| --- | --- |
+| `schema`、`model`、`prompt` | 格式版本为 `cnlaw.norm.v1`，另两个字段记录模型与提示词版本。人工标注也应注明来源。 |
+| `as_of` | ISO 公历日期。按该日核验文本效力。 |
+| `source`、`refs` | 来源和每个引用均包含语料版本 `corpus`、锁定的 `sha256`、整数条号 `article`、可选增设号 `suffix` 与一基路径数组 `path`。空数组代表整条。 |
+| `kind`、`who`、`what`、`quote` | 规范类型、主体、行为和指定节点内的连续逐字引文。空白、标点和款项位置均参与比对。 |
+| 可选字段 | 字符串 `when`、`amt`、`scope`，字符串列表 `cond`、`exc`、`external_facts`。最后一项保留须由外部查明的事实。 |
+
+程序先核对语料文件摘要，再依官方文本的实际条、款、项、目匹配引文。日期证据与 Lean 共用条款效力窗口。找不到更具体的条款规则时继承该版本的窗口，已登记的局部废止只影响自身和下级结构。完全缺少效力依据时报告 `unknown_validity`。 若宽范围引文只出现在已废止或尚未施行的下级条款，程序拒绝该引文。草案、未收录的法域和个案时际适用须另行判断。
+
+Lean 输出保留逐项位置、引用、版本与外部事实，并生成对应的结构、时间窗口和 `Coverage.ok` 证明。现有 `Norm.refs` 只存条或款，完整的项、目路径另存于同条记录的 `targets`。通过项在 JSON 中标为 `semantic_review: pending`。规范类型、主体、行为与例外仍须法学复核。引用核验覆盖输入列出的目标，引用是否完整也由复核确认。完整核验会实际编译示例产物。 [混合样本](../scripts/tests/fixtures/norm_candidates.jsonl) · [议题 #188](https://github.com/lean-cn-law/lean-cn-law/issues/188)

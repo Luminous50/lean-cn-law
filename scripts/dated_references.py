@@ -74,7 +74,7 @@ def collect_repeal_rows(editions, statutes, current_ids):
     return rows, legacy_locations
 
 
-def render_dated_references(
+def collect_dated_reference_data(
     corpora,
     statutes,
     repeal_rows,
@@ -98,9 +98,6 @@ def render_dated_references(
     def norm(law, art, para):
         base, suffix = (art.base, art.suffix) if hasattr(art, "base") else (art, 0)
         return (law, base, suffix, para)
-
-    def key(law, base, suffix, para):
-        return f'⟨{json.dumps(law, ensure_ascii=False)}, {base}, {suffix}, {para}⟩'
 
     def put(t, start, end=None):
         row = (start, end)
@@ -221,6 +218,21 @@ def render_dated_references(
         ep = norm(authority, aa, source_para)
         put(ep, authority_first, legacy_cutoffs.get(ep))
         events.append((ep, target_key, change))
+
+    return endpoints, events, provision_windows
+
+
+def render_dated_references(
+    corpora, statutes, repeal_rows, historical_refs, *,
+    historical_editions=None, edition_events=None,
+):
+    endpoints, events, provision_windows = collect_dated_reference_data(
+        corpora, statutes, repeal_rows, historical_refs,
+        historical_editions=historical_editions, edition_events=edition_events,
+    )
+
+    def key(law, base, suffix, para):
+        return f'⟨{json.dumps(law, ensure_ascii=False)}, {base}, {suffix}, {para}⟩'
 
     lines = [
         "import CnLaw.Kernel.DatedReference",

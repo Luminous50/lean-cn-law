@@ -11,6 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
+from corpus_checksums import inspect_corpus_paths
 from parsers import parse_china_law_dir, parse_single_markdown
 
 
@@ -33,15 +34,15 @@ def definition_report(root: Path = ROOT) -> dict[str, Any]:
     for entry in manifest["corpora"]:
         law_id = entry["id"]
         relative_path = entry["local_file"]
-        path = root / relative_path
         corpus_format = entry.get("format", "single_md")
+        if corpus_format == "unnumbered_reply":
+            skipped_unnumbered.append(law_id)
+            continue
+        path, _ = inspect_corpus_paths(root, entry)
         if corpus_format == "single_md":
             articles = parse_single_markdown(law_id, path, relative_path)
         elif corpus_format == "per_article_dir":
             articles = parse_china_law_dir(law_id, path, rel_root=root)
-        elif corpus_format == "unnumbered_reply":
-            skipped_unnumbered.append(law_id)
-            continue
         else:
             raise ValueError(f"Unsupported corpus format for {law_id}: {corpus_format}")
 

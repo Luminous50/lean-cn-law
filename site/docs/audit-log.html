@@ -71,7 +71,10 @@
           <li><a href="#sec-20">《企业破产法》两部配套司法解释联合核验</a></li>
           <li><a href="#sec-21">《公司法》失权减资表决分母法学复核与通用多解释内核（2026-12-11）</a></li>
           <li><a href="#sec-22">合同提存的成立、领取与取回</a></li>
-          <li><a href="#sec-23">离职竞业限制补偿</a></li>
+          <li><a href="#sec-23">租赁期限与转租的五项边界</a></li>
+          <li><a href="#sec-24">遗产分割、必要保留与税债清偿</a></li>
+          <li><a href="#sec-25">跨单位年休假的资格与余数</a></li>
+          <li><a href="#sec-26">离职竞业限制补偿</a></li>
       </ul>
     </aside>
 
@@ -146,11 +149,22 @@
 <p><a href="https://github.com/YinkaiYu/lean-cn-law/issues/19" target="_blank" rel="noopener">反馈 #19</a> 指出，一期“先死亡”谓词忽略了另一方。<a href="https://github.com/YinkaiYu/lean-cn-law/pull/25" target="_blank" rel="noopener">PR #25</a> 保留原定理供重现误报，用新模型核对双方有无其他继承人的四种组合。双方均无时，该读法下的模型不作推定。三人事故算例验证“其他继承人”的两种范围会改变夫妻间的成对推定，遗产分配仍须补充事实。登记项 <code>a74b04053355</code> 保留编号，现行定性待复核，后续须核实未决分支的解释依据。<a href="../research/phase-1.html#findings">现行报告</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/results/faults.json" target="_blank" rel="noopener">发现登记</a></p>
 <h2 id="sec-20">《企业破产法》两部配套司法解释联合核验</h2>
 <p>根据<a href="https://github.com/YinkaiYu/lean-cn-law/issues/27" target="_blank" rel="noopener">社区复核 #27</a>与<a href="https://github.com/YinkaiYu/lean-cn-law/issues/21" target="_blank" rel="noopener">讨论 #21</a>，收录2020年修正的《破产法规定（二）》48条与主法施行时尚未审结案件规定16条并固定正文指纹。第24条第3款对返还非正常收入形成的债权已有明文，模型分流各类收入，复用主法第113条第3款的工资基准，区分工资部分和可作普通债权清偿的金额。过渡规定第15条限定于相关未决案件的董监高欠薪。规定（二）第10条明确两种转入程序的参照日，联合模型复用主法回溯窗口，验证日期选择、支持范围及未决分支。返还额低于平均工资基准、其他一般欠薪、参照日及其后行为不在相应证明范围内。<a href="../research/phase-1.html#mapping">条文与证明映射</a></p>
+<h3>第三阶段复核 · 债权人分次收款如何扣减两层债务</h3>
+<p>独立复核覆盖工资生活费保护、受领主体与精确比例分配。分次受领按同一裁判基准累计，已获判 10 分时累计收取 12 分会被拦截。 <code>VERDICT: CONVERGED</code>. <a href="https://github.com/lean-cn-law/lean-cn-law/issues/227" target="_blank" rel="noopener">#227</a></p>
 <h2 id="sec-21">《公司法》失权减资表决分母法学复核与通用多解释内核（2026-12-11）</h2>
 <p>根据<a href="https://github.com/lean-cn-law/lean-cn-law/issues/160" target="_blank" rel="noopener">法学复核 #160</a>与<a href="https://github.com/lean-cn-law/lean-cn-law/issues/169" target="_blank" rel="noopener">多解释架构建议 #169</a>，复核并修正《公司法》第 52 条第 2 款与第 66 条第 3 款登记项（<code>98879a7ec5f6</code>）：国家市场监督管理总局国市监注发〔2026〕5号附件 2《经营主体登记提交材料规范（2026年版）》第 9 页第 3 项（7）③已明确自 2026 年 5 月 1 日起，有限责任公司因股东失权减少注册资本的决议扣除失权股权、以剩余有效表决权计三分之二（章程另有规定的从其规定）。经人类维护者决定（见<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/decisions.md" target="_blank" rel="noopener">项目决策记录</a>）：（1）保留原未扣减分母定理作条件对照，将 <code>98879a7ec5f6</code> 移入 <code>underReview</code>（移出已确认统计）；（2）新增通用多解释内核 <code>CnLaw/Kernel/Interpretation.lean</code>（12 条通用定理，含适用域隔离 <code>out_of_scope_branch_isolated</code>），并在 <code>CompanyLaw.lean</code> 第十二节新增 13 条定理，补齐计票良构性、零剩余与不足三分之二反面边界，区分表决权权重与注册资本、2026 年 5 月 1 日施行界点及章程例外，证明单分支字面死锁在现行登记口径下不具稳健性（<code>art52_art66_deadlock_not_robust</code>）；（3）更新维护者手册强制联核行政规范性文件与登记规范，并将首页示范案例更换为《企业破产法》第 59 条第 3 款与第 64 条第 1 款逻辑错位及 2026 年二审稿第 81 条对照。<a href="../research/phase-1.html#mapping">条文与证明映射</a></p>
+<h3>第三阶段复核 · 《立法法》第 65 条第四款从哪一款改来</h3>
+<p>复核了修改决定第 1、19、24 项。第 19 项新增第 65 条第四款。旧第 72 条第一款只有一条正式承继，新第 80 条的唯一一款可按款定位。 <code>VERDICT: CONVERGED</code>. <a href="https://github.com/lean-cn-law/lean-cn-law/issues/137" target="_blank" rel="noopener">#137</a></p>
 <h2 id="sec-22">合同提存的成立、领取与取回</h2>
 <p>欠100件且依法提存40件时，视为已交付40件。核验原物与变价路径、领取时的担保以及五年未行使领取权时的法定例外。 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/187" target="_blank" rel="noopener">#187</a> · <a href="https://www.court.gov.cn/zixun/xiangqing/233181.html" target="_blank" rel="noopener">《民法典》第570至574条</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#合同提存的成立领取与取回" target="_blank" rel="noopener">条文、算例与适用前提</a></p>
-<h2 id="sec-23">离职竞业限制补偿</h2>
+<h2 id="sec-23">租赁期限与转租的五项边界</h2>
+<p>独立审查对照民法典第705、707、716–718条和2020年修正的城镇房屋租赁司法解释第3条，复现了原租期剩八个月、转租十二个月的算例。首轮发现异议记录缺失与已核实无异议容易混淆。修订后分开记录这两种状态，并支持在同一末日区分营业截止时刻与截止后的一分钟。复核同时检查了临时建筑获准延长使用期的条件、15条公开定理的公理登记及双语报告，结论为 <code>VERDICT: CONVERGED</code>。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/165" target="_blank" rel="noopener">认领议题 #165</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#租赁期限与转租" target="_blank" rel="noopener">条文与证明</a></p>
+<h2 id="sec-24">遗产分割、必要保留与税债清偿</h2>
+<p>独立审查将民法典第1153、1159、1161–1163条与继承编解释（一）、最高法遗产管理人典型案例二逐项对读。首轮发现直接拿继承人的全部所得计算清偿，可能动用其必要保留额。修订后的入口核对分配给该人的税债与所得内的保留额，全部所得均受保护时强制清偿额为零。复核覆盖比例清偿不足一分、遗产不足、放弃继承待认定和自愿支付，核对了15条公开定理及中英文报告，结论为 <code>VERDICT: CONVERGED</code>。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/166" target="_blank" rel="noopener">认领议题 #166</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#遗产分割与税债清偿" target="_blank" rel="noopener">条文与证明</a></p>
+<h2 id="sec-25">跨单位年休假的资格与余数</h2>
+<p>对经核实的连续工龄、累计工龄和年度排除分别建模。原单位151日、新单位214日时，10天档分别折得4天和5天，15天档分别折得6天和8天。平年只换一次单位时，三个档位都仅在第73、146、219、292日切分保全整天。把前段余数承接一次可在数学上恢复全年份额，其中原单位折得6天却已安排8天时，假设承接后的后段9天与已安排天数合计为17。 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/170" target="_blank" rel="noopener">议题 #170</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#跨单位年休假的档位与余数" target="_blank" rel="noopener">第三阶段条文映射</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/AnnualLeaveTransfer.lean" target="_blank" rel="noopener">Lean 证明</a></p>
+<p>独立复核逐项比对法源，并将三个档位的两段折算与社区五天档贡献中的通用公式交叉证明一致。对年内跨档、已多安排休假、首末切分及双语归档复核后，结论为 <code>VERDICT: CONVERGED</code>。</p>
+<h2 id="sec-26">离职竞业限制补偿</h2>
 <p>上海案例11个月的竞业补偿差额为120,010元。模型分别核验全国默认标准、深圳特区门槛及欠付后可请求解除的条件。 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/175" target="_blank" rel="noopener">#175</a> · <a href="https://www.court.gov.cn/zixun/xiangqing/282121.html" target="_blank" rel="noopener">解释（一）第36至38条</a> · <a href="https://www.court.gov.cn/fabu/xiangqing/472691.html" target="_blank" rel="noopener">解释（二）第13条</a> · <a href="https://m.thepaper.cn/newsDetail_forward_27013295" target="_blank" rel="noopener">上海二中院案例</a> · <a href="https://www.sz.gov.cn/zfgb/2020/gb1164/content/post_8047987.html" target="_blank" rel="noopener">深圳条例第2、24条</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#离职竞业限制补偿" target="_blank" rel="noopener">条文、算例与适用前提</a></p>
     </article>
   </main>

@@ -486,4 +486,91 @@ theorem security_section_heading_boundaries :
     (pinPath "civil_code_security_interp" ⟨54, 0⟩ [1, 4]).map TextPosition.path = some [1, 4] := by
   decide
 
+private def legislationAmendment : Option Edition.Event :=
+  Generated.EditionHistory.events.find? (·.id == "legislation_law_2023_amendment")
+
+private def successorsInLegislationAmendment (position : Option TextPosition) :
+    List (Nat × List Nat) :=
+  ((legislationAmendment.map fun event =>
+    position.toList.flatMap event.successors).getD []).map (fun pos => (pos.article.base, pos.path))
+
+private def predecessorsInLegislationAmendment (position : Option TextPosition) :
+    List (Nat × List Nat) :=
+  ((legislationAmendment.map fun event =>
+    position.toList.flatMap event.predecessors).getD []).map (fun pos => (pos.article.base, pos.path))
+
+theorem legislation_edition_switch :
+    pinAt "legislation_law" 20150314 ⟨61, 0⟩ [] = none ∧
+    (pinAt "legislation_law" 20150315 ⟨61, 0⟩ []).map TextPosition.corpusId =
+      some "legislation_law_2015" ∧
+    (pinAt "legislation_law" 20230314 ⟨61, 0⟩ []).map TextPosition.corpusId =
+      some "legislation_law_2015" ∧
+    (pinAt "legislation_law" 20230315 ⟨65, 0⟩ []).map TextPosition.corpusId =
+      some "legislation_law" := by decide
+
+theorem legislation_renumbering_and_split :
+    successorsInLegislationAmendment (pinPath "legislation_law_2015" ⟨61, 0⟩ []) =
+      [(65, [])] ∧
+    predecessorsInLegislationAmendment (pinPath "legislation_law" ⟨65, 0⟩ []) =
+      [(61, [])] ∧
+    successorsInLegislationAmendment (pinPath "legislation_law_2015" ⟨3, 0⟩ []) =
+      [(3, []), (4, [])] ∧
+    successorsInLegislationAmendment (pinPath "legislation_law_2015" ⟨72, 0⟩ []) =
+      [(80, []), (81, [])] ∧
+    successorsInLegislationAmendment (pinPath "legislation_law_2015" ⟨72, 0⟩ [1]) =
+      [(80, [])] ∧
+    predecessorsInLegislationAmendment (pinPath "legislation_law" ⟨81, 0⟩ [1]) =
+      [(72, [2])] ∧
+    predecessorsInLegislationAmendment (pinPath "legislation_law" ⟨81, 0⟩ [5]) =
+      [(72, [6])] := by decide
+
+/-- Edition selection on the day before and the day of the 2023 amendment. -/
+theorem legislation_edition_cutover :
+    (pinAt "legislation_law" 20230314 ⟨61, 0⟩ [3]).map TextPosition.corpusId =
+      some "legislation_law_2015" ∧
+    (pinAt "legislation_law" 20230315 ⟨65, 0⟩ [4]).map TextPosition.corpusId =
+      some "legislation_law" := by decide
+
+private def legislationOrigins (article : Nat) (path : List Nat) :
+    Option (List (Nat × List Nat)) := do
+  let event ← Generated.EditionHistory.events.find? (·.id == "legislation_law_2023_amendment")
+  let target ← pinPath "legislation_law" ⟨article, 0⟩ path
+  let origins ← event.origins? target
+  return origins.map (fun p => (p.article.base, p.path))
+
+/-- Paragraph-level view of the 2023 legislative amendment. Item 24 designates
+Article 80 as a whole. Its sole paragraph may be addressed separately without
+recording a second succession arc for the same text. -/
+def legislationParagraphOrigins (article paragraph : Nat) : Option (List (Nat × List Nat)) := do
+  if article == 80 && paragraph == 1 then
+    guard ((pinPath "legislation_law" ⟨80, 0⟩ [1]).isSome &&
+      (pinPath "legislation_law" ⟨80, 0⟩ [2]).isNone)
+    let whole ← legislationOrigins 80 []
+    let paragraphs := whole.filter (fun entry => !entry.2.isEmpty)
+    if paragraphs.isEmpty then none else some paragraphs
+  else legislationOrigins article [paragraph]
+
+theorem legislation_paragraph_origins :
+    legislationParagraphOrigins 80 1 = some [(72, [1])] ∧
+    legislationParagraphOrigins 80 2 = none ∧
+    (List.range 5).all (fun i =>
+      legislationParagraphOrigins 81 (i + 1) == some [(72, [i + 2])]) = true := by decide
+
+/-- Decision items 1, 19 and 24; the last two queries distinguish added from unrecorded. -/
+theorem legislation_recorded_origins :
+    legislationOrigins 3 [] = some [(3, [])] ∧ legislationOrigins 4 [] = some [(3, [])] ∧
+    legislationOrigins 65 [] = some [(61, [])] ∧ legislationOrigins 65 [4] = some [] ∧
+    legislationOrigins 81 [5] = some [(72, [6])] ∧
+    legislationOrigins 64 [] = none := by decide
+
+private def legislationAfter (n : Nat) : Option (List Nat) := do
+  let event ← Generated.EditionHistory.events.find? (·.id == "legislation_law_2023_amendment")
+  let old ← pinPath "legislation_law_2015" ⟨n, 0⟩ []
+  let targets ← event.successors? old
+  return targets.map (fun p => p.article.base)
+
+theorem legislation_split_and_unknown_source :
+    legislationAfter 3 = some [3, 4] ∧ legislationAfter 61 = some [65] ∧
+    legislationAfter 72 = some [80, 81] ∧ legislationAfter 65 = none := by decide
+
 end CnLaw.CorpusPosition

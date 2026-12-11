@@ -485,6 +485,22 @@ SPECS.extend([
 ])
 
 SPECS.append(CorpusSpec(
+    id="legislation_law_2015", local_file="legislation_law_2015.md",
+    lawrefbook_path="", china_law_path="", title_zh="中华人民共和国立法法（2015年修正）",
+    title_en="Legislation Law of the People's Republic of China (2015 revision)",
+    norm_level="nationalLaw", enacted_date="2000-03-15", amended_date="2015-03-15",
+    effective_date="2015-03-15", expected_start_article=1,
+    document_number="中华人民共和国主席令第二十号（2015年修改决定）",
+    historical_edition_of="legislation_law",
+    official_source=OfficialSource(
+        url="https://www.ssf.gov.cn/portal/zcfg/zcfg/webinfo/2015/03/1632636003811927.htm",
+        body_selector="class:TRS_Editor", start_marker="第一章 总则",
+        end_marker="第一百零五条 本法自2000年7月1日起施行。",
+        expected_text_sha256="0d7b96225142142e2a5a8413381deb496c2555a94ff8070d7ea1527c8029cfdd",
+    ),
+))
+
+SPECS.append(CorpusSpec(
     id="labor_contract_law_2007", local_file="labor_contract_law_2007.md",
     lawrefbook_path="", china_law_path="", title_zh="中华人民共和国劳动合同法",
     title_en="Labor Contract Law of the People's Republic of China (2007 edition)",
