@@ -611,6 +611,16 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 - **Forfeiture-Clause Invariance & Double Conservation**: Proves that pre-maturity forfeiture clauses (Arts. 401, 428) neither transfer direct title nor extinguish statutory priority, and universally preserve both `payout + surplus = proceeds` and `payout + deficiency = debt` (e.g., 600,000 RMB debt on 1,000,000 RMB collateral returns 400,000 RMB surplus to the owner, [`art401_art428_forfeiture_clause_invariance`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean), [`art413_art455_liquidation_double_conservation`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)).
 - **60-Day Lien Grace, Art. 419 Limitation & Art. 423 2-Year Crystallization Cliffs**: Verifies day-59 vs. day-60 lien realization and day-0 perishable waiver ([`art453_lien_60day_and_perishable_cliff_concrete`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)), Art. 419 limitation expiry ([`art419_mortgage_limitation_protection`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)), and Art. 423 day-729 vs. day-730 crystallization with immediate statutory-event override ([`art423_max_mortgage_2year_cliff_concrete`](../../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)).
 
+
+---
+
+### Civil Code Property Book Verification: Usufruct Terms, Habitation Right & 1-Year Possession Exclusion Period (Arts. 235, 332, 359, 368–370, 462)
+
+`CnLaw/Semantics/UsufructHabitationPossession.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) of rural land contract term ladders, residential automatic renewal, habitation right registration/non-transferability/extinguishment and mortgage priority, and the 1-year exclusion period for possession recovery.
+
+- **Usufruct Term Ladder & Habitation Right Boundaries**: Proves the statutory inclusion ladder `arable (30y) ⊆ grassland (30–50y) ⊆ forest (30–70y)` and residential auto-renewal ([`art332_rural_term_inclusion_ladder`](../../CnLaw/Semantics/UsufructHabitationPossession.lean)), establishes that unregistered (`none`) habitation rights never activate, transfer/inheritance remains universally prohibited regardless of attempted clauses, death always extinguishes the right, and habitation vs. mortgage priority follows strict registration order ([`art369_transfer_and_inheritance_always_prohibited`](../../CnLaw/Semantics/UsufructHabitationPossession.lean), [`habitation_mortgage_strict_registration_order`](../../CnLaw/Semantics/UsufructHabitationPossession.lean)).
+- **Art. 462(2) 1-Year Exclusion Period Immunity to Tolling**: Proves that possession recovery survives on day 365 and extinguishes on day 366 regardless of any claimed suspension days, while the owner's Art. 235 vindication claim is unaffected ([`art462_exclusion_period_immune_to_suspension`](../../CnLaw/Semantics/UsufructHabitationPossession.lean), [`art462_vs_art235_one_year_cliff_concrete`](../../CnLaw/Semantics/UsufructHabitationPossession.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.

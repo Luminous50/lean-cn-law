@@ -485,4 +485,7 @@ def main : IO Unit := do
   IO.println "《民法典》第401/413/419/423/428/453条流押流质清算、留置60日与最高额确定"
   IO.println s!"    - 60万债权/100万担保物含流押条款清算: {repr (CnLaw.Semantics.SecurityLiquidationAndLimits.settleWithForfeitureRule .mortgage true 60_000_000 100_000_000)}"
   IO.println s!"    - 留置权无约定非易腐第59日 vs 第60日变现: {CnLaw.Semantics.SecurityLiquidationAndLimits.canRealizeLien ⟨false, none, 59, true⟩} vs {CnLaw.Semantics.SecurityLiquidationAndLimits.canRealizeLien ⟨false, none, 60, true⟩}"
+  IO.println "《民法典》第332/359/368-370/462条用益物权期限、居住权及占有1年除斥期间"
+  IO.println s!"    - 居住权(第100日) vs 抵押权(第200日/第50日): {repr (CnLaw.Semantics.UsufructHabitationPossession.compareHabitationAndMortgage (some 100) (some 200))} / {repr (CnLaw.Semantics.UsufructHabitationPossession.compareHabitationAndMortgage (some 100) (some 50))}"
+  IO.println s!"    - 第462条占有返还第365日 vs 第366日(含100日中止主张): {CnLaw.Semantics.UsufructHabitationPossession.isPossessionRecoveryAlive 100 (some 465) 0} vs {CnLaw.Semantics.UsufructHabitationPossession.isPossessionRecoveryAlive 100 (some 466) 100}"
   IO.println "======================================================================"

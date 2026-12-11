@@ -615,6 +615,16 @@
 - **流押/流质条款零影响不变性与清算双守恒**：全称证明履行期届满前订立流押（第 401 条）或流质（第 428 条）条款既不能直接取得所有权、亦不消灭优先受偿权，且严格满足“受偿额 + 退还余额 = 变价款”与“受偿额 + 债务人补足额 = 债权额”双守恒（如 60 万元债权对应 100 万元担保物，债权人仅得 60 万元、须退还 40 万元，[`art401_art428_forfeiture_clause_invariance`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)、[`art413_art455_liquidation_double_conservation`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)）。
 - **留置权 60 日宽限期、抵押权时效与最高额抵押 2 年确定断崖**：验证非易腐动产无约定时第 59 日禁变现、第 60 日可变现而鲜活易腐动产豁免宽限期（[`art453_lien_60day_and_perishable_cliff_concrete`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)）；抵押权逾主债权时效不予保护（[`art419_mortgage_limitation_protection`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)）；最高额抵押无约定期限时第 729 日请求不确定、第 730 日（满 2 年）请求确定，发生查封/破产等法定事由则即时确定（[`art423_max_mortgage_2year_cliff_concrete`](../CnLaw/Semantics/SecurityLiquidationAndLimits.lean)）。
 
+
+---
+
+### 《民法典》物权编增补核验：用益物权期限、居住权设立消灭及占有 1 年除斥期间（第 235、332、359、368–370、462 条）
+
+本专题在 `CnLaw/Semantics/UsufructHabitationPossession.lean` 中对农村土地承包经营权法定年限阶梯、建设用地使用权届满续期二分、居住权登记设立/不得转让继承/死亡与届满消灭及与抵押权登记顺位交互，以及占有返还原物 1 年除斥期间进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录）。
+
+- **用益物权法定年限阶梯与居住权强制边界**：证明耕地 30 年 ⊆ 草地 30–50 年 ⊆ 林地 30–70 年包含阶梯，住宅建设用地届满自动续期、非住宅依法办理（[`art332_art359_usufruct_terms_and_renewal_concrete`](../CnLaw/Semantics/UsufructHabitationPossession.lean)、[`art332_rural_term_inclusion_ladder`](../CnLaw/Semantics/UsufructHabitationPossession.lean)）；证明未登记（`none`）居住权恒未设立、不得转让继承不可意定排除、居住权人死亡恒消灭，且与抵押权严格按登记日先后确定顺位（[`art369_transfer_and_inheritance_always_prohibited`](../CnLaw/Semantics/UsufructHabitationPossession.lean)、[`habitation_mortgage_strict_registration_order`](../CnLaw/Semantics/UsufructHabitationPossession.lean)）。
+- **第 462 条第 2 款占有 1 年除斥期间抗中止不变性**：证明占有返还原物请求权于第 365 日存续、第 366 日起即便主张任意天数中止/中断仍绝对消灭，而所有权人依第 235 条的返还原物请求权不受该 1 年除斥期间消灭（[`art462_exclusion_period_immune_to_suspension`](../CnLaw/Semantics/UsufructHabitationPossession.lean)、[`art462_vs_art235_one_year_cliff_concrete`](../CnLaw/Semantics/UsufructHabitationPossession.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
