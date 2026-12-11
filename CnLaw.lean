@@ -4,6 +4,7 @@ import CnLaw.Kernel.Interpretation
 import CnLaw.Kernel.Norm
 import CnLaw.Kernel.Index
 import CnLaw.Kernel.DatedReference
+import CnLaw.Kernel.Organization
 import CnLaw.Generated.LaborContractLaw
 import CnLaw.Generated.LaborContractLawImpl
 import CnLaw.Generated.LaborArbitrationLaw
@@ -141,3 +142,5 @@ import CnLaw.Semantics.WheelchairRegistration
 import CnLaw.Semantics.VatGeneralMainline
 
 import CnLaw.Semantics.PensionSystemTransition
+
+import CnLaw.Semantics.OrganizationAuthority
