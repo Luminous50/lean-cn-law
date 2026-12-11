@@ -38,6 +38,22 @@ private def formatExactFen (num den : Nat) : String :=
     let g := Nat.gcd num den
     s!"{num / g}/{den / g} 分"
 
+open CnLaw.Semantics.LaborDispatchRatio in
+private def showDispatchRatio : IO Unit := do
+  let atCap : Counts := ⟨90, 10, 0, 0⟩
+  let describe := fun (result : CnLaw.Semantics.LaborDispatchRatio.Result) => match result with
+    | .withinCap r => s!"{r.numerator}/{r.denominator} 未超限"
+    | .aboveCap r => s!"{r.numerator}/{r.denominator} 超限"
+    | .exempt _ => "比例限制不适用"
+    | .noWorkforce => "用工总量为零，不计算比例"
+    | .requiresReview => "待核定"
+    | .outsideModel => "不在模型范围内"
+  let ordinary := fun c => describe (assess .ordinary (some c))
+  IO.println "《劳务派遣暂行规定》第4、25、27条：同一已核定用工单位的比例"
+  IO.println s!"    - 90名直签加10名派遣：{ordinary atCap}；另增1名派遣：{ordinary { atCap with declaredDispatch := 11 }}"
+  IO.println s!"    - 另有1名真正外包人员：{ordinary { atCap with genuineOutsourcing := 1 }}；如果查明实为派遣：{ordinary { atCap with confirmedAsDispatch := 1 }}"
+  IO.println s!"    - 已核定为外国企业常驻代表机构的派遣使用：{describe (assess (.exempt .foreignEnterpriseResidentRepresentativeOffice) none)}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -441,4 +457,6 @@ def main : IO Unit := do
   IO.println s!"    - 职保转居保：职保账户全额划转{formatFen toResident.transferredFen}；合计{toResident.credited.length}个月，其中居保来源{l.residentOnly.length}个月。"
   IO.println s!"    - 居保转职保：居保账户全额划转{formatFen toEmployee.transferredFen}；仅计职保{toEmployee.credited.length}个月。"
   IO.println s!"    - 两向均退还居民个人缴费{formatExactFen toResident.personalRefundTwelfths 12}、集体补助{formatExactFen toResident.collectiveRefundTwelfths 12}；清退后转入方账户为{formatExactFen toResident.destinationAfterTwelfths 12}。"
+
+  showDispatchRatio
   IO.println "======================================================================"
