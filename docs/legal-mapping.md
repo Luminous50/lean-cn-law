@@ -848,6 +848,21 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 适用边界：以公司依法设三人以上董事会（不含第 75、128 条单名董事公司）、会议经合法召集通知、关联关系、代理人为实际出席的其他董事、书面授权范围及席位未重复代理均已经核实为前提；不涉及第 135 条重大资产/担保及第 162 条股份回购等特别门槛，不新增 `SEMANTIC_FAULTS`。
 
+## 非全日制用工的工时、小时工资与结算周期
+
+本节使用《劳动合同法》2012 年修正本，修正决定自 2013 年 7 月 1 日起施行。模型直接定位库内第 68 条以及第 72 条第 1、2 款，既有第 70 条试用期模型不变。[仓内法条](../corpus/labor_contract_law.md) · [官方修正本](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) · [Lean 模块](../CnLaw/Semantics/NonFullTimeWork.lean) · [#311](https://github.com/lean-cn-law/lean-cn-law/issues/311)
+
+| 条款 | 核验规则 | 模型与定理 |
+|---|---|---|
+| 第 68 条（日均） | 同一用人单位一般平均每日不超过 4 小时。核实平均所用期间和应计日数后，以工作分钟数比较 `240 × 日数`，不做除法取整，也不把 4 小时当作单日硬上限。 | `checkDaily`、`daily_pending_iff`、`daily_threshold`、`daily_boundary` |
+| 第 68 条（周累计） | 同一用人单位经核实的一周累计不超过 24 小时。24 小时达标，24 小时零 1 分钟超限。 | `checkWeekly`、`weekly_pending_iff`、`weekly_threshold`、`weekly_boundary` |
+| 第 72 条第 1 款 | 小时计酬标准按整数分/小时与单位所在地人民政府规定的适用最低小时工资标准比较。恰等于标准达标，低 1 分未达标。例如假设标准为 25.00 元/小时，25.00 元达标，24.99 元未达标。 | `checkHourlyWage`、`hourly_wage_pending_iff`、`hourly_wage_threshold`、`hourly_wage_boundary` |
+| 第 72 条第 2 款 | 结算支付周期以核实后的日数输入，不以任意两笔转账间隔代替。15 日达标，16 日超限。只有经核实整个周期长度为 0 时才传入 0；在结算当日付款并不缩短周期。 | `checkPaymentCycle`、`payment_cycle_pending_iff`、`payment_cycle_threshold`、`payment_cycle_boundary` |
+
+《最低工资规定》第 5、7、12 条区分小时与月标准，并涉及地区差异及正常劳动下的比较口径。首先核定单位归属、当地标准和适用期间、可比工资项目以及实际结算支付周期。最低小时工资不由月标准倒算，分/小时输入不对无法以整数分精确表达的费率取整。日均分母为零、分钟数超过相应天数或一周所能容纳的时间、或最低小时工资输入为零，均作为无效输入待核，并非法条新增门槛。[《最低工资规定》](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230630480094696.pdf)
+
+`assess` 为一名劳动者在一家用人单位分别输出四项结果。归属待核时四项均待核，不合并不同单位的工作时间。第 72 条适用性待核时两项报酬结果均待核，不影响工时比较。其余缺失事实只影响对应项。例如，已核定按 7 日作平均的算例中，累计 1,441 分钟超出周上限，但日均仍达标。是否以小时计酬为主、是否存在劳动关系及用工性质均不由该模型推定。这是规则核验，不登记为缺陷。
+
 ## 首次用工未签书面劳动合同的二倍工资期间
 
 适用范围是同一用人单位首次用工并连续至补签或满一年边界，且已核定个案适用法释〔2025〕12 号。法源为《劳动合同法》2012 年修正本（2013-07-01 起施行）、国务院令第 535 号（2008-09-18 起施行）和《劳动争议司法解释（二）》（2025-09-01 起施行）。这是现行规则核验，不涉及续签、劳动关系提前终止、工资基数或仲裁时效。[劳动合同法](../corpus/labor_contract_law.md) · [实施条例](../corpus/labor_contract_law_impl.md) · [解释（二）](../corpus/labor_dispute_interp2.md) · [Lean 模块](../CnLaw/Semantics/FirstHireDoubleWage.lean)
