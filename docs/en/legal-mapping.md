@@ -1081,3 +1081,17 @@ Corpus sources: `corpus/civil_code_property.md` (Arts. 401, 413, 419, 423, 428, 
 | Art. 423: 2-year (730-day) crystallization cliff, dual-`none` uncrystallized branch, and immediate statutory-event crystallization | `isMaxMortgageCrystallized` | `art423_max_mortgage_2year_cliff_concrete`, `art423_none_period_none_request_uncrystallized`, `art423_statutory_event_immediately_crystallizes` |
 
 **Scope boundaries:** Post-maturity debt-for-property agreements, main-claim limitation tolling, leap-year calendar differences (730-day model), and auction procedural costs remain external determinations.
+---
+
+## Civil Code Usufruct Terms, Habitation Right & 1-Year Possession Exclusion (`CnLaw/Semantics/UsufructHabitationPossession.lean`)
+
+Corpus sources: `corpus/civil_code_property.md` (Arts. 235, 332, 359, 366–371, 462). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 332, 359: arable/grassland/forest term ladder, inclusion relation, and residential auto-renewal split | `isValidRuralContractTerm`, `evaluateConstructionLandRenewal` | `art332_art359_usufruct_terms_and_renewal_concrete`, `art332_rural_term_inclusion_ladder` |
+| Arts. 368–370: unregistered `none` non-activation, mandatory non-transfer/non-inheritance bar, death extinguishment, and lease proviso anchor | `isHabitationActive`, `habitationDispositionPermissions` | `art368_unregistered_habitation_never_active`, `art369_transfer_and_inheritance_always_prohibited`, `art370_death_always_extinguishes_habitation`, `art368_to_370_habitation_and_mortgage_priority_concrete` |
+| Habitation vs. mortgage registration priority: prior habitation survives mortgage; prior mortgage prevails | `compareHabitationAndMortgage` | `habitation_mortgage_strict_registration_order` |
+| Art. 462(2) vs. Art. 235: 1-year exclusion period immune to suspension, `none` claim branch, and day-365 vs. day-366 cliff | `isPossessionRecoveryAlive`, `isOwnerVindicationBarredByArt462` | `art462_exclusion_period_immune_to_suspension`, `art462_none_claim_not_alive`, `art462_vs_art235_one_year_cliff_concrete` |
+
+**Scope boundaries:** Residential renewal fee rules, non-residential renewal approvals, testamentary habitation validity (Art. 371), leap-year calendar differences (365-day model), and nuisance/damages remedies remain external.
