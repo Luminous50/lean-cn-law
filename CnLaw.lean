@@ -29,9 +29,11 @@ import CnLaw.Semantics.SmallLowProfitCIT
 import CnLaw.Semantics.LaborContract
 import CnLaw.Semantics.AnnualLeave
 import CnLaw.Semantics.AnnualLeaveTransfer
+import CnLaw.Semantics.VatRateEdges
 import CnLaw.Semantics.IncomeTax
 import CnLaw.Semantics.TaxRecovery
 import CnLaw.Semantics.Succession
+import CnLaw.Semantics.LegacyAcceptance
 import CnLaw.Semantics.Bankruptcy
 import CnLaw.Semantics.ReorganizationPlan
 import CnLaw.Semantics.LaborDispute
@@ -101,6 +103,8 @@ import CnLaw.Semantics.ShanghaiDisabilityFund
 import CnLaw.Semantics.TrafficVictimReservation
 
 import CnLaw.Semantics.UnpaidWagesSentencing
+
+import CnLaw.Semantics.VatAdditionalCredit
 
 import CnLaw.Semantics.VatCurrentSettlement
 import CnLaw.Semantics.VatCreditTransition
