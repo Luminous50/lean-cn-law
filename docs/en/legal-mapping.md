@@ -1191,3 +1191,17 @@ Corpus source: `corpus/civil_code_family.md` (Arts. 1079–1082). Positive rule 
 | Art. 1082: pregnancy, one-year post-childbirth (365-day approx.), six-month post-termination (180-day approx.) bars, exceptions, and all-`none` fallback | `isHusbandDivorceFilingBarred` | `art1082_bar_and_exceptions_concrete`, `art1082_wife_filing_or_court_necessity_lifts_bar`, `art1082_pregnancy_always_bars_husband_without_exception`, `art1082_all_none_not_pregnant_not_barred` |
 
 **Scope boundaries:** Two years (730 days), one year (365 days), and six months (180 days) are common-year arithmetic approximations; substantive emotional breakdown, military major fault, and judicial necessity are supplied as boolean findings.
+---
+
+## Civil Code Creditor Revocation Right, 1yr/5yr Periods & Scope (`CnLaw/Semantics/CreditorRevocation.lean`)
+
+Corpus sources: `corpus/civil_code_contracts.md` (Arts. 538–542) and `corpus/civil_code_contract_general_interp.md` (Arts. 42, 45). Positive rule verification (10 public theorems, paired with `CreditorSubrogation.lean` and aligned with `CivilTimeLimits.lean`); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 538–539 & Interp. Art. 42: gratuitous/onerous grounds, counterparty knowledge, 70%/130% exact cross-multiplication, and related-party exemption | `isUnreasonablyLowPrice`, `isUnreasonablyHighPrice`, `hasSubstantiveRevocationRight` | `interp42_price_threshold_cross_mul_concrete`, `art538_gratuitous_no_counterparty_knowledge_needed`, `art539_onerous_requires_counterparty_knowledge`, `interp42_related_party_not_bound_by_70_130_threshold` |
+| Art. 540 & Interp. Art. 45: divisible claim-capped revocation and indivisible full revocation | `revocableAmount` | `art540_divisible_revocable_le_claim`, `interp45_indivisible_revokes_full_act` |
+| Art. 541: one-year (365-day approx.) and five-year (1825-day approx.) dual cutoffs and `none` fallback | `evaluateRevocationPeriod` | `art541_one_year_and_five_year_cliff_concrete`, `art541_five_year_absolute_cap_extinguishes`, `art541_unexercised_none_is_unexercised` |
+| Art. 542: ab initio invalidity upon revocation | `isBindingAfterRevocation` | `art542_revoked_act_void_ab_initio` |
+
+**Scope boundaries:** One year (365 days) and five years (1825 days) are common-year arithmetic approximations; impairment of claim, counterparty knowledge, necessary expense quantification, and jurisdiction/joinder rules (Interp. Arts. 44, 46) remain external determinations.

@@ -671,6 +671,16 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 - **Art. 1079 Two-Year Separation & One-Year Post-Denial Refiling Cliffs**: Uses common-year arithmetic approximations (730 / 365 days) to verify day 729 (`false`) vs. day 730 (`true`) for separation due to discord, and day 364 (`false`) vs. day 365 (`true`) for post-denial separation, while universally proving missing-spouse and post-denial refiling grants as well as the mediation-failure gate ([`art1079_separation_2yr_and_refiling_1yr_concrete`](../../CnLaw/Semantics/DivorceLitigation.lean), [`art1079_post_denial_one_year_grants_divorce`](../../CnLaw/Semantics/DivorceLitigation.lean)).
 - **Arts. 1080–1082 Dissolution Triggers, Military Spouse Consent & Husband Filing Bar**: Verifies marriage dissolution events, active-military consent / major-fault exception, and the husband's filing bar during pregnancy, 365 days post-childbirth (day 365 vs. 366), and 180 days post-termination (day 180 vs. 181), plus both statutory exceptions ([`art1082_bar_and_exceptions_concrete`](../../CnLaw/Semantics/DivorceLitigation.lean), [`art1081_military_consent_or_major_fault`](../../CnLaw/Semantics/DivorceLitigation.lean)).
 
+
+---
+
+### Civil Code Contracts Book Verification: Creditor Revocation Right, 1yr/5yr Periods & Scope (Arts. 538–542; Contract General Interp. Arts. 42 & 45)
+
+`CnLaw/Semantics/CreditorRevocation.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries; paired with `CreditorSubrogation.lean` under Contract Preservation and aligned with `CivilTimeLimits.lean` on `min (known + 1yr) (act + 5yr)` closed-interval truncation).
+
+- **Art. 541 One-Year & Five-Year Dual Extinction Cliffs**: Models 1 year / 5 years as 365 / 1825 days (common-year approximation), verifying day 565 (`.timely`) vs. day 566 (`.extinguished`) for early knowledge, and day 1925 (`.timely`) vs. day 1926 (`.extinguished`) under the 5-year absolute cap for late knowledge, alongside universal 5-year extinguishment ([`art541_one_year_and_five_year_cliff_concrete`](../../CnLaw/Semantics/CreditorRevocation.lean), [`art541_five_year_absolute_cap_extinguishes`](../../CnLaw/Semantics/CreditorRevocation.lean)).
+- **Arts. 538–540, 542 & Interp. Arts. 42, 45**: Verifies exact cross-multiplication boundaries for <70% low price (699 vs. 700) and >130% high price (1300 vs. 1301), related-party exemption from thresholds, gratuitous vs. onerous counterparty-knowledge asymmetry, divisible claim-capped vs. indivisible full revocation, and ab initio invalidity ([`interp42_price_threshold_cross_mul_concrete`](../../CnLaw/Semantics/CreditorRevocation.lean), [`art540_divisible_revocable_le_claim`](../../CnLaw/Semantics/CreditorRevocation.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.

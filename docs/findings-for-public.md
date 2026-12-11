@@ -676,6 +676,16 @@
 - **第 1079 条分居满二年与判不准离婚后又分居满一年再诉断崖**：以平年整日算术近似（730 日 / 365 日）核验第 729 日不满二年（`false`）vs 第 730 日满二年（`true`）、判后再分居第 364 日（`false`）vs 第 365 日（`true`），并全称证明一方被宣告失踪及判后满一年再诉应当准予离婚、一般感情破裂须调解无效（[`art1079_separation_2yr_and_refiling_1yr_concrete`](../CnLaw/Semantics/DivorceLitigation.lean)、[`art1079_post_denial_one_year_grants_divorce`](../CnLaw/Semantics/DivorceLitigation.lean)）。
 - **第 1080–1082 条婚姻解除时点、军人配偶同意与男方起诉限制**：核验登记/判决生效/调解书生效解除婚姻关系、现役军人配偶离婚须征得同意或军人有重大过错，以及分娩后一年（第 365/366 日）、终止妊娠后六个月（第 180/181 日）、怀孕全程限制与女方起诉/法院认为确有必要两项例外（[`art1082_bar_and_exceptions_concrete`](../CnLaw/Semantics/DivorceLitigation.lean)、[`art1081_military_consent_or_major_fault`](../CnLaw/Semantics/DivorceLitigation.lean)）。
 
+
+---
+
+### 《民法典》合同编增补核验：债权人撤销权成立要件、一年/五年期间与行使范围（第 538–542 条及《合同编通则解释》第 42、45 条）
+
+本专题在 `CnLaw/Semantics/CreditorRevocation.lean` 中对债权人撤销权进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；与 `CreditorSubrogation.lean` 合为“合同的保全”一组，并与 `CivilTimeLimits.lean` 在 `min (known + 1yr) (act + 5yr)` 双期限截断及闭区间口径上保持一致）。
+
+- **第 541 条一年与五年双除斥期间截断**：按 365 日 / 1825 日平年整日算术近似，核验行为日第 100 日、知道日第 200 日时第 565 日有效 vs 第 566 日消灭；晚至第 1800 日知道时受五年上限截断于第 1925 日有效 vs 第 1926 日消灭，并全称证明超过五年上限恒消灭（[`art541_one_year_and_five_year_cliff_concrete`](../CnLaw/Semantics/CreditorRevocation.lean)、[`art541_five_year_absolute_cap_extinguishes`](../CnLaw/Semantics/CreditorRevocation.lean)）。
+- **第 538–540、542 条及解释第 42、45 条**：采用精确整数交叉乘法核验 70% 低价（699 vs 700）与 130% 高价（1300 vs 1301）边界、亲属/关联关系不受比例限制、无偿与有偿相对人主观要件分流、可分标的以债权额为上限截断与不可分标的全部撤销，以及撤销后自始无约束力（[`interp42_price_threshold_cross_mul_concrete`](../CnLaw/Semantics/CreditorRevocation.lean)、[`art540_divisible_revocable_le_claim`](../CnLaw/Semantics/CreditorRevocation.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
