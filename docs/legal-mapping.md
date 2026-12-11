@@ -1135,3 +1135,18 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 1137–1139 条：录音录像姓名/肖像要件、口头遗嘱“危急消除 + 能改立”双条件失效与公证遗嘱办理 | `isFormallyValidWill` | `art1137_audiovideo_requires_identity_date_and_witnesses`, `art1138_oral_invalid_when_emergency_ended_and_capable`, `art1138_oral_survives_if_emergency_ongoing_or_incapable_concrete`, `art1139_1140_notarized_and_witness_exclusion_concrete` |
 
 **建模边界：**遗嘱人完全民事行为能力与意思表示真实（第 1143 条）、必留份保留（第 1141 条）、数份遗嘱内容抵触以最后为准（第 1142 条）、笔迹/音视频真伪鉴定及公历日期合法性由外部审查。
+---
+
+## 《民法典》保证合同核心规则（`CnLaw/Semantics/SuretyshipContract.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 686–690、692–697、699–702 条）与 `corpus/civil_code_security_interp.md`（第 32 条）。本专题为现行规则正面实现核验（10 条公开定理），与 `MixedJointGuarantee.lean`（以第 392 条混合共同担保为背景、以外部核定日历届满日建模第 692–694 条）互补，不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 686–687 条：无约定/约定不明默认一般保证、先诉抗辩权及四项法定除外 | `resolveGuaranteeMode`, `hasDefenseOfPriorExecution` | `art686_default_mode_is_general`, `art687_prior_execution_defense_and_exceptions_concrete` |
+| 第 692 条、解释第 32 条：“直至本息还清为止”及早于/等于主债务届满日重置为 180 日与 `dueDay = none` 兜底 | `effectiveGuaranteePeriodEnd` | `interp32_until_paid_off_falls_back_180`, `art692_early_agreed_resets_to_180_and_none_due` |
+| 第 693–694 条：180 日断崖、一般/连带行权方式双分支失效、诉讼时效起算及双 `none` 恒消灭 | `evaluateGuaranteePeriod` | `art692_art693_180day_cliff_and_dual_branch_concrete`, `art693_unclaimed_always_extinguishes` |
+| 第 690、695、697 条：最高额限额截断、未经同意加减债分流、债务转移免责与第三人加入不受影响 | `maxAmountSuretyCap`, `evaluateMainContractChange` | `art690_max_amount_never_exceeds_cap`, `art695_unconsented_increase_capped_reduction_passes`, `art697_unconsented_transfer_released_joinder_unaffected` |
+| 第 699、701、702 条：按份/连带共同保证份额、债务人放弃抗辩后保证人仍可援引与抵销/撤销扣减 | `evaluateCoSuretyAndDefenses` | `art699_701_702_defenses_and_cosurety_concrete` |
+
+**建模边界：**6 个月按 180 日平年整日算术近似；保证合同效力（如越权担保）、宽限期合理长度（第 692 条第 3 款）、第 698 条财产举证估值及第 700 条内部追偿份额由外部审查。

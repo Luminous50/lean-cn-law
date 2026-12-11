@@ -511,4 +511,7 @@ def main : IO Unit := do
   let pBad : CnLaw.Semantics.WillFormalityRequirements.PrintedPageRecord := ⟨false, 2, dtOk⟩
   IO.println s!"    - 第1136条打印遗嘱第2页缺签名 vs 全3页齐全: {CnLaw.Semantics.WillFormalityRequirements.isFormallyValidWill (.printed [wOk, wOk] [pOk, pBad, pOk])} vs {CnLaw.Semantics.WillFormalityRequirements.isFormallyValidWill (.printed [wOk, wOk] [pOk, pOk, pOk])}"
   IO.println s!"    - 第1138条口头遗嘱危急消除且能改立 vs 危急消除仍无能力改立: {CnLaw.Semantics.WillFormalityRequirements.isFormallyValidWill (.oral true [wOk, wOk] true true)} vs {CnLaw.Semantics.WillFormalityRequirements.isFormallyValidWill (.oral true [wOk, wOk] true false)}"
+  IO.println "《民法典》第686-702条保证方式推定、保证期间180日断崖与主合同变动"
+  IO.println s!"    - 第686条无约定/约定不明默认方式: {repr (CnLaw.Semantics.SuretyshipContract.resolveGuaranteeMode .noneOrUnclear)}"
+  IO.println s!"    - 解释第32条「直至本息还清为止」第280日 vs 第281日: {repr (CnLaw.Semantics.SuretyshipContract.evaluateGuaranteePeriod .general (some 100) .untilPaidOff (some 280) none (some 350))} vs {repr (CnLaw.Semantics.SuretyshipContract.evaluateGuaranteePeriod .general (some 100) .untilPaidOff (some 281) none (some 350))}"
   IO.println "======================================================================"
