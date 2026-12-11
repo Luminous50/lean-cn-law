@@ -540,6 +540,10 @@
 
 在税率已核定、无附表额外扣除的正向一般项目中，精确复算人民币不含税销售额乘 6%、9% 或 13%。不核定商品归类、不规定舍入，也不把乘法结果直接写入 0B01。 [Lean](../CnLaw/Semantics/VatDomesticOutput.lean) · [模型边界 / Scope](vat-domestic-output.md)
 
+## 增值税法第16、22条：已核定专票与主表 0B02
+
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第16、22条；[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第11条、第12条第1项；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（六）及附列资料（二）正表。一般项目本期 0B02 为 2A00 税额减 2C01 税额。仅处理同一纳税人、同一适用所属期、金额为正且整分的境内非农产品专票；外部核实其归入 2A01、本期抵扣用途、一般项目资格、无跨期重复抵扣和资料完整，且其余 2A 税额与 2C01 确认均为零。不推定缺失为零，不处理红字、混合用途分摊或另行计算的 0B04 进项转出。 [Lean](../CnLaw/Semantics/VatInputCredit.lean) · `accepted_matches_form`、`accepted_no_duplicate_ids`、`rejected_iff`
+
 ## 民间借贷的借期内利息与逾期责任（第 24、28 条）
 
 | 条款 | 核验规则 | Lean 模型 | 定理 |

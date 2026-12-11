@@ -589,6 +589,10 @@ For 9% and 13%, a verified single transaction with the 9% activity principal use
 
 RMB 100 at 13% gives RMB 13 of mathematical output tax. A fractional-fen line is not rounded by this check. Actual 0B01 remains linked to the after-deduction rows of the schedule. [Lean](../../CnLaw/Semantics/VatDomesticOutput.lean) · [模型边界 / Scope](../vat-domestic-output.md)
 
+## How do verified domestic special VAT invoices feed 0B02?
+
+For two eligible special VAT invoices with RMB 13 and RMB 9 of VAT confirmed for deduction this period, general-item 0B02 is RMB 22 if there are no other input amounts or input tax for immediate refund items. Invoices with duplicate canonical IDs in the list, incomplete evidence, and mixed uses requiring allocation are rejected by this model. Missing information is not zero. The model does not verify invoices or determine legal eligibility. [Lean](../../CnLaw/Semantics/VatInputCredit.lean)
+
 ## How does a court determine interest on a private loan?
 
 **What happens after an expressly interest-free loan falls overdue?** If the waiver is limited to the term and there is no separate overdue agreement, the model supports a claim for default interest using the one-year LPR on the first day overdue. An express waiver covering the overdue period yields zero default interest. If interpretation and supplementary agreements leave the existence of the term-interest obligation unresolved, the model also uses the first-overdue-day LPR when both parties are known to be natural persons. If either is an organization or their status is unknown, the model calls for evidence. Where an interest obligation was established but its rate unit is unclear, the relevant rate still requires a finding. [SPC Articles 24 and 28](https://cicc.court.gov.cn/html/1/380/385/12844.html) · [SPC judicial Q&A, question 1](https://www.court.gov.cn/zixun/xiangqing/428772.html) · [Dong’e court case note](https://www.sdcourt.gov.cn/lcdafy/370795/370801/44565375/index.html)

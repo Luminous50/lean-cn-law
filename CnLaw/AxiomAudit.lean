@@ -1666,3 +1666,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.PensionSystemTransition.settlement_conserves
 #print axioms CnLaw.Semantics.PensionSystemTransition.six_months_to_resident
 #print axioms CnLaw.Semantics.PensionSystemTransition.six_months_to_employee
+#print axioms CnLaw.Semantics.VatInputCredit.accepted_iff
+#print axioms CnLaw.Semantics.VatInputCredit.rejected_iff
+#print axioms CnLaw.Semantics.VatInputCredit.accepted_invoice_supported
+#print axioms CnLaw.Semantics.VatInputCredit.accepted_no_duplicate_ids
+#print axioms CnLaw.Semantics.VatInputCredit.accepted_matches_form
+#print axioms CnLaw.Semantics.VatInputCredit.runWithVerifiedInput_eq
+#print axioms CnLaw.Semantics.VatInputCredit.runWithVerifiedInput_rejects
