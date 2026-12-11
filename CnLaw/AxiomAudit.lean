@@ -1959,3 +1959,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_early_cert_apply_during_cooling_rejected
 #print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_late_cert_apply_after_60_rejected
 #print axioms CnLaw.Semantics.DivorceCoolingOff.art1077_windows_strictly_disjoint
+
+
+-- Interpretive authority layer (有权/无权解释判定).
+#print axioms CnLaw.InterpretiveAuthority.local_court_never_authorized
+#print axioms CnLaw.InterpretiveAuthority.draft_carrier_not_authorized
+#print axioms CnLaw.InterpretiveAuthority.wrong_document_number_not_authorized
+#print axioms CnLaw.InterpretiveAuthority.pending_filing_is_not_incompetent
+#print axioms CnLaw.InterpretiveAuthority.pending_filing_keeps_binding_effect
+#print axioms CnLaw.InterpretiveAuthority.guidingPoint_not_forceOfLaw
+#print axioms CnLaw.InterpretiveAuthority.unauthorized_has_no_binding
+#print axioms CnLaw.InterpretiveAuthority.eligible_requires_basis_binding
