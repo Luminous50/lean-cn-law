@@ -947,6 +947,21 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "work_injury_regulation_article_17",
+      "title_zh": "工伤保险条例（第十七条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 4,
+      "items": 0,
+      "open_texture_articles": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1,
+        "reasonableScope": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "consumer_protection_law",
       "title_zh": "中华人民共和国消费者权益保护法",
       "norm_level": "nationalLaw",
@@ -1044,15 +1059,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 65,
-    "articles": 3677,
+    "corpora_count": 66,
+    "articles": 3678,
     "unnumbered_sections": 1,
-    "paragraphs": 5614,
+    "paragraphs": 5618,
     "items": 1711,
-    "open_texture_articles": 1275,
+    "open_texture_articles": 1276,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 1073,
-    "in_scope_resolved_refs": 1073,
+    "resolved_refs": 1076,
+    "in_scope_resolved_refs": 1076,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

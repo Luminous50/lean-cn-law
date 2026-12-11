@@ -633,6 +633,22 @@
 
 两件公开裁判说明第三款的适用边界。枣庄案判令经办机构在60日内审核并支付，公开报道未列出实付款如何分配到各笔账单。金川案的经办机构因已获民事赔偿而扣减伤残待遇，该扣减理由须另行审查。判例脚本分别核对这两项边界。[判例回放与来源](../scripts/judgments/third_party_work_injury.lean)
 
+## 工伤认定申请期限与重叠耽误时间
+
+《工伤保险条例》2010 年修订本自 2011 年 1 月 1 日起施行。第 17 条完整节录入库，模型只核验前两款。最高法工伤保险行政案件规定（法释〔2014〕9 号）自 2014 年 9 月 1 日起施行，第 7 条复用既有语料。模型不判断历史案件的时际适用。[条例第 17 条](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610) · [第 586 号国务院令](https://www.moj.gov.cn/pub/sfbgw/zcjd/201012/t20101224_389943.html) · [最高法规定第 7 条](https://www.court.gov.cn/fabu/xiangqing/6775.html) · [条例节录](../corpus/work_injury_regulation_article_17.md) · [最高法语料](../corpus/work_injury_admin_interp.md)
+
+| 条文 | 规则与证明 |
+|---|---|
+| 条例第 17 条第 1 款 | 自事故伤害发生或职业病诊断、鉴定起，单位通常有 30 日申请。遇特殊情况并获社会保险行政部门同意时，才计入已核定的延长日数。第 7 条扣除不进入本模型的单位申请分支。`employer_ordinary_iff`、`employer_approved_iff`、`employer_boundary`。 |
+| 条例第 17 条第 2 款 | 单位未按规定申请时，职工、近亲属、工会可从同一起算事件起 1 年内直接申请，不从单位 30 日或延长期届满时另起算。单位已按时申请时，模型返回本款途径不可用。`direct_unavailable_iff`、`direct_assessed`。 |
+| 最高法规定第 7 条第 1、2 款 | 仅扣除依法查明确因非职工或其近亲属自身原因耽误的日数。模型区分第 2 款五项事由及其他已依法确认的事由，不以事由标签代替因果和日期认定。第 7 条点名职工和近亲属，工会申请有无扣除须另行核定。各段与实际已过窗口取交后按并集计日，重叠不重复扣，重复录入、乱序均不影响计数。`excluded_offsets_exact`、`excluded_offsets_unique`、`excluded_duplicate`、`excluded_reorder`。 |
+
+调用方按适用规则核定起算日、1 年的基准届满日，再将已过时间和耽误期间放在同一日坐标。区间左闭右开只是计日约定。模型不计算闰年日历，单位和直接申请的结果都只是日数比较。若适用休假日顺延规则，须按实际届满日另行核定，不把未扣除延误时的顺延日数预先计入 1 年基准。申请早于起算、区间倒置、延长或扣除待核定等情形不作期限判断。`direct_none_iff`、`direct_same_day`。本模型不判断管辖、受理、工伤认定或待遇费用。
+
+**验收。** 假定职工的 1 年基准届满日在第 366 日，已确认耽误区间为 `[10, 20)` 和 `[15, 25)`。两段各 10 日、重叠 5 日，只扣 15 日。第 381 日申请时计入 366 日，恰好未超期。第 382 日申请时计入 367 日，超期。`overlap_acceptance` 核对算例。`direct_boundary` 证明在任意有效 1 年基准下，已计入日数恰达基准且下一日不属扣除时，再晚一天即超期。[模型与定理](../CnLaw/Semantics/WorkInjuryFilingPeriod.lean) · [认领 #309](https://github.com/lean-cn-law/lean-cn-law/issues/309)
+
+《工伤认定办法》第 4、5 条重述两条申请路径。《意见（二）》第 8 点补充了申请逾期中延误不计入的行政执行口径。《意见（三）》第 10 点规定了受理阶段劳动关系确认及有争议时告知通过仲裁、诉讼确认的程序，并不规定本例的重叠计日。本专题核验现行规则的算术实现，不登记立法缺陷。[工伤认定办法](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229575169955860.pdf) · [意见（二）](https://www.qingxin.gov.cn/bmxz/bm/qxqshbxjjglj/gzwj/zcwj/content/mpost_690124.html) · [意见（三）解读](https://www.gsjn.gov.cn/zfxxgk/zfbmxxgk/rsj/fdzdgknr/zcjd/art/2026/art_defabad146024df39abb444fc207c06b.html)
+
 ## 企业职工同年度换单位的年休假折算
 
 《职工带薪年休假条例》（国务院令第514号，2008年1月1日起施行）第3条设定5、10、15天档。《企业职工带薪年休假实施办法》（人力资源和社会保障部令第1号，2008年9月18日起施行）第5条以新单位当年剩余日历天数折算可休天数，第12条以原单位当年已过日历天数折算并扣减已安排天数，计算离职未休年休假的计薪天数。两条均以365为分母并舍去不满整天的部分。第12条第3款保留已安排的超额天数，第13条保留较高标准。`termination_pay_exact` 验证先扣减再取整的精确算式，`termination_pay_zero_iff` 和 `termination_accounted_days` 核验零结算及已安排天数的边界。[《条例》](../corpus/annual_leave_regulation.md) · [《实施办法》](../corpus/annual_leave_measures.md) · [模型与定理](../CnLaw/Semantics/AnnualLeave.lean)

@@ -215,6 +215,14 @@ def main : IO Unit := do
     let .medical excepted balance := reviewMedical paidFen
       | throw (IO.userError "第八条第三款算例应进入医疗费审查")
     IO.println s!"    - 第三人致工伤并已被起诉，同一笔医疗费1万元。已付医疗费例外 {formatFen excepted}，待按待遇条件核验 {formatFen balance}。"
+  let filingDelay := CnLaw.Semantics.WorkInjuryFilingPeriod.DelayFinding.confirmed
+      (applicant := .worker) CnLaw.Semantics.WorkInjuryFilingPeriod.examplePeriods
+  for filed in [381, 382] do
+    let some (.assessed excluded counted timely) :=
+        CnLaw.Semantics.WorkInjuryFilingPeriod.assessDirect 0 filed 366 .notTimely filingDelay
+      | throw (IO.userError "工伤认定申请期算例应进入期限核验")
+    let status := if timely then "未超期" else "超期"
+    IO.println s!"    - 职工工伤认定申请（基准期限 366 日）：第 {filed} 日申请，扣除 {excluded} 日，计入 {counted} 日，{status}。"
   IO.println s!"    - 解释（一）第 32 条（2025-09-01 仅第 1 款废止）: 8 月 31 日第 1 款={repr (interp1Article32ParagraphStatus 1 20250831)}, 9 月 1 日第 1 款={repr (interp1Article32ParagraphStatus 1 20250901)}, 第 2 款={repr (interp1Article32ParagraphStatus 2 20250901)}"
   IO.println s!"    - 解释（二）第 18 条继续履行工资（非双方均有过错 vs 双方均过错）: {repr (continuationWageDecision true true true false [41000, 39000, 42000])} vs {repr (continuationWageDecision true true true true [41000])}"
   IO.println s!"    - 解释（二）第 20 条时效抗辩（一/二审新证据 vs 再审未按前款提出）: {repr (limitationDefense (.firstOrSecondInstance true true))} vs {repr (limitationDefense (.retrial false))}"

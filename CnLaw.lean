@@ -11,6 +11,7 @@ import CnLaw.Generated.AnnualLeaveRegulation
 import CnLaw.Generated.AnnualLeaveMeasures
 import CnLaw.Generated.GradualRetirementDecision
 import CnLaw.Generated.FlexibleRetirementInterimMeasures
+import CnLaw.Generated.WorkInjuryRegulationArticle17
 import CnLaw.Generated.IncomeTaxLaw
 import CnLaw.Generated.IncomeTaxImpl
 import CnLaw.Generated.CivilCodeContracts
@@ -49,6 +50,7 @@ import CnLaw.Semantics.ReorganizationPlan
 import CnLaw.Semantics.LaborDispute
 import CnLaw.Semantics.LaborArbitrationLimitation
 import CnLaw.Semantics.ThirdPartyWorkInjury
+import CnLaw.Semantics.WorkInjuryFilingPeriod
 
 import CnLaw.Semantics.NoncompeteCompensation
 import CnLaw.Semantics.CivilTimeLimits

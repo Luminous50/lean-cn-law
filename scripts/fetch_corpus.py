@@ -694,6 +694,22 @@ SPECS.append(CorpusSpec(
     ),
 ))
 
+SPECS.append(CorpusSpec(
+    id="work_injury_regulation_article_17", local_file="work_injury_regulation_article_17.md",
+    lawrefbook_path="", china_law_path="",
+    title_zh="工伤保险条例（第十七条节录）",
+    title_en="Regulation on Work Injury Insurance (Article 17 excerpt)",
+    norm_level="adminRegulation", enacted_date="2003-04-27", amended_date="2010-12-20",
+    effective_date="2011-01-01", expected_start_article=17,
+    document_number="国务院令第375号（国务院令第586号修订）",
+    official_source=OfficialSource(
+        url="https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610",
+        body_selector="class:conter-bottom", start_marker="第十七条",
+        end_marker="用人单位未在本条第一款规定的时限内提交",
+        expected_text_sha256="bdb5baf5a6aee6a86560b831b9ca1ac82a383a42d81ebe4d9de42d5ba3188d44",
+    ),
+))
+
 # Consumer fraud: official full-text editions, issue #189.
 SPECS.extend([
     CorpusSpec(
