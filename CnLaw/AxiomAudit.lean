@@ -232,6 +232,14 @@ import CnLaw
 
 -- Labor Contract Law semantics & patch theorems
 #print axioms CnLaw.Semantics.LaborContract.probation_cliff_at_36_months
+#print axioms CnLaw.Semantics.ProbationOverrun.art83_invalid_input_iff
+#print axioms CnLaw.Semantics.ProbationOverrun.art83_compensation_exact
+#print axioms CnLaw.Semantics.ProbationOverrun.art83_zero_iff
+#print axioms CnLaw.Semantics.ProbationOverrun.art83_one_month_overrun
+#print axioms CnLaw.Semantics.ProbationOverrun.art83_unperformed_agreement_irrelevant
+#print axioms CnLaw.Semantics.ProbationOverrun.art83_eleven_months_two_performed
+#print axioms CnLaw.Semantics.ProbationOverrun.art83_twelve_months_two_performed
+#print axioms CnLaw.Semantics.ProbationOverrun.art83_eleven_months_one_performed
 #print axioms CnLaw.Semantics.LaborContract.probation_wage_no_same_post
 #print axioms CnLaw.Semantics.LaborContract.probation_wage_legacy_agrees_when_div5
 #print axioms CnLaw.Semantics.LaborContract.probation_wage_impl_le_statute
