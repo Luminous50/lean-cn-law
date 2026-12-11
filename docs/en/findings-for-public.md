@@ -591,6 +591,16 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 - **15-Day Objection & 90-Day Pre-Notice Cliffs**: Verifies exact day-15 vs. day-16 objection expiry when no lawsuit is filed, day-90 vs. day-91 pre-notice expiry when no final registration is applied for, immediate termination upon claim extinguishment, and the synchronized blocking and lifting of bona fide acquisition ([`art220_objection_15day_cliff_concrete`](../../CnLaw/Semantics/RegistryProtectionBonaFide.lean), [`art221_prenotice_90day_cliff_concrete`](../../CnLaw/Semantics/RegistryProtectionBonaFide.lean), [`bona_fide_block_and_release_concrete`](../../CnLaw/Semantics/RegistryProtectionBonaFide.lean)).
 - **Universal Statutory Bars**: Proves that any active objection registration, unconsented active pre-notice registration, recorded judicial seizure (Interp. I Art. 15(1)–(3)), or void/revoked transfer contract (Interp. I Art. 20) universally defeats immovable bona fide acquisition.
 
+
+---
+
+### Civil Code Property Book Verification: Movable Bona Fide Acquisition, 2-Year Lost Property Recovery & 1-Year State Escheat (Arts. 311–312, 317–318)
+
+`CnLaw/Semantics/LostPropertyAcquisition.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries) of immediate bona fide acquisition for entrusted movables, the 2-year recovery right for lost property, auction/licensed-dealer reimbursement and recourse conservation, finder embezzlement forfeiture, and 1-year state escheat after public notice.
+
+- **2-Year (730-Day) Recovery Cliff & Reimbursement-Recourse Equality**: Contrasts immediate acquisition for entrusted movables against lost property where an owner who learns of the transferee on day 100 can recover on day 830 (reimbursing 50,000 RMB with an equal 50,000 RMB recourse claim if bought at auction/licensed dealer, or 0 RMB via private sale) but loses recovery on day 831 ([`art311_art312_cliff_and_reimbursement_concrete`](../../CnLaw/Semantics/LostPropertyAcquisition.lean), [`art312_reimbursement_equals_recourse`](../../CnLaw/Semantics/LostPropertyAcquisition.lean)).
+- **Embezzlement Forfeiture & 1-Year (365-Day) Escheat Cliff**: Proves that finder embezzlement zeroes both custody expenses and promised rewards ([`art317_embezzlement_forfeits_all_claims`](../../CnLaw/Semantics/LostPropertyAcquisition.lean)), and that unclaimed lost property escheats to the State on day 366 (never on day 365 or when `noticePublishedDay = none`) ([`art318_one_year_escheat_cliff_concrete`](../../CnLaw/Semantics/LostPropertyAcquisition.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.

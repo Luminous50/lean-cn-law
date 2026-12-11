@@ -475,4 +475,11 @@ def main : IO Unit := do
   let pn100 : CnLaw.Semantics.RegistryProtectionBonaFide.PreNoticeReg := ⟨some 50, false, some 100, none⟩
   IO.println s!"    - 异议登记(第100日未起诉) 第115日 vs 第116日有效: {CnLaw.Semantics.RegistryProtectionBonaFide.isObjectionValid obj100 115} vs {CnLaw.Semantics.RegistryProtectionBonaFide.isObjectionValid obj100 116}"
   IO.println s!"    - 预告登记(第100日可本登) 第190日 vs 第191日有效: {CnLaw.Semantics.RegistryProtectionBonaFide.isPreNoticeValid pn100 190} vs {CnLaw.Semantics.RegistryProtectionBonaFide.isPreNoticeValid pn100 191}"
+  IO.println "《民法典》第311-312/317-318条动产善意取得、遗失物2年回复与1年归国家"
+  let lpBase : CnLaw.Semantics.LostPropertyAcquisition.MovableTransferCase :=
+    { origin := .lost, contractValid := true, goodFaith := true, reasonablePrice := true, delivered := true,
+      viaAuctionOrLicensedDealer := true, pricePaidFen := 5_000_000,
+      knownTransfereeDay := some 100, recoveryClaimDay := some 830 }
+  IO.println s!"    - 拍卖行购得遗失物第830日 vs 第831日追回: {repr (CnLaw.Semantics.LostPropertyAcquisition.evaluateMovableTransfer lpBase)} vs {repr (CnLaw.Semantics.LostPropertyAcquisition.evaluateMovableTransfer { lpBase with recoveryClaimDay := some 831 })}"
+  IO.println s!"    - 招领公告第100日发布，第465日 vs 第466日归属: {repr (CnLaw.Semantics.LostPropertyAcquisition.evaluatePublicNoticeEscheat (some 100) 465 false)} vs {repr (CnLaw.Semantics.LostPropertyAcquisition.evaluatePublicNoticeEscheat (some 100) 466 false)}"
   IO.println "======================================================================"

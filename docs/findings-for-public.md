@@ -595,6 +595,16 @@
 - **15 日异议登记与 90 日预告登记双断崖**：核验异议登记未起诉时第 15 日仍有效并阻断善意取得、第 16 日起自动失效解除阻断；预告登记自具备本登记条件起第 90 日仍有效并阻断未经同意处分、第 91 日起失效；债权消灭时即使在当日亦立即失效（[`art220_objection_15day_cliff_concrete`](../CnLaw/Semantics/RegistryProtectionBonaFide.lean)、[`art221_prenotice_90day_cliff_concrete`](../CnLaw/Semantics/RegistryProtectionBonaFide.lean)、[`bona_fide_block_and_release_concrete`](../CnLaw/Semantics/RegistryProtectionBonaFide.lean)）。
 - **四重法定阻断全称证明**：全称证明有效异议登记、有效预告登记未经同意、登记簿查封限制（解释第 15 条第 1–3 项）以及转让合同无效/被撤销（解释第 20 条）任一情形触发时，受让人恒不能善意取得不动产所有权。
 
+
+---
+
+### 《民法典》物权编增补核验：动产善意取得、遗失物二年回复权与一年归国家（第 311–312、317–318 条）
+
+本专题在 `CnLaw/Semantics/LostPropertyAcquisition.lean` 中对委托物即时善意取得、遗失物二年回复权、拍卖/持证经营者有偿回复费用补偿与追偿守恒、拾得人侵占失权及招领公告一年归国家规则进行了 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录）。
+
+- **遗失物二年（730 日）回复断崖与有偿回复守恒**：以 5 万元动产为例，若为委托物则善意受让人即时取得所有权；若为遗失物，权利人第 100 日知情后于第 830 日（恰满 730 日）追回仍可取回原物——若受让人经拍卖行或持证经营者购得，权利人须支付 5 万元并享有对无权处分人的等额 5 万元追偿权，私下渠道购得则支付 0 元；晚 1 天至第 831 日追回则超期由受让人确定取得（[`art311_art312_cliff_and_reimbursement_concrete`](../CnLaw/Semantics/LostPropertyAcquisition.lean)、[`art312_reimbursement_equals_recourse`](../CnLaw/Semantics/LostPropertyAcquisition.lean)）。
+- **拾得人侵占失权与一年（365 日）归国家断崖**：证明拾得人侵占遗失物时保管费与悬赏报酬请求权全部归零（[`art317_embezzlement_forfeits_all_claims`](../CnLaw/Semantics/LostPropertyAcquisition.lean)）；招领公告发布后第 365 日仍可认领、第 366 日无人认领即归国家所有，未发布公告（`none`）恒不归国家（[`art318_one_year_escheat_cliff_concrete`](../CnLaw/Semantics/LostPropertyAcquisition.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
