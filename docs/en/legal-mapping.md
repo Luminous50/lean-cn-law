@@ -528,6 +528,10 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+### Statutory simplified VAT benchmark: VAT Law arts. 11 and 14(2)
+
+The [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) took effect on 1 January 2026. For a confirmed simplified-method base of nonnegative, tax-exclusive RMB sales, the model computes the 3% statutory benchmark in hundredths of a fen. It does not round, infer eligibility from small-scale status (art. 9), determine threshold/exemption (art. 23), apply temporary reductions under [Announcement No. 10 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html) or determine actual prepayments or liability. Gross-price conversions, negative adjustments and return fields are out of scope. [Lean](../../CnLaw/Semantics/VatSimplifiedBaseline.lean) · `wholeFen_iff`, `noWholeFen_iff`, `baseline_add`
+
 ### VAT general method workflow on the new return
 
 Implementation: `CnLaw.Semantics.VatGeneralMainline`. [SAT Announcement 2026 No. 24, attachments 1 and 2](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html). Scope: confirmed general items under the general method with the whole 0B10 cell zero; Annex I reconciliation is limited to complete ordinary domestic 6%, 9%, and 13% rows with no deductions and exact fen.

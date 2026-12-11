@@ -528,6 +528,10 @@
 
 <!-- phase:v0.3 -->
 
+### 增值税法第 11 条、第 14 条第 2 款：简易计税法定基准
+
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)于 2026 年 1 月 1 日施行。模型对已经核定适用简易方法、非负人民币不含税销售额，复算 3% 的法定基准；精确单位为百分之一分，整分入口不舍入。不从第 9 条的小规模身份自动推出适用简易计税，也不计算第 23 条起征点、免税、[2026 年第 10 号公告](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html)的限期减按征收，或实际预缴及应缴金额。不处理含税换算、负数调整和申报表栏次。[Lean](../CnLaw/Semantics/VatSimplifiedBaseline.lean) · `wholeFen_iff`、`noWholeFen_iff`、`baseline_add`
+
 ### 增值税正式新表一般计税主线
 
 实现：`CnLaw.Semantics.VatGeneralMainline`。依据[国家税务总局公告 2026 年第 24 号及附件 1、2](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)，限已核定的一般项目、一般计税、0B10 整栏为零的切片；附列资料（一）仅校验完整的 6%、9%、13% 普通内销无差额扣除、整分行。

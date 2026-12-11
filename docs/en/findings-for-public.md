@@ -607,6 +607,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+### The statutory 3% simplified-method benchmark is not the amount payable
+
+For a confirmed tax-exclusive base of RMB 100, the statutory 3% benchmark is RMB 3. The model preserves exact fractions of a fen and does not round to a whole fen. Simplified-method eligibility, exemption and preferential rates require separate determinations. [Lean](../../CnLaw/Semantics/VatSimplifiedBaseline.lean)
+
 ### A two-period VAT general method check
 
 Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input credit and additional credit remain separate; the synthetic second period yields 40 fen payable. The check does not validate eligibility, rounding or filing.

@@ -411,6 +411,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.VatDomesticOutput.rejects_iff
 #print axioms CnLaw.Semantics.VatDomesticOutput.zero
 #print axioms CnLaw.Semantics.VatDomesticOutput.checkedTotal_append
+#print axioms CnLaw.Semantics.VatSimplifiedBaseline.wholeFen_iff
+#print axioms CnLaw.Semantics.VatSimplifiedBaseline.noWholeFen_iff
+#print axioms CnLaw.Semantics.VatSimplifiedBaseline.baseline_mono
+#print axioms CnLaw.Semantics.VatSimplifiedBaseline.baseline_strict
+#print axioms CnLaw.Semantics.VatSimplifiedBaseline.baseline_add
+#print axioms CnLaw.Semantics.VatSimplifiedBaseline.wholeYuan_exact
 
 #print axioms CnLaw.Semantics.IncomeTax.child_deduction_exact
 #print axioms CnLaw.Semantics.IncomeTax.child_deduction_annual_bound
