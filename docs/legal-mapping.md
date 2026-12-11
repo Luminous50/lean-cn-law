@@ -528,6 +528,10 @@
 
 <!-- phase:v0.3 -->
 
+## 增值税法第12、13条的税率边界
+
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第10、12、13条与[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第10条；只处理两个已核定且不同的普通正税率。分别核算指不同适用税率的销售额，不是分开发票；主要业务由外部事实认定。 [模型边界 / Scope](vat-rate-edges.md)
+
 ## 民间借贷的借期内利息与逾期责任（第 24、28 条）
 
 | 条款 | 核验规则 | Lean 模型 | 定理 |
@@ -817,6 +821,21 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 中止按完整日核算，首个暂停日须晚于模型已处理日期，不直接处理同日起算与中止、日内障碍或仅从顺延日开始的中止。两段连续且已核实的障碍可合并录入。其他同日事件的实际先后仍须事先核实。终止分支只接受起算日起的事件，主张、救济或履行承诺是否确属同一请求须先认定。核验不等于判定仲裁受理、时效抗辩或实体请求结果，也不判断届满后履行承诺对抗辩的其他影响。[办案规则第 19 条](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229545889175624.pdf#page=6) · [广州人社对终止后中断、中止的说明](https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_11008913.html)
 
+## 跨年弹性退休的最低缴费年限核验
+
+全国人大常委会《决定》于 2024 年 9 月 13 日通过，第四项批准国务院《办法》，第五项自 2025 年 1 月 1 日起施行，并停止施行两份旧暂行办法中有关退休年龄的规定。人社部发〔2024〕94 号于 2024 年 12 月 31 日印发，自 2025 年 1 月 1 日起施行。语料保留《决定》全文、国务院《办法》第 1–9 条及四份附件，以及人社部发〔2024〕94 号印发通知正文及《暂行办法》第 1–14 条。骨架在《决定》语料中索引国务院《办法》的条、款，不把《决定》的五项改写成条。附件按出生年月展开合并单元格，不改变单元格文字，核验覆盖 408 个出生月和 15 个年度门槛。[《决定》及四份附件](../corpus/gradual_retirement_decision.md) · [中国政府网正式发布](https://www.gov.cn/yaowen/liebiao/202409/content_6974294.htm) · [附件表格的政府转载](https://www.guide.gov.cn/zwgk/fdzdgknr/flfg/gjfg/content_400014140) · [《暂行办法》语料](../corpus/flexible_retirement_interim_measures.md) · [北京市政府转载](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202509/t20250929_4213668.html)
+
+| 法源 | 核验规则 | Lean 定义或定理 |
+| --- | --- | --- |
+| 《决定》第一、四、五项，国务院《办法》第 1 条、附件 1–3，《暂行办法》第 14 条 | 按已核定的原法定年龄组（男 60 周岁、女 55 或 50 周岁）从出生年月计算法定退休年月。以原法定退休月是否在 2025 年 1 月及以后判断改革边界，逐步加月并封顶。改革前已达到原退休年龄者不进入核验。 | `statutoryMonth`、`statutory_before_reform`、`statutory_first_step`、`statutory_capped`、`assess_none_iff` |
+| 国务院《办法》第 2 条、附件 4 | 2025–2029 年为 180 月，2030 年起每年增 6 月，2039 年及以后为 240 月。 | `minimum_baseline`、`minimum_ramp`、`minimum_cap` |
+| 国务院《办法》第 3 条，《暂行办法》第 1、2、4 条 | 日历窗口最多提前或延迟 36 月，提前不得早于原法定退休月。恰好 36 月仍在窗口内，但提前仍须满足原年龄下限。第 2 条的提前至少 3 个月书面告知及第 4 条的协商一致、提前 1 个月书面约定、不再延长和有关人员按龄办理，须独立核实。 | `DateAllowed`、`date_allowed_early_iff`、`date_allowed_at_or_after_iff`、`early_limit_iff`、`delayed_limit_iff` |
+| 《暂行办法》第 7、9 条及国务院《办法》第 2 条 | 提前退休取所选退休年，按龄或延迟取法定退休年。经办机构核准的退休月次月开始领养老金，首领月及其年份不参与取档。 | `assess_early`、`assess_at_or_after`、`delayed_across_rising_year`、`early_december_threshold` |
+
+**复算。** 1969 年 9 月出生的男职工法定退休月为 2030 年 12 月。选 2029 年 12 月提前退休，门槛为 180 月。179 月不达标，180 月恰好达标。若退休月获核准，2030 年 1 月开始领养老金，门槛仍是 180 月，不是 186 月。延迟至 2031 年 1 月退休，185 月不达标，186 月恰好达标，不改用 2031 年的 192 月。`acceptance` 核对上述数值，`assess_credited_boundary` 核对任一有效窗口的零缴费、少一个月和达到门槛的情形。[模型与定理](../CnLaw/Semantics/FlexibleRetirement.lean) · [认领 #289](https://github.com/lean-cn-law/lean-cn-law/issues/289)
+
+本模型核验普通职工的日期和已核定缴费月数。`none` 表示日期不在模型适用范围，`some` 中的 `false` 表示日期有效而缴费不足。不认定职工年龄组、缴费记录、特殊工种或其他特别规定、延长缴费或一次性补缴资格、书面手续及经办审批结果。第 7 条已明确跨年取档，此处不登记为漏洞。[三部门有关司局答记者问](https://chinajob.mohrss.gov.cn/h5/c/2025-01-02/421886.shtml)
+
 ## 普通标准住宅尾盘分季申报
 
 国家税务总局 2026 年第 3 号公告第六至八项适用于 2026 年 1 月 1 日前税务机关尚未出具清算受理通知书的项目。在有账可查、依法查账计征的项目中，按项目、所属季度和已核实的普通标准住宅类别归集完整的不含增值税收入与扣除额。单位面积扣除额以税务机关审核结果为依据，剔除清算时的相关转让税金，再据实扣除当次尾盘转让税金。审核结论出具前应递延申报的收入按第六项归入审核后的首个申报期。若有这类收入须归入某期，该期整体交由第六项的规则另行处理。[总局公告](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5246543/content.html) · [实施细则第 10、11 条](https://zhejiang.chinatax.gov.cn/art/1995/1/27/art_8409_11964.html)
@@ -863,17 +882,12 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 [LegacyAcceptance](../CnLaw/Semantics/LegacyAcceptance.lean) · [#172](https://github.com/lean-cn-law/lean-cn-law/issues/172)
 
-## 跨年弹性退休的最低缴费年限核验
+## 《公司法》公积金提取、补亏顺位与简易减资分红限制（`CnLaw/Semantics/CompanyReservesWaterfall.lean`，共 37 条公开语义定理）
 
-全国人大常委会《决定》于 2024 年 9 月 13 日通过，第四项批准国务院《办法》，第五项自 2025 年 1 月 1 日起施行，并停止施行两份旧暂行办法中有关退休年龄的规定。人社部发〔2024〕94 号于 2024 年 12 月 31 日印发，自 2025 年 1 月 1 日起施行。语料保留《决定》全文、国务院《办法》第 1–9 条及四份附件，以及人社部发〔2024〕94 号印发通知正文及《暂行办法》第 1–14 条。骨架在《决定》语料中索引国务院《办法》的条、款，不把《决定》的五项改写成条。附件按出生年月展开合并单元格，不改变单元格文字，核验覆盖 408 个出生月和 15 个年度门槛。[《决定》及四份附件](../corpus/gradual_retirement_decision.md) · [中国政府网正式发布](https://www.gov.cn/yaowen/liebiao/202409/content_6974294.htm) · [附件表格的政府转载](https://www.guide.gov.cn/zwgk/fdzdgknr/flfg/gjfg/content_400014140) · [《暂行办法》语料](../corpus/flexible_retirement_interim_measures.md) · [北京市政府转载](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202509/t20250929_4213668.html)
+| 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
+|---|---|---|---|
+| 《公司法》第210条第1–4款 | 先补以前年度亏损、10% 法定公积金按分上取整精确等价、50% 停提线“字面触发 vs 差额补足”双口径对照及年度利润分配下限与守恒核验 | `statReserve50PctReached`, `halfRegCapitalCeilFen`, `tenPctCeilFen`, `ReserveCapMode`, `AnnualProfitInput`, `minStatutoryReserveFen`, `maxPostStatutoryProfitFen`, `ProfitAllocationPlan`, `profitAllocationFloorAndBalance` | `halfRegCapitalCeilFen_iff`, `tenPctCeilFen_iff`, `tenPctCeilFen_le_self`, `tenPctCeilFen_eq_div_of_dvd`, `art210_prior_loss_absorption_conserved`, `art210_none_iff`, `art210_no_profit_after_loss_zero_extraction`, `art210_literal_50pct_cliff_universal`, `art210_literal_vs_capped_concrete`, `art210_capped_monotone_distributable`, `art210_capped_never_overshoots_50pct`, `art210_capped_agrees_away_from_cap`, `art210_allocation_conserved`, `art210_no_dividend_when_loss_uncovered` |
+| 《公司法》第214条第2款、第225条第1–2款（联动财政部财资〔2025〕101号一（一）） | 任意公积金 → 法定公积金 → 合规可补亏资本公积金 → 简易减资补亏严格顺位瀑布、全账目守恒与简易减资金额与公告条件、按同一账目核对已先补亏的凭证 | `LossCoverScope`, `LossCoverInput`, `LossCoverResult`, `coverLossWaterfall`, `Art225ReductionRequest`, `art225ReductionPlanChecks`, `art225AfterReservesApplied` | `loss_waterfall_none_iff`, `loss_waterfall_conserved`, `loss_waterfall_stat_priority`, `loss_waterfall_capital_reserve_priority`, `loss_waterfall_simple_reduction_priority`, `loss_waterfall_scope_bounds`, `art225_request_none_iff`, `art225_request_valid_iff`, `art225_request_rejects_violations` |
+| 《公司法》第225条第3款（联动第210条第1、3款） | 简易减资完成瞬间必禁分红、单靠 10% 法定公积金的 5 倍利润解禁下界（单年、多年度整除及上取整尾差界）、任意公积金 0.5 倍加速解禁及第210条提取义务分离效应 | `art225DividendLockCleared`, `totalFloorTenPct`, `totalCeilTenPct` | `art225_dividend_lock_none_iff`, `art225_dividend_lock_pass_iff`, `art225_post_reduction_blocks_immediate_dividend`, `art225_statutory_only_requires_5x_profit`, `totalFloorTenPct_mul_le`, `art225_multiyear_statutory_floor_requires_5x_profit`, `totalCeilTenPct_mul_le`, `art225_multiyear_statutory_ceil_requires_5x_bound`, `art225_discretionary_reserve_accelerates_unlock`, `art225_unlock_does_not_waive_art210_statutory_extraction`, `art225_full_lifecycle_concrete` |
 
-| 法源 | 核验规则 | Lean 定义或定理 |
-| --- | --- | --- |
-| 《决定》第一、四、五项，国务院《办法》第 1 条、附件 1–3，《暂行办法》第 14 条 | 按已核定的原法定年龄组（男 60 周岁、女 55 或 50 周岁）从出生年月计算法定退休年月。以原法定退休月是否在 2025 年 1 月及以后判断改革边界，逐步加月并封顶。改革前已达到原退休年龄者不进入核验。 | `statutoryMonth`、`statutory_before_reform`、`statutory_first_step`、`statutory_capped`、`assess_none_iff` |
-| 国务院《办法》第 2 条、附件 4 | 2025–2029 年为 180 月，2030 年起每年增 6 月，2039 年及以后为 240 月。 | `minimum_baseline`、`minimum_ramp`、`minimum_cap` |
-| 国务院《办法》第 3 条，《暂行办法》第 1、2、4 条 | 日历窗口最多提前或延迟 36 月，提前不得早于原法定退休月。恰好 36 月仍在窗口内，但提前仍须满足原年龄下限。第 2 条的提前至少 3 个月书面告知及第 4 条的协商一致、提前 1 个月书面约定、不再延长和有关人员按龄办理，须独立核实。 | `DateAllowed`、`date_allowed_early_iff`、`date_allowed_at_or_after_iff`、`early_limit_iff`、`delayed_limit_iff` |
-| 《暂行办法》第 7、9 条及国务院《办法》第 2 条 | 提前退休取所选退休年，按龄或延迟取法定退休年。经办机构核准的退休月次月开始领养老金，首领月及其年份不参与取档。 | `assess_early`、`assess_at_or_after`、`delayed_across_rising_year`、`early_december_threshold` |
-
-**复算。** 1969 年 9 月出生的男职工法定退休月为 2030 年 12 月。选 2029 年 12 月提前退休，门槛为 180 月。179 月不达标，180 月恰好达标。若退休月获核准，2030 年 1 月开始领养老金，门槛仍是 180 月，不是 186 月。延迟至 2031 年 1 月退休，185 月不达标，186 月恰好达标，不改用 2031 年的 192 月。`acceptance` 核对上述数值，`assess_credited_boundary` 核对任一有效窗口的零缴费、少一个月和达到门槛的情形。[模型与定理](../CnLaw/Semantics/FlexibleRetirement.lean) · [认领 #289](https://github.com/lean-cn-law/lean-cn-law/issues/289)
-
-本模型核验普通职工的日期和已核定缴费月数。`none` 表示日期不在模型适用范围，`some` 中的 `false` 表示日期有效而缴费不足。不认定职工年龄组、缴费记录、特殊工种或其他特别规定、延长缴费或一次性补缴资格、书面手续及经办审批结果。第 7 条已明确跨年取档，此处不登记为漏洞。[三部门有关司局答记者问](https://chinajob.mohrss.gov.cn/h5/c/2025-01-02/421886.shtml)
+适用边界：与既有 `CompanyLaw.lean` 第 214 条第 3 款转增资本 25% 留存底线互不重叠；以注册资本为正、经审计财务数据及财资〔2025〕101 号可补亏资本公积金净额范围经外部核实为前提；决议程序、债权人公告/附注披露、第 210 条第 4 款分红比例约定及第 211、226 条违规责任另行核定，不新增 `SEMANTIC_FAULTS`。
