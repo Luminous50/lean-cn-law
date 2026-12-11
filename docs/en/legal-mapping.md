@@ -528,6 +528,10 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+### VAT general method workflow on the new return
+
+Implementation: `CnLaw.Semantics.VatGeneralMainline`. [SAT Announcement 2026 No. 24, attachments 1 and 2](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html). Scope: confirmed general items under the general method with the whole 0B10 cell zero; Annex I reconciliation is limited to complete ordinary domestic 6%, 9%, and 13% rows with no deductions and exact fen.
+
 ## Medical leave quotas and accumulation for illness or non-work injury
 
 The nine articles of the Provisions on the Medical Leave Period for Enterprise Employees with Illness or Non-Work Injury (Ministry of Labor document No. 479 of 1994, issued December 1, 1994 and effective January 1, 1995) come from the Ministry of Human Resources and Social Security (MOHRSS) PDF. The corpus removes running headers and footers and rejoins wrapped lines, preserving wording, punctuation and the two items in Article 3. [Official PDF](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229611332535578.pdf#page=1) · [Corpus snapshot](../../corpus/medical_leave_regulation.md)
@@ -540,10 +544,6 @@ The nine articles of the Provisions on the Medical Leave Period for Enterprise E
 Part I of Ministry of Labor document No. 236 of 1995 explains that accumulation starts on the first day of the first sick leave, and includes days off, holidays and statutory holidays falling within sick leave. The checker accepts window dates, leave records and exact durations already verified under the applicable rules. It does not convert a calendar month to a fixed number of days. For a spell that crosses the boundary, supply only its verified part within the window. Records must be in order and non-overlapping. Unknown applicability, service history, window or completeness of the ledger does not count as zero leave. Local exceptions, extensions for special illnesses, how a new window starts, sick pay and termination are outside the model. [Full implementing notice](https://www.lg.gov.cn/zwfw/zdfw/sb/zcfg/content/post_2837855.html) · [Guangzhou human resources bureau on the implementing notice](https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_10319021.html)
 
 In the acceptance example, 8 years of total service and 2 years with the current employer give a 3-month quota and a 6-month window. One confirmed month of sick leave, a return to work and two further confirmed months exhaust the quota exactly at 3 months. This checks the existing general rule and adds no defect or amendment proposal. [Lean model and proofs](../../CnLaw/Semantics/MedicalLeave.lean) · [Issue #351](https://github.com/lean-cn-law/lean-cn-law/issues/351)
-
-### VAT general method workflow on the new return
-
-Implementation: `CnLaw.Semantics.VatGeneralMainline`. [SAT Announcement 2026 No. 24, attachments 1 and 2](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html). Scope: confirmed general items under the general method with the whole 0B10 cell zero; Annex I reconciliation is limited to complete ordinary domestic 6%, 9%, and 13% rows with no deductions and exact fen.
 
 ## VAT rate treatment under Articles 12 and 13
 
