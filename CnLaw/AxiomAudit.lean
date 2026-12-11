@@ -1334,3 +1334,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.outside_notice_window_stays_open
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.substantive_conditions_unconfirmed_stay_open
 #print axioms CnLaw.Semantics.ShanghaiMaternityBenefit.audit_entry_closed_in_two_steps
+
+-- Quarterly land appreciation tax for ordinary-standard residential tail sales.
+#print axioms CnLaw.Semantics.LandAppreciationTail.quarter_exempt_iff
+#print axioms CnLaw.Semantics.LandAppreciationTail.quarter_first_band
+#print axioms CnLaw.Semantics.LandAppreciationTail.old_notice_outside
+#print axioms CnLaw.Semantics.LandAppreciationTail.pre_conclusion_sale_outside
+#print axioms CnLaw.Semantics.LandAppreciationTail.unverified_bucket_outside
+#print axioms CnLaw.Semantics.LandAppreciationTail.official_exemption_example
+#print axioms CnLaw.Semantics.LandAppreciationTail.split_quarter_example
+#print axioms CnLaw.Semantics.LandAppreciationTail.equal_sales_control
