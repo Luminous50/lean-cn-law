@@ -1,8 +1,8 @@
 """Build edition windows and provision-to-provision changes from the checked corpus."""
 
-from datetime import date
 import json
 
+from dated_references import day_key
 from parsers import article_parts, child_paths
 
 
@@ -14,14 +14,11 @@ def lean_list(values):
     return "[" + ", ".join(values) + "]"
 
 
-def day(value):
-    return int(date.fromisoformat(value).strftime("%Y%m%d"))
-
-
-def render_history(editions, archived, articles, events, modules):
+def _checked_history_rows(editions, archived, articles, events):
     meta = {entry["id"]: entry for entry in editions}
     if len(meta) != len(editions):
         raise ValueError("Corpus and historical edition IDs must be unique")
+    starts = {key: day_key(entry["effective_date"]) for key, entry in meta.items()}
     inventory = {
         (corpus, *article_parts(a.article_no)): a
         for corpus, rows in articles.items() for a in rows
@@ -66,7 +63,7 @@ def render_history(editions, archived, articles, events, modules):
     for event in events:
         ident = event["event_id"]
         kind = event["kind"]
-        decided, effective = day(event["decided"]), day(event["effective"])
+        decided, effective = day_key(event["decided"]), day_key(event["effective"])
         old, new = event["old_editions"], event["new_editions"]
         if (ident in seen_events or kind not in {"enactment", "amendment", "repeal", "expiry"}
                 or decided > effective or not (old or new) or set(old) & set(new)):
@@ -78,9 +75,9 @@ def render_history(editions, archived, articles, events, modules):
             raise ValueError(f"Invalid old and new edition sets for {ident}")
         if any(key not in meta for key in old + new):
             raise ValueError(f"Missing edition metadata for {ident}")
-        if any(day(meta[key]["effective_date"]) != effective for key in new):
+        if any(starts[key] != effective for key in new):
             raise ValueError(f"New edition effective date disagrees with {ident}")
-        if any(key in old_ends or day(meta[key]["effective_date"]) >= effective for key in old):
+        if any(key in old_ends or starts[key] >= effective for key in old):
             raise ValueError(f"Invalid or duplicate end date for {ident}")
         if introduced.intersection(new):
             raise ValueError(f"An edition is introduced by multiple events: {ident}")
@@ -127,15 +124,27 @@ def render_history(editions, archived, articles, events, modules):
         )
 
     version_rows = []
-    for key in sorted(histories):
+    for key in sorted(meta):
         entry = meta[key]
         law = entry.get("historical_edition_of", key)
         if law not in meta:
             raise ValueError(f"Unknown instrument for edition {key}: {law}")
+        if key not in histories:
+            continue
         version_rows.append(
             f"  ⟨{lean_string(law)}, {lean_string(key)}, {lean_string(entry['sha256'])}, "
-            f"{day(entry['effective_date'])}, {old_ends.get(key, 'none')}⟩"
+            f"{starts[key]}, {old_ends.get(key, 'none')}⟩"
         )
+    return version_rows, event_rows
+
+
+def validate_history(editions, archived, articles, events):
+    """Apply the generator's edition, event and provision integrity checks."""
+    _checked_history_rows(editions, archived, articles, events)
+
+
+def render_history(editions, archived, articles, events, modules):
+    version_rows, event_rows = _checked_history_rows(editions, archived, articles, events)
     imports = [f"import CnLaw.Generated.{modules[c['id']]}" for c in archived]
     return "\n".join([
         "-- Generated from corpus/manifest.json and corpus/edition_events.json.",
