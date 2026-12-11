@@ -192,6 +192,22 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "enterprise_annuity_measures",
+      "title_zh": "企业年金办法",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 32,
+      "paragraphs": 44,
+      "items": 23,
+      "open_texture_articles": 10,
+      "open_texture_breakdown": {
+        "discretionaryMay": 8,
+        "reasonableScope": 1,
+        "indeterminateStandard": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "income_tax_law",
       "title_zh": "中华人民共和国个人所得税法",
       "norm_level": "nationalLaw",
@@ -1105,15 +1121,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 69,
-    "articles": 3717,
+    "corpora_count": 70,
+    "articles": 3749,
     "unnumbered_sections": 3,
-    "paragraphs": 5682,
-    "items": 1780,
-    "open_texture_articles": 1286,
+    "paragraphs": 5726,
+    "items": 1803,
+    "open_texture_articles": 1296,
     "open_texture_unnumbered_sections": 2,
-    "resolved_refs": 1093,
-    "in_scope_resolved_refs": 1093,
+    "resolved_refs": 1094,
+    "in_scope_resolved_refs": 1094,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,
