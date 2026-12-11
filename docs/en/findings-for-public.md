@@ -651,6 +651,16 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 - **Dual 30-Day Start/End Cliffs & Window Disjointness**: Anchors receipt on day 100 under Art. 201(1) (excluding the receipt day itself) to verify day-100 withdrawal is `false`, day-101 through day-130 unilateral withdrawal is `true` and blocks certificate issuance, day-131 withdrawal no longer falls under para. 1, days 131–160 allow joint certificate application, day-161 / `none` triggers deemed withdrawal, and the two 30-day windows are universally disjoint ([`art1077_phase1_30day_withdrawal_cliff_concrete`](../../CnLaw/Semantics/DivorceCoolingOff.lean), [`art1077_phase2_30day_cert_cliff_concrete`](../../CnLaw/Semantics/DivorceCoolingOff.lean), [`art1077_windows_strictly_disjoint`](../../CnLaw/Semantics/DivorceCoolingOff.lean)).
 - **All-`none` Fallback & Personal-Appearance Guard**: Universally proves `applicationReceivedDay = none` yields `.noApplication`, `bothInPerson = false` blocks joint certificate application, and a timely unilateral withdrawal always blocks certificate issuance ([`art1077_all_none_no_application`](../../CnLaw/Semantics/DivorceCoolingOff.lean), [`art1077_valid_withdrawal_blocks_certificate`](../../CnLaw/Semantics/DivorceCoolingOff.lean)).
 
+
+---
+
+### Civil Code Contracts Book Verification: Contract Termination Periods, Notice Effect & Consequences (Arts. 563–566)
+
+`CnLaw/Semantics/ContractTermination.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries; adjacent to and non-overlapping with `CivilTimeLimits.lean`, modeling the one-year period as a 365-day common-year arithmetic approximation consistent with closed-interval boundary semantics).
+
+- **Art. 564 One-Year & Demand-Grace Cutoffs**: Anchors knowledge on day 100 to verify day-465 exercise is `.alive` vs. day-466 `.extinguished`, and a day-200 demand with 30-day grace cuts off at day 230 (`.alive`) vs. day 231 (`.extinguished`), universally proving shorter demand grace extinguishes the right earlier and `exerciseDay = none` returns `.unexercised` ([`art564_one_year_and_demand_cliff_concrete`](../../CnLaw/Semantics/ContractTermination.lean), [`art564_demand_grace_shortens_one_year`](../../CnLaw/Semantics/ContractTermination.lean)).
+- **Arts. 563, 565 & 566 Notice/Litigation Effective Dates & Consequences**: Verifies advance-notice requirement for indefinite continuing contracts, plain notice arrival vs. cure-deadline auto-termination (blocked if performed within cure) vs. confirmed lawsuit/arbitration copy service date, and default breach-liability and guarantor-liability survival rules ([`art565_notice_cure_and_litigation_concrete`](../../CnLaw/Semantics/ContractTermination.lean), [`art566_breach_and_guarantor_default_rules`](../../CnLaw/Semantics/ContractTermination.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.

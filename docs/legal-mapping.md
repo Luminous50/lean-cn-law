@@ -1163,3 +1163,17 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 1077 条第 2 款：第二段 30 日（第 131–160 日 vs 第 161 日）领证断崖、未申请视为撤回、过早/逾期拒绝及双方亲自到场要件 | `isValidJointCertApplication`, `evaluateDivorceCoolingOff` | `art1077_phase2_30day_cert_cliff_concrete`, `art1077_no_joint_apply_after_60_deemed_withdrawn`, `art1077_single_party_cannot_apply_for_cert`, `art1077_early_cert_apply_during_cooling_rejected`, `art1077_late_cert_apply_after_60_rejected` |
 
 **建模边界：**法定节假日顺延（《民法典》第 203 条，见 `DivorceRegistration.lean`）、第 1076 条书面离婚协议内容审查及第 1078 条婚姻登记机关实质审查由外部处理。
+---
+
+## 《民法典》合同解除权行使期限、通知解除与解除后果（`CnLaw/Semantics/ContractTermination.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 563–566 条）。本专题为现行规则正面实现核验（10 条公开定理，与 `CivilTimeLimits.lean` 条文不重叠），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 563 条：五项法定解除事由与不定期持续性合同合理期限前通知要件 | `StatutoryTerminationGround`, `hasTerminationRight` | `art563_indefinite_contract_requires_advance_notice` |
+| 第 564 条：法定/约定期限、一年（365 日平年近似）与催告后合理期限双截断及 `none` 未行使兜底 | `evaluateTerminationRightPeriod` | `art564_one_year_and_demand_cliff_concrete`, `art564_unexercised_none_always_unexercised`, `art564_statutory_or_agreed_deadline_exact_cliff`, `art564_after_one_year_always_extinguished`, `art564_demand_grace_shortens_one_year` |
+| 第 565 条：普通通知到达日、附宽限期通知届满日（期内履行阻断）与直接起诉/仲裁确认后副本送达日 | `terminationEffectiveDay` | `art565_notice_cure_and_litigation_concrete`, `art565_cure_performance_prevents_auto_termination` |
+| 第 566 条：终止履行、恢复原状/赔偿、违约解除违约责任与主合同解除后担保人责任延续默认规则 | `evaluateTerminationConsequences` | `art566_not_terminated_yields_none`, `art566_breach_and_guarantor_default_rules` |
+
+**建模边界：**一年按 365 日平年整日算术近似（不替代闰年/节假日顺延核算）；法定解除事由的实体认定、“合理期限”长短、解除异议确认程序与恢复原状/损失具体数额由外部裁量。

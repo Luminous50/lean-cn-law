@@ -1971,6 +1971,18 @@ import CnLaw
 #print axioms CnLaw.InterpretiveAuthority.unauthorized_has_no_binding
 #print axioms CnLaw.InterpretiveAuthority.eligible_requires_basis_binding
 
+-- 《民法典》合同编合同解除权行使期限、通知解除与解除后果（第 563–566 条）
+#print axioms CnLaw.Semantics.ContractTermination.art564_one_year_and_demand_cliff_concrete
+#print axioms CnLaw.Semantics.ContractTermination.art565_notice_cure_and_litigation_concrete
+#print axioms CnLaw.Semantics.ContractTermination.art563_indefinite_contract_requires_advance_notice
+#print axioms CnLaw.Semantics.ContractTermination.art564_unexercised_none_always_unexercised
+#print axioms CnLaw.Semantics.ContractTermination.art564_statutory_or_agreed_deadline_exact_cliff
+#print axioms CnLaw.Semantics.ContractTermination.art564_after_one_year_always_extinguished
+#print axioms CnLaw.Semantics.ContractTermination.art564_demand_grace_shortens_one_year
+#print axioms CnLaw.Semantics.ContractTermination.art565_cure_performance_prevents_auto_termination
+#print axioms CnLaw.Semantics.ContractTermination.art566_not_terminated_yields_none
+#print axioms CnLaw.Semantics.ContractTermination.art566_breach_and_guarantor_default_rules
+
 -- National 310-statute static audit kernel proofs (Scheme A, lexifina/china-law@8cfb75c)
 #print axioms CnLaw.Generated.NationalAudit310.catalog_partition_sound
 #print axioms CnLaw.Generated.NationalAudit310.repealed_registry_dates_valid
