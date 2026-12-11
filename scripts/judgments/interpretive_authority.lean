@@ -28,6 +28,15 @@ example : authorize scJudgment 20250902 = .authorized := by decide
 example : filingStateAt scJudgment 20250902 = .evidenceFiled := by decide
 example : authorize scJudgment 20250815 = .unauthorized .beforeEffective := by decide
 
+-- 场景 1a【维护者反例】：证据 8/20 可知，查询 8/10 → 尚未取得证据，不得返回 evidenceFiled
+example : filingStateAt scJudgment 20250810 = .withinWindowNoEvidence := by decide
+
+-- 场景 1b【维护者反例】：证据 9/3 可知，查询 9/4 → 已取得证据但晚获知，不得返回 overdueNoEvidence
+private def scLateEvidence := verified spcBasis .supremeCourt .trialApplication spcProc
+  { publishedOn := 20250801, effectiveOn := 20250901, filingDeadlineOn := 20250831, evidenceKnownOn := some 20250903 } {}
+example : filingStateAt scLateEvidence 20250904 = .evidenceAvailableUnknownTiming := by decide
+example : authorize scLateEvidence 20250904 = .authorizedPendingFiling := by decide
+
 private def scOverdue := verified spcBasis .supremeCourt .trialApplication spcProc (spcPubWith none) {}
 example : filingStateAt scOverdue 20250902 = .overdueNoEvidence := by decide
 example : authorize scOverdue 20250902 = .authorizedPendingFiling := by decide
@@ -114,9 +123,27 @@ private theorem candidateEligible : laborCandidate.eligibleAt 20250902 true := b
 
 example : authorizedLabor.eligibleAt 20250902 true := by
   constructor
+  · rfl
+  constructor
   · exact candidateEligible
   · change bindingForConclusion authorizedLabor.authorization 20250902 = true
     exact by decide
+
+-- 场景 7a【维护者反例】：核准依据绑定到被审查候选 —— 混配不同依据不得通过
+private def mixedBasisCandidate : Candidate Bool :=
+  { id := "art14-renew-mixed", provisionId := "劳动合同法第14条第2款第3项"
+    methods := [.systematic]
+    basis := { kind := .counterfactualOrDraft, sourceTitle := "另一标题的草案"
+               documentNumber := "草案〔2026〕1号", effectiveDate := some 20250101 }
+    status := .activeAuthoritative
+    applies := fun _ => True, holds := fun x => x }
+private def mixedBasisLabor : AuthorizedCandidate Bool :=
+  { authorization := scJudgment, candidate := mixedBasisCandidate }
+example : mixedBasisLabor.authorizedForConclusion 20250902 = false := by decide
+example : ¬ mixedBasisLabor.eligibleAt 20250902 true := by
+  intro h
+  have hne : mixedBasisLabor.candidate.basis ≠ mixedBasisLabor.authorization.basis := by decide
+  exact hne h.1
 
 example : AuthorizedConclusionAt [authorizedLabor] 20250902 true True := by
   constructor
