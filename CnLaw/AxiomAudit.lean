@@ -1718,3 +1718,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_art224_window_squeeze_universal
 #print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_art224_max_announce_delay_squeeze
 #print axioms CnLaw.Semantics.CompanyLaw.ForfeitureLifecycle.art52_full_lifecycle_concrete
+
+-- 沪人社规〔2024〕4号第四部分和5号第一部分
+#print axioms CnLaw.Generated.shanghai_resident_pension_implementation_numbering_ok
+#print axioms CnLaw.Generated.shanghai_resident_pension_implementation_increasing_ok
+#print axioms CnLaw.Generated.shanghai_resident_pension_subsidy_numbering_ok
+#print axioms CnLaw.Generated.shanghai_resident_pension_subsidy_increasing_ok
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.subsidy_none_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.annual_tier_positive
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.same_tier_boundary
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.zero_subsidy_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.zero_and_one_fen_rejected
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.same_1700_yuan
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.version_endpoints
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.version_endpoints_match_corpus

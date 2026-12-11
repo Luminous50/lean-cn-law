@@ -9,7 +9,7 @@ from corpus_checksums import read_verified_corpus
 from dated_references import collect_dated_reference_data, collect_repeal_rows
 from parsers import (HEADING_RE, ITEM_RE, SUBITEM_RE, article_parts,
                      parse_china_law_dir, parse_cn_numeral, parse_single_markdown,
-                     parse_unnumbered_reply)
+                     parse_unnumbered_notice, parse_unnumbered_reply)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -103,6 +103,8 @@ class CorpusIndex:
                 articles = parse_single_markdown(law, path, entry["local_file"])
             elif kind == "unnumbered_reply":
                 articles = parse_unnumbered_reply(law, path, entry["local_file"])
+            elif kind == "unnumbered_notice":
+                articles = parse_unnumbered_notice(law, path, entry["local_file"])
             else:
                 raise ValueError(f"Unsupported pinned corpus format: {kind}")
             self.parsed[law] = {a.article_no: a for a in articles}

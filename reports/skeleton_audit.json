@@ -2,6 +2,37 @@
   "schema_version": "0.1.0",
   "corpora": [
     {
+      "id": "shanghai_resident_pension_implementation",
+      "title_zh": "上海市人力资源和社会保障局 上海市财政局 国家税务总局上海市税务局关于实施《上海市城乡居民基本养老保险办法》若干问题处理意见的通知",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 0,
+      "unnumbered_sections": 1,
+      "paragraphs": 13,
+      "items": 41,
+      "open_texture_articles": 0,
+      "open_texture_unnumbered_sections": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1,
+        "reasonableScope": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "shanghai_resident_pension_subsidy",
+      "title_zh": "上海市人力资源和社会保障局 上海市财政局关于上海市城乡居民基本养老保险个人缴费和政府补贴标准有关事项的通知",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 0,
+      "unnumbered_sections": 1,
+      "paragraphs": 3,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_unnumbered_sections": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
+    },
+    {
       "id": "pension_system_transition",
       "title_zh": "城乡养老保险制度衔接暂行办法",
       "norm_level": "normativeDocument",
@@ -1059,13 +1090,13 @@
     }
   ],
   "totals": {
-    "corpora_count": 66,
+    "corpora_count": 68,
     "articles": 3688,
-    "unnumbered_sections": 1,
-    "paragraphs": 5626,
-    "items": 1715,
+    "unnumbered_sections": 3,
+    "paragraphs": 5642,
+    "items": 1756,
     "open_texture_articles": 1277,
-    "open_texture_unnumbered_sections": 1,
+    "open_texture_unnumbered_sections": 2,
     "resolved_refs": 1073,
     "in_scope_resolved_refs": 1073,
     "located_historical_refs": 1,

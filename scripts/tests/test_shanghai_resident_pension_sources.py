@@ -1,0 +1,77 @@
+"""Regression checks for the notices' printed structure, quotes and expiry."""
+from pathlib import Path
+import tempfile
+import unittest
+
+from norm_sources import CorpusIndex, Position, Rejection
+from parsers import child_paths, parse_unnumbered_notice, parse_unnumbered_reply
+
+
+class ShanghaiResidentPensionSourceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.index = CorpusIndex()
+
+    def position(self, name, path):
+        corpus = "shanghai_resident_pension_" + name
+        return Position(corpus, self.index.meta[corpus]["sha256"], 0, 0, path)
+
+    def test_sections_and_items_are_not_numbered_articles(self):
+        for name, count in (("implementation", 13), ("subsidy", 3)):
+            pos = self.position(name, ())
+            self.assertEqual(list(self.index.parsed[pos.corpus]), [0])
+            self.assertEqual(
+                [p.para_no for p in self.index.parsed[pos.corpus][0].paragraphs],
+                list(range(1, count + 1)),
+            )
+
+        for path, wording in (
+            ((4, 4), "（四）补缴标准由参保人员在办理补缴费手续时的年度缴费标准中自主选择。"),
+            ((4, 5), "（五）补缴费不享受政府补贴，继续按年缴费期间享受政府补贴。"),
+        ):
+            self.index.check_quote(self.position("implementation", path), wording, 20261211)
+        with self.assertRaisesRegex(Rejection, "missing_path"):
+            self.index.locate(self.position("implementation", (4, 6)), "source")
+
+    def test_two_notices_use_the_same_inclusive_last_day(self):
+        for name, path in (("implementation", (4, 5)), ("subsidy", (1,))):
+            pos = self.position(name, path)
+            for day in (20240501, 20290430):
+                self.assertEqual(self.index.evidence(pos, day, "source"), "edition")
+            for day, expected in (
+                (20240430, "not_yet_effective"),
+                (20290501, "no_longer_effective"),
+            ):
+                with self.assertRaisesRegex(Rejection, expected):
+                    self.index.evidence(pos, day, "source")
+
+        self.index.check_quote(
+            self.position("subsidy", (1,)),
+            "800元、1300元、1700元、2300元、3300元、5300元、7300元共7个档次，"
+            "各档次对应的缴费补贴标准分别为每年270元、400元、450元、525元、575元、675元、730元。",
+            20261211,
+        )
+
+    def test_missing_item_number_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory) / "notice.md"
+            p.write_text("<!-- INFO END -->\n\n一、缴费\n\n（一）测试。\n\n（三）测试。\n",
+                         encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Nonconsecutive notice item"):
+                parse_unnumbered_notice("test", p, p.name)
+
+    def test_notice_continuations_keep_scope_without_relaxing_reply_parser(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p = Path(directory) / "notice.md"
+            p.write_text(
+                "<!-- INFO END -->\n\n一、缴费\n\n本节正文。\n\n"
+                "（一）首项正文。\n\n同项续行。\n\n二、施行\n\n本节结束。\n",
+                encoding="utf-8",
+            )
+            (body,) = parse_unnumbered_notice("test", p, p.name)
+            self.assertEqual(child_paths(body), [[1, 1]])
+            self.assertEqual(body.paragraphs[0].text, "一、缴费\n本节正文。")
+            self.assertEqual(body.paragraphs[0].items, ["（一）首项正文。\n同项续行。"])
+            self.assertEqual(body.paragraphs[1].text, "二、施行\n本节结束。")
+            with self.assertRaisesRegex(ValueError, "Unscoped text after reply sections"):
+                parse_unnumbered_reply("test", p, p.name)

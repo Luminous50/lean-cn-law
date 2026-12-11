@@ -41,5 +41,27 @@
       {"from": [["legislation_law_2015", 72, 0, [5]]], "to": [["legislation_law", 81, 0, [4]]]},
       {"from": [["legislation_law_2015", 72, 0, [6]]], "to": [["legislation_law", 81, 0, [5]]]}
     ]
+  },
+  {
+    "event_id": "shanghai_resident_pension_implementation_2029_expiry",
+    "kind": "expiry",
+    "decided": "2024-03-20",
+    "effective": "2029-05-01",
+    "source_url": "https://rsj.sh.gov.cn/tshbx_17729/20240424/t0035_1423725.html",
+    "authority_position": ["shanghai_resident_pension_implementation", 0, 0, [13]],
+    "old_editions": ["shanghai_resident_pension_implementation"],
+    "new_editions": [],
+    "changes": []
+  },
+  {
+    "event_id": "shanghai_resident_pension_subsidy_2029_expiry",
+    "kind": "expiry",
+    "decided": "2024-03-20",
+    "effective": "2029-05-01",
+    "source_url": "https://www.shanghai.gov.cn/gwk/search/content/t0035_1423726",
+    "authority_position": ["shanghai_resident_pension_subsidy", 0, 0, [3]],
+    "old_editions": ["shanghai_resident_pension_subsidy"],
+    "new_editions": [],
+    "changes": []
   }
 ]
