@@ -528,6 +528,14 @@
 
 <!-- phase:v0.3 -->
 
+## 增值税法第12、13条的税率边界
+
+[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第10、12、13条与[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第10条；只处理两个已核定且不同的普通正税率。分别核算指不同适用税率的销售额，不是分开发票；主要业务由外部事实认定。 [模型边界 / Scope](vat-rate-edges.md)
+
+## 普通正税率境内销项额的精确复算
+
+在税率已核定、无附表额外扣除的正向一般项目中，精确复算人民币不含税销售额乘 6%、9% 或 13%。不核定商品归类、不规定舍入，也不把乘法结果直接写入 0B01。 [Lean](../CnLaw/Semantics/VatDomesticOutput.lean) · [模型边界 / Scope](vat-domestic-output.md)
+
 ## 民间借贷的借期内利息与逾期责任（第 24、28 条）
 
 | 条款 | 核验规则 | Lean 模型 | 定理 |
@@ -729,6 +737,14 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 第67条第一款下的免刑资格需要核实自首及犯罪较轻。第37条需要法院核定犯罪情节轻微且无须处罚。模型核验两条总则路径所需的事实。深圳案二审适用两条总则免刑；绍兴典型案例记录了自首、判前补发工资和缓刑。第二案的公开材料不足以直接填入法院是否认定犯罪较轻、是否认为无须处罚等全部模型字段。公开裁判中的结果用于对照，Lean 输出为相应条款的可适用条件。 [深圳中院判决转载](https://www.dpxq.gov.cn/ztzl/gzqxjxs/qxrz/content/post_10036062.html) · [最高法与人社部典型案例五](https://www.court.gov.cn/zixun/xiangqing/453301.html) · [模型源码](../CnLaw/Semantics/UnpaidWagesSentencing.lean)
 
+## 增值税正式新表加计抵减明细衔接
+
+[国家税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件1、2：一般项目 2D01 第7列进入主表 0B09。已确认的 0B07、扣减项及计算后可抵减额须非负；起始余额可有符号。不判定主体资格。 [模型边界 / Scope](vat-additional-credit.md)
+
+## 增值税正式新表一般项目的应补税额
+
+核验主表一般项目本期数 0B07、0B09、0B11、0B20、0C01 至 0C02，仅适用于 0B10 整栏为零且金额已核定的非负切片。拒绝超过可用税额的抵减行，不判资格或退税。 [Lean](../CnLaw/Semantics/VatCurrentSettlement.lean) · [模型边界 / Scope](vat-current-settlement.md)
+
 ### 增值税一般计税与留抵换表
 
 | 依据 | 申报位置与已核验边界 | Lean 声明 |
@@ -812,6 +828,21 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 适用边界：以公司依法设三人以上董事会（不含第 75、128 条单名董事公司）、会议经合法召集通知、关联关系、代理人为实际出席的其他董事、书面授权范围及席位未重复代理均已经核实为前提；不涉及第 135 条重大资产/担保及第 162 条股份回购等特别门槛，不新增 `SEMANTIC_FAULTS`。
 
+## 首次用工未签书面劳动合同的二倍工资期间
+
+适用范围是同一用人单位首次用工并连续至补签或满一年边界，且已核定个案适用法释〔2025〕12 号。法源为《劳动合同法》2012 年修正本（2013-07-01 起施行）、国务院令第 535 号（2008-09-18 起施行）和《劳动争议司法解释（二）》（2025-09-01 起施行）。这是现行规则核验，不涉及续签、劳动关系提前终止、工资基数或仲裁时效。[劳动合同法](../corpus/labor_contract_law.md) · [实施条例](../corpus/labor_contract_law_impl.md) · [解释（二）](../corpus/labor_dispute_interp2.md) · [Lean 模块](../CnLaw/Semantics/FirstHireDoubleWage.lean)
+
+| 条款 | 核验规则 | 模型与定理 |
+|---|---|---|
+| 《劳动合同法》第 10 条第 2 款、第 82 条第 1 款，实施条例第 6 条第 2 款、第 7 条 | 从用工满一个月的次日起计，至补签前一日与满一年前一日二者中较早的一日。满一年仍未签的，末日为满一年前一日。若截至起算日已经补签，期间为空。 | `Facts.stop`、`signed_inclusive_bounds`、`unsigned_inclusive_bounds`、`no_period_at_or_before_first_chargeable` |
+| 解释（二）第 6 条 | 已核定的完整计算月按月计。不满月只计算落在起止区间内、且未由整月覆盖的已核定实际工作日；同一日不重复计入。缺少零头考勤时，不把未知计为零。 | `Calendar.completedEnds`、`completed_month_iff`、`partial_workday_iff`、`partial_workdays_pending` |
+| 解释（二）第 7 条 | 分开记录无成立的例外、用人单位已举证证明例外、例外尚待查明。例外按已核定的三类法定事由区分：不可抗力、劳动者本人故意或重大过失、法律或行政法规规定的其他情形。用人单位须证明该事由导致未订立。例外只涉及部分期间或范围尚未核定时，本模型不对整个期间作豁免或应付认定。 | `Art7Evidence`、`Art7Ground`、`art7_proved`、`art7_pending` |
+| 《劳动合同法》第 14 条第 3 款、实施条例第 7 条、解释（二）第 9 条 | 满一年仍未签，当日起视为已订立无固定期限合同，用人单位应当立即补订书面合同。劳动者的补订请求仍可支持，但不因未及时补订而续计拟制期间的二倍工资。若仅知补签与满一年是同一天，期间仍止于前一日，模型不从日粒度数据推断当日二者的先后。满一年后有书面合同的，签署日能够确定，但该文本是否完成对已拟制合同的书面补订仍需核实。 | `YearResult`、`unsigned_at_year`、`signed_on_year`、`signed_after_year`、`no_wages_on_or_after_anniversary` |
+
+输入采用连续公历日序号。首个计付日、满一年日及二者之间所有完整计算月的分段由外部核定，Lean 检查日期顺序和分段约束，不用固定天数代替月或年，也不预断个案应采用哪种月度划分。签约日是核定的首份书面合同实际订立日，不是追溯生效日。只有查明截至核验日确未订立时，才能输入未签。签约状态不明不作判定。整月对齐且无成立的例外时，`legacy_aligned_grace` 和 `legacy_aligned_cutoff` 证明结果与保留的 `doubleWagePenaltyMonths` 一致，包括 11 个月封顶。
+
+两个验收例均于 2026-06-01 入职且无例外。2026-08-05 补签的，计算 2026-07-01 至 2026-08-04，8 月 1–2 日未工作、3–4 日工作，得到 1 整月和 2 个实际工作日（`august_fifth_example`）。至 2027-06-01 仍未签的，计算 2026 年 7 月至 2027 年 5 月共 11 整月，自 2027-06-01 起适用合同拟制、可请求补订且不续计二倍工资（`anniversary_example`）。
+
 ## 《劳动争议调解仲裁法》第 27 条：申请仲裁时效
 
 法律自 2008 年 5 月 1 日起施行。本次收录全部 54 条，语义核验只覆盖第 27 条。另核人社部《劳动人事争议仲裁办案规则》第 26–28 条。第 27 条所问的是申请是否在时效期间内。诉讼中能否提出仲裁时效抗辩仍由《劳动争议司法解释（二）》第 20 条的独立模型处理。[法律语料](../corpus/labor_arbitration_law.md) · [国家信访局转载全文](https://www.gjxfj.gov.cn/gjxfj/fgwj/flfg/webinfo/2014/05/1601761496835395.htm) · [办案规则](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229545889175624.pdf) · [解释（二）](../corpus/labor_dispute_interp2.md)
@@ -828,6 +859,21 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 `assess` 接受已认定的请求性质、欠薪发生或权利受侵害的起算事实、劳动关系终止日及同一请求的有序时效事件。已核定的日历分别给出未顺延的一年末日和适用节假日等规则后的最后一日，不把一年写死为 365 天，也不把旧末日的顺延天数计入中止后剩余期间。最后一日还须输入是否晚于适用截止时点。日历或必要的截止时点待查、所录日期倒置，或中止区间不合条件时，限定期间分支保留 `none`。办案规则第 19 条允许在其未规定仲裁期间算法时参照民事诉讼规则，模型不据此预设第 27 条时效一律适用某种算法。
 
 中止按完整日核算，首个暂停日须晚于模型已处理日期，不直接处理同日起算与中止、日内障碍或仅从顺延日开始的中止。两段连续且已核实的障碍可合并录入。其他同日事件的实际先后仍须事先核实。终止分支只接受起算日起的事件，主张、救济或履行承诺是否确属同一请求须先认定。核验不等于判定仲裁受理、时效抗辩或实体请求结果，也不判断届满后履行承诺对抗辩的其他影响。[办案规则第 19 条](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229545889175624.pdf#page=6) · [广州人社对终止后中断、中止的说明](https://rsj.gz.gov.cn/zmhd/cjwt/ldbz/content/post_11008913.html)
+
+## 跨年弹性退休的最低缴费年限核验
+
+全国人大常委会《决定》于 2024 年 9 月 13 日通过，第四项批准国务院《办法》，第五项自 2025 年 1 月 1 日起施行，并停止施行两份旧暂行办法中有关退休年龄的规定。人社部发〔2024〕94 号于 2024 年 12 月 31 日印发，自 2025 年 1 月 1 日起施行。语料保留《决定》全文、国务院《办法》第 1–9 条及四份附件，以及人社部发〔2024〕94 号印发通知正文及《暂行办法》第 1–14 条。骨架在《决定》语料中索引国务院《办法》的条、款，不把《决定》的五项改写成条。附件按出生年月展开合并单元格，不改变单元格文字，核验覆盖 408 个出生月和 15 个年度门槛。[《决定》及四份附件](../corpus/gradual_retirement_decision.md) · [中国政府网正式发布](https://www.gov.cn/yaowen/liebiao/202409/content_6974294.htm) · [附件表格的政府转载](https://www.guide.gov.cn/zwgk/fdzdgknr/flfg/gjfg/content_400014140) · [《暂行办法》语料](../corpus/flexible_retirement_interim_measures.md) · [北京市政府转载](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202509/t20250929_4213668.html)
+
+| 法源 | 核验规则 | Lean 定义或定理 |
+| --- | --- | --- |
+| 《决定》第一、四、五项，国务院《办法》第 1 条、附件 1–3，《暂行办法》第 14 条 | 按已核定的原法定年龄组（男 60 周岁、女 55 或 50 周岁）从出生年月计算法定退休年月。以原法定退休月是否在 2025 年 1 月及以后判断改革边界，逐步加月并封顶。改革前已达到原退休年龄者不进入核验。 | `statutoryMonth`、`statutory_before_reform`、`statutory_first_step`、`statutory_capped`、`assess_none_iff` |
+| 国务院《办法》第 2 条、附件 4 | 2025–2029 年为 180 月，2030 年起每年增 6 月，2039 年及以后为 240 月。 | `minimum_baseline`、`minimum_ramp`、`minimum_cap` |
+| 国务院《办法》第 3 条，《暂行办法》第 1、2、4 条 | 日历窗口最多提前或延迟 36 月，提前不得早于原法定退休月。恰好 36 月仍在窗口内，但提前仍须满足原年龄下限。第 2 条的提前至少 3 个月书面告知及第 4 条的协商一致、提前 1 个月书面约定、不再延长和有关人员按龄办理，须独立核实。 | `DateAllowed`、`date_allowed_early_iff`、`date_allowed_at_or_after_iff`、`early_limit_iff`、`delayed_limit_iff` |
+| 《暂行办法》第 7、9 条及国务院《办法》第 2 条 | 提前退休取所选退休年，按龄或延迟取法定退休年。经办机构核准的退休月次月开始领养老金，首领月及其年份不参与取档。 | `assess_early`、`assess_at_or_after`、`delayed_across_rising_year`、`early_december_threshold` |
+
+**复算。** 1969 年 9 月出生的男职工法定退休月为 2030 年 12 月。选 2029 年 12 月提前退休，门槛为 180 月。179 月不达标，180 月恰好达标。若退休月获核准，2030 年 1 月开始领养老金，门槛仍是 180 月，不是 186 月。延迟至 2031 年 1 月退休，185 月不达标，186 月恰好达标，不改用 2031 年的 192 月。`acceptance` 核对上述数值，`assess_credited_boundary` 核对任一有效窗口的零缴费、少一个月和达到门槛的情形。[模型与定理](../CnLaw/Semantics/FlexibleRetirement.lean) · [认领 #289](https://github.com/lean-cn-law/lean-cn-law/issues/289)
+
+本模型核验普通职工的日期和已核定缴费月数。`none` 表示日期不在模型适用范围，`some` 中的 `false` 表示日期有效而缴费不足。不认定职工年龄组、缴费记录、特殊工种或其他特别规定、延长缴费或一次性补缴资格、书面手续及经办审批结果。第 7 条已明确跨年取档，此处不登记为漏洞。[三部门有关司局答记者问](https://chinajob.mohrss.gov.cn/h5/c/2025-01-02/421886.shtml)
 
 ## 普通标准住宅尾盘分季申报
 
@@ -874,3 +920,13 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 期间从次日计数，依法确定的首个工作日承接落在法定休假日的末日。末日接受与次日接受分列；最后一日依《民法典》第203条确定适用截止时刻。`proceduralStep` 分别核验最后一日的声明和程序审查时点。时刻待证时保留待核。解释（一）第44条适用于诉讼开始后。已及时接受遗赠，或者尚在期内且没有放弃权利的人，不愿参诉时应追加为共同原告。声明本身或其日期待证时保留待核。受遗赠人及时放弃或届满沉默则不再列为当事人。 [《民法典》第201、203、1121、1124、1133条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [解释（一）第44条](https://www.court.gov.cn/zixun/xiangqing/282091.html) · [石景山法院案例](https://sjsqfy.bjcourt.gov.cn/article/detail/2024/02/id/7818576.shtml) · [解释（二）征求意见稿第12条](https://www.court.gov.cn/hudong/xiangqing/516691.html)
 
 [LegacyAcceptance](../CnLaw/Semantics/LegacyAcceptance.lean) · [#172](https://github.com/lean-cn-law/lean-cn-law/issues/172)
+
+## 《公司法》公积金提取、补亏顺位与简易减资分红限制（`CnLaw/Semantics/CompanyReservesWaterfall.lean`，共 37 条公开语义定理）
+
+| 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
+|---|---|---|---|
+| 《公司法》第210条第1–4款 | 先补以前年度亏损、10% 法定公积金按分上取整精确等价、50% 停提线“字面触发 vs 差额补足”双口径对照及年度利润分配下限与守恒核验 | `statReserve50PctReached`, `halfRegCapitalCeilFen`, `tenPctCeilFen`, `ReserveCapMode`, `AnnualProfitInput`, `minStatutoryReserveFen`, `maxPostStatutoryProfitFen`, `ProfitAllocationPlan`, `profitAllocationFloorAndBalance` | `halfRegCapitalCeilFen_iff`, `tenPctCeilFen_iff`, `tenPctCeilFen_le_self`, `tenPctCeilFen_eq_div_of_dvd`, `art210_prior_loss_absorption_conserved`, `art210_none_iff`, `art210_no_profit_after_loss_zero_extraction`, `art210_literal_50pct_cliff_universal`, `art210_literal_vs_capped_concrete`, `art210_capped_monotone_distributable`, `art210_capped_never_overshoots_50pct`, `art210_capped_agrees_away_from_cap`, `art210_allocation_conserved`, `art210_no_dividend_when_loss_uncovered` |
+| 《公司法》第214条第2款、第225条第1–2款（联动财政部财资〔2025〕101号一（一）） | 任意公积金 → 法定公积金 → 合规可补亏资本公积金 → 简易减资补亏严格顺位瀑布、全账目守恒与简易减资金额与公告条件、按同一账目核对已先补亏的凭证 | `LossCoverScope`, `LossCoverInput`, `LossCoverResult`, `coverLossWaterfall`, `Art225ReductionRequest`, `art225ReductionPlanChecks`, `art225AfterReservesApplied` | `loss_waterfall_none_iff`, `loss_waterfall_conserved`, `loss_waterfall_stat_priority`, `loss_waterfall_capital_reserve_priority`, `loss_waterfall_simple_reduction_priority`, `loss_waterfall_scope_bounds`, `art225_request_none_iff`, `art225_request_valid_iff`, `art225_request_rejects_violations` |
+| 《公司法》第225条第3款（联动第210条第1、3款） | 简易减资完成瞬间必禁分红、单靠 10% 法定公积金的 5 倍利润解禁下界（单年、多年度整除及上取整尾差界）、任意公积金 0.5 倍加速解禁及第210条提取义务分离效应 | `art225DividendLockCleared`, `totalFloorTenPct`, `totalCeilTenPct` | `art225_dividend_lock_none_iff`, `art225_dividend_lock_pass_iff`, `art225_post_reduction_blocks_immediate_dividend`, `art225_statutory_only_requires_5x_profit`, `totalFloorTenPct_mul_le`, `art225_multiyear_statutory_floor_requires_5x_profit`, `totalCeilTenPct_mul_le`, `art225_multiyear_statutory_ceil_requires_5x_bound`, `art225_discretionary_reserve_accelerates_unlock`, `art225_unlock_does_not_waive_art210_statutory_extraction`, `art225_full_lifecycle_concrete` |
+
+适用边界：与既有 `CompanyLaw.lean` 第 214 条第 3 款转增资本 25% 留存底线互不重叠；以注册资本为正、经审计财务数据及财资〔2025〕101 号可补亏资本公积金净额范围经外部核实为前提；决议程序、债权人公告/附注披露、第 210 条第 4 款分红比例约定及第 211、226 条违规责任另行核定，不新增 `SEMANTIC_FAULTS`。

@@ -577,6 +577,14 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## VAT rate treatment under Articles 12 and 13
+
+For 9% and 13%, a verified single transaction with the 9% activity principal uses 9%. Verified multiple transactions with sales amounts not separately accounted for use 13%. Merely missing evidence does not trigger the higher rate. [Lean](../../CnLaw/Semantics/VatRateEdges.lean) · [模型边界 / Scope](../vat-rate-edges.md)
+
+## Exact output-tax calculation at ordinary positive rates
+
+RMB 100 at 13% gives RMB 13 of mathematical output tax. A fractional-fen line is not rounded by this check. Actual 0B01 remains linked to the after-deduction rows of the schedule. [Lean](../../CnLaw/Semantics/VatDomesticOutput.lean) · [模型边界 / Scope](../vat-domestic-output.md)
+
 ## How does a court determine interest on a private loan?
 
 **What happens after an expressly interest-free loan falls overdue?** If the waiver is limited to the term and there is no separate overdue agreement, the model supports a claim for default interest using the one-year LPR on the first day overdue. An express waiver covering the overdue period yields zero default interest. If interpretation and supplementary agreements leave the existence of the term-interest obligation unresolved, the model also uses the first-overdue-day LPR when both parties are known to be natural persons. If either is an organization or their status is unknown, the model calls for evidence. Where an interest obligation was established but its rate unit is unclear, the relevant rate still requires a finding. [SPC Articles 24 and 28](https://cicc.court.gov.cn/html/1/380/385/12844.html) · [SPC judicial Q&A, question 1](https://www.court.gov.cn/zixun/xiangqing/428772.html) · [Dong’e court case note](https://www.sdcourt.gov.cn/lcdafy/370795/370801/44565375/index.html)
@@ -654,6 +662,14 @@ Across two nonoverlapping segments covering a 365-day year at a fixed band, roun
 ## When one victim sues first, must the court reserve insurance for another?
 
 Two people are injured in one collision. One sues. The other receives notice, has yet to sue and has expressed no waiver. Where the Guangdong High Court guidance applies, the court notifies other known victims and reserves compulsory motor insurance coverage for those who have expressed no waiver. If both sue concurrently, the national interpretation's loss-proportional rule applies. The model records filing, notice and waiver separately. Amounts to reserve and practices in other regions require their own evidence. [Issue #230](https://github.com/lean-cn-law/lean-cn-law/issues/230) · [Sources and model](legal-mapping.md#concurrent-filing-and-reservation-of-compulsory-motor-insurance)
+
+## Additional VAT credit: detail-to-main return
+
+With 8 fen of available credit and 6 fen of tax before credit, the model applies 6 fen and retains 2. A negative adjustment amount such as −12 fen is routed outside the verified slice, not turned into extra credit. [Lean](../../CnLaw/Semantics/VatAdditionalCredit.lean) · [模型边界 / Scope](../vat-additional-credit.md)
+
+## Current VAT due for the general-items column
+
+RMB 10 before adjustments, RMB 1 of additional credit, RMB 2 of reduction and RMB 3 of prepayment credit give RMB 7 in row 0B20 and RMB 4 in 0C02. A reported prepayment credit beyond the cap is outside this model, not silently truncated. [Lean](../../CnLaw/Semantics/VatCurrentSettlement.lean) · [模型边界 / Scope](../vat-current-settlement.md)
 
 ## Can a court exempt an offender from punishment after wages are paid during trial?
 
