@@ -39,6 +39,20 @@ BODY = (
 
 
 class CourtSourcesTest(unittest.TestCase):
+    def test_pension_transition_includes_only_the_eleven_measure_articles(self):
+        from parsers import child_paths, parse_single_markdown
+
+        root = Path(__file__).resolve().parents[2]
+        spec = next(s for s in SPECS if s.id == "pension_system_transition")
+        path = root / "corpus" / spec.local_file
+        articles = parse_single_markdown(spec.id, path, spec.local_file)
+        self.assertEqual([a.article_no for a in articles], list(range(1, 12)))
+        self.assertEqual([len(a.paragraphs) for a in articles[4:7]], [1, 1, 1])
+        self.assertEqual(child_paths(articles[8]), [[1, 1], [1, 2], [1, 3], [1, 4]])
+        body = path.read_text(encoding="utf-8").split("<!-- INFO END -->\n\n", 1)[1]
+        self.assertEqual(hashlib.sha256(body.encode()).hexdigest(),
+                         spec.official_source.expected_text_sha256)
+
     def test_insurance_article_56_excerpt_is_complete_and_pinned(self):
         from parsers import parse_single_markdown
 
