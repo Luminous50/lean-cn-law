@@ -706,6 +706,16 @@
 - **第 621 条二年上限与质量保证期优先切换**：以第 100 日收货为例，按 730 日平年整日算术近似核验无约定时第 829、830 日有效 vs 第 831 日视为符合约定；存在 3 年（1095 日）或 1 年（365 日）质量保证期时均适用质保期而不适用二年规则；出卖人恶意时恒不受时间限制（[`art621_two_year_and_warranty_switch_concrete`](../CnLaw/Semantics/SaleInspectionPeriod.lean)、[`art621_seller_bad_faith_always_unrestricted`](../CnLaw/Semantics/SaleInspectionPeriod.lean)）。
 - **第 622–623 条过短约定限缩、法定底线与签收单推定**：核验过短约定仅限外观瑕疵而隐蔽瑕疵回落二年规则、约定/质保期短于法定期间时以法定底线为准，以及未约定检验期限且签收单载明数量型号规格时的外观检验推定与相反证据推翻（[`art622_art623_short_period_and_receipt_concrete`](../CnLaw/Semantics/SaleInspectionPeriod.lean)、[`art623_contrary_evidence_rebuts_presumption`](../CnLaw/Semantics/SaleInspectionPeriod.lean)）。
 
+
+---
+
+### 《民法典》合同编增补核验：建设工程价款优先受偿权行使期限、顺位与放弃限制（第 807 条及《施工合同司法解释（一）》第 35–37、41–42 条）
+
+本专题在 `CnLaw/Semantics/ConstructionPricePriority.lean` 中对建设工程价款优先受偿权进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；与工程项目欠薪垫付专题 #341 依据不同、互不重叠）。
+
+- **解释一第 41 条 18 个月上限与合理期限双边界**：以 540 日（`18 × 30` 平年整日算术近似）核验应付日第 100 日时第 640 日受支持 vs 第 641 日逾期；存在 200 日合理期限时第 300 日受支持 vs 第 301 日逾期；合理期限 700 日仍受 540 日上限截断（[`interp41_18month_and_reasonable_cliff_concrete`](../CnLaw/Semantics/ConstructionPricePriority.lean)、[`interp41_effective_deadline_never_exceeds_540`](../CnLaw/Semantics/ConstructionPricePriority.lean)）。
+- **第 807 条及解释一第 35–37、42 条主体、顺位守恒与放弃限制**：全称证明建设工程价款优先受偿权严格优于抵押权和普通债权且变价款分配严格守恒；核验装饰装修工程适用条件、非签约承包人/不宜折价拍卖工程排除，以及损害建筑工人利益的放弃约定不阻断优先受偿权（[`interp36_proceeds_conserved`](../CnLaw/Semantics/ConstructionPricePriority.lean)、[`interp42_waiver_harming_workers_invalid`](../CnLaw/Semantics/ConstructionPricePriority.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

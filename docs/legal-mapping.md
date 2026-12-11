@@ -1230,3 +1230,17 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 623 条：未约定检验期限时签收单载明数量型号规格的推定与相反证据推翻 | `receiptPresumesApparentInspection` | `art623_contrary_evidence_rebuts_presumption`, `art623_presumption_requires_no_agreed_period_and_listed_specs` |
 
 **建模边界：**二年按 730 日平年整日算术近似；合理期限长短、约定过短与交易习惯、出卖人明知/应知及相反证据推翻标准由外部事实认定。
+---
+
+## 《民法典》建设工程价款优先受偿权行使期限、顺位与放弃限制（`CnLaw/Semantics/ConstructionPricePriority.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 807 条）与 `corpus/construction_contract_interp1.md`（第 35、36、37、41、42 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 807 条、解释一第 35、37 条：承包人主体资格、工程适宜折价拍卖与装饰装修工程适用 | `evaluateConstructionPriority` | `art807_unsuitable_project_denied`, `interp35_non_contractor_denied`, `interp37_decoration_suitable_supported` |
+| 解释一第 36 条：优先于抵押权和其他债权顺位及工程变价款三层分配严格守恒 | `claimantRank`, `allocateConstructionProceeds` | `interp36_contractor_outranks_mortgage_and_ordinary`, `interp36_allocation_conservation_concrete`, `interp36_proceeds_conserved` |
+| 解释一第 41 条：18 个月（540 日平年整日近似）法定上限与合理期限双边界及 `none` 兜底 | `effectivePriorityDeadline`, `evaluateConstructionPriority` | `interp41_18month_and_reasonable_cliff_concrete`, `interp41_effective_deadline_never_exceeds_540` |
+| 解释一第 42 条：放弃/限制约定在损害建筑工人利益时不予支持 vs 未损害时阻断 | `evaluateConstructionPriority` | `interp42_waiver_harming_workers_invalid`, `interp42_waiver_not_harming_workers_denies` |
+
+**建模边界：**十八个月按 540 日（`18 × 30` 平年整日算术近似）计；工程质量合格（解释一第 38 条）、价款排除违约金（第 40 条）、商品房消费者超级优先权竞合及损害工人利益举证由外部认定。

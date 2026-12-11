@@ -75,7 +75,7 @@
   <text x="754" y="132" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1B365D">Lean 4 &amp; Doctrinal Funnel</text>
   <line x1="754" y1="142" x2="940" y2="142" stroke="#CBD5E1" stroke-width="1"/>
   <circle cx="758" cy="160" r="2.2" fill="#1F8A70"/>
-  <text x="766" y="164" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.4" fill="#4A5568">1,846 audited public theorems</text>
+  <text x="766" y="164" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.4" fill="#4A5568">1,856 audited public theorems</text>
   <circle cx="758" cy="183" r="2.2" fill="#1F8A70"/>
   <text x="766" y="187" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.4" fill="#4A5568">0 sorry · standard axioms only</text>
   <circle cx="758" cy="206" r="2.2" fill="#1F8A70"/>

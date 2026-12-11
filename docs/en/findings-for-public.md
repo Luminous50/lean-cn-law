@@ -701,6 +701,16 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 - **Art. 621 Two-Year Limit & Quality-Warranty Switch**: Anchors delivery on day 100 using a 730-day common-year approximation to verify days 829–830 (`.timelyNotice`) vs. day 831 (`.deemedConforming`), switching cleanly to a 3-year (1095-day) or 1-year (365-day) warranty instead of the two-year cap, while seller bad faith universally lifts all time limits ([`art621_two_year_and_warranty_switch_concrete`](../../CnLaw/Semantics/SaleInspectionPeriod.lean), [`art621_seller_bad_faith_always_unrestricted`](../../CnLaw/Semantics/SaleInspectionPeriod.lean)).
 - **Arts. 622–623 Short-Period Restriction, Statutory Floor & Receipt Presumption**: Verifies overly short agreed periods bind only apparent defects (latent defects fall back to Art. 621(2)), statutory floors override shorter terms, and signed delivery receipts presume apparent inspection unless rebutted by contrary evidence ([`art622_art623_short_period_and_receipt_concrete`](../../CnLaw/Semantics/SaleInspectionPeriod.lean), [`art623_contrary_evidence_rebuts_presumption`](../../CnLaw/Semantics/SaleInspectionPeriod.lean)).
 
+
+---
+
+### Civil Code Contracts Book Verification: Construction Price Priority Period, Ranking & Waiver Limits (Art. 807; Construction Interp. I Arts. 35–37, 41–42)
+
+`CnLaw/Semantics/ConstructionPricePriority.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries; distinct from and non-overlapping with wage-advance topic #341).
+
+- **Interp. I Art. 41 18-Month Cap & Reasonable-Period Cliffs**: Uses a 540-day (`18 × 30` common-month approximation) cap from payable day 100 to verify day 640 (`.supported`) vs. day 641 (`.deniedExpired`), a 200-day reasonable period cutting off at day 300 vs. 301, and a 700-day input still capped at 540 days ([`interp41_18month_and_reasonable_cliff_concrete`](../../CnLaw/Semantics/ConstructionPricePriority.lean), [`interp41_effective_deadline_never_exceeds_540`](../../CnLaw/Semantics/ConstructionPricePriority.lean)).
+- **Art. 807 & Interp. I Arts. 35–37, 42 Subject, Ranking Conservation & Waiver Limits**: Universally proves contractor priority outranks mortgages and ordinary claims with exact proceeds conservation, verifies decoration-project eligibility, and proves waivers harming construction workers cannot defeat priority ([`interp36_proceeds_conserved`](../../CnLaw/Semantics/ConstructionPricePriority.lean), [`interp42_waiver_harming_workers_invalid`](../../CnLaw/Semantics/ConstructionPricePriority.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.
