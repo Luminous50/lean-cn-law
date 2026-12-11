@@ -86,9 +86,24 @@ class LaborSnapshotTests(unittest.TestCase):
         "public_institution_service_reply": 0,
         "trade_union_law_interp": 8,
         "work_injury_admin_interp": 10,
+        "occupational_annuity_measures": 17,
         "public_institution_personnel_interp": 3,
         "enterprise_annuity_measures": 32,
     }
+
+    def test_occupational_annuity_paragraph_boundaries_and_dates(self):
+        id_ = "occupational_annuity_measures"
+        relpath = f"corpus/{id_}.md"
+        articles = {a.article_no: a for a in parse_single_markdown(id_, ROOT / relpath, relpath)}
+        for number in (4, 6, 7):
+            with self.subTest(article=number):
+                self.assertEqual([p.para_no for p in articles[number].paragraphs], [1, 2])
+        self.assertIn("2014年10月1日起实施", articles[16].paragraphs[0].text)
+        manifest = json.loads((ROOT / "corpus/manifest.json").read_text(encoding="utf-8"))
+        record = next(c for c in manifest["corpora"] if c["id"] == id_)
+        self.assertEqual(record["enacted_date"], "2015-03-27")
+        self.assertEqual(record["effective_date"], "2014-10-01")
+        self.assertEqual(record["document_number"], "国办发〔2015〕18号")
 
     def test_pinned_official_bodies_and_numbering(self):
         manifest = json.loads((ROOT / "corpus/manifest.json").read_text(encoding="utf-8"))

@@ -483,6 +483,15 @@ def main : IO Unit := do
     let c := CnLaw.Semantics.UnemploymentBenefitDuration.capExample old
     IO.println s!"    - 本轮缴费满 60，旧余额 {old}：{describeDuration (assessDuration c)}"
 
+  IO.println "《机关事业单位职业年金办法》第4、6、7条：个人缴费基数 10,000 元的初始入账"
+  let base := CnLaw.Semantics.OccupationalAnnuity.exampleBaseFen
+  let post := CnLaw.Semantics.OccupationalAnnuity.post
+  let full := post .fullyFiscal base
+  let other := post .notFullyFiscal base
+  let fmt := fun amount => formatExactFen amount CnLaw.Semantics.OccupationalAnnuity.fenDenominator
+  IO.println s!"    - 财政全额供款：个人实账{fmt full.personalCash}，单位实账{fmt full.unitCash}、先记账{fmt full.unitBooked}。"
+  IO.println s!"    - 非财政全额供款：个人实账{fmt other.personalCash}，单位实账{fmt other.unitCash}、先记账{fmt other.unitBooked}。"
+
   IO.println "《城乡养老保险制度衔接暂行办法》第5–7条：个人账户、缴费月归属和重复缴费清退"
   let l := CnLaw.Semantics.PensionSystemTransition.sixMonthLedger
   let some toResident := CnLaw.Semantics.PensionSystemTransition.settle .toResident l
