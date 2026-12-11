@@ -681,6 +681,16 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 - **Art. 541 One-Year & Five-Year Dual Extinction Cliffs**: Models 1 year / 5 years as 365 / 1825 days (common-year approximation), verifying day 565 (`.timely`) vs. day 566 (`.extinguished`) for early knowledge, and day 1925 (`.timely`) vs. day 1926 (`.extinguished`) under the 5-year absolute cap for late knowledge, alongside universal 5-year extinguishment ([`art541_one_year_and_five_year_cliff_concrete`](../../CnLaw/Semantics/CreditorRevocation.lean), [`art541_five_year_absolute_cap_extinguishes`](../../CnLaw/Semantics/CreditorRevocation.lean)).
 - **Arts. 538–540, 542 & Interp. Arts. 42, 45**: Verifies exact cross-multiplication boundaries for <70% low price (699 vs. 700) and >130% high price (1300 vs. 1301), related-party exemption from thresholds, gratuitous vs. onerous counterparty-knowledge asymmetry, divisible claim-capped vs. indivisible full revocation, and ab initio invalidity ([`interp42_price_threshold_cross_mul_concrete`](../../CnLaw/Semantics/CreditorRevocation.lean), [`art540_divisible_revocable_le_claim`](../../CnLaw/Semantics/CreditorRevocation.lean)).
 
+
+---
+
+### Civil Code Contracts Book Verification: Insecurity Defense Suspension, Notice & Termination Transition (Arts. 527–528)
+
+`CnLaw/Semantics/InsecurityDefense.lean` provides a positive Lean 4 verification (10 public theorems, no new defect entries; post-termination notice and consequences connect to Arts. 565–566).
+
+- **Art. 527 Four Statutory Grounds & Conclusive-Evidence Gate**: Verifies all four statutory grounds validly suspend performance when backed by conclusive evidence and timely notice, whereas suspending without conclusive evidence or a statutory ground (`none`) universally triggers breach liability, and only the first-performing party qualifies ([`art527_four_grounds_all_valid_with_evidence`](../../CnLaw/Semantics/InsecurityDefense.lean), [`art527_no_evidence_suspension_is_breach`](../../CnLaw/Semantics/InsecurityDefense.lean)).
+- **Art. 528 Notice, Resumption & Grace-Expiry Termination**: Anchors suspension on day 100 with a 30-day grace period to verify awaiting-notice, security/restoration resumption, day-130 in-grace vs. day-131 deemed-repudiation/termination transition, and `none` grace never auto-terminating ([`art527_528_state_machine_concrete`](../../CnLaw/Semantics/InsecurityDefense.lean), [`art528_missing_grace_or_dates_never_auto_terminates`](../../CnLaw/Semantics/InsecurityDefense.lean)).
+
 ---
 
 **Next Reading**: Consult our companion document, [*Comparative Table of Proposed Statutory Amendments and Judicial Interpretations*](amendment-proposals.md), where quantitative defects and partial-order deadlocks are paired with universal Lean 4 patch-verification proofs and policy-option comparisons.

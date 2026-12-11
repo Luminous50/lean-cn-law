@@ -2014,3 +2014,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.CreditorRevocation.art541_five_year_absolute_cap_extinguishes
 #print axioms CnLaw.Semantics.CreditorRevocation.art541_unexercised_none_is_unexercised
 #print axioms CnLaw.Semantics.CreditorRevocation.art542_revoked_act_void_ab_initio
+
+-- 《民法典》合同编不安抗辩权中止履行、通知、恢复履行与解除转换（第 527–528 条）
+#print axioms CnLaw.Semantics.InsecurityDefense.art527_528_state_machine_concrete
+#print axioms CnLaw.Semantics.InsecurityDefense.art527_four_grounds_all_valid_with_evidence
+#print axioms CnLaw.Semantics.InsecurityDefense.art527_no_evidence_suspension_is_breach
+#print axioms CnLaw.Semantics.InsecurityDefense.art527_no_ground_suspension_is_breach
+#print axioms CnLaw.Semantics.InsecurityDefense.art527_not_first_performer_not_applicable
+#print axioms CnLaw.Semantics.InsecurityDefense.art528_must_notify_after_valid_suspension
+#print axioms CnLaw.Semantics.InsecurityDefense.art528_appropriate_security_requires_resumption
+#print axioms CnLaw.Semantics.InsecurityDefense.art528_restored_capacity_prevents_termination
+#print axioms CnLaw.Semantics.InsecurityDefense.art528_missing_grace_or_dates_never_auto_terminates
+#print axioms CnLaw.Semantics.InsecurityDefense.art528_grace_expired_without_cure_allows_termination

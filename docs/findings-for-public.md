@@ -686,6 +686,16 @@
 - **第 541 条一年与五年双除斥期间截断**：按 365 日 / 1825 日平年整日算术近似，核验行为日第 100 日、知道日第 200 日时第 565 日有效 vs 第 566 日消灭；晚至第 1800 日知道时受五年上限截断于第 1925 日有效 vs 第 1926 日消灭，并全称证明超过五年上限恒消灭（[`art541_one_year_and_five_year_cliff_concrete`](../CnLaw/Semantics/CreditorRevocation.lean)、[`art541_five_year_absolute_cap_extinguishes`](../CnLaw/Semantics/CreditorRevocation.lean)）。
 - **第 538–540、542 条及解释第 42、45 条**：采用精确整数交叉乘法核验 70% 低价（699 vs 700）与 130% 高价（1300 vs 1301）边界、亲属/关联关系不受比例限制、无偿与有偿相对人主观要件分流、可分标的以债权额为上限截断与不可分标的全部撤销，以及撤销后自始无约束力（[`interp42_price_threshold_cross_mul_concrete`](../CnLaw/Semantics/CreditorRevocation.lean)、[`art540_divisible_revocable_le_claim`](../CnLaw/Semantics/CreditorRevocation.lean)）。
 
+
+---
+
+### 《民法典》合同编增补核验：不安抗辩权中止履行、通知、恢复履行与解除转换（第 527–528 条）
+
+本专题在 `CnLaw/Semantics/InsecurityDefense.lean` 中对《民法典》第 527、528 条不安抗辩权完整状态机进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；解除后的通知生效与后果衔接第 565、566 条）。
+
+- **第 527 条四类法定事由与确切证据门禁**：核验四类法定事由在具备确切证据并及时通知时均有效中止，而无确切证据或无法定事由（`none`）擅自中止履行恒承担违约责任，且仅先履行一方适用（[`art527_four_grounds_all_valid_with_evidence`](../CnLaw/Semantics/InsecurityDefense.lean)、[`art527_no_evidence_suspension_is_breach`](../CnLaw/Semantics/InsecurityDefense.lean)）。
+- **第 528 条通知、恢复履行与宽限期届满解除转换**：以中止日第 100 日、30 日合理期限为例，核验未通知待通知、提供适当担保或恢复履行能力须恢复履行、第 130 日仍在宽限期内 vs 第 131 日届满视为表明不履行主要债务并可解除合同，且宽限期参数为 `none` 时绝不静默触发解除（[`art527_528_state_machine_concrete`](../CnLaw/Semantics/InsecurityDefense.lean)、[`art528_missing_grace_or_dates_never_auto_terminates`](../CnLaw/Semantics/InsecurityDefense.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
