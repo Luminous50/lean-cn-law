@@ -1410,3 +1410,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_counts_consistent
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.tallySeats_produces_valid_tally
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_level_fifth_director_four_way_contrast
+
+-- Scope of collective distribution remedies.
+#print axioms CnLaw.Semantics.CollectiveDistributionRemedies.unknown_qualification_stays_open
+#print axioms CnLaw.Semantics.CollectiveDistributionRemedies.other_exclusion_survives
+#print axioms CnLaw.Semantics.CollectiveDistributionRemedies.exception_has_no_effect_on_others
+#print axioms CnLaw.Semantics.CollectiveDistributionRemedies.exception_includes_qualified_recipient
+#print axioms CnLaw.Semantics.CollectiveDistributionRemedies.removed_clause_reaches_all_qualified
+#print axioms CnLaw.Semantics.CollectiveDistributionRemedies.two_person_scope
