@@ -37,6 +37,7 @@ from parsers import (  # noqa: E402
     parse_single_markdown,
     parse_unnumbered_notice,
     parse_unnumbered_reply,
+    UNNUMBERED_PARSERS,
 )
 
 
@@ -59,6 +60,8 @@ MODULE_NAMES: Dict[str, str] = {
     "consumer_protection_impl": "ConsumerProtectionImpl",
     "legislation_law": "LegislationLaw",
     "legislation_law_2015": "LegislationLaw2015",
+    "labor_law": "LaborLaw",
+    "work_time_wage_conversion_2025": "WorkTimeWageConversion2025",
     "labor_contract_law": "LaborContractLaw",
     "labor_contract_law_2007": "LaborContractLaw2007",
     "labor_contract_law_impl": "LaborContractLawImpl",
@@ -1142,6 +1145,15 @@ def main() -> int:
             arts = parse_single_markdown(
                 c["id"], path, c["local_file"], enumerated=c.get("format") == "enumerated_md",
             )
+        unnumbered = corpus_format in UNNUMBERED_PARSERS
+        if corpus_format == "per_article_dir":
+            arts = parse_china_law_dir(c["id"], path, rel_root=ROOT)
+        elif unnumbered:
+            arts = UNNUMBERED_PARSERS[corpus_format](c["id"], path, c["local_file"])
+        elif corpus_format == "single_md":
+            arts = parse_single_markdown(c["id"], path, c["local_file"])
+        else:
+            raise ValueError(f"Unsupported corpus format for {c['id']}: {corpus_format}")
         if c["id"] in civil_counts and len(arts) != civil_counts[c["id"]]:
             raise ValueError(f"{c['id']}: expected {civil_counts[c['id']]} official numbered articles, got {len(arts)}")
         if c["id"] == "criminal_law_general":

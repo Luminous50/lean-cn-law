@@ -56,6 +56,19 @@ private def showDispatchRatio : IO Unit := do
   IO.println s!"    - 另有1名真正外包人员：{ordinary { atCap with genuineOutsourcing := 1 }}；如果查明实为派遣：{ordinary { atCap with confirmedAsDispatch := 1 }}"
   IO.println s!"    - 已核定为外国企业常驻代表机构的派遣使用：{describe (assess (.exempt .foreignEnterpriseResidentRepresentativeOffice) none)}"
 
+open CnLaw.Semantics.LaborOvertime in
+private def showLaborOvertime : IO Unit := do
+  let base : Nat := 1740000
+  let hourly := hourlyBaseFen base
+  let pay := fun kind rest =>
+    match minimumFen base 120 kind rest with
+    | some amount => formatExactFen amount.num amount.den
+    | none => "待核定"
+  IO.println "《劳动法》第44条：标准工时下补休只替代休息日加班报酬"
+  IO.println s!"    - 月工资基数 {formatFen base}，按 21.75 天、每日 8 小时折合 {formatExactFen hourly.num hourly.den}/小时"
+  IO.println s!"    - 加班 2 小时并安排补休（休息日补休已核定符合条件）：延长工作时间最低 {pay .extendedWorkday .qualifying}，休息日第 44 条加班费 {pay .restDay .qualifying}，法定休假日最低 {pay .statutoryHoliday .qualifying}"
+  IO.println s!"    - 如休息日不能安排补休：最低 {pay .restDay .cannotArrange}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -124,6 +137,9 @@ def main : IO Unit := do
   let pwLocalMin := 250_000
   IO.println s!"    - 第20条 vs 实施条例第15条试用期工资底线分裂（约定 15,000 元，同岗最低 10,000 元，当地最低 2,500 元）:"
   IO.println s!"      * 下位法就低口径 = {formatFen (probationWageFloorFen .implArt15Min pwAgreed pwSamePost pwLocalMin)} | 第20条窄域就低口径 = {formatFen (probationWageFloorFen .statuteArt20Min pwAgreed pwSamePost pwLocalMin)} | 现行法就高口径 = {formatFen (probationWageFloorFen .implArt15Max pwAgreed pwSamePost pwLocalMin)} | 修法方案A补丁 = {formatFen (probationWagePatchedFen pwAgreed pwSamePost pwLocalMin)}"
+
+  IO.println ""
+  showLaborOvertime
 
   IO.println ""
   IO.println "[3] 专题二：《个人所得税法》年终奖六大悬崖与补丁对比"

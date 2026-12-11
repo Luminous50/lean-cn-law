@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from corpus_checksums import inspect_corpus_paths
-from parsers import parse_china_law_dir, parse_single_markdown
+from parsers import UNNUMBERED_PARSERS, parse_china_law_dir, parse_single_markdown
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,6 +37,7 @@ def definition_report(root: Path = ROOT) -> dict[str, Any]:
         corpus_format = entry.get("format", "single_md")
         if corpus_format in {"unnumbered_reply", "unnumbered_sections"}:
         if corpus_format in {"unnumbered_reply", "unnumbered_notice"}:
+        if corpus_format in UNNUMBERED_PARSERS:
             skipped_unnumbered.append(law_id)
             continue
         path, _ = inspect_corpus_paths(root, entry)

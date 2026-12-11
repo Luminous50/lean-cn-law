@@ -2,6 +2,7 @@
 import hashlib
 import json
 import pathlib
+import tempfile
 import unittest
 from dataclasses import asdict
 
@@ -9,6 +10,8 @@ from build_skeleton import historical_ref_details
 from court_sources import OfficialSource, _OfficialRedirectHandler, _validate_url, extract_official_text
 from fetch_corpus import SPECS
 from parsers import Article, Paragraph, child_paths, extract_refs_for_corpus, parse_single_markdown, parse_unnumbered_reply
+from norm_sources import CorpusIndex
+from parsers import UNNUMBERED_PARSERS, child_paths, extract_refs_for_corpus, parse_single_markdown
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -80,6 +83,8 @@ class CourtSourceTests(unittest.TestCase):
 
 class LaborSnapshotTests(unittest.TestCase):
     counts = {
+        "labor_law": 107,
+        "work_time_wage_conversion_2025": 0,
         "labor_dispatch_interim_rules": 29,
         "labor_dispute_interp1": 54,
         "labor_dispute_interp2": 21,
@@ -124,11 +129,48 @@ class LaborSnapshotTests(unittest.TestCase):
                 parsed = parse_single_markdown(id_, local, record["local_file"])
                 self.assertEqual([a.article_no for a in parsed], list(range(1, self.counts[id_]+1)))
             else:
-                (body_section,) = parse_unnumbered_reply(id_, local, record["local_file"])
+                (body_section,) = UNNUMBERED_PARSERS[record["format"]](id_, local, record["local_file"])
                 self.assertEqual(body_section.article_no, 0)
+                expected_parts = ["一", "二", "三"] if record["format"] == "unnumbered_notice" else ["一", "二"]
                 self.assertEqual([p.text.partition("、")[0] for p in body_section.paragraphs],
-                                 ["一", "二"])
+                                 expected_parts)
         self.assertEqual(ids, set(self.counts))
+
+    def test_overtime_items_and_notice_parts(self):
+        index = CorpusIndex()
+        law = "labor_law"
+        notice = "work_time_wage_conversion_2025"
+        law_key = (law, 44, 0)
+        notice_key = (notice, 0, 0)
+        law_spans = index.excerpts(law_key)
+        notice_spans = index.excerpts(notice_key)
+        law_text = index.raw[index.articles[law_key].source_file]
+        notice_text = index.raw[index.articles[notice_key].source_file]
+        for item, rate in enumerate(("百分之一百五十", "百分之二百", "百分之三百"), 1):
+            self.assertTrue(any(rate in law_text[start:stop] for start, stop in law_spans[1, item]))
+        for part, marker in ((1, "20.67天/月"), (2, "21.75天"), (3, "同时废止")):
+            excerpt = "".join(notice_text[start:stop] for start, stop in notice_spans[part,])
+            self.assertIn(marker, excerpt)
+            self.assertNotIn("2025年1月1日", excerpt)
+        resolved = extract_refs_for_corpus({key: index.parsed[key] for key in (notice, law)})
+        self.assertIn((0, 2, law, 51),
+                      [(r.source_article, r.source_para, r.target_law_id, r.target_article)
+                       for r in resolved if r.source_law_id == notice and r.resolved])
+
+    def test_notice_parser_rejects_bad_parts_and_missing_signature(self):
+        parse = UNNUMBERED_PARSERS["unnumbered_notice"]
+        footer = "\n人力资源社会保障部\n2025年1月1日\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "notice.md"
+            for body, error in (
+                ("一、制度工时\n正文。\n三、工资折算\n正文。" + footer, "Nonconsecutive"),
+                ("一、制度工时\n二、工资折算\n正文。" + footer, "Missing notice part or body"),
+                ("一、制度工时\n正文。", "Missing issuer and date"),
+            ):
+                with self.subTest(body=body):
+                    path.write_text("<!-- INFO END -->\n\n" + body, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, error):
+                        parse("test_notice", path, "notice.md")
 
     def test_dispatch_quota_paragraphs_and_references(self):
         statute_ids = ("labor_dispatch_interim_rules", "labor_contract_law")

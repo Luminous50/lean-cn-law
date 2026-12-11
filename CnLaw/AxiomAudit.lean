@@ -133,6 +133,10 @@ import CnLaw
 #print axioms CnLaw.articlesStrictlyIncreasing_of_numbering_ok
 
 -- Generated skeleton & citation proofs
+#print axioms CnLaw.Generated.labor_law_numbering_ok
+#print axioms CnLaw.Generated.labor_law_increasing_ok
+#print axioms CnLaw.Generated.work_time_wage_conversion_2025_numbering_ok
+#print axioms CnLaw.Generated.work_time_wage_conversion_2025_increasing_ok
 #print axioms CnLaw.Generated.labor_contract_law_numbering_ok
 #print axioms CnLaw.Generated.labor_contract_law_increasing_ok
 #print axioms CnLaw.Generated.labor_contract_law_impl_numbering_ok
@@ -372,6 +376,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborDispatchRatio.dispatch_only_above_cap
 #print axioms CnLaw.Semantics.LaborDispatchRatio.at_cap_then_one_more
 #print axioms CnLaw.Semantics.LaborDispatchRatio.acceptance
+
+-- Standard-hours overtime (Labor Law Art. 44 and MOHRSS Notice [2025] No. 2)
+#print axioms CnLaw.Semantics.LaborOvertime.notice_divisors
+#print axioms CnLaw.Semantics.LaborOvertime.unavailable_iff
+#print axioms CnLaw.Semantics.LaborOvertime.minimum_extended
+#print axioms CnLaw.Semantics.LaborOvertime.minimum_rest_without_comp
+#print axioms CnLaw.Semantics.LaborOvertime.minimum_holiday
+#print axioms CnLaw.Semantics.LaborOvertime.minimum_zero_iff
+#print axioms CnLaw.Semantics.LaborOvertime.comp_irrelevant_outside_rest_day
+#print axioms CnLaw.Semantics.LaborOvertime.payable_positive
+#print axioms CnLaw.Semantics.LaborOvertime.acceptance
 
 -- First-hire double-wage period (including Interpretation (II) Arts. 6, 7, 9)
 #print axioms CnLaw.Semantics.FirstHireDoubleWage.assess_none_iff
