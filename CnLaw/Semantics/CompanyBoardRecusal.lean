@@ -343,9 +343,9 @@ theorem art139_four_unrelated_three_present_requires_unanimous :
 /-- 单个董事席位就该议案的参会与表决行为。 -/
 inductive SeatAction where
   | recused                                   -- 关联董事依法回避，不行使表决权
-  | absent                                    -- 无关联董事缺席且未委托代理
+  | absent                                    -- 缺席且未委托任何人就该议案表决
   | inPerson (votesYes : Bool)                -- 无关联董事本人出席并表决
-  | byProxy (proxyIsRelated : Bool) (votesYes : Bool) -- 书面委托其他董事代为出席并表决
+  | byProxy (proxyIsRelated : Bool) (votesYes : Bool) -- 已核实委托其他实际参会董事及授权范围
   deriving DecidableEq, Repr
 
 /-- 单个董事席位记录。 -/
@@ -355,9 +355,9 @@ structure DirectorSeat where
   deriving DecidableEq, Repr
 
 /-- 第125条第1款与第139条第2句席位合规性：
-关联董事须回避（不得本人或委托表决）；无关联董事不得委托有关联关系的董事代为行使表决权。 -/
+关联董事本人、委托或作为代理人表决均受限制。缺席且未委托的关联席位无需计作违规。 -/
 def DirectorSeat.compliant : DirectorSeat → Bool
-  | ⟨true, .recused⟩ => true
+  | ⟨true, .recused⟩ | ⟨true, .absent⟩ => true
   | ⟨true, _⟩ => false
   | ⟨false, .recused⟩ => false
   | ⟨false, .absent⟩ => true
@@ -390,12 +390,13 @@ def tallySeats (seats : List DirectorSeat) : Option ListedRecusalTally :=
 def evalListedBoardSeats (seats : List DirectorSeat) : Option Art139Outcome :=
   (tallySeats seats).bind art139BoardVote
 
-/-- 关联董事未回避（试图本人或委托表决、或按普通缺席处理）时，席位核验一律拒绝。 -/
+/-- 关联董事试图本人或委托表决时，席位核验拒绝。 -/
 theorem seat_related_nonrecusal_rejected (seats : List DirectorSeat) (a : SeatAction)
-    (hmem : (⟨true, a⟩ : DirectorSeat) ∈ seats) (hne : a ≠ .recused) :
+    (hmem : (⟨true, a⟩ : DirectorSeat) ∈ seats) (hne : a ≠ .recused)
+    (habs : a ≠ .absent) :
     evalListedBoardSeats seats = none := by
   have hcomp : DirectorSeat.compliant ⟨true, a⟩ = false := by
-    cases a <;> simp [DirectorSeat.compliant] at hne ⊢
+    cases a <;> simp [DirectorSeat.compliant] at hne habs ⊢
   have hall : seats.all DirectorSeat.compliant = false := by
     rw [Bool.eq_false_iff]
     intro htrue
@@ -464,6 +465,21 @@ theorem seat_level_fifth_director_four_way_contrast :
     evalListedBoardSeats (base ++ [⟨false, .absent⟩]) = some .referToShareholders ∧
     evalListedBoardSeats (base ++ [⟨true, .recused⟩]) = some .referToShareholders ∧
     evalListedBoardSeats (base ++ [⟨false, .byProxy true true⟩]) = none := by
+  decide
+
+/-- A non-voting related seat has the same tally whether the director is absent or recused. -/
+theorem related_absence_agrees_with_recusal (seats : List DirectorSeat) :
+    evalListedBoardSeats (⟨true, .absent⟩ :: seats) =
+      evalListedBoardSeats (⟨true, .recused⟩ :: seats) := by
+  simp [evalListedBoardSeats, tallySeats, DirectorSeat.compliant,
+    DirectorSeat.countsPresent, DirectorSeat.countsYes]
+
+/-- Only the attendance of non-related directors changes these outcomes. -/
+theorem related_absence_does_not_shift_decision_organ :
+    evalListedBoardSeats [⟨true, .absent⟩, ⟨false, .inPerson true⟩,
+      ⟨false, .inPerson true⟩, ⟨false, .inPerson false⟩] = some .boardApproved ∧
+    evalListedBoardSeats [⟨true, .absent⟩, ⟨false, .inPerson true⟩,
+      ⟨false, .inPerson true⟩, ⟨false, .absent⟩] = some .referToShareholders := by
   decide
 
 end CnLaw.Semantics.CompanyLaw.BoardRecusal

@@ -968,6 +968,8 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_three_unrelated_attendance_three_to_two_shift
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.art139_four_unrelated_three_present_requires_unanimous
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_related_nonrecusal_rejected
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.related_absence_agrees_with_recusal
+#print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.related_absence_does_not_shift_decision_organ
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_related_proxy_rejected
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.seat_counts_consistent
 #print axioms CnLaw.Semantics.CompanyLaw.BoardRecusal.tallySeats_produces_valid_tally
