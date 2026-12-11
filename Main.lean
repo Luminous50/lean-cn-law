@@ -188,7 +188,8 @@ def main : IO Unit := do
   IO.println s!"    - 第87条第2款第3项（提请批准时普通债权清算可获 {formatFen floorFen}）:"
   IO.println s!"      * 普通债权组未通过，等额{itemResult ordinaryGroup floorFen}，少一分{itemResult ordinaryGroup (floorFen - 1)}"
   IO.println s!"      * 普通债权组已通过，少一分{itemResult assentingGroup (floorFen - 1)}"
-  IO.println s!"    - 第113条第3款（职工监事月薪 4,000 元、平均工资 6,000 元、欠薪 6 个月）: 实欠 {formatFen (6 * 400_000)}, 字面口径 {formatFen (execWageLiteralFen 6 600_000)}, 补丁口径 {formatFen (execWagePriorityFen 6 400_000 600_000)}"
+  IO.println s!"    - 第113条第3款普通欠薪：{repr (reviewExecutiveWageClaim (.ordinaryArrears 6 400000 600000))}（金额为分，等候法学复核）"
+  IO.println s!"    - 已核实适用司法解释第24条的返还工资性收入：{repr (reviewExecutiveWageClaim (.returnedUnderArticle24 .returnedWagesDuringGeneralArrears 4500000 6 600000))}"
   IO.println s!"    - 第31条临界期（行为后第 350 日申请）: 第 360 日受理可撤销={withinAvoidanceWindow 365 0 360}, 第 370 日受理可撤销={withinAvoidanceWindow 365 0 370}"
   IO.println ""
   IO.println "[6] 专题五：劳动与人事争议司法解释适用边界核验"
@@ -398,4 +399,11 @@ def main : IO Unit := do
   let dates : CnLaw.Semantics.TaxRecovery.Dates := ⟨1, 100, 200, 101⟩
   let classify := fun amount => CnLaw.Semantics.TaxRecovery.classify amount dates
   IO.println s!"    - 99,999.99 元: {repr (classify 9_999_999)}；100,000.00 元: {repr (classify 10_000_000)}（仅满足延长条件）"
+
+  IO.println "消费欺诈增加赔偿（第55条第1款、条例第49条；仅限已查明的有偿交易）"
+  let consumerFacts := CnLaw.Semantics.ConsumerFraud.ordinaryClaim
+  let consumerResult := fun p => CnLaw.Semantics.ConsumerFraud.evaluate (some consumerFacts) p
+  IO.println s!"    - 价款166.66元：{repr (consumerResult (some 16666))}；166.67元：{repr (consumerResult (some 16667))}（金额单位：分，仅增加赔偿）"
+  IO.println s!"    - 1分钱交易：{repr (consumerResult (some 1))}；零基数：{repr (consumerResult (some 0))}；基数待核：{repr (consumerResult none)}"
+  IO.println s!"    - 仅以无误导且不影响质量的材料瑕疵为据：{repr (CnLaw.Semantics.ConsumerFraud.evaluate (some { consumerFacts with soleMaterialDefectBasis := true }) (some 16667))}；退款与其他法律救济另核。"
   IO.println "======================================================================"
