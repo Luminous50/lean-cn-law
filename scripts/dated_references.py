@@ -27,15 +27,17 @@ def _format_ending(ending):
     return f"some ({stop}, .{reason})"
 
 
+def repeal_path(row):
+    """Return the full structural path, defaulting legacy records to the whole paragraph."""
+    raw_path = row.get("path", (row["paragraph"],))
+    if not isinstance(raw_path, (list, tuple)):
+        raise ValueError(f"Invalid structural path {raw_path!r} for {row}")
+    return tuple(raw_path)
+
+
 def _validate_path(row, article_obj):
     p = row["paragraph"]
-    if "path" in row:
-        raw_path = row["path"]
-        if not isinstance(raw_path, (list, tuple)):
-            raise ValueError(f"Invalid structural path {raw_path!r} for {row}")
-        path = tuple(raw_path)
-    else:
-        path = (p,)
+    path = repeal_path(row)
     if any(isinstance(step, bool) or not isinstance(step, int) or step <= 0 for step in path):
         raise ValueError(f"Invalid structural path {path!r} for {row}")
     if len(path) >= 1 and path[0] != p:

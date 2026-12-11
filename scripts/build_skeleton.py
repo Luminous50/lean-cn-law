@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from civil_sources import civil_article_counts, civil_modules  # noqa: E402
 from civil_structure import structural_references  # noqa: E402
 from corpus_checksums import inspect_corpus_paths  # noqa: E402
+from dated_references import repeal_path  # noqa: E402
 from parsers import (  # noqa: E402
     Article,
     ArticleNumber,
@@ -504,8 +505,29 @@ def write_if_changed(path: pathlib.Path, content: str, check: bool) -> bool:
 SHARDED_STATUTES = ("civil_code_contracts", "company_law")
 SHARD_SIZE = 120
 
+StatuteLocation = tuple[ArticleNumber, int | None]
+
+
+def statute_repealed_locations(meta: Dict[str, Any], articles: List[Article]) -> set[StatuteLocation]:
+    """Project recorded paths into the article and paragraph locations used by Lean."""
+    paths = {(row["article"], repeal_path(row)) for row in meta.get("repealed_paragraphs", [])}
+    locations: set[StatuteLocation] = set()
+    for art in articles:
+        number = art.article_no
+        article_repealed = (number, ()) in paths
+        paragraphs = [
+            p.para_no for p in art.paragraphs
+            if article_repealed or (number, (p.para_no,)) in paths
+        ]
+        locations.update((number, para_no) for para_no in paragraphs)
+        if article_repealed or (paragraphs and len(paragraphs) == len(art.paragraphs)):
+            locations.add((number, None))
+    return locations
+
+
 def render_statute_files(meta: Dict[str, Any], articles: List[Article],
-                         *, split_shards: bool = True) -> dict[str, str]:
+                         *, split_shards: bool = True,
+                         repealed: set[StatuteLocation] | None = None) -> dict[str, str]:
     mod = MODULE_NAMES[meta["id"]]
     sharded = split_shards and meta["id"] in SHARDED_STATUTES and bool(articles)
     files: dict[str, str] = {}
@@ -534,7 +556,8 @@ def render_statute_files(meta: Dict[str, Any], articles: List[Article],
         "",
     ]
 
-    repealed = {(row["article"], row["paragraph"]) for row in meta.get("repealed_paragraphs", [])}
+    if repealed is None:
+        repealed = statute_repealed_locations(meta, articles)
     sec_names: List[str] = []
     seen_art_nos: Dict[ArticleNumber, int] = {}
     declarations = lines
@@ -554,7 +577,9 @@ def render_statute_files(meta: Dict[str, Any], articles: List[Article],
         )
         paths = child_paths(art)
         ot_str = ", ".join(f"OpenTextureTag.{t}" for t in art.open_texture)
-        all_subs_repealed = bool(art.paragraphs) and all((art.article_no, p.para_no) in repealed for p in art.paragraphs)
+        all_subs_repealed = bool(art.paragraphs) and all(
+            (art.article_no, p.para_no) in repealed for p in art.paragraphs
+        )
         sec_status = "repealed" if all_subs_repealed else "inForce"
         declarations.extend(
             [
@@ -671,6 +696,22 @@ def loc_expr(art_map: Dict[str, Dict[ArticleNumber, Article]], law_id: str, art_
     art = art_map[law_id][art_no]
     idx = next(i for i, p in enumerate(art.paragraphs) if p.para_no == para_no)
     return f'{{ sec := {sec_ref}, path := "{para_no}", idx := some {idx} }}'
+
+
+def partition_resolved_refs(
+    refs: List[ExtractedRef],
+    repealed_locations: set[tuple[str, ArticleNumber, int | None]],
+) -> tuple[List[ExtractedRef], List[ExtractedRef]]:
+    current: List[ExtractedRef] = []
+    historical: List[ExtractedRef] = []
+    for ref in refs:
+        source = (ref.source_law_id, ref.source_article, ref.source_para)
+        target = (ref.target_law_id, ref.target_article, ref.target_para)
+        if source in repealed_locations or target in repealed_locations:
+            historical.append(ref)
+        else:
+            current.append(ref)
+    return current, historical
 
 
 def render_skeleton_proofs(
@@ -1097,18 +1138,20 @@ def main() -> int:
         id_: {article.article_no: article for article in articles}
         for id_, articles in parsed_articles.items()
     }
-    repeal_rows, repealed_locations = collect_repeal_rows(editions, all_statutes, set(statutes))
-
-    def has_repealed_endpoint(r: ExtractedRef) -> bool:
-        return (
-            (r.source_law_id, r.source_article, r.source_para) in repealed_locations
-            or (r.target_law_id, r.target_article, r.target_para) in repealed_locations
-        )
+    repeal_rows, _ = collect_repeal_rows(editions, all_statutes, set(statutes))
+    repealed_by_statute = {
+        c["id"]: statute_repealed_locations(c, parsed_articles[c["id"]])
+        for c in editions
+    }
+    repealed_locations = {
+        (law, article, paragraph)
+        for law in statutes
+        for article, paragraph in repealed_by_statute[law]
+    }
 
     all_refs = extract_refs_for_corpus(statutes)
     existing_refs = [r for r in all_refs if not r.is_external and r.resolved]
-    in_scope_resolved = [r for r in existing_refs if not has_repealed_endpoint(r)]
-    historical_refs = [r for r in existing_refs if has_repealed_endpoint(r)]
+    in_scope_resolved, historical_refs = partition_resolved_refs(existing_refs, repealed_locations)
     external_refs = [r for r in all_refs if r.is_external]
     unresolved_refs = [r for r in all_refs if not r.is_external and not r.resolved]
 
@@ -1183,7 +1226,8 @@ def main() -> int:
     outputs[ROOT / "CnLaw" / "Generated" / "CorpusDigests.lean"] = "\n".join(digest_lines)
     generated_dir = ROOT / "CnLaw" / "Generated"
     for c in editions:
-        for relative, source in render_statute_files(c, parsed_articles[c["id"]]).items():
+        law = c["id"]
+        for relative, source in render_statute_files(c, parsed_articles[law], repealed=repealed_by_statute[law]).items():
             outputs[generated_dir / relative] = source
 
     outputs[ROOT / "CnLaw" / "Generated" / "SkeletonProofs.lean"] = render_skeleton_proofs(
