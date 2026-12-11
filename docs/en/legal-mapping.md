@@ -1244,3 +1244,15 @@ Corpus sources: `corpus/civil_code_contracts.md` (Art. 807) and `corpus/construc
 | Interp. I Art. 42: waiver/restriction invalid when harming construction workers vs. effective otherwise | `evaluateConstructionPriority` | `interp42_waiver_harming_workers_invalid`, `interp42_waiver_not_harming_workers_denies` |
 
 **Scope boundaries:** 18 months is modeled as 540 days (`18 × 30` common-month arithmetic approximation); quality qualification (Art. 38), exclusion of liquidated damages (Art. 40), consumer homebuyer super-priority, and worker-harm proof remain external determinations.
+---
+
+## Civil Code Traffic Three-Tier Compensation Order & Gratuitous Ride Reduction (`CnLaw/Semantics/TrafficCompensationOrder.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Arts. 1213, 1217). Positive rule verification (10 public theorems, complementary to `TrafficVictimReservation.lean`); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1213: compulsory→commercial→tortfeasor three-tier order, monetary conservation, cap bounds, non-fault `none`, and uninsured (`none`) remainder | `TierAllocation`, `allocateThreeTierCompensation` | `art1213_three_tier_boundaries_concrete`, `art1213_allocation_conserved`, `art1213_not_at_fault_returns_none`, `art1213_within_compulsory_limit_zero_commercial_and_tortfeasor`, `art1213_no_commercial_insurance_tortfeasor_pays_remainder`, `art1213_tier_caps_respected` |
+| Art. 1217: non-operating gratuitous-ride reduction biconditional, operating-vehicle exclusion, and intentional/gross-negligence bar | `GratuitousRideInput`, `shouldReduceGratuitousRideLiability` | `art1217_gratuitous_ride_all_branches_concrete`, `art1217_operating_vehicle_no_reduction`, `art1217_intentional_or_gross_negligence_bars_reduction`, `art1217_reduction_iff` |
+
+**Scope boundaries:** Regulatory compulsory-insurance limits are not in `corpus/` and are supplied as explicit parameters; sub-limit splits (medical/death/property), commercial policy exclusions, exact reduction percentages, and uninsured-obligor liability remain external determinations.

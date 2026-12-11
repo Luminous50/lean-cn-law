@@ -716,6 +716,16 @@
 - **解释一第 41 条 18 个月上限与合理期限双边界**：以 540 日（`18 × 30` 平年整日算术近似）核验应付日第 100 日时第 640 日受支持 vs 第 641 日逾期；存在 200 日合理期限时第 300 日受支持 vs 第 301 日逾期；合理期限 700 日仍受 540 日上限截断（[`interp41_18month_and_reasonable_cliff_concrete`](../CnLaw/Semantics/ConstructionPricePriority.lean)、[`interp41_effective_deadline_never_exceeds_540`](../CnLaw/Semantics/ConstructionPricePriority.lean)）。
 - **第 807 条及解释一第 35–37、42 条主体、顺位守恒与放弃限制**：全称证明建设工程价款优先受偿权严格优于抵押权和普通债权且变价款分配严格守恒；核验装饰装修工程适用条件、非签约承包人/不宜折价拍卖工程排除，以及损害建筑工人利益的放弃约定不阻断优先受偿权（[`interp36_proceeds_conserved`](../CnLaw/Semantics/ConstructionPricePriority.lean)、[`interp42_waiver_harming_workers_invalid`](../CnLaw/Semantics/ConstructionPricePriority.lean)）。
 
+
+---
+
+### 《民法典》侵权责任编增补核验：机动车交通事故三层赔偿顺位与好意同乘减责（第 1213、1217 条）
+
+本专题在 `CnLaw/Semantics/TrafficCompensationOrder.lean` 中对《民法典》第 1213、1217 条进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；与聚焦多被侵权人交强险先诉分流的既有 `TrafficVictimReservation.lean` 分工互补）。
+
+- **第 1213 条三层赔偿顺位与全称金额守恒**：以 `compulsoryLimit`（因现行监管限额未收录于 `corpus/`，作为显式参数输入，算例以 200,000 元说明）与 `commercialLimit : Option Nat` 核验交强险限额内外、商业险上限内外及未投保商业险（`none`）五组边界，并全称证明凡属机动车一方责任，三层赔付之和恒等于总损害额且均不超限额（[`art1213_three_tier_boundaries_concrete`](../CnLaw/Semantics/TrafficCompensationOrder.lean)、[`art1213_allocation_conserved`](../CnLaw/Semantics/TrafficCompensationOrder.lean)）。
+- **第 1217 条好意同乘减责充要条件**：完整核验非营运机动车 × 无偿搭乘 × 属于本方责任 × 无故意或重大过失四维组合分支，全称证明营运车辆及使用人故意/重大过失恒不适用减责（[`art1217_gratuitous_ride_all_branches_concrete`](../CnLaw/Semantics/TrafficCompensationOrder.lean)、[`art1217_reduction_iff`](../CnLaw/Semantics/TrafficCompensationOrder.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

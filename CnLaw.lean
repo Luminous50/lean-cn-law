@@ -187,6 +187,7 @@ import CnLaw.Semantics.SuretyshipContract
 import CnLaw.Semantics.SurvivorPension
 import CnLaw.Semantics.TaxRecovery
 import CnLaw.Semantics.ThirdPartyWorkInjury
+import CnLaw.Semantics.TrafficCompensationOrder
 import CnLaw.Semantics.TrafficVictimReservation
 import CnLaw.Semantics.UnemploymentBenefitDuration
 import CnLaw.Semantics.UnpaidWagesSentencing
