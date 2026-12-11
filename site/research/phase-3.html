@@ -61,9 +61,15 @@
         <p class="article-lead">记录第三阶段的研究发现、法学复核、修法建议和 Lean 证明。 <a href="phase-2.html">第二期研究报告（v0.2.0 归档）</a></p>
       </header>
       <section id="findings"><h2>研究发现与复核</h2><h3>已开始的第三阶段核验</h3>
-<ul><li><strong>跨版本条文定位。</strong> 《劳动合同法》已经用 2007 年原文本和 2012 年修正版验证 2013 年 7 月 1 日的版本切换。<a href="https://github.com/lean-cn-law/lean-cn-law/pull/54" target="_blank" rel="noopener">案例与证明</a></li><li><strong>跨条文冲突与误报复核。</strong> 劳动合同保护性续延用于检验一般规则与例外能否正确衔接。继承模型的对照用例复现了遗漏前提产生的误报，并验证修订后的模型排除了该结果。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/rule-pairs.md" target="_blank" rel="noopener">两组可复现实例</a></li></ul></section>
+<ul><li><strong>跨版本条文定位。</strong> 《劳动合同法》已经用 2007 年原文本和 2012 年修正版验证 2013 年 7 月 1 日的版本切换。<a href="https://github.com/lean-cn-law/lean-cn-law/pull/54" target="_blank" rel="noopener">案例与证明</a></li><li><strong>跨条文冲突与误报复核。</strong> 劳动合同保护性续延用于检验一般规则与例外能否正确衔接。继承模型的对照用例复现了遗漏前提产生的误报，并验证修订后的模型排除了该结果。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/rule-pairs.md" target="_blank" rel="noopener">两组可复现实例</a></li></ul>
+<h3>遗赠接受期限与诉讼当事人</h3>
+<p>假设受遗赠人迟75天得知死讯，3月27日的同一表示在两种起算依据下结果相反。生前已知遗赠且仅缺获悉死讯日期时，案例口径仍采用死亡日，草案口径保留待认定。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#遗赠接受期限与诉讼当事人" target="_blank" rel="noopener">条文、算例与适用前提</a></p></section>
 <section id="amendments"><h2>修法建议</h2><p>本分区暂无条目。</p></section>
-<section id="mapping"><h2>法条与证明映射</h2><p>本分区暂无条目。</p></section>
+<section id="mapping"><h2>法条与证明映射</h2><h3>遗赠接受期限与诉讼当事人</h3>
+<p>本题适用2021年1月1日起施行的《民法典》和继承编解释（一）。旧《继承法》第25条使用“两个月”，跨时期事实需另审时际适用。依解释（一）第34条，诉讼中口头放弃经法院制作笔录并由本人签名也可成立。有效遗嘱将个人财产指定给法定继承人与赠与法定继承人范围以外的朋友，分别接入既有继承人与受遗赠人规则。遗嘱继承人放弃继承须在遗产处理前依法表示。继承开始后才知道遗赠的受遗赠人，按有证据支持的知悉日计算。无法确定日期时保留待认定结果。</p>
+<p>生前已知遗赠的对照保留两项依据。石景山法院案例释法以死亡日为起点，原案的受遗赠人很快知道死讯。最高法2026年11月10日公布的征求意见稿第12条第1款提出从知道死亡之日起计算，作为拟议规则单列。截至2026年12月11日，此处引用的是公开征求意见文本。设1月10日死亡、3月26日知死讯、3月27日作出有效接受表示。按两种口径，第60日分别为3月11日与5月25日，前者逾期，后者及时。这是迟知75天的假设算例。通用多解释内核记录同一见证的结论分歧。将案例外推到迟知场景尚待实证，征求意见稿按拟议分支处理，两者均不作为该假设的既定现行规则。</p>
+<p>期间从次日计数，依法确定的首个工作日承接落在法定休假日的末日。末日接受与次日接受分列；业务时间截止和表示是否有效属于个案事实。解释（一）第44条适用于诉讼开始后。已及时接受遗赠，或者尚在期内且没有放弃权利的人，不愿参诉时应追加为共同原告。声明本身或其日期待证时保留待核。受遗赠人及时放弃或届满沉默则不再列为当事人。 <a href="https://www.court.gov.cn/zixun/xiangqing/233181.html" target="_blank" rel="noopener">《民法典》第201、203、1121、1124、1133条</a> · <a href="https://www.court.gov.cn/zixun/xiangqing/282091.html" target="_blank" rel="noopener">解释（一）第44条</a> · <a href="https://sjsqfy.bjcourt.gov.cn/article/detail/2024/02/id/7818576.shtml" target="_blank" rel="noopener">石景山法院案例</a> · <a href="https://www.court.gov.cn/hudong/xiangqing/516691.html" target="_blank" rel="noopener">解释（二）征求意见稿第12条</a></p>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/LegacyAcceptance.lean" target="_blank" rel="noopener">LegacyAcceptance</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/172" target="_blank" rel="noopener">#172</a></p></section>
     </article>
   </main>
 

@@ -108,6 +108,10 @@ def main : IO Unit := do
 
   IO.println ""
   IO.println "[4] 专题三：《民法典》继承编（第1119–1163条）漏洞与守恒验证"
+  let notice := CnLaw.Semantics.LegacyAcceptance.Knowledge.beforeDeath (some 75)
+  let underCase := CnLaw.Semantics.LegacyAcceptance.assess some .caseDeath 0 notice 76
+  let underDraft := CnLaw.Semantics.LegacyAcceptance.assess some .draftNotice 0 notice 76
+  IO.println s!"    - 迟75天知死讯时次日接受：案例口径 {repr underCase}，草案口径 {repr underDraft}"
   let pA : DisasterPerson := { id := "甲", hasOtherHeirs := false, generation := 1 }
   let pB : DisasterPerson := { id := "乙", hasOtherHeirs := false, generation := 1 }
   IO.println s!"    - 第1121条第2款“均无其他继承人”字面死锁: coveredByClause2={coveredByClause2 pA pB}, 甲先死={diesBeforeLiteral pA pB}, 乙先死={diesBeforeLiteral pB pA}"

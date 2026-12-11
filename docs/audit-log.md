@@ -185,3 +185,7 @@
 ## 《公司法》失权减资表决分母法学复核与通用多解释内核（2026-12-11）
 
 根据[法学复核 #160](https://github.com/lean-cn-law/lean-cn-law/issues/160)与[多解释架构建议 #169](https://github.com/lean-cn-law/lean-cn-law/issues/169)，复核并修正《公司法》第 52 条第 2 款与第 66 条第 3 款登记项（`98879a7ec5f6`）：国家市场监督管理总局国市监注发〔2026〕5号附件 2《经营主体登记提交材料规范（2026年版）》第 9 页第 3 项（7）③已明确自 2026 年 5 月 1 日起，有限责任公司因股东失权减少注册资本的决议扣除失权股权、以剩余有效表决权计三分之二（章程另有规定的从其规定）。经人类维护者决定（见[项目决策记录](decisions.md)）：（1）保留原未扣减分母定理作条件对照，将 `98879a7ec5f6` 移入 `underReview`（移出已确认统计）；（2）新增通用多解释内核 `CnLaw/Kernel/Interpretation.lean`（12 条通用定理，含适用域隔离 `out_of_scope_branch_isolated`），并在 `CompanyLaw.lean` 第十二节新增 13 条定理，补齐计票良构性、零剩余与不足三分之二反面边界，区分表决权权重与注册资本、2026 年 5 月 1 日施行界点及章程例外，证明单分支字面死锁在现行登记口径下不具稳健性（`art52_art66_deadlock_not_robust`）；（3）更新维护者手册强制联核行政规范性文件与登记规范，并将首页示范案例更换为《企业破产法》第 59 条第 3 款与第 64 条第 1 款逻辑错位及 2026 年二审稿第 81 条对照。[条文与证明映射](legal-mapping.md)
+
+## 遗赠接受期限与诉讼当事人
+
+假设受遗赠人迟75天得知死讯，3月27日的同一表示在两种起算依据下结果相反。生前已知遗赠且仅缺获悉死讯日期时，案例口径仍采用死亡日，草案口径保留待认定。 [#172](https://github.com/lean-cn-law/lean-cn-law/issues/172) · [《民法典》第201、203、1121、1124、1133条](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [解释（一）第44条](https://www.court.gov.cn/zixun/xiangqing/282091.html) · [石景山法院案例](https://sjsqfy.bjcourt.gov.cn/article/detail/2024/02/id/7818576.shtml) · [解释（二）征求意见稿第12条](https://www.court.gov.cn/hudong/xiangqing/516691.html) · [条文、算例与适用前提](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#遗赠接受期限与诉讼当事人)

@@ -245,6 +245,23 @@ import CnLaw
 #print axioms CnLaw.Semantics.IncomeTax.separate_tax_negative_base_trap
 
 -- Civil Code Succession semantics & patch theorems
+#print axioms CnLaw.Semantics.LegacyAcceptance.late_notice_comparisons_outside_current
+#print axioms CnLaw.Semantics.LegacyAcceptance.disputed_readings_disagree
+#print axioms CnLaw.Semantics.LegacyAcceptance.role_and_silence
+#print axioms CnLaw.Semantics.LegacyAcceptance.post_opening_known
+#print axioms CnLaw.Semantics.LegacyAcceptance.missing_post_opening
+#print axioms CnLaw.Semantics.LegacyAcceptance.earlier_evidence_invalid
+#print axioms CnLaw.Semantics.LegacyAcceptance.two_anchors
+#print axioms CnLaw.Semantics.LegacyAcceptance.missing_date_depends_on_basis
+#print axioms CnLaw.Semantics.LegacyAcceptance.deadline_iff
+#print axioms CnLaw.Semantics.LegacyAcceptance.last_day_and_next
+#print axioms CnLaw.Semantics.LegacyAcceptance.known_first_sixty
+#print axioms CnLaw.Semantics.LegacyAcceptance.disputed_is_unresolved
+#print axioms CnLaw.Semantics.LegacyAcceptance.late_silence_only_with_evidence
+#print axioms CnLaw.Semantics.LegacyAcceptance.waiver_and_joinder
+#print axioms CnLaw.Semantics.LegacyAcceptance.march_declaration
+#print axioms CnLaw.Semantics.LegacyAcceptance.holiday_boundary
+
 #print axioms CnLaw.Semantics.Succession.Frac.eqv_refl
 #print axioms CnLaw.Semantics.Succession.Frac.eqv_symm
 #print axioms CnLaw.Semantics.Succession.Frac.eqv_trans
