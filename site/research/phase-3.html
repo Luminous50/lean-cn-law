@@ -118,6 +118,8 @@
 <p>同一场事故有两名伤者，甲起诉，乙已收到通知、尚未起诉，也未表示放弃。经确认适用广东高院指引时，法院应向已知的其他伤者通知，并为未表示放弃的人预留交强险份额。若两人同时起诉，则核对全国司法解释的损失比例规则。模型分别记录起诉、通知和弃权，核对两条规则各自能回答的场景。预留的数额和其他地区的处理口径另据各自的裁判资料核查。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/230" target="_blank" rel="noopener">讨论 #230</a> · <a href="#mapping">依据与模型</a></p>
 <h3>增值税正式新表加计抵减明细衔接</h3>
 <p>可抵减额 8 分、抵减前应纳税额 6 分，实际抵减 6 分、结余 2 分。调减额若录入为 −12 分，不会反向增加可抵减额；输入转人工核实。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/VatAdditionalCredit.lean" target="_blank" rel="noopener">Lean</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/vat-additional-credit.md" target="_blank" rel="noopener">模型边界 / Scope</a></p>
+<h3>增值税混合用途设备购进与后续调整边界</h3>
+<p>单项混合用途设备原值恰为 500 万元或高 1 分，若两例购进时经核定的对应进项税额都为 65 万元，两例均可先全额抵扣。只有高 1 分的案例进入适用期限内、混合用途期间的逐年调整制度；本模型不计算调整额。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/VatMixedUseEquipment.lean" target="_blank" rel="noopener">Lean</a></p>
 <h3>增值税正式新表一般项目的应补税额</h3>
 <p>抵减前税额 10 元，实际加计抵减 1 元、减征 2 元、本期实际抵减预缴 3 元：应纳税额合计 7 元，应补 4 元。预缴抵减超出上限时返回无结果，不取零。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/VatCurrentSettlement.lean" target="_blank" rel="noopener">Lean</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/vat-current-settlement.md" target="_blank" rel="noopener">模型边界 / Scope</a></p>
 <h3>公诉后补清工资，法院仍可免除刑罚吗？</h3>
@@ -266,6 +268,8 @@
 <p>第67条第一款下的免刑资格需要核实自首及犯罪较轻。第37条需要法院核定犯罪情节轻微且无须处罚。模型核验两条总则路径所需的事实。深圳案二审适用两条总则免刑；绍兴典型案例记录了自首、判前补发工资和缓刑。第二案的公开材料不足以直接填入法院是否认定犯罪较轻、是否认为无须处罚等全部模型字段。公开裁判中的结果用于对照，Lean 输出为相应条款的可适用条件。 <a href="https://www.dpxq.gov.cn/ztzl/gzqxjxs/qxrz/content/post_10036062.html" target="_blank" rel="noopener">深圳中院判决转载</a> · <a href="https://www.court.gov.cn/zixun/xiangqing/453301.html" target="_blank" rel="noopener">最高法与人社部典型案例五</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/UnpaidWagesSentencing.lean" target="_blank" rel="noopener">模型源码</a></p>
 <h3>增值税正式新表加计抵减明细衔接</h3>
 <p><a href="https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html" target="_blank" rel="noopener">国家税务总局公告2026年第24号</a>附件1、2：一般项目 2D01 第7列进入主表 0B09。已确认的 0B07、扣减项及计算后可抵减额须非负；起始余额可有符号。不判定主体资格。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/vat-additional-credit.md" target="_blank" rel="noopener">模型边界 / Scope</a></p>
+<h3>增值税混合用途设备购进与后续调整边界</h3>
+<p>依据<a href="https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html" target="_blank" rel="noopener">增值税法实施条例</a>第 25 条及<a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247500/content.html" target="_blank" rel="noopener">财政部、税务总局 2026 年第 15 号公告附件</a>第 1–4、6、9（一）、10、11 条，限一般纳税人 2026 年起直接购入且按会计制度应从 2026 年起作为资产核算的完整单项设备。须确认同时用于一般计税与至少一项不得抵扣用途、取得时原值和合格凭证对应的可抵扣进项，原值不是发票总价或账面净值。不处理租赁、资产拆分、用途变更、迟到凭证、资本化改造或调整计算；超范围不等于不准抵扣。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/VatMixedUseEquipment.lean" target="_blank" rel="noopener">Lean</a></p>
 <h3>增值税正式新表一般项目的应补税额</h3>
 <p>核验主表一般项目本期数 0B07、0B09、0B11、0B20、0C01 至 0C02，仅适用于 0B10 整栏为零且金额已核定的非负切片。拒绝超过可用税额的抵减行，不判资格或退税。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/VatCurrentSettlement.lean" target="_blank" rel="noopener">Lean</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/vat-current-settlement.md" target="_blank" rel="noopener">模型边界 / Scope</a></p>
 <h4>增值税一般计税与留抵换表</h4>
