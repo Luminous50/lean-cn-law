@@ -1586,6 +1586,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConsumerFraud.acceptance_examples
 #print axioms CnLaw.Generated.consumer_protection_law_numbering_ok
 #print axioms CnLaw.Generated.consumer_protection_law_increasing_ok
+#print axioms CnLaw.Generated.administrative_penalty_law_numbering_ok
+#print axioms CnLaw.Generated.administrative_penalty_law_increasing_ok
+#print axioms CnLaw.Generated.legal_aid_law_numbering_ok
+#print axioms CnLaw.Generated.legal_aid_law_increasing_ok
 #print axioms CnLaw.Generated.consumer_protection_impl_numbering_ok
 #print axioms CnLaw.Generated.consumer_protection_impl_increasing_ok
 

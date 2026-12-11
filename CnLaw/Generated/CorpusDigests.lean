@@ -72,6 +72,8 @@ def corpusDigest? : String → Option String
   | "road_traffic_safety_law_impl" => some "a5d54cbc2fcf44e0c3050cc645a048188090b53f78dacdfe08258e9c1b4fd17d"
   | "gradual_retirement_decision" => some "6329e98d80b0f91a3ce0ac2b235acdc88633dddb7bf767a5029da7152e59540f"
   | "flexible_retirement_interim_measures" => some "a148c332bfca31683da69259cbd6a62b3c61a2d592917d25594a36cc7872ad55"
+  | "administrative_penalty_law" => some "9df1b80f67efb88beac162d8139b3f5be3bd8f98a0011de41154c39e4e89adcf"
+  | "legal_aid_law" => some "6cbd9fe995b5060e06d3d867d180efb5578600af03072cb8227d6cd94721ea6d"
   | "legislation_law_2015" => some "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6"
   | "labor_contract_law_2007" => some "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0"
   | _ => none

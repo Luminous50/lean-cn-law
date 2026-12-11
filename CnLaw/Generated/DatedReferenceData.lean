@@ -13,6 +13,7 @@ def events : List RepealEvent := [
 ]
 
 def provisionWindows : List ProvisionWindow := [
+  ⟨.corpus "administrative_penalty_law", 20210715, none⟩,
   ⟨.corpus "annual_leave_measures", 20080918, none⟩,
   ⟨.corpus "annual_leave_regulation", 20080101, none⟩,
   ⟨.corpus "bankruptcy_interp2", 20210101, none⟩,
@@ -64,6 +65,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "labor_dispute_interp1", 20210101, none⟩,
   ⟨.provision "labor_dispute_interp1" ⟨32, 0⟩ [1], 20210101, some (20250901, .repealed)⟩,
   ⟨.corpus "labor_dispute_interp2", 20250901, none⟩,
+  ⟨.corpus "legal_aid_law", 20220101, none⟩,
   ⟨.corpus "legislation_law", 20230315, none⟩,
   ⟨.corpus "legislation_law_2015", 20150315, some (20230315, .superseded)⟩,
   ⟨.corpus "mineral_resources_interp", 20260201, none⟩,

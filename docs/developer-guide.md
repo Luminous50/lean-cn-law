@@ -121,6 +121,32 @@ python scripts/verify.py
 
 引用去重同时区分来源、目标、解析状态与错误诊断。同一端点的合法引用和非法引用分别保留，不同错误各有独立的机械发现 ID；同一诊断的重复引用仍合并。因此，调整两处引用的排列顺序不会把错误诊断隐藏在合法引用之后。
 
+### 从固定镜像批量导入逐条语料
+
+在已有项目检出中运行下列命令。镜像提供本地 Git 对象，稀疏检出也可用，只须本地已有指定提交和所选法规的对象。
+
+    git clone https://github.com/lexifina/china-law.git /path/to/china-law
+    git -C /path/to/china-law checkout --detach 8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f
+    python scripts/fetch_corpus.py --mirror /path/to/china-law --only administrative_penalty_law legal_aid_law
+    python scripts/build_skeleton.py
+    python scripts/build_site.py
+    lake build
+    python scripts/verify.py
+
+导入器依次核对锁定目录对账中的唯一候选、施行日期和独立官本正文指纹，再用已计算的文件摘要核对 #225 的镜像正文指纹。官本文号、发布日期、施行日和逐条指纹登记在 [固定镜像来源配置](../scripts/pinned_mirror_specs.json)。同批输入通过后才发布语料与清单。重新导入相同内容不重写语料；全量刷新可以用 `--mirror` 重新导入试点，省略该参数时核对并保留仓内逐条目录。只刷新其他法律也会核对仓内逐条目录。显式选择试点刷新时须指定 `--mirror`。
+
+| 试点 | 官方版本 | 独立比对 |
+| --- | --- | --- |
+| 行政处罚法 | 2021-01-22 修订，主席令第七十号，2021-07-15 施行 | 86 条，202 个正文块。国家统计局官方全文（`.detail-text-content .trs_editor_view p`），全国人大常委会公报 2021 年第 2 号第 261–270 页。[官方全文](https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250310_1958918.html) |
+| 法律援助法 | 2021-08-20 公布，主席令第九十三号，2022-01-01 施行 | 71 条，151 个正文块。北京市政府官方全文（`#mainText .view p`），全国人大常委会公报 2021 年第 6 号第 1149–1155 页。[官方全文](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202504/t20250402_4053713.html) |
+
+复核所用下载件的 SHA-256 如下。
+
+- 行政处罚法官方 HTML：`802bbaa31be4af4eead7f39002d1888378b447a8d6f945d99a4bc930a6758101`。公报 PDF：`f751b15da816b032ebd9546b03482e0b5355cdc3dee5cceb572626390fd09549`。[吉林省政府信息公开平台所载公报扫描件](https://xxgk.jl.gov.cn/zcbm/fgw_97987/zcfg/202208/P020220809564267670220.pdf)
+- 法律援助法官方 HTML：`d3da4a1777d7a842b897c2edada2a20999b9ceeeea5e64db80adbeaaac1548f6`。公报 PDF：`6732b6d99aba525805c929aa3184c205225fdd62afbf0049d7ab565a0b5781d8`。[NPC Observer所载公报扫描件](https://npcobserver.com/wp-content/uploads/2023/10/2021-Legal-Aid-Law_Gazette.pdf)
+
+从官方全文正文容器提取非空段落，按条号分组，去掉首段的条号和条号后用于排版的空白，保留首段其余文字。另行核对目录及章、节标题。逐块去除边缘空白，以单个 LF 拼接正文块，末尾不加 LF，再以 UTF-8 计算 SHA-256。块内空白、标点和项号参与比对。镜像侧核对带条号的 Markdown 标题，正文以空行分块。清单的逐文件摘要仍覆盖整个文件，包括 `README.md`、`目录.md` 和条文文件原有的空白与换行。统一核验读取仓内目录即可重查版本登记和官方正文指纹。
+
 ---
 
 ## 三、新增法规与第三阶段批量流水线开发

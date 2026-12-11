@@ -121,6 +121,32 @@ Use a repository-relative `local_file` for both formats and paths relative to th
 
 Citation deduplication distinguishes the source, target, resolution status and diagnostic. Valid and invalid references to the same endpoint are retained separately, and distinct errors receive distinct mechanical finding IDs. Repeated references with the same diagnostic still collapse, so reordering citations cannot hide an error behind a valid reference.
 
+### Import per-article corpora from the pinned mirror
+
+Run the following commands in an existing project checkout. A sparse mirror checkout works if the specified commit and the selected laws' Git objects are available locally.
+
+    git clone https://github.com/lexifina/china-law.git /path/to/china-law
+    git -C /path/to/china-law checkout --detach 8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f
+    python scripts/fetch_corpus.py --mirror /path/to/china-law --only administrative_penalty_law legal_aid_law
+    python scripts/build_skeleton.py
+    python scripts/build_site.py
+    lake build
+    python scripts/verify.py
+
+The importer checks the unique candidate and effective date in the locked catalogue and compares each article with the independent official text pins. It reuses the file digests to check the mirror text fingerprint from #225. The [pinned source registry](../../scripts/pinned_mirror_specs.json) records official publication details and article pins. The corpus and manifest are published after the entire batch passes. Repeating the import leaves identical corpus files untouched. A full refresh with `--mirror` reimports the pilots. A full refresh without it, or a selective refresh of other laws, verifies and retains their on-disk directories. Selecting a pilot for refresh requires `--mirror`.
+
+| Pilot | Official edition | Independent comparison |
+| --- | --- | --- |
+| Administrative Penalty Law | Revised 2021-01-22, Presidential Order No. 70, effective 2021-07-15 | 86 articles and 202 text blocks. National Bureau of Statistics official text (`.detail-text-content .trs_editor_view p`) and NPC Standing Committee Gazette 2021 No. 2, pp. 261–270. [Official text](https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250310_1958918.html) |
+| Legal Aid Law | Promulgated 2021-08-20, Presidential Order No. 93, effective 2022-01-01 | 71 articles and 151 text blocks. Beijing Municipal Government official text (`#mainText .view p`) and NPC Standing Committee Gazette 2021 No. 6, pp. 1149–1155. [Official text](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202504/t20250402_4053713.html) |
+
+The downloaded files used for the comparison have these SHA-256 digests.
+
+- Administrative Penalty Law official HTML `802bbaa31be4af4eead7f39002d1888378b447a8d6f945d99a4bc930a6758101`. Gazette PDF `f751b15da816b032ebd9546b03482e0b5355cdc3dee5cceb572626390fd09549`. [Gazette scan hosted by Jilin provincial government disclosure portal](https://xxgk.jl.gov.cn/zcbm/fgw_97987/zcfg/202208/P020220809564267670220.pdf)
+- Legal Aid Law official HTML `d3da4a1777d7a842b897c2edada2a20999b9ceeeea5e64db80adbeaaac1548f6`. Gazette PDF `6732b6d99aba525805c929aa3184c205225fdd62afbf0049d7ab565a0b5781d8`. [Gazette scan hosted by NPC Observer](https://npcobserver.com/wp-content/uploads/2023/10/2021-Legal-Aid-Law_Gazette.pdf)
+
+Extract nonempty paragraphs from the official body container and group them by article number. Remove the article number and the following layout whitespace from the first block, retaining the rest. Review the table of contents and chapter and section headings separately. Trim the edges of each body block, join the blocks with a single LF, and hash the UTF-8 bytes with no final LF. Interior whitespace, punctuation and item labels participate in comparison. On the mirror side, check the Markdown heading against the official article number and split the body at blank lines. The manifest also hashes the complete bytes of every file, including `README.md`, `目录.md` and the article files with their original whitespace and line endings. The unified verifier checks the edition metadata and official body pins from the repository copies offline.
+
 ---
 
 ## 3. Adding Statutes & Stage III Batch Pipeline Development
