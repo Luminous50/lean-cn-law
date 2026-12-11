@@ -577,6 +577,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+### A two-period VAT general method check
+
+Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input credit and additional credit remain separate; the synthetic second period yields 40 fen payable. The check does not validate eligibility, rounding or filing.
+
 ## Five-year calculation boundary for sickness and disability allowances (rule check)
 
 For the same approved award in continuous payment, the foundation pension method applies with 61 months to statutory retirement. The award is recalculated under the basic pension method at 60 months and paid at the new rate starting at 59 months. The switch does not apply when credited contributions fell short of the minimum at application. The check concerns the method and timing, not whether the amount increases. [Provision mapping](legal-mapping.md#sickness-and-disability-allowance-recalculation-at-exactly-five-years-before-statutory-retirement)
