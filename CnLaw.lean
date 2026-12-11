@@ -98,3 +98,5 @@ import CnLaw.Semantics.VatCreditTransition
 import CnLaw.Semantics.StateCompensationDiscretion
 
 import CnLaw.Semantics.ConsumerFraud
+
+import CnLaw.Semantics.ShanghaiMaternityBenefit
