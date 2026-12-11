@@ -1659,3 +1659,17 @@ Corpus source: `corpus/personal_injury_interp.md` (Arts. 12, 14, 15, 16, 17). Po
 | Arts. 16 & 17(1)(2nd sent.): dependent life support counted into disability/death compensation, minors computed to age 18, adult tiered support and the dependent qualification test | `dependentSupportYears`, `dependentLifeSupportAmount` | `interp17_dependent_minor_years_to_eighteen`, `interp17_dependent_adult_qualified_years`, `interp17_dependent_adult_unqualified_none`, `interp17_dependent_amounts_concrete` |
 
 **Scope boundaries:** Income, consumption expenditure and monthly average wage standards are government statistics per Art. 22 and are supplied as explicit parameters; Art. 12(2) discretionary adjustments, Art. 17(2) support shares and annual caps, Art. 18 residence-based standard selection, the fact-finding point for age assessment, and Arts. 19-21 continued payment and periodic payment remain external determinations.
+---
+
+## Administrative Penalty Law Limitation Tiers, One-Violation-One-Fine, and Old-New Leniency (`CnLaw/Semantics/AdministrativePenaltyLimitation.lean`)
+
+Corpus source: `corpus/administrative_penalty_law` (Arts. 29, 36, 37; 2021 revision). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 36(1): two-/five-year limitation tiers, dual requirements of the five-year tier, the "other law" exclusion, and two-way cliffs at days 730/731 and 1825/1826 | `limitationVerdict` | `art36_two_year_discovery_cliff_concrete`, `art36_five_year_tier_discovery_cliff_concrete`, `art36_two_year_in_time_iff`, `art36_out_of_scope_none` |
+| Art. 36(2): continuous or continuing violations counted from the day the conduct ends, the start-day shift cliff, and in-time discovery during ongoing conduct | `limitationVerdictContinuous` | `art36_continuous_start_shift_cliff_concrete`, `art36_continuous_in_time_iff` |
+| Art. 29: no repeated fines for one violation, the higher-amount norm governs, conservation of the single fine | `SingleFine`, `highestFine` | `art29_higher_norm_single_fine_concrete`, `art29_single_fine_conservation` |
+| Art. 37: old rule with new-rule leniency, the new rule applies when lighter or no longer unlawful, the old rule otherwise | `ApplicableRule`, `newRuleLenient`, `applicableRule` | `art37_from_old_plus_lighter_new_concrete`, `art37_apply_new_iff` |
+
+**Scope boundaries:** Periods use flat-year day arithmetic (730 days for two years, 1825 for five), declared in the module header; the next-day-start convention matches `CivilTimeLimits.lean` and `DivorceCoolingOff.lean`; discovery, harmful consequences, and whether the rule was modified or repealed are external factual inputs; competition among more than two norms, severity ordering of non-fine penalty types, and case-filing or investigation procedure remain outside the module.
