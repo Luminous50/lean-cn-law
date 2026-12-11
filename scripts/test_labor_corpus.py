@@ -78,6 +78,7 @@ class CourtSourceTests(unittest.TestCase):
 
 class LaborSnapshotTests(unittest.TestCase):
     counts = {
+        "labor_dispatch_interim_rules": 29,
         "labor_dispute_interp1": 54,
         "labor_dispute_interp2": 21,
         "public_institution_service_reply": 0,
@@ -111,6 +112,29 @@ class LaborSnapshotTests(unittest.TestCase):
                 self.assertEqual([p.text.partition("、")[0] for p in body_section.paragraphs],
                                  ["一", "二"])
         self.assertEqual(ids, set(self.counts))
+
+    def test_dispatch_quota_paragraphs_and_references(self):
+        statute_ids = ("labor_dispatch_interim_rules", "labor_contract_law")
+        articles = {
+            statute_id: {
+                article.article_no: article
+                for article in parse_single_markdown(
+                    statute_id, ROOT / "corpus" / f"{statute_id}.md", f"corpus/{statute_id}.md",
+                )
+            }
+            for statute_id in statute_ids
+        }
+        dispatch, labor = statute_ids
+        self.assertEqual(
+            [len(articles[dispatch][n].paragraphs) for n in (4, 25, 27, 28, 29)], [3, 1, 1, 3, 1],
+        )
+        self.assertEqual(len(articles[labor][66].paragraphs), 3)
+        resolved = {(r.source_article, r.source_para, r.target_law_id, r.target_article, r.target_para)
+                    for r in extract_refs_for_corpus(articles)
+                    if r.source_law_id == dispatch and r.resolved and not r.is_external}
+        self.assertIn((4, 2, dispatch, 4, 1), resolved)
+        self.assertIn((13, 1, dispatch, 12, 1), resolved)
+        self.assertIn((24, 1, labor, 92, 2), resolved)
 
     def test_enterprise_annuity_positions_and_termination_reference(self):
         law = "enterprise_annuity_measures"

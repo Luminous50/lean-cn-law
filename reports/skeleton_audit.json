@@ -102,6 +102,21 @@
       "parenthesis_issues": 0
     },
     {
+      "id": "labor_dispatch_interim_rules",
+      "title_zh": "劳务派遣暂行规定",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 29,
+      "paragraphs": 40,
+      "items": 24,
+      "open_texture_articles": 9,
+      "open_texture_breakdown": {
+        "discretionaryMay": 9,
+        "reasonableScope": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
       "id": "labor_arbitration_law",
       "title_zh": "中华人民共和国劳动争议调解仲裁法",
       "norm_level": "nationalLaw",
@@ -1075,15 +1090,15 @@
     }
   ],
   "totals": {
-    "corpora_count": 67,
-    "articles": 3720,
+    "corpora_count": 68,
+    "articles": 3749,
     "unnumbered_sections": 1,
-    "paragraphs": 5670,
-    "items": 1738,
-    "open_texture_articles": 1287,
+    "paragraphs": 5710,
+    "items": 1762,
+    "open_texture_articles": 1296,
     "open_texture_unnumbered_sections": 1,
-    "resolved_refs": 1074,
-    "in_scope_resolved_refs": 1074,
+    "resolved_refs": 1094,
+    "in_scope_resolved_refs": 1094,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

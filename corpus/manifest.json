@@ -116,6 +116,25 @@
       "lines": 163
     },
     {
+      "id": "labor_dispatch_interim_rules",
+      "local_file": "corpus/labor_dispatch_interim_rules.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20240813/t0035_1427021.html",
+      "title_zh": "劳务派遣暂行规定",
+      "title_en": "Interim Provisions on Labor Dispatch",
+      "norm_level": "departmentalRule",
+      "enacted_date": "2013-12-20",
+      "amended_date": "2014-01-24",
+      "effective_date": "2014-03-01",
+      "expected_start_article": 1,
+      "parent_law_id": "labor_contract_law",
+      "sha256": "43274183740f705652605473c741b0d3f00d252931e4a5a9461f8052cec6b4ee",
+      "bytes": 10232,
+      "lines": 149,
+      "document_number": "中华人民共和国人力资源和社会保障部令第22号"
+    },
+    {
       "id": "labor_arbitration_law",
       "local_file": "corpus/labor_arbitration_law.md",
       "lawrefbook_path": "",
