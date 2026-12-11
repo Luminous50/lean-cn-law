@@ -1839,6 +1839,7 @@ import CnLaw
 #print axioms CnLaw.Semantics.RegistryProtectionBonaFide.art220_no_lawsuit_after_15_days_expires
 #print axioms CnLaw.Semantics.RegistryProtectionBonaFide.bona_fide_block_and_release_concrete
 
+
 -- Interpretive authority layer (有权/无权解释判定).
 #print axioms CnLaw.InterpretiveAuthority.local_court_never_authorized
 #print axioms CnLaw.InterpretiveAuthority.draft_carrier_not_authorized
@@ -1847,3 +1848,40 @@ import CnLaw
 #print axioms CnLaw.InterpretiveAuthority.pending_filing_keeps_binding_effect
 #print axioms CnLaw.InterpretiveAuthority.guidingPoint_not_forceOfLaw
 #print axioms CnLaw.InterpretiveAuthority.unauthorized_has_no_binding
+=======
+-- 《民法典》第 311、312、317、318 条动产善意取得、遗失物二年回复与一年归国家规则
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art311_art312_cliff_and_reimbursement_concrete
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art312_lost_property_recoverable_within_2_years
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art312_unknown_transferee_never_expires
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art312_reimbursement_equals_recourse
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art311_missing_good_faith_blocks_acquisition
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art317_embezzlement_forfeits_all_claims
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art317_honest_finder_preserves_claims
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art318_one_year_escheat_cliff_concrete
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art318_no_notice_never_escheats
+#print axioms CnLaw.Semantics.LostPropertyAcquisition.art318_within_365_days_never_escheats
+
+-- 《民法典》第 401、413、419、423、428、453、455 条流押流质清算、留置宽限期与最高额抵押确定
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art401_art428_forfeiture_clause_invariance
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art413_art455_liquidation_double_conservation
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art401_art413_liquidation_concrete
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art453_lien_60day_and_perishable_cliff_concrete
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art453_non_perishable_none_blocked_before_60
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art453_perishable_waives_grace
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art419_mortgage_limitation_protection
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art423_max_mortgage_2year_cliff_concrete
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art423_none_period_none_request_uncrystallized
+#print axioms CnLaw.Semantics.SecurityLiquidationAndLimits.art423_statutory_event_immediately_crystallizes
+
+-- 《民法典》第 235、332、359、368–370、462 条用益物权期限、居住权与占有 1 年除斥期间
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.art332_art359_usufruct_terms_and_renewal_concrete
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.art332_rural_term_inclusion_ladder
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.art368_unregistered_habitation_never_active
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.art369_transfer_and_inheritance_always_prohibited
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.art370_death_always_extinguishes_habitation
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.art368_to_370_habitation_and_mortgage_priority_concrete
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.habitation_mortgage_strict_registration_order
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_exclusion_period_immune_to_suspension
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_none_claim_not_alive
+#print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_vs_art235_one_year_cliff_concrete
+
