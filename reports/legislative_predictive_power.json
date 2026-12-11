@@ -1,0 +1,322 @@
+{
+  "source_repo": "lexifina/china-law",
+  "total_laws_in_history": 231,
+  "anchors": [
+    {
+      "anchor_date": "2019-01-01",
+      "cohort_live_statutes": 215,
+      "flagged_statutes": 39,
+      "unflagged_statutes": 176,
+      "horizons": {
+        "1y": {
+          "cutoff": "2020-01-01",
+          "flagged_amended": 7,
+          "flagged_total": 39,
+          "flagged_rate": 0.1795,
+          "unflagged_amended": 8,
+          "unflagged_total": 176,
+          "unflagged_rate": 0.0455,
+          "relative_risk": 3.949,
+          "odds_ratio": 4.594,
+          "fisher_p_one_sided": 0.008101
+        },
+        "3y": {
+          "cutoff": "2022-01-01",
+          "flagged_amended": 11,
+          "flagged_total": 39,
+          "flagged_rate": 0.2821,
+          "unflagged_amended": 38,
+          "unflagged_total": 176,
+          "unflagged_rate": 0.2159,
+          "relative_risk": 1.306,
+          "odds_ratio": 1.427,
+          "fisher_p_one_sided": 0.244247
+        },
+        "5y": {
+          "cutoff": "2024-01-01",
+          "flagged_amended": 12,
+          "flagged_total": 39,
+          "flagged_rate": 0.3077,
+          "unflagged_amended": 51,
+          "unflagged_total": 176,
+          "unflagged_rate": 0.2898,
+          "relative_risk": 1.062,
+          "odds_ratio": 1.089,
+          "fisher_p_one_sided": 0.481924
+        },
+        "all": {
+          "cutoff": "2026-12-31",
+          "flagged_amended": 15,
+          "flagged_total": 39,
+          "flagged_rate": 0.3846,
+          "unflagged_amended": 78,
+          "unflagged_total": 176,
+          "unflagged_rate": 0.4432,
+          "relative_risk": 0.868,
+          "odds_ratio": 0.785,
+          "fisher_p_one_sided": 0.800842
+        }
+      },
+      "word_level_repair_in_amended_flagged": {
+        "amended_flagged_statutes": 15,
+        "total_flagged_defect_types": 18,
+        "repaired_or_repealed_defect_types": 11,
+        "repair_rate": 0.6111
+      },
+      "repaired_examples": [
+        {
+          "law": "人口与计划生育法",
+          "amended_date": "2021-08-20",
+          "repealed_by_end": false,
+          "flagged_repealed": [],
+          "flagged_stale": [
+            "计划生育行政部门"
+          ],
+          "repaired_count": 1
+        },
+        {
+          "law": "公务员法",
+          "amended_date": "2019-06-01",
+          "repealed_by_end": false,
+          "flagged_repealed": [
+            "行政监察法"
+          ],
+          "flagged_stale": [
+            "工商行政管理部门"
+          ],
+          "repaired_count": 2
+        },
+        {
+          "law": "国家通用语言文字法",
+          "amended_date": "2026-01-01",
+          "repealed_by_end": false,
+          "flagged_repealed": [],
+          "flagged_stale": [
+            "工商行政管理部门"
+          ],
+          "repaired_count": 1
+        },
+        {
+          "law": "安全生产法",
+          "amended_date": "2021-09-01",
+          "repealed_by_end": false,
+          "flagged_repealed": [
+            "行政监察法"
+          ],
+          "flagged_stale": [
+            "安全生产监督管理部门"
+          ],
+          "repaired_count": 2
+        },
+        {
+          "law": "文物保护法",
+          "amended_date": "2025-03-01",
+          "repealed_by_end": false,
+          "flagged_repealed": [],
+          "flagged_stale": [
+            "工商行政管理部门"
+          ],
+          "repaired_count": 1
+        },
+        {
+          "law": "未成年人保护法",
+          "amended_date": "2021-06-01",
+          "repealed_by_end": false,
+          "flagged_repealed": [],
+          "flagged_stale": [
+            "工商行政管理部门"
+          ],
+          "repaired_count": 1
+        },
+        {
+          "law": "畜牧法",
+          "amended_date": "2023-03-01",
+          "repealed_by_end": false,
+          "flagged_repealed": [],
+          "flagged_stale": [
+            "工商行政管理部门"
+          ],
+          "repaired_count": 1
+        },
+        {
+          "law": "矿产资源法",
+          "amended_date": "2025-07-01",
+          "repealed_by_end": false,
+          "flagged_repealed": [],
+          "flagged_stale": [
+            "工商行政管理部门"
+          ],
+          "repaired_count": 1
+        },
+        {
+          "law": "药品管理法",
+          "amended_date": "2019-12-01",
+          "repealed_by_end": false,
+          "flagged_repealed": [],
+          "flagged_stale": [
+            "工商行政管理部门"
+          ],
+          "repaired_count": 1
+        }
+      ]
+    },
+    {
+      "anchor_date": "2021-01-02",
+      "cohort_live_statutes": 215,
+      "flagged_statutes": 44,
+      "unflagged_statutes": 171,
+      "horizons": {
+        "1y": {
+          "cutoff": "2022-01-02",
+          "flagged_amended": 7,
+          "flagged_total": 44,
+          "flagged_rate": 0.1591,
+          "unflagged_amended": 20,
+          "unflagged_total": 171,
+          "unflagged_rate": 0.117,
+          "relative_risk": 1.36,
+          "odds_ratio": 1.428,
+          "fisher_p_one_sided": 0.299871
+        },
+        "3y": {
+          "cutoff": "2024-01-02",
+          "flagged_amended": 8,
+          "flagged_total": 44,
+          "flagged_rate": 0.1818,
+          "unflagged_amended": 33,
+          "unflagged_total": 171,
+          "unflagged_rate": 0.193,
+          "relative_risk": 0.942,
+          "odds_ratio": 0.929,
+          "fisher_p_one_sided": 0.64034
+        },
+        "5y": {
+          "cutoff": "2026-01-02",
+          "flagged_amended": 11,
+          "flagged_total": 44,
+          "flagged_rate": 0.25,
+          "unflagged_amended": 55,
+          "unflagged_total": 171,
+          "unflagged_rate": 0.3216,
+          "relative_risk": 0.777,
+          "odds_ratio": 0.703,
+          "fisher_p_one_sided": 0.865562
+        },
+        "all": {
+          "cutoff": "2026-12-31",
+          "flagged_amended": 11,
+          "flagged_total": 44,
+          "flagged_rate": 0.25,
+          "unflagged_amended": 61,
+          "unflagged_total": 171,
+          "unflagged_rate": 0.3567,
+          "relative_risk": 0.701,
+          "odds_ratio": 0.601,
+          "fisher_p_one_sided": 0.937748
+        }
+      },
+      "word_level_repair_in_amended_flagged": {
+        "amended_flagged_statutes": 11,
+        "total_flagged_defect_types": 15,
+        "repaired_or_repealed_defect_types": 12,
+        "repair_rate": 0.8
+      },
+      "repaired_examples": [
+        {
+          "law": "人口与计划生育法",
+          "amended_date": "2021-08-20",
+          "repealed_by_end": false,
+          "flagged_repealed": [],
+          "flagged_stale": [
+            "计划生育行政部门"
+          ],
+          "repaired_count": 1
+        },
+        {
+          "law": "国家通用语言文字法",
+          "amended_date": "2026-01-01",
+          "repealed_by_end": false,
+          "flagged_repealed": [],
+          "flagged_stale": [
+            "工商行政管理部门"
+          ],
+          "repaired_count": 1
+        },
+        {
+          "law": "安全生产法",
+          "amended_date": "2021-09-01",
+          "repealed_by_end": false,
+          "flagged_repealed": [
+            "行政监察法"
+          ],
+          "flagged_stale": [
+            "安全生产监督管理部门"
+          ],
+          "repaired_count": 2
+        },
+        {
+          "law": "文物保护法",
+          "amended_date": "2025-03-01",
+          "repealed_by_end": false,
+          "flagged_repealed": [],
+          "flagged_stale": [
+            "工商行政管理部门"
+          ],
+          "repaired_count": 1
+        },
+        {
+          "law": "未成年人保护法",
+          "amended_date": "2021-06-01",
+          "repealed_by_end": false,
+          "flagged_repealed": [],
+          "flagged_stale": [
+            "工商行政管理部门"
+          ],
+          "repaired_count": 1
+        },
+        {
+          "law": "民事诉讼法",
+          "amended_date": "2022-01-01",
+          "repealed_by_end": false,
+          "flagged_repealed": [
+            "物权法"
+          ],
+          "flagged_stale": [],
+          "repaired_count": 1
+        },
+        {
+          "law": "畜牧法",
+          "amended_date": "2023-03-01",
+          "repealed_by_end": false,
+          "flagged_repealed": [],
+          "flagged_stale": [
+            "工商行政管理部门"
+          ],
+          "repaired_count": 1
+        },
+        {
+          "law": "矿产资源法",
+          "amended_date": "2025-07-01",
+          "repealed_by_end": false,
+          "flagged_repealed": [],
+          "flagged_stale": [
+            "工商行政管理部门"
+          ],
+          "repaired_count": 1
+        },
+        {
+          "law": "著作权法",
+          "amended_date": "2021-06-01",
+          "repealed_by_end": false,
+          "flagged_repealed": [
+            "合同法",
+            "民法通则",
+            "继承法"
+          ],
+          "flagged_stale": [],
+          "repaired_count": 3
+        }
+      ]
+    }
+  ]
+}

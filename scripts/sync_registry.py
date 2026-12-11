@@ -98,13 +98,11 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
     axiom_audit_text = (root / "CnLaw" / "AxiomAudit.lean").read_text(encoding="utf-8")
     audited_theorems = len(re.findall(r"^\s*#print\s+axioms\s+", axiom_audit_text, re.MULTILINE))
 
-    total_findings = int(summary.get("total_faults", 0))
-    by_review = summary.get("by_review_status", {})
-    confirmed_findings = int(by_review.get("confirmed", 0))
-    under_review_findings = int(by_review.get("underReview", 0))
-    retained_defects = int(summary.get("by_taxonomy_confirmed", {}).get("legislativeDefect", 0))
+    total_findings = int(summary.get("total_registered", summary.get("total_faults", 0)))
+    confirmed_findings = int(summary.get("total_faults", 0))
+    under_review_findings = int(summary.get("under_review", max(0, total_findings - confirmed_findings)))
+    retained_defects = int(summary.get("by_taxonomy", {}).get("legislativeDefect", 0))
     if retained_defects == 0:
-        # Fallback: inspect results/faults.json if by_taxonomy_confirmed is absent
         faults_path = root / "results" / "faults.json"
         if faults_path.exists():
             faults_obj = json.loads(faults_path.read_text(encoding="utf-8"))
@@ -113,6 +111,9 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
                 1 for r in rows
                 if r.get("reviewStatus") == "confirmed" and r.get("taxonomy") == "legislativeDefect"
             )
+
+    nat_path = root / "reports" / "national_310_benchmarks.json"
+    nat = json.loads(nat_path.read_text(encoding="utf-8")) if nat_path.exists() else None
 
     return {
         "corpora_count": corpora_count,
@@ -130,6 +131,7 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
         "confirmed_findings": confirmed_findings,
         "under_review_findings": under_review_findings,
         "retained_defects": retained_defects,
+        "national_310": nat,
     }
 
 
@@ -144,6 +146,11 @@ def render_status_table_zh(m: dict[str, Any]) -> str:
         f"| Lean 源文件 / 公开定理（零 `sorry` / 零自定义公理） | **{m['lean_files']} 个 / {m['audited_theorems']:,} 条** | [公理审计](../CnLaw/AxiomAudit.lean) |",
         f"| 登记发现与法学定性 | **{m['total_findings']} 项（{m['confirmed_findings']} 项沿用定性、{m['under_review_findings']} 项待复核；沿用定性中含 {m['retained_defects']} 项立法技术瑕疵）** | [现行分类统计](../results/summary.json) |",
     ]
+    nat = m.get("national_310")
+    if nat:
+        lines.append(
+            f"| 310 部全国性法律批量静态体检（零大模型） | **{nat['live_laws_scanned']}/{nat['catalog_total_laws']} 部现行法 · {nat['total_articles_scanned']:,} 条 · {nat['total_faults']} 处高信号发现（{nat['fault_counts_by_basis'].get('proved', 0)} 项 Lean 内核证成）** | [全网静态体检报告](../reports/national_310_static_audit.md) |"
+        )
     return "\n".join(lines)
 
 
@@ -158,6 +165,11 @@ def render_status_table_en(m: dict[str, Any]) -> str:
         f"| Lean source files / public theorems (zero `sorry` / zero custom axioms) | **{m['lean_files']} / {m['audited_theorems']:,}** | [Axiom audit](../../CnLaw/AxiomAudit.lean) |",
         f"| Registered findings and legal assessments | **{m['total_findings']} total ({m['confirmed_findings']} classifications retained, {m['under_review_findings']} under review; {m['retained_defects']} retained legislative technical defects)** | [Current summary](../../results/summary.json) |",
     ]
+    nat = m.get("national_310")
+    if nat:
+        lines.append(
+            f"| 310-statute national deterministic static audit | **{nat['live_laws_scanned']}/{nat['catalog_total_laws']} live laws · {nat['total_articles_scanned']:,} articles · {nat['total_faults']} high-signal findings ({nat['fault_counts_by_basis'].get('proved', 0)} Lean-proved)** | [National static audit](../../reports/national_310_static_audit.md) |"
+        )
     return "\n".join(lines)
 
 

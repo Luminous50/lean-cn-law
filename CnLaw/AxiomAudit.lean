@@ -1982,3 +1982,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractTermination.art565_cure_performance_prevents_auto_termination
 #print axioms CnLaw.Semantics.ContractTermination.art566_not_terminated_yields_none
 #print axioms CnLaw.Semantics.ContractTermination.art566_breach_and_guarantor_default_rules
+
+-- National 310-statute static audit kernel proofs (Scheme A, lexifina/china-law@8cfb75c)
+#print axioms CnLaw.Generated.NationalAudit310.catalog_partition_sound
+#print axioms CnLaw.Generated.NationalAudit310.repealed_registry_dates_valid
+#print axioms CnLaw.Generated.NationalAudit310.all_repealed_citations_verified
+#print axioms CnLaw.Generated.NationalAudit310.all_dangling_out_of_range_verified
+#print axioms CnLaw.Generated.NationalAudit310.all_numbering_gaps_verified
+#print axioms CnLaw.Generated.NationalAudit310.all_punctuation_imbalances_verified

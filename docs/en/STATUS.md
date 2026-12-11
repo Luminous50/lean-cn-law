@@ -14,8 +14,9 @@
 | Current corpus entries (Civil Code books and supplement counted separately) / historical editions | **72 / 2 historical editions** | [Corpus manifest](../../corpus/manifest.json) |
 | Current numbered articles / paragraphs / items | **3,919 + 2 unnumbered sections / 5,969 / 1,895** | [Structural audit](../../reports/skeleton_audit.json) |
 | Resolved in-corpus article references / historical locations / external targets | **1,117 / 0 / 1** (0 numbering errors, 0 parenthesis mismatches, 0 unresolved in-corpus refs) | [Reference proofs](../../CnLaw/Generated/SkeletonProofs.lean) |
-| Lean source files / public theorems (zero `sorry` / zero custom axioms) | **207 / 1,790** | [Axiom audit](../../CnLaw/AxiomAudit.lean) |
-| Registered findings and legal assessments | **16 total (0 classifications retained, 0 under review; 4 retained legislative technical defects)** | [Current summary](../../results/summary.json) |
+| Lean source files / public theorems (zero `sorry` / zero custom axioms) | **209 / 1,806** | [Axiom audit](../../CnLaw/AxiomAudit.lean) |
+| Registered findings and legal assessments | **22 total (16 classifications retained, 6 under review; 4 retained legislative technical defects)** | [Current summary](../../results/summary.json) |
+| 310-statute national deterministic static audit | **300/310 live laws · 23,257 articles · 137 high-signal findings (24 Lean-proved)** | [National static audit](../../reports/national_310_static_audit.md) |
 <!-- status:end -->
 
 ## 2. Recent results
@@ -30,7 +31,7 @@
 | Tax and filing rules | Both statutory income tax schedules are in the corpus. The comprehensive-income rates can be checked bracket by bracket. Article 3 of the beneficial ownership measures has been checked for all declaration-based exemption conditions, including capital of RMB 10 million and one fen above. [Tax schedules](https://github.com/lean-cn-law/lean-cn-law/pull/43) · [Filing exemption](https://github.com/lean-cn-law/lean-cn-law/pull/46) |
 | Editions and legislative competence | Two editions of the Labor Contract Law can be checked by effective date and textual position. The article index covers all 120 articles of the 2023 Legislation Law and identifies the source, applicable rules and matters requiring an authority’s judgment. [Article index](legislation-law.md). [Edition history](https://github.com/lean-cn-law/lean-cn-law/pull/54) · [Legislation Law verification](https://github.com/lean-cn-law/lean-cn-law/pull/57) |
 
-Find claimable work on the [four-stage roadmap](ROADMAP.md) and current discussions in [Issues](https://github.com/lean-cn-law/lean-cn-law/issues) and [Pull Requests](https://github.com/lean-cn-law/lean-cn-law/pulls). **Priority Stage III calls for contributors**: (1) **M3.1 batch `lexifina/china-law` corpus adapter** and **sharded incremental Lake builds** (unclaimed core infrastructure); (2) prioritized architectural foundations [#136](https://github.com/lean-cn-law/lean-cn-law/issues/136), [#137](https://github.com/lean-cn-law/lean-cn-law/issues/137), [#138](https://github.com/lean-cn-law/lean-cn-law/issues/138), and [#169](https://github.com/lean-cn-law/lean-cn-law/issues/169).
+Find claimable work on the [four-stage roadmap](ROADMAP.md) and current discussions in [Issues](https://github.com/lean-cn-law/lean-cn-law/issues) and [Pull Requests](https://github.com/lean-cn-law/lean-cn-law/pulls). **Priority Stage III calls for contributors**: (1) **M3.3 full 310-statute `Norm` IR batch sweep & gold-standard benchmark** and **M3.2 State Council regulation / SPC-SPP hierarchy scans**; (2) **M3.5 legal-scholar review of departmental packets ([`reports/expert_review_packets/`](../../reports/expert_review_packets/)) and Guiding-Case calibration**; (3) prioritized architectural foundations [#136](https://github.com/lean-cn-law/lean-cn-law/issues/136), [#137](https://github.com/lean-cn-law/lean-cn-law/issues/137), [#138](https://github.com/lean-cn-law/lean-cn-law/issues/138), and [#169](https://github.com/lean-cn-law/lean-cn-law/issues/169).
 
 ## 3. Documentation Architecture (Separation of Concerns)
 

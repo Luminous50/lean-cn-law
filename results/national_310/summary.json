@@ -1,0 +1,72 @@
+{
+  "as_of": "2026-12-12",
+  "pinned_mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+  "catalog_total_laws": 310,
+  "live_laws_scanned": 300,
+  "repealed_laws_in_mirror": 10,
+  "total_articles_scanned": 23257,
+  "total_paragraphs_scanned": 37866,
+  "total_references_checked": 3503,
+  "total_definitions_extracted": 611,
+  "cross_statute_divergent_terms": 15,
+  "filter_stats": {
+    "repeal_declaration_filtered": 23,
+    "transitional_ref_filtered": 3
+  },
+  "fault_counts_by_family": {
+    "outdated": 98,
+    "reference": 23,
+    "wording": 1,
+    "logic": 15
+  },
+  "fault_counts_by_kind": {
+    "staleName": 98,
+    "refToInactive": 23,
+    "punctuation": 1,
+    "conflictingDefinition": 15
+  },
+  "fault_counts_by_basis": {
+    "mechanical": 113,
+    "proved": 24
+  },
+  "fault_counts_by_department": {
+    "民法商法": 57,
+    "行政法": 18,
+    "经济法": 43,
+    "社会法": 3,
+    "生态环境法": 16
+  },
+  "total_faults": 137,
+  "seeded_mutation_recall": {
+    "total_seeded": 250,
+    "total_caught": 250,
+    "overall_recall": 1.0,
+    "by_kind": {
+      "refToInactive": {
+        "seeded": 50,
+        "caught": 50,
+        "recall": 1.0
+      },
+      "danglingRef": {
+        "seeded": 50,
+        "caught": 50,
+        "recall": 1.0
+      },
+      "designationGap": {
+        "seeded": 50,
+        "caught": 50,
+        "recall": 1.0
+      },
+      "punctuation": {
+        "seeded": 50,
+        "caught": 50,
+        "recall": 1.0
+      },
+      "staleName": {
+        "seeded": 50,
+        "caught": 50,
+        "recall": 1.0
+      }
+    }
+  }
+}
