@@ -49,7 +49,8 @@ structure Facts where
   to the relevant boundary, and that Interpretation (II) applies. -/
   scopeConfirmed : Bool
   /-- Some day certifies when the first valid written contract was actually
-  concluded, not a retroactive effective date. None certifies no written
+  concluded, not a retroactive effective date. A signing date after one year
+  alone does not establish whether the document satisfies Article 9. None certifies no written
   contract through verifiedThrough. Unknown signing status is outside the
   confirmed scope. -/
   signedOn : Option Nat
@@ -120,7 +121,7 @@ inductive WageResult where
 
 inductive WrittenSupplement where
   | requestSupported
-  | alreadySupplemented
+  | laterWritingEffectUnverified
   deriving Repr, DecidableEq
 
 inductive YearResult where
@@ -153,7 +154,7 @@ private def assessYear (f : Facts) : YearResult :=
   | some d =>
     if d < year then .signedBeforeAnniversary
     else if d = year then .signedOnAnniversary
-    else .deemedOpenEnded year .alreadySupplemented false
+    else .deemedOpenEnded year .laterWritingEffectUnverified false
 
 structure Assessment where
   firstChargeable : Nat
@@ -288,7 +289,7 @@ theorem signed_on_year (f : Facts) (a : Assessment) (h : assess f = some a)
 theorem signed_after_year (f : Facts) (a : Assessment) (d : Nat) (h : assess f = some a)
     (signed : f.signedOn = some d) (late : f.calendar.anniversary < d) :
     a.stopExclusive = f.calendar.anniversary ∧
-    a.year = .deemedOpenEnded f.calendar.anniversary .alreadySupplemented false := by
+    a.year = .deemedOpenEnded f.calendar.anniversary .laterWritingEffectUnverified false := by
   rw [assessed_eq f a h]
   simp [Facts.stop, assessYear, signed, Nat.min_eq_right (Nat.le_of_lt late),
     Nat.not_lt.mpr (Nat.le_of_lt late), Nat.ne_of_gt late]
