@@ -263,6 +263,7 @@ import CnLaw.Semantics.WageAndWelfareAdjustment
 import CnLaw.Semantics.WheelchairRegistration
 import CnLaw.Semantics.WillFormalityRequirements
 import CnLaw.Semantics.WorkInjuryFilingPeriod
+import CnLaw.Semantics.WorkInjuryFortyEightHours
 import CnLaw.Semantics.WorkInjuryFundAdvance
 import CnLaw.Semantics.WorkInjuryRetirementSupplement
 
