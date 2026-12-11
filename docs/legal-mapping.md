@@ -528,6 +528,10 @@
 
 <!-- phase:v0.3 -->
 
+### 增值税正式新表一般计税主线
+
+实现：`CnLaw.Semantics.VatGeneralMainline`。依据[国家税务总局公告 2026 年第 24 号及附件 1、2](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)，限已核定的一般项目、一般计税、0B10 整栏为零的切片；附列资料（一）仅校验完整的 6%、9%、13% 普通内销无差额扣除、整分行。
+
 ## 增值税法第12、13条的税率边界
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第10、12、13条与[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第10条；只处理两个已核定且不同的普通正税率。分别核算指不同适用税率的销售额，不是分开发票；主要业务由外部事实认定。 [模型边界 / Scope](vat-rate-edges.md)
