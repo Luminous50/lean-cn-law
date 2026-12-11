@@ -1904,6 +1904,24 @@ import CnLaw
 -- 城乡养老保险制度衔接暂行办法第5–7条
 #print axioms CnLaw.Generated.pension_system_transition_numbering_ok
 #print axioms CnLaw.Generated.pension_system_transition_increasing_ok
+
+-- Shanghai enterprise employee transitional pension (2026 notice, Parts III–V).
+#print axioms CnLaw.Generated.shanghai_enterprise_pension_notice_numbering_ok
+#print axioms CnLaw.Generated.shanghai_enterprise_pension_notice_increasing_ok
+#print axioms CnLaw.Semantics.ShanghaiTransitionalPension.edition_window_matches
+#print axioms CnLaw.Semantics.ShanghaiTransitionalPension.components_exact
+#print axioms CnLaw.Semantics.ShanghaiTransitionalPension.rounding_least
+#print axioms CnLaw.Semantics.ShanghaiTransitionalPension.exact_jiao_unchanged
+#print axioms CnLaw.Semantics.ShanghaiTransitionalPension.one_fen_advances_next_jiao
+#print axioms CnLaw.Semantics.ShanghaiTransitionalPension.subfen_remainder_advances_next_jiao
+#print axioms CnLaw.Semantics.ShanghaiTransitionalPension.missing_scope_requires_review
+#print axioms CnLaw.Semantics.ShanghaiTransitionalPension.invalid_application_day_requires_review
+#print axioms CnLaw.Semantics.ShanghaiTransitionalPension.scope_excluded
+#print axioms CnLaw.Semantics.ShanghaiTransitionalPension.missing_amount_requires_review
+#print axioms CnLaw.Semantics.ShanghaiTransitionalPension.confirmed_amount
+#print axioms CnLaw.Semantics.ShanghaiTransitionalPension.confirmed_zero_components
+#print axioms CnLaw.Semantics.ShanghaiTransitionalPension.date_boundaries
+#print axioms CnLaw.Semantics.ShanghaiTransitionalPension.example_amount
 #print axioms CnLaw.Semantics.PensionSystemTransition.settle_none_iff
 #print axioms CnLaw.Semantics.PensionSystemTransition.settle_some_iff
 #print axioms CnLaw.Semantics.PensionSystemTransition.to_employee_keeps_months_and_transfers_balance

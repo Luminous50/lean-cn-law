@@ -12,6 +12,7 @@ from parsers import (HEADING_RE, ITEM_RE, SUBITEM_RE, article_parts,
                      parse_unnumbered_notice, parse_unnumbered_reply)
 from parsers import (HEADING_RE, ITEM_RE, SUBITEM_RE, UNNUMBERED_PARSERS, article_parts,
                      parse_china_law_dir, parse_cn_numeral, parse_single_markdown)
+                     parse_unnumbered_sections)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -115,6 +116,10 @@ class CorpusIndex:
                 articles = parse_unnumbered_notice(law, path, entry["local_file"])
             elif kind in UNNUMBERED_PARSERS:
                 articles = UNNUMBERED_PARSERS[kind](law, path, entry["local_file"])
+            elif kind in {"unnumbered_reply", "unnumbered_notice"}:
+                articles = parse_unnumbered_sections(
+                    law, path, entry["local_file"], notice=kind == "unnumbered_notice",
+                )
             else:
                 raise ValueError(f"Unsupported pinned corpus format: {kind}")
             self.parsed[law] = {a.article_no: a for a in articles}

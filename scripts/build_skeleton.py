@@ -38,12 +38,14 @@ from parsers import (  # noqa: E402
     parse_unnumbered_notice,
     parse_unnumbered_reply,
     UNNUMBERED_PARSERS,
+    parse_unnumbered_sections,
 )
 
 
 MODULE_NAMES: Dict[str, str] = {
     "administrative_penalty_law": "AdministrativePenaltyLaw",
     "legal_aid_law": "LegalAidLaw",
+    "shanghai_enterprise_pension_notice": "ShanghaiEnterprisePensionNotice",
     "pension_system_transition": "PensionSystemTransition",
     "shanghai_resident_pension_implementation": "ShanghaiResidentPensionImplementation",
     "shanghai_resident_pension_subsidy": "ShanghaiResidentPensionSubsidy",
@@ -1142,6 +1144,13 @@ def main() -> int:
             arts = parse_unnumbered_reply(c["id"], path, c["local_file"])
         elif c.get("format") == "unnumbered_notice":
             arts = parse_unnumbered_notice(c["id"], path, c["local_file"])
+        unnumbered = corpus_format in {"unnumbered_reply", "unnumbered_notice"}
+        if corpus_format == "per_article_dir":
+            arts = parse_china_law_dir(c["id"], path, rel_root=ROOT)
+        elif unnumbered:
+            arts = parse_unnumbered_sections(
+                c["id"], path, c["local_file"], notice=corpus_format == "unnumbered_notice",
+            )
         else:
             source_bytes = path.read_bytes() if c["id"] in registered_authorities else None
             if source_bytes is not None:
