@@ -1217,3 +1217,16 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 第 528 条：及时通知、提供适当担保或恢复履行能力恢复履行、宽限期届满（第 130 vs 131 日）视为表明不履行可解除及 `none` 保守兜底 | `evaluateInsecurityDefense` | `art527_528_state_machine_concrete`, `art528_must_notify_after_valid_suspension`, `art528_appropriate_security_requires_resumption`, `art528_restored_capacity_prevents_termination`, `art528_missing_grace_or_dates_never_auto_terminates`, `art528_grace_expired_without_cure_allows_termination` |
 
 **建模边界：**确切证据证明标准、四类经营/信用恶化事实、适当担保与合理期限长短均由外部事实认定；解除生效时点与解除后果衔接第 565、566 条。
+---
+
+## 《民法典》买卖合同检验期间、质量保证期与二年通知期限（`CnLaw/Semantics/SaleInspectionPeriod.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 620–623 条）。本专题为现行规则正面实现核验（10 条公开定理，未引用 `corpus/sale_contract_interp.md`），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 620–621 条：约定检验期怠于通知、二年上限（730 日近似）、质保期替代二年、出卖人恶意豁免与收货日 `none` 兜底 | `evaluateInspectionNotice` | `art621_two_year_and_warranty_switch_concrete`, `art621_seller_bad_faith_always_unrestricted`, `art621_missing_delivery_day_undetermined`, `art621_agreed_period_no_notice_deemed_conforming`, `art621_warranty_overrides_two_year_cap` |
+| 第 622 条：约定检验期过短仅限外观瑕疵、法定最低期限底线不可缩短 | `effectivePeriodWithStatutoryFloor`, `evaluateInspectionNotice` | `art622_art623_short_period_and_receipt_concrete`, `art622_statutory_floor_never_shortened`, `art622_too_short_agreed_period_only_binds_apparent` |
+| 第 623 条：未约定检验期限时签收单载明数量型号规格的推定与相反证据推翻 | `receiptPresumesApparentInspection` | `art623_contrary_evidence_rebuts_presumption`, `art623_presumption_requires_no_agreed_period_and_listed_specs` |
+
+**建模边界：**二年按 730 日平年整日算术近似；合理期限长短、约定过短与交易习惯、出卖人明知/应知及相反证据推翻标准由外部事实认定。

@@ -696,6 +696,16 @@
 - **第 527 条四类法定事由与确切证据门禁**：核验四类法定事由在具备确切证据并及时通知时均有效中止，而无确切证据或无法定事由（`none`）擅自中止履行恒承担违约责任，且仅先履行一方适用（[`art527_four_grounds_all_valid_with_evidence`](../CnLaw/Semantics/InsecurityDefense.lean)、[`art527_no_evidence_suspension_is_breach`](../CnLaw/Semantics/InsecurityDefense.lean)）。
 - **第 528 条通知、恢复履行与宽限期届满解除转换**：以中止日第 100 日、30 日合理期限为例，核验未通知待通知、提供适当担保或恢复履行能力须恢复履行、第 130 日仍在宽限期内 vs 第 131 日届满视为表明不履行主要债务并可解除合同，且宽限期参数为 `none` 时绝不静默触发解除（[`art527_528_state_machine_concrete`](../CnLaw/Semantics/InsecurityDefense.lean)、[`art528_missing_grace_or_dates_never_auto_terminates`](../CnLaw/Semantics/InsecurityDefense.lean)）。
 
+
+---
+
+### 《民法典》合同编增补核验：买卖合同检验期间、质量保证期与二年通知期限（第 620–623 条）
+
+本专题在 `CnLaw/Semantics/SaleInspectionPeriod.lean` 中对《民法典》第 620–623 条进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；仅涉民法典第 620–623 条，未引用买卖合同司法解释）。
+
+- **第 621 条二年上限与质量保证期优先切换**：以第 100 日收货为例，按 730 日平年整日算术近似核验无约定时第 829、830 日有效 vs 第 831 日视为符合约定；存在 3 年（1095 日）或 1 年（365 日）质量保证期时均适用质保期而不适用二年规则；出卖人恶意时恒不受时间限制（[`art621_two_year_and_warranty_switch_concrete`](../CnLaw/Semantics/SaleInspectionPeriod.lean)、[`art621_seller_bad_faith_always_unrestricted`](../CnLaw/Semantics/SaleInspectionPeriod.lean)）。
+- **第 622–623 条过短约定限缩、法定底线与签收单推定**：核验过短约定仅限外观瑕疵而隐蔽瑕疵回落二年规则、约定/质保期短于法定期间时以法定底线为准，以及未约定检验期限且签收单载明数量型号规格时的外观检验推定与相反证据推翻（[`art622_art623_short_period_and_receipt_concrete`](../CnLaw/Semantics/SaleInspectionPeriod.lean)、[`art623_contrary_evidence_rebuts_presumption`](../CnLaw/Semantics/SaleInspectionPeriod.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
