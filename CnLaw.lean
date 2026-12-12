@@ -253,6 +253,7 @@ import CnLaw.Semantics.TortLiabilityBoundaries
 import CnLaw.Semantics.TrafficCompensationOrder
 import CnLaw.Semantics.TrafficVictimReservation
 import CnLaw.Semantics.TrainingServicePeriod
+import CnLaw.Semantics.UnauthorizedAgencyTriple
 import CnLaw.Semantics.UnemploymentBenefitDuration
 import CnLaw.Semantics.UnjustEnrichment
 import CnLaw.Semantics.UnpaidWagesSentencing
