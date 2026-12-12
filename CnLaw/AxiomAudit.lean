@@ -687,6 +687,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.NoncompeteCompensation.shanghai_eleven_months
 #print axioms CnLaw.Semantics.NoncompeteCompensation.exact_boundaries
 
+-- Labor Dispute Mediation and Arbitration Law Art. 7 and Case Rules Arts. 62–63.
+#print axioms CnLaw.Semantics.LaborDisputeRepresentatives.sources
+#print axioms CnLaw.Semantics.LaborDisputeRepresentatives.election_iff
+#print axioms CnLaw.Semantics.LaborDisputeRepresentatives.election_pending
+#print axioms CnLaw.Semantics.LaborDisputeRepresentatives.section_iff
+#print axioms CnLaw.Semantics.LaborDisputeRepresentatives.section_pending
+#print axioms CnLaw.Semantics.LaborDisputeRepresentatives.simplified_exception
+#print axioms CnLaw.Semantics.LaborDisputeRepresentatives.restrictions_pending
+#print axioms CnLaw.Semantics.LaborDisputeRepresentatives.slate_iff
+#print axioms CnLaw.Semantics.LaborDisputeRepresentatives.slate_pending
+#print axioms CnLaw.Semantics.LaborDisputeRepresentatives.outside_range
+#print axioms CnLaw.Semantics.LaborDisputeRepresentatives.ordinary_effect
+#print axioms CnLaw.Semantics.LaborDisputeRepresentatives.disposition_requires_consent
+#print axioms CnLaw.Semantics.LaborDisputeRepresentatives.authority_pending
+#print axioms CnLaw.Semantics.LaborDisputeRepresentatives.no_abandonment
+
 #print axioms CnLaw.Semantics.LaborDispute.repeal_boundary
 #print axioms CnLaw.Semantics.LaborDispute.repeal_preserves_paragraph_two
 #print axioms CnLaw.Semantics.LaborDispute.repeal_paragraph_one_from_20250901
