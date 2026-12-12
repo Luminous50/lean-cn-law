@@ -3000,3 +3000,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 民事诉讼法第 109–111 条、民诉法解释第 169 条
+#print axioms CnLaw.Semantics.CivilAdvanceExecution.prerequisites_iff
+#print axioms CnLaw.Semantics.CivilAdvanceExecution.reject_iff
+#print axioms CnLaw.Semantics.CivilAdvanceExecution.unavailable_iff
+#print axioms CnLaw.Semantics.CivilAdvanceExecution.ceiling_iff
+#print axioms CnLaw.Semantics.CivilAdvanceExecution.permits_iff
+#print axioms CnLaw.Semantics.CivilAdvanceExecution.ceiling_is_greatest
+#print axioms CnLaw.Semantics.CivilAdvanceExecution.no_capacity
+#print axioms CnLaw.Semantics.CivilAdvanceExecution.other_requires_emergency
+#print axioms CnLaw.Semantics.CivilAdvanceExecution.review_none_iff
+#print axioms CnLaw.Semantics.CivilAdvanceExecution.review_once_no_stay
+#print axioms CnLaw.Semantics.CivilAdvanceExecution.medical_boundary
