@@ -1870,6 +1870,22 @@ Corpus source: `corpus/civil_code_general.md` (Arts. 143, 146, 153; Art. 146 is 
 | Contract General Part Interpretation Art. 14: validity of hidden acts concealing mandatory provisions / approval formalities | `hiddenActValid`, `mandatoryClauseOk`, `approvalClauseOk` | `art146_evasion_mandatory_branch`, `art146_evasion_approval_branch` |
 
 **Scope boundaries:** Amounts are in fen; dates are day ordinals and the module uses the approval day only as a time marker without computing periods, so period commencement (Art. 201) and end-day extension (Art. 203) remain externally determined, consistent with `CivilTimeLimits.lean`. The finding of collusive falsity, the identification of the hidden and surface acts, the factual ascertainment of the hidden act's real content, and the finding of an evasion motive are factual and discretionary matters outside this module. The module does not model contract termination (Arts. 563-566, `ContractTermination.lean`), the effectiveness time of a declaration of intent (Art. 137, `contract-formation-timing`), condition fabrication for conditional legal acts (Art. 159, `conditions-fabricated`), or the revocable causes of fraud, duress, material mistake and obvious unfairness (Arts. 147-151); the `art146_*` identifiers in `CompanyLaw.lean`/`CompanyTransactions.lean` belong to Company Law Art. 146, a different law and article.
+---
+
+## Civil Code Duress Revocation Start-Point & One-Year Window (`CnLaw/Semantics/DuressRevocableWindow.lean`)
+
+Corpus sources: `corpus/civil_code_general.md` (Art. 150; Art. 152(1)(2); Art. 201). Positive rule verification (15 public theorems; complementary to `CivilTimeLimits.lean` and non-overlapping with the same-batch `third-party-fraud-voidable` (Art. 149)); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 150: coercion by a party or a third party × action against true intention → victim's revocation right | `DuressGround`, `hasDuressGround` | `art150_duress_ground_cliffs_concrete`, `art150_duress_ground_iff`, `art150_third_party_ground_iff` |
+| Art. 152(1)(2): one-year extinction running from the day the coercion ended; deadline determined solely by the termination day | `RevocationWindow`, `revocationDeadline`, `revocationDeadlineAt` | `art150_one_year_cliff_concrete`, `art150_deadline_determined_by_termination`, `art150_correct_anchor_not_earlier` |
+| Start-point cliff: anchoring on the act/knowledge day vs. the termination day (day-420 and day-465 cases) | `revocationDeadline`, `evaluateRevocation` | `art150_act_anchor_wrong_concrete`, `art150_knowledge_anchor_wrong_concrete` |
+| Three-state partition, pairwise exclusivity, alive/extinguished complementarity and status consistency | `RevocationStatus`, `evaluateRevocation`, `revocationAlive`, `revocationExtinguished` | `art150_status_trichotomy`, `art150_status_mutex`, `art150_alive_extinguished_conserved`, `art150_status_consistency` |
+| Period-length conservation (deadline − termination day ≡ 365) | `oneYearDays`, `revocationDeadline` | `art150_window_length_conserved` |
+| `Option Nat` termination fallback: period not started while coercion continues; right always alive | `RevocationWindow.coercionEndDay`, `evaluateRevocation`, `revocationAlive`, `revocationExtinguished` | `art150_unterminated_alive_iff`, `art150_unterminated_not_extinguished` |
+
+**Scope boundaries:** This module models only the Art. 150 start point 'the day the coercion ended' and the Art. 152(1)(2) one-year length; one year is a 365-day common-year approximation (commencing the next day under Art. 201(1), closed interval), and the Arts. 200–204 end-day rules are parameterized as `Calendar` input by `CivilTimeLimits.lean`, which this module does not duplicate (the two are complementary). Not modeled: merits review of the revocation (finding of coercion, proof, jurisdiction and forum), revocation effect (Art. 155), the five-year absolute cap (Art. 152(2), modeled by `CivilTimeLimits.lean`), the Art. 152(1)(1) and (3) grounds, and Arts. 148/149 fraud (Art. 149 modeled by the same-batch `third-party-fraud-voidable`).
 
 ## Pre-departure occupational health checks and continued performance
 

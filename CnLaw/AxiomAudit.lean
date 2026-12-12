@@ -2908,3 +2908,20 @@ import CnLaw
 #print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_independent_of_surface
 #print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_evasion_mandatory_branch
 #print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_evasion_approval_branch
+
+-- 《民法典》第 150 条胁迫撤销权除斥期间起算点与一年除斥窗口（第 150 条、第 152 条第 1 款第（二）项）
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_duress_ground_cliffs_concrete
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_duress_ground_iff
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_third_party_ground_iff
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_one_year_cliff_concrete
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_deadline_determined_by_termination
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_correct_anchor_not_earlier
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_act_anchor_wrong_concrete
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_knowledge_anchor_wrong_concrete
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_status_trichotomy
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_status_mutex
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_alive_extinguished_conserved
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_status_consistency
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_window_length_conserved
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_alive_iff
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_not_extinguished
