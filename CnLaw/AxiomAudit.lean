@@ -3000,3 +3000,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Insurance Law, Articles 60–62
+#print axioms CnLaw.Semantics.InsuranceSubrogation.waiver_iff
+#print axioms CnLaw.Semantics.InsuranceSubrogation.limits
+#print axioms CnLaw.Semantics.InsuranceSubrogation.ordinary_partition
+#print axioms CnLaw.Semantics.InsuranceSubrogation.positive_iff
+#print axioms CnLaw.Semantics.InsuranceSubrogation.insured_exhausted_iff
+#print axioms CnLaw.Semantics.InsuranceSubrogation.protected_claims
+#print axioms CnLaw.Semantics.InsuranceSubrogation.intentional_claims
+#print axioms CnLaw.Semantics.InsuranceSubrogation.payment_shift
+#print axioms CnLaw.Semantics.InsuranceSubrogation.examples

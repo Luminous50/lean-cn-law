@@ -1220,3 +1220,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## What remains claimable after a CNY 60,000 insurance payment?
+
+In a non-marine property insurance case, a third party damages the insured property, causing the insured event, and bears full liability for a loss of CNY 100,000. The third party has paid nothing and the insured has made no prior waiver. Once the insurer pays CNY 60,000, it can ordinarily claim that amount by subrogation. The insured can claim the remaining CNY 40,000. If a family member of the insured negligently caused the event, the insurer can claim zero and the uncovered loss remains CNY 40,000. Intentional causation by that member restores the ordinary calculation.
+
+[Articles 60–62 of the Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html) govern the scope and exceptions. This example verifies claim limits at payment. It neither predicts collections nor identifies a legislative defect.
