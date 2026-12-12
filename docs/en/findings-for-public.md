@@ -1194,3 +1194,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## How do separate investigations affect Beijing social insurance reporting rewards?
+
+Under [Article 12](https://rsj.beijing.gov.cn/xxgk/2024zcwj/202406/t20240617_3717271.html), an eligible report of a fund loss caused by an organization yields CNY 9,800 on 490,000 at 2% and CNY 20,400 on 510,000 at 4%, each on the full loss. If the same reported matter already drew CNY 90,000, the second example allows at most another CNY 10,000. The model flags possible overlap at exactly CNY 500,000. Awards without actual loss are discretionary.

@@ -2962,3 +2962,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_shares_conserved
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_bad_faith_bars_good_faith_relief
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_liability_iff
+
+-- Beijing social insurance fund reporting rewards, Article 12.
+#print axioms CnLaw.Semantics.BeijingFundReward.invalid_iff
+#print axioms CnLaw.Semantics.BeijingFundReward.no_loss_iff
+#print axioms CnLaw.Semantics.BeijingFundReward.joint_uses_organization
+#print axioms CnLaw.Semantics.BeijingFundReward.individual_rate
+#print axioms CnLaw.Semantics.BeijingFundReward.organization_low
+#print axioms CnLaw.Semantics.BeijingFundReward.organization_high
+#print axioms CnLaw.Semantics.BeijingFundReward.overlap_iff
+#print axioms CnLaw.Semantics.BeijingFundReward.floors
+#print axioms CnLaw.Semantics.BeijingFundReward.available_iff
+#print axioms CnLaw.Semantics.BeijingFundReward.overlap_distinct_iff
+#print axioms CnLaw.Semantics.BeijingFundReward.cumulative
+#print axioms CnLaw.Semantics.BeijingFundReward.crossing
