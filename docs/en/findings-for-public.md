@@ -1087,6 +1087,10 @@ This verifies the existing rule. At a local monthly minimum wage of CNY 2,000, a
 
 Verification of existing rules. If the project owner's late disbursement caused CNY 100,000 in arrears and the outstanding contract price is CNY 60,000, the owner must advance CNY 60,000, leaving CNY 40,000 unpaid after the advance. If the outstanding contract price is CNY 120,000, the required advance is CNY 100,000. That ceiling does not apply to the general contractor's first-payment duty when a subcontractor owes overdue wages. [Provisions, proofs and scope](legal-mapping.md#wage-advances-and-first-payment-in-construction-projects)
 
+## Can wages go to a spouse’s account if the spouse may collect cash?
+
+Under [Article 16 of the Shenzhen Employee Wage Payment Regulations](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) (fourth amendment effective 5 December 2025), a current employee who cannot collect cash in person for some reason may provide written authorization for a spouse to collect it. Marriage alone is insufficient. If the employer uses a bank, the spouse’s personal account fails the account test and the employee’s own account passes. After the employee dies, collection depends separately on status as an heir or legatee.
+
 ## Shanghai enterprise employee transitional pensions
 
 This verifies the current local rule in Parts III–V of Hu Ren She Gui [2026] No. 16. In the fixture, the two monthly amounts of RMB 720 and RMB 200.05 sum to RMB 920.05 and then round up to RMB 920.10 per month. Unconfirmed facts are not treated as zero. The personal account pension is not calculated. [Provisions, proofs and scope](legal-mapping.md#calculation-and-rounding-of-shanghai-enterprise-employee-transitional-pensions)

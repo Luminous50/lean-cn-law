@@ -1905,6 +1905,14 @@ import CnLaw
 #print axioms CnLaw.Generated.pension_system_transition_numbering_ok
 #print axioms CnLaw.Generated.pension_system_transition_increasing_ok
 
+-- Shenzhen wage recipients (Article 16).
+#print axioms CnLaw.Semantics.ShenzhenWageRecipient.bank_iff
+#print axioms CnLaw.Semantics.ShenzhenWageRecipient.personal_cash
+#print axioms CnLaw.Semantics.ShenzhenWageRecipient.proxy_iff
+#print axioms CnLaw.Semantics.ShenzhenWageRecipient.no_written_authority
+#print axioms CnLaw.Semantics.ShenzhenWageRecipient.cash_only_iff
+#print axioms CnLaw.Semantics.ShenzhenWageRecipient.after_death_iff
+
 -- Shanghai enterprise employee transitional pension (2026 notice, Parts III–V).
 #print axioms CnLaw.Generated.shanghai_enterprise_pension_notice_numbering_ok
 #print axioms CnLaw.Generated.shanghai_enterprise_pension_notice_increasing_ok
