@@ -1729,6 +1729,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.StateCompensationDiscretion.above_half_with_missing_evidence_stays_open
 #print axioms CnLaw.Semantics.StateCompensationDiscretion.monetary_relief_unknown
 
+-- Consumer Rights Protection Law Art. 23(3).
+#print axioms CnLaw.Semantics.ConsumerDefect.operator_iff
+#print axioms CnLaw.Semantics.ConsumerDefect.filing_independent
+#print axioms CnLaw.Semantics.ConsumerDefect.excluded
+#print axioms CnLaw.Semantics.ConsumerDefect.incomplete
+#print axioms CnLaw.Semantics.ConsumerDefect.reversed_dates
+#print axioms CnLaw.Semantics.ConsumerDefect.late_discovery
+#print axioms CnLaw.Semantics.ConsumerDefect.cutoff
+#print axioms CnLaw.Semantics.ConsumerDefect.crossing_iff
+
 -- Consumer Rights Protection Law Art. 55(1), Regulations Art. 49 (phase 3).
 #print axioms CnLaw.Semantics.ConsumerFraud.additional_floor
 #print axioms CnLaw.Semantics.ConsumerFraud.additional_triple_lower_bound

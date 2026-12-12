@@ -134,6 +134,7 @@ import CnLaw.Semantics.ConditionsFabricated
 import CnLaw.Semantics.ConstructionPricePriority
 import CnLaw.Semantics.ConstructionTerminationPrice
 import CnLaw.Semantics.ConstructionWageAdvance
+import CnLaw.Semantics.ConsumerDefect
 import CnLaw.Semantics.ConsumerFraud
 import CnLaw.Semantics.ContractDebtAllocation
 import CnLaw.Semantics.ContractDeposit
