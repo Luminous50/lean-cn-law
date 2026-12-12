@@ -2853,3 +2853,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+
+-- Labor Dispute Mediation and Arbitration Law, Article 42.
+#print axioms CnLaw.Semantics.LaborArbitrationMediation.procedure
+#print axioms CnLaw.Semantics.LaborArbitrationMediation.effective_iff
+#print axioms CnLaw.Semantics.LaborArbitrationMediation.incomplete_review
+#print axioms CnLaw.Semantics.LaborArbitrationMediation.pending_iff
+#print axioms CnLaw.Semantics.LaborArbitrationMediation.second_signature
+#print axioms CnLaw.Semantics.LaborArbitrationMediation.repudiation_before_issue
+#print axioms CnLaw.Semantics.LaborArbitrationMediation.repudiation_before_service
+#print axioms CnLaw.Semantics.LaborArbitrationMediation.repudiation_after_service_review

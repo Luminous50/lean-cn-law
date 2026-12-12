@@ -1837,3 +1837,15 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 137 条整体：四种形式规则互斥、同一表示不产生两个生效时点、生效时点锚定事实日、`none` 永不生效 | `effectiveDay`, `effectiveOn` | `art137_rule_isolation_concrete`, `art137_missing_fact_never_effective`, `art137_no_dual_effective_point`, `art137_effective_day_among_fact_days`, `art137_effective_on_iff` |
 
 **建模边界：**知道或者应当知道的个案认定、到达的具体认定标准（信箱投入、代收、领取等）、同一日内时分秒粒度的时点先后均属事实认定，由审理者核定，本模块以整日粒度近似并显式声明；第 138 条无相对人意思表示（表示完成时生效）与第 139 条公告方式（公告发布时生效）属相邻条文，不在本模块建模；第 141 条撤回时序由同批 offer-withdrawal-priority 专题核验；第 490–492 条合同成立方式与时点属备选池 formation-modes 专题；本模块只判定生效事件时点、不计算期间，知道之日作为第 152 条等期间起算事实与 `CivilTimeLimits.lean` 衔接；第 137 条位于总则编，语料为 `corpus/civil_code_general.md`，`DebtAssignmentNotice.lean` 头部列为未建模范围的转让通知到达时点认定由本模块补洞。
+
+## 劳动仲裁调解书何时生效（第 42 条）
+
+[《中华人民共和国劳动争议调解仲裁法》第 42 条](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356212.shtml)（主席令第八十号，2008 年 5 月 1 日施行）与[《劳动人事争议仲裁办案规则》第 71–73 条](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356204.shtml)（人社部令第 33 号，2017 年 7 月 1 日施行）。模块 `CnLaw.Semantics.LaborArbitrationMediation` 仅核验仲裁庭就全部请求调解的程序，排除部分请求先行出书及调解协议的仲裁审查。
+
+| 第 42 条 | 程序事实与结论 | 定理 |
+| --- | --- | --- |
+| 第 1、2、4 款 | 裁决前应先调解。调解中有别于调解不成。达成协议且未反悔时应制作调解书，调解不成应及时裁决。 | `procedure` |
+| 第 3 款 | 未反悔时，核对仲裁请求、协议结果、仲裁员签名和劳动争议仲裁委员会印章。缺项交复核，不推断当然无效。形式完备时须双方签收才生效。 | `effective_iff`、`incomplete_review`、`pending_iff`、`second_signature` |
+| 第 4 款 | 达成协议后，制作前或制作后双方均未被送达时，任一方反悔均应及时裁决。已有一方被送达时反悔，交复核。 | `repudiation_before_issue`、`repudiation_before_service`、`repudiation_after_service_review` |
+
+例如，形式完备且无人反悔，今天仅劳动者签收，调解书尚未生效，明天单位签收时生效。两次观察之间无需等待法定天数。送达由外部认定，不能由未签收推断未送达。反悔以当时的送达情况为准。模型不判定协议本身的效力，也不给“及时”设定固定期限。
