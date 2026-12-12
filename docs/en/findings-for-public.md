@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## When do Shanghai resident pension payments stop after death?
+
+Suppose a Shanghai resident pension recipient dies on 15 June 2026. Death does not trigger a stop in June. Payments stop from July. Under the original Article 16 rate, the family may claim RMB 6,000. The municipality and the district of the recipient’s household registration each bear RMB 3,000. Any excess or fraudulently claimed pension covered by the recovery rule must be recovered before payment can be processed. [Lean](../../CnLaw/Semantics/ShanghaiResidentPensionDeath.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

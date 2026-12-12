@@ -332,6 +332,11 @@ def parse_single_markdown(
                 articles.append(cur_art)
 
             first_body = heading_stripped if enumerated else (m["body"] or "").strip()
+            # 本版每条首行只有条号与括号内的条名，正文自下一段起。
+            if law_id == "shanghai_resident_pension_measures":
+                if not re.fullmatch(r"（[^（）]+）", first_body):
+                    raise ValueError(f"{law_id}:{line_no}: expected a standalone article caption")
+                first_body = ""
             paras: List[Paragraph] = []
             cur_para = None
             if first_body:

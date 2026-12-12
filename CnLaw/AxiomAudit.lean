@@ -2484,6 +2484,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.OccupationalAnnuity.fund_cannot_repeat
 #print axioms CnLaw.Semantics.OccupationalAnnuity.ten_thousand_yuan_postings
 
+-- 上海城乡居民基本养老保险办法第十六条
+#print axioms CnLaw.Generated.shanghai_resident_pension_measures_numbering_ok
+#print axioms CnLaw.Generated.shanghai_resident_pension_measures_increasing_ok
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionDeath.stopped_none_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionDeath.stopped_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionDeath.december_rollover
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionDeath.funding_none_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionDeath.funding_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionDeath.recovery_boundary
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionDeath.june_example
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionDeath.edition_boundaries
+
 -- Integrated from PR #328
 #print axioms CnLaw.Generated.shanghai_resident_pension_implementation_numbering_ok
 #print axioms CnLaw.Generated.shanghai_resident_pension_implementation_increasing_ok

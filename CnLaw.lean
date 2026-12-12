@@ -92,6 +92,7 @@ import CnLaw.Generated.RoadTrafficSafetyLawImpl
 import CnLaw.Generated.SaleContractInterp
 import CnLaw.Generated.ShanghaiEnterprisePensionNotice
 import CnLaw.Generated.ShanghaiResidentPensionImplementation
+import CnLaw.Generated.ShanghaiResidentPensionMeasures
 import CnLaw.Generated.ShanghaiResidentPensionSubsidy
 import CnLaw.Generated.SkeletonProofs
 import CnLaw.Generated.SocialInsuranceFundAdvanceMeasures
@@ -231,6 +232,7 @@ import CnLaw.Semantics.SecurityLiquidationAndLimits
 import CnLaw.Semantics.SecurityPriority
 import CnLaw.Semantics.ShanghaiDisabilityFund
 import CnLaw.Semantics.ShanghaiMaternityBenefit
+import CnLaw.Semantics.ShanghaiResidentPensionDeath
 import CnLaw.Semantics.ShanghaiResidentPensionSubsidy
 import CnLaw.Semantics.ShanghaiTransitionalPension
 import CnLaw.Semantics.SmallLowProfitCIT
