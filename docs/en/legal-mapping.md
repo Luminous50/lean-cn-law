@@ -1934,3 +1934,15 @@ Corpus source: `corpus/civil_code_general.md` (Art. 168, lines 615-617; both par
 | Two-dimensional four-quadrant cliff anchors and ratification anchor (consent/no-consent x self/dual; day-30 ratification) | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
 
 **Scope boundaries:** Not modeled: the form and arrival of the principal's consent or ratification, identification of the principals in dual agency, factual accounting of consideration and performance, and grounds for revoking an act after consent or ratification (the Arts. 147-151 revocation cluster is verified separately). Art. 168 involves no period computation and no commencement/end-day rules; calendar adjustments for periods (Arts. 200-204) are parameterized by `CivilTimeLimits.lean` as a `Calendar` input and do not overlap with this module. Complementary to the same-batch `unauthorized-agency-triple` (Art. 171) — this module handles the Art. 168 prohibition and its exception, not want of authority; non-overlapping with `ContractTermination.lean` (Arts. 563-566).
+
+## Capital contributions after an equity transfer under Company Law Article 88
+
+[Lean model](../../CnLaw/Semantics/CompanyEquityTransfer.lean) · [Corpus](../../corpus/company_law.md#L483-L485)
+
+The [PRC Company Law](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html), revised on 29 December 2023, took effect on 1 July 2024 under Article 266. The transfer date controls under Article 1 of [SPC Interpretation 7 of 2024](https://www.court.gov.cn/fabu/xiangqing/436481.html) and [SPC Reply 15 of 2024](https://www.court.gov.cn/zixun/xiangqing/450831.html), effective 24 December 2024. The reply addresses non-retroactivity of Article 88(1) specifically. Article 4(1) of the earlier interpretation no longer applies to the extent of inconsistency. The model covers one contribution in a single limited liability company equity transfer on or after 1 July 2024, excluding acceleration and forfeiture.
+
+Pass a validated `DatedReference.Day` (YYYYMMDD) and integer fen to `assess`. In paragraph 1, `unmatured none` gives the position at transfer. For a deadline assessment, `unmatured (some n)` records n additional fen paid after transfer by the deadline, possibly zero. Paragraph 2 uses the amount paid or actual value at transfer.
+
+- `rejected_iff` lists all rejection conditions. Earlier transfers, zero subscriptions, excess credits and alleged existing defects without a shortfall yield outer `none`. Valid full payment yields `satisfied`.
+- `before_deadline`, `supplementary_iff`, `defect_orders` and `exclusive_orders` check the duty and liability order. For a positive shortfall with the deadline outcome available under paragraph 1, the two paragraphs give mutually exclusive and exhaustive alternatives.
+- `conservation` proves that every successful result equals the residual shortfall and stays within the balance at transfer. Adding the credit at transfer and subsequent timely payments to that result recovers the subscription exactly.

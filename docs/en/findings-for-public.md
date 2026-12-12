@@ -1208,3 +1208,18 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Who answers for a CNY 400,000 shortfall? — Company Law Article 88
+
+Single LLC transfer on or after 1 July 2024, without acceleration or forfeiture.
+
+Assume a transfer on 1 January 2025 and a subscription of CNY 1 million. Select the applicable facts at transfer. Each row concerns a single principal amount.
+
+| Status at transfer | Established facts | Article 88 outcome |
+| --- | --- | --- |
+| Not yet due, nothing paid | At transfer | Paragraph 1 places the CNY 1 million contribution duty on the transferee |
+| Same | Transferee pays only CNY 600,000 by the deadline | Under paragraph 1 the transferee still owes CNY 400,000 and the transferor bears supplementary liability for that amount |
+| Charter deadline missed, CNY 600,000 paid | Transferee knew or should have known | Paragraph 2 imposes joint and several liability up to CNY 400,000 |
+| In-kind property actually worth CNY 600,000, established to be materially below the subscribed amount | Transferee neither knew nor should have known | Under paragraph 2 the transferor alone bears CNY 400,000 |
+
+Both defects in paragraph 2 share the same knowledge exception. Maturity, materiality, knowledge and constructive knowledge require external findings. Unknown facts cannot be entered as false. The example sets no percentage threshold. Separate mixed contributions first and enter a given shortfall once. The model leaves recourse, enforcement procedure and damages outside scope and makes no finding of legislative defect.

@@ -1934,3 +1934,15 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 两维四象限悬崖锚与追认锚（同意/未同意 × 自己/双方；第 30 日追认） | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
 
 **建模边界：**本模块不建模被代理人同意或追认的意思表示形式与到达时点、双方代理中各方被代理人的认定、交易对价与合同履行的事实核算，以及经同意或追认后行为的撤销事由（第 147–151 条撤销权簇另行核验）。本条不涉期间计算，无起算与末日规则；期间的日历调整（第 200–204 条）由 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，与本模块无重叠。与同批 `unauthorized-agency-triple`（第 171 条无权代理）分工互补——本模块处理第 168 条禁止及例外，不处理无权代理；与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠。
+
+## 公司法第八十八条的股权转让出资责任
+
+[Lean 模型](../CnLaw/Semantics/CompanyEquityTransfer.lean) · [库内原文](../corpus/company_law.md#L483-L485)
+
+[《中华人民共和国公司法》](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)于 2023 年 12 月 29 日修订，依第二百六十六条自 2024 年 7 月 1 日起施行。依据[法释〔2024〕7号](https://www.court.gov.cn/fabu/xiangqing/436481.html)第一条及[法释〔2024〕15号](https://www.court.gov.cn/zixun/xiangqing/450831.html)（2024 年 12 月 24 日施行），以转让行为发生日划界。后者专就第八十八条第一款明确不溯及，前者第四条第一项与批复不一致的部分不再适用。模型只处理施行日及以后有限责任公司单次转让的一笔出资，排除加速到期和失权。
+
+向 `assess` 传入经校验的 `DatedReference.Day`（YYYYMMDD）及整数分。第一款的 `unmatured none` 表示在转让时观察，`unmatured (some n)` 表示已到期，转让后至届期新增缴款为 n 分（可为零）。第二款按转让时已缴额或实际价额计算。
+
+- `rejected_iff` 列出全部拒绝条件。施行前、零认缴、超额计入或既存瑕疵却无缺口均返回外层 `none`。有效输入恰好缴足时返回 `satisfied`。
+- `before_deadline`、`supplementary_iff`、`defect_orders` 和 `exclusive_orders` 核对缴纳义务和顺位。正缺口下，已有届期缴款结果的第一款与第二款两类责任互斥且穷尽。
+- `conservation` 证明每个成功结果的金额等于剩余缺口，不超过转让时余额。该金额与转让时已计入额、其后按期新增额之和恰等于认缴额。

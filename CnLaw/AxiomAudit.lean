@@ -2981,3 +2981,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
+-- Company Law, Article 88.
+#print axioms CnLaw.Semantics.CompanyLaw.EquityTransfer.rejected_iff
+#print axioms CnLaw.Semantics.CompanyLaw.EquityTransfer.conservation
+#print axioms CnLaw.Semantics.CompanyLaw.EquityTransfer.satisfied_iff
+#print axioms CnLaw.Semantics.CompanyLaw.EquityTransfer.before_deadline
+#print axioms CnLaw.Semantics.CompanyLaw.EquityTransfer.supplementary_iff
+#print axioms CnLaw.Semantics.CompanyLaw.EquityTransfer.defect_orders
+#print axioms CnLaw.Semantics.CompanyLaw.EquityTransfer.exclusive_orders
+#print axioms CnLaw.Semantics.CompanyLaw.EquityTransfer.examples_2025
