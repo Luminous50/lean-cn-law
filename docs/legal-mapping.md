@@ -1527,6 +1527,14 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 **验收。** 假定适用省级基准为40,000元（4,000,000分）。合规目录内自付为4,000,000分时本项未触发，增至4,000,001分才触发。若目录内为3,999,999分，另有2分目录外费用，即使合计超过基准，本项仍未触发。这是明示门槛的规则核验，不新增立法缺陷，不判断失业保险、低保等其他领取事由或申请是否获准。 [Lean 模型和算例](../CnLaw/Semantics/PersonalPensionMedicalExpenses.lean) · [认领 #319](https://github.com/lean-cn-law/lean-cn-law/issues/319)
 
+## 工资欠条与直接起诉
+
+[最高人民法院关于审理劳动争议案件适用法律问题的解释（一）第十五条](https://www.court.gov.cn/zixun/xiangqing/282121.html)（法释〔2020〕26号，2021 年 1 月 1 日起施行）与[仓库语料](../corpus/labor_dispute_interp1.md#L101)正文逐字一致。
+
+[LaborDispute.WageIOU.route](../CnLaw/Semantics/LaborDispute.lean) 限于劳动者直接起诉追索欠薪。调用者核定劳动者是否以用人单位的工资欠条为证据，并列出诉请涉及的全部劳动关系其他争议。证据条件成立且列表为空时，视为拖欠劳动报酬争议，法院按照普通民事纠纷受理。确认劳动关系请求出现在列表任何位置都排除本条路径。
+
+`accept_iff` 和 `outside_iff` 分别刻画两个分支。`amount_independent` 证明在模型所取的正整数分范围内，追索额不影响分流。模型不认定欠条真伪、个案时际适用或实体给付责任，也不从 `outsideArticle15` 推出必须先仲裁。
+
 ## 劳动仲裁终局裁决的单项金额门槛
 
 《劳动争议调解仲裁法》由主席令第八十号公布，自 2008 年 5 月 1 日起施行，复用现有语料。《劳动人事争议仲裁办案规则》为人社部令第 33 号，2017 年 5 月 8 日公布，自 7 月 1 日起施行，同时废止第 2 号令。本次收录第 33 号令全部 81 条，以上海市人社局官方转载为底本，与人社部中国就业网转载交叉核对。 [法律语料](../corpus/labor_arbitration_law.md) · [办案规则语料](../corpus/labor_arbitration_case_rules.md) · [上海市人社局](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388307.html) · [人社部中国就业网](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356204.shtml)

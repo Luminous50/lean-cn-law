@@ -334,6 +334,8 @@ def main : IO Unit := do
       | throw (IO.userError "工伤认定申请期算例应进入期限核验")
     let status := if timely then "未超期" else "超期"
     IO.println s!"    - 职工工伤认定申请（基准期限 366 日）：第 {filed} 日申请，扣除 {excluded} 日，计入 {counted} 日，{status}。"
+  let wageClaim := WageIOU.route ⟨2_000_000, by decide⟩ true
+  IO.println s!"    - 解释（一）第 15 条（工资欠条 2 万元）仅讨薪={repr (wageClaim [])}，兼诉确认劳动关系={repr (wageClaim [.confirmEmployment])}"
   IO.println s!"    - 解释（一）第 32 条（2025-09-01 仅第 1 款废止）: 8 月 31 日第 1 款={repr (interp1Article32ParagraphStatus 1 20250831)}, 9 月 1 日第 1 款={repr (interp1Article32ParagraphStatus 1 20250901)}, 第 2 款={repr (interp1Article32ParagraphStatus 2 20250901)}"
   IO.println s!"    - 解释（二）第 18 条继续履行工资（非双方均有过错 vs 双方均过错）: {repr (continuationWageDecision true true true false [41000, 39000, 42000])} vs {repr (continuationWageDecision true true true true [41000])}"
   IO.println s!"    - 解释（二）第 20 条时效抗辩（一/二审新证据 vs 再审未按前款提出）: {repr (limitationDefense (.firstOrSecondInstance true true))} vs {repr (limitationDefense (.retrial false))}"

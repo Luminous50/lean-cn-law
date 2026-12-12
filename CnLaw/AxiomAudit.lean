@@ -687,6 +687,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.NoncompeteCompensation.shanghai_eleven_months
 #print axioms CnLaw.Semantics.NoncompeteCompensation.exact_boundaries
 
+#print axioms CnLaw.Semantics.LaborDispute.WageIOU.article15_source
+#print axioms CnLaw.Semantics.LaborDispute.WageIOU.accept_iff
+#print axioms CnLaw.Semantics.LaborDispute.WageIOU.outside_iff
+#print axioms CnLaw.Semantics.LaborDispute.WageIOU.confirmation_excludes
+#print axioms CnLaw.Semantics.LaborDispute.WageIOU.amount_independent
+#print axioms CnLaw.Semantics.LaborDispute.WageIOU.wage_iou_examples
 #print axioms CnLaw.Semantics.LaborDispute.repeal_boundary
 #print axioms CnLaw.Semantics.LaborDispute.repeal_preserves_paragraph_two
 #print axioms CnLaw.Semantics.LaborDispute.repeal_paragraph_one_from_20250901
