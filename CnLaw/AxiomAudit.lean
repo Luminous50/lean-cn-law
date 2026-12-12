@@ -2981,3 +2981,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
+-- Civil Procedure Law, arts. 41–43, single-judge appeals.
+#print axioms CnLaw.Semantics.CivilAppealPanel.permission_iff
+#print axioms CnLaw.Semantics.CivilAppealPanel.denial_iff
+#print axioms CnLaw.Semantics.CivilAppealPanel.pending_iff
+#print axioms CnLaw.Semantics.CivilAppealPanel.any_bar_denies
+#print axioms CnLaw.Semantics.CivilAppealPanel.source_switch
+#print axioms CnLaw.Semantics.CivilAppealPanel.group_boundary
+#print axioms CnLaw.Semantics.CivilAppealPanel.objection_duties
+#print axioms CnLaw.Semantics.CivilAppealPanel.transfer_iff
+#print axioms CnLaw.Semantics.CivilAppealPanel.discovery_requires_transfer

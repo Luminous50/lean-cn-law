@@ -1934,3 +1934,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 两维四象限悬崖锚与追认锚（同意/未同意 × 自己/双方；第 30 日追认） | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
 
 **建模边界：**本模块不建模被代理人同意或追认的意思表示形式与到达时点、双方代理中各方被代理人的认定、交易对价与合同履行的事实核算，以及经同意或追认后行为的撤销事由（第 147–151 条撤销权簇另行核验）。本条不涉期间计算，无起算与末日规则；期间的日历调整（第 200–204 条）由 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，与本模块无重叠。与同批 `unauthorized-agency-triple`（第 171 条无权代理）分工互补——本模块处理第 168 条禁止及例外，不处理无权代理；与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠。
+
+## 民事二审独任审理与转合议庭
+
+[民事诉讼法（2023 年修正，2024 年 1 月 1 日起施行）](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html) · [专题说明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/civil-appeal-panel.md) · `CnLaw/Semantics/CivilAppealPanel.lean`
+
+| 条款 | 建模范围 | 证明 |
+| --- | --- | --- |
+| 第四十一条第二款 | 已合法进入二审的案件，中院独任许可与来源限制 | `permission_iff`、`source_switch` |
+| 第四十二条第一至六项 | 任一禁止事由优先，群体性纠纷还需判断社会稳定风险 | `any_bar_denies`、`group_boundary`、`denial_iff`、`pending_iff` |
+| 第四十三条两款 | 审中发现、异议审查及裁定 | `discovery_requires_transfer`、`objection_duties`、`transfer_iff` |

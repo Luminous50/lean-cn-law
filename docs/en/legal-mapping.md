@@ -1934,3 +1934,13 @@ Corpus source: `corpus/civil_code_general.md` (Art. 168, lines 615-617; both par
 | Two-dimensional four-quadrant cliff anchors and ratification anchor (consent/no-consent x self/dual; day-30 ratification) | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
 
 **Scope boundaries:** Not modeled: the form and arrival of the principal's consent or ratification, identification of the principals in dual agency, factual accounting of consideration and performance, and grounds for revoking an act after consent or ratification (the Arts. 147-151 revocation cluster is verified separately). Art. 168 involves no period computation and no commencement/end-day rules; calendar adjustments for periods (Arts. 200-204) are parameterized by `CivilTimeLimits.lean` as a `Calendar` input and do not overlap with this module. Complementary to the same-batch `unauthorized-agency-triple` (Art. 171) — this module handles the Art. 168 prohibition and its exception, not want of authority; non-overlapping with `ContractTermination.lean` (Arts. 563-566).
+
+## Single judges and transfer to a panel on civil appeal
+
+[Civil Procedure Law (2023 amendment, effective 1 January 2024)](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html) · [Scope](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/civil-appeal-panel.md) · `CnLaw/Semantics/CivilAppealPanel.lean`
+
+| Provision | Scope | Proofs |
+| --- | --- | --- |
+| Article 41(2) | Permission and source restrictions for valid appeals before an intermediate court | `permission_iff`, `source_switch` |
+| Article 42(1)–(6) | Each exclusion prevails. Group disputes require a social stability risk assessment. | `any_bar_denies`, `group_boundary`, `denial_iff`, `pending_iff` |
+| Article 43, both paragraphs | Discovery during proceedings, review of objections and rulings | `discovery_requires_transfer`, `objection_duties`, `transfer_iff` |
