@@ -1886,3 +1886,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | `Option Nat` 终止日兜底：胁迫未终止时期间未起算、撤销权恒存续不消灭 | `RevocationWindow.coercionEndDay`, `evaluateRevocation`, `revocationAlive`, `revocationExtinguished` | `art150_unterminated_alive_iff`, `art150_unterminated_not_extinguished` |
 
 **建模边界：**本模块仅建模第 150 条的起算点“自胁迫行为终止之日”与第 152 条第 1 款第（二）项的一年期间长度口径；一年按 `365` 日平年整日近似（依第 201 条第 1 款次日起算、闭区间），第 200–204 条末日规则已被 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，本模块不重复建模，两者互补。不建模撤销裁决的实体审查（胁迫认定、举证、管辖与仲裁机构选择）、撤销效力（第 155 条）、五年绝对除斥上限（第 152 条第 2 句，由 `CivilTimeLimits.lean` 建模）、第 152 条第 1 款第（一）（三）项事由以及第 148 条欺诈与第 149 条第三人欺诈（由同批 `third-party-fraud-voidable` 建模）。
+
+## 非定点就医的急诊、抢救例外与代结算禁令（`CnLaw/Semantics/DesignatedMedicalSettlement.lean`）
+
+[《医疗机构医疗保障定点管理暂行办法》](https://www.nhsa.gov.cn/art/2021/1/8/art_37_4243.html)（国家医疗保障局令第 2 号，2020 年 12 月 30 日公布，2021 年 2 月 1 日起施行）。本项只核验该版本适用期间的支付与结算规则。
+
+参保人在非定点医疗机构普通门诊花费 800 元（80,000 分），既非急诊也非抢救，基金不支付。若同一笔费用已认定为急诊，即使没有抢救，也不能仅因“非定点”拒付，其他支付条件仍须审核。定点医院仍不得为该非定点机构提供医保结算（`outpatient800`）。
+
+| 条款与主体 | 判断边界 | 定理 |
+|---|---|---|
+| 第 33 条，参保人员就医费用 | 定点就医或已认定急诊、抢救任一项时，`classify` 保留原费用供其他条件审核。其余情形按本条排除。金额为任意自然数分，含零，不推算报销额。 | `excluded_iff`、`checkOtherConditions_iff` |
+| 第 14 条第 1 款末句，提供结算的定点医疗机构 | `settlementBarred` 仅看接受结算服务的医疗机构是否非定点。急诊、抢救可并存，均不解除禁令。 | `settlementBarred_iff`、`exception_with_bar_iff` |
+| 第 32 条，经办机构 | 定点医疗机构违规申报费用经审查核实，`agencyMustRefuse` 才标记本条不予支付。待核实或未发现违规均不推出应支付。 | `agencyMustRefuse_iff`、`exception_and_refusal_iff` |
+
+急诊、抢救和违规核实均由外部认定。拟代结算本身不能证明已违规申报。本项不涉及第 14 条其他义务、第 33 条的政策咨询或具体报销程序。

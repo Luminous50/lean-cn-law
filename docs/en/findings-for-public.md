@@ -1151,6 +1151,12 @@ Rule verification. With the schedule confirmed to apply and the same RMB 139,000
 
 This verifies the existing rule. An employer must provide two hours within working time each day for a worker breastfeeding both ten-month-old twins and must not extend her working hours or schedule night work. Breastfeeding one infant under one gives one hour. The model no longer triggers Article 9 protection once the infant turns one and no other infant qualifies. [Provisions, proofs and scope](legal-mapping.md#breastfeeding-work-schedules-and-time-for-multiple-births)
 
+## Can a designated hospital settle a non-designated provider’s bill?
+
+An insured person spends CNY 800 on ordinary outpatient care at a non-designated institution. Without emergency care or life-saving treatment, the fund does not pay. If either exception applies, the provider’s status alone cannot exclude the expense. Other payment conditions determine eligibility and the amount reimbursed.
+
+Even then, a designated hospital may not provide insurance settlement for that institution. If review confirms a violation in the designated hospital’s claim, the administering agency must refuse payment on that claim. The insured person’s expense and the hospital’s claim are assessed separately under Arts. 14(1), 32 and 33 of the [Interim Measures for the Administration of Designated Medical Institutions under Medical Security](https://www.nhsa.gov.cn/art/2021/1/8/art_37_4243.html) (NHSA Order No. 2, effective 1 February 2021).
+
 ## Ten Newly Proved Findings from the 300-Statute National Semantic Sweep
 
 During Stage III's multi-model semantic sweep across all 300 live PRC national laws (23,257 articles), followed by deterministic verbatim quotation checks and cross-model adversarial screening, ten representative statutory issues—every one independently surfaced by both reasoning models and confirmed as high-priority in blind adversarial screening—have been formally verified with Lean 4.36.0 counterexample and amendment-patch proofs (27 public theorems, zero `sorry`, standard axioms only):

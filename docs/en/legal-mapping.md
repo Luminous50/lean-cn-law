@@ -1886,3 +1886,17 @@ Corpus sources: `corpus/civil_code_general.md` (Art. 150; Art. 152(1)(2); Art. 2
 | `Option Nat` termination fallback: period not started while coercion continues; right always alive | `RevocationWindow.coercionEndDay`, `evaluateRevocation`, `revocationAlive`, `revocationExtinguished` | `art150_unterminated_alive_iff`, `art150_unterminated_not_extinguished` |
 
 **Scope boundaries:** This module models only the Art. 150 start point 'the day the coercion ended' and the Art. 152(1)(2) one-year length; one year is a 365-day common-year approximation (commencing the next day under Art. 201(1), closed interval), and the Arts. 200–204 end-day rules are parameterized as `Calendar` input by `CivilTimeLimits.lean`, which this module does not duplicate (the two are complementary). Not modeled: merits review of the revocation (finding of coercion, proof, jurisdiction and forum), revocation effect (Art. 155), the five-year absolute cap (Art. 152(2), modeled by `CivilTimeLimits.lean`), the Art. 152(1)(1) and (3) grounds, and Arts. 148/149 fraud (Art. 149 modeled by the same-batch `third-party-fraud-voidable`).
+
+## Emergency care, life-saving treatment and settlement for non-designated providers (`CnLaw/Semantics/DesignatedMedicalSettlement.lean`)
+
+[Interim Measures for the Administration of Designated Medical Institutions under Medical Security](https://www.nhsa.gov.cn/art/2021/1/8/art_37_4243.html) (National Healthcare Security Administration Order No. 2, promulgated 30 December 2020, effective 1 February 2021). This check covers payment and settlement only while this edition applies.
+
+An insured person incurs CNY 800 (80,000 fen) for ordinary outpatient care at a non-designated institution. With neither emergency care nor life-saving treatment, the fund does not pay. If the visit qualifies as emergency care alone, non-designation ceases to be a ground for exclusion. Other payment conditions still require review. A designated hospital remains barred from providing insurance settlement for that institution (`outpatient800`).
+
+| Provision and subject | Scope of the test | Theorems |
+|---|---|---|
+| Art. 33, insured person's expense | For a designated provider or either recognized exception, `classify` carries the original expense forward for other checks. Otherwise this article excludes it. The amount ranges over all nonnegative integer fen, including zero. No reimbursement amount is calculated. | `excluded_iff`, `checkOtherConditions_iff` |
+| Art. 14(1), final sentence, designated institution providing settlement | `settlementBarred` depends solely on whether the institution receiving settlement services is non-designated. Emergency care and life-saving treatment may coincide. Neither lifts the bar. | `settlementBarred_iff`, `exception_with_bar_iff` |
+| Art. 32, administering agency | `agencyMustRefuse` flags nonpayment under this article only when review confirms a violation in the designated institution's claim. Pending review or a finding of no violation does not establish entitlement. | `agencyMustRefuse_iff`, `exception_and_refusal_iff` |
+
+Emergency care, life-saving treatment and verification of a violation are external findings. A proposed settlement alone does not establish a wrongful claim. Other duties under Art. 14, policy advice under Art. 33 and reimbursement procedures are outside scope.

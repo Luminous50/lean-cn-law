@@ -2912,3 +2912,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_window_length_conserved
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_alive_iff
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_not_extinguished
+
+-- 医疗机构医疗保障定点管理暂行办法第 14、32、33 条
+#print axioms CnLaw.Semantics.DesignatedMedicalSettlement.excluded_iff
+#print axioms CnLaw.Semantics.DesignatedMedicalSettlement.checkOtherConditions_iff
+#print axioms CnLaw.Semantics.DesignatedMedicalSettlement.settlementBarred_iff
+#print axioms CnLaw.Semantics.DesignatedMedicalSettlement.agencyMustRefuse_iff
+#print axioms CnLaw.Semantics.DesignatedMedicalSettlement.exception_with_bar_iff
+#print axioms CnLaw.Semantics.DesignatedMedicalSettlement.exception_and_refusal_iff
+#print axioms CnLaw.Semantics.DesignatedMedicalSettlement.outpatient800
