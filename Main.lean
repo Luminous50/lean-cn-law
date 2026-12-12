@@ -587,6 +587,13 @@ def main : IO Unit := do
   IO.println s!"    - 职保转居保：职保账户全额划转{formatFen toResident.transferredFen}；合计{toResident.credited.length}个月，其中居保来源{l.residentOnly.length}个月。"
   IO.println s!"    - 居保转职保：居保账户全额划转{formatFen toEmployee.transferredFen}；仅计职保{toEmployee.credited.length}个月。"
   IO.println s!"    - 两向均退还居民个人缴费{formatExactFen toResident.personalRefundTwelfths 12}、集体补助{formatExactFen toResident.collectiveRefundTwelfths 12}；清退后转入方账户为{formatExactFen toResident.destinationAfterTwelfths 12}。"
+  IO.println "上海城乡居民基础养老金月增额（沪府规〔2023〕18号第十三条）"
+  for age in [79, 80] do
+    let facts := CnLaw.Semantics.ShanghaiResidentPensionIncrease.sample age
+    let some amount := CnLaw.Semantics.ShanghaiResidentPensionIncrease.monthlyFen facts
+      | throw (IO.userError "领取人算例应在办法适用范围内")
+    IO.println s!"    - 缴费 {facts.years} 整年，{age} 周岁，月增 {formatFen amount}。"
+
   IO.println "上海城乡居民基本养老保险缴费补贴（沪人社规〔2024〕4号第四部分、5号第一部分）"
   let p := CnLaw.Semantics.ShanghaiResidentPensionSubsidy.examplePayment
   let subsidy := CnLaw.Semantics.ShanghaiResidentPensionSubsidy.subsidyFen

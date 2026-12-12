@@ -2820,3 +2820,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+
+-- 沪府规〔2023〕18号第十三条第一、二款
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionIncrease.none_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionIncrease.some_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionIncrease.zero_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionIncrease.never_one_fen
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionIncrease.year_step
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionIncrease.age_bands
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionIncrease.age_step
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionIncrease.version_endpoints
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionIncrease.examples_checked

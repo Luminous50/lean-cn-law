@@ -1103,3 +1103,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## How much more does a Shanghai resident receive at age 80?
+
+Under [Article 13(1)–(2) of the Shanghai Measures](https://www.shanghai.gov.cn/qtsj/20250610/ef1f63e47f4d4d0697632a54aacc67cc.html), Hu Fu Gui [2023] No. 18, a recipient with 17 complete contribution years gets an extra CNY 40 a month for long contributions. At 79 the age supplement adds CNY 10 for a combined increase of CNY 50. At 80 the age supplement totals CNY 20, bringing the combined increase to CNY 60, up CNY 10 from the previous band. This rule check measures only the two increases and makes no defect claim.
