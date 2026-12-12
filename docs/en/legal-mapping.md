@@ -1527,6 +1527,21 @@ The pinned edition was issued on 13 July 2025. The corpus runs from the document
 
 **Checked examples.** Assume a provincial benchmark of RMB 40,000 (4,000,000 fen). Qualifying personal payments of 4,000,000 fen do not meet this ground. An extra fen brings the total to 4,000,001 and meets it. With 3,999,999 eligible fen and 2 fen outside the catalogue, this ground is not met even though the amounts together exceed the benchmark. This verifies the stated rule and does not add a legislative defect or decide other grounds, such as unemployment benefits or minimum living assistance, or final approval. [Lean model and examples](../../CnLaw/Semantics/PersonalPensionMedicalExpenses.lean) · [Issue #319](https://github.com/lean-cn-law/lean-cn-law/issues/319)
 
+## Split Opinions in a Three-Member Labor Arbitration Tribunal
+
+[Labor Dispute Mediation and Arbitration Law](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356212.shtml), Arts. 31, 45 and 46 (promulgated December 29, 2007, effective May 1, 2008). The [case-handling rules](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388307.html) and [organization rules](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356203.shtml) are MOHRSS Orders 33 and 34, both effective July 1, 2017. Articles 52–53 of Order 33 repeat the voting, recording and signature rules.
+
+The model assumes a lawfully constituted tribunal with a presiding arbitrator and two other members. Simple cases may have a sole arbitrator. Selecting the procedure and checking composition are outside the model (Order 33, Arts. 56–57, 62 and 65, and Order 34, Arts. 13 and 15). All three final opinions on one issue differ at most in the amount payable. Zero fen means no payment. Equal amounts alone cannot establish agreement on other issues.
+
+| Proposals in CNY, presiding arbitrator first | Award | Minutes and signatures on the written award |
+|---|---|---|
+| 10,000 / 20,000 / 20,000 | 20,000 by majority | Record the presiding arbitrator’s proposal of 10,000 even if the presiding arbitrator signs. Either signature choice is permitted for that seat. |
+| 10,000 / 20,000 / 30,000 | 10,000 by the presiding arbitrator’s opinion | Both other members may sign or decline. The model retains both dissenting amounts separately. |
+
+Article 45 expressly requires recording the minority opinion. When all three differ, the fallback sentence selects the award. The model leaves the precise recording duty in that case open and grants no exemption. Under Article 46, each agreeing member must sign and the commission’s seal remains mandatory. The signature choice concerns the written award only. The model does not assess the validity of the document.
+
+[Lean proofs](../../CnLaw/Semantics/LaborArbitrationPanel.lean) cover every pair, unanimity, three distinct opinions, individual signatures and majorities for zero or one fen. [Issue #727](https://github.com/lean-cn-law/lean-cn-law/issues/727)
+
 ## Per-Item Amount Cap for Final Labor Arbitration Awards
 
 The Labor Dispute Mediation and Arbitration Law was promulgated by Presidential Order No. 80 and took effect on May 1, 2008. This contribution reuses the existing corpus. MOHRSS Order No. 33 was promulgated on May 8, 2017, and took effect on July 1, 2017, repealing Order No. 2 on that date. All 81 articles of Order No. 33 are included, using the Shanghai human resources bureau's official reprint cross-checked against the ministry's China Employment Network reprint. [Statutory corpus](../../corpus/labor_arbitration_law.md) · [Arbitration rules corpus](../../corpus/labor_arbitration_case_rules.md) · [Shanghai reprint](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388307.html) · [Ministry reprint](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356204.shtml)

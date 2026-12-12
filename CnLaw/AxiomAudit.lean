@@ -674,6 +674,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.Bankruptcy.art24_none_iff
 #print axioms CnLaw.Semantics.Bankruptcy.art15_scope_iff
 
+-- Labor Dispute Mediation and Arbitration Law, Articles 31, 45 and 46.
+#print axioms CnLaw.Semantics.LaborArbitrationPanel.majority_iff
+#print axioms CnLaw.Semantics.LaborArbitrationPanel.fallback_iff
+#print axioms CnLaw.Semantics.LaborArbitrationPanel.minority_iff
+#print axioms CnLaw.Semantics.LaborArbitrationPanel.agrees_iff
+#print axioms CnLaw.Semantics.LaborArbitrationPanel.signature_iff
+#print axioms CnLaw.Semantics.LaborArbitrationPanel.dissent_choices
+#print axioms CnLaw.Semantics.LaborArbitrationPanel.outvoted_chair
+#print axioms CnLaw.Semantics.LaborArbitrationPanel.split_three
+#print axioms CnLaw.Semantics.LaborArbitrationPanel.unanimous
+#print axioms CnLaw.Semantics.LaborArbitrationPanel.zero_and_one_fen
+
 -- Labor dispute judicial interpretations: bounded rule cases
 #print axioms CnLaw.Semantics.NoncompeteCompensation.national_fallback
 #print axioms CnLaw.Semantics.NoncompeteCompensation.national_valid_amount

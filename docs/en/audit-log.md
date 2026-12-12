@@ -266,6 +266,10 @@ Independent review compared Labor Contract Law Art. 22 and Regulations Arts. 16 
 
 An independent read-only review checked Article 14 of the Implementing Regulation of the Labor Contract Law and Articles 5 and 7 of the Provisions on Minimum Wages, the selection and unresolved branches, the one-fen boundary, five public theorems, and both language mappings. The first review led to an explicit exclusion of the special rule for cross-region agency dispatch under Article 61 of the Labor Contract Law and a clearer distinction between an unknown agreement and a verified absence of one. After the revisions, the reviewer confirmed that the historical archives were unchanged and returned `VERDICT: CONVERGED`. [Issue #367](https://github.com/lean-cn-law/lean-cn-law/issues/367)
 
+## Split Opinions in a Three-Member Labor Arbitration Tribunal
+
+[Issue #727](https://github.com/lean-cn-law/lean-cn-law/issues/727) checks Articles 31, 45 and 46 against Articles 52–53 of Order 33. The proofs separate the majority decision from the fallback and distinguish recording a dissent from signing the award. No defect is asserted. [Scope and examples](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#split-opinions-in-a-three-member-labor-arbitration-tribunal)
+
 ## Per-Item Amount Cap for Final Labor Arbitration Awards
 
 An independent read-only review compared Arbitration Law Art. 47(1), Order No. 33 Art. 50, points 10–12 of the joint Opinion (I), and Arts. 19–20 of SPC Interpretation (I). It checked all 81 articles of the official text, the ten semantic theorem registrations, and both generated language editions. In response, the model uses labor remuneration rather than wages as the category and limits its scope to claims by workers. The bilingual mapping distinguishes separate award documents at arbitration from court treatment of a single mixed award as non-final. [Issue #337](https://github.com/lean-cn-law/lean-cn-law/issues/337) · [Provision-to-proof mapping](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#per-item-amount-cap-for-final-labor-arbitration-awards)

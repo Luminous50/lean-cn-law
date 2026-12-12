@@ -77,6 +77,17 @@ private def showLaborOvertime : IO Unit := do
   IO.println s!"    - 加班 2 小时并安排补休（休息日补休已核定符合条件）：延长工作时间最低 {pay .extendedWorkday .qualifying}，休息日第 44 条加班费 {pay .restDay .qualifying}，法定休假日最低 {pay .statutoryHoliday .qualifying}"
   IO.println s!"    - 如休息日不能安排补休：最低 {pay .restDay .cannotArrange}"
 
+open CnLaw.Semantics.LaborArbitrationPanel in
+private def showArbitrationPanel : IO Unit := do
+  IO.println "《劳动争议调解仲裁法》第31、45、46条：三人庭裁决（首席列首）"
+  for third in [2_000_000, 3_000_000] do
+    let p : Panel := ⟨1_000_000, 2_000_000, third⟩
+    let basis := if p.award.1 == .majority then "多数意见" else "无多数，按首席意见"
+    IO.println s!"    - {formatFen p.chair}、{formatFen p.first}、{formatFen p.second}：{basis}裁决 {formatFen p.award.2}"
+    if let .mustRecord amount := p.minutes .chair then
+      let choice := if p.signatureAllowed .chair false then "可不签名" else "应签名"
+      IO.println s!"      首席的 {formatFen amount} 意见应记入笔录，首席在裁决书上{choice}"
+
 open CnLaw.Semantics.LaborArbitrationFinality in
 private def showArbitrationFinality : IO Unit := do
   let minimum := 200_000
@@ -701,6 +712,7 @@ def main : IO Unit := do
     IO.println s!"    - 基准 4000000，目录内自付 {covered}、目录外 {outside}：{describeMedical (assessMedical (pensionCase covered outside))}"
   IO.println s!"    - 省级收入基准缺失：{describeMedical (assessMedical { pensionCase 4_000_001 0 with income := none })}"
   IO.println ""
+  showArbitrationPanel
   showArbitrationFinality
   showConstructionWageAdvance
   let allowance := 500_000
