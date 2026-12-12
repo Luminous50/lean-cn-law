@@ -50,6 +50,7 @@ import CnLaw.Generated.EcologicalPunitiveInterp
 import CnLaw.Generated.EcologicalTortInterp
 import CnLaw.Generated.EditionHistory
 import CnLaw.Generated.EmployeePensionDecision
+import CnLaw.Generated.EnterpriseAnnuityFund
 import CnLaw.Generated.EnterpriseAnnuityMeasures
 import CnLaw.Generated.EnterpriseBankruptcyLaw
 import CnLaw.Generated.EnterprisePensionSurvivorMeasures
@@ -112,6 +113,7 @@ import CnLaw.Semantics.AdministrativePenaltyLimitation
 import CnLaw.Semantics.AdvertisingCarryforward
 import CnLaw.Semantics.AnnualLeave
 import CnLaw.Semantics.AnnualLeaveTransfer
+import CnLaw.Semantics.AnnuityFundRoles
 import CnLaw.Semantics.AssignedClaimSetoff
 import CnLaw.Semantics.Bankruptcy
 import CnLaw.Semantics.BankruptcyDraft20260828

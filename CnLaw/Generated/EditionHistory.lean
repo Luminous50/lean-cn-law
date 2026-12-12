@@ -44,6 +44,7 @@ def versions : List Version := [
   ⟨"ecological_punitive_interp", "ecological_punitive_interp", "c08b96845875f2b417069feec124525dae9005f472412931c05aceee18bce633", 20260815, none⟩,
   ⟨"ecological_tort_interp", "ecological_tort_interp", "83a825a10a3574030d37295d97e0da71e4f6de586ffaeca7da09e5a67a5b223a", 20260815, none⟩,
   ⟨"employee_pension_decision", "employee_pension_decision", "5bdec477a7154195ccf2c3184946189b1a3079247fa6124a322d072f4e2c9e1b", 20051203, none⟩,
+  ⟨"enterprise_annuity_fund", "enterprise_annuity_fund", "2b76d1e67fff5426ecc94de4dbdb8a12b30397f78d652291924c33e81bea298a", 20150430, none⟩,
   ⟨"enterprise_annuity_measures", "enterprise_annuity_measures", "5aef772159c52fc9be30725616c6ddd8f9e4ca46db5a91dd8feb5be499cec99f", 20180201, none⟩,
   ⟨"enterprise_bankruptcy_law", "enterprise_bankruptcy_law", "1f33e8f164cb67787f6cde3f2912a32db50b60db7425ea087b74a4ea1214a485", 20070601, none⟩,
   ⟨"enterprise_pension_survivor_measures", "enterprise_pension_survivor_measures", "a160bc00e8def74916533f0f4be8da6f92e1016b937eaf2604d5a31ef485d42d", 20210901, none⟩,

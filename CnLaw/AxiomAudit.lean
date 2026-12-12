@@ -2053,6 +2053,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_joint_evaluation
 
 -- Enterprise annuity vesting and account treatment under Articles 19–22.
+#print axioms CnLaw.Generated.enterprise_annuity_fund_numbering_ok
+#print axioms CnLaw.Generated.enterprise_annuity_fund_increasing_ok
+#print axioms CnLaw.Semantics.AnnuityFundRoles.missing
+#print axioms CnLaw.Semantics.AnnuityFundRoles.one_iff
+#print axioms CnLaw.Semantics.AnnuityFundRoles.extra_party
+#print axioms CnLaw.Semantics.AnnuityFundRoles.overlap_iff
+#print axioms CnLaw.Semantics.AnnuityFundRoles.counts_iff
+#print axioms CnLaw.Semantics.AnnuityFundRoles.conflict_iff
+#print axioms CnLaw.Semantics.AnnuityFundRoles.custodian_invests
+#print axioms CnLaw.Semantics.AnnuityFundRoles.supported_iff
+#print axioms CnLaw.Semantics.AnnuityFundRoles.passes_iff
+#print axioms CnLaw.Semantics.AnnuityFundRoles.qualified_investor
+
 #print axioms CnLaw.Generated.enterprise_annuity_measures_numbering_ok
 #print axioms CnLaw.Generated.enterprise_annuity_measures_increasing_ok
 #print axioms CnLaw.Semantics.EnterpriseAnnuity.agreed_rate_without_ground
