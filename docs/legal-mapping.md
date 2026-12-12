@@ -1833,3 +1833,19 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 149 条后段：撤销请求的现实可提性（请求日 `Option Nat`，`none` 分支显式） | `RevocationRequest`, `revocationRequestAvailable` | `art149_request_day_none_unavailable`, `art149_request_available_iff`, `art149_request_cliffs_concrete` |
 
 **建模边界：**本模块只核验撤销权的成立要件，不建模第 152 条除斥期间（一年、九十日、五年最长期间）与第 188/192/195/199 条时效——该部分由 `CnLaw/Semantics/CivilTimeLimits.lean` 以 `Calendar` 参数化建模，本模块与之互补；不建模第 148 条一方欺诈、第 150 条胁迫（同批 `duress-revocable-window` 专题，不同条、不同起算点）、第 151 条显失公平的构成要件；“应当知道”的个案认定标准、欺诈事实的举证责任分配、撤销声明的具体方式以及人民法院或者仲裁机构的程序规则均属外部范围，由审理者认定。
+---
+
+## 《民法典》意思表示生效时点（`CnLaw/Semantics/ContractFormationTiming.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第 137 条，第 511、513 行；第 137 条位于总则编，合同编第 474、484 条明文援引之）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 137 条第 1 款：以对话方式作出的意思表示，相对人知道其内容时生效 | `ExpressionForm.conversational`, `DeclarationFacts.knowsContentDay`, `conversationalEffectiveDay`, `effectiveDay`, `effectiveOn` | `art137_conversational_knowledge_cliff_concrete`, `art137_conversational_effective_iff` |
+| 第 137 条第 2 款第 1 句：以非对话方式作出的意思表示，到达相对人时生效 | `ExpressionForm.nonConversationalPaper`, `DeclarationFacts.arrivalDay` | `art137_nonconversational_arrival_cliff_concrete`, `art137_nonconversational_effective_iff` |
+| 第 137 条第 2 款第 2 句前段：相对人指定特定系统接收数据电文的，进入该特定系统时生效 | `ExpressionForm.dataMessageDesignated`, `DeclarationFacts.designatedEntryDay` | `art137_designated_entry_cliff_concrete`, `art137_designated_effective_iff` |
+| 第 137 条第 2 款第 2 句后段：未指定特定系统的，相对人知道或者应当知道该数据电文进入其系统时生效（进入不是生效扳机） | `ExpressionForm.dataMessageUndesignated`, `DeclarationFacts.undesignatedEnterDay`, `DeclarationFacts.knowsOrShouldKnowEntryDay` | `art137_undesignated_knowledge_cliff_concrete`, `art137_undesignated_effective_iff`, `art137_undesignated_effective_day_is_knowledge_not_entry` |
+| 第 137 条第 2 款第 3 句：当事人对数据电文意思表示生效时间另有约定的，按照其约定（仅约束数据电文形式） | `DeclarationFacts.agreedEffectiveDay` | `art137_agreement_override_cliff_concrete`, `art137_agreement_only_binds_data_message` |
+| 第 137 条整体：四种形式规则互斥、同一表示不产生两个生效时点、生效时点锚定事实日、`none` 永不生效 | `effectiveDay`, `effectiveOn` | `art137_rule_isolation_concrete`, `art137_missing_fact_never_effective`, `art137_no_dual_effective_point`, `art137_effective_day_among_fact_days`, `art137_effective_on_iff` |
+
+**建模边界：**知道或者应当知道的个案认定、到达的具体认定标准（信箱投入、代收、领取等）、同一日内时分秒粒度的时点先后均属事实认定，由审理者核定，本模块以整日粒度近似并显式声明；第 138 条无相对人意思表示（表示完成时生效）与第 139 条公告方式（公告发布时生效）属相邻条文，不在本模块建模；第 141 条撤回时序由同批 offer-withdrawal-priority 专题核验；第 490–492 条合同成立方式与时点属备选池 formation-modes 专题；本模块只判定生效事件时点、不计算期间，知道之日作为第 152 条等期间起算事实与 `CivilTimeLimits.lean` 衔接；第 137 条位于总则编，语料为 `corpus/civil_code_general.md`，`DebtAssignmentNotice.lean` 头部列为未建模范围的转让通知到达时点认定由本模块补洞。
