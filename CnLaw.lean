@@ -219,6 +219,7 @@ import CnLaw.Semantics.PensionSystemTransition
 import CnLaw.Semantics.PerformanceDeposit
 import CnLaw.Semantics.PersonalInjuryDamages
 import CnLaw.Semantics.PersonalNotice
+import CnLaw.Semantics.PersonalPensionInheritance
 import CnLaw.Semantics.PersonalPensionMedicalExpenses
 import CnLaw.Semantics.PortraitLicence
 import CnLaw.Semantics.PrivateLending

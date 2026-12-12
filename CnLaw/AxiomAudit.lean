@@ -2895,3 +2895,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_independent_of_surface
 #print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_evasion_mandatory_branch
 #print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_evasion_approval_branch
+
+-- Personal Pension Implementation Measures, Articles 15–16.
+#print axioms CnLaw.PersonalPensionInheritance.inheritable_iff
+#print axioms CnLaw.PersonalPensionInheritance.outside_inheritance_iff
+#print axioms CnLaw.PersonalPensionInheritance.heir_iff
+#print axioms CnLaw.PersonalPensionInheritance.participant_iff
+#print axioms CnLaw.PersonalPensionInheritance.no_destination_iff
+#print axioms CnLaw.PersonalPensionInheritance.review_iff
+#print axioms CnLaw.PersonalPensionInheritance.closure_iff
+#print axioms CnLaw.PersonalPensionInheritance.pending_iff
+#print axioms CnLaw.PersonalPensionInheritance.cash_only_pending
+#print axioms CnLaw.PersonalPensionInheritance.last_fen

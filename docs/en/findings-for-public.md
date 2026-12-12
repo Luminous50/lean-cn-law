@@ -1114,6 +1114,10 @@ This verifies the existing rule. With RMB 24,000 of qualifying costs and 18 of 3
 
 For the same approved award in continuous payment, the foundation pension method applies with 61 months to statutory retirement. The award is recalculated under the basic pension method at 60 months and paid at the new rate starting at 59 months. The switch does not apply when credited contributions fell short of the minimum at application. The check concerns the method and timing, not whether the amount increases. [Provision mapping](legal-mapping.md#sickness-and-disability-allowance-recalculation-at-exactly-five-years-before-statutory-retirement)
 
+## When personal pension products remain after the cash transfer
+
+Cash and product rights are both inheritable upon death. After cancellation of the social security card due to death and bank review, the bank transfers RMB 20,000 to the account designated by the identified heir. Products worth RMB 30,000 remain. Even with zero cash left, the transfer is incomplete. The bank closes the funds account once the remaining assets have lawfully been transferred and the other applicable conditions verified. [Provisions and rule check](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#personal-pension-inheritance-and-funds-account-closure)
+
 ## The medical-expense threshold for early personal pension withdrawal
 
 With a provincial benchmark of RMB 40,000, exactly 4,000,000 fen of qualifying catalogue payments in the 12 months before application does not meet this ground. A total of 4,000,001 fen does. A total of 3,999,999 eligible fen plus 2 fen outside the catalogue still does not meet it. Missing material facts require review. This verifies the rule without finding a legislative defect or deciding other grounds. [Provision, model and checked examples](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#personal-pension-withdrawals-on-the-medical-expense-ground)
