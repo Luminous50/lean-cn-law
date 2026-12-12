@@ -933,6 +933,20 @@
 - **切割额锁定与单调边界**：不得请求额大于零当且仅当未采取适当措施、致使损失扩大且扩大部分为正三者同时成立，且随扩大部分增大而不减；可赔损失恒不超过损失总额，且等于损失总额当且仅当不得请求额为零（[`art591_disallowed_pos_iff`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_disallowed_monotone`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_compensable_le_total`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_compensable_eq_total_iff_no_disallowance`](../CnLaw/Semantics/DamageMitigationSplit.lean)）。
 - **第 591 条第 2 款合理费用归属与违约方负担守恒**：防止损失扩大支出的合理费用由违约方负担，费用额以 `Option Nat` 承载——支出 5,000 元即负担 5,000 元，未支出（`none`）时负担额为零且不静默填补；违约方总负担与守约方自担的不得请求额之和恒等于损失总额与合理费用之和（[`art591_cost_some_passthrough`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_cost_none_zero`](../CnLaw/Semantics/DamageMitigationSplit.lean)、[`art591_total_burden_conserved`](../CnLaw/Semantics/DamageMitigationSplit.lean)）。
 
+
+---
+
+### 《民法典》违约损失赔偿可预见性上限增补核验：额度参数化取低结构、两侧悬崖与全额赔偿边界（第 584 条）
+
+本专题在 `CnLaw/Semantics/UnforeseeableDamagesCap.lean` 中对《民法典》第 584 条进行 Lean 4 正面核验（21 条公开定理，不新增立法缺陷记录；语料依据 `corpus/civil_code_contracts.md` 第 513 行，专题菜单标注语料与实际位置一致）。与 `LiquidatedDamagesAdjustment.lean`（第 585 条违约金调整，以经认定的实际损失为参数输入，其注释仅引用第 584 条为实际损失基础）分工互补、条文不重叠；与 `ContractTermination.lean`（第 563–566 条解除规则）不同制度。
+
+- **可预见性上限与额度参数化取低结构**（第 584 条）：以因违约造成的损失（含可得利益）为基数、以订约时预见或应当预见的损失为上限，赔偿额取二者中较低者，`min` 精确建模，无浮点近似（[`art584_cap_iff`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_award_amount_eq_min`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
+- **两侧悬崖与边界恒等**（第 584 条）：预见 80 万元 vs 实际损失 100 万元 → 赔 80 万元（上限捆绑侧）；预见 120 万元 vs 损失 100 万元 → 赔 100 万元（全额赔偿侧）；额度恰为 100,000,000 分时赔 100,000,000 分，99,999,999 分与 100,000,001 分在边界两侧 1 分之差分别赔 99,999,999 分与 100,000,000 分（[`art584_cap_cliff_concrete`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_boundary_identity`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_total_award_concrete`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
+- **守恒/一致性定理**（第 584 条）：赔偿额恒不超过实际损失、恒不超过可预见额度，且实际损失或可预见额度增加均不减损赔偿额（[`art584_award_le_actual`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_award_le_foreseeable`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_award_monotone_in_actual`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_award_monotone_in_cap`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
+- **可得利益计入赔偿基数**（第 584 条“包括合同履行后可以获得的利益”）：可得利益确定时基数为直接损失与可得利益之和，未确定（`none`）时基数仅由直接损失构成，不静默填补（[`art584_lost_profit_included`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_lost_profit_none_base_direct`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_lost_profit_raises_base`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_base_includes_direct`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
+- **可预见性标准之析取与 `Option Nat` 上限未认定不推定**（第 584 条“预见到或者应当预见到”）：实际预见与应当预见任一成立即满足标准；可预见额度未认定（`none`）时赔偿额返回 `none`，不推定为 0 或实际损失（[`art584_foreseeability_standard_iff`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_foreseeability_standard_concrete`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_cap_none_no_award`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_total_award_none_iff_cap_none`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_total_award_none_concrete`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
+- **综合赔偿额一致性**（第 584 条）：综合入口 `damagesAwardFen` 的赔偿额恒不超过损失基数与可预见额度，`none` 当且仅当上限未认定（[`art584_total_award_some_iff`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_total_award_le_base`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_total_award_le_cap`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
