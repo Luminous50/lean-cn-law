@@ -4,7 +4,7 @@ import CnLaw.Kernel.TextPosition
 import CnLaw.Semantics.Legislation.Authority
 import CnLaw.Semantics.Legislation.Conflict
 import CnLaw.Semantics.Legislation.Rules
-import CnLaw.Generated.LegislationLaw
+import CnLaw.Generated.Constitutional.LegislationLaw
 
 /-!
 # CnLaw.Semantics.OrganizationAuthority — 版本化组织法、区划代码规则与跨规范授权回归模型

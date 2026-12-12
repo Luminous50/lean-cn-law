@@ -1,4 +1,4 @@
-import CnLaw.Generated.LegislationLaw
+import CnLaw.Generated.Constitutional.LegislationLaw
 
 /-! Selected bill procedures in the 2023 Legislation Law.
 Counts refer to distinct qualified members. Voting queries concern the threshold

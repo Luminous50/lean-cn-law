@@ -1,4 +1,4 @@
-import CnLaw.Generated.LegislationLaw
+import CnLaw.Generated.Constitutional.LegislationLaw
 
 /-! # 2023 年《立法法》第 10–16、61、63、65 条
 日期输入采用按法定历法核定的日序号。期间的末日在数据中注明；
