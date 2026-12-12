@@ -922,6 +922,14 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can an officer refuse to hear a defence after giving notice of a proposed 500 yuan fine?
+
+No. If the party asks to present a defence and the officer refuses, even complete notice cannot remove the bar on deciding the penalty. Conversely, if notice omits the proposed amount, silence does not count as express waiver.
+
+Consider the same proposal after the authority listens in full, reviews each submission and accepts the substantiated evidence. Raising the fine to 600 yuan solely because the party presented a defence remains prohibited. The 100 yuan difference alone cannot establish the reason.
+
+[Checks for Arts. 44, 45 and 62 of the Administrative Penalty Law](../../CnLaw/Semantics/AdministrativePenaltyDefence.lean) cover these duties and prohibitions without deciding overall validity.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
