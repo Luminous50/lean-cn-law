@@ -2962,3 +2962,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_shares_conserved
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_bad_faith_bars_good_faith_relief
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_liability_iff
+
+-- 人社部令第49号：举报办结期限
+#print axioms CnLaw.Semantics.FundReportClock.close_iff
+#print axioms CnLaw.Semantics.FundReportClock.remains_pending_iff
+#print axioms CnLaw.Semantics.FundReportClock.restart_iff
+#print axioms CnLaw.Semantics.FundReportClock.original_iff
+#print axioms CnLaw.Semantics.FundReportClock.refuse_iff
+#print axioms CnLaw.Semantics.FundReportClock.closed_new_lead
+#print axioms CnLaw.Semantics.FundReportClock.charge_lt_iff
+#print axioms CnLaw.Semantics.FundReportClock.full_charge
+#print axioms CnLaw.Semantics.FundReportClock.resume
+#print axioms CnLaw.Semantics.FundReportClock.invalid_extension_iff
+#print axioms CnLaw.Semantics.FundReportClock.limit_bounds
+#print axioms CnLaw.Semantics.FundReportClock.extension_edges
+#print axioms CnLaw.Semantics.FundReportClock.balance_invalid_iff
+#print axioms CnLaw.Semantics.FundReportClock.balance_after_repeat
+#print axioms CnLaw.Semantics.FundReportClock.merged_resume
+#print axioms CnLaw.Semantics.FundReportClock.due_and_late
+#print axioms CnLaw.Semantics.FundReportClock.fifteen_left

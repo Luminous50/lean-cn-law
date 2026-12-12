@@ -1194,3 +1194,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## How much time remains after a ten-working-day suspension of a social insurance fund report?
+
+A repeat report supplies a new effective lead on an accepted, pending matter. The human resources and social security authority decides to consolidate the reports. The clock restarts on that decision date. After 45 working days have counted, force majeure prevents further handling and the authority approves a suspension that lasts ten working days. Counting resumes on the day the impediment ends. Without an extension, **15 working days** remain. The suspension consumes no time and preserves the 45 days already counted.
+
+A repeat report on the same closed matter without a new effective lead is refused. This example applies Articles 21, 23, 27 and 28 of [MOHRSS Order No. 49](https://app.www.gov.cn/govdata/gov/202304/27/500241/article.html), effective 1 May 2023. It makes no defect finding.
