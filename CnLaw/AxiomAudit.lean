@@ -2938,3 +2938,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_none_not_zero
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective
+
+-- 事业单位工作人员处分规定第2、4、14、26、43条
+#print axioms CnLaw.Semantics.InstitutionRetirement.retirementBar_iff
+#print axioms CnLaw.Semantics.InstitutionRetirement.management_referral
+#print axioms CnLaw.Semantics.InstitutionRetirement.unresolved_and_noSanction
+#print axioms CnLaw.Semantics.InstitutionRetirement.investigation_iff
+#print axioms CnLaw.Semantics.InstitutionRetirement.adjustment_iff
+#print axioms CnLaw.Semantics.InstitutionRetirement.below_threshold_iff
