@@ -5117,3 +5117,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 1090 条：双重前提、协议优先、法院判决补充与 `none` 分支具体算例 | `aidDutyArises`, `determinationPath`, `effectiveAidFen`, `remainingDisposableFen` | `art1090_prerequisites_concrete`, `art1090_agreement_vs_court_concrete` |
 
 **建模边界：**本模块不建模生活困难的个案认定标准、负担能力的财产与收入评估规则、适当帮助的具体数额裁量及非金钱帮助形式。与同批 `DivorceDamagesList`（第 1091 条过错离婚损害赔偿）分工明确，第 1090 条为无过错离婚经济帮助；同时与既有 `DivorceRegistration.lean`、`DivorceCoolingOff.lean`、`DivorceLitigation.lean`、`SpousalProperty.lean`、`SpousalJointDebt.lean` 及同批 `HiddenCommonPropertyPenalty`（第 1092 条）条文不重叠、分工互补。
+
+---
+
+## 《民法典》继承人以外受扶养人或扶养较多者酌情分得遗产（`CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean`）
+
+语料依据：`corpus/civil_code_succession.md`（第一千一百三十一条，第 83 行，全条逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1131 条：继承人以外主体排除要件、依靠被继承人扶养与对被继承人扶养较多两项法定分支及细化归类 | `Art1131EligibilityBranch`, `Art1131EstateShareCase`, `isNonHeir`, `hasStatutorySupportGround`, `isEligibleForArt1131Share`, `classifyEligibility` | `art1131_eligibility_iff`, `art1131_heir_excluded`, `art1131_neither_branch_excluded`, `art1131_dependent_branch_sufficient`, `art1131_supporter_branch_sufficient`, `art1131_eligibility_exhaustive`, `art1131_classify_ineligible_iff` |
+| 第 1131 条：酌情分给数额（`Option Nat` 单位：分）、未确定数额保持 `none` 及 `allottedShareFen + remainingEstateFen = netEstateFen` 守恒 | `allottedShareOptFen`, `allottedShareFen`, `remainingEstateFen` | `art1131_ineligible_yields_none`, `art1131_unfixed_allotment_preserved_none`, `art1131_eligible_preserves_within_estate`, `art1131_allotment_capped_by_estate`, `art1131_fen_conserved`, `art1131_ineligible_leaves_estate_intact` |
+| 第 1131 条：两项分支、继承人排除、`none` 分支与遗产净额上限具体算例 | `isEligibleForArt1131Share`, `classifyEligibility`, `allottedShareOptFen`, `remainingEstateFen` | `art1131_two_branches_concrete`, `art1131_exclusions_and_none_concrete`, `art1131_cap_concrete` |
+
+**建模边界：**本模块不建模依靠扶养或扶养较多的个案事实认定标准、适当遗产比例裁量及多名请求人并存时的内部顺位与分配。与既有 `Succession/Basic.lean`（第 1125–1128 条法定继承顺位与份额核算引擎）及同批 `ReservedShareHeirs`（第 1141 条法定继承人必留份）分工明确，第 1131 条仅面向继承人以外之人且属酌情分给规则；同时与既有 `EstateDebts.lean`、`LegacyAcceptance.lean`、`WillFormalityRequirements.lean` 及同批 `EstatePartitionFirst` 条文不重叠、分工互补。

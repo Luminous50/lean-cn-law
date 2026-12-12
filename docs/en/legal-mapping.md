@@ -5093,3 +5093,17 @@ Corpus source: `corpus/civil_code_family.md` (Art. 1090, line 235, quoted verbat
 | Art. 1090: concrete `decide` examples for prerequisites, agreement priority, court fallback, and `none` branch | `aidDutyArises`, `determinationPath`, `effectiveAidFen`, `remainingDisposableFen` | `art1090_prerequisites_concrete`, `art1090_agreement_vs_court_concrete` |
 
 **Scope boundaries:** Not modeled: case-by-case hardship standards, asset/income capacity valuation, discretionary quantification of appropriate aid, and non-monetary housing aid. Distinct from sibling `DivorceDamagesList` (Art. 1091 fault-based divorce damages), Art. 1090 models no-fault divorce economic aid; non-overlapping and complementary to `DivorceRegistration.lean`, `DivorceCoolingOff.lean`, `DivorceLitigation.lean`, `SpousalProperty.lean`, `SpousalJointDebt.lean`, and `HiddenCommonPropertyPenalty` (Art. 1092).
+
+---
+
+## Civil Code Non-Heir Discretionary Estate Share and Fen Conservation (`CnLaw/Semantics/CivilCommercial/Succession/TestamentaryBequestDiscretion.lean`)
+
+Corpus source: `corpus/civil_code_succession.md` (Art. 1131, line 83, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1131: non-heir prerequisite, two statutory support branches, biconditional, dichotomy, and classification | `Art1131EligibilityBranch`, `Art1131EstateShareCase`, `isNonHeir`, `hasStatutorySupportGround`, `isEligibleForArt1131Share`, `classifyEligibility` | `art1131_eligibility_iff`, `art1131_heir_excluded`, `art1131_neither_branch_excluded`, `art1131_dependent_branch_sufficient`, `art1131_supporter_branch_sufficient`, `art1131_eligibility_exhaustive`, `art1131_classify_ineligible_iff` |
+| Art. 1131: discretionary allotment (`Option Nat` in fen), `none` preservation, cap, and `allottedShareFen + remainingEstateFen = netEstateFen` conservation | `allottedShareOptFen`, `allottedShareFen`, `remainingEstateFen` | `art1131_ineligible_yields_none`, `art1131_unfixed_allotment_preserved_none`, `art1131_eligible_preserves_within_estate`, `art1131_allotment_capped_by_estate`, `art1131_fen_conserved`, `art1131_ineligible_leaves_estate_intact` |
+| Art. 1131: concrete `decide` examples for both branches, heir exclusion, `none` preservation, and estate cap | `isEligibleForArt1131Share`, `classifyEligibility`, `allottedShareOptFen`, `remainingEstateFen` | `art1131_two_branches_concrete`, `art1131_exclusions_and_none_concrete`, `art1131_cap_concrete` |
+
+**Scope boundaries:** Not modeled: case-by-case factual determination of dependency or substantial support, discretionary share sizing, and multi-claimant allocation priority. Distinct from `Succession/Basic.lean` (Arts. 1125-1128 statutory heirs engine) and sibling `ReservedShareHeirs` (Art. 1141 mandatory necessary share for heirs), Art. 1131 governs discretionary shares solely for non-heirs; non-overlapping and complementary to `EstateDebts.lean`, `LegacyAcceptance.lean`, `WillFormalityRequirements.lean`, and `EstatePartitionFirst`.

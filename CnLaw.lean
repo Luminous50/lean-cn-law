@@ -291,6 +291,7 @@ import CnLaw.Semantics.CivilCommercial.Succession.EstateDebts
 import CnLaw.Semantics.CivilCommercial.Succession.EstatePartitionFirst
 import CnLaw.Semantics.CivilCommercial.Succession.LegacyAcceptance
 import CnLaw.Semantics.CivilCommercial.Succession.ReservedShareHeirs
+import CnLaw.Semantics.CivilCommercial.Succession.TestamentaryBequestDiscretion
 import CnLaw.Semantics.CivilCommercial.Succession.WillFormalityRequirements
 import CnLaw.Semantics.CivilCommercial.Tort.AnimalLiabilityLadder
 import CnLaw.Semantics.CivilCommercial.Tort.EmployerLiabilityMatrix
