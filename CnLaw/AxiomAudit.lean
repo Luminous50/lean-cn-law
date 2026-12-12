@@ -2820,3 +2820,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+
+-- Construction wage deposits, Arts. 12–13
+#print axioms CnLaw.Generated.wage_guarantee_rules_numbering_ok
+#print axioms CnLaw.Generated.wage_guarantee_rules_increasing_ok
+#print axioms CnLaw.Semantics.WageGuarantee.relief_none_iff
+#print axioms CnLaw.Semantics.WageGuarantee.relief_limit_iff
+#print axioms CnLaw.Semantics.WageGuarantee.exemption_iff
+#print axioms CnLaw.Semantics.WageGuarantee.neither_no_relief
+#print axioms CnLaw.Semantics.WageGuarantee.two_years
+#print axioms CnLaw.Semantics.WageGuarantee.three_years
+#print axioms CnLaw.Semantics.WageGuarantee.increase_none_iff
+#print axioms CnLaw.Semantics.WageGuarantee.increase_half_iff
+#print axioms CnLaw.Semantics.WageGuarantee.increase_double_iff
+#print axioms CnLaw.Semantics.WageGuarantee.zero_rejected
+#print axioms CnLaw.Semantics.WageGuarantee.reduction_iff
+#print axioms CnLaw.Semantics.WageGuarantee.half_increase_iff
+#print axioms CnLaw.Semantics.WageGuarantee.double_iff
+#print axioms CnLaw.Semantics.WageGuarantee.doubled_implies_half_increase
+#print axioms CnLaw.Semantics.WageGuarantee.sharp_limits

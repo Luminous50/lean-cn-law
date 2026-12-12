@@ -1103,3 +1103,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## How far must a 2% construction wage deposit rate fall?
+
+Assume a local base rate of 2%. After depositing funds or submitting a bank guarantee, a general contractor with two consecutive years free of wage arrears on projects in the area must receive a rate of **1% or less** on new projects. After three such years, compliance with both real-name and dedicated account requirements makes exemption possible under Article 12(1). It remains discretionary. Local project arrears in the two years before deposit or submission give a 3% floor. Listing for serious dishonesty due to migrant wage arrears gives a 4% floor. These [relative bounds](legal-mapping.md#differential-wage-deposits-for-migrant-workers-in-construction) leave specific rates to local rules.

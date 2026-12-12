@@ -102,6 +102,7 @@ import CnLaw.Generated.TrafficAccidentInterp1
 import CnLaw.Generated.TrafficAccidentInterp2
 import CnLaw.Generated.UnemploymentBenefitMeasures
 import CnLaw.Generated.UnemploymentInsuranceRegulation
+import CnLaw.Generated.WageGuaranteeRules
 import CnLaw.Generated.WomenWorkersProtection
 import CnLaw.Generated.WorkInjuryAdminInterp
 import CnLaw.Generated.WorkInjuryRegulationArticle17
@@ -267,6 +268,7 @@ import CnLaw.Semantics.VatMonthlySmallPolicy
 import CnLaw.Semantics.VatRateEdges
 import CnLaw.Semantics.VatSimplifiedBaseline
 import CnLaw.Semantics.WageAndWelfareAdjustment
+import CnLaw.Semantics.WageGuarantee
 import CnLaw.Semantics.WheelchairRegistration
 import CnLaw.Semantics.WillFormalityRequirements
 import CnLaw.Semantics.WorkInjuryFilingPeriod

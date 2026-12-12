@@ -92,6 +92,20 @@ private def showArbitrationFinality : IO Unit := do
     let above := { wages with awardedFen := wages.awardedFen + extra }
     IO.println s!"      工资增至 {formatFen above.awardedFen}，该项金额条件：{showCheck (itemWithinCap minimum above)}；经济补偿项仍{showCheck (itemWithinCap minimum compensation)}"
 
+open CnLaw.Semantics.WageGuarantee in
+private def showWageGuarantee : IO Unit := do
+  let rates := fun p => Rates.mk 100 (by decide) 2 p
+  let some cut := (relief (.deposited 2) true false false).limit
+    | throw (IO.userError "连续两年无欠薪的新增工程应降比")
+  let some raised := (increase true false).limit
+    | throw (IO.userError "前两年内当地欠薪应提高比例")
+  let some listed := (increase true true).limit
+    | throw (IO.userError "因拖欠农民工工资列入严重失信主体名单应提高比例")
+  unless meets cut (rates 1) && meets raised (rates 3) && meets listed (rates 4) do
+    throw (IO.userError "工资保证金临界比例核验失败")
+  IO.println "《工程建设领域农民工工资保证金规定》第12、13条（假设基准2%）"
+  IO.println "    - 存储后当地连续两年无欠薪的新增工程最高1%，办理前两年内当地欠薪最低3%，因拖欠农民工工资列入严重失信主体名单最低4%。"
+
 open CnLaw.Semantics.ConstructionWageAdvance in
 private def showConstructionWageAdvance : IO Unit := do
   let wages := some 10_000_000
@@ -702,6 +716,7 @@ def main : IO Unit := do
   IO.println s!"    - 省级收入基准缺失：{describeMedical (assessMedical { pensionCase 4_000_001 0 with income := none })}"
   IO.println ""
   showArbitrationFinality
+  showWageGuarantee
   showConstructionWageAdvance
   let allowance := 500_000
   for pension in [420_000, 500_000, 550_000] do
