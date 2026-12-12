@@ -2962,3 +2962,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_shares_conserved
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_bad_faith_bars_good_faith_relief
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_liability_iff
+
+-- Company Law, Articles 188–189
+#print axioms CnLaw.Semantics.CompanyLaw.DerivativeSuit.liability_iff
+#print axioms CnLaw.Semantics.CompanyLaw.DerivativeSuit.llc_request
+#print axioms CnLaw.Semantics.CompanyLaw.DerivativeSuit.stock_iff
+#print axioms CnLaw.Semantics.CompanyLaw.DerivativeSuit.exact_percent
+#print axioms CnLaw.Semantics.CompanyLaw.DerivativeSuit.one_share_short
+#print axioms CnLaw.Semantics.CompanyLaw.DerivativeSuit.routes
+#print axioms CnLaw.Semantics.CompanyLaw.DerivativeSuit.received_iff
+#print axioms CnLaw.Semantics.CompanyLaw.DerivativeSuit.emergency_without_request
+#print axioms CnLaw.Semantics.CompanyLaw.DerivativeSuit.ineligible_bar
+#print axioms CnLaw.Semantics.CompanyLaw.DerivativeSuit.refusal_alone
+#print axioms CnLaw.Semantics.CompanyLaw.DerivativeSuit.waiting_iff
+#print axioms CnLaw.Semantics.CompanyLaw.DerivativeSuit.wrong_recipient
+#print axioms CnLaw.Semantics.CompanyLaw.DerivativeSuit.parent_cannot_receive
+#print axioms CnLaw.Semantics.CompanyLaw.DerivativeSuit.director_boundary

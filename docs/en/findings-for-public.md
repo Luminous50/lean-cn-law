@@ -908,6 +908,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Must a shareholder wait thirty days to bring a derivative suit?
+
+A shareholder has held exactly 1% of a company limited by shares for 180 consecutive days when its board of supervisors receives a proper written demand concerning a director whose unlawful conduct in office caused the company loss. The stake remains unchanged. The board neither refuses nor sues, and there is no emergency. After 29 full days the shareholder cannot yet sue on this basis in their own name for the company. After 30 full days without suit they can. Refusal ends the wait immediately. An eligible shareholder can skip the demand if the situation is urgent and delay would cause hard-to-remedy harm to the company. Urgency cannot cure deficient standing. [Lean proof](../../CnLaw/Semantics/CompanyDerivativeSuit.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

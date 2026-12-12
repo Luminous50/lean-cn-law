@@ -528,6 +528,16 @@
 
 <!-- phase:v0.3 -->
 
+## 公司法第188、189条的股东代表诉讼
+
+[公司法](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)（2023 年修订，第266条规定自 2024 年 7 月 1 日起施行）与 [CompanyDerivativeSuit.lean](../CnLaw/Semantics/CompanyDerivativeSuit.lean) 对照如下。
+
+- 第188条及第189条第1、4款。董监高履职违反法律、行政法规或章程并因此造成公司损失（`liability_iff`）。针对董事或高管向监事会请求，针对监事向董事会请求。全资子公司受损时用母公司股东资格和子公司机关（`routes`、`parent_cannot_receive`）。
+- 有限责任公司股东无持股比例和期间门槛。股份有限公司按单独或去重合计的连续持股量，要求连续至少 180 日且股数乘 100 不小于总股数，排除零值和超额（`llc_request`、`stock_iff`、`exact_percent`、`one_share_short`）。
+- 第189条第2、4款。通常路径分别核验同一组股东请求时与起诉时的资格，假定公司类型不变。适格机关收到书面请求后拒诉或满 30 日未诉均可触发。紧急且迟延将致难以弥补的损害可独立触发，仍须起诉时适格（`received_iff`、`emergency_without_request`、`ineligible_bar`）。`director_boundary` 从收件时恰满 180 日、持股 1% 起算，比较持续持股下满 29 与 30 日的结果。
+
+仅适用于设董事会和监事会、机关可能起诉的普通股东场景。[证券法第94条第3款](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_725883cb6dda4fdf965a3d14358e279f.html)免除持有发行人股份的投资者保护机构在该款情形下的持股比例和期限限制，此类诉讼不在模型内。[九民纪要第25点](https://www.court.gov.cn/zixun/xiangqing/199691.html)涉及旧法下根本无此可能的情形，仅作背景。已届满日数及损失、紧急等事实由外部核定。不涉及第3、4款他人侵权、替代机关、重复起诉或股东自身损害，仅核验规则。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`
