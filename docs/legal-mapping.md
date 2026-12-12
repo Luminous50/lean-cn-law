@@ -1527,6 +1527,25 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 **验收。** 假定适用省级基准为40,000元（4,000,000分）。合规目录内自付为4,000,000分时本项未触发，增至4,000,001分才触发。若目录内为3,999,999分，另有2分目录外费用，即使合计超过基准，本项仍未触发。这是明示门槛的规则核验，不新增立法缺陷，不判断失业保险、低保等其他领取事由或申请是否获准。 [Lean 模型和算例](../CnLaw/Semantics/PersonalPensionMedicalExpenses.lean) · [认领 #319](https://github.com/lean-cn-law/lean-cn-law/issues/319)
 
+## 劳动仲裁裁决后的起诉与撤销申请
+
+双方同日收到第 47 条终局裁决书，劳动者未起诉。到第 20 日，劳动者的通常起诉期已过。单位有证据证明仲裁委无管辖权，仍可向仲裁委所在地中院申请撤销。若法院裁定撤销，双方各自收到撤销裁定书后，又有 15 日可就该劳动争议事项起诉。[模型](../CnLaw/Semantics/LaborAwardRemedies.lean)中的 `asymmetric_interval_iff` 将同日收件时的差异精确到第 16 至 30 日及证据条件，`day_twenty` 和 `new_suit_window` 分别核验上述两步。
+
+| 依据 | 谁能采取什么行动 | 收件人及起算文书 |
+|---|---|---|
+| 第 48 条 | 不服终局裁决的劳动者可向法院起诉 | 劳动者收到裁决书，15 日 |
+| 第 49 条第 1、2 款 | 单位可凭证据向仲裁委所在地中院申请撤销。合议庭审查核实任一法定情形后，法院应裁定撤销 | 单位收到裁决书，30 日 |
+| 第 49 条第 3 款 | 裁决被撤销后，双方均可起诉 | 各自收到撤销裁定书，15 日 |
+| 第 50 条 | 不服非终局裁决的任一方可起诉。期满不起诉的，裁决书发生法律效力 | 各自收到裁决书，15 日 |
+
+`Ground` 依第 49 条第 1 款六项列举。输入一个有证据证明的事由即可，单纯不服不足。衔接意见（一）第 17 条针对符合简易处理条件且已保障当事人陈述意见权利的案件。仲裁委依案情确定举证期限、开庭日期、审理程序、文书制作等事项并作出终局裁决，单位据此以违反法定程序为由申请撤销，法院不予支持。该条涉及审查结果，不能据此推导不予受理。模型不认定证据或推定撤销结果，也不从一方逾期推断裁决生效。
+
+劳动争议解释（一）第 21 条适用于劳动者已依第 48 条向基层法院起诉的情形。中院对单位的撤销申请不予受理，已受理的裁定驳回申请。劳动者被驳回起诉或撤诉后，单位收到相应裁定书另起 30 日申请撤销。第 22 条规定的驳回申请裁定不会触发双方的 15 日起诉期。
+
+限类型已明确的单份普通裁决。解释（一）第 18 至 20 条涉及的未标明类型、同书混合事项，以及衔接意见（一）第 12 至 14 条的分别制书、合并审查事由和部分调解另行处理。输入为相应收件后已过日数，收件当日为 0，含第 15 或 30 日。送达认定、假日顺延、期间耽误和执行另计。此为规则核验。
+
+[调解仲裁法](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356212.shtml)（2007 年 12 月 29 日通过，2008 年 5 月 1 日施行） · [解释（一）](https://www.court.gov.cn/zixun/xiangqing/282121.html)（法释〔2020〕26 号，2021 年 1 月 1 日施行） · [衔接意见（一）](https://www.court.gov.cn/zixun/xiangqing/347641.html) · [解释（二）](https://www.court.gov.cn/fabu/xiangqing/472691.html)（2025 年 9 月 1 日施行，废止解释（一）第 32 条第 1 款，不涉及上述条款）
+
 ## 劳动仲裁终局裁决的单项金额门槛
 
 《劳动争议调解仲裁法》由主席令第八十号公布，自 2008 年 5 月 1 日起施行，复用现有语料。《劳动人事争议仲裁办案规则》为人社部令第 33 号，2017 年 5 月 8 日公布，自 7 月 1 日起施行，同时废止第 2 号令。本次收录第 33 号令全部 81 条，以上海市人社局官方转载为底本，与人社部中国就业网转载交叉核对。 [法律语料](../corpus/labor_arbitration_law.md) · [办案规则语料](../corpus/labor_arbitration_case_rules.md) · [上海市人社局](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388307.html) · [人社部中国就业网](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356204.shtml)
@@ -1837,22 +1856,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 137 条整体：四种形式规则互斥、同一表示不产生两个生效时点、生效时点锚定事实日、`none` 永不生效 | `effectiveDay`, `effectiveOn` | `art137_rule_isolation_concrete`, `art137_missing_fact_never_effective`, `art137_no_dual_effective_point`, `art137_effective_day_among_fact_days`, `art137_effective_on_iff` |
 
 **建模边界：**知道或者应当知道的个案认定、到达的具体认定标准（信箱投入、代收、领取等）、同一日内时分秒粒度的时点先后均属事实认定，由审理者核定，本模块以整日粒度近似并显式声明；第 138 条无相对人意思表示（表示完成时生效）与第 139 条公告方式（公告发布时生效）属相邻条文，不在本模块建模；第 141 条撤回时序由同批 offer-withdrawal-priority 专题核验；第 490–492 条合同成立方式与时点属备选池 formation-modes 专题；本模块只判定生效事件时点、不计算期间，知道之日作为第 152 条等期间起算事实与 `CivilTimeLimits.lean` 衔接；第 137 条位于总则编，语料为 `corpus/civil_code_general.md`，`DebtAssignmentNotice.lean` 头部列为未建模范围的转让通知到达时点认定由本模块补洞。
+---
 
-## 劳动仲裁裁决后的起诉与撤销申请
+## 《民法典》要约撤回时序与撤回优先顺序（`CnLaw/Semantics/OfferWithdrawalPriority.lean`）
 
-双方同日收到第 47 条终局裁决书，劳动者未起诉。到第 20 日，劳动者的通常起诉期已过。单位有证据证明仲裁委无管辖权，仍可向仲裁委所在地中院申请撤销。若法院裁定撤销，双方各自收到撤销裁定书后，又有 15 日可就该劳动争议事项起诉。[模型](../CnLaw/Semantics/LaborAwardRemedies.lean)中的 `asymmetric_interval_iff` 将同日收件时的差异精确到第 16 至 30 日及证据条件，`day_twenty` 和 `new_suit_window` 分别核验上述两步。
+语料依据：`corpus/civil_code_general.md`（第 141 条，行为人可以撤回意思表示；撤回通知应当在意思表示到达相对人前或者与意思表示同时到达相对人）与 `corpus/civil_code_contracts.md`（第 475 条，要约可以撤回，要约的撤回适用本法第一百四十一条的规定）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
-| 依据 | 谁能采取什么行动 | 收件人及起算文书 |
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
 |---|---|---|
-| 第 48 条 | 不服终局裁决的劳动者可向法院起诉 | 劳动者收到裁决书，15 日 |
-| 第 49 条第 1、2 款 | 单位可凭证据向仲裁委所在地中院申请撤销。合议庭审查核实任一法定情形后，法院应裁定撤销 | 单位收到裁决书，30 日 |
-| 第 49 条第 3 款 | 裁决被撤销后，双方均可起诉 | 各自收到撤销裁定书，15 日 |
-| 第 50 条 | 不服非终局裁决的任一方可起诉。期满不起诉的，裁决书发生法律效力 | 各自收到裁决书，15 日 |
+| 第 141 条：撤回通知到达日不晚于意思表示到达日的，撤回有效；时点悬崖两侧算例（第 100 日到达 × 第 99/100/101 日撤回） | `withdrawalSucceedsOn`, `offerSurvivesWithdrawalOn` | `art141_withdrawal_cliff_concrete`, `art141_succeeds_iff_not_after`, `art141_survives_iff_strictly_after` |
+| 第 141 条：撤回有效与要约存活互斥穷尽（守恒），且不得同时成立 | `withdrawalSucceedsOn`, `offerSurvivesWithdrawalOn` | `art141_priority_partition`, `art141_mutual_exclusion` |
+| 第 141 条：先于到达（`W < D`）、同时到达（`W = D`）、后于到达（`D < W`）三态规则 | `withdrawalSucceedsOn`, `offerSurvivesWithdrawalOn` | `art141_before_arrival_succeeds`, `art141_simultaneous_arrival_succeeds`, `art141_after_arrival_bars_withdrawal` |
+| 第 141 条：到达日缺失（`none`）不作认定、已知时返回 `some` 判定；先于/同时/后于/不能认定四态分类 | `WithdrawalTiming`, `bothArrivalsKnown`, `withdrawalEffective`, `offerWithdrawn`, `offerNotWithdrawn`, `classifyWithdrawal` | `art141_option_branches_concrete`, `art141_option_known_some_iff`, `art141_option_unknown_none`, `art141_class_decide_concrete`, `art141_class_before_iff`, `art141_class_simultaneous_iff`, `art141_class_after_iff` |
+| 一致性/不变量：到达日整体平移同一日数不改变撤回效力与要约存活结论 | `withdrawalSucceedsOn`, `offerSurvivesWithdrawalOn` | `art141_translation_invariant` |
 
-`Ground` 依第 49 条第 1 款六项列举。输入一个有证据证明的事由即可，单纯不服不足。衔接意见（一）第 17 条针对符合简易处理条件且已保障当事人陈述意见权利的案件。仲裁委依案情确定举证期限、开庭日期、审理程序、文书制作等事项并作出终局裁决，单位据此以违反法定程序为由申请撤销，法院不予支持。该条涉及审查结果，不能据此推导不予受理。模型不认定证据或推定撤销结果，也不从一方逾期推断裁决生效。
-
-劳动争议解释（一）第 21 条适用于劳动者已依第 48 条向基层法院起诉的情形。中院对单位的撤销申请不予受理，已受理的裁定驳回申请。劳动者被驳回起诉或撤诉后，单位收到相应裁定书另起 30 日申请撤销。第 22 条规定的驳回申请裁定不会触发双方的 15 日起诉期。
-
-限类型已明确的单份普通裁决。解释（一）第 18 至 20 条涉及的未标明类型、同书混合事项，以及衔接意见（一）第 12 至 14 条的分别制书、合并审查事由和部分调解另行处理。输入为相应收件后已过日数，收件当日为 0，含第 15 或 30 日。送达认定、假日顺延、期间耽误和执行另计。此为规则核验。
-
-[调解仲裁法](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356212.shtml)（2007 年 12 月 29 日通过，2008 年 5 月 1 日施行） · [解释（一）](https://www.court.gov.cn/zixun/xiangqing/282121.html)（法释〔2020〕26 号，2021 年 1 月 1 日施行） · [衔接意见（一）](https://www.court.gov.cn/zixun/xiangqing/347641.html) · [解释（二）](https://www.court.gov.cn/fabu/xiangqing/472691.html)（2025 年 9 月 1 日施行，废止解释（一）第 32 条第 1 款，不涉及上述条款）
+**建模边界：**本模块仅比较既定的到达日，不计算期间（期间起算第 200–201 条与节假日顺延第 203 条属外部核定，口径与 `CivilTimeLimits.lean` 一致）；不建模第 137 条意思表示生效时点本身（同批 `ContractFormationTiming` 模块核验对话/非对话/数据电文的到达与生效规则，本模块仅以其到达日为输入，两者互补不重叠）；不建模第 477 条要约撤销与撤回的区分及撤销规则；不建模撤回通知的形式、到达的举证与事实认定、数据电文进入指定系统的时点核算，以及撤回后当事人之间的返还与损害赔偿（衔接 `ContractTermination.lean` 第 563–566 条合同权利义务终止的一般规则，本模块不重复建模）。
