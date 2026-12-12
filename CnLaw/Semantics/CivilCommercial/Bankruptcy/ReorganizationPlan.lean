@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Bankruptcy
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.Basic
 
 /-! 现行《企业破产法》第82–87条。核验同一份现金草案的六项条件及强制批准程序。 -/
 namespace CnLaw.Semantics.Bankruptcy
