@@ -880,6 +880,20 @@
 - **撤销权状态三态守恒与一致性**：状态恰为存续、消灭、未起算三者之一且两两互斥，存续与消灭互补，状态判定与届满日判定一致，期间长度守恒（届满日减终止日恒为 365 日）（[`art150_status_trichotomy`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_status_mutex`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_alive_extinguished_conserved`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_status_consistency`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_window_length_conserved`](../CnLaw/Semantics/DuressRevocableWindow.lean)）。
 - **`Option Nat` 终止日兜底**：胁迫尚未终止（`none`）时一年期间尚未起算，状态恒为未起算、撤销权恒存续且不消灭（[`art150_unterminated_alive_iff`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_unterminated_not_extinguished`](../CnLaw/Semantics/DuressRevocableWindow.lean)）。
 
+
+---
+
+### 《民法典》附条件法律行为双向拟制增补核验：不正当促成/阻止的拟制悬崖、反状态守恒与四象限行为矩阵（第 159 条）
+
+本专题在 `CnLaw/Semantics/ConditionsFabricated.lean` 中对《民法典》第 159 条进行 Lean 4 正面核验（24 条公开定理，不新增立法缺陷记录；语料依据 `corpus/civil_code_general.md` 第 158、159 条——第 159 条位于总则编，专题菜单标注的 `corpus/civil_code_contracts.md` 实未收录本条，已按语料实际位置引用并与聚法现行版交叉核对一致。与同批 `ContractFormationTiming`（第 137 条意思表示生效时点）、`ShamContractHiddenAct`（第 146 条通谋虚伪）互补不重叠，与既有 `ContractTermination.lean`（第 563–566 条解除规则）不同制度）。
+
+- **双向拟制悬崖与四象限行为矩阵**（第 159 条）：以条件真实成就状态 `A`（成就日存在即已成就）与当事人行为 `prevent`/`promote`、为自己利益、不正当三项要件建模，核验四象限——正当促成（真实成就，维持成就）、不正当促成（真实成就，视为不成就）、正当阻止（真实未成就，维持不成就）、不正当阻止（真实未成就，视为已经成就），另核验非为自己利益不拟制（[`art159_four_quadrants_concrete`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_improper_prevention_deems_achieved`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_improper_promotion_deems_unachieved`](../CnLaw/Semantics/ConditionsFabricated.lean)）。
+- **拟制结果与真实成就状态必然相反（守恒/不变量）**（第 159 条）：全称证明拟制适用（扭曲成立）时拟制结果恒为真实成就状态的否定，拟制不适用时恒维持真实成就状态，并给出异或不变量（[`art159_deemed_opposite_iff`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_distortion_flips_actual`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_no_distortion_preserves_actual`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_deemed_iff`](../CnLaw/Semantics/ConditionsFabricated.lean)）。
+- **拟制适用要件**（第 159 条）：为自己利益、不正当、行为与真实成就状态相衔接（阻止对应未成就、促成对应已成就）三项齐备方发生拟制（[`art159_distortion_core_iff`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_distortion_iff`](../CnLaw/Semantics/ConditionsFabricated.lean)）。
+- **正当、非为自己利益、未影响成就状态不拟制**（第 159 条）：正当行为、非为自己利益、未实施阻止或促成行为、阻止未奏效、促成未奏效均不发生拟制（[`art159_proper_conduct_no_fiction`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_not_for_own_benefit_no_fiction`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_neither_conduct_no_fiction`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_incoherent_prevention_no_fiction`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_incoherent_promotion_no_fiction`](../CnLaw/Semantics/ConditionsFabricated.lean)）。
+- **`Option Nat` 视为成就日与利益数额**（第 159 条）：视为成就日存在性恒等于视为成就状态，不正当阻止以拟制适用日填充，视为不成就或未成就返回 `none`；已实现利益在数额未确定时返回 `none`，不静默归零（[`art159_deemed_day_some_iff_deemed`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_unachieved_day_none`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_actual_unfulfilled_iff_day_none`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_improper_prevention_day`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_promotion_deemed_day_none`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_benefit_none_not_zero`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_realized_benefit_some_iff`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_benefit_preserved_when_effective`](../CnLaw/Semantics/ConditionsFabricated.lean)）。
+- **拟制对法律行为效力的效果切换**（第 159 条衔接第 158 条分类）：附生效条件自条件（视为）成就时生效、附解除条件自条件（视为）成就时失效，同一拟制状态在两种条件下效果相反（[`art159_efficacy_switch_concrete`](../CnLaw/Semantics/ConditionsFabricated.lean)、[`art159_efficacy_iff`](../CnLaw/Semantics/ConditionsFabricated.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

@@ -2913,6 +2913,32 @@ import CnLaw
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_alive_iff
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_not_extinguished
 
+-- 《民法典》附条件民事法律行为不正当促成/阻止的双向拟制（第 159 条）
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_distortion_core_iff
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_distortion_iff
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_deemed_opposite_iff
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_distortion_flips_actual
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_no_distortion_preserves_actual
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_deemed_iff
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_improper_prevention_deems_achieved
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_improper_promotion_deems_unachieved
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_proper_conduct_no_fiction
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_not_for_own_benefit_no_fiction
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_neither_conduct_no_fiction
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_incoherent_prevention_no_fiction
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_incoherent_promotion_no_fiction
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_four_quadrants_concrete
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_deemed_day_some_iff_deemed
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_unachieved_day_none
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_actual_unfulfilled_iff_day_none
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_improper_prevention_day
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_promotion_deemed_day_none
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_efficacy_switch_concrete
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_efficacy_iff
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_none_not_zero
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective
+
 -- 财税〔2015〕72号第17条
 #print axioms CnLaw.Semantics.DisabilityFundRelief.unconfirmed_iff
 #print axioms CnLaw.Semantics.DisabilityFundRelief.reduction_within_iff
