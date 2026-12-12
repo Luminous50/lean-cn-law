@@ -7,6 +7,17 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- 工程建设领域农民工工资保证金规定，第15、17条
+#print axioms CnLaw.Semantics.WageBankGuarantee.none_iff
+#print axioms CnLaw.Semantics.WageBankGuarantee.repair_iff
+#print axioms CnLaw.Semantics.WageBankGuarantee.meets_iff
+#print axioms CnLaw.Semantics.WageBankGuarantee.exact_minimum
+#print axioms CnLaw.Semantics.WageBankGuarantee.one_fen_short
+#print axioms CnLaw.Semantics.WageBankGuarantee.short_contract
+#print axioms CnLaw.Semantics.WageBankGuarantee.long_contract
+#print axioms CnLaw.Semantics.WageBankGuarantee.one_month_short
+#print axioms CnLaw.Semantics.WageBankGuarantee.zero_offer
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff

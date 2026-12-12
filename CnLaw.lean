@@ -267,6 +267,7 @@ import CnLaw.Semantics.VatMonthlySmallPolicy
 import CnLaw.Semantics.VatRateEdges
 import CnLaw.Semantics.VatSimplifiedBaseline
 import CnLaw.Semantics.WageAndWelfareAdjustment
+import CnLaw.Semantics.WageBankGuarantee
 import CnLaw.Semantics.WheelchairRegistration
 import CnLaw.Semantics.WillFormalityRequirements
 import CnLaw.Semantics.WorkInjuryFilingPeriod

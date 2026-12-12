@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Is one year enough for a bank guarantee covering the full wage deposit?
+
+For an 18-month construction contract requiring a CNY 200,000 wage deposit, a 12-month bank guarantee for CNY 200,000 meets the amount exactly but falls six months short. Even an eight-month contract requires at least one year of validity. Continuous coverage during construction still needs separate verification. [Articles 15 and 17](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202204/t20220417_2679306.html) · [Calculation and proofs](../../CnLaw/Semantics/WageBankGuarantee.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

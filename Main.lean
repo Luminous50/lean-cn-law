@@ -741,6 +741,8 @@ def main : IO Unit := do
   IO.println s!"    - 第573条风险承担: 第9日债务人 vs 第10日债权人 vs 未交付: {repr (CnLaw.Semantics.PerformanceDeposit.riskBearerAt ⟨true, 10⟩ 9)} / {repr (CnLaw.Semantics.PerformanceDeposit.riskBearerAt ⟨true, 10⟩ 10)} / {repr (CnLaw.Semantics.PerformanceDeposit.riskBearerAt ⟨false, 10⟩ 2000)}"
   IO.println s!"    - 第574条拒绝领取(未履行未担保) vs 已担保第1826日领取: {repr (CnLaw.Semantics.PerformanceDeposit.creditorMayWithdraw ⟨true, false, false⟩ 0 1826)} / {repr (CnLaw.Semantics.PerformanceDeposit.creditorMayWithdraw ⟨true, false, true⟩ 0 1826)} | 五年悬崖第1826 vs 第1827日: {CnLaw.Semantics.PerformanceDeposit.claimRightAlive 0 1826} / {CnLaw.Semantics.PerformanceDeposit.claimRightAlive 0 1827}"
   IO.println s!"    - 第574条书面放弃+负担费用取回 vs 未负担费用: {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, true⟩)} / {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, false⟩)}"
+  let gap := CnLaw.Semantics.WageBankGuarantee.assess .applicable 20000000 20000000 18 12
+  IO.println s!"工资保证金银行保函（应存及担保各20万元，合同18个月，保函12个月）缺口：{repr gap}"
   CnLaw.Semantics.StatutoryOffset.demoOutput
   CnLaw.Semantics.DebtAssignmentNotice.demoOutput
   IO.println "======================================================================"
