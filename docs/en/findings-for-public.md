@@ -1194,3 +1194,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## What continues when the administrator takes over the property?
+
+When the court accepts a bankruptcy application, assume that one account of the debtor is already frozen as a civil preservation measure, an enforcement proceeding against the debtor’s property is pending and an ordinary arbitration concerning the debtor is underway. Under Articles 19 and 20 of the Enterprise Bankruptcy Law, the freeze must be lifted and both proceedings suspended. If the administrator takes over the debtor’s property the next day, arbitration continues. Enforcement remains suspended and takeover alone does not reinstate the freeze. The next day is illustrative. Appointment alone does not establish takeover.
+
+The same continuation rule covers pending civil actions concerning the debtor where no special rule applies. This check addresses legal duties. The actual release date and any separate grounds for reinstatement require further facts.

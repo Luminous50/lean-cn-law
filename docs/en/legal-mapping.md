@@ -1918,3 +1918,16 @@ Corpus source: `corpus/civil_code_general.md` (Art. 171, lines 629-635; all four
 | Art. 171(4): fault-based split where the relative knew or ought to have known (shares conserved to 100%) | `actorFaultShare` | `art171_fault_shares_conserved`, `art171_fault_liability_iff` |
 
 **Scope boundaries:** Good faith, notice form and arrival, calendar adjustments for the thirty-day window, factual determination of performance interest and damages, and fault apportionment remain external. Dates are compared as absolute whole days on one timeline; the window is modeled as receipt day plus 30 as the last ratifiable day, while period commencement (Arts. 200-201) and holiday extension (Art. 203) are parameterized by `CivilTimeLimits.lean` as a `Calendar` input and determined there. Complementary to same-batch `self-dealing-agency` (Art. 168); non-overlapping with `ContractTermination.lean` (Arts. 563-566).
+
+## Procedural effects of acceptance and takeover in bankruptcy
+
+[Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html), adopted on 27 August 2006 and effective from 1 June 2007, Articles 13, 19 and 20. [BankruptcyProcedure.lean](../../CnLaw/Semantics/BankruptcyProcedure.lean) orders events for one application, including events on the same day. The court appoints the administrator upon acceptance. Takeover requires the administrator to take charge of the debtor’s property. Supply `none` for incomplete facts. An output of `none` means the model gives no determination.
+
+| Scope | Proof |
+|---|---|
+| A log reaches the takeover phase exactly when an acceptance precedes a takeover. A premature takeover entry does not count. | `taken_iff` |
+| Existing preservation measures on the debtor’s property must be lifted and pending enforcement against it suspended. Later takeover or duplicate acceptance entries preserve both duties. | `property_after_accept` |
+| Pending civil actions and arbitrations concerning the debtor without a special rule are suspended and then continue upon takeover. Appending a takeover changes the result exactly for these matters while awaiting takeover. | `dispute_after_accept`, `takeover_change_iff` |
+| All exclusions including pre-acceptance, missing facts, new preservation, concluded cases and special rules. | `outside_iff` |
+
+[SPC Bankruptcy Interpretation II](https://www.court.gov.cn/fabu/xiangqing/282631.html), revised in 2020 and effective from 1 January 2021, addresses correction of unsuspended enforcement (Article 5) and prompt release once the relevant authority learns of acceptance (Article 7). Separate rules govern new bankruptcy preservation (Article 6) and reinstatement upon rejection before declaration or termination under Article 108 of the Law (Article 8). Callers flag individual recovery suits under Article 21 for separate treatment. Under Article 22, unfinished enforcement of the specified effective judgments or mediation statements still falls under Article 19 of the Law. New suits under Article 23 fall outside the pending docket.
