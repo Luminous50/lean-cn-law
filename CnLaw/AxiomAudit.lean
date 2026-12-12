@@ -2694,3 +2694,25 @@ import CnLaw
 #print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_use_fee_claim_passthrough
 #print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_acceleration_keeps_contract_alive
 #print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_dual_remedy_mutually_exclusive
+
+-- 《民法典》合同编提存成立、通知义务、风险负担与领取权五年悬崖（第 570–574 条）
+#print axioms CnLaw.Semantics.PerformanceDeposit.art570_five_scenarios_all_branches_concrete
+#print axioms CnLaw.Semantics.PerformanceDeposit.art570_may_deposit_iff_ground_and_difficulty
+#print axioms CnLaw.Semantics.PerformanceDeposit.art570_proceeds_deposit_branches_concrete
+#print axioms CnLaw.Semantics.PerformanceDeposit.art570_proceeds_follows_auction_ground_iff
+#print axioms CnLaw.Semantics.PerformanceDeposit.art571_establishment_switch_concrete
+#print axioms CnLaw.Semantics.PerformanceDeposit.art571_deemed_delivery_iff_after_establishment
+#print axioms CnLaw.Semantics.PerformanceDeposit.art572_notice_duty_all_branches_concrete
+#print axioms CnLaw.Semantics.PerformanceDeposit.art572_notice_duty_iff
+#print axioms CnLaw.Semantics.PerformanceDeposit.art573_risk_switch_concrete
+#print axioms CnLaw.Semantics.PerformanceDeposit.art573_risk_bearer_flips_exactly_at_establishment
+#print axioms CnLaw.Semantics.PerformanceDeposit.art573_risk_bearer_switch_at_delivery_day
+#print axioms CnLaw.Semantics.PerformanceDeposit.art573_fruits_fees_risk_burden_switch_iff
+#print axioms CnLaw.Semantics.PerformanceDeposit.art574_refusal_rule_iff
+#print axioms CnLaw.Semantics.PerformanceDeposit.art574_refusal_cliff_concrete
+#print axioms CnLaw.Semantics.PerformanceDeposit.art574_five_year_cliff_concrete
+#print axioms CnLaw.Semantics.PerformanceDeposit.art574_claim_window_iff
+#print axioms CnLaw.Semantics.PerformanceDeposit.art574_state_ownership_iff
+#print axioms CnLaw.Semantics.PerformanceDeposit.art574_withdraw_window_refusal_concrete
+#print axioms CnLaw.Semantics.PerformanceDeposit.art574_debtor_retrieval_iff
+#print axioms CnLaw.Semantics.PerformanceDeposit.art574_debtor_retrieval_concrete
