@@ -1201,6 +1201,22 @@ SPECS.append(CorpusSpec(
     ),
 ))
 
+SPECS.append(CorpusSpec(
+    id="social_insurance_handling_article_26", local_file="social_insurance_handling_article_26.md",
+    lawrefbook_path="", china_law_path="",
+    title_zh="社会保险经办条例（第二十六条节录）",
+    title_en="Regulations on Social Insurance Administration (Article 26 excerpt)",
+    norm_level="adminRegulation", enacted_date="2023-08-16", amended_date="2023-08-16",
+    effective_date="2023-12-01", expected_start_article=26,
+    document_number="国务院令第765号",
+    official_source=OfficialSource(
+        url="https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693",
+        body_selector="class:conter-bottom", start_marker="第二十六条",
+        end_marker="对涉嫌丧失社会保险待遇享受资格后继续享受待遇的",
+        expected_text_sha256="617a1c458547e8959f23d4bb94497dba156b26dc158e5e10cdae84a24ef98c7a",
+    ),
+))
+
 # Consumer fraud: official full-text editions, issue #189.
 SPECS.extend([
     CorpusSpec(

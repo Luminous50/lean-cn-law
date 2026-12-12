@@ -528,6 +528,14 @@
 
 <!-- phase:v0.3 -->
 
+## 基本养老金领取资格核验与停止发放
+
+[《社会保险经办条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)（国务院令第765号，2023年12月1日起施行）[第26条两款](../corpus/social_insurance_handling_article_26.md)适用于社会保险待遇。这里限于同一退休人员的基本养老金。[Lean 模型](../CnLaw/Semantics/PensionVerification.lean)按阶段记录触发的权限和义务，各项独立待核。
+
+- 第1款要求经办机构核验资格。输入本轮全部已用方式的结果。有记录且每种方式均无法确认时，可以委托用人单位或第三方机构核实。空记录或结果缺失且无肯定结果时待核（`delegation_iff`、`delegation_pending_iff`）。
+- 第2款前句要求对涉嫌丧失资格后仍享受待遇的情形调查核实。继续领取指涉嫌丧失资格之后的领取，两个条件缺一不能推出该义务（`investigation_iff`）。本条未明定调查期间可暂停发放或可要求个人补交材料。
+- 第2款后句以经调查确认不符合资格为停止发放的条件。调查结论缺失或尚未作出时待核（`stop_iff`、`stop_pending_iff`）。本模型不判断其他停发依据，也不把待核解释为必须继续发放。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

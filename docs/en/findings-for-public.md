@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does one failed self-service check mean pension payments must stop?
+
+A retiree’s self-service check fails and data matching cannot confirm eligibility either. Under [Article 26 of the Regulations on Social Insurance Administration](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693), the agency may ask the employer or a third-party institution to verify eligibility. Those two results alone do not require payment to stop. If the retiree continues to collect benefits after a suspected loss of eligibility, the agency must investigate. Payment stops under this provision once the investigation confirms ineligibility. [Lean example](../../CnLaw/Semantics/PensionVerification.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

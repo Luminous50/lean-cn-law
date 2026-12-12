@@ -206,6 +206,8 @@ import CnLaw
 #print axioms CnLaw.Generated.trade_union_law_interp_increasing_ok
 #print axioms CnLaw.Generated.work_injury_admin_interp_numbering_ok
 #print axioms CnLaw.Generated.work_injury_admin_interp_increasing_ok
+#print axioms CnLaw.Generated.social_insurance_handling_article_26_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_handling_article_26_increasing_ok
 #print axioms CnLaw.Generated.work_injury_regulation_article_17_numbering_ok
 #print axioms CnLaw.Generated.work_injury_regulation_article_17_increasing_ok
 #print axioms CnLaw.Generated.public_institution_personnel_interp_numbering_ok
@@ -2781,3 +2783,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+-- 《社会保险经办条例》第26条
+#print axioms CnLaw.Semantics.PensionVerification.delegation_iff
+#print axioms CnLaw.Semantics.PensionVerification.delegation_pending_iff
+#print axioms CnLaw.Semantics.PensionVerification.investigation_iff
+#print axioms CnLaw.Semantics.PensionVerification.investigation_pending_iff
+#print axioms CnLaw.Semantics.PensionVerification.stop_iff
+#print axioms CnLaw.Semantics.PensionVerification.stop_pending_iff
+#print axioms CnLaw.Semantics.PensionVerification.suspicion_pending
+#print axioms CnLaw.Semantics.PensionVerification.failed_self_service

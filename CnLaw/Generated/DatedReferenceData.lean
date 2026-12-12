@@ -94,6 +94,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "shanghai_resident_pension_implementation", 20240501, some (20290501, .expired)⟩,
   ⟨.corpus "shanghai_resident_pension_subsidy", 20240501, some (20290501, .expired)⟩,
   ⟨.corpus "social_insurance_fund_advance_measures", 20181214, none⟩,
+  ⟨.corpus "social_insurance_handling_article_26", 20231201, none⟩,
   ⟨.corpus "social_insurance_law", 20181229, none⟩,
   ⟨.corpus "social_insurance_law_implementation", 20110701, none⟩,
   ⟨.corpus "trade_union_law_interp", 20210101, none⟩,

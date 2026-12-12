@@ -105,6 +105,7 @@ MODULE_NAMES: Dict[str, str] = {
     "public_institution_service_reply": "PublicInstitutionServiceReply",
     "trade_union_law_interp": "TradeUnionLawInterp",
     "work_injury_admin_interp": "WorkInjuryAdminInterp",
+    "social_insurance_handling_article_26": "SocialInsuranceHandlingArticle26",
     "work_injury_regulation_article_17": "WorkInjuryRegulationArticle17",
     "public_institution_personnel_interp": "PublicInstitutionPersonnelInterp",
     "beneficial_ownership_measures": "BeneficialOwnershipMeasures",

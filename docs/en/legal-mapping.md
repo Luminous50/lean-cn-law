@@ -528,6 +528,14 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Verifying basic pension eligibility and stopping payment
+
+[Article 26](../../corpus/social_insurance_handling_article_26.md) of the [Regulations on Social Insurance Administration](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) (State Council Order No. 765, effective 1 December 2023) covers social insurance benefits. The [Lean model](../../CnLaw/Semantics/PensionVerification.lean) tracks one retiree’s basic pension. It evaluates each stage separately.
+
+- Paragraph 1 requires the agency to verify eligibility. The input covers all methods used in this round. If at least one was used and all were inconclusive, the agency may entrust verification to the employer or a third-party institution. An empty record or a missing result with no positive confirmation leaves this question open (`delegation_iff`, `delegation_pending_iff`).
+- Under paragraph 2, sentence 1, the agency must investigate suspected loss of eligibility followed by continued receipt of benefits. Both conditions matter (`investigation_iff`). Article 26 gives no express authority to suspend payments during investigation or demand additional documents from the individual.
+- Under paragraph 2, sentence 2, payment stops when the investigation confirms ineligibility. A missing or pending finding leaves that determination open (`stop_iff`, `stop_pending_iff`). This does not establish a duty to continue payment. Other grounds for stopping payment are outside the model.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`
