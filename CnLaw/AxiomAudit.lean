@@ -6692,3 +6692,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_over_taken_returns_none
 #print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_concrete_tiers_and_none
 #print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_concrete_split_conservation
+
+-- 《工伤保险条例》第 39 条第 1 款第（一）（三）项丧葬补助金与一次性工亡补助金
+#print axioms CnLaw.Semantics.WorkInjuryDeathLumpSum.art39_funeral_exact
+#print axioms CnLaw.Semantics.WorkInjuryDeathLumpSum.art39_one_time_exact
+#print axioms CnLaw.Semantics.WorkInjuryDeathLumpSum.art39_combined_total_conserved
+#print axioms CnLaw.Semantics.WorkInjuryDeathLumpSum.art39_no_double_counting
+#print axioms CnLaw.Semantics.WorkInjuryDeathLumpSum.art39_funeral_monotone
+#print axioms CnLaw.Semantics.WorkInjuryDeathLumpSum.art39_one_time_monotone
+#print axioms CnLaw.Semantics.WorkInjuryDeathLumpSum.art39_combined_monotone
+#print axioms CnLaw.Semantics.WorkInjuryDeathLumpSum.art39_funeral_linear_increment
+#print axioms CnLaw.Semantics.WorkInjuryDeathLumpSum.art39_one_time_linear_increment
+#print axioms CnLaw.Semantics.WorkInjuryDeathLumpSum.art39_positive_params_yield_positive_grants
+#print axioms CnLaw.Semantics.WorkInjuryDeathLumpSum.art39_missing_death_fact_returns_none
+#print axioms CnLaw.Semantics.WorkInjuryDeathLumpSum.art39_non_work_death_not_applicable
+#print axioms CnLaw.Semantics.WorkInjuryDeathLumpSum.art39_missing_wage_returns_none
+#print axioms CnLaw.Semantics.WorkInjuryDeathLumpSum.art39_missing_income_returns_none
+#print axioms CnLaw.Semantics.WorkInjuryDeathLumpSum.art39_concrete_lump_sum_example
+#print axioms CnLaw.Semantics.WorkInjuryDeathLumpSum.art39_concrete_negative_none_and_increment
