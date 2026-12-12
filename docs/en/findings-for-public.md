@@ -817,6 +817,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can a worker seek wages from both companies if they agreed that A would pay?
+
+Affiliates A and B employ a worker in turn without a written employment contract. The evidence places both within item (2) of the first paragraph of [Article 3 of Labor Disputes Interpretation II](../../corpus/labor_dispute_interp2.md#L15-L21). Even if the companies lawfully agreed that A would pay wages, the court should support the worker’s claim for payment by both once lack of consent is established.
+
+If consent remains unclear, the [model](../../CnLaw/Semantics/LaborAffiliatePayment.lean) leaves the question open. If the worker agreed to that lawful arrangement, the exception in the second paragraph applies. A wage arrangement alone cannot settle a separate claim for benefits.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

@@ -528,6 +528,13 @@
 
 <!-- phase:v0.3 -->
 
+## 关联单位混同用工中的共同支付请求
+
+[最高法劳动争议解释（二）](https://www.court.gov.cn/fabu/xiangqing/472691.html)（法释〔2025〕12号，2025年9月1日施行）[第3条第1款第（二）项及第2款](../corpus/labor_dispute_interp2.md#L15-L21)。[Lean 模型](../CnLaw/Semantics/LaborAffiliatePayment.lean)按同一劳动者、同组单位、同一期间逐项核验给付请求。个案时际适用及用工管理、工时、工作内容、报酬支付、社保缴费等因素的综合认定由外部提供。
+
+- `scope_iff`、`outside_iff` 核对多个关联单位交替或同时用工、未订立书面劳动合同、符合前款第二项用工事实及劳动者请求共同支付等前提。任一前提确定不成立即超出模型范围。
+- `support_iff`、`exception_iff`、`pending_iff` 区分支持、但书和未决。前提成立后，依法约定和劳动者同意缺一即可排除但书。两者均成立时仅停止由本款推出支持，不能据此判定全面免责。模型不判定连带责任或内部份额。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

@@ -7,6 +7,16 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- SPC Labor Disputes Interpretation II, Article 3(2).
+#print axioms CnLaw.Semantics.LaborAffiliatePayment.source_locations_exist
+#print axioms CnLaw.Semantics.LaborAffiliatePayment.scope_iff
+#print axioms CnLaw.Semantics.LaborAffiliatePayment.outside_iff
+#print axioms CnLaw.Semantics.LaborAffiliatePayment.support_iff
+#print axioms CnLaw.Semantics.LaborAffiliatePayment.exception_iff
+#print axioms CnLaw.Semantics.LaborAffiliatePayment.pending_iff
+#print axioms CnLaw.Semantics.LaborAffiliatePayment.support_without_consent
+#print axioms CnLaw.Semantics.LaborAffiliatePayment.wage_consent_boundary
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff
