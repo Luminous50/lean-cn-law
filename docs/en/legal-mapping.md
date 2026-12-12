@@ -1150,6 +1150,22 @@ The 2012 revision of the Labor Contract Law took effect on July 1, 2013. Article
 With 90 direct hires and 10 dispatched workers, `10/100 = 10%` is within the cap. One more dispatched worker, including a nominally outsourced worker found to be dispatched, gives `11/101 > 10%`. One more genuinely outsourced worker leaves the ratio at `10/100`. The theorem `at_cap_then_one_more` proves that at any positive workforce exactly at the cap, one further worker counted under Article 27 breaches it if direct headcount stays fixed. Article 25 also addresses temporary, auxiliary and substitute positions. The model checks only the ratio, not job classification, contracts, sanctions or case-specific liability. This verifies existing rules and adds neither a defect finding nor a proposed amendment. [Lean model](../../CnLaw/Semantics/LaborDispatchRatio.lean) · [MOHRSS Labor Relations Department Q&A](https://rst.ln.gov.cn/rst/zxzx/ldgx/2C16CCA86098493D85AE5710378542C6/index.shtml) · [Issue #304](https://github.com/lean-cn-law/lean-cn-law/issues/304)
 ---
 
+## Social insurance for cross-regional labor dispatch (Articles 18–19)
+
+Chapter V of the [Interim Provisions on Labor Dispatch](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20240813/t0035_1427021.html) (MOHRSS Order No. 22, issued January 24, 2014, effective March 1, 2014) addresses confirmed cross-regional dispatch. The [model](../../CnLaw/Semantics/LaborDispatchInsurance.lean) relies on a scope determination under Articles 2, 26 and 27. Article 26 excludes cases where an employer sends its own workers abroad to work or to provide labor to households or natural persons. Arrangements such as outsourcing found to constitute dispatch are covered. Article 25 exempts certain arrangements from job and ratio restrictions only.
+
+For an agency in City A dispatching a worker to a host in City B, Article 18 requires enrollment in B and contributions under B’s rules (`region_iff`). National rules govern benefits. The two paragraphs of Article 19 determine who handles enrollment and pays contributions.
+
+| Agency branch in City B | Who handles both duties | Theorem |
+|---|---|---|
+| Established | The local branch | `local_branch_iff` |
+| Absent | The host on the agency’s behalf | `host_as_agent_iff` |
+| Unverified | Only the handler remains open. Enrollment stays in B. | `handler_pending_iff` |
+
+The chapter supplies no handler for same-region or other out-of-scope cases (`outside_iff`) or pending scope determinations (`scope_pending_iff`). The model leaves geographic classification, ultimate cost allocation and benefit amounts to separate assessment.
+
+---
+
 ## Civil Code Co-Ownership Disposal & Preemptive Right Rules (`CnLaw/Semantics/CoOwnershipPreemption.lean`)
 
 Corpus sources: `corpus/civil_code_property.md` (Arts. 301, 305, 306) and `corpus/civil_code_property_interp1.md` (Arts. 9, 11, 12, 13). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.

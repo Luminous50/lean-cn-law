@@ -379,6 +379,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborDispatchRatio.at_cap_then_one_more
 #print axioms CnLaw.Semantics.LaborDispatchRatio.acceptance
 
+-- Interim Provisions on Labor Dispatch, Arts. 18–19.
+#print axioms CnLaw.Semantics.LaborDispatchInsurance.outside_iff
+#print axioms CnLaw.Semantics.LaborDispatchInsurance.scope_pending_iff
+#print axioms CnLaw.Semantics.LaborDispatchInsurance.region_iff
+#print axioms CnLaw.Semantics.LaborDispatchInsurance.local_branch_iff
+#print axioms CnLaw.Semantics.LaborDispatchInsurance.host_as_agent_iff
+#print axioms CnLaw.Semantics.LaborDispatchInsurance.handler_pending_iff
+
 -- Standard-hours overtime (Labor Law Art. 44 and MOHRSS Notice [2025] No. 2)
 #print axioms CnLaw.Semantics.LaborOvertime.notice_divisors
 #print axioms CnLaw.Semantics.LaborOvertime.unavailable_iff

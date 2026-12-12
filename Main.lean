@@ -48,6 +48,18 @@ private def showEmployeePensionPaymentMonths : IO Unit := do
       | throw (IO.userError "职工个人账户养老金算例应命中计发月数表")
     IO.println s!"    - 账户储存额 139,000 元，已核定 {years} 周岁：计发月数 {r.paymentMonths}，月标准 {formatExactFen r.balanceFen r.paymentMonths}。"
 
+open CnLaw.Semantics.LaborDispatchInsurance in
+private def showDispatchInsurance : IO Unit := do
+  IO.println "《劳务派遣暂行规定》第18、19条：甲市向乙市跨地区派遣"
+  for (branch, fact) in [(LocalBranch.absent, "未设"), (.established, "已设"), (.unknown, "待核")] do
+    let .enrollAndPayUnderLocalRules city handler := assess (.crossRegional "乙市") branch
+      | throw (IO.userError "跨地区派遣应确定参保地")
+    let who := match handler with
+      | .localBranch => "当地分支机构办理"
+      | .hostForDispatchAgency => "用工单位代派遣单位办理"
+      | .pending => "经办主体待核"
+    IO.println s!"    - 当地分支机构{fact}：在{city}参保，按{city}规定缴费，{who}"
+
 open CnLaw.Semantics.LaborDispatchRatio in
 private def showDispatchRatio : IO Unit := do
   let atCap : Counts := ⟨90, 10, 0, 0⟩
@@ -609,6 +621,7 @@ def main : IO Unit := do
 
   showEmployeePensionPaymentMonths
   showDispatchRatio
+  showDispatchInsurance
   IO.println "《民法典》第301/305-306条按份共有处分门槛与优先购买权分层期限"
   IO.println s!"    - 100份中66份 vs 67份处分: {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 66, 100, 0, 0⟩} vs {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 67, 100, 0, 0⟩}"
   IO.println s!"    - 第306条二人竞合按40:20比例分30份: {repr (CnLaw.Semantics.CoOwnershipPreemption.allocateCompetingPreemption 30 40 20)}"

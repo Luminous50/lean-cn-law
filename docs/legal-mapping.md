@@ -1150,6 +1150,22 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 90 名直签加 10 名派遣为 `10/100 = 10%`，未超限。增 1 名派遣（包括另 1 名已查明实为派遣的名义外包人员）是 `11/101 > 10%`。如额外 1 人属于真正外包，仍为 `10/100`。`at_cap_then_one_more` 证明任何正用工总量恰达上限时，同一单位直签人数不变，增加 1 名按第 27 条计入的派遣人员即超限。第 25 条也涉及岗位“三性”限制，但模型仅核验比例，不判断岗位、合同、处罚或个案责任。这是现行规则核验，不新增缺陷或修法建议。 [Lean 模型](../CnLaw/Semantics/LaborDispatchRatio.lean) · [人社部劳动关系司答记者问](https://rst.ln.gov.cn/rst/zxzx/ldgx/2C16CCA86098493D85AE5710378542C6/index.shtml) · [议题 #304](https://github.com/lean-cn-law/lean-cn-law/issues/304)
 ---
 
+## 跨地区劳务派遣的社会保险（第 18、19 条）
+
+[《劳务派遣暂行规定》](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20240813/t0035_1427021.html)（人社部令第 22 号，2014 年 1 月 24 日公布，3 月 1 日起施行）第五章适用于已核定的跨地区派遣。[模型](../CnLaw/Semantics/LaborDispatchInsurance.lean)由调用方按第 2、26、27 条核定适用范围。第 26 条排除用人单位将本单位劳动者派往境外工作或派往家庭、自然人处提供劳动的情形，名为外包等但查明实为派遣的按派遣处理。第 25 条的岗位和比例豁免不扩及本章。
+
+以甲市派遣单位向乙市用工单位派遣为例，第 18 条要求在乙市参保，按乙市规定缴费（`region_iff`），待遇按国家规定享受。第 19 条两款区分谁办理参保手续并缴费。
+
+| 派遣单位在乙市的分支机构 | 经办主体 | 定理 |
+|---|---|---|
+| 已设 | 乙市分支机构 | `local_branch_iff` |
+| 未设 | 用工单位代派遣单位办理 | `host_as_agent_iff` |
+| 情况待核 | 仅主体待核，参保地仍为乙市 | `handler_pending_iff` |
+
+同地区等范围外情形（`outside_iff`）与适用前提待核（`scope_pending_iff`）均不据本章指定主体。模型不以地名差异认定跨地区，不推断费用最终负担或待遇金额。
+
+---
+
 ## 《民法典》按份共有处分与优先购买权分层规则（`CnLaw/Semantics/CoOwnershipPreemption.lean`）
 
 语料依据：`corpus/civil_code_property.md`（第 301、305、306 条）与 `corpus/civil_code_property_interp1.md`（第 9、11、12、13 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
