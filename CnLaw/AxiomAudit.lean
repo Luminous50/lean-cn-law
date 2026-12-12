@@ -6582,3 +6582,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.EstateAdministrator.art1149_remuneration_fen_conserved
 #print axioms CnLaw.Semantics.EstateAdministrator.art1145_art1146_cascade_concrete
 #print axioms CnLaw.Semantics.EstateAdministrator.art1148_art1149_liability_and_fee_concrete
+
+-- 《民法典》侵权责任编精神损害赔偿双轨构成要件与数额守恒（第 1183 条）
+#print axioms CnLaw.Semantics.MoralDamages.art1183_tracks_mutually_exclusive
+#print axioms CnLaw.Semantics.MoralDamages.art1183_p1_ordinary_negligence_sufficient
+#print axioms CnLaw.Semantics.MoralDamages.art1183_p1_any_fault_sufficient
+#print axioms CnLaw.Semantics.MoralDamages.art1183_p2_intent_or_gross_negligence_eligible
+#print axioms CnLaw.Semantics.MoralDamages.art1183_p2_ordinary_negligence_barred
+#print axioms CnLaw.Semantics.MoralDamages.art1183_legal_person_barred
+#print axioms CnLaw.Semantics.MoralDamages.art1183_ordinary_property_barred
+#print axioms CnLaw.Semantics.MoralDamages.art1183_serious_distress_required
+#print axioms CnLaw.Semantics.MoralDamages.art1183_claim_right_iff
+#print axioms CnLaw.Semantics.MoralDamages.art1183_classify_sound
+#print axioms CnLaw.Semantics.MoralDamages.art1183_unspecified_amount_preserved_none
+#print axioms CnLaw.Semantics.MoralDamages.art1183_barred_claim_yields_none
+#print axioms CnLaw.Semantics.MoralDamages.art1183_valid_claim_preserves_ceiling
+#print axioms CnLaw.Semantics.MoralDamages.art1183_fen_conservation
+#print axioms CnLaw.Semantics.MoralDamages.art1183_track1_and_legal_person_concrete
+#print axioms CnLaw.Semantics.MoralDamages.art1183_track2_fault_boundary_concrete

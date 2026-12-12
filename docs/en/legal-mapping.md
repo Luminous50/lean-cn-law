@@ -5137,3 +5137,19 @@ Corpus source: `corpus/civil_code_succession.md` (Arts. 1145-1149, lines 137-157
 | Arts. 1145-1149: concrete `decide` examples for cascade, dispute petition, liability standard, and remuneration | `determineStatutoryAdministrator`, `canApplyCourtDesignation`, `isAdministratorLiable`, `payableRemunerationOptFen`, `estateAfterRemunerationFen` | `art1145_art1146_cascade_concrete`, `art1148_art1149_liability_and_fee_concrete` |
 
 **Scope boundaries:** Not modeled: urban/rural jurisdiction split between civil affairs departments and village committees, judicial discretion in court designation, case-by-case fault fact-finding, and remuneration rate valuation. Non-overlapping and complementary to `Succession/Basic.lean`, `EstateDebts.lean`, `LegacyAcceptance.lean`, `WillFormalityRequirements.lean`, sibling `EstatePartitionFirst`, `ReservedShareHeirs`, `TestamentaryBequestDiscretion`, and `PerformanceDeposit.lean` (which only mentions estate administrator as a deposit notice recipient).
+
+---
+
+## Civil Code Moral Damages Dual Tracks and Fen Conservation (`CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Art. 1183, lines 63-65, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1183 para. 1: natural-person personal-rights track (ordinary negligence and any fault degree suffice) and mutual exclusivity | `VictimType`, `InfringedInterest`, `FaultDegree`, `MoralDamagesTrack`, `eligibleTrack1`, `classifyMoralDamages` | `art1183_tracks_mutually_exclusive`, `art1183_p1_ordinary_negligence_sufficient`, `art1183_p1_any_fault_sufficient` |
+| Art. 1183 para. 2: specific object with personal significance track (intent/gross negligence required; ordinary negligence/no fault barred) | `isIntentOrGrossNegligence`, `eligibleTrack2` | `art1183_p2_intent_or_gross_negligence_eligible`, `art1183_p2_ordinary_negligence_barred` |
+| Art. 1183: legal-person exclusion, ordinary-property exclusion, serious-mental-distress prerequisite, biconditional, and track soundness | `isNaturalPerson`, `MoralDamagesCase`, `canClaimMoralDamages` | `art1183_legal_person_barred`, `art1183_ordinary_property_barred`, `art1183_serious_distress_required`, `art1183_claim_right_iff`, `art1183_classify_sound` |
+| Art. 1183: claimed amount ceiling (`Option Nat` in fen), explicit `none` preservation, and universal fen conservation | `recoverableClaimCeilingFen`, `awardedMoralDamagesFen`, `unrecoveredClaimFen`, `awardedOrZeroFen`, `unrecoveredOrZeroFen` | `art1183_unspecified_amount_preserved_none`, `art1183_barred_claim_yields_none`, `art1183_valid_claim_preserves_ceiling`, `art1183_fen_conservation` |
+| Art. 1183: concrete `decide` examples for Track 1 and Track 2 boundaries | `classifyMoralDamages`, `canClaimMoralDamages`, `awardedMoralDamagesFen`, `unrecoveredClaimFen` | `art1183_track1_and_legal_person_concrete`, `art1183_track2_fault_boundary_concrete` |
+
+**Scope boundaries:** Not modeled: case-by-case factual standards for serious mental distress, judicial identification of specific objects with personal significance, evidentiary grading of fault degrees, discretionary quantification of moral damages, or contractual concurrence under Art. 996. Non-overlapping and complementary to `LiabilityBoundaries.lean` (Arts. 1176, 1198, 1217) and `PersonalInjuryDamages.lean` (pecuniary bodily-injury compensation).
