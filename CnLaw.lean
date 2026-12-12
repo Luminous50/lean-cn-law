@@ -127,6 +127,7 @@ import CnLaw.Semantics.CoOwnershipPreemption
 import CnLaw.Semantics.CollectiveDistributionRemedies
 import CnLaw.Semantics.CompanyBoardRecusal
 import CnLaw.Semantics.CompanyForfeitureLifecycle
+import CnLaw.Semantics.CompanyFormation
 import CnLaw.Semantics.CompanyLaw
 import CnLaw.Semantics.CompanyReservesWaterfall
 import CnLaw.Semantics.CompanyTransactions

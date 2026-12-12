@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## LLC contribution shortfalls at formation
+
+A owed RMB 1 million at formation under the articles and paid RMB 600,000. A, B and C were the founding shareholders. D joined later. Under Article 50 of the Company Law, A, B and C share joint and several liability for a single RMB 400,000 shortfall. After B pays RMB 150,000 toward it, only RMB 250,000 remains recoverable in total. D incurs no liability under this provision merely by joining later. [Lean](../../CnLaw/Semantics/CompanyFormation.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

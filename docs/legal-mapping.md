@@ -528,6 +528,19 @@
 
 <!-- phase:v0.3 -->
 
+## 有限责任公司设立时的出资缺口
+
+[《公司法》](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)（2023年修订，2024年7月1日起施行）第四十七至五十条。以本版适用且已核对出资特别规定为前提。同一出资项目只选一个分支。按章程设立时应实际缴纳的部分扣除实缴额。已实际出资的非货币财产，只有实际价额显著低于认缴额才计入差额。价额较低但显著性待认定时暂不输出金额，不设百分比。排除未届期认缴、设立后增资及转股责任。
+
+[《民法典》](https://www.moj.gov.cn/pub/sfbgw/zwgkztzl/2025nianzhuanti/2025mfdxcy/)（2021年1月1日起施行）第五百二十条第一款。对同一缺口本金，各方已核实的每笔清偿只录入一次，单位为分。不处理赔偿、其他消灭事由及内部追偿。一人公司无其他设立股东，连带额度为零不免除本人出资义务。
+
+[Lean](../CnLaw/Semantics/CompanyFormation.lean) · `CnLaw.Semantics.CompanyFormation`
+
+- 条款定位 — `sources`
+- 缺口 — `charter_positive` · `property_positive` · `pending_iff` · `excluded`
+- 设立股东与后入者 — `joint_iff` · `no_partner` · `later_invariant`
+- 清偿 — `credit_exact` · `shared_balance` · `formation_example`
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

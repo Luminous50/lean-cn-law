@@ -3000,3 +3000,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Company Law Art. 50 and Civil Code Art. 520(1).
+#print axioms CnLaw.Semantics.CompanyFormation.sources
+#print axioms CnLaw.Semantics.CompanyFormation.charter_positive
+#print axioms CnLaw.Semantics.CompanyFormation.property_positive
+#print axioms CnLaw.Semantics.CompanyFormation.pending_iff
+#print axioms CnLaw.Semantics.CompanyFormation.excluded
+#print axioms CnLaw.Semantics.CompanyFormation.joint_iff
+#print axioms CnLaw.Semantics.CompanyFormation.no_partner
+#print axioms CnLaw.Semantics.CompanyFormation.later_invariant
+#print axioms CnLaw.Semantics.CompanyFormation.credit_exact
+#print axioms CnLaw.Semantics.CompanyFormation.shared_balance
+#print axioms CnLaw.Semantics.CompanyFormation.formation_example
