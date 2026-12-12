@@ -276,3 +276,7 @@
 国发〔2005〕38号第六部分第二段与附件的规则复算。国务院原附表与政府转载表格的 31 组数据逐项核对，正文和附表分别锁定 SHA-256。模型核验整岁范围、正除数、缺少事实、精确金额及两组算例，不增加漏洞定性或修法建议。 [议题 #361](https://github.com/lean-cn-law/lean-cn-law/issues/361) · [第三阶段条文映射](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#职工个人账户养老金的计发月数)
 
 独立复核另用精确分数对照，交由 Lean 内核复查全表 31 项除数、93 项金额和 6 项边界算例。初审发现两项生成骨架定理未登记，已补入公理审计。
+
+## 广东工伤死亡待遇的基准年度
+
+[第35条核验 #823](https://github.com/lean-cn-law/lean-cn-law/issues/823)初审指出，同一组工资只能用于等基数对照。对照[粤人社规〔2025〕21号](https://www.shantou.gov.cn/stsshbxjj/zwgk/sbzc/gfxwj/content/post_2455534.html)第147、149条后，期内与期满后分别输入工伤发生时、死亡时的上年度工资，另标明按月领取伤残津贴和待遇竞合择一的经办边界。

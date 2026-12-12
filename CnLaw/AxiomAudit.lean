@@ -2962,3 +2962,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_shares_conserved
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_bad_faith_bars_good_faith_relief
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_liability_iff
+
+-- Guangdong work injury insurance, Articles 35 and 64 (2019).
+#print axioms CnLaw.Semantics.GuangdongInjuryDeath.allThree_iff
+#print axioms CnLaw.Semantics.GuangdongInjuryDeath.firstTwo_iff
+#print axioms CnLaw.Semantics.GuangdongInjuryDeath.pending_iff
+#print axioms CnLaw.Semantics.GuangdongInjuryDeath.outside_iff
+#print axioms CnLaw.Semantics.GuangdongInjuryDeath.assessment_iff
+#print axioms CnLaw.Semantics.GuangdongInjuryDeath.funeral_pending_iff
+#print axioms CnLaw.Semantics.GuangdongInjuryDeath.lumpSum_pending_iff
+#print axioms CnLaw.Semantics.GuangdongInjuryDeath.funeral_exact
+#print axioms CnLaw.Semantics.GuangdongInjuryDeath.period_switch
+#print axioms CnLaw.Semantics.GuangdongInjuryDeath.fourth_fifth_boundary
+#print axioms CnLaw.Semantics.GuangdongInjuryDeath.examples

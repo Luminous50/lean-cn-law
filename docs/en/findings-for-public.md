@@ -1194,3 +1194,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Which Guangdong death benefits remain after paid suspension ends?
+
+Under Article 35 of the [2019 amended Guangdong regulation](https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html), close relatives have three benefit items if a disabled worker dies from the work injury during paid suspension. Assuming an applicable monthly wage of CNY 9,000 and national urban per capita disposable income of CNY 50,000, the funeral grant is CNY 54,000 and the lump sum is CNY 1 million. Eligible dependants may also receive a pension. For a grade 3 worker who dies after expiry, paragraph 3 alone provides for the funeral grant and the dependant’s pension. Other grounds require separate assessment. [Rules and boundaries](legal-mapping.md#guangdong-death-benefits-during-and-after-paid-work-suspension)
