@@ -4825,3 +4825,19 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 965 条、第 963 条第 1 款：约定报酬优先、无约定时转合理报酬、双缺返 `none` 及分配守恒 | `baseRemunerationFen`, `unpaidClaimedFeeFen` | `art965_agreed_fee_takes_precedence`, `art965_fallback_to_reasonable_fee_when_agreed_none`, `art965_both_fees_none_returns_none`, `art965_remuneration_allocation_conserved`, `art965_fee_resolution_concrete` |
 
 **建模边界：**本模块不建模交易机会是否具独家性或可公开获取的事实认定、多家房产中介提供同一房源时的因果关系判断、借用近亲属或关联主体名义订立合同的实质主体认定、第 963 条第 1 款合理报酬的劳务估价，以及违约金酌减或第 964 条必要费用请求。
+
+---
+
+## 《民法典》隐瞒重大疾病可撤销婚姻与一年除斥期间（`CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriage.lean`）
+
+语料依据：`corpus/civil_code_family.md`（第 1053 条，第 67–69 行）及 `corpus/civil_code_general.md`（第 201 条第 1 款，第 803 行），全条逐字引用。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1053 条第 1 款：一方患有重大疾病且婚前未如实告知的撤销事由充要条件及排除情形 | `ConcealedIllnessCase`, `hasAnnulmentGround`, `canAnnulMarriage` | `art1053_ground_iff`, `art1053_no_illness_no_ground`, `art1053_disclosed_no_ground` |
+| 第 1053 条第 2 款：知道之日或请求之日缺失（`Option Nat` 为 `none`）的未起算与未请求分支 | `isTimelyRequest`, `evaluateAnnulment`, `AnnulmentStatus` | `art1053_knowDay_none_not_started`, `art1053_requestDay_none_not_requested` |
+| 第 1053 条第 2 款、第 201 条第 1 款：知道当日不计入、次日起算、第 365 日有效与第 366 日届满消灭（平年整日算术近似 365 日） | `oneYearDays`, `withinOneYearWindow` | `art1053_art201_know_day_excluded`, `art1053_art201_next_day_included`, `art1053_last_day_included`, `art1053_after_expiry_excluded` |
+| 期间长度守恒、时点三分互斥穷尽与状态机一致性不变量 | `withinOneYearWindow`, `evaluateAnnulment`, `canAnnulMarriage` | `art1053_window_span_conserved`, `art1053_temporal_partition_conserved`, `art1053_status_valid_iff_can_annul`, `art1053_status_expired_iff` |
+| 起算与届满两侧及空值分支具体算例 | `ConcealedIllnessCase`, `evaluateAnnulment`, `canAnnulMarriage` | `art1053_start_and_end_concrete`, `art1053_ground_and_none_concrete` |
+
+**建模边界：**本模块不建模重大疾病的医学范围认定、是否属于应当知道的事实认定、婚前如实告知的举证责任、第 203 条法定节假日顺延与自然年闰年对应日核定（个案适用的末日调整须另行核定），亦不建模第 1052 条胁迫撤销及第 1054 条婚姻被撤销后的财产分割、损害赔偿与子女抚养后果。与 `CivilTimeLimits.lean`（一般第 152、199 条）、`MarriageInvalidity.lean`（第 1047、1051 条无效婚姻）及 `DivorceCoolingOff.lean` / `DivorceRegistration.lean` / `DivorceLitigation.lean`（第 1076–1082 条离婚规则）分工互补。
