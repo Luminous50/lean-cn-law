@@ -764,11 +764,11 @@
 
 ### 《工伤保险条例》工伤认定双轨核验：突发疾病48小时视同工伤悬崖与上下班途中三要素（第十五条第一款第（一）项、第十四条第一款第（六）项、第十六条第一款第（一）项）
 
-本专题在 `CnLaw/Semantics/WorkInjuryFortyEightHours.lean` 中对《工伤保险条例》第十五条第一款第（一）项、第十四条第一款第（六）项与第十六条第一款第（一）项进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；法释〔2014〕9号第一条、第六条配套建模，与聚焦第三人侵权赔偿衔接的既有 `ThirdPartyWorkInjury.lean` 分工互补）。
+本专题在 `CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean` 中对《工伤保险条例》第十五条第一款第（一）项、第十四条第一款第（六）项与第十六条第一款第（一）项进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；法释〔2014〕9号第一条、第六条配套建模，与聚焦第三人侵权赔偿衔接的既有 `ThirdPartyWorkInjury.lean` 分工互补）。
 
-- **第十五条第一款第（一）项 48 小时闭区间悬崖**：以自发病（送医）时点起算的分钟数承载死亡时点（`Option Nat`，`none` 表示抢救中尚未死亡），核验 47:59（视同）、48:00 整（视同，含端点）、48:01（不视同）双向断崖，并全称证明视同工伤成立当且仅当死亡时点不超过 2880 分钟（[`forty_eight_hour_boundary_anchors`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`deemed_within_window_iff`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`sudden_illness_undetermined_death_not_deemed`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)）。
-- **第十四条第一款第（六）项三要素缺一不可**：上下班途中（法释〔2014〕9号第六条四种情形枚举 × 合理时间/合理路线外部事实）、交通事故、非本人主要责任（交警等有权机构认定的外部布尔）三项同时成立方认定为工伤，任一不成立即不认定；全称证明四种通勤情形在合理时间与合理路线成立时结论无差异（[`commute_accident_all_branches_concrete`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`commute_pattern_all_four_admissible`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`recognized_commute_iff_three_elements`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)）。
-- **第十六条第一款第（一）项排除优先与双轨互斥**：故意犯罪一经认定即不得认定为工伤或者视同工伤（排除优先于第十四条、第十五条实体要件），并全称证明突发疾病轨与通勤事故轨互斥、同一事件不可能既被视同又被认定（[`conclusion_paths_and_exclusion_anchors`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`intentional_crime_excludes_both_tracks`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`track_predicates_disjoint`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`conclude_mutually_exclusive`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)）。
+- **第十五条第一款第（一）项 48 小时闭区间悬崖**：以自发病（送医）时点起算的分钟数承载死亡时点（`Option Nat`，`none` 表示抢救中尚未死亡），核验 47:59（视同）、48:00 整（视同，含端点）、48:01（不视同）双向断崖，并全称证明视同工伤成立当且仅当死亡时点不超过 2880 分钟（[`forty_eight_hour_boundary_anchors`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)、[`deemed_within_window_iff`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)、[`sudden_illness_undetermined_death_not_deemed`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)）。
+- **第十四条第一款第（六）项三要素缺一不可**：上下班途中（法释〔2014〕9号第六条四种情形枚举 × 合理时间/合理路线外部事实）、交通事故、非本人主要责任（交警等有权机构认定的外部布尔）三项同时成立方认定为工伤，任一不成立即不认定；全称证明四种通勤情形在合理时间与合理路线成立时结论无差异（[`commute_accident_all_branches_concrete`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)、[`commute_pattern_all_four_admissible`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)、[`recognized_commute_iff_three_elements`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)）。
+- **第十六条第一款第（一）项排除优先与双轨互斥**：故意犯罪一经认定即不得认定为工伤或者视同工伤（排除优先于第十四条、第十五条实体要件），并全称证明突发疾病轨与通勤事故轨互斥、同一事件不可能既被视同又被认定（[`conclusion_paths_and_exclusion_anchors`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)、[`intentional_crime_excludes_both_tracks`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)、[`track_predicates_disjoint`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)、[`conclude_mutually_exclusive`](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean)）。
 
 
 ---
@@ -1117,11 +1117,11 @@
 
 ## 派遣出境工作时，国内工伤保险关系是否中止
 
-职工被派遣出境工作18个月，依法不能参加当地工伤保险。依[《工伤保险条例》第44条](https://xzfg.moj.gov.cn/front/law/detail?LawID=610)（2010年修订，2011年1月1日起施行），其国内工伤保险关系**不中止**。单凭出境时长无法判断是否中止。仅缺少参保记录，也不能认定职工无法参保。 [Lean](../CnLaw/Semantics/WorkInjuryOverseas.lean) · `unable_eighteen_months`
+职工被派遣出境工作18个月，依法不能参加当地工伤保险。依[《工伤保险条例》第44条](https://xzfg.moj.gov.cn/front/law/detail?LawID=610)（2010年修订，2011年1月1日起施行），其国内工伤保险关系**不中止**。单凭出境时长无法判断是否中止。仅缺少参保记录，也不能认定职工无法参保。 [Lean](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryOverseas.lean) · `unable_eighteen_months`
 
 ## 借调单位答应负担费用，谁承担工伤保险责任？
 
-甲单位的职工借调到乙单位，期间受到工伤事故伤害。即使双方约定乙负担费用，依[《工伤保险条例》第43条第3款](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)，仍由甲承担工伤保险责任。没有约定，结论相同。两单位可以商定补偿办法。[模型](../CnLaw/Semantics/WorkInjurySecondment.lean)不判断约定效力，也不计算各项待遇由谁实际支付多少。
+甲单位的职工借调到乙单位，期间受到工伤事故伤害。即使双方约定乙负担费用，依[《工伤保险条例》第43条第3款](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)，仍由甲承担工伤保险责任。没有约定，结论相同。两单位可以商定补偿办法。[模型](../CnLaw/Semantics/Social/WorkInjury/WorkInjurySecondment.lean)不判断约定效力，也不计算各项待遇由谁实际支付多少。
 
 ## 深圳离职时，月薪和季度工资要一起结清吗？
 
@@ -1453,11 +1453,11 @@
 
 ### 第三人直接向医院支付医疗费，会影响哪些工伤待遇？
 
-假设职工因第三人原因构成工伤，已经起诉第三人，经办机构以此为由拒付。一笔1万元的医疗费中，经核实第三人向医院支付了4,000元，第八条第三款的例外就覆盖这4,000元，余下6,000元须按待遇条件审查。医院收款这一事实本身不能证明职工或其近亲属已获得民事赔偿。若经办机构所称的诉讼经查并不存在，该理由与事实矛盾；是否起诉仍待查，应核实证据；确属其他拒付理由，则另行审查。以上判断均不直接核发待遇。[工伤保险行政案件规定第八条](../corpus/work_injury_admin_interp.md) · [模型与算例](../CnLaw/Semantics/ThirdPartyWorkInjury.lean)
+假设职工因第三人原因构成工伤，已经起诉第三人，经办机构以此为由拒付。一笔1万元的医疗费中，经核实第三人向医院支付了4,000元，第八条第三款的例外就覆盖这4,000元，余下6,000元须按待遇条件审查。医院收款这一事实本身不能证明职工或其近亲属已获得民事赔偿。若经办机构所称的诉讼经查并不存在，该理由与事实矛盾；是否起诉仍待查，应核实证据；确属其他拒付理由，则另行审查。以上判断均不直接核发待遇。[工伤保险行政案件规定第八条](../corpus/work_injury_admin_interp.md) · [模型与算例](../CnLaw/Semantics/Social/WorkInjury/ThirdPartyWorkInjury.lean)
 
 ### 广东八级工伤职工离职，两笔补助分别由谁支付？
 
-按[广东省工伤保险条例](https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html)（2019年修正）第32条第2款、第33条及第64条，假设正常参保的八级职工依法解除劳动关系，未享受基本养老保险待遇且无其他排除情形。本人工资为7000元，离职前十二个月内实际缴费8个月，缴费工资共64000元，月均8000元。假设两期适用的省均资均为10000元，市标不更高。8000元在6000至30000元之间且高于7000元，因此基金付4个月医疗补助32000元，单位付15个月就业补助120000元。若已享受基本养老保险待遇或职工死亡，该款不适用。[Lean](../CnLaw/Semantics/GuangdongInjuryExit.lean)
+按[广东省工伤保险条例](https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html)（2019年修正）第32条第2款、第33条及第64条，假设正常参保的八级职工依法解除劳动关系，未享受基本养老保险待遇且无其他排除情形。本人工资为7000元，离职前十二个月内实际缴费8个月，缴费工资共64000元，月均8000元。假设两期适用的省均资均为10000元，市标不更高。8000元在6000至30000元之间且高于7000元，因此基金付4个月医疗补助32000元，单位付15个月就业补助120000元。若已享受基本养老保险待遇或职工死亡，该款不适用。[Lean](../CnLaw/Semantics/Social/WorkInjury/GuangdongInjuryExit.lean)
 
 ### 十级工伤的补助金按多少工资计算？
 
@@ -1465,7 +1465,7 @@
 
 ### 按时作出结论，专家组人数就一定合规吗？
 
-设区的市级劳动能力鉴定委员会抽取4名专家，收到申请后第55日作出结论。按《工伤保险条例》第25条，结论在60日内作出，但4人不符合3人或5人的要求。反过来，抽取5名专家，在没有延长或顺延时第61日才作出结论，人数合规，期限却已超过。这两项核验不能单独决定鉴定结论的效力。 [模型与证明](../CnLaw/Semantics/WorkInjuryAssessment.lean)
+设区的市级劳动能力鉴定委员会抽取4名专家，收到申请后第55日作出结论。按《工伤保险条例》第25条，结论在60日内作出，但4人不符合3人或5人的要求。反过来，抽取5名专家，在没有延长或顺延时第61日才作出结论，人数合规，期限却已超过。这两项核验不能单独决定鉴定结论的效力。 [模型与证明](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryAssessment.lean)
 
 ### 一级至四级工伤职工退休后的待遇差额
 
@@ -1790,7 +1790,7 @@
 
 [《上海市工伤保险辅助器具配置管理实施办法》](https://rsj.sh.gov.cn/tshbx_17729/20241220/t0035_1429542.html)第十五、二十条（沪人社规〔2024〕23号，2024-11-30 至 2029-11-29）。假牙按第十四条另核。
 
-[Lean](../CnLaw/Semantics/ShanghaiAwayDevice.lean)
+[Lean](../CnLaw/Semantics/Social/WorkInjury/ShanghaiAwayDevice.lean)
 
 ## 上海城乡居保集体补助与账户增量
 

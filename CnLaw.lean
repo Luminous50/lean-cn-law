@@ -289,10 +289,6 @@ import CnLaw.Semantics.FundReportClock
 import CnLaw.Semantics.FundReportIntake
 import CnLaw.Semantics.FuneralAllowanceChoice
 import CnLaw.Semantics.GiftRevocation
-import CnLaw.Semantics.GuangdongAcutePoisoning
-import CnLaw.Semantics.GuangdongInjuryDeath
-import CnLaw.Semantics.GuangdongInjuryExit
-import CnLaw.Semantics.GuangdongInjuryReturn
 import CnLaw.Semantics.GuangdongMaternity
 import CnLaw.Semantics.GuangdongMaternityVenue
 import CnLaw.Semantics.HmtEmployeeInsurance
@@ -460,9 +456,6 @@ import CnLaw.Semantics.SecurityLiquidationAndLimits
 import CnLaw.Semantics.SecurityPriority
 import CnLaw.Semantics.SelfDealingAgency
 import CnLaw.Semantics.ShamContractHiddenAct
-import CnLaw.Semantics.ShanghaiAssistiveDevice
-import CnLaw.Semantics.ShanghaiAssistiveReview
-import CnLaw.Semantics.ShanghaiAwayDevice
 import CnLaw.Semantics.ShanghaiCarePayment
 import CnLaw.Semantics.ShanghaiCollectiveCredit
 import CnLaw.Semantics.ShanghaiDisabilityFund
@@ -487,6 +480,26 @@ import CnLaw.Semantics.ShenzhenWageRecipient
 import CnLaw.Semantics.ShenzhenWitnessPay
 import CnLaw.Semantics.SmallClaims
 import CnLaw.Semantics.SmallLowProfitCIT
+import CnLaw.Semantics.Social.WorkInjury.GuangdongAcutePoisoning
+import CnLaw.Semantics.Social.WorkInjury.GuangdongInjuryDeath
+import CnLaw.Semantics.Social.WorkInjury.GuangdongInjuryExit
+import CnLaw.Semantics.Social.WorkInjury.GuangdongInjuryReturn
+import CnLaw.Semantics.Social.WorkInjury.ShanghaiAssistiveDevice
+import CnLaw.Semantics.Social.WorkInjury.ShanghaiAssistiveReview
+import CnLaw.Semantics.Social.WorkInjury.ShanghaiAwayDevice
+import CnLaw.Semantics.Social.WorkInjury.ThirdPartyWorkInjury
+import CnLaw.Semantics.Social.WorkInjury.WorkInjuryAssessment
+import CnLaw.Semantics.Social.WorkInjury.WorkInjuryDecisionPeriod
+import CnLaw.Semantics.Social.WorkInjury.WorkInjuryDisabilityGrant
+import CnLaw.Semantics.Social.WorkInjury.WorkInjuryFilingPeriod
+import CnLaw.Semantics.Social.WorkInjury.WorkInjuryFortyEightHours
+import CnLaw.Semantics.Social.WorkInjury.WorkInjuryFundAdvance
+import CnLaw.Semantics.Social.WorkInjury.WorkInjuryLivingCare
+import CnLaw.Semantics.Social.WorkInjury.WorkInjuryMissing
+import CnLaw.Semantics.Social.WorkInjury.WorkInjuryMultipleEmployers
+import CnLaw.Semantics.Social.WorkInjury.WorkInjuryOverseas
+import CnLaw.Semantics.Social.WorkInjury.WorkInjuryRetirementSupplement
+import CnLaw.Semantics.Social.WorkInjury.WorkInjurySecondment
 import CnLaw.Semantics.SocialInsuranceArrears
 import CnLaw.Semantics.SocialInsuranceAssessment
 import CnLaw.Semantics.SocialInsuranceFundFraud
@@ -505,7 +518,6 @@ import CnLaw.Semantics.SuretyshipContract
 import CnLaw.Semantics.SurvivorPension
 import CnLaw.Semantics.TaxRecovery
 import CnLaw.Semantics.ThirdPartyFraudVoidable
-import CnLaw.Semantics.ThirdPartyWorkInjury
 import CnLaw.Semantics.TortLiabilityBoundaries
 import CnLaw.Semantics.TradeUnionCommittee
 import CnLaw.Semantics.TradeUnionFunds
@@ -551,18 +563,6 @@ import CnLaw.Semantics.WageLossDeduction
 import CnLaw.Semantics.WagePayday
 import CnLaw.Semantics.WheelchairRegistration
 import CnLaw.Semantics.WillFormalityRequirements
-import CnLaw.Semantics.WorkInjuryAssessment
-import CnLaw.Semantics.WorkInjuryDecisionPeriod
-import CnLaw.Semantics.WorkInjuryDisabilityGrant
-import CnLaw.Semantics.WorkInjuryFilingPeriod
-import CnLaw.Semantics.WorkInjuryFortyEightHours
-import CnLaw.Semantics.WorkInjuryFundAdvance
-import CnLaw.Semantics.WorkInjuryLivingCare
-import CnLaw.Semantics.WorkInjuryMissing
-import CnLaw.Semantics.WorkInjuryMultipleEmployers
-import CnLaw.Semantics.WorkInjuryOverseas
-import CnLaw.Semantics.WorkInjuryRetirementSupplement
-import CnLaw.Semantics.WorkInjurySecondment
 
 /-!
 # CnLaw — Auto-Generated Root Module Registry
