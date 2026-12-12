@@ -528,6 +528,14 @@
 
 <!-- phase:v0.3 -->
 
+## 连带债务的内部追偿与缺口分担
+
+[《民法典》](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html)（2020年5月28日通过，2021年1月1日起施行）第519条、第520条第1款。[JointDebtRecourse](../CnLaw/Semantics/JointDebtRecourse.lean) 以有理数元计算。调用者须先确认连带关系及各人身份，每人占一个位置。清偿人独自全额履行，指定被追偿人能全付或完全不能履行，其余人均能分担。仅在无抗辩且不损害债权人利益时计算。
+
+- 第519条第1款。份额难以确定时统一赋权1（`equal_shares`）。`rejected_iff` 排除非正债额、未恰好全额清偿、少于三人、非正权重或保护条件未满足的输入。拒绝计算不表示没有追偿权。
+- 第520条第1款与第519条第2款。`initial_recourse` 证明对外余额为零，按各人未履行份额列出的初始追偿额之和恰等于清偿人超出自身份额的正数部分。未模拟相应享有债权人权利的具体行使、抵销或提存。
+- 第519条第3款。模型把比例解释为其余人各自原权重占其权重总和的比例。每人增负等于缺口乘该比例（`proportional_increases`、`gap_distributed`）。`unable_burdens` 证明清偿人也严格增负，`conserved` 证明本轮负担合计等于总债额。不判断日后恢复履行能力的效果，也不处理部分不能履行或多人不能履行。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

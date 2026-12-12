@@ -2981,3 +2981,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+#print axioms CnLaw.Semantics.JointDebtRecourse.rejected_iff
+#print axioms CnLaw.Semantics.JointDebtRecourse.accepted_iff
+#print axioms CnLaw.Semantics.JointDebtRecourse.positive_rates
+#print axioms CnLaw.Semantics.JointDebtRecourse.initial_recourse
+#print axioms CnLaw.Semantics.JointDebtRecourse.gap_distributed
+#print axioms CnLaw.Semantics.JointDebtRecourse.conserved
+#print axioms CnLaw.Semantics.JointDebtRecourse.proportional_increases
+#print axioms CnLaw.Semantics.JointDebtRecourse.unable_burdens
+#print axioms CnLaw.Semantics.JointDebtRecourse.able_burdens
+#print axioms CnLaw.Semantics.JointDebtRecourse.equal_supported
+#print axioms CnLaw.Semantics.JointDebtRecourse.equal_shares
+#print axioms CnLaw.Semantics.JointDebtRecourse.million_example
