@@ -5920,3 +5920,24 @@ import CnLaw.Semantics.LaborInspectionPeriod
 #print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_le_cap
 #print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_concrete
 #print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_none_concrete
+
+-- 《民法典》第 186 条责任竞合：受损害方择一请求违约责任或侵权责任、一择即定
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_concurrency_cliffs_concrete
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_concurrency_iff
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_any_element_missing_bars
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_elected_state_cliffs_concrete
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_election_partition
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_election_mutually_exclusive
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_undecided_open
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_none_not_false
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_no_concurrency_no_path
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_election_effect_on_iff
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_pending_election_open
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_election_arrival_cliffs_concrete
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_no_second_election
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_first_invalid_second_governs
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_post_election_change_blocked_concrete
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_remedy_single_path_concrete
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_no_double_recovery
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_total_chosen_le_one
+#print axioms CnLaw.Semantics.VictimChoiceElection.art186_chosen_sum_invariant

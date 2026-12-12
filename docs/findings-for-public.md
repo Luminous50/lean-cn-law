@@ -947,6 +947,19 @@
 - **可预见性标准之析取与 `Option Nat` 上限未认定不推定**（第 584 条“预见到或者应当预见到”）：实际预见与应当预见任一成立即满足标准；可预见额度未认定（`none`）时赔偿额返回 `none`，不推定为 0 或实际损失（[`art584_foreseeability_standard_iff`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_foreseeability_standard_concrete`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_cap_none_no_award`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_total_award_none_iff_cap_none`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_total_award_none_concrete`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
 - **综合赔偿额一致性**（第 584 条）：综合入口 `damagesAwardFen` 的赔偿额恒不超过损失基数与可预见额度，`none` 当且仅当上限未认定（[`art584_total_award_some_iff`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_total_award_le_base`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)、[`art584_total_award_le_cap`](../CnLaw/Semantics/UnforeseeableDamagesCap.lean)）。
 
+
+---
+
+### 《民法典》总则编增补核验：责任竞合下受损害方的择一请求权与一择即定（第 186 条）
+
+本专题在 `CnLaw/Semantics/VictimChoiceElection.lean` 中对《民法典》第 186 条进行 Lean 4 正面核验（19 条公开定理，不新增立法缺陷记录）。语料位置声明：第 186 条位于《民法典》**总则编**第八章民事责任（紧接第 185 条、第 187 条），原文逐字引自 `corpus/civil_code_general.md`（第 735 行）；菜单来源列记为 `corpus civil_code_tort`，与语料实际位置不符，本模块按实际位置引用并声明（同批 contract-formation-timing、offer-withdrawal-priority 等专题同此处理）。与既有 `PersonalInjuryDamages.lean`（《人身损害赔偿解释》第 12、14、15、17 条赔偿项目计算）分工互补：前者核验侵权路径的赔偿项目与数额，本模块只判定竞合是否成立与选择状态如何演化，不核算数额；与 `LiquidatedDamagesAdjustment.lean`（第 585 条违约金）、`ContractDeposit.lean`（第 588 条）、`ContractTermination.lean`（第 563–566 条）条文不重叠、互为边界；与同批 good-samaritan-immunity 专题（第 184 条）条文相邻不重叠。
+
+- **责任竞合三要件齐备性**：合同关系与违约行为成立、人身或财产权益受损害、请求权人为受损害方，四项齐备责任竞合始成立，受损害方始享有选择权；任一要件缺失的，两条路径均不成立。核验四要件齐备与四项逐一缺失的八组双向悬崖，并全称证明齐备的充要刻画（[`art186_concurrency_cliffs_concrete`](../CnLaw/Semantics/VictimChoiceElection.lean)、[`art186_concurrency_iff`](../CnLaw/Semantics/VictimChoiceElection.lean)、[`art186_any_element_missing_bars`](../CnLaw/Semantics/VictimChoiceElection.lean)）。
+- **择一行使的两态与唯一性**：竞合成立时，受损害方择一行使——选择违约责任者违约路径成立、侵权路径不成立；选择侵权责任者相反；尚未选择者两条路径均为 `none`。全称证明两条路径必居其一且仅居其一、不得同时成立（[`art186_elected_state_cliffs_concrete`](../CnLaw/Semantics/VictimChoiceElection.lean)、[`art186_election_partition`](../CnLaw/Semantics/VictimChoiceElection.lean)、[`art186_election_mutually_exclusive`](../CnLaw/Semantics/VictimChoiceElection.lean)）。
+- **一择即定：选择后不得二次选择**：选择通知到达相对人后请求权基础即固定于所选路径，事后改选不发生变更效力。以 `finalElectionPath` 承载该不变量——先选择的通知到达日不早于发出日的，最终路径恒为先选择的路径，与其后改选何路径、何时发出与到达无关；先选择未成立而改选有效到达的，以改选为准（[`art186_no_second_election`](../CnLaw/Semantics/VictimChoiceElection.lean)、[`art186_first_invalid_second_governs`](../CnLaw/Semantics/VictimChoiceElection.lean)、[`art186_post_election_change_blocked_concrete`](../CnLaw/Semantics/VictimChoiceElection.lean)）。
+- **选择到达悬崖与未决兜底**：选择通知发出日与到达日同为第 100 日者固定，到达日第 99 日（早于发出日）为未成立，发出或到达任一缺位（`none`）为未认定；竞合成立而尚未选择者两条路径均为 `none`，不静默归零为任一路径，且 `none` 与“已认定不成立”的 `some false` 可区分（[`art186_election_effect_on_iff`](../CnLaw/Semantics/VictimChoiceElection.lean)、[`art186_pending_election_open`](../CnLaw/Semantics/VictimChoiceElection.lean)、[`art186_election_arrival_cliffs_concrete`](../CnLaw/Semantics/VictimChoiceElection.lean)、[`art186_undecided_open`](../CnLaw/Semantics/VictimChoiceElection.lean)、[`art186_none_not_false`](../CnLaw/Semantics/VictimChoiceElection.lean)）。
+- **择一救济与守恒不变量**：选择违约责任者仅合同路径金额成立，选择侵权责任者仅侵权路径金额成立，未选择者均不成立——两条路径金额不相加，禁止重复受偿；已选路径数之和恒不超过一（[`art186_remedy_single_path_concrete`](../CnLaw/Semantics/VictimChoiceElection.lean)、[`art186_no_double_recovery`](../CnLaw/Semantics/VictimChoiceElection.lean)、[`art186_total_chosen_le_one`](../CnLaw/Semantics/VictimChoiceElection.lean)、[`art186_chosen_sum_invariant`](../CnLaw/Semantics/VictimChoiceElection.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
