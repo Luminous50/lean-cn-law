@@ -841,6 +841,19 @@
 - **第 137 条第 2 款第 3 句约定优先规则**：当事人对采用数据电文形式的意思表示的生效时间另有约定的，按照其约定——约定生效日压倒法定进入日与知道日（约定第 25 日者第 20 日进入不生效、第 25 日生效），约定空缺（`none`）时回退法定规则；全称证明约定分支仅约束数据电文形式，对话与非对话规则不受约定改写（[`art137_agreement_override_cliff_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_agreement_only_binds_data_message`](../CnLaw/Semantics/ContractFormationTiming.lean)）。
 - **时点唯一性与事实锚定不变量**：四种作出方式各自只读取自己的事实槽位、互不交叉（同一全事实记录下对话得知道日 10、信函得到达日 15、指定系统得进入日 20、未指定得知晓日 21）；关键事实缺位（`none`）永不生效、不静默归零；同一意思表示按其作出方式仅适用一种生效规则，同一形式下不产生两个生效时点；任何判得的生效时点必锚定于事实记录中的某一事实日，无凭空时点；生效状态由生效时点唯一决定（[`art137_rule_isolation_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_missing_fact_never_effective`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_no_dual_effective_point`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_effective_day_among_fact_days`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_effective_on_iff`](../CnLaw/Semantics/ContractFormationTiming.lean)）。
 
+
+---
+
+### 《民法典》要约撤回时序增补核验：撤回生效时点悬崖、撤回有效与要约存活的互斥穷尽（第 141、475 条）
+
+本专题在 `CnLaw/Semantics/OfferWithdrawalPriority.lean` 中对《民法典》第 141 条（意思表示撤回，语料见 `corpus/civil_code_general.md`）与第 475 条（要约撤回适用第 141 条，语料见 `corpus/civil_code_contracts.md`）进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录；与同批 `ContractFormationTiming`（第 137 条意思表示生效时点）互补不重叠，与既有 `ContractTermination.lean`（第 563–566 条合同权利义务终止）条文不重叠）。
+
+- **撤回生效的时点悬崖**（第 141 条、第 475 条）：以要约到达日 `D` 与撤回通知到达日 `W` 为输入，核验 `W ≤ D` 为撤回有效的充要条件——要约第 100 日到达时，撤回通知第 99 日（先于一日）与第 100 日（同时）到达均使撤回有效、要约失效，第 101 日（后于一日）到达则撤回无效、要约存活；另以第 200 日算例核验平移位置上的同一悬崖（[`art141_withdrawal_cliff_concrete`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_succeeds_iff_not_after`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_survives_iff_strictly_after`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)）。
+- **撤回有效与要约存活的互斥穷尽（守恒）**：全称证明对任意到达日 `(D, W)`，恰居其一——要么撤回有效且要约不存活，要么撤回无效且要约存活；二者不得同时成立（[`art141_priority_partition`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_mutual_exclusion`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)）。
+- **先于、同时、后于三态规则**：分别核验 `W < D`、`W = D`、`D < W` 三种先后关系下撤回效力与要约存活的法律效果，并将“同时到达”与“先于到达”并列同归撤回有效（[`art141_before_arrival_succeeds`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_simultaneous_arrival_succeeds`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_after_arrival_bars_withdrawal`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)）。
+- **`Option Nat` 缺失口径与分类**：任一到达日缺省为 `none` 时，撤回效力、要约失效、要约不失效均返回 `none` 而不静默归零，优先顺序归入“不能认定”；两到达日均已知时分别返回 `some (W ≤ D)` 与 `some (D < W)`（[`art141_option_branches_concrete`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_option_known_some_iff`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_option_unknown_none`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_class_decide_concrete`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)）。
+- **一致性与不变量**：全称证明到达日整体平移同一日数不改变撤回效力与要约存活结论（[`art141_translation_invariant`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)），并给出先于、同时、后于三分类的充要刻画（[`art141_class_before_iff`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_class_simultaneous_iff`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_class_after_iff`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

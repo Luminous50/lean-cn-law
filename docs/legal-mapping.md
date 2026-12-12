@@ -1837,3 +1837,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 137 条整体：四种形式规则互斥、同一表示不产生两个生效时点、生效时点锚定事实日、`none` 永不生效 | `effectiveDay`, `effectiveOn` | `art137_rule_isolation_concrete`, `art137_missing_fact_never_effective`, `art137_no_dual_effective_point`, `art137_effective_day_among_fact_days`, `art137_effective_on_iff` |
 
 **建模边界：**知道或者应当知道的个案认定、到达的具体认定标准（信箱投入、代收、领取等）、同一日内时分秒粒度的时点先后均属事实认定，由审理者核定，本模块以整日粒度近似并显式声明；第 138 条无相对人意思表示（表示完成时生效）与第 139 条公告方式（公告发布时生效）属相邻条文，不在本模块建模；第 141 条撤回时序由同批 offer-withdrawal-priority 专题核验；第 490–492 条合同成立方式与时点属备选池 formation-modes 专题；本模块只判定生效事件时点、不计算期间，知道之日作为第 152 条等期间起算事实与 `CivilTimeLimits.lean` 衔接；第 137 条位于总则编，语料为 `corpus/civil_code_general.md`，`DebtAssignmentNotice.lean` 头部列为未建模范围的转让通知到达时点认定由本模块补洞。
+---
+
+## 《民法典》要约撤回时序与撤回优先顺序（`CnLaw/Semantics/OfferWithdrawalPriority.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第 141 条，行为人可以撤回意思表示；撤回通知应当在意思表示到达相对人前或者与意思表示同时到达相对人）与 `corpus/civil_code_contracts.md`（第 475 条，要约可以撤回，要约的撤回适用本法第一百四十一条的规定）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 141 条：撤回通知到达日不晚于意思表示到达日的，撤回有效；时点悬崖两侧算例（第 100 日到达 × 第 99/100/101 日撤回） | `withdrawalSucceedsOn`, `offerSurvivesWithdrawalOn` | `art141_withdrawal_cliff_concrete`, `art141_succeeds_iff_not_after`, `art141_survives_iff_strictly_after` |
+| 第 141 条：撤回有效与要约存活互斥穷尽（守恒），且不得同时成立 | `withdrawalSucceedsOn`, `offerSurvivesWithdrawalOn` | `art141_priority_partition`, `art141_mutual_exclusion` |
+| 第 141 条：先于到达（`W < D`）、同时到达（`W = D`）、后于到达（`D < W`）三态规则 | `withdrawalSucceedsOn`, `offerSurvivesWithdrawalOn` | `art141_before_arrival_succeeds`, `art141_simultaneous_arrival_succeeds`, `art141_after_arrival_bars_withdrawal` |
+| 第 141 条：到达日缺失（`none`）不作认定、已知时返回 `some` 判定；先于/同时/后于/不能认定四态分类 | `WithdrawalTiming`, `bothArrivalsKnown`, `withdrawalEffective`, `offerWithdrawn`, `offerNotWithdrawn`, `classifyWithdrawal` | `art141_option_branches_concrete`, `art141_option_known_some_iff`, `art141_option_unknown_none`, `art141_class_decide_concrete`, `art141_class_before_iff`, `art141_class_simultaneous_iff`, `art141_class_after_iff` |
+| 一致性/不变量：到达日整体平移同一日数不改变撤回效力与要约存活结论 | `withdrawalSucceedsOn`, `offerSurvivesWithdrawalOn` | `art141_translation_invariant` |
+
+**建模边界：**本模块仅比较既定的到达日，不计算期间（期间起算第 200–201 条与节假日顺延第 203 条属外部核定，口径与 `CivilTimeLimits.lean` 一致）；不建模第 137 条意思表示生效时点本身（同批 `ContractFormationTiming` 模块核验对话/非对话/数据电文的到达与生效规则，本模块仅以其到达日为输入，两者互补不重叠）；不建模第 477 条要约撤销与撤回的区分及撤销规则；不建模撤回通知的形式、到达的举证与事实认定、数据电文进入指定系统的时点核算，以及撤回后当事人之间的返还与损害赔偿（衔接 `ContractTermination.lean` 第 563–566 条合同权利义务终止的一般规则，本模块不重复建模）。

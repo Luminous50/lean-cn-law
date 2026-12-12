@@ -2853,3 +2853,21 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+
+-- 《民法典》要约撤回时序与撤回优先顺序（第 141、475 条）
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_withdrawal_cliff_concrete
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_option_branches_concrete
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_decide_concrete
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_succeeds_iff_not_after
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_survives_iff_strictly_after
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_priority_partition
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_mutual_exclusion
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_before_arrival_succeeds
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_simultaneous_arrival_succeeds
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_after_arrival_bars_withdrawal
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_translation_invariant
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_option_known_some_iff
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_option_unknown_none
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_before_iff
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_simultaneous_iff
+#print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_after_iff
