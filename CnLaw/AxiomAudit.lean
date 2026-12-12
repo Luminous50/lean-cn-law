@@ -6064,3 +6064,22 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_inapplicable_none_iff
 #print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_status_consistency
 #print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_window_length_conserved
+
+-- 《民法典》总则编期间计算章第202条对应日/月末日规则与第203条法定休假日顺延、业务时间截止（语料 corpus/civil_code_general.md）
+#print axioms CnLaw.Semantics.PeriodEndDayAdjust.art202_corresponding_day_cliff_concrete
+#print axioms CnLaw.Semantics.PeriodEndDayAdjust.art202_leap_day_cliff_concrete
+#print axioms CnLaw.Semantics.PeriodEndDayAdjust.art203_holiday_shift_cliff_concrete
+#print axioms CnLaw.Semantics.PeriodEndDayAdjust.art202_203_pipeline_cliff_concrete
+#print axioms CnLaw.Semantics.PeriodEndDayAdjust.art202_corresponding_day_iff
+#print axioms CnLaw.Semantics.PeriodEndDayAdjust.art202_no_clamp_when_corresponding_exists
+#print axioms CnLaw.Semantics.PeriodEndDayAdjust.art202_clamp_when_no_corresponding_day
+#print axioms CnLaw.Semantics.PeriodEndDayAdjust.art202_month_arithmetic
+#print axioms CnLaw.Semantics.PeriodEndDayAdjust.art202_years_months_combined
+#print axioms CnLaw.Semantics.PeriodEndDayAdjust.art203_holiday_shift_iff
+#print axioms CnLaw.Semantics.PeriodEndDayAdjust.art203_no_holiday_no_shift
+#print axioms CnLaw.Semantics.PeriodEndDayAdjust.art202_203_consistency
+#print axioms CnLaw.Semantics.PeriodEndDayAdjust.art202_203_pipeline_no_holiday
+#print axioms CnLaw.Semantics.PeriodEndDayAdjust.art202_203_pipeline_holiday
+#print axioms CnLaw.Semantics.PeriodEndDayAdjust.art203_cutoff_none_midnight
+#print axioms CnLaw.Semantics.PeriodEndDayAdjust.art203_cutoff_some_business
+#print axioms CnLaw.Semantics.PeriodEndDayAdjust.art203_cutoff_within_day

@@ -1414,4 +1414,5 @@ def main : IO Unit := do
   CnLaw.Semantics.PrescriptionSuspensionWindow.demoOutput
   CnLaw.Semantics.PrescriptionEnumLists.demoOutput
   CnLaw.Semantics.PrescriptionSpecialStart.demoOutput
+  CnLaw.Semantics.PeriodEndDayAdjust.demoOutput
   IO.println "======================================================================"
