@@ -5976,3 +5976,29 @@ import CnLaw.Semantics.LaborInspectionPeriod
 #print axioms CnLaw.Semantics.ForceMajeureExemption.art590_delay_two_states_concrete
 #print axioms CnLaw.Semantics.ForceMajeureExemption.art590_delay_cliff_concrete
 #print axioms CnLaw.Semantics.ForceMajeureExemption.art590_notice_proof_cliff_concrete
+
+-- 《民法典》总则编自愿紧急救助免责（第 184 条）
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_rescue_characterization_iff
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_immunity_iff
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_any_element_missing_bars
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_gross_negligence_irrelevant
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_gross_negligence_no_exception
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_exemption_full_iff
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_exemption_zero_iff
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_exemption_le_full
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_rate_conserved
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_liability_some_zero_iff
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_liability_zero_iff
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_no_immunity_liability_none
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_exempt_amount_some_iff
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_exempt_none_iff
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_damage_none_exempt_none
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_damage_none_not_zero
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_amount_conserved
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_residual_zero_iff_full
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_residual_full_iff_no_immunity
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_immunity_cliffs_concrete
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_emergency_two_states_concrete
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_gross_negligence_two_states_concrete
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_amount_cliff_concrete
+#print axioms CnLaw.Semantics.GoodSamaritanImmunity.art184_damage_none_concrete

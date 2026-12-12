@@ -290,6 +290,7 @@ import CnLaw.Semantics.FundReportClock
 import CnLaw.Semantics.FundReportIntake
 import CnLaw.Semantics.FuneralAllowanceChoice
 import CnLaw.Semantics.GiftRevocation
+import CnLaw.Semantics.GoodSamaritanImmunity
 import CnLaw.Semantics.GuangdongMaternity
 import CnLaw.Semantics.GuangdongMaternityVenue
 import CnLaw.Semantics.HmtEmployeeInsurance

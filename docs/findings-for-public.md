@@ -977,6 +977,20 @@
 - **全部免除与剩余为零的等价**：责任金额确定且为正时，剩余责任金额为 0 当且仅当全部免除；全部免除的，免除金额恒等于责任金额（[`art590_residual_zero_iff_full`](../CnLaw/Semantics/ForceMajeureExemption.lean)、[`art590_full_exemption_amount_iff`](../CnLaw/Semantics/ForceMajeureExemption.lean)）。
 - **具体算例（悬崖两侧）**：责任金额 1,000,000 分时，全部不能履行全部免除 1,000,000 分、剩余 0 分；30% 影响免除 300,000 分、剩余 700,000 分；70% 影响免除 700,000 分、剩余 300,000 分；同一全部不能履行迟延前发生免除 1,000,000 分、迟延后发生免除 0 分；70% 影响迟延前免除 700,000 分、迟延后免除 0 分；未及时通知或者未在合理期限内提供证明的，免除比例归零（[`art590_tiers_concrete`](../CnLaw/Semantics/ForceMajeureExemption.lean)、[`art590_partial_amount_concrete`](../CnLaw/Semantics/ForceMajeureExemption.lean)、[`art590_delay_two_states_concrete`](../CnLaw/Semantics/ForceMajeureExemption.lean)、[`art590_delay_cliff_concrete`](../CnLaw/Semantics/ForceMajeureExemption.lean)、[`art590_notice_proof_cliff_concrete`](../CnLaw/Semantics/ForceMajeureExemption.lean)）。
 
+
+---
+
+### 《民法典》总则编增补核验：自愿紧急救助免责四要件、全额免责守恒与重大过失无关性（第 184 条）
+
+本专题在 `CnLaw/Semantics/GoodSamaritanImmunity.lean` 中对《民法典》第 184 条进行 Lean 4 正面核验（24 条公开定理，不新增立法缺陷记录；与既有 `TortLiabilityBoundaries.lean`（第 1176、1198、1217 条）条文不重叠、功能互补，与同批 `victim-choice-election`（第 186 条责任竞合择一）分工互补）。
+
+- **第 184 条四要件齐备性**：以自愿、紧急、救助行为、造成受助人损害四项事实要件建模免责适用，核验四要件齐备与任一缺失的双向悬崖，并全称证明充要条件（[`art184_immunity_iff`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)、[`art184_rescue_characterization_iff`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)、[`art184_any_element_missing_bars`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)）。
+- **重大过失非法定要件（与一般侵权的根本差异）**：条文原文未将“无重大过失”设为免责要件，亦未设重大过失例外；本模块以布尔参数 `grossNegligence` 承载该争议事实，证明免责适用与免责比例不因重大过失之有无而改变——重大过失情形下仍全部免责（[`art184_gross_negligence_irrelevant`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)、[`art184_gross_negligence_no_exception`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)）。
+- **全额免责比例与责任金额**：免责适用时免责比例为 10000 基点（全部免责）、剩余比例为 0、救助人责任金额为 `some 0`；不适用时免责比例为 0、剩余比例为 10000、责任金额返回 `none`，不静默归零为 0，一般侵权责任另行核定（[`art184_exemption_full_iff`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)、[`art184_exemption_zero_iff`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)、[`art184_liability_some_zero_iff`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)、[`art184_no_immunity_liability_none`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)）。
+- **守恒定理**：免责比例与剩余责任比例之和恒为 10000；受助人损害金额确定且免责适用时，免除金额与救助人责任金额之和恒等于损害金额（[`art184_rate_conserved`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)、[`art184_amount_conserved`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)）。
+- **免除金额的 `Option Nat` 承载**：受助人损害金额未确定时免除金额为 `none`，不静默归零；已确定且免责适用时免除金额等于损害金额（[`art184_exempt_amount_some_iff`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)、[`art184_exempt_none_iff`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)、[`art184_damage_none_exempt_none`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)、[`art184_damage_none_not_zero`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)）。
+- **具体算例（悬崖两侧）**：紧急救助致害 1,000,000 分全部免除、责任 0 分；非紧急情形本条不适用、责任 `none`、免责比例 0；重大过失为真与为假两态均全部免责；未致害或损害未确定时的边界（[`art184_immunity_cliffs_concrete`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)、[`art184_emergency_two_states_concrete`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)、[`art184_gross_negligence_two_states_concrete`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)、[`art184_amount_cliff_concrete`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)、[`art184_damage_none_concrete`](../CnLaw/Semantics/GoodSamaritanImmunity.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

@@ -4650,3 +4650,19 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 具体算例：30% / 70% 分档、迟延前/后两态 | `ForceMajeureInput` | `art590_tiers_concrete`, `art590_partial_amount_concrete`, `art590_delay_two_states_concrete`, `art590_delay_cliff_concrete`, `art590_notice_proof_cliff_concrete` |
 
 **建模边界：**日期以绝对整日在同一时间轴上比较，期间的起算（第 200–201 条）与节假日顺延（第 203 条）属外部核定；不可抗力的构成要件（不能预见、不能避免、不能克服）之事实认定、不可抗力的具体类型、影响比例的事实核定、通知与证明义务违反在个案中的法律后果（本模块以布尔门控简化为免除比例归零）、以及迟延履行与不可抗力之间因果关系的事实认定均属外部范围；本模块不建模第 563–566 条合同解除权（`ContractTermination.lean` 核验解除事由、解除权行使期限与解除后果，本模块中不可抗力致不能履行产生的是违约责任免除，与合同解除权不同制度）；不建模第 591 条减损义务（同批 `damage-mitigation-split` 专题核验违约后扩大的损失不得请求赔偿，本模块的通知义务以减轻可能给对方造成的损失为指向，与受害方减损义务不同主体不同制度）。
+---
+
+## 《民法典》自愿紧急救助免责（`CnLaw/Semantics/GoodSamaritanImmunity.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第一百八十四条，第 731 行，总则编第八章民事责任）。本专题为现行规则正面实现核验（24 条公开定理，与 `TortLiabilityBoundaries.lean`、同批 `victim-choice-election` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 184 条：自愿 × 紧急 × 救助行为 × 造成受助人损害四要件齐备——免责适用 | `RescueFacts`, `voluntaryEmergencyRescue`, `immunityApplies` | `art184_rescue_characterization_iff`, `art184_immunity_iff`, `art184_any_element_missing_bars`, `art184_immunity_cliffs_concrete` |
+| 第 184 条：重大过失非法定要件、无重大过失例外（与一般侵权根本差异） | `grossNegligence` | `art184_gross_negligence_irrelevant`, `art184_gross_negligence_no_exception`, `art184_gross_negligence_two_states_concrete` |
+| 第 184 条：免责适用全部免责——免责比例 10000、剩余比例 0、责任金额 `some 0` | `exemptionBps`, `residualBps`, `rescuerLiabilityFen` | `art184_exemption_full_iff`, `art184_exemption_zero_iff`, `art184_exemption_le_full`, `art184_liability_some_zero_iff`, `art184_liability_zero_iff`, `art184_no_immunity_liability_none`, `art184_residual_zero_iff_full`, `art184_residual_full_iff_no_immunity` |
+| 第 184 条：免除金额与损害金额的 `Option Nat` 承载 | `exemptAmountFen`, `damageFen` | `art184_exempt_amount_some_iff`, `art184_exempt_none_iff`, `art184_damage_none_exempt_none`, `art184_damage_none_not_zero`, `art184_damage_none_concrete` |
+| 第 184 条：免责比例守恒与金额守恒 | `residualBps`, `exemptAmountFen`, `rescuerLiabilityFen` | `art184_rate_conserved`, `art184_amount_conserved` |
+| 具体算例：紧急救助致害 vs 非紧急、重大过失两态、金额悬崖 | `RescueFacts` | `art184_emergency_two_states_concrete`, `art184_gross_negligence_two_states_concrete`, `art184_amount_cliff_concrete` |
+
+**建模边界：**本模块不建模一般侵权责任的过错要件、违法性、因果关系与损害事实认定；不建模同批侵权矩阵（#36–#40 教育机构、医疗、环境、动物致害、高空抛物）与既有 `TortLiabilityBoundaries.lean`（第 1176、1198、1217 条）的特别规则；不建模第 182 条紧急避险、第 183 条保护他人民事权益致自己受损的补偿、第 186 条责任竞合择一（同批 `victim-choice-election` 专题）与第 185 条英烈保护；不建模“自愿”的反面（法定或约定义务）之具体认定、紧急与否的事实认定、重大过失的事实认定，以及受助人损害金额的核定——本模块仅以布尔与 `Option Nat` 参数承载既定结论。日期以日序号表示；本条不涉及期间，期间口径与 `CivilTimeLimits.lean` 一致。
