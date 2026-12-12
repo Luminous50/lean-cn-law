@@ -2912,3 +2912,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_window_length_conserved
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_alive_iff
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_not_extinguished
+
+-- 财税〔2015〕72号第17条
+#print axioms CnLaw.Semantics.DisabilityFundRelief.unconfirmed_iff
+#print axioms CnLaw.Semantics.DisabilityFundRelief.reduction_within_iff
+#print axioms CnLaw.Semantics.DisabilityFundRelief.reduction_over_iff
+#print axioms CnLaw.Semantics.DisabilityFundRelief.deferral_within_iff
+#print axioms CnLaw.Semantics.DisabilityFundRelief.deferral_over_iff
+#print axioms CnLaw.Semantics.DisabilityFundRelief.endpoints

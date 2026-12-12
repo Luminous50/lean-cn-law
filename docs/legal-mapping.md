@@ -1886,3 +1886,12 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | `Option Nat` 终止日兜底：胁迫未终止时期间未起算、撤销权恒存续不消灭 | `RevocationWindow.coercionEndDay`, `evaluateRevocation`, `revocationAlive`, `revocationExtinguished` | `art150_unterminated_alive_iff`, `art150_unterminated_not_extinguished` |
 
 **建模边界：**本模块仅建模第 150 条的起算点“自胁迫行为终止之日”与第 152 条第 1 款第（二）项的一年期间长度口径；一年按 `365` 日平年整日近似（依第 201 条第 1 款次日起算、闭区间），第 200–204 条末日规则已被 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，本模块不重复建模，两者互补。不建模撤销裁决的实体审查（胁迫认定、举证、管辖与仲裁机构选择）、撤销效力（第 155 条）、五年绝对除斥上限（第 152 条第 2 句，由 `CivilTimeLimits.lean` 建模）、第 152 条第 1 款第（一）（三）项事由以及第 148 条欺诈与第 149 条第三人欺诈（由同批 `third-party-fraud-voidable` 建模）。
+
+## 残保金减免与缓缴申请上限（`CnLaw/Semantics/DisabilityFundRelief.lean`）
+
+[《残疾人就业保障金征收使用管理办法》](https://www.mof.gov.cn/gkml/caizhengwengao/wg2015/201510wg/201602/t20160202_1662806.htm)（财税〔2015〕72号，第30条规定自2015年10月1日起施行）第17条第1、2款适用于用人单位。
+
+- 第1款。`Facts` 分别记录不可抗力自然灾害或其他突发事件，以及是否已确认因该事由遭受重大直接经济损失。`unconfirmed_iff` 证明任一前提未确认时，两种申请都停在前提核验，金额再小也不能补足前提。
+- 第2款。`check` 每次核验一项申请。减免以分为单位，最多为1年的保障金应缴额。缓缴按整月核验，最多6个月。`reduction_within_iff`、`reduction_over_iff` 和对应的 `deferral` 定理给出充要条件。`endpoints` 对两类事件和任意应缴额证明等号在内，分别多1分、1个月即超限。零值只作算术比较。
+
+一年应缴额由外部核定，包括另行适用的[财政部公告2023年第8号](https://xj.mof.gov.cn/zcfagui/202310/t20231027_3913362.htm)第1至3项分档减缴及企业免征政策（2023年至2027年，在职职工30人及以下的企业免征）。本模型不推断优惠叠加顺序。省级财政部门规定的具体办法和审批结果另行核对，第17条第3款获批名单年度公告不参与上限判断。
