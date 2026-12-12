@@ -1736,6 +1736,10 @@
 
 假设是 2026–2027 年按月计税、普通境内货物销售，资格均已核实，也未放弃优惠。不含税月销售额 99,999.99 元低于起征点，免税；恰为 100,000 元时，按符合减按条件的全额乘 1%，得 1,000 元。资料或放弃情况不明则不判定，不能精确到分则不舍入。[Lean](../CnLaw/Semantics/Economic/Taxation/VatMonthlySmallPolicy.lean)
 
+### 增值税法第 5 条：视同应税交易的三项核验
+
+同一批外购货物，单位仅用于内部集体福利，不符合第（一）项；若另已核实单位无偿转让货物，则符合第（二）项。非以个体工商户身份行事的自然人无偿转让货物，不符合第（二）项；无偿转让金融商品则符合第（三）项。普通无偿服务（不涉及列举资产转让）不命中这三项。`some .noMatch` 只表示本次核验未命中，不等于免税或不征税。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatDeemedTransaction.lean)
+
 ### 增值税月季归期及申报基准
 
 已核定按季的境内事项，纳税义务发生于 2026 年 3 月 31 日，归入第一季度；未顺延基准为 4 月 15 日，而[当年官方期限](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/swzsgl/202512/t478680.html)是 4 月 20 日。本模型不判断实际申报截止或逾期。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatFilingBaseline.lean)

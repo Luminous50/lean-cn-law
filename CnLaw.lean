@@ -334,6 +334,7 @@ import CnLaw.Semantics.Economic.Taxation.VatAdditionalCredit
 import CnLaw.Semantics.Economic.Taxation.VatCreditCarryforward
 import CnLaw.Semantics.Economic.Taxation.VatCreditTransition
 import CnLaw.Semantics.Economic.Taxation.VatCurrentSettlement
+import CnLaw.Semantics.Economic.Taxation.VatDeemedTransaction
 import CnLaw.Semantics.Economic.Taxation.VatDomesticOutput
 import CnLaw.Semantics.Economic.Taxation.VatFilingBaseline
 import CnLaw.Semantics.Economic.Taxation.VatGeneralMainline

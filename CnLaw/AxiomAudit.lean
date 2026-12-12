@@ -2524,6 +2524,13 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.VatInputCredit.runWithVerifiedInput_eq
 #print axioms CnLaw.Semantics.VatInputCredit.runWithVerifiedInput_rejects
 
+#print axioms CnLaw.Semantics.VatDeemedTransaction.refused_iff
+#print axioms CnLaw.Semantics.VatDeemedTransaction.item_one_iff
+#print axioms CnLaw.Semantics.VatDeemedTransaction.item_two_iff
+#print axioms CnLaw.Semantics.VatDeemedTransaction.item_three_iff
+#print axioms CnLaw.Semantics.VatDeemedTransaction.free_service
+#print axioms CnLaw.Semantics.VatDeemedTransaction.no_match_iff
+
 #print axioms CnLaw.Semantics.VatFilingBaseline.invalid_refused
 #print axioms CnLaw.Semantics.VatFilingBaseline.unknown_refused
 #print axioms CnLaw.Semantics.VatFilingBaseline.unsupported_refused

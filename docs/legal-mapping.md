@@ -2376,6 +2376,12 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 ### 小规模月度起征点与减按征收：增值税法第 23 条
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 23 条、[财政部和税务总局公告 2026 年第 10 号](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html)第一条和第三条第（三）项第 6 点、[税务总局公告 2026 年第 4 号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5247426/content.html)第一、四条。本模型要求 2026–2027 年同一个已核定为小规模且适用简易计税的纳税人的完整月份，只含符合减按条件的普通境内货物销售，无其他政策或调整，未全部或部分放弃这两项优惠。不含税月销售额不足 10 万元免税，达到则按符合条件的全额乘 1%。结果不自行舍入。季度、按次、不动产及土地使用权、预缴和其他情形不纳入；不替代资格或申报核定。[Lean](../CnLaw/Semantics/Economic/Taxation/VatMonthlySmallPolicy.lean)
+## 增值税法第 5 条：视同应税交易的三项核验
+
+依据[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 3、5、38 条（2026 年 1 月 1 日起施行），主体和标的分类参照[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第 2、3 条对法第 3 条的说明，由外部核实。第（一）项限单位或个体工商户将自产或委托加工货物用于集体福利或个人消费；第（二）项对这两类主体无偿转让货物不再限制货物来源；第（三）项覆盖单位和个人（含个体工商户）无偿转让无形资产、不动产或金融商品。
+
+一次只核验一组已确认事实。用途和转让可分别核验，不能据此重复计税。日期无效、早于施行日或关键事实未明时返回 `none`；混合事项、特殊资产重组等不支持的情形应传入 `none`。不认定境内联系、优惠、进项抵扣、计价、纳税时点或税额。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatDeemedTransaction.lean)
+
 ## 增值税月季归期及申报基准
 
 依据[增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第 30 条第 1、2、4 款及第 38 条和[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第 43 条，仅接收 2026 年及以后已确定的境内纳税义务发生日、已由主管税务机关核定且适用的完整公历月或季。输出期间首尾及期满后第十五日的未顺延基准；不核定周期，不从发票等事实推断义务日，不处理海关、按次、十日或十五日周期、特殊过渡期间、节假日顺延及实际申报截止。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatFilingBaseline.lean)
