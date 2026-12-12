@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Do eight years before a transfer count toward economic compensation?
+
+Under the [joint conditions of the two provisions](legal-mapping.md), a worker is transferred from A to B for reasons unrelated to the worker and serves eight and four years respectively. B initiates lawful rescission and owes compensation. Count twelve years if A paid nothing and four if A fully compensated the earlier period. Partial or uncertain payment needs review. This checks service before rounding and makes no finding of legislative defect.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

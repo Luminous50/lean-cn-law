@@ -528,6 +528,12 @@
 
 <!-- phase:v0.3 -->
 
+## 非因本人原因调动后的经济补偿工作年限
+
+[《中华人民共和国劳动合同法实施条例》](../corpus/labor_contract_law_impl.md)第十条（国务院令第535号，2008年9月18日起施行）与[《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》](../corpus/labor_dispute_interp1.md)第四十六条第一款（法释〔2020〕26号，2021年1月1日起施行）。[Lean 模型](../CnLaw/Semantics/LaborTransferService.lean)限于两条均适用、劳动者非因本人原因被安排至新单位、新单位提出并依法解除或终止且应支付经济补偿的情形。调动认定（含第二款情形）由外部核实。
+
+原单位未付经济补偿时合并两段工龄，已足额支付对应期间补偿时只计新单位工龄（`former_counted_once`）。未付且劳动者请求合并时，法院应予支持（`requested_unpaid_supported`）。仅接受一次调动、两段互不重叠的正整数月。关键事实缺失、部分支付、零月或范围外情形返回 `none`，不推断无权或驳回（`service_none_iff`、`supported_none_iff`）。不处理劳动者依据第三十八条解除、赔偿金、年限折算、封顶或金额。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

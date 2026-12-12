@@ -720,6 +720,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborArbitrationLimitation.adjustment_example
 #print axioms CnLaw.Semantics.LaborArbitrationLimitation.leap_year_example
 
+-- Labor contract implementation regulation art. 10 and labor dispute interpretation I art. 46.
+#print axioms CnLaw.Semantics.LaborTransferService.service_none_iff
+#print axioms CnLaw.Semantics.LaborTransferService.unpaid_combines
+#print axioms CnLaw.Semantics.LaborTransferService.paid_excludes_former
+#print axioms CnLaw.Semantics.LaborTransferService.former_counted_once
+#print axioms CnLaw.Semantics.LaborTransferService.supported_none_iff
+#print axioms CnLaw.Semantics.LaborTransferService.requested_unpaid_supported
+#print axioms CnLaw.Semantics.LaborTransferService.eight_plus_four
+
 #print axioms CnLaw.Semantics.LaborArbitrationFinality.item_none_iff
 #print axioms CnLaw.Semantics.LaborArbitrationFinality.item_within_iff
 #print axioms CnLaw.Semantics.LaborArbitrationFinality.item_above_iff
