@@ -828,6 +828,19 @@
 - **善意与非善意的互补守恒**：全称证明相对人善意当且仅当非善意不成立，且善意与非善意必居其一，二者既互斥又穷尽，无第三种状态；并在前三要件齐备时证明撤销权成立与非善意成立互为充要（[`art149_good_faith_iff_not_bad_faith`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_faith_exhaustive`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_given_elements_revocable_iff_bad_faith`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)）。
 - **撤销请求的现实可提性**：以 `Option Nat` 承载请求撤销之日，`none` 表示尚未请求；核验撤销权成立且已请求的方可提出，撤销权成立但未请求（`none`）的不可提出，撤销权不成立的无论是否请求均不可提出（[`art149_request_day_none_unavailable`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_request_available_iff`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_request_cliffs_concrete`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)）。
 
+
+---
+
+### 《民法典》总则编增补核验：意思表示生效时点——对话知道、非对话到达与数据电文进入指定系统（第 137 条）
+
+本专题在 `CnLaw/Semantics/ContractFormationTiming.lean` 中对《民法典》第 137 条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录）。语料依据声明：第 137 条位于总则编而非合同编，原文逐字引自 `corpus/civil_code_general.md`（第 511、513 行）；合同编第 474 条（要约生效时间）与第 484 条（通知承诺生效时间）明文援引第 137 条，本模块构成合同成立时点核验的总则基座。与既有 `DebtAssignmentNotice.lean`（其模块头将转让通知的形式与到达时点认定即第 137 条列为未建模范围，本模块恰为该声明补洞）、`ContractPayment.lean`（第 560–561 条还款抵充）、`ContractTermination.lean`（第 563–566 条解除规则）条文不重叠、互为边界；同批 offer-withdrawal-priority 专题核验第 141 条撤回时序，其到达概念以本模块为基座，撤回不在本模块建模。
+
+- **第 137 条第 1 款对话规则**：以对话方式作出的意思表示，相对人知道其内容时生效。核验知道悬崖双向边界——知道前一日（第 9 日）未生效、知道当日（第 10 日）生效，知道之日顺延一日（耳背至第 11 日才知道）者第 10 日仍不生效，从未知道（`none`）永不生效、不静默归零；并全称证明生效状态的充要刻画（[`art137_conversational_knowledge_cliff_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_conversational_effective_iff`](../CnLaw/Semantics/ContractFormationTiming.lean)）。
+- **第 137 条第 2 款第 1 句非对话到达规则**：信函第 15 日到达的，第 14 日未生效、第 15 日生效；未到达（`none`）永不生效；全称充要刻画随之（[`art137_nonconversational_arrival_cliff_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_nonconversational_effective_iff`](../CnLaw/Semantics/ContractFormationTiming.lean)）。
+- **第 137 条第 2 款第 2 句数据电文二分规则**：相对人指定特定系统接收数据电文的，进入该特定系统时生效（第 20 日进入者第 19 日未生效、第 20 日进入即生效，无需实际阅读；未进入永不生效）；未指定特定系统的，自相对人知道或者应当知道该数据电文进入其系统时生效——进入日（第 18 日）与知道日（第 21 日）分离时第 18 日、第 20 日均未生效、第 21 日才生效，单纯进入不产生生效效力；全称证明生效日恒为知道日而非进入日、凡早于知道日之日（含进入之日）均未生效（[`art137_designated_entry_cliff_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_designated_effective_iff`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_undesignated_knowledge_cliff_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_undesignated_effective_iff`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_undesignated_effective_day_is_knowledge_not_entry`](../CnLaw/Semantics/ContractFormationTiming.lean)）。
+- **第 137 条第 2 款第 3 句约定优先规则**：当事人对采用数据电文形式的意思表示的生效时间另有约定的，按照其约定——约定生效日压倒法定进入日与知道日（约定第 25 日者第 20 日进入不生效、第 25 日生效），约定空缺（`none`）时回退法定规则；全称证明约定分支仅约束数据电文形式，对话与非对话规则不受约定改写（[`art137_agreement_override_cliff_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_agreement_only_binds_data_message`](../CnLaw/Semantics/ContractFormationTiming.lean)）。
+- **时点唯一性与事实锚定不变量**：四种作出方式各自只读取自己的事实槽位、互不交叉（同一全事实记录下对话得知道日 10、信函得到达日 15、指定系统得进入日 20、未指定得知晓日 21）；关键事实缺位（`none`）永不生效、不静默归零；同一意思表示按其作出方式仅适用一种生效规则，同一形式下不产生两个生效时点；任何判得的生效时点必锚定于事实记录中的某一事实日，无凭空时点；生效状态由生效时点唯一决定（[`art137_rule_isolation_concrete`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_missing_fact_never_effective`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_no_dual_effective_point`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_effective_day_among_fact_days`](../CnLaw/Semantics/ContractFormationTiming.lean)、[`art137_effective_on_iff`](../CnLaw/Semantics/ContractFormationTiming.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
