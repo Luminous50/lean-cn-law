@@ -2793,3 +2793,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.WageLossDeduction.one_fen_room
 #print axioms CnLaw.Semantics.WageLossDeduction.payment_spec
 #print axioms CnLaw.Semantics.WageLossDeduction.wage_3000
+
+-- Interim Provisions on Wage Payment, Article 7 (payment date).
+#print axioms CnLaw.Semantics.WagePayday.due_iff
+#print axioms CnLaw.Semantics.WagePayday.pending_iff
+#print axioms CnLaw.Semantics.WagePayday.agreed_workday
+#print axioms CnLaw.Semantics.WagePayday.advance
+#print axioms CnLaw.Semantics.WagePayday.zero_date
+#print axioms CnLaw.Semantics.WagePayday.missing_day
+#print axioms CnLaw.Semantics.WagePayday.sunday_payday

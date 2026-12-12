@@ -528,6 +528,13 @@
 
 <!-- phase:v0.3 -->
 
+## 《工资支付暂行规定》第七条，连续休息时哪天发薪
+
+[人社部原文第 2 页](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=2)（劳部发〔1994〕489号，1994-12-06 公布，1995-01-01 起施行） · [语料](../corpus/wage_payment.md#L27) · [Lean](../CnLaw/Semantics/WagePayday.lean)
+
+- 第七条前两句。双方约定日是工作日就当日支付（`agreed_workday`）。遇节假日或休息日须提前（`advance`）。`due_iff` 证明，日历经核定且约定日已知时，`dueDate` 返回某日当且仅当该日是正序号工作日、不晚于约定日，且其后直到约定日没有一天未经确认或属于工作日（`Nearest`）。
+- 日期用可跨月的连续自然日正序号。外部核实日历来源、适用性和一致性，`isWorkday` 按实际安排标注，调休上班记真，节假日或休息日记假。日历无效或未经核定、约定日缺失或为零、回溯中遇未知日别或找不到工作日均待核（`pending_iff`、`zero_date`、`missing_day`）。仅核应付日，不判断支付频率或是否实际支付。
+
 ## 《工资支付暂行规定》第十六条，应赔损失每月最多扣多少
 
 [人社部原文](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=5)（劳部发〔1994〕489号，1994 年 12 月 6 日公布，1995 年 1 月 1 日起施行） · [语料](../corpus/wage_payment.md) · [Lean](../CnLaw/Semantics/WageLossDeduction.lean)

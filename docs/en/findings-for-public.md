@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## If payday falls on Sunday, does a working Saturday change the due date?
+
+Under Article 7 of the Interim Provisions on Wage Payment, suppose wages are due on the 15th each month and this month Sunday the 15th is a rest day. If Saturday the 14th is also a rest day and Friday the 13th is a working day, wages are due on the 13th. If Saturday is a scheduled make-up workday, wages are due on the 14th. If Saturday’s status is unknown, confirmation that Friday is a working day alone cannot settle the date. See [the proofs](../../CnLaw/Semantics/WagePayday.lean) `sunday_payday` and `missing_day`.
+
 ## Can an employer deduct RMB 600 from monthly wages of RMB 3,000 for economic loss?
 
 Suppose the worker caused the employer a loss, the employment contract provides for compensation, RMB 2,000 remains due and the local monthly minimum is RMB 2,600. Under Article 16 of the Interim Provisions on Wage Payment, 20% of wages is RMB 600, but at least RMB 2,600 must remain. The most deductible this month is RMB 400. A smaller deduction or zero also respects both limits. [Lean example](../../CnLaw/Semantics/WageLossDeduction.lean) · `wage_3000`

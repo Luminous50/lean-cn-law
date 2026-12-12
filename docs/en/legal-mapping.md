@@ -528,6 +528,13 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Article 7 of the Interim Provisions on Wage Payment during consecutive days off
+
+[Ministry text, p. 2](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=2) (劳部发〔1994〕489号, issued 6 December 1994, effective 1 January 1995) · [Corpus](../../corpus/wage_payment.md#L27) · [Lean](../../CnLaw/Semantics/WagePayday.lean)
+
+- Under the first two sentences, wages are due on the date agreed by both parties if it is a working day (`agreed_workday`). A holiday or rest day requires earlier payment (`advance`). Given a verified calendar and a known agreed date, `due_iff` proves that `dueDate` returns a date exactly when it is a working day with a positive ordinal on or before the agreed date and every subsequent day through that date is a confirmed holiday or rest day (`Nearest`).
+- Positive consecutive calendar-day ordinals span month boundaries. Calendar provenance, applicability and consistency require external verification. `isWorkday` marks scheduled make-up workdays true and holidays or rest days false. An invalid or unverified calendar, a missing or zero agreed date, an unknown day encountered during the search or failure to reach a working day leaves the result pending (`pending_iff`, `zero_date`, `missing_day`). Payment frequency and actual performance are outside the model.
+
 ## Monthly deductions for economic loss under Article 16 of the Interim Provisions on Wage Payment
 
 [Ministry text](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=5) (劳部发〔1994〕489号, issued 6 December 1994, effective 1 January 1995) · [Corpus](../../corpus/wage_payment.md) · [Lean](../../CnLaw/Semantics/WageLossDeduction.lean)

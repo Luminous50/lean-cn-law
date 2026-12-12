@@ -267,6 +267,7 @@ import CnLaw.Semantics.VatRateEdges
 import CnLaw.Semantics.VatSimplifiedBaseline
 import CnLaw.Semantics.WageAndWelfareAdjustment
 import CnLaw.Semantics.WageLossDeduction
+import CnLaw.Semantics.WagePayday
 import CnLaw.Semantics.WheelchairRegistration
 import CnLaw.Semantics.WillFormalityRequirements
 import CnLaw.Semantics.WorkInjuryFilingPeriod
