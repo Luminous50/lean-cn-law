@@ -4772,3 +4772,18 @@ Corpus source: `corpus/civil_code_contracts.md` (Art. 933, line 1569; quoted ver
 | Loss allocation conservation and paid vs. gratuitous comparison invariants | `uncompensatedLossFen`, `totalClaimedLossFen` | `art933_loss_allocation_conserved`, `art933_paid_ge_gratuitous`, `art933_paid_vs_gratuitous_gap` |
 
 **Scope boundaries:** Not modeled: factual determination of non-attributable causes, case-by-case assessment of improper timing in gratuitous mandates, evidentiary quantification of direct loss and expectation profit, foreseeability caps (Art. 584), mitigation duties (Art. 591), and judicial limitations on arbitrary termination in commercial mandates. Complementary to `CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean` (Arts. 562-566).
+
+---
+
+## Civil Code Co-Owner Termination of Property Management and Handover Duty (`CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean`)
+
+Corpus sources: `corpus/civil_code_contracts.md` (Art. 946, lines 1613-1615; Art. 949, lines 1625-1627) and `corpus/civil_code_general.md` (Art. 201(1)), quoted verbatim. Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 946(1): statutory 60-day default and contractual override (`Option Nat`) | `statutoryNoticeDays`, `effectiveNoticeDays` | `art946_default_notice_days_none`, `art946_contractual_notice_days_override` |
+| Art. 946(1), Art. 201(1): statutory joint decision, written notice, next-day counting biconditional, and concrete examples | `noticePeriodSatisfied`, `canTerminateProperly` | `art946_no_written_notice_fails`, `art946_without_joint_decision_fails`, `art946_termination_iff`, `art946_sixty_day_notice_concrete`, `art946_contractual_override_concrete` |
+| Art. 946(2): owner compensation, non-attributable exemption, `none` loss branch, and conservation | `ownerCompensationDueFen`, `providerSelfBorneLossFen` | `art946_non_attributable_exempts_owners`, `art946_attributable_owners_compensate`, `art946_none_provider_loss_zero`, `art946_provider_loss_conserved` |
+| Art. 949(2): handover breach barring post-termination fees, triggering owner damages, and fee conservation | `postTerminationFeeAllowedFen`, `forfeitedPostTerminationFeeFen`, `providerBreachDamagesFen` | `art949_breach_bars_post_termination_fee`, `art949_breach_triggers_owner_damages`, `art949_compliant_handover_no_breach_damages`, `art949_post_fee_conserved`, `art946_949_compensation_and_handover_concrete` |
+
+**Scope boundaries:** Does not duplicate Art. 278 quorum and ballot verification in `CnLaw/Semantics/CivilCommercial/Property/OwnersVoting.lean` and `CnLaw/Semantics/CivilCommercial/Property/OwnersBallots.lean`, which supply `statutoryJointDecision`. Statutory holiday end-day adjustments (Art. 203) must be verified separately alongside `CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilTimeLimits.lean`. Does not model factual findings on attributability or reasonable exit deadlines, Art. 950 interim service fee rates, or accounting for prepaid fee refunds under Property Service Judicial Interpretation Art. 3.
