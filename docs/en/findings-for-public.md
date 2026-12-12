@@ -1141,3 +1141,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Does retaining half the trainees guarantee a higher subsidy?
+
+Under [Cai She (2026) No. 1](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm), Articles 5(i), 9 and 10, assume no duplicate receipt or prohibited payment to staff on the authorized establishment of government organs or public institutions. A host taking on a registered unemployed non-graduate meets the youth criterion at age 24. At 25 the trainee exceeds the age limit. Unemployed college graduates within two years of leaving school have a separate route. Retaining 9 of 20 trainees at completion falls short. Retaining 10 reaches exactly 50%. This permits an increase. Provincial rules determine whether the rate rises and by how much.

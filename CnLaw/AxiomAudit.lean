@@ -2871,3 +2871,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_before_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_simultaneous_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_after_iff
+
+-- Employment traineeship subsidy (财社〔2026〕1号), Arts. 5(1), 9 and 10.
+#print axioms CnLaw.Semantics.EmploymentTraineeship.passes_iff
+#print axioms CnLaw.Semantics.EmploymentTraineeship.youth_only
+#print axioms CnLaw.Semantics.EmploymentTraineeship.graduate_independent
+#print axioms CnLaw.Semantics.EmploymentTraineeship.barred
+#print axioms CnLaw.Semantics.EmploymentTraineeship.invalid_iff
+#print axioms CnLaw.Semantics.EmploymentTraineeship.may_raise_iff
+#print axioms CnLaw.Semantics.EmploymentTraineeship.below_iff
+#print axioms CnLaw.Semantics.EmploymentTraineeship.boundary
