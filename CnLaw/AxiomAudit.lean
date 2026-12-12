@@ -3000,3 +3000,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Personal Information Protection Law, Article 24(2)–(3)
+#print axioms CnLaw.Semantics.AutomatedDecision.source_locations
+#print axioms CnLaw.Semantics.AutomatedDecision.outside_iff
+#print axioms CnLaw.Semantics.AutomatedDecision.met_iff
+#print axioms CnLaw.Semantics.AutomatedDecision.missing_iff
+#print axioms CnLaw.Semantics.AutomatedDecision.rights_iff
+#print axioms CnLaw.Semantics.AutomatedDecision.choice_independent
+#print axioms CnLaw.Semantics.AutomatedDecision.rights_independent
+#print axioms CnLaw.Semantics.AutomatedDecision.repair_preserves_rights
+#print axioms CnLaw.Semantics.AutomatedDecision.major_decision_modes

@@ -1220,3 +1220,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Can someone who can opt out of marketing still ask for a credit decision to be explained?
+
+Suppose a platform uses automated decision-making for commercial marketing. It offers only a one-click refusal confirmed to be convenient, with no concurrent option independent of personal characteristics. This satisfies the choice requirement in Article 24(2) of the Personal Information Protection Law. If the platform separately makes a credit decision solely by algorithm with a significant impact on the individual's rights and interests, the individual can still request an explanation and refuse that solely automated process under paragraph 3. Significant impact is assumed in this example. The model implies no automatic human review, credit approval, overall compliance or legislative defect.
