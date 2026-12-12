@@ -294,6 +294,7 @@ import CnLaw.Semantics.CivilCommercial.Succession.WillFormalityRequirements
 import CnLaw.Semantics.CivilCommercial.Tort.EmployerLiabilityMatrix
 import CnLaw.Semantics.CivilCommercial.Tort.GuardianLiabilityStructure
 import CnLaw.Semantics.CivilCommercial.Tort.LiabilityBoundaries
+import CnLaw.Semantics.CivilCommercial.Tort.MedicalThreeImmunities
 import CnLaw.Semantics.CivilCommercial.Tort.MultipleTortfeasors
 import CnLaw.Semantics.CivilCommercial.Tort.OnlineInfringeNoticeLoop
 import CnLaw.Semantics.CivilCommercial.Tort.PersonalInjuryDamages

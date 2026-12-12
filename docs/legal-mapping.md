@@ -5022,3 +5022,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 1199–1201 条：双轨归责与 100,000 元第三人致损补充赔付及追偿具体算例 | `evaluateSchoolLiability`, `computeSchoolSupplementaryFen`, `canSchoolRecourseThirdParty` | `art1199_art1200_dual_track_concrete`, `art1201_third_party_supplementary_recourse_concrete` |
 
 **建模边界：**本模块不建模“学习、生活期间”的具体时空边界、是否“尽到教育、管理职责”的个案事实认定、“相应补充责任”的具体比例裁量以及人身损害各项赔偿费用的核算标准。与既有 `LiabilityBoundaries.lean`（第 1176、1198、1217 条）、`MultipleTortfeasors.lean`（第 1168、1170–1172 条）及 `PersonalInjuryDamages.lean` 条文不重叠、分工互补。
+
+---
+
+## 《民法典》医疗机构过错推定与三类法定免责事由（`CnLaw/Semantics/CivilCommercial/Tort/MedicalThreeImmunities.lean`）
+
+语料依据：`corpus/civil_code_tort.md`（第一千二百二十二条第 175–181 行、第一千二百二十四条第 185–193 行，全条逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1222 条第（一）至（三）项：过错推定三项法定情形编号、计数守恒与单项充分性 | `PresumedFaultGround`, `PresumedFaultProfile`, `hasPresumedFault`, `presumedFaultCount`, `unpresumedFaultCount` | `art1222_three_grounds_conserved`, `art1222_ground_partition_conserved`, `art1222_each_single_ground_presumes_fault` |
+| 第 1224 条第 1 款与第 2 款：三类免责事由计数守恒、第（二）（三）项免责、第（一）项无过错免责与有过错相应赔偿责任及三态穷尽 | `ImmunityGround`, `ImmunityProfile`, `MedicalDamageCase`, `hasEffectiveMedicalFault`, `evaluateMedicalLiability` | `art1224_three_grounds_conserved`, `art1224_ground_partition_conserved`, `art1224_item2_emergency_exempt`, `art1224_item3_medical_level_exempt`, `art1224_item1_no_fault_exempt`, `art1224_item1_with_fault_corresponding_liability`, `art1224_no_immunity_with_fault_full_liability`, `art1224_no_immunity_no_fault_exempt`, `art1224_outcome_exhaustive` |
+| 第 1224 条：损害分担守恒与 `Option Nat` 未核定损害分支 | `payableCompensationFen`, `patientBorneLossFen` | `art1224_loss_allocation_conserved`, `art1224_unspecified_loss_preserved_none` |
+| 第 1222 条与第 1224 条：200,000 元损害三类免责边界、40% 相应责任与推定过错具体算例 | `evaluateMedicalLiability`, `payableCompensationFen`, `patientBorneLossFen` | `art1222_art1224_immunity_boundaries_concrete`, `art1222_presumed_fault_and_none_concrete` |
+
+**建模边界：**本模块不建模诊疗规范的具体专业标准、病历资料与纠纷关联性的事实认定、紧急抢救合理诊疗义务与当时医疗水平的鉴定标准、以及第 1224 条第 2 款相应赔偿责任的具体比例裁量。与既有 `LiabilityBoundaries.lean`、`PersonalInjuryDamages.lean` 及同批 `SchoolLiabilityDualTrack`、`EnvironmentalThreeImmunities` 条文不重叠、分工互补。
