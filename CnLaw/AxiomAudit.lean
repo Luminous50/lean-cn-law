@@ -2938,3 +2938,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_none_not_zero
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective
+
+#print axioms CnLaw.Semantics.DisabilityEmployment.inScope
+#print axioms CnLaw.Semantics.DisabilityEmployment.outsideIff
+#print axioms CnLaw.Semantics.DisabilityEmployment.regionInvariant
+#print axioms CnLaw.Semantics.DisabilityEmployment.zeroIff
+#print axioms CnLaw.Semantics.DisabilityEmployment.doubleIff
+#print axioms CnLaw.Semantics.DisabilityEmployment.singleIff
+#print axioms CnLaw.Semantics.DisabilityEmployment.shortTerm
+#print axioms CnLaw.Semantics.DisabilityEmployment.oneFenShort
+#print axioms CnLaw.Semantics.DisabilityEmployment.crossRegionBoundary
