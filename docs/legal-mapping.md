@@ -545,7 +545,7 @@
 
 ## 《工伤保险条例》第41条　下落不明期间的工资和待遇
 
-[国家行政法规库](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610) · [第39至41条节录](../corpus/work_injury_regulation_articles_39_41.md) · [WorkInjuryMissing.assess](../CnLaw/Semantics/WorkInjuryMissing.lean)
+[国家行政法规库](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610) · [第39至41条节录](../corpus/work_injury_regulation_articles_39_41.md) · [WorkInjuryMissing.assess](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryMissing.lean)
 
 模型限于国务院令第586号修订文本自2011年1月1日起施行后发生的事故。职工因工外出期间发生事故或者在抢险救灾中下落不明，且查询月仍下落不明时，事故当月计作第1个月。以2026年11月30日为例，11月、12月和次年1月照发工资，2027年2月起停发。此时基金向符合条件的供养亲属按月支付供养亲属抚恤金。某位亲属的资格待核时，仅其抚恤金待核（`wage_window`、`from_fourth_month`、`november_example`）。
 
@@ -585,7 +585,7 @@
 
 ## 劳动能力再次鉴定与复查鉴定的申请期限
 
-[《工伤保险条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)按国务院令第586号修订，自2011年1月1日起施行。`corpus/work_injury_regulation_articles_26_28.md` 连续节录第26至28条。`CnLaw/Semantics/WorkInjuryAssessment.lean` 以 `provisions_pinned` 核对第26、28条的条号和效力状态。第27条的公正与回避要求不在模型内。
+[《工伤保险条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)按国务院令第586号修订，自2011年1月1日起施行。`corpus/work_injury_regulation_articles_26_28.md` 连续节录第26至28条。`CnLaw/Semantics/Social/WorkInjury/WorkInjuryAssessment.lean` 以 `provisions_pinned` 核对第26、28条的条号和效力状态。第27条的公正与回避要求不在模型内。
 
 | 申请条件 | 入口 | 定理 |
 |---|---|---|
@@ -630,13 +630,13 @@
 
 前往地法律、适用协定的豁免和参保事实须按同一期间另行核实。固定这些事实后，改变已满月数（含零个月）不改变结论。
 
-[Lean](../CnLaw/Semantics/WorkInjuryOverseas.lean) · `suspended_iff` · `not_suspended_iff` · `outside_iff` · `review_iff` · `duration_irrelevant`
+[Lean](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryOverseas.lean) · `suspended_iff` · `not_suspended_iff` · `outside_iff` · `review_iff` · `duration_irrelevant`
 
 ## 借调期间的工伤保险责任与补偿约定
 
 [《工伤保险条例》第43条第3款](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)适用2010年修订本，[国务院令第586号](https://www.moj.gov.cn/pub/sfbgw/zcjd/201012/t20101224_389943.html)自2011年1月1日起施行。[第43条节录](../corpus/work_injury_regulation_article_43.md)保留全部四款，模型只取路径 `[3]`。
 
-[Lean 模型](../CnLaw/Semantics/WorkInjurySecondment.lean)以该版本适用于个案为前提。事故发生在借调期间且属于工伤事故伤害时，由原用人单位承担工伤保险责任，两单位可以约定补偿办法。任一前提已否定，本款不适用。没有前提被否定但仍有事实未明时，暂不判断。后两种结果均不指定责任单位，也不排除其他依据。工伤认定及第16条排除情形由外部核实。
+[Lean 模型](../CnLaw/Semantics/Social/WorkInjury/WorkInjurySecondment.lean)以该版本适用于个案为前提。事故发生在借调期间且属于工伤事故伤害时，由原用人单位承担工伤保险责任，两单位可以约定补偿办法。任一前提已否定，本款不适用。没有前提被否定但仍有事实未明时，暂不判断。后两种结果均不指定责任单位，也不排除其他依据。工伤认定及第16条排除情形由外部核实。
 
 `applies_iff` 同时核对责任主体和原样保留的约定信息。`agreement_independent` 证明无约定、约定借调单位负担费用、其他约定及约定情况未明之间的变化均不影响主体。[法释〔2014〕9号](https://www.court.gov.cn/fabu/xiangqing/6775.html)（2014年9月1日起施行）第3条第1款第（二）、（三）项分别涉及劳务派遣与单位指派。本模型不据此推定借调关系，也不把该条第2款针对第（四）、（五）项的追偿规则用于借调。
 
@@ -1254,7 +1254,7 @@
 
 复用 2018 年 12 月 29 日修正生效的《社会保险法》。办法原自 2011 年 7 月 1 日施行，本库收录人社部令第 38 号自 2018 年 12 月 14 日修订生效的第 1–18 条正文。该决定改动办法第 4 条，未改动第 6–8 条。第 8 条所涉项目以依法核定结果为输入，参照《社会保险法》第 38、39 条及《工伤保险条例》的待遇规则，不由模型自行分类或计价。[法律语料](../corpus/social_insurance_law.md) · [办法语料](../corpus/social_insurance_fund_advance_measures.md) · [国家税务总局修订文本](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5192939/content.html) · [人社部第 38 号令](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201901/t20190103_780736.html) · [《工伤保险条例》](https://www.court.gov.cn/shenpan/xiangqing/2182.html)
 
-模型在同批基金项目尚未先行支付时，按整数分记录原核定额及单位实付中逐项目核实可冲抵该项待遇的金额合计。同批内一项的超付不得径行抵另一项欠付，实付归属或单项超付的处理未核实则待核。其他所需事实缺失或合计冲抵额超过核定额时也待核。催告以经核实可据以计算期限的书面催告为前提，只比较已完整届满的付款工作日，不自行推算送达、节假日或催告迟发的后果。模型不处理第三人致伤、工伤认定期限、补缴后的新发生费用、跨基金结算、迟延受偿后的退款或实际追偿执行。[模型与定理](../CnLaw/Semantics/WorkInjuryFundAdvance.lean) · [认领 #374](https://github.com/lean-cn-law/lean-cn-law/issues/374)
+模型在同批基金项目尚未先行支付时，按整数分记录原核定额及单位实付中逐项目核实可冲抵该项待遇的金额合计。同批内一项的超付不得径行抵另一项欠付，实付归属或单项超付的处理未核实则待核。其他所需事实缺失或合计冲抵额超过核定额时也待核。催告以经核实可据以计算期限的书面催告为前提，只比较已完整届满的付款工作日，不自行推算送达、节假日或催告迟发的后果。模型不处理第三人致伤、工伤认定期限、补缴后的新发生费用、跨基金结算、迟延受偿后的退款或实际追偿执行。[模型与定理](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFundAdvance.lean) · [认领 #374](https://github.com/lean-cn-law/lean-cn-law/issues/374)
 
 验收例中，已认定工伤、已收到合格申请，核定基金项目为 6,000 元。单位在催告期限内足额支付，基金不重复支付。到期且在首次先行支付前仍分文未付，基金应先行支付 6,000 元。实际支付后，经办机构才应责令单位在 10 日内偿还 6,000 元。若只差 1 分，且该差额已归入同一批基金项目，到期仅先行支付 1 分。`acceptance_examples` 和 `one_fen_shortfall` 核验这些边界。
 
@@ -1351,7 +1351,7 @@
 
 ## 第三人致伤与工伤保险待遇
 
-法释〔2014〕9号自2014年9月1日起施行。第八条处理职工因第三人原因受伤后，职工或者其近亲属有关工伤认定与待遇的请求。模型以致伤原因、诉讼经过、收款和医疗费归属的查明结果为输入。[最高人民法院公布文本](https://www.court.gov.cn/fabu/xiangqing/6775.html) · [归档条文](../corpus/work_injury_admin_interp.md) · [模型与定理](../CnLaw/Semantics/ThirdPartyWorkInjury.lean)
+法释〔2014〕9号自2014年9月1日起施行。第八条处理职工因第三人原因受伤后，职工或者其近亲属有关工伤认定与待遇的请求。模型以致伤原因、诉讼经过、收款和医疗费归属的查明结果为输入。[最高人民法院公布文本](https://www.court.gov.cn/fabu/xiangqing/6775.html) · [归档条文](../corpus/work_injury_admin_interp.md) · [模型与定理](../CnLaw/Semantics/Social/WorkInjury/ThirdPartyWorkInjury.lean)
 
 | 款次 | 审查问题 | 法律后果 |
 |---|---|---|
@@ -2445,7 +2445,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 多重劳动关系下的工伤保险责任单位
 
-[《最高人民法院关于审理工伤保险行政案件若干问题的规定》](https://www.court.gov.cn/fabu/xiangqing/6775.html)（法释〔2014〕9号，2014 年 9 月 1 日起施行）第 3 条第 1 款第（一）项。[在库语料](../corpus/work_injury_admin_interp.md) · [Lean 模块](../CnLaw/Semantics/WorkInjuryMultipleEmployers.lean) 中的 `source_exists` 核验第 3 条路径 `[1, 1]`。
+[《最高人民法院关于审理工伤保险行政案件若干问题的规定》](https://www.court.gov.cn/fabu/xiangqing/6775.html)（法释〔2014〕9号，2014 年 9 月 1 日起施行）第 3 条第 1 款第（一）项。[在库语料](../corpus/work_injury_admin_interp.md) · [Lean 模块](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryMultipleEmployers.lean) 中的 `source_exists` 核验第 3 条路径 `[1, 1]`。
 
 - `responsible_iff` 刻画社会保险行政部门认定哪家单位承担工伤保险责任时法院应予支持。工伤事故已确认，事故时职工实际为乙工作，且与乙和至少一家其他单位同时存在已确认的劳动关系，才返回乙。单位编号仅表示身份。
 - `only_assigned_employer` 证明即使还有其他单位，也只返回乙，排除甲和共同归责。
@@ -2463,7 +2463,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 调用方按适用规则核定起算日、1 年的基准届满日，再将已过时间和耽误期间放在同一日坐标。区间左闭右开只是计日约定。模型不计算闰年日历，单位和直接申请的结果都只是日数比较。若适用休假日顺延规则，须按实际届满日另行核定，不把未扣除延误时的顺延日数预先计入 1 年基准。申请早于起算、区间倒置、延长或扣除待核定等情形不作期限判断。`direct_none_iff`、`direct_same_day`。本模型不判断管辖、受理、工伤认定或待遇费用。
 
-**验收。** 假定职工的 1 年基准届满日在第 366 日，已确认耽误区间为 `[10, 20)` 和 `[15, 25)`。两段各 10 日、重叠 5 日，只扣 15 日。第 381 日申请时计入 366 日，恰好未超期。第 382 日申请时计入 367 日，超期。`overlap_acceptance` 核对算例。`direct_boundary` 证明在任意有效 1 年基准下，已计入日数恰达基准且下一日不属扣除时，再晚一天即超期。[模型与定理](../CnLaw/Semantics/WorkInjuryFilingPeriod.lean) · [认领 #309](https://github.com/lean-cn-law/lean-cn-law/issues/309)
+**验收。** 假定职工的 1 年基准届满日在第 366 日，已确认耽误区间为 `[10, 20)` 和 `[15, 25)`。两段各 10 日、重叠 5 日，只扣 15 日。第 381 日申请时计入 366 日，恰好未超期。第 382 日申请时计入 367 日，超期。`overlap_acceptance` 核对算例。`direct_boundary` 证明在任意有效 1 年基准下，已计入日数恰达基准且下一日不属扣除时，再晚一天即超期。[模型与定理](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryFilingPeriod.lean) · [认领 #309](https://github.com/lean-cn-law/lean-cn-law/issues/309)
 
 《工伤认定办法》第 4、5 条重述两条申请路径。《意见（二）》第 8 点补充了申请逾期中延误不计入的行政执行口径。《意见（三）》第 10 点规定了受理阶段劳动关系确认及有争议时告知通过仲裁、诉讼确认的程序，并不规定本例的重叠计日。本专题核验现行规则的算术实现，不登记立法缺陷。[工伤认定办法](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229575169955860.pdf) · [意见（二）](https://www.qingxin.gov.cn/bmxz/bm/qxqshbxjjglj/gzwj/zcwj/content/mpost_690124.html) · [意见（三）解读](https://www.gsjn.gov.cn/zfxxgk/zfbmxxgk/rsj/fdzdgknr/zcjd/art/2026/art_defabad146024df39abb444fc207c06b.html)
 
@@ -2726,7 +2726,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 [《工伤保险条例》第三十四条](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)采用国务院令第 586 号修订、2011 年 1 月 1 日起施行的[两款原文](../corpus/work_injury_regulation_article_34.md)。第一款规定，工伤职工已评定伤残等级，且经劳动能力鉴定委员会确认需要生活护理的，由工伤保险基金按月支付。第二款以生活自理能力确定比例。生活完全不能自理、生活大部分不能自理、生活部分不能自理分别按统筹地区上年度职工月平均工资的 50%、40%、30% 计发。基数为 9,000 元时，每月分别为 4,500、3,600、2,700 元。
 
-[模型](../CnLaw/Semantics/WorkInjuryLivingCare.lean)以工伤事实已确定为前提。尚未核实伤残等级已评定、未取得委员会确认、护理等级或工资缺失时，金额待核。零基数也按数据异常待核。工资按分输入，结果精确保留到十分之一分，不预设取整规则。护理依赖程度和工资中任一项提高、另一项不变或提高时，金额不会下降。[Issue #501](https://github.com/lean-cn-law/lean-cn-law/issues/501)
+[模型](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryLivingCare.lean)以工伤事实已确定为前提。尚未核实伤残等级已评定、未取得委员会确认、护理等级或工资缺失时，金额待核。零基数也按数据异常待核。工资按分输入，结果精确保留到十分之一分，不预设取整规则。护理依赖程度和工资中任一项提高、另一项不变或提高时，金额不会下降。[Issue #501](https://github.com/lean-cn-law/lean-cn-law/issues/501)
 
 ## 广东工伤离职时的两项一次性补助
 
@@ -2736,7 +2736,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 - 工伤保险基金付一次性工伤医疗补助金，单位付一次性伤残就业补助金，工伤保险关系终结。按五至十级顺序，两项月数分别为 10/50、8/40、6/25、4/15、2/8、1/4。不含第32条第1款的一次性伤残补助金。
 - 第64条第1款第（一）项、第2款及第33条分别核算本单位事故伤害或患职业病前的本人工资和离职前的月均缴费工资。各取此前十二个月窗口内的缴费工资总额除以实际缴费月数，按各自适用的全省上年度职工月平均工资的60%保底、300%封顶。单位所在地地级以上市均资更高时改用市标。两项补助共用两次核算中的较高值。
 
-输入须另核年度、窗口和事实。月数超出1至12、总额或任一均资为零时不计算。结果用有理数分表示，不设实付舍入规则。未能计算不推定无权，第55、56条的欠缴、补缴及少报差额另核。[Lean](../CnLaw/Semantics/GuangdongInjuryExit.lean) · [#820](https://github.com/lean-cn-law/lean-cn-law/issues/820)
+输入须另核年度、窗口和事实。月数超出1至12、总额或任一均资为零时不计算。结果用有理数分表示，不设实付舍入规则。未能计算不推定无权，第55、56条的欠缴、补缴及少报差额另核。[Lean](../CnLaw/Semantics/Social/WorkInjury/GuangdongInjuryExit.lean) · [#820](https://github.com/lean-cn-law/lean-cn-law/issues/820)
 
 ## 七至十级工伤一次性伤残补助金
 
@@ -2750,13 +2750,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 对适用[《劳动能力鉴定管理办法》](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202507/t20250702_4139790.html)（第55号令，2025年7月1日起施行）的案件，依第10至12、14条核实输入。限收件时材料完整、未视为放弃且未终止的情形。第10条列明伤病情复杂、涉及医疗卫生专业较多的情形。须分别查明延长是否必要、是否实际延长30日。被鉴定人因故不能按时参加鉴定，经委员会同意调整现场鉴定时间的，依第12条另计已核实的顺延日数。
 
-无顺延时，第60日仍及时。第61至90日须两项延长事实均成立才及时，任一已否定即逾期，其余待核。第91日逾期。顺延使两道上限同量后移。确认无顺延填零，日期缺失、倒置或顺延不明则期间待核。人数未知只使人数一项待核。抽4名专家、第55日作出结论，仅人数不合规。此为规则核验，不作缺陷认定。 [模型与证明](../CnLaw/Semantics/WorkInjuryAssessment.lean)
+无顺延时，第60日仍及时。第61至90日须两项延长事实均成立才及时，任一已否定即逾期，其余待核。第91日逾期。顺延使两道上限同量后移。确认无顺延填零，日期缺失、倒置或顺延不明则期间待核。人数未知只使人数一项待核。抽4名专家、第55日作出结论，仅人数不合规。此为规则核验，不作缺陷认定。 [模型与证明](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryAssessment.lean)
 
 ## 一级至四级工伤职工退休后的待遇差额
 
 《工伤保险条例》第35条第（三）项适用国务院令第586号修订文本，自2011年1月1日起施行。节录第35条全条，骨架定位为第1款第（三）项 `[1, 3]`。模型以已核定的工伤伤残等级、是否达到适用退休年龄并依法办妥退休手续、原月伤残津贴及同一给付期核定的月基本养老保险待遇为输入。《社会保险法》第40条同样规定停发伤残津贴、享受基本养老保险待遇和由工伤保险基金补差。本模型不推算退休日期、劳动合同终止时点、养老金领取资格或两项金额。[国家行政法规库](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610) · [第586号令](https://www.moj.gov.cn/pub/sfbgw/zcjd/201012/t20101224_389943.html) · [第35条节录](../corpus/work_injury_regulation_article_35.md) · [《社会保险法》第40条](../corpus/social_insurance_law.md)
 
-适用时停发原伤残津贴。工伤保险基金仅补足基本养老金低于原伤残津贴的差额，合计是两者中的较高额。必要事实未查明则待核，已查明等级或退休事实不符合适用前提则不适用本项。定理穷尽适用、待核及不适用三种分支，并以整数分核验等额、相差一分和零金额边界。原月伤残津贴为5,000元时，月基本养老金为4,200／5,000／5,500元，基金补差分别为800／0／0元，合计分别为5,000／5,000／5,500元。此为规则核验，不认定法规缺陷。[模型与定理](../CnLaw/Semantics/WorkInjuryRetirementSupplement.lean) · [认领 #350](https://github.com/lean-cn-law/lean-cn-law/issues/350)
+适用时停发原伤残津贴。工伤保险基金仅补足基本养老金低于原伤残津贴的差额，合计是两者中的较高额。必要事实未查明则待核，已查明等级或退休事实不符合适用前提则不适用本项。定理穷尽适用、待核及不适用三种分支，并以整数分核验等额、相差一分和零金额边界。原月伤残津贴为5,000元时，月基本养老金为4,200／5,000／5,500元，基金补差分别为800／0／0元，合计分别为5,000／5,000／5,500元。此为规则核验，不认定法规缺陷。[模型与定理](../CnLaw/Semantics/Social/WorkInjury/WorkInjuryRetirementSupplement.lean) · [认领 #350](https://github.com/lean-cn-law/lean-cn-law/issues/350)
 
 ## 非因工病休的医疗期额度与累计窗口
 
@@ -2847,7 +2847,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第十五、十六条 | `standard_iff` 对符合其余规定的普通费用原样传递适用的上海目录标准（分），缺值仍为空，不计算实付额。第十三、二十二条的基金支付及应参未参、未按规定缴费期间的用人单位支付另核。 |
 | 第二十条 | `noncontracted` 判定在非协议机构配置由本人承担。`unknown_provider` 对资格未知留待核实。`contracted_charges` 区分协议机构违规擅自超出配置项目范围和最高限额标准（机构承担）与本人要求超出（本人承担）。按已归类的费用判断，不拆分差额，单项超出或归因不清留待复核。 |
 
-[Lean](../CnLaw/Semantics/ShanghaiAwayDevice.lean)
+[Lean](../CnLaw/Semantics/Social/WorkInjury/ShanghaiAwayDevice.lean)
 
 ## 深圳工资支付的收款人
 
@@ -3022,13 +3022,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 广东单位食堂急性中毒何时视同工伤
 
-[《广东省工伤保险条例》](https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html)第十条第一款第（三）项、第二款及第十一条，限[2019 年修改决定](https://www.szgm.gov.cn/szgm/132104/132207/132452/content/post_8481690.html)自 2019 年 7 月 1 日施行后的修正版适用案件。[Lean 模型](../CnLaw/Semantics/GuangdongAcutePoisoning.lean)以同一职工、同一事件的事实已核定为前提。因果关系、验证机关资格与排除事由均由外部认定，证据待查时不能填作否定。
+[《广东省工伤保险条例》](https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html)第十条第一款第（三）项、第二款及第十一条，限[2019 年修改决定](https://www.szgm.gov.cn/szgm/132104/132207/132452/content/post_8481690.html)自 2019 年 7 月 1 日施行后的修正版适用案件。[Lean 模型](../CnLaw/Semantics/Social/WorkInjury/GuangdongAcutePoisoning.lean)以同一职工、同一事件的事实已核定为前提。因果关系、验证机关资格与排除事由均由外部认定，证据待查时不能填作否定。
 
 - 职工因在用人单位食堂就餐造成急性中毒，因而住院抢救治疗，经县级卫生防疫部门验证，且无排除事由，视同工伤（`countyCanteen`）。县级以上均可。工作环境存在有毒有害物质造成急性中毒也是独立原因，两条路径共用救治和验证要求（`deemed_iff`）。按第二款前段享受有关待遇，第五项的一次性伤残补助金例外不适用于本项。具体给付条件和金额另核。
 - 无排除事由时，仅门诊留观、未获验证、仅有县级以下验证或两种因果关系均不成立，均须另查第九条及第十条其他各项（`outpatientOnly`、`checkOtherRoutes_iff`）。
 - 故意犯罪、醉酒、吸毒、自残、自杀或法律、行政法规规定的其他情形，任一成立即阻断原可成立的认定和视同路径（`statutoryBar_iff`）。模型不判定其他路径的基础要件，也不处理第十三、十四条的申请材料、调查和举证问题。
 
-## 《工伤保险条例》突发疾病48小时视同工伤与上下班途中工伤认定（`CnLaw/Semantics/WorkInjuryFortyEightHours.lean`）
+## 《工伤保险条例》突发疾病48小时视同工伤与上下班途中工伤认定（`CnLaw/Semantics/Social/WorkInjury/WorkInjuryFortyEightHours.lean`）
 
 语料依据：`corpus/work_injury_admin_interp.md`（法释〔2014〕9号第一条、第六条）；《工伤保险条例》第十五条第一款第（一）项、第十四条第一款第（六）项、第十六条第一款第（一）项条文文本经聚法数据库现行有效版本核对（未收录于 `corpus/`）。本专题为现行规则正面实现核验（10 条公开定理，与 `ThirdPartyWorkInjury.lean` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
@@ -3367,7 +3367,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 54 条第 1、2 款及第 55 条，职工和未就业配偶均核验生育、计划生育及法律法规规定的其他项目 | `medical`, `Expense` | `same_medical_scope`, `medical_scope`, `missing_expense`, `outside_expense` |
 | 第 56 条第 1 款，女职工生育享受产假、计划生育手术休假或法律法规规定的其他情形 | `allowance`, `Circumstance` | `employee_allowance_scope`, `missing_employee_event`, `outside_event` |
 | 第 54–56 条，配偶单凭该身份不能取得津贴，职工休假事实不影响这一结果 | `medical`, `allowance` | `spouse_no_allowance`, `spouse_joint_claim` |
-## 《工伤保险条例》第20条　工伤认定决定期限（`CnLaw/Semantics/WorkInjuryDecisionPeriod.lean`）
+## 《工伤保险条例》第20条　工伤认定决定期限（`CnLaw/Semantics/Social/WorkInjury/WorkInjuryDecisionPeriod.lean`）
 
 沿用仓内[第17条节录](../corpus/work_injury_regulation_article_17.md)和[第35条节录](../corpus/work_injury_regulation_article_35.md)的版本（国务院令第586号修订，2011年1月1日起施行）。第20条原文另据[国家行政法规库](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)核对，见模块开头。
 
@@ -3413,7 +3413,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 上海工伤辅助器具的更换、重新确认和费用
 
-[《上海市工伤保险辅助器具配置管理实施办法》](https://rsj.sh.gov.cn/tshbx_17729/20241220/t0035_1429542.html)（沪人社规〔2024〕23号，2024-11-30 至 2029-11-29）。`CnLaw/Semantics/ShanghaiAssistiveDevice.lean` 对符合第二条的本市普通合规配置分别判断以下事项。
+[《上海市工伤保险辅助器具配置管理实施办法》](https://rsj.sh.gov.cn/tshbx_17729/20241220/t0035_1429542.html)（沪人社规〔2024〕23号，2024-11-30 至 2029-11-29）。`CnLaw/Semantics/Social/WorkInjury/ShanghaiAssistiveDevice.lean` 对符合第二条的本市普通合规配置分别判断以下事项。
 
 | 条款 | 判断与后果 | 定理 |
 |---|---|---|
@@ -3435,7 +3435,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 **裁判边界。** [最高法工会法司法解释第二条](https://www.court.gov.cn/zixun/xiangqing/282621.html)（法释〔2020〕17 号修正，2021 年 1 月 1 日起施行，沿用修法前第十八条编号）将个人严重过失限定为劳动法第二十五条第（二）至（四）项情形。模型接收已核定的过失和退休年龄事实。该解释规定，法院在劳动争议中确定专职人员延长的劳动合同期限时，从工会职务任职期限届满之日起计算，延长时长等于任职期间。上述 48 个月仅表示任职日原剩余期限与法定增量之和，不据此推算裁判中的合同到期日。
 
-## 上海鉴定前辅助器具配置（`CnLaw/Semantics/ShanghaiAssistiveReview.lean`）
+## 上海鉴定前辅助器具配置（`CnLaw/Semantics/Social/WorkInjury/ShanghaiAssistiveReview.lean`）
 
 [《上海市工伤保险辅助器具配置管理实施办法》](https://rsj.sh.gov.cn/tshbx_17729/20241220/t0035_1429542.html)（沪人社规〔2024〕23号，第24条规定2024年11月30日至2029年11月29日有效）。限本市认定工伤、劳动能力鉴定前因伤情需要配置且申请已受理的情形。第3、8条指向作出工伤认定所在地的区劳鉴委。本人因身体等原因无法申请时，近亲属或用人单位可代办初次申请。第7条鉴定时确认、第10条住院康复阶段性配置和第24条施行前已确认的过渡情形另论。第12条第二款转引第7、8条时仅取符合本模型前提的路径。
 
@@ -3663,7 +3663,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 第18条具体比例由住房公积金管理委员会拟订、本级政府审核、省级政府批准。输入已核定的个人比例与适用国家上限，均用基点表示。`amount` 检查5%至该上限（含两端），另以100%作为比例输入的防御性上界。工资用整数分，乘积以万分之一分表示。零基数、比例越界或上限无效返回 `none`，表示超出计算范围。见 `amount_none_iff`、`amount_some_iff`、`endpoints`、`zero_base` 和 `one_fen`。不处理地方基数调整、取整及第20条第2款获批降比或缓缴。
 
-## 广东伤残职工户籍迁回原籍（`CnLaw/Semantics/GuangdongInjuryReturn.lean`）
+## 广东伤残职工户籍迁回原籍（`CnLaw/Semantics/Social/WorkInjury/GuangdongInjuryReturn.lean`）
 
 [《广东省工伤保险条例》](https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html)第 29 条、第 64 条第 2 款。采用 2019 年 5 月 21 日修正本，[修正决定](https://www.szgm.gov.cn/szgm/132104/132207/132452/content/post_8481690.html)自 2019 年 7 月 1 日起施行。限于已确认适用该版本、由社会保险经办机构经办且伤残津贴可继续领取的情形。第 28 条待遇路径、第 37、38 条资格认证与停发、第 55 条单位支付责任及第 63 条适用范围均由外部核定。
 
@@ -3690,7 +3690,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 [《广东省工伤保险条例》](https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html)第35条第1至3款、第64条第2款，按2019年5月21日修正文本核验。[修改决定](https://www.szgm.gov.cn/szgm/132104/132207/132452/content/post_8481690.html)自2019年7月1日起施行。施行前已受伤或患职业病、尚未完成工伤认定的，适用修改决定；此前已完成认定的，施行后发生的待遇适用修改决定。版本适用、伤残职工身份及停工留薪期起止由外部确认。
 
-[模型](../CnLaw/Semantics/GuangdongInjuryDeath.lean)每次只核验一项依据。第1款以已确认因工死亡为前提。第2款要求伤残职工在期内因工伤导致死亡，两款均列丧葬补助金、供养亲属抚恤金和一次性工亡补助金。第3款只看期满后死亡的伤残职工是否为一级至四级，近亲属可以享受前两项。五级归入其他等级。某款不适用不排除其他依据。抚恤金仅指符合供养范围、生前主要生活来源及无劳动能力等条件者的项目，不核定资格、比例、总额上限分配或第4款年度调整。
+[模型](../CnLaw/Semantics/Social/WorkInjury/GuangdongInjuryDeath.lean)每次只核验一项依据。第1款以已确认因工死亡为前提。第2款要求伤残职工在期内因工伤导致死亡，两款均列丧葬补助金、供养亲属抚恤金和一次性工亡补助金。第3款只看期满后死亡的伤残职工是否为一级至四级，近亲属可以享受前两项。五级归入其他等级。某款不适用不排除其他依据。抚恤金仅指符合供养范围、生前主要生活来源及无劳动能力等条件者的项目，不核定资格、比例、总额上限分配或第4款年度调整。
 
 [《广东省工伤保险业务规程》](https://www.shantou.gov.cn/stsshbxjj/zwgk/sbzc/gfxwj/content/post_2455534.html)（粤人社规〔2025〕21号，第210条规定自2025年7月1日起实施，有效期5年）第147条以工伤发生时的上年度核定前两款的两项一次性金额，期满后则对按月领取伤残津贴的一级至四级工伤职工按死亡时的上年度核定丧葬补助金。第149条规定，同时符合工伤和职工基本养老保险两套丧葬、抚恤待遇条件的，由近亲属择一。模型只列省条例项目，经办条件与竞合选择另核。下例假设两个基准年度的工资相同，跨年金额可以不同。
 
