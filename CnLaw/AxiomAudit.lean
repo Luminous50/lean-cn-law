@@ -6508,3 +6508,22 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.OvertimeHoursCap.art41_general_daily_boundary_concrete
 #print axioms CnLaw.Semantics.OvertimeHoursCap.art41_special_daily_boundary_concrete
 #print axioms CnLaw.Semantics.OvertimeHoursCap.art41_monthly_and_none_concrete
+
+-- 《民法典》婚姻家庭编离婚经济帮助构成要件、协议优先与财产守恒（第 1090 条）
+#print axioms CnLaw.Semantics.DivorceEconomicAid.art1090_duty_iff
+#print axioms CnLaw.Semantics.DivorceEconomicAid.art1090_not_divorcing_no_duty
+#print axioms CnLaw.Semantics.DivorceEconomicAid.art1090_no_hardship_no_duty
+#print axioms CnLaw.Semantics.DivorceEconomicAid.art1090_no_capacity_no_duty
+#print axioms CnLaw.Semantics.DivorceEconomicAid.art1090_dual_prerequisites_sufficient
+#print axioms CnLaw.Semantics.DivorceEconomicAid.art1090_duty_exhaustive
+#print axioms CnLaw.Semantics.DivorceEconomicAid.art1090_no_duty_path
+#print axioms CnLaw.Semantics.DivorceEconomicAid.art1090_agreement_precedence_path
+#print axioms CnLaw.Semantics.DivorceEconomicAid.art1090_court_fallback_path
+#print axioms CnLaw.Semantics.DivorceEconomicAid.art1090_no_duty_yields_none
+#print axioms CnLaw.Semantics.DivorceEconomicAid.art1090_unfixed_judgment_preserved_none
+#print axioms CnLaw.Semantics.DivorceEconomicAid.art1090_agreement_fixes_amount
+#print axioms CnLaw.Semantics.DivorceEconomicAid.art1090_court_fixes_amount
+#print axioms CnLaw.Semantics.DivorceEconomicAid.art1090_aid_le_disposable
+#print axioms CnLaw.Semantics.DivorceEconomicAid.art1090_fen_conserved
+#print axioms CnLaw.Semantics.DivorceEconomicAid.art1090_prerequisites_concrete
+#print axioms CnLaw.Semantics.DivorceEconomicAid.art1090_agreement_vs_court_concrete

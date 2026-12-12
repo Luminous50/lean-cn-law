@@ -5102,3 +5102,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 41 条：1 小时、3 小时、36 小时法定上限两侧及 `none` 分支具体算例 | `assessOvertimeLegality`, `excessDailyMinutes`, `remainingMonthlyAllowanceMinutes`, `excessMonthlyMinutes` | `art41_general_daily_boundary_concrete`, `art41_special_daily_boundary_concrete`, `art41_monthly_and_none_concrete` |
 
 **建模边界：**本模块不建模《劳动法》第 42 条紧急情形下不受第 41 条限制的例外情形，不建模经批准实行的综合计算工时工作制或不定时工作制（第 39 条），不建模违法延长工作时间的行政处罚（第 90 条），亦不建模生产经营需要、特殊原因及保障劳动者身体健康的个案事实认定。与既有 `CnLaw/Semantics/Social/LaborContract/Overtime.lean`（第 44 条加班工资支付标准）条文不重叠、分工互补。
+
+---
+
+## 《民法典》离婚经济帮助构成要件、协议优先与财产守恒（`CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean`）
+
+语料依据：`corpus/civil_code_family.md`（第一千零九十条，第 235 行，全条逐字引用）。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1090 条：离婚时一方生活困难且另一方有负担能力的双重前提要件、充要条件与两态穷尽性 | `DivorceEconomicAidCase`, `aidDutyArises` | `art1090_duty_iff`, `art1090_not_divorcing_no_duty`, `art1090_no_hardship_no_duty`, `art1090_no_capacity_no_duty`, `art1090_dual_prerequisites_sufficient`, `art1090_duty_exhaustive` |
+| 第 1090 条：具体办法双方协议优先、协议不成由人民法院判决及 `Option Nat` 未确定分支不静默归零 | `AidDeterminationPath`, `determinationPath`, `effectiveAidFen` | `art1090_no_duty_path`, `art1090_agreement_precedence_path`, `art1090_court_fallback_path`, `art1090_no_duty_yields_none`, `art1090_unfixed_judgment_preserved_none`, `art1090_agreement_fixes_amount`, `art1090_court_fixes_amount` |
+| 第 1090 条：帮扶数额以义务方可支配财产为限及 `aidFen + remainingDisposableFen = obligorDisposableFen` 守恒 | `aidFen`, `remainingDisposableFen` | `art1090_aid_le_disposable`, `art1090_fen_conserved` |
+| 第 1090 条：双重前提、协议优先、法院判决补充与 `none` 分支具体算例 | `aidDutyArises`, `determinationPath`, `effectiveAidFen`, `remainingDisposableFen` | `art1090_prerequisites_concrete`, `art1090_agreement_vs_court_concrete` |
+
+**建模边界：**本模块不建模生活困难的个案认定标准、负担能力的财产与收入评估规则、适当帮助的具体数额裁量及非金钱帮助形式。与同批 `DivorceDamagesList`（第 1091 条过错离婚损害赔偿）分工明确，第 1090 条为无过错离婚经济帮助；同时与既有 `DivorceRegistration.lean`、`DivorceCoolingOff.lean`、`DivorceLitigation.lean`、`SpousalProperty.lean`、`SpousalJointDebt.lean` 及同批 `HiddenCommonPropertyPenalty`（第 1092 条）条文不重叠、分工互补。
