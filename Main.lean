@@ -743,4 +743,5 @@ def main : IO Unit := do
   IO.println s!"    - 第574条书面放弃+负担费用取回 vs 未负担费用: {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, true⟩)} / {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, false⟩)}"
   CnLaw.Semantics.StatutoryOffset.demoOutput
   CnLaw.Semantics.DebtAssignmentNotice.demoOutput
+  IO.println s!"医保基金监管条例第30条第2款，排除骗保后的垫付额与手工报销额（分） {repr CnLaw.Semantics.MedicalFundInvestigation.exampleResult}"
   IO.println "======================================================================"

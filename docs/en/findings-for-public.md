@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## What happens to earlier expenses when cooperation resumes?
+
+Cooperation ends the suspension of online settlement under this investigation. Suppose the insured person advanced the full CNY 3,000 during suspension. If the investigation rules out fraud and review finds CNY 2,000 payable, that amount enters manual reimbursement. Clearance alone does not determine the amount. [Rule check](../../CnLaw/Semantics/MedicalFundInvestigation.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

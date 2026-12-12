@@ -2820,3 +2820,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+#print axioms CnLaw.Semantics.MedicalFundInvestigation.permission_iff
+#print axioms CnLaw.Semantics.MedicalFundInvestigation.suspension_iff
+#print axioms CnLaw.Semantics.MedicalFundInvestigation.cooperation_ends_suspension
+#print axioms CnLaw.Semantics.MedicalFundInvestigation.advance_iff
+#print axioms CnLaw.Semantics.MedicalFundInvestigation.no_advance_iff
+#print axioms CnLaw.Semantics.MedicalFundInvestigation.none_iff
+#print axioms CnLaw.Semantics.MedicalFundInvestigation.full_advance
+#print axioms CnLaw.Semantics.MedicalFundInvestigation.pending_iff
+#print axioms CnLaw.Semantics.MedicalFundInvestigation.fraud_iff
+#print axioms CnLaw.Semantics.MedicalFundInvestigation.manual_claim_iff
+#print axioms CnLaw.Semantics.MedicalFundInvestigation.zero_eligible
+#print axioms CnLaw.Semantics.MedicalFundInvestigation.exact_bill
+#print axioms CnLaw.Semantics.MedicalFundInvestigation.one_fen_over
+#print axioms CnLaw.Semantics.MedicalFundInvestigation.example_amounts
