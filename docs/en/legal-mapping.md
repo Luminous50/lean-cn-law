@@ -5293,3 +5293,19 @@ Corpus sources: `corpus/civil_code_tort.md` (Art. 1232, line 215) and `corpus/ec
 | Interp. Arts. 3–4, 8–10: concrete `decide` examples for 2x cap boundary, fine non-exemption, and waterfall priority | `evaluatePunitive`, `allocateExecutionAssets` | `art9_cap_and_fine_concrete`, `art10_waterfall_priority_concrete` |
 
 **Scope boundaries:** Not modeled: ecological restoration cost appraisal and forensic assessment; Art. 5 statutory/regulatory norm retrieval; Arts. 6–7 multi-factor factual assessment of intent and serious consequences; Art. 9 discretionary multiplier sizing and fine-offset weight; and Art. 12 marine ecological tort rules.
+
+---
+
+## Ecological Concurrent Tort Liability Allocation, Total Harm Cap, and Internal Recourse (`CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean`)
+
+Corpus source: `corpus/ecological_tort_interp.md` (Arts. 5–11, 23–24, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 5–7, 9–11: multi-actor precondition and liability regime routing | `ConcurrentPattern`, `AssistanceFault`, `LiabilityRegime`, `classifyRegime` | `single_actor_not_concurrent`, `art5_each_sufficient_joint`, `art6_each_insufficient_proven_proportionate`, `art6_unproven_insufficiency_joint`, `art7_mixed_regime`, `art9_chemical_interaction_joint`, `art10_11_assistance_fault_ladder` |
+| Art. 7(2): overlap/exclusive harm conservation and total-harm recovery cap | `art7OverlapExposureFen`, `art7ExclusiveHarmFen`, `art7VictimCappedRecoveryFen` | `art7_overlap_exclusive_conservation`, `art7_recovery_capped_by_total_harm` |
+| Art. 8: proven prior-harm conservation, unproven no-reduction, and `Option Nat` preservation | `art8RemainingLiabilityFen` | `art8_proven_prior_harm_conservation`, `art8_unproven_no_reduction`, `art8_proven_unspecified_prior_preserves_none` |
+| Arts. 23–24: exact cross-multiplied shares, compensatory recourse restoration, and punitive recourse bar | `proportionalShareExact`, `recourseAmountFen` | `art23_punitive_recourse_barred`, `art23_compensatory_recourse_restores_shares` |
+| Arts. 5–11, 23–24: concrete `decide` examples covering regimes, cap, prior harm, and recourse | `classifyRegime`, `art7VictimCappedRecoveryFen`, `art8RemainingLiabilityFen`, `recourseAmountFen` | `art5_to_11_regime_and_art7_8_concrete`, `art23_recourse_and_punitive_bar_concrete` |
+
+**Scope boundaries:** Orthogonal and complementary to `Tort/MultipleTortfeasors.lean` (Civil Code Arts. 1168, 1170–1172); does not model restoration plan selection, pollutant forensic appraisal, or discretionary weighting of Art. 24 factors.

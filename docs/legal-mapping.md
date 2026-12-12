@@ -5317,3 +5317,19 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 解释第 3–4、8–10 条：二倍上限两侧 1 分分化、罚款不免责及三段清偿顺位具体算例 | `evaluatePunitive`, `allocateExecutionAssets` | `art9_cap_and_fine_concrete`, `art10_waterfall_priority_concrete` |
 
 **建模边界：**本模块不建模生态环境修复费用评估与鉴定事实，不建模解释第 5 条法律、法规与规章的规范检索、第 6 条故意与第 7 条严重后果的综合事实判断、第 9 条二倍一般上限以内的酌定倍数与罚金综合考量幅度，亦不建模第 12 条海洋生态环境侵权另行规定。
+
+---
+
+## 生态环境数人侵权责任分担、总额守恒与内部追偿（`CnLaw/Semantics/CivilCommercial/Tort/EcologicalTortConcurrent.lean`）
+
+语料依据：`corpus/ecological_tort_interp.md`（第五条至第十一条、第二十三条、第二十四条，逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 5–7、9–11 条：数人侵权人数前提及分别侵权、物质相互作用、帮助行为责任形态分流 | `ConcurrentPattern`, `AssistanceFault`, `LiabilityRegime`, `classifyRegime` | `single_actor_not_concurrent`, `art5_each_sufficient_joint`, `art6_each_insufficient_proven_proportionate`, `art6_unproven_insufficiency_joint`, `art7_mixed_regime`, `art9_chemical_interaction_joint`, `art10_11_assistance_fault_ladder` |
+| 第 7 条第 2 款：混合情形共同损害与独占损害守恒及被侵权人受偿上限 | `art7OverlapExposureFen`, `art7ExclusiveHarmFen`, `art7VictimCappedRecoveryFen` | `art7_overlap_exclusive_conservation`, `art7_recovery_capped_by_total_harm` |
+| 第 8 条：先行损害举证减免守恒、未举证不减免及未核定 `Option Nat` 保留 | `art8RemainingLiabilityFen` | `art8_proven_prior_harm_conservation`, `art8_unproven_no_reduction`, `art8_proven_unspecified_prior_preserves_none` |
+| 第 23、24 条：按份交叉相乘核验、补偿性连带追偿归位与惩罚性赔偿禁止追偿 | `proportionalShareExact`, `recourseAmountFen` | `art23_punitive_recourse_barred`, `art23_compensatory_recourse_restores_shares` |
+| 第 5–11、23–24 条：多场景分流、受偿封顶、先行减免与追偿对比具体算例 | `classifyRegime`, `art7VictimCappedRecoveryFen`, `art8RemainingLiabilityFen`, `recourseAmountFen` | `art5_to_11_regime_and_art7_8_concrete`, `art23_recourse_and_punitive_bar_concrete` |
+
+**建模边界：**与既有 `Tort/MultipleTortfeasors.lean`（《民法典》一般数人侵权第 1168、1170–1172 条）条文正交、分工互补；不建模生态环境修复方案选择、污染物种类浓度排放量鉴定与第 24 条各裁量因素的具体权重。

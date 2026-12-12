@@ -6766,3 +6766,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.EcologicalPunitiveDamages.art10_sufficient_assets_full_satisfaction
 #print axioms CnLaw.Semantics.EcologicalPunitiveDamages.art9_cap_and_fine_concrete
 #print axioms CnLaw.Semantics.EcologicalPunitiveDamages.art10_waterfall_priority_concrete
+
+-- 《生态环境侵权解释》数人侵权责任分担、总额上限、先行损害减免与内部追偿（第 5–11、23–24 条）
+#print axioms CnLaw.Semantics.EcologicalTortConcurrent.single_actor_not_concurrent
+#print axioms CnLaw.Semantics.EcologicalTortConcurrent.art5_each_sufficient_joint
+#print axioms CnLaw.Semantics.EcologicalTortConcurrent.art6_each_insufficient_proven_proportionate
+#print axioms CnLaw.Semantics.EcologicalTortConcurrent.art6_unproven_insufficiency_joint
+#print axioms CnLaw.Semantics.EcologicalTortConcurrent.art7_mixed_regime
+#print axioms CnLaw.Semantics.EcologicalTortConcurrent.art7_overlap_exclusive_conservation
+#print axioms CnLaw.Semantics.EcologicalTortConcurrent.art7_recovery_capped_by_total_harm
+#print axioms CnLaw.Semantics.EcologicalTortConcurrent.art8_proven_prior_harm_conservation
+#print axioms CnLaw.Semantics.EcologicalTortConcurrent.art8_unproven_no_reduction
+#print axioms CnLaw.Semantics.EcologicalTortConcurrent.art8_proven_unspecified_prior_preserves_none
+#print axioms CnLaw.Semantics.EcologicalTortConcurrent.art9_chemical_interaction_joint
+#print axioms CnLaw.Semantics.EcologicalTortConcurrent.art10_11_assistance_fault_ladder
+#print axioms CnLaw.Semantics.EcologicalTortConcurrent.art23_punitive_recourse_barred
+#print axioms CnLaw.Semantics.EcologicalTortConcurrent.art23_compensatory_recourse_restores_shares
+#print axioms CnLaw.Semantics.EcologicalTortConcurrent.art5_to_11_regime_and_art7_8_concrete
+#print axioms CnLaw.Semantics.EcologicalTortConcurrent.art23_recourse_and_punitive_bar_concrete
