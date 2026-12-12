@@ -388,6 +388,22 @@ SPECS: List[CorpusSpec] = [
         ),
     ),
     CorpusSpec(
+        id="public_institution_article_16", local_file="public_institution_article_16.md",
+        lawrefbook_path="", china_law_path="",
+        title_zh="事业单位人事管理条例（第十六条节录）",
+        title_en="Regulations on Personnel Management of Public Institutions (Article 16 excerpt)",
+        norm_level="adminRegulation", enacted_date="2014-02-26", amended_date="2014-04-25",
+        effective_date="2014-07-01", expected_start_article=16,
+        document_number="中华人民共和国国务院令第652号",
+        official_source=OfficialSource(
+            url="https://xzfg.moj.gov.cn/front/law/detail?LawID=414",
+            body_selector="class:law-chapter",
+            start_marker="第十六条 事业单位工作人员年度考核不合格",
+            end_marker="第十六条 事业单位工作人员年度考核不合格",
+            expected_text_sha256="412b8490cce49e5a110a4255edfa404c7cea7f83899d3837c4b8fc5388024034",
+        ),
+    ),
+    CorpusSpec(
         id="unemployment_benefit_measures",
         local_file="unemployment_benefit_measures.md",
         lawrefbook_path="",

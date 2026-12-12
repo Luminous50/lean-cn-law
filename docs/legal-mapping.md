@@ -528,6 +528,14 @@
 
 <!-- phase:v0.3 -->
 
+## 事业单位年度考核不合格与解除聘用合同
+
+《事业单位人事管理条例》于2014年2月26日通过，4月25日以[国务院令第652号](https://xzfg.moj.gov.cn/front/law/detail?LawID=414)公布，7月1日起施行。[第16条节录](../corpus/public_institution_article_16.md)规定单位可以解除聘用合同。按第21条区分考核种类。对照[《事业单位工作人员考核规定》](https://rst.fujian.gov.cn/zw/zxwj/rsbwj/202310/t20231023_6280549.htm)（人社部发〔2023〕6号）第29至31条，第30条第（五）项确认两条路径，末段避免重复降级的规定不等于免除通知。
+
+`consecutive` 为截至本考核年度连续评为不合格的年数。本年未获该档记零，基本合格、不确定档次、聘期考核不合格均不计入，不能跨年间断累计。仅本年不合格还须认定本人不同意调岗，连续两年或以上则无需此条件。两条路径均按单位向本人书面通知的已核提前日数至少30日处理。第17条的另有约定例外针对工作人员主动解除。
+
+[Lean](../CnLaw/Semantics/InstitutionAssessment.lean) 的 `satisfied_iff` 给出充要条件，`withheld_iff` 刻画不作判断的范围。适用本条、相关事实已查明且无其他禁止解除事由时才传入 `cleared`。例如须另核[国办发〔2002〕35号所转意见](https://zfgb.fujian.gov.cn/6924)第六部分有关医疗期等保护的适用性。排除适用或尚未核清返回 `none`。不裁断考核效力、送达、期间计算或个案解除效力。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

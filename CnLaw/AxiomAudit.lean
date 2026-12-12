@@ -2820,3 +2820,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+
+-- 事业单位人事管理条例第十六条
+#print axioms CnLaw.Generated.public_institution_article_16_numbering_ok
+#print axioms CnLaw.Generated.public_institution_article_16_increasing_ok
+#print axioms CnLaw.Semantics.InstitutionAssessment.withheld_iff
+#print axioms CnLaw.Semantics.InstitutionAssessment.satisfied_iff
+#print axioms CnLaw.Semantics.InstitutionAssessment.no_current_failure
+#print axioms CnLaw.Semantics.InstitutionAssessment.single_failure
+#print axioms CnLaw.Semantics.InstitutionAssessment.repeated_failure
+#print axioms CnLaw.Semantics.InstitutionAssessment.no_writing
+#print axioms CnLaw.Semantics.InstitutionAssessment.short_notice
+#print axioms CnLaw.Semantics.InstitutionAssessment.notice_boundary
