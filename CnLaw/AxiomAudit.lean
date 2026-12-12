@@ -2962,3 +2962,25 @@ import CnLaw
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_shares_conserved
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_bad_faith_bars_good_faith_relief
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_liability_iff
+
+-- Company Law, Articles 57 and 110.
+#print axioms CnLaw.Semantics.ShareholderInspection.sources_live
+#print axioms CnLaw.Semantics.ShareholderInspection.stock_iff
+#print axioms CnLaw.Semantics.ShareholderInspection.higher_charter_ignored
+#print axioms CnLaw.Semantics.ShareholderInspection.short_holding
+#print axioms CnLaw.Semantics.ShareholderInspection.newly_qualified_iff
+#print axioms CnLaw.Semantics.ShareholderInspection.lowering_preserves
+#print axioms CnLaw.Semantics.ShareholderInspection.subsidiary_same
+#print axioms CnLaw.Semantics.ShareholderInspection.ordinary_right
+#print axioms CnLaw.Semantics.ShareholderInspection.accounting_copy
+#print axioms CnLaw.Semantics.ShareholderInspection.request_iff
+#print axioms CnLaw.Semantics.ShareholderInspection.unqualified_iff
+#print axioms CnLaw.Semantics.ShareholderInspection.incomplete_iff
+#print axioms CnLaw.Semantics.ShareholderInspection.llc_iff
+#print axioms CnLaw.Semantics.ShareholderInspection.refusal_iff
+#print axioms CnLaw.Semantics.ShareholderInspection.ordinary_unaffected
+#print axioms CnLaw.Semantics.ShareholderInspection.reply_iff
+#print axioms CnLaw.Semantics.ShareholderInspection.late_reply
+#print axioms CnLaw.Semantics.ShareholderInspection.no_reply
+#print axioms CnLaw.Semantics.ShareholderInspection.reply_boundary
+#print axioms CnLaw.Semantics.ShareholderInspection.report_and_books

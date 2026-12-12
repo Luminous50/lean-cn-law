@@ -908,6 +908,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can a shareholder copy a financial and accounting report after 179 days?
+
+Yes. Suppose an unlisted joint stock company lowers the inspection threshold in its articles to 2%. A current shareholder who has held 2% continuously for 179 days may inspect and copy the report but does not yet qualify to inspect accounting books or vouchers. With the holding unchanged, the shareholder qualifies after 180 days and must still submit a written request to the company stating the purpose. The same results apply to the corresponding materials of its wholly owned subsidiary.
+
+[Company Law arts. 57 and 110](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) distinguish the materials. Current shareholders of a limited liability company follow the same request procedure for books and vouchers without these percentage or duration thresholds. Neither article extends the report copying right to books or vouchers. This check describes statutory conditions and makes no finding of a defect.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
