@@ -4735,3 +4735,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 203 条第 2 款：期间的最后一日的截止时间为二十四时；有业务时间的，停止业务活动的时间为截止时间（`Option Nat` 分钟） | `deadlineMinute` | `art203_cutoff_none_midnight`, `art203_cutoff_some_business`, `art203_cutoff_within_day` |
 
 **建模边界：**本模块不建模第 200 条期间计量单位（小时）、第 201 条开始的当日不计入与次日起算、第 204 条“法律另有规定或者当事人另有约定的除外”的转致与约定优先（该条属法律适用条款，非日历计算规则）；不建模法定休假日的具体认定（国务院放假通知、调休与补班）与有业务时间的具体业务活动停止时点，二者分别以 `Date → Bool` 判定函数与 `Option Nat` 参数由调用方提供；不建模期间最后一日二十四时的时针比较（`CivilTimeLimits.afterClosing` 已参数化建模）。**互补关系（边界声明）**：`CivilTimeLimits.lean` 将第 200–204 条日历规则参数化为 `Calendar := Nat → Duration → Option Nat` 输入，本模块正是该抽象接口在第 202/203 条上的具体实现；与 `DivorceRegistration.lean`（第 1076–1078 条，以 `coolingHolidayExtension` 参数承载第 203 条顺延）、`LegacyAcceptance.lean`（第 201/203 条，以 `ClosingCalendar` 参数承载第 203 条顺延）分工互补——上述模块将末日调整作为外部参数消费，本模块提供其具体日历实现，条文与参数各司其职、互不重叠。
+
+---
+
+## 《民法典》房屋承租人优先购买权、拍卖五日前通知与侵害赔偿（`CnLaw/Semantics/CivilCommercial/Contracts/FirstPurchaseRightLease.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 726–728 条，第 951–957 行，全条逐字引用）。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 726 条第 1 款：租赁房屋优先购买权资格及按份共有人优先购买权、近亲属出售除外 | `SaleNoticeCase`, `hasPreemptionRight` | `art726_preemption_iff`, `art726_coowner_excludes_preemption`, `art726_close_relative_excludes_preemption`, `art726_non_house_excludes_preemption` |
+| 第 726 条第 2 款：十五日答复闭区间（第 201 条第 1 款次日起算）、未通知与未答复缺省分支、有效行使与视为放弃互斥穷尽 | `replyWindowDays`, `withinReplyWindow`, `deemedWaivedBySilence`, `canExercisePreemption` | `art726_no_notice_never_waived`, `art726_no_reply_after_notice_waived`, `art726_reply_window_iff`, `art726_notified_exercise_waiver_partition`, `art726_fifteen_day_window_concrete` |
+| 第 727 条：委托拍卖五日前通知、未通知分支及未参加拍卖视为放弃 | `auctionNoticeMinDays`, `AuctionNoticeCase`, `auctionNoticeTimely`, `auctionDeemedWaived` | `art727_no_notice_untimely`, `art727_timely_notice_iff`, `art727_unattended_timely_waived`, `art727_attended_never_waived`, `art727_five_day_auction_concrete` |
+| 第 728 条：未通知或其他妨害之赔偿请求权及第三人买卖合同效力不变性 | `InfringementCase`, `canClaimDamages`, `thirdPartySaleEffective` | `art728_damages_iff`, `art728_third_party_sale_validity_invariant`, `art728_infringement_concrete` |
+
+**建模边界：**本模块不建模“合理期限内通知”之合理性裁量、“同等条件”之价格与履行方式综合认定、近亲属范围之身份核定、其他妨害情形之个案事实认定、损害赔偿具体数额核算，以及第 203 条法定休假日顺延之个案日历调整（个案适用的末日调整须另行核定）。与既有 `CnLaw/Semantics/CivilCommercial/Contracts/LeaseTerms.lean`（第 705、707、716–718 条）及 `CnLaw/Semantics/CivilCommercial/Property/CoOwnershipPreemption.lean`（第 305 条按份共有人优先购买权）条文不重叠、分工互补。
