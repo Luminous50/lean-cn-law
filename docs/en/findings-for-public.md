@@ -979,6 +979,10 @@ After a court upholds subrogation, the debtor’s counterparty pays the creditor
 
 Lawfully depositing 40 of 100 units counts as delivery of 40. Other checks cover sale proceeds, security upon collection and statutory exceptions after five years without exercise of the right to collect. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#establishing-a-statutory-deposit-and-recovering-it)
 
+## Can a rehired pensioner keep paying for employee medical insurance individually?
+
+Yes, if the worker has yet to receive employee medical insurance benefits for retirees and elects continued coverage. Consider a rehired worker who continues working within the scope of [joint Order No. 56 of five departments](https://www.cncaprc.gov.cn/xwllxw/771633.jhtml) from July 1, 2026 onward. Even without agreement on employer payment of medical contributions, the worker may pay individually and continues to receive basic pension benefits. The employer must enroll the worker in work injury insurance and pay the premiums. The worker pays zero. Articles 15–17 set out these separate rules. Articles 2, 23 and 24 govern scope and commencement. This example does not determine work injury benefits.
+
 ## Statutory age alone does not end a contract during flexible delayed retirement
 
 Under a valid delay agreement, employment continues until the agreed end or an earlier end by mutual agreement. Basic pension benefits begin in the month after the approved retirement month. Omitting the delay rule falsely flags both termination and continuation in the same month. The full model excludes that false positive and registers no legislative defect. [Provisions, scope, and replay](legal-mapping.md#when-employment-ends-during-flexible-delayed-retirement)

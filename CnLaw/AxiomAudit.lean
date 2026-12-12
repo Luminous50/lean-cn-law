@@ -7,6 +7,16 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Five-department Order No. 56 (2026), Arts. 2, 15–17, 23–24.
+#print axioms CnLaw.Semantics.OverageInsurance.unchanged_iff
+#print axioms CnLaw.Semantics.OverageInsurance.noElection_iff
+#print axioms CnLaw.Semantics.OverageInsurance.individual_iff
+#print axioms CnLaw.Semantics.OverageInsurance.bothRoutes_iff
+#print axioms CnLaw.Semantics.OverageInsurance.outside_iff
+#print axioms CnLaw.Semantics.OverageInsurance.duties_iff
+#print axioms CnLaw.Semantics.OverageInsurance.effectiveBoundary
+#print axioms CnLaw.Semantics.OverageInsurance.mixedBenefits
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff
