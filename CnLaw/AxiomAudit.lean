@@ -2781,3 +2781,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+-- 京人社发〔2026〕7号第二项
+#print axioms CnLaw.Generated.beijing_social_insurance_bases_2026_increasing_ok
+#print axioms CnLaw.Generated.beijing_social_insurance_bases_2026_numbering_ok
+#print axioms CnLaw.Semantics.BeijingFlexiblePension.scope_missing
+#print axioms CnLaw.Semantics.BeijingFlexiblePension.scope_complete
+#print axioms CnLaw.Semantics.BeijingFlexiblePension.pending_iff
+#print axioms CnLaw.Semantics.BeijingFlexiblePension.outside_iff
+#print axioms CnLaw.Semantics.BeijingFlexiblePension.invalid_iff
+#print axioms CnLaw.Semantics.BeijingFlexiblePension.valid_iff
+#print axioms CnLaw.Semantics.BeijingFlexiblePension.boundaries
+#print axioms CnLaw.Semantics.BeijingFlexiblePension.july_examples

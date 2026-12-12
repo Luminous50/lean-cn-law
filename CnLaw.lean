@@ -14,6 +14,7 @@ import CnLaw.Generated.AnnualLeaveMeasures
 import CnLaw.Generated.AnnualLeaveRegulation
 import CnLaw.Generated.BankruptcyInterp2
 import CnLaw.Generated.BankruptcyPendingCases
+import CnLaw.Generated.BeijingSocialInsuranceBases2026
 import CnLaw.Generated.BeneficialOwnershipMeasures
 import CnLaw.Generated.BoundaryWitnesses
 import CnLaw.Generated.BridePriceRules
@@ -115,6 +116,7 @@ import CnLaw.Semantics.AnnualLeaveTransfer
 import CnLaw.Semantics.AssignedClaimSetoff
 import CnLaw.Semantics.Bankruptcy
 import CnLaw.Semantics.BankruptcyDraft20260828
+import CnLaw.Semantics.BeijingFlexiblePension
 import CnLaw.Semantics.BeneficialOwnership
 import CnLaw.Semantics.BreastfeedingProtection
 import CnLaw.Semantics.BusinessEntertainmentAdjustment

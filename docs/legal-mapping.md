@@ -528,6 +528,14 @@
 
 <!-- phase:v0.3 -->
 
+## 北京个人参保月缴费基数与养老保险费
+
+北京市人社局、医保局、国家税务总局北京市税务局[京人社发〔2026〕7号](https://www.beijing.gov.cn/zhengce/zhengcefagui/202608/t20260821_4831679.html)第二项（含第1、2点），2026年8月20日成文，8月21日发布。[语料](../corpus/beijing_social_insurance_bases_2026.md)按缴费所属期以7月1日起算。通告未列废止日，须另核所属月是否仍适用该版本。
+
+[社会保险法](../corpus/social_insurance_law.md)第七条第二款规定属地管理职责，第十条第二款、第十二条第三款规定个人参保与按国家规定缴费。[国发〔2005〕38号](../corpus/employee_pension_decision.md)第三项规定20%费率。基数选择依后续[国办发〔2019〕13号所附方案](https://fgk.chinatax.gov.cn/zcfgk/c102440/c5194865/content.html)第三项，具体上下限取北京通告公布值。[市人社局解读](https://www.beijing.gov.cn/zhengce/zcjd/202608/t20260821_4831683.html)确认区间内的养老费率。
+
+[BeijingFlexiblePension](../CnLaw/Semantics/BeijingFlexiblePension.lean) 的 `scope_complete` 核对北京参保、所属月、版本及两条路径。个人须在市、区人力资源公共服务中心等社保代理机构以个人身份存档，或在街道（乡镇）便民服务中心参保，两类均须参加职工基本养老保险和失业保险。`pending_iff` 区分缺资料或年月异常与已知不适用。`valid_iff`、`invalid_iff` 核验闭区间 [7,270, 36,348] 元，基数按分输入，月费以五分之一分为单位，不推定结算舍入规则。仅核验选定基数，不计算失业保险费、补差或退休待遇。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

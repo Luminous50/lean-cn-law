@@ -115,6 +115,15 @@ private def showMedicalLeave : IO Unit := do
   IO.println s!"    - 医疗期{after.band.quotaMonths}个月，观察窗口{after.band.windowMonths}个月。"
   IO.println s!"    - 首次病休{before.creditedUnits}个月，返岗后再休{after.creditedUnits - before.creditedUnits}个月，累计{after.creditedUnits}个月，医疗期额度已用满：{after.exhausted}"
 
+open CnLaw.Semantics.BeijingFlexiblePension in
+private def showBeijingFlexiblePension : IO Unit := do
+  let check := fun b => assess (july .individualFile) (some b)
+  let .invalidBase := check 726900
+    | throw (IO.userError "北京个人参保月基数 7269 元应低于下限")
+  let .valid fee := check 727000
+    | throw (IO.userError "北京个人参保月基数 7270 元应有效")
+  IO.println s!"    - 北京 2026 年 7 月个人参保：月基数 7269 元越界，7270 元有效，月缴职工基本养老保险费 {formatExactFen fee 5}。"
+
 open CnLaw.Semantics.ShanghaiTransitionalPension in
 private def showShanghaiTransitionalPension : IO Unit := do
   let .assessed pension := assess exampleClaim
@@ -711,6 +720,7 @@ def main : IO Unit := do
     IO.println s!"    - 工伤保险条例第35条第（三）项：原月伤残津贴 {formatFen allowance}，月基本养老金 {formatFen payment.basicPensionFen}。原津贴停发后支付 {formatFen payment.continuingAllowanceFen}，基金补差 {formatFen payment.fundSupplementFen}，合计 {formatFen payment.totalFen}。"
   showMedicalLeave
   showShanghaiTransitionalPension
+  showBeijingFlexiblePension
   showBreastfeedingProtection
   IO.println "《民法典》第641-643条所有权保留买卖：登记对抗、取回事由与75%悬崖、回赎与再出卖清算"
   IO.println s!"    - 第641条登记对抗(未登记×善意 / 已登记×善意 / 未登记×恶意): {repr (CnLaw.Semantics.RetentionOfTitleSale.canOpposeThirdParty false true)} / {repr (CnLaw.Semantics.RetentionOfTitleSale.canOpposeThirdParty true true)} / {repr (CnLaw.Semantics.RetentionOfTitleSale.canOpposeThirdParty false false)}"
