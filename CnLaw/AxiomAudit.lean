@@ -2938,3 +2938,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_none_not_zero
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective
+
+-- 医疗机构医疗保障定点管理暂行办法第42至45条
+#print axioms CnLaw.Semantics.MedicalAgreement.empty_history
+#print axioms CnLaw.Semantics.MedicalAgreement.other_term
+#print axioms CnLaw.Semantics.MedicalAgreement.partial_unchanged
+#print axioms CnLaw.Semantics.MedicalAgreement.duty_iff
+#print axioms CnLaw.Semantics.MedicalAgreement.next_suspension
+#print axioms CnLaw.Semantics.MedicalAgreement.uncounted_suspension
+#print axioms CnLaw.Semantics.MedicalAgreement.first_suspension
+#print axioms CnLaw.Semantics.MedicalAgreement.second_even_if_corrected
+#print axioms CnLaw.Semantics.MedicalAgreement.sync_suspend_iff
+#print axioms CnLaw.Semantics.MedicalAgreement.sync_rescind_iff
+#print axioms CnLaw.Semantics.MedicalAgreement.no_sync_iff
+#print axioms CnLaw.Semantics.MedicalAgreement.request_iff
+#print axioms CnLaw.Semantics.MedicalAgreement.expiry_iff

@@ -1181,3 +1181,16 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## When must an agency rescind a designated medical institution’s insurance agreement?
+
+A hospital has agreements in two pooling areas. When the agency for the prefecture-level pooling area where the hospital is located first lawfully suspends its agreement, the other agreement is suspended simultaneously.
+
+| Verified facts | Article 43, item 1 | Article 44, paragraph 2 |
+| --- | --- | --- |
+| Adequate corrective action during the first suspension | No duty yet under this item | Suspension takes effect in both areas |
+| Failure to act as required or inadequate correction during the first suspension | Rescind and publish the list of institutions | Rescission takes effect in both areas when carried out |
+| Second suspension within the same agreement term, even with adequate correction | Rescind and publish the list | Each area reflects each actual action at the same time |
+| Only settlement for a noncompliant department is suspended once | No increase in the agreement count | No simultaneous effect |
+
+Rule check under Articles 42–45 of NHSA Order No. 2. See the MedicalAgreement entry in the provision mapping.
