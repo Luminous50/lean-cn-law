@@ -1128,3 +1128,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Does a child’s survivor pension stop at 18?
+
+A 17-year-old already receives a pension after the work-related death of the parent who provided their main means of subsistence. At 18, benefits stop if the child has not completely lost the capacity to work. With a total loss of working capacity, turning 18 alone does not trigger cessation. Employment, military enlistment, adoption by another person or organisation, and death are independent grounds. Remarriage of the worker’s spouse alone does not end the child’s benefit. [Articles 2–5](https://hrss.qingdao.gov.cn/zcfg_47/flfggz_47/202206/t20220613_6133180.shtml) · [Lean proofs](../../CnLaw/Semantics/DependentChild.lean)

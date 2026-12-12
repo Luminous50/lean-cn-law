@@ -138,6 +138,12 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已知哺乳两名10个月婴儿，未确认同次多胞胎生育：{describe (assess (some true) (some [10, 10]) none)}"
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
+open CnLaw.Semantics.DependentChild in
+private def dependentChildDemo : IO Unit := do
+  IO.println "工亡职工子女已领取抚恤金，无其他停享事由。第4条是否触发停享？"
+  IO.println s!"    - 未完全丧失劳动能力，17周岁 {stopsArt4 true 17 false {}}，18周岁 {stopsArt4 true 18 false {}}"
+  IO.println s!"    - 完全丧失劳动能力，18周岁 {stopsArt4 true 18 true {}}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -145,6 +151,7 @@ def main : IO Unit := do
   IO.println "  lean-cn-law 中国法律 Lean 4 形式化核验与立法漏洞审计报告"
   IO.println "======================================================================"
 
+  dependentChildDemo
   let allSections := allStatutes.flatMap (·.sections)
   let numbered := allSections.filter (·.articleNo > 0)
   let unnumbered := allSections.filter (·.articleNo == 0)

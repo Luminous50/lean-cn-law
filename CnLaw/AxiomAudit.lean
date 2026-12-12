@@ -1584,6 +1584,17 @@ import CnLaw
 #print axioms CnLaw.CorpusPosition.ancestor_boundary_invariants
 #print axioms CnLaw.CorpusPosition.disjoint_and_chained_boundary_exceptions
 
+#print axioms CnLaw.Semantics.DependentChild.relation_scope
+#print axioms CnLaw.Semantics.DependentChild.application_excluded
+#print axioms CnLaw.Semantics.DependentChild.minor_application
+#print axioms CnLaw.Semantics.DependentChild.adult_application
+#print axioms CnLaw.Semantics.DependentChild.nonrecipient
+#print axioms CnLaw.Semantics.DependentChild.independent_stop
+#print axioms CnLaw.Semantics.DependentChild.minor_review
+#print axioms CnLaw.Semantics.DependentChild.adult_review
+#print axioms CnLaw.Semantics.DependentChild.complementary_tests
+#print axioms CnLaw.Semantics.DependentChild.eighteenth_birthday
+
 #print axioms CnLaw.Semantics.SurvivorPension.exact_shares_conserve_cap
 #print axioms CnLaw.Semantics.SurvivorPension.unknown_province_open
 #print axioms CnLaw.Semantics.SurvivorPension.initial_assessment_13000_yuan
