@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Do two separate 15-day absences in one year suffice?
+
+Suppose a public institution employee returns to work between two unauthorized absences of 15 working days each and has no other absences. The longest spell is 15 days and the total is 30. Neither exceeds the limit in Article 15 of the Regulations on Personnel Management of Public Institutions. One more working day of unauthorized absence in the same period brings the total to 31. The cumulative test then passes even if no spell exceeds 15 days. The institution must still decide whether to terminate the appointment contract in accordance with law.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

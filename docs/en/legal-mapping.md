@@ -528,6 +528,14 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Do 15 consecutive or 30 cumulative working days of unauthorized absence suffice?
+
+Article 15 of the [Regulations on Personnel Management of Public Institutions](https://xzfg.moj.gov.cn/front/law/detail?LawID=414) (State Council Order No. 652, promulgated 25 April 2014, effective 1 July 2014) sets strict thresholds. The consecutive test first passes at 16 working days and the cumulative test at 31 working days within one year. Either permits the institution to consider terminating the appointment contract. Under Article 19, the personnel relationship ends upon lawful rescission or termination of the contract.
+
+`PublicInstitutionAbsence.assess` takes the longest established absence and the cumulative absence within one year, both in working days. The one-year limit applies only to the cumulative test. The calendar, classification of absences, continuity and dates of the period require separate verification. Use `fromRuns` only for distinct, separated spells wholly contained in that period with no relevant spell omitted. Two spells of 15 days total 30 and pass neither test. A separate additional day passes only the cumulative test. Extending the second spell by one day passes both.
+
+The model assumes Article 15 applies. Section VI of the [trial opinions circulated under Guo Ban Fa (2002) No. 35](https://zfgb.fujian.gov.cn/6924) lists separate 10- and 20-day thresholds and protections against termination. The model uses only Article 15 and leaves special protections, procedure and other grounds for separate review.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

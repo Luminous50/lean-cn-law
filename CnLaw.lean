@@ -85,6 +85,7 @@ import CnLaw.Generated.PersonalInjuryInterp
 import CnLaw.Generated.PersonalPensionWithdrawalNotice
 import CnLaw.Generated.PrivateLendingInterp
 import CnLaw.Generated.PropertyServiceInterp
+import CnLaw.Generated.PublicInstitutionAbsence
 import CnLaw.Generated.PublicInstitutionPersonnelInterp
 import CnLaw.Generated.PublicInstitutionServiceReply
 import CnLaw.Generated.RoadTrafficSafetyLaw
@@ -223,6 +224,7 @@ import CnLaw.Semantics.PrivateLending
 import CnLaw.Semantics.ProbationOverrun
 import CnLaw.Semantics.ProductionMachineDepreciation
 import CnLaw.Semantics.PublicBenefitDonation
+import CnLaw.Semantics.PublicInstitutionAbsence
 import CnLaw.Semantics.RegistryProtectionBonaFide
 import CnLaw.Semantics.ReorganizationPlan
 import CnLaw.Semantics.RetentionOfTitleSale

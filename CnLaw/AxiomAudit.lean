@@ -200,6 +200,16 @@ import CnLaw
 #print axioms CnLaw.Generated.labor_arbitration_law_increasing_ok
 #print axioms CnLaw.Generated.labor_arbitration_case_rules_numbering_ok
 #print axioms CnLaw.Generated.labor_arbitration_case_rules_increasing_ok
+#print axioms CnLaw.Generated.public_institution_absence_numbering_ok
+#print axioms CnLaw.Generated.public_institution_absence_increasing_ok
+#print axioms CnLaw.Semantics.PublicInstitutionAbsence.consecutive_iff
+#print axioms CnLaw.Semantics.PublicInstitutionAbsence.cumulative_iff
+#print axioms CnLaw.Semantics.PublicInstitutionAbsence.met_iff
+#print axioms CnLaw.Semantics.PublicInstitutionAbsence.unmet_iff
+#print axioms CnLaw.Semantics.PublicInstitutionAbsence.fromRuns_consecutive_iff
+#print axioms CnLaw.Semantics.PublicInstitutionAbsence.fromRuns_cumulative_iff
+#print axioms CnLaw.Semantics.PublicInstitutionAbsence.two_short_runs
+#print axioms CnLaw.Semantics.PublicInstitutionAbsence.separate_extra_day
 #print axioms CnLaw.Generated.public_institution_service_reply_numbering_ok
 #print axioms CnLaw.Generated.public_institution_service_reply_increasing_ok
 #print axioms CnLaw.Generated.trade_union_law_interp_numbering_ok

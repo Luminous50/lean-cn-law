@@ -138,6 +138,13 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已知哺乳两名10个月婴儿，未确认同次多胞胎生育：{describe (assess (some true) (some [10, 10]) none)}"
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
+private def showEmploymentExamples : IO Unit := do
+  showEmployeePensionPaymentMonths
+  IO.println "《事业单位人事管理条例》第15条（仅核验旷工工作日数）"
+  for (r, t) in [(15, 30), (15, 31), (16, 30), (16, 31)] do
+    let g := CnLaw.Semantics.PublicInstitutionAbsence.assess r t
+    IO.println s!"    - 最长连续{r}日，1年内累计{t}日，连续超限 {g.consecutive}，累计超限 {g.cumulative}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -607,7 +614,7 @@ def main : IO Unit := do
   IO.println s!"    - 账户储存额80,000元，只提交书面申请：{describeAccount (assessAccount applied)}。"
   IO.println s!"    - 经书面告知并由本人书面确认：{describeAccount (assessAccount confirmed)}。"
 
-  showEmployeePensionPaymentMonths
+  showEmploymentExamples
   showDispatchRatio
   IO.println "《民法典》第301/305-306条按份共有处分门槛与优先购买权分层期限"
   IO.println s!"    - 100份中66份 vs 67份处分: {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 66, 100, 0, 0⟩} vs {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 67, 100, 0, 0⟩}"

@@ -1431,15 +1431,29 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "public_institution_absence",
+      "title_zh": "事业单位人事管理条例（第十五条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 1,
+      "items": 0,
+      "open_texture_articles": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 90,
-    "articles": 4294,
+    "corpora_count": 91,
+    "articles": 4295,
     "unnumbered_sections": 7,
-    "paragraphs": 6552,
+    "paragraphs": 6553,
     "items": 2103,
-    "open_texture_articles": 1498,
+    "open_texture_articles": 1499,
     "open_texture_unnumbered_sections": 4,
     "resolved_refs": 1163,
     "in_scope_resolved_refs": 1163,

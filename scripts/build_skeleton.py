@@ -102,6 +102,7 @@ MODULE_NAMES: Dict[str, str] = {
     "criminal_law_general": "CriminalLawGeneral",
     "labor_dispute_interp1": "LaborDisputeInterp1",
     "labor_dispute_interp2": "LaborDisputeInterp2",
+    "public_institution_absence": "PublicInstitutionAbsence",
     "public_institution_service_reply": "PublicInstitutionServiceReply",
     "trade_union_law_interp": "TradeUnionLawInterp",
     "work_injury_admin_interp": "WorkInjuryAdminInterp",

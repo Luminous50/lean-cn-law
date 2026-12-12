@@ -1892,6 +1892,25 @@
       "bytes": 7120,
       "lines": 107,
       "document_number": "中华人民共和国国务院令第619号"
+    },
+    {
+      "id": "public_institution_absence",
+      "local_file": "corpus/public_institution_absence.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=414",
+      "title_zh": "事业单位人事管理条例（第十五条节录）",
+      "title_en": "Regulations on Personnel Management of Public Institutions (Article 15 excerpt)",
+      "norm_level": "adminRegulation",
+      "enacted_date": "2014-02-26",
+      "amended_date": "2014-04-25",
+      "effective_date": "2014-07-01",
+      "expected_start_article": 15,
+      "parent_law_id": null,
+      "sha256": "63746b8668a9485eaf88e9ba68c044cff816dc6c3509b58c2c7c85b16b39b2b1",
+      "bytes": 413,
+      "lines": 9,
+      "document_number": "中华人民共和国国务院令第652号"
     }
   ],
   "historical_editions": [
