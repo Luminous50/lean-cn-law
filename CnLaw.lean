@@ -272,6 +272,7 @@ import CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentLawfulSource
 import CnLaw.Semantics.CivilCommercial.JudicialInterpretations.CivilProcedureAndCompensation
 import CnLaw.Semantics.CivilCommercial.JudicialInterpretations.TemporalEffect
 import CnLaw.Semantics.CivilCommercial.PersonalityRights.PortraitLicence
+import CnLaw.Semantics.CivilCommercial.PersonalityRights.ReputationNewsDefense
 import CnLaw.Semantics.CivilCommercial.Property.CoOwnershipPartition
 import CnLaw.Semantics.CivilCommercial.Property.CoOwnershipPreemption
 import CnLaw.Semantics.CivilCommercial.Property.CollectiveDistributionRemedies
