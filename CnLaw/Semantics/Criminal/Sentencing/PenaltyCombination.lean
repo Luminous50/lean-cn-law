@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Criminal.Sentencing.CriminalLaw
+import CnLaw.Semantics.Criminal.Sentencing.FixedTermCombination
 
 /-! Art. 69 for several offences adjudicated before sentence is pronounced.
 Input components are individual sentences already pronounced, in full months.
