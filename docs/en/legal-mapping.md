@@ -4863,3 +4863,18 @@ Corpus source: `corpus/civil_code_family_interp1.md` (Art. 78, lines 293 and 295
 | `Option Nat` unknown-amount isolation and concrete examples | `remainingLoanFen`, `jointRepayFen`, `appreciationFen` | `art78_joint_repay_none_no_comp`, `art78_appreciation_none_no_comp`, `art78_remaining_loan_none_no_debt`, `art78_compensation_and_debt_concrete`, `art78_prerequisites_and_none_concrete` |
 
 **Scope boundaries:** Not modeled: real-estate market appraisal and appreciation-rate calculation methods; bank principal-and-interest ledger reconciliation; evidentiary tracing of pre-marriage down-payment funds; and case-by-case equitable deviation from equal division under Civil Code Art. 1087(1).
+
+---
+
+## Civil Code Family Interpretation (I): Child-Support Income Ratio Standards (`CnLaw/Semantics/CivilCommercial/Family/ChildSupportRatio.lean`)
+
+Corpus source: `corpus/civil_code_family_interp1.md` (Art. 49, lines 177, 179, 181, and 183; quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 49(2): single-child 20%-30% and multi-child <=50% biconditionals, inclusion, exact endpoints, and excess rules | `withinSingleChildRange`, `withinMultiChildCap` | `art49_single_child_range_iff`, `art49_multi_child_cap_iff`, `art49_single_child_within_multi_cap`, `art49_single_child_exact_endpoints`, `art49_multi_child_exact_cap`, `art49_single_child_above_30_exceeds`, `art49_multi_child_above_50_exceeds` |
+| Monthly income conservation and payer-retention floor within the 50% cap | `retainedIncomeFen` | `art49_income_split_conserved`, `art49_payer_retains_at_least_half` |
+| Art. 49(3)-(4): non-fixed income ratio parity and special-circumstance adjustment | `IncomeBasis`, `evalChildSupport` | `art49_nonfixed_same_ratio_as_fixed`, `art49_special_circumstance_allows_adjustment` |
+| Zero-child, `Option Nat` isolation, and 1-fen-precision concrete examples | `ChildSupportCase`, `SupportRatioVerdict` | `art49_zero_children_not_applicable`, `art49_income_none_undetermined`, `art49_proposed_none_undetermined`, `art49_single_child_boundaries_concrete`, `art49_multi_child_nonfixed_and_none_concrete` |
+
+**Scope boundaries:** Not modeled: judicial weighting of the child's actual needs, parents' financial capacity, and local living standards under Art. 49(1); factual determination of special circumstances under Art. 49(4); evidentiary calculation of annual or industry-average income; and payment methods, property offset, or payment duration under Arts. 50-53.
