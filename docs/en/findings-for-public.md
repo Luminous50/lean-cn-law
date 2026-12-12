@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Must monthly and quarterly wages be settled together in Shenzhen?
+
+When employment is lawfully rescinded or ends lawfully, the employer must pay the outstanding monthly wage of CNY 8,000 in full in one payment within three working days of that event. A separate quarterly non-overtime wage balance of CNY 3,000 may be paid on the valid agreed date. Each component follows its own payment cycle regardless of amount. Quarterly assessment still requires monthly advances of at least the minimum wage. [Lean](../../CnLaw/Semantics/ShenzhenWagePayment.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

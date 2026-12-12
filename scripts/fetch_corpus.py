@@ -82,6 +82,27 @@ class CorpusSpec:
 
 SPECS: List[CorpusSpec] = [
     CorpusSpec(
+        id="shenzhen_wage_payment",
+        local_file="shenzhen_wage_payment.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="深圳市员工工资支付条例（第九至十四条节录）",
+        title_en="Shenzhen Regulations on Payment of Employee Wages (Articles 9–14 excerpt)",
+        norm_level="localRegulation",
+        enacted_date="2004-08-27",
+        amended_date="2025-10-30",
+        effective_date="2025-12-05",
+        expected_start_article=9,
+        document_number="深圳市第七届人民代表大会常务委员会公告第二〇五号",
+        official_source=OfficialSource(
+            url="https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html",
+            body_selector="class:news_cont_d_wrap",
+            start_marker="第九条 用人单位应当与员工约定工资",
+            end_marker="劳动关系解除或者终止时，支付周期未满",
+            expected_text_sha256="8a0bbd81116e8a1caecde2309f4ddce7590a81b6402faad60ac454570800601f",
+        ),
+    ),
+    CorpusSpec(
         id="shanghai_resident_pension_implementation",
         local_file="shanghai_resident_pension_implementation.md",
         lawrefbook_path="",

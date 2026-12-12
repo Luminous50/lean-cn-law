@@ -7,6 +7,13 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- 深圳市员工工资支付条例第十三条
+#print axioms CnLaw.Semantics.ShenzhenWagePayment.lumpSum_iff
+#print axioms CnLaw.Semantics.ShenzhenWagePayment.agreedDate_iff
+#print axioms CnLaw.Semantics.ShenzhenWagePayment.unresolved_iff
+#print axioms CnLaw.Semantics.ShenzhenWagePayment.meetsLumpSum_iff
+#print axioms CnLaw.Semantics.ShenzhenWagePayment.monthlyAndQuarterly
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff
@@ -2615,6 +2622,8 @@ import CnLaw
 -- Integrated from PR #381
 #print axioms CnLaw.Generated.women_workers_protection_numbering_ok
 #print axioms CnLaw.Generated.women_workers_protection_increasing_ok
+#print axioms CnLaw.Generated.shenzhen_wage_payment_numbering_ok
+#print axioms CnLaw.Generated.shenzhen_wage_payment_increasing_ok
 #print axioms CnLaw.Semantics.BreastfeedingProtection.unknown_worker_needs_review
 #print axioms CnLaw.Semantics.BreastfeedingProtection.unknown_nursing_facts_need_review
 #print axioms CnLaw.Semantics.BreastfeedingProtection.outside_scope

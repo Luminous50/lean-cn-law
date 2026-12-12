@@ -528,6 +528,16 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Shenzhen employee wage regulations, Article 13 · Final pay
+
+[Standing Committee Announcement No. 205](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) promulgated the fourth amendment, adopted on 30 October 2025, approved on 4 December and effective upon promulgation on 5 December 2025. The gazette page is dated 26 January 2026. [Articles 9–14](../../corpus/shenzhen_wage_payment.md)
+
+First establish coverage and wage status under Articles 2–3. Exclusions include civil servants, personnel managed as civil servants and statutory one-off compensation for rescission. Supply one established balance in fen upon lawful rescission or termination. For monthly, quarterly and year-end bonuses with incomplete payment cycles, Article 14(2) looks first to the employment contract, then the collective contract, then lawfully adopted company rules, finally prorating by actual time worked if all are silent.
+
+Check Articles 6, 9 and 10 separately for at least monthly payment, agreement on cycle and payday, and monthly advances of at least the minimum wage for annual salaries or assessment-based pay. Compare the positive cycle externally with one month without assuming a fixed day count. Shorter cycles and exactly one month require full payment in one transfer within three working days of separation even without an agreed date. Longer cycles permit payment on a verified agreed date only for non-overtime wages. Check Article 11 limits and early payment for holidays or rest days separately. No calendar computation or Article 12 extension is applied. Unconfirmed covered lawful separation, zero balance, long-cycle overtime or a long cycle lacking a valid agreed date yields `none`, without discharging any debt. This model does not resolve priority among enactments.
+
+`lumpSum_iff` · `agreedDate_iff` · `unresolved_iff` · `meetsLumpSum_iff` · [Lean](../../CnLaw/Semantics/ShenzhenWagePayment.lean)
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`
