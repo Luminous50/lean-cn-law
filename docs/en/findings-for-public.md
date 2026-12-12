@@ -1103,3 +1103,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Does a sufficient account balance count as payment of social insurance contributions?
+
+After the ordered deadline, an employer still owes CNY 10,000, has CNY 9,999 in its account and has provided no security. Both the balance test in Article 63(2) of the Social Insurance Law and the application conditions in paragraph 3 are met. The collection agency may require security and agree to deferred payment. It may also apply for court enforcement if other procedural requirements are satisfied. Valid security defeats the no-security condition in paragraph 3. Raising the balance to CNY 10,000 alone eliminates the balance shortfall but leaves the contributions unpaid.

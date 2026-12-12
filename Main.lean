@@ -138,6 +138,13 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已知哺乳两名10个月婴儿，未确认同次多胞胎生育：{describe (assess (some true) (some [10, 10]) none)}"
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
+private def showSocialInsuranceArrears : IO Unit := do
+  let unpaid : CnLaw.Semantics.SocialInsuranceArrears.Payment := ⟨1000000, 0⟩
+  let court := CnLaw.Semantics.SocialInsuranceArrears.courtTest unpaid
+  IO.println "社会保险法第63条（期限届满仍欠10000元，余额9999元）"
+  IO.println s!"    - 担保余额条件 {repr (CnLaw.Semantics.SocialInsuranceArrears.securityTest unpaid (some 999900))}"
+  IO.println s!"    - 申请法院执行条件（未担保／已担保）{repr (court (some false))} / {repr (court (some true))}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -594,6 +601,8 @@ def main : IO Unit := do
   let some arrears := subsidy { p with kind := .missedYearArrears }
     | throw (IO.userError "补缴中断年度算例应返回补贴金额")
   IO.println s!"    - 同为 {formatFen p.contributionFen} 档：正常按年缴费补贴 {formatFen annual}，补缴中断年度补贴 {formatFen arrears}。"
+
+  showSocialInsuranceArrears
 
   IO.println "离境定居后职工基本养老保险个人账户（社会保险法第14条、人社部令第13号第6条第1款）"
   let describeAccount : CnLaw.Semantics.PensionAccountAbroad.Outcome → String

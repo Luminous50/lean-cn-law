@@ -2820,3 +2820,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+-- 社会保险法第63条第2、3款
+#print axioms CnLaw.Semantics.SocialInsuranceArrears.sources_valid
+#print axioms CnLaw.Semantics.SocialInsuranceArrears.security_iff
+#print axioms CnLaw.Semantics.SocialInsuranceArrears.court_iff
+#print axioms CnLaw.Semantics.SocialInsuranceArrears.unknown_balance_iff
+#print axioms CnLaw.Semantics.SocialInsuranceArrears.unknown_security_iff
+#print axioms CnLaw.Semantics.SocialInsuranceArrears.paid_in_full
+#print axioms CnLaw.Semantics.SocialInsuranceArrears.secured_blocks_court
+#print axioms CnLaw.Semantics.SocialInsuranceArrears.balance_boundary
