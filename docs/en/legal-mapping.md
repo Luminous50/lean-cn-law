@@ -5383,3 +5383,18 @@ Corpus source: `corpus/income_tax_law.md` (Arts. 4-5, lines 57-88, quoted verbat
 | Arts. 4-5: concrete `decide` examples for filing tiers and 10,000 CNY reduction calculations | `requiresNpcStandingCommitteeFiling`, `reductionAuthorization`, `evalTaxRelief` | `art4_art5_exempt_and_filing_concrete`, `art5_reduction_calculation_concrete` |
 
 **Scope boundaries:** Not modeled: factual qualification of specific state subsidies/allowances, disaster loss valuation, or annual bonus preferential rules. Orthogonal and complementary to `Economic/Taxation/IncomeTax.lean`.
+
+---
+
+## Civil Code Divorce Economic Compensation and Asset Conservation (`CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean`)
+
+Corpus source: `corpus/civil_code_family.md` (Art. 1088, line 231, quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1088: three enumerated duties count conservation, compensation right iff characterization, and unrequested exclusion | `ExtraDutyProfile`, `enumeratedDutyCount`, `untriggeredEnumeratedCount`, `hasHeavierDuty`, `compensationRightArises`, `compensationDutyTriggered` | `art1088_enumerated_duty_partition_conserved`, `art1088_each_duty_establishes_right`, `art1088_right_iff`, `art1088_not_divorcing_no_right`, `art1088_no_extra_duty_no_right`, `art1088_unrequested_no_duty` |
+| Art. 1088: agreement precedence, court judgment fallback, and `Option Nat` unfixed preservation | `CompensationPath`, `DivorceCompensationCase`, `compensationPath`, `determinedCompFen` | `art1088_no_duty_path_and_none`, `art1088_agreement_precedence_path`, `art1088_agreement_fixes_amount`, `art1088_court_fallback_path`, `art1088_unfixed_court_preserves_none`, `art1088_court_fixes_amount` |
+| Art. 1088: payment ceiling, bilateral total asset conservation, and transfer symmetry | `actualPaidFen`, `claimantAssetsAfterFen`, `obligorAssetsAfterFen` | `art1088_paid_le_obligor_assets`, `art1088_both_parties_assets_conserved`, `art1088_transfer_symmetry` |
+| Art. 1088: concrete `decide` examples for prerequisites, two-stage paths, and asset conservation | `compensationDutyTriggered`, `compensationPath`, `claimantAssetsAfterFen`, `obligorAssetsAfterFen` | `art1088_prerequisites_concrete`, `art1088_agreement_court_conservation_concrete` |
+
+**Scope boundaries:** Not modeled: valuation formulas for housework labor, factual intensity thresholds, or installment/in-kind settlement forms. Orthogonal to `DivorceEconomicAid.lean` (Art. 1090) and `DivorceDamagesList.lean` (Art. 1091).
