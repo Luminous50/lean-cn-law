@@ -2484,6 +2484,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.OccupationalAnnuity.fund_cannot_repeat
 #print axioms CnLaw.Semantics.OccupationalAnnuity.ten_thousand_yuan_postings
 
+-- 上海城乡居保集体补助与个人账户（沪府规〔2023〕18号第七、十条）
+#print axioms CnLaw.Semantics.ShanghaiCollectiveCredit.outsideScope_iff
+#print axioms CnLaw.Semantics.ShanghaiCollectiveCredit.overLimit_iff
+#print axioms CnLaw.Semantics.ShanghaiCollectiveCredit.credited_iff
+#print axioms CnLaw.Semantics.ShanghaiCollectiveCredit.zero_and_one_fen
+#print axioms CnLaw.Semantics.ShanghaiCollectiveCredit.cap_boundary
+#print axioms CnLaw.Semantics.ShanghaiCollectiveCredit.hypothetical_boundary
+#print axioms CnLaw.Semantics.ShanghaiCollectiveCredit.published_schedule
+#print axioms CnLaw.Semantics.ShanghaiCollectiveCredit.implementation_window
+
 -- Integrated from PR #328
 #print axioms CnLaw.Generated.shanghai_resident_pension_implementation_numbering_ok
 #print axioms CnLaw.Generated.shanghai_resident_pension_implementation_increasing_ok

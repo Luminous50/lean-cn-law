@@ -1075,6 +1075,10 @@ This verifies the existing rule. At a local monthly minimum wage of CNY 2,000, a
 
 Verification of existing rules. If the project owner's late disbursement caused CNY 100,000 in arrears and the outstanding contract price is CNY 60,000, the owner must advance CNY 60,000, leaving CNY 40,000 unpaid after the advance. If the outstanding contract price is CNY 120,000, the required advance is CNY 100,000. That ceiling does not apply to the general contractor's first-payment duty when a subcontractor owes overdue wages. [Provisions, proofs and scope](legal-mapping.md#wage-advances-and-first-payment-in-construction-projects)
 
+## Shanghai resident pensions and collective contributions
+
+For a single collective contribution with no other aid that year, Articles 7 and 10 of Shanghai’s resident pension measures (沪府规〔2023〕18号) allow the account increase to exceed the highest tier. With the published CNY 7,300 ceiling, a qualifying contribution of 7,300 plus 800 from the participant and 270 from the district adds 8,370 before interest. One extra fen of collective aid crosses the ceiling. [Rule and assumptions](../../CnLaw/Semantics/ShanghaiCollectiveCredit.lean)
+
 ## Shanghai enterprise employee transitional pensions
 
 This verifies the current local rule in Parts III–V of Hu Ren She Gui [2026] No. 16. In the fixture, the two monthly amounts of RMB 720 and RMB 200.05 sum to RMB 920.05 and then round up to RMB 920.10 per month. Unconfirmed facts are not treated as zero. The personal account pension is not calculated. [Provisions, proofs and scope](legal-mapping.md#calculation-and-rounding-of-shanghai-enterprise-employee-transitional-pensions)
