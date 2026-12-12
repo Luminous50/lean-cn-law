@@ -1934,3 +1934,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 两维四象限悬崖锚与追认锚（同意/未同意 × 自己/双方；第 30 日追认） | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
 
 **建模边界：**本模块不建模被代理人同意或追认的意思表示形式与到达时点、双方代理中各方被代理人的认定、交易对价与合同履行的事实核算，以及经同意或追认后行为的撤销事由（第 147–151 条撤销权簇另行核验）。本条不涉期间计算，无起算与末日规则；期间的日历调整（第 200–204 条）由 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，与本模块无重叠。与同批 `unauthorized-agency-triple`（第 171 条无权代理）分工互补——本模块处理第 168 条禁止及例外，不处理无权代理；与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠。
+
+## 《公司法》第 163 条财务资助累计额
+
+[2023 年修订，第 163 条第 1、2 款](../corpus/company_law.md#L937)（2024 年 7 月 1 日起施行）对应 [CompanyAssistance.lean](../CnLaw/Semantics/CompanyAssistance.lean)。限股份有限公司为他人取得本公司或母公司股份提供资助，排除员工持股计划和董事回避情形。
+
+| 核验对象 | 定理 |
+|---|---|
+| 公司利益、股东会决议或获授权董事会全体董事三分之二以上赞成 | `ready_iff`、`board_iff` |
+| 固定正股本、无冲回时，逐笔检查与累计总额上限的关系 | `check_iff`、`installments_iff` |
+| 零股本或期初超限、零额记录、剩余额度最后一分、七名董事算例 | `invalid_opening`、`zero_grant`、`last_fen`、`seven_directors` |

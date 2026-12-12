@@ -78,6 +78,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.one_class_agrees
 #print axioms CnLaw.Semantics.CompanyLaw.two_class_one_vote_short
 #print axioms CnLaw.Semantics.CompanyLaw.resolution_routes
+#print axioms CnLaw.Semantics.CompanyLaw.Assistance.board_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Assistance.ready_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Assistance.check_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Assistance.installments_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Assistance.invalid_opening
+#print axioms CnLaw.Semantics.CompanyLaw.Assistance.zero_grant
+#print axioms CnLaw.Semantics.CompanyLaw.Assistance.last_fen
+#print axioms CnLaw.Semantics.CompanyLaw.Assistance.seven_directors
 #print axioms CnLaw.Semantics.CompanyLaw.board_two_thresholds
 #print axioms CnLaw.Semantics.CompanyLaw.board_attendance_and_vote_boundaries
 #print axioms CnLaw.Semantics.CompanyLaw.value_protection_ground

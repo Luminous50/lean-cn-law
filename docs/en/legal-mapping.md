@@ -1934,3 +1934,13 @@ Corpus source: `corpus/civil_code_general.md` (Art. 168, lines 615-617; both par
 | Two-dimensional four-quadrant cliff anchors and ratification anchor (consent/no-consent x self/dual; day-30 ratification) | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
 
 **Scope boundaries:** Not modeled: the form and arrival of the principal's consent or ratification, identification of the principals in dual agency, factual accounting of consideration and performance, and grounds for revoking an act after consent or ratification (the Arts. 147-151 revocation cluster is verified separately). Art. 168 involves no period computation and no commencement/end-day rules; calendar adjustments for periods (Arts. 200-204) are parameterized by `CivilTimeLimits.lean` as a `Calendar` input and do not overlap with this module. Complementary to the same-batch `unauthorized-agency-triple` (Art. 171) — this module handles the Art. 168 prohibition and its exception, not want of authority; non-overlapping with `ContractTermination.lean` (Arts. 563-566).
+
+## Company Law Article 163 and cumulative financial assistance
+
+[Article 163(1)–(2), 2023 revision](../../corpus/company_law.md#L937) (effective 1 July 2024) maps to [CompanyAssistance.lean](../../CnLaw/Semantics/CompanyAssistance.lean). The model covers a joint-stock company assisting another person to acquire shares in the company or its parent. It excludes employee share ownership plans and director recusals.
+
+| Check | Theorems |
+|---|---|
+| Company interests and either a shareholders' resolution or approval by at least two thirds of all directors on an authorized board | `ready_iff`, `board_iff` |
+| Running checks and the aggregate cap for fixed positive issued share capital without reversals | `check_iff`, `installments_iff` |
+| Zero capital or excessive opening balance, zero entries, the last available fen and the seven-director example | `invalid_opening`, `zero_grant`, `last_fen`, `seven_directors` |
