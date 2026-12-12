@@ -1918,6 +1918,22 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 171 条第 4 款：相对人知道或应当知道时无权代理的过错分担（份额和恒等于 100%） | `actorFaultShare` | `art171_fault_shares_conserved`, `art171_fault_liability_iff` |
 
 **建模边界：**本模块不建模相对人善意的事实认定、催告与撤销通知的形式及到达时点、三十日窗口的闰年与休假日日历调整、履行利益与赔偿额的事实核算及过错比例裁量。日期按绝对整日在同一时间轴上比较，三十日窗口以“收到日加 30 日为最后可追认日”建模，期间的起算（第 200–201 条）与节假日顺延（第 203 条）已被 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，由该模块另行核定，个案末日调整须另行核定。与同批 `self-dealing-agency`（第 168 条自我交易）分工互补；与 `ContractTermination.lean`（第 563–566 条合同解除）条文不重叠。
+---
+
+## 《民法典》自己代理与双方代理的同意/追认除外（`CnLaw/Semantics/SelfDealingAgency.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第 168 条，第 615–617 行，全条两款逐字引用）。**语料卷册更正（三处声明之三）**：第四批菜单标注 `civil_code_contracts`，但第 168 条属总则编代理节，实际收录于 `corpus/civil_code_general.md`，本模块按语料实际归属逐字引用。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 168 条第 1 款：自己代理禁止；经被代理人同意或者追认的除外 | `AgencyShape.selfDealing`, `PrincipalApproval`, `approved`, `approvalsSufficient` | `art168_self_consent_exception_iff`, `art168_self_prohibited_without_approval` |
+| 第 168 条第 2 款：双方代理禁止；经被代理的双方同意或者追认的除外 | `AgencyShape.dualAgency`, `counterpartyApproved`, `approvalsSufficient` | `art168_dual_both_required_iff`, `art168_dual_one_sided_ineffective` |
+| 同意与追认等值；追认日 `Option Nat`（`none` 未追认 / `some d` 已追认） | `approved`, `effectOf`, `resolveEffect` | `art168_consent_ratification_equivalent`, `art168_consent_alone_sufficient`, `art168_ratification_alone_sufficient`, `art168_ratification_none_not_approval`, `art168_ratification_some_is_approval` |
+| 效力与交易对价独立（500,000 分算例，含 `none` 缺省） | `SelfDealingCase.consideration`, `resolveEffect` | `art168_consideration_independent`, `art168_consideration_independence_concrete` |
+| 效力二态穷尽、互斥与批准数守恒（自己 1 方 / 双方 2 方） | `TransactionEffect`, `requiredApprovals`, `presentApprovalCount`, `approvalCount`, `counterpartyApprovalCount` | `art168_effect_trichotomy`, `art168_effect_mutex`, `art168_effect_iff_approval_count_conserved` |
+| 两维四象限悬崖锚与追认锚（同意/未同意 × 自己/双方；第 30 日追认） | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
+
+**建模边界：**本模块不建模被代理人同意或追认的意思表示形式与到达时点、双方代理中各方被代理人的认定、交易对价与合同履行的事实核算，以及经同意或追认后行为的撤销事由（第 147–151 条撤销权簇另行核验）。本条不涉期间计算，无起算与末日规则；期间的日历调整（第 200–204 条）由 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，与本模块无重叠。与同批 `unauthorized-agency-triple`（第 171 条无权代理）分工互补——本模块处理第 168 条禁止及例外，不处理无权代理；与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠。
 
 ## 刑事诉讼法第55、56、60条的证据审查
 

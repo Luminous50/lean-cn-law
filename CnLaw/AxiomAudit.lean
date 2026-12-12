@@ -2963,6 +2963,25 @@ import CnLaw
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_bad_faith_bars_good_faith_relief
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_liability_iff
 
+-- 《民法典》总则编自己代理与双方代理的同意/追认除外与效力布尔悬崖（第 168 条）
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_consent_exception_iff
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_prohibited_without_approval
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_both_required_iff
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_one_sided_ineffective
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_consent_ratification_equivalent
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_consent_alone_sufficient
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_alone_sufficient
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_none_not_approval
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_some_is_approval
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_consideration_independent
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_consideration_independence_concrete
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_effect_trichotomy
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_effect_mutex
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_effect_iff_approval_count_conserved
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
+#print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
 -- 刑事诉讼法第55、56、60条
 #print axioms CnLaw.Semantics.CriminalEvidence.statement_excluded_iff
 #print axioms CnLaw.Semantics.CriminalEvidence.exhibit_excluded_iff

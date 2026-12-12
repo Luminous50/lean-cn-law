@@ -1918,6 +1918,22 @@ Corpus source: `corpus/civil_code_general.md` (Art. 171, lines 629-635; all four
 | Art. 171(4): fault-based split where the relative knew or ought to have known (shares conserved to 100%) | `actorFaultShare` | `art171_fault_shares_conserved`, `art171_fault_liability_iff` |
 
 **Scope boundaries:** Good faith, notice form and arrival, calendar adjustments for the thirty-day window, factual determination of performance interest and damages, and fault apportionment remain external. Dates are compared as absolute whole days on one timeline; the window is modeled as receipt day plus 30 as the last ratifiable day, while period commencement (Arts. 200-201) and holiday extension (Art. 203) are parameterized by `CivilTimeLimits.lean` as a `Calendar` input and determined there. Complementary to same-batch `self-dealing-agency` (Art. 168); non-overlapping with `ContractTermination.lean` (Arts. 563-566).
+---
+
+## Civil Code Self-Dealing & Dual-Agency Consent/Ratification Exception (`CnLaw/Semantics/SelfDealingAgency.lean`)
+
+Corpus source: `corpus/civil_code_general.md` (Art. 168, lines 615-617; both paragraphs quoted verbatim). **Volume-attribution correction (third of three declarations)**: the batch menu labels `civil_code_contracts`, but Art. 168 belongs to the General Part agency section and is actually collected in `corpus/civil_code_general.md`; this module quotes the corpus by its actual location. Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 168(1): self-dealing prohibited; exception where the principal consents or ratifies | `AgencyShape.selfDealing`, `PrincipalApproval`, `approved`, `approvalsSufficient` | `art168_self_consent_exception_iff`, `art168_self_prohibited_without_approval` |
+| Art. 168(2): dual agency prohibited; exception where both principals consent or ratify | `AgencyShape.dualAgency`, `counterpartyApproved`, `approvalsSufficient` | `art168_dual_both_required_iff`, `art168_dual_one_sided_ineffective` |
+| Consent/ratification equivalence; ratification day as `Option Nat` (`none` = not ratified, `some d` = ratified) | `approved`, `effectOf`, `resolveEffect` | `art168_consent_ratification_equivalent`, `art168_consent_alone_sufficient`, `art168_ratification_alone_sufficient`, `art168_ratification_none_not_approval`, `art168_ratification_some_is_approval` |
+| Effect independent of consideration (500,000-fen case, incl. `none`) | `SelfDealingCase.consideration`, `resolveEffect` | `art168_consideration_independent`, `art168_consideration_independence_concrete` |
+| Effect dichotomy, mutual exclusion and approval-count conservation (1 party for self-dealing, 2 for dual) | `TransactionEffect`, `requiredApprovals`, `presentApprovalCount`, `approvalCount`, `counterpartyApprovalCount` | `art168_effect_trichotomy`, `art168_effect_mutex`, `art168_effect_iff_approval_count_conserved` |
+| Two-dimensional four-quadrant cliff anchors and ratification anchor (consent/no-consent x self/dual; day-30 ratification) | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
+
+**Scope boundaries:** Not modeled: the form and arrival of the principal's consent or ratification, identification of the principals in dual agency, factual accounting of consideration and performance, and grounds for revoking an act after consent or ratification (the Arts. 147-151 revocation cluster is verified separately). Art. 168 involves no period computation and no commencement/end-day rules; calendar adjustments for periods (Arts. 200-204) are parameterized by `CivilTimeLimits.lean` as a `Calendar` input and do not overlap with this module. Complementary to the same-batch `unauthorized-agency-triple` (Art. 171) — this module handles the Art. 168 prohibition and its exception, not want of authority; non-overlapping with `ContractTermination.lean` (Arts. 563-566).
 
 ## Criminal Procedure Law, Articles 55, 56 and 60
 
