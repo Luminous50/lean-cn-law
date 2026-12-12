@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does absence of criminal responsibility alone require compulsory medical treatment?
+
+No. Suppose a lawful appraisal establishes that a person with mental illness bears no criminal responsibility. Their violence seriously endangered citizens’ personal safety and the social harm reached the criminal threshold. If there is no possibility of further harm to society, the conditions fail. If that risk remains unknown, eligibility remains unresolved. If the risk is established and the court finds all conditions met after examination, it must order treatment within one month.
+
+If a periodic assessment finds that the person is no longer dangerous and no longer needs compulsory treatment, the institution must promptly recommend release to the court that ordered treatment for approval. The person and close relatives may also apply directly. The institution must end treatment on the day it receives that court’s release order. See [Criminal Procedure Law arts. 302–306](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html) and [SPC interpretation arts. 630 and 645–647](https://www.court.gov.cn/zixun/xiangqing/286491.html).
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

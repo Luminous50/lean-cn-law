@@ -1187,6 +1187,20 @@ import CnLaw
 #print axioms CnLaw.Semantics.MortgagePriority.unregistered_distribution_example
 #print axioms CnLaw.Semantics.MortgagePriority.fractional_fen_preserved
 
+-- 刑事诉讼法第 302–306 条：强制医疗
+#print axioms CnLaw.Semantics.CompulsoryMedical.eligible_iff
+#print axioms CnLaw.Semantics.CompulsoryMedical.no_future_danger_excludes
+#print axioms CnLaw.Semantics.CompulsoryMedical.personal_danger_boundary
+#print axioms CnLaw.Semantics.CompulsoryMedical.legal_aid_notice_iff
+#print axioms CnLaw.Semantics.CompulsoryMedical.deadline_iff
+#print axioms CnLaw.Semantics.CompulsoryMedical.duty_absent_iff
+#print axioms CnLaw.Semantics.CompulsoryMedical.appraisal_alone_insufficient
+#print axioms CnLaw.Semantics.CompulsoryMedical.report_iff
+#print axioms CnLaw.Semantics.CompulsoryMedical.application_iff
+#print axioms CnLaw.Semantics.CompulsoryMedical.application_independent
+#print axioms CnLaw.Semantics.CompulsoryMedical.release_iff
+#print axioms CnLaw.Semantics.CompulsoryMedical.assessment_only_triggers_report
+
 -- Beneficial Ownership Measures, Article 3
 #print axioms CnLaw.Semantics.BeneficialOwnership.exemption_iff
 #print axioms CnLaw.Semantics.BeneficialOwnership.exemption_none_iff
