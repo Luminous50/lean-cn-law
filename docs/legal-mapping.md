@@ -1807,6 +1807,20 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 - **指导性案例 18 号**（中兴通讯（杭州）诉王鹏，`(2011)杭滨民初字第885号`）：官方裁判要点明确 C 类（含 C1、C2）合计占 10% 的末位等次不等同于不能胜任工作；在显式反推假设下（折算工龄 6 年、已付补偿恰为 `1N`、反推月均工资 `6,099.38` 元低于三倍社平上限，并诚实注明公开文本仅载明基本工资 `3,840` 元而未拆列销售提成），校验 `2N` 守恒及扣除 `1N` 后的差额与生效判决余额 `36,596.28` 元一致；
 - **指导性案例 183 号**（房玥诉大都会人寿，`(2018)沪02民终11292号`，`2019-03-04` 终审）：官方裁判要点针对非因劳动者过失/主动辞职解除时的年终奖给付；同时复验裁判结果中 5 个月未续签书面劳动合同二倍工资差额 `192,500` 元（注明本案系期满未续签而 `LaborContract.doubleWagePenaltyMonths` 按入职首月宽限建模，二者月数 `5` 一致），并对改判税前年终奖 `138,600` 元在 `2019-03-04` 判决后适用财税〔2018〕164号单独计税模型作补充税后复算（净额 `124,950` 元）与相邻 `144,000 → 144,001` 元税负断崖对照（注明税后净额系延伸模型分析，非判决主文数额）；
 - **最高法司法解释边界回放**：同步回归验证 `CivilCodeTimeEffect`（第 5、23、25、27 条）与 `BridePriceRules`（第 4、5 条及婚姻家庭编解释（一）第 5 条）可执行判定结果。
+---
+
+## 《民法典》第三人欺诈可撤销要件（`CnLaw/Semantics/ThirdPartyFraudVoidable.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第 149 条，第 553 行）。本专题为现行规则正面实现核验（14 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 149 条：第三人实施欺诈行为、使一方在违背真实意思的情况下实施、民事法律行为已实施、对方知道或者应当知道该欺诈行为四要件齐备 | `FraudElements`, `fraudElementsComplete`, `counterpartyBadFaith`, `revocable` | `art149_revocation_cliffs_concrete`, `art149_revocable_iff`, `art149_third_party_fraud_required`, `art149_against_true_intent_required` |
+| 第 149 条但书：“对方知道或者应当知道”择一充分与相对人善意悬崖 | `counterpartyBadFaith`, `counterpartyGoodFaith`, `revocable` | `art149_good_faith_bars`, `art149_counterparty_bad_faith_iff`, `art149_knew_suffices`, `art149_ought_to_know_suffices` |
+| 善意与非善意互补守恒、要件齐备下的非善意等价 | `counterpartyGoodFaith`, `counterpartyBadFaith`, `revocable` | `art149_good_faith_iff_not_bad_faith`, `art149_faith_exhaustive`, `art149_given_elements_revocable_iff_bad_faith` |
+| 第 149 条后段：撤销请求的现实可提性（请求日 `Option Nat`，`none` 分支显式） | `RevocationRequest`, `revocationRequestAvailable` | `art149_request_day_none_unavailable`, `art149_request_available_iff`, `art149_request_cliffs_concrete` |
+
+**建模边界：**本模块只核验撤销权的成立要件，不建模第 152 条除斥期间（一年、九十日、五年最长期间）与第 188/192/195/199 条时效——该部分由 `CnLaw/Semantics/CivilTimeLimits.lean` 以 `Calendar` 参数化建模，本模块与之互补；不建模第 148 条一方欺诈、第 150 条胁迫（同批 `duress-revocable-window` 专题，不同条、不同起算点）、第 151 条显失公平的构成要件；“应当知道”的个案认定标准、欺诈事实的举证责任分配、撤销声明的具体方式以及人民法院或者仲裁机构的程序规则均属外部范围，由审理者认定。
 
 ## 社保欠费的担保与法院执行申请
 

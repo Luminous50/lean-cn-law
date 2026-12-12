@@ -2820,6 +2820,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+-- 《民法典》总则编第三人欺诈可撤销要件、相对人善意悬崖与撤销请求现实可提性（第 149 条）
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_revocation_cliffs_concrete
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_revocable_iff
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_good_faith_bars
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_counterparty_bad_faith_iff
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_knew_suffices
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_ought_to_know_suffices
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_third_party_fraud_required
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_against_true_intent_required
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_good_faith_iff_not_bad_faith
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_faith_exhaustive
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_given_elements_revocable_iff_bad_faith
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_day_none_unavailable
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_available_iff
+#print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_cliffs_concrete
+
 -- 社会保险法第63条第2、3款
 #print axioms CnLaw.Semantics.SocialInsuranceArrears.sources_valid
 #print axioms CnLaw.Semantics.SocialInsuranceArrears.security_iff
