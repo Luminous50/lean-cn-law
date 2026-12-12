@@ -720,6 +720,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborArbitrationLimitation.adjustment_example
 #print axioms CnLaw.Semantics.LaborArbitrationLimitation.leap_year_example
 
+#print axioms CnLaw.Semantics.LaborAdvanceExecution.security_iff
+#print axioms CnLaw.Semantics.LaborAdvanceExecution.mayOrder_iff
+#print axioms CnLaw.Semantics.LaborAdvanceExecution.blocked_iff
+#print axioms CnLaw.Semantics.LaborAdvanceExecution.discretion_iff
+#print axioms CnLaw.Semantics.LaborAdvanceExecution.amount_irrelevant
+#print axioms CnLaw.Semantics.LaborAdvanceExecution.wages_8000
+
 #print axioms CnLaw.Semantics.LaborArbitrationFinality.item_none_iff
 #print axioms CnLaw.Semantics.LaborArbitrationFinality.item_within_iff
 #print axioms CnLaw.Semantics.LaborArbitrationFinality.item_above_iff

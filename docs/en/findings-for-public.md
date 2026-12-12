@@ -1067,6 +1067,10 @@ For the same approved award in continuous payment, the foundation pension method
 
 With a provincial benchmark of RMB 40,000, exactly 4,000,000 fen of qualifying catalogue payments in the 12 months before application does not meet this ground. A total of 4,000,001 fen does. A total of 3,999,999 eligible fen plus 2 fen outside the catalogue still does not meet it. Missing material facts require review. This verifies the rule without finding a legislative defect or deciding other grounds. [Provision, model and checked examples](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#personal-pension-withdrawals-on-the-medical-expense-ground)
 
+## Can a worker seeking CNY 8,000 in unpaid wages request advance execution?
+
+The worker may apply to the arbitral tribunal without providing security. If the parties’ rights and duties are clear and waiting would seriously affect the worker’s livelihood, the tribunal may grant or decline the request. If it grants the request, it refers the matter to a people’s court for enforcement. The CNY 8,000 figure alone cannot establish hardship. [Article 44 example](../../CnLaw/Semantics/LaborAdvanceExecution.lean)
+
 ## Labor Arbitration Finality Uses a Per-Item Cap
 
 This verifies the existing rule. At a local monthly minimum wage of CNY 2,000, awards of CNY 24,000 in wages and CNY 18,000 in economic compensation both meet the finality amount condition, despite totaling CNY 42,000. An individual item one fen above CNY 24,000 fails the amount condition. [Provisions, proofs and scope](legal-mapping.md#per-item-amount-cap-for-final-labor-arbitration-awards)

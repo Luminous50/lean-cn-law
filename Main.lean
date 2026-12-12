@@ -77,6 +77,13 @@ private def showLaborOvertime : IO Unit := do
   IO.println s!"    - 加班 2 小时并安排补休（休息日补休已核定符合条件）：延长工作时间最低 {pay .extendedWorkday .qualifying}，休息日第 44 条加班费 {pay .restDay .qualifying}，法定休假日最低 {pay .statutoryHoliday .qualifying}"
   IO.println s!"    - 如休息日不能安排补休：最低 {pay .restDay .cannotArrange}"
 
+open CnLaw.Semantics.LaborAdvanceExecution in
+private def showAdvanceExecution : IO Unit := do
+  let f := wageExample
+  if let .listed _ amount := f.claim then
+    IO.println s!"    - 调解仲裁法第44条：追索工资 {formatFen amount.val}，劳动者已申请，权利义务明确，不先予执行将严重影响其生活"
+    IO.println s!"      可裁决先予执行：{mayOrder f}，劳动者可不提供担保：{workerMayOmitSecurity f.application}"
+
 open CnLaw.Semantics.LaborArbitrationFinality in
 private def showArbitrationFinality : IO Unit := do
   let minimum := 200_000
@@ -701,6 +708,7 @@ def main : IO Unit := do
     IO.println s!"    - 基准 4000000，目录内自付 {covered}、目录外 {outside}：{describeMedical (assessMedical (pensionCase covered outside))}"
   IO.println s!"    - 省级收入基准缺失：{describeMedical (assessMedical { pensionCase 4_000_001 0 with income := none })}"
   IO.println ""
+  showAdvanceExecution
   showArbitrationFinality
   showConstructionWageAdvance
   let allowance := 500_000
