@@ -1576,6 +1576,20 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 用人单位欠缴社会保险费的滞纳金与罚款
+
+[《社会保险法》第 86 条](../corpus/social_insurance_law.md)采用 2018 年 12 月 29 日修正生效的版本，已核对[政府公布文本](https://www.gsjn.gov.cn/zfxxgk/zfbmxxgk/rsj/fdzdgknr/xyxx/art/2023/art_afe662ed845c4c48b09eff9616d75f61.html)。[SocialInsuranceArrears](../CnLaw/Semantics/SocialInsuranceArrears.lean)适用于已确认用人单位未按时足额缴费且欠缴本金不变的期间（`source_valid`）。
+
+| 法定后果 | 核验规则 | 定理 |
+| --- | --- | --- |
+| 滞纳金 | 自欠缴之日起按日加收万分之五。以万分之一分为单位，`lateFee` 返回欠缴本金（分） × 计收天数 × 5，保留不足一分的部分。 | `lateFee_exact`、`one_fen` |
+| 行政罚款 | 社会保险费征收机构责令限期缴纳或者补足后，逾期仍不缴纳，`fine` 才返回有关行政部门适用的欠缴本金 1 至 3 倍闭区间。未责令、期限未届满或按期履行均不触发。 | `fine_range_iff`、`fine_notTriggered_iff` |
+| 待核 | 本金缺失或为零时两项均待核。天数缺失或为零时滞纳金待核。责令履行状态不明时罚款待核。 | `lateFee_pending_iff`、`fine_pending_iff` |
+
+欠缴 10,000 元计收 10 日，滞纳金为 50 元。限期未届满时不触发罚款，逾期仍未缴纳时罚款区间为 10,000 至 30,000 元（`ten_days_example`）。模型不推算期限、舍入金额或选定罚款倍数。
+
+---
+
 ## 离境定居后职工基本养老保险个人账户的保留与一次性支付
 
 [《社会保险法》第 14 条语料](../corpus/social_insurance_law.md)复用 2018 年 12 月 29 日修正生效的版本，已与[国家税务总局公开文本](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5192937/content.html)逐字核对。[《实施〈中华人民共和国社会保险法〉若干规定》语料](../corpus/social_insurance_law_implementation.md)锁定[文化和旅游部转载的人社部令第 13 号正文](https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html)，2011 年 6 月 29 日公布、7 月 1 日起施行，收录正文引言与第 1 至 30 条，不含公布令和页面附加内容。第 6 条第 1 款的程序也与[嘉峪关市人社局转载](https://www.jyg.gov.cn/rsj/zwxxgk/zc/xzfg/cxjmshbx/art/2022/art_1b39cf5c3a8342d7ad7a3612242a83cd.html)交叉核对。形式化见 [PensionAccountAbroad.lean](../CnLaw/Semantics/PensionAccountAbroad.lean)。

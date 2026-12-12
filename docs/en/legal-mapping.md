@@ -1576,6 +1576,20 @@ In the acceptance example, 8 years of total service and 2 years with the current
 
 ---
 
+## Late fees and administrative fines for unpaid employer contributions
+
+[Article 86 of the Social Insurance Law](../../corpus/social_insurance_law.md), as amended and effective on 29 December 2018, was checked against the [government text](https://www.gsjn.gov.cn/zfxxgk/zfbmxxgk/rsj/fdzdgknr/xyxx/art/2023/art_afe662ed845c4c48b09eff9616d75f61.html). [SocialInsuranceArrears](../../CnLaw/Semantics/SocialInsuranceArrears.lean) assumes a verified failure by an employer to pay in full on time and a constant principal over the assessed period (`source_valid`).
+
+| Consequence | Rule | Theorems |
+| --- | --- | --- |
+| Late fee | Starting on the first day of arrears, the daily rate is 5 per 10,000. In units of 1/10,000 fen, `lateFee` returns principal in fen × chargeable days × 5, preserving fractions of a fen. | `lateFee_exact`, `one_fen` |
+| Administrative fine | Only continued nonpayment past the deadline set by the contribution collection agency’s order to pay or make up the shortfall triggers `fine`’s inclusive range of 1 to 3 times the principal for the competent administrative department. No order, an unexpired deadline or timely compliance precludes this trigger. | `fine_range_iff`, `fine_notTriggered_iff` |
+| Pending review | Missing or zero principal leaves both results pending. Missing or zero days leaves the fee pending. Unknown order or compliance status leaves the fine pending. | `lateFee_pending_iff`, `fine_pending_iff` |
+
+CNY 10,000 in arrears for 10 chargeable days incurs a CNY 50 late fee. An unexpired deadline does not trigger a fine. Continued nonpayment past that deadline triggers a range of CNY 10,000 to 30,000 (`ten_days_example`). The model does not calculate deadlines, round amounts or select a fine multiplier.
+
+---
+
 ## Retaining or settling an employee basic pension account after settling abroad
 
 The existing [Social Insurance Law, Article 14](../../corpus/social_insurance_law.md) uses the version amended and effective on 29 December 2018. Its wording was checked against the [State Taxation Administration text](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5192937/content.html). The [implementing provisions corpus](../../corpus/social_insurance_law_implementation.md) pins the [Ministry of Culture and Tourism's reproduction of MOHRSS Order No. 13](https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html), promulgated on 29 June 2011 and effective from 1 July 2011. It includes the opening statement and Articles 1–30, excluding the promulgation notice and webpage extras. The procedure in Article 6(1) was cross-checked against the [Jiayuguan human resources and social security bureau's reproduction](https://www.jyg.gov.cn/rsj/zwxxgk/zc/xzfg/cxjmshbx/art/2022/art_1b39cf5c3a8342d7ad7a3612242a83cd.html). See [PensionAccountAbroad.lean](../../CnLaw/Semantics/PensionAccountAbroad.lean) for the model.
