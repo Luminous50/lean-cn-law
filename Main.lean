@@ -191,6 +191,9 @@ def main : IO Unit := do
     let some x := CnLaw.Semantics.AnnualLeaveTransfer.compareForService ⟨12, months, some false⟩ (months + 11) 151 2
       | throw (IO.userError "已核实年休假工龄和151/214日切分应得到结果")
     IO.println s!"    - 年休假累计{months}个月、原单位已安排2天：原单位折算{x.formerWhole}天，离职计薪{x.formerPayDays}天，新单位折算{x.newWhole}天。假设一次承接余数{x.formerRemainder}/365，新单位为{x.newWithCarry}天。"
+  let some (.actualTime, bonus) := CnLaw.Semantics.ShenzhenBonus.annualExample
+    | throw (IO.userError "深圳未满周期年终奖算例应按实际工作时间折算")
+  IO.println s!"    - 深圳市员工工资支付条例第14条第2款：离职时周期未满，无相关约定或规定，年终奖基准12000元，实际工作时间占一半，折算 {bonus} 分。"
   let t20 : Tenure := { fullYears := 20, extraMonths := 0 }
   let avg := 1_000_000 -- 社平 10,000 元
   let wBefore := 3_000_000 -- 30,000 元

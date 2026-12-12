@@ -528,6 +528,16 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Shenzhen bonus calculation when employment ends
+
+Article 14(2) of the Shenzhen Regulations on Payment of Employee Wages. The fourth amendment passed on 30 October 2025, received approval on 4 December and took effect upon promulgation on 5 December (Standing Committee Announcement No. 205). It left Article 14 unchanged. This check covers that edition only. The gazette webpage is dated 26 January 2026.
+
+- Verify Shenzhen coverage, an employment relationship and wage status under Articles 2–3. Exclusions include civil servants, personnel managed as civil servants and one-off compensation for ending employment. Entitlement to the bonus must be established separately. Employment must end by rescission or termination before the monthly, quarterly or year-end bonus payment cycle ends. A completed cycle awaiting payment falls outside this paragraph. Article 13 addresses payment dates separately.
+- Check the employment contract, collective agreement and lawfully adopted enterprise rules in order. Each input is an assessed amount in whole fen, confirmed absence of a relevant term, or an unresolved question. Validity, conflicts and performance assessments are external facts. An explicit zero takes priority. Unresolved facts at the controlling level stop the calculation. No result does not imply zero pay (`assess_none_iff`).
+- Only if all three sources are silent does `actual_time_iff` allow proration. Multiply the full-cycle amount in fen by actual work time divided by full-cycle work time in the same units. The denominator must be positive. Work may range from zero to the full workload. Cycle expiry is checked separately. The paragraph specifies neither time units nor fractional-fen rounding. The model preserves exact fractions.
+
+[Gazette](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) · [Article 14](../../corpus/shenzhen_wage_payment_article_14.md) · [Lean](../../CnLaw/Semantics/ShenzhenBonus.lean)
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

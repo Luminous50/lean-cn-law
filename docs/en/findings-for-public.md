@@ -817,6 +817,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does leaving a Shenzhen job midyear mean half a bonus?
+
+First establish entitlement and confirm that the payment cycle was incomplete when employment ended. Under Article 14(2) of the Shenzhen Regulations on Payment of Employee Wages, check the employment contract, collective agreement and lawfully adopted enterprise rules in order. Only if all three are silent does actual work time control. Half the full-year work time gives CNY 6,000 on a CNY 12,000 base. The departure month alone cannot establish that fraction.
+
+[Gazette](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) · [Article 14](../../corpus/shenzhen_wage_payment_article_14.md) · [Lean](../../CnLaw/Semantics/ShenzhenBonus.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

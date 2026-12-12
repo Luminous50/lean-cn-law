@@ -1892,6 +1892,25 @@
       "bytes": 7120,
       "lines": 107,
       "document_number": "中华人民共和国国务院令第619号"
+    },
+    {
+      "id": "shenzhen_wage_payment_article_14",
+      "local_file": "corpus/shenzhen_wage_payment_article_14.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html",
+      "title_zh": "深圳市员工工资支付条例（第十四条节录）",
+      "title_en": "Shenzhen Regulations on Payment of Employee Wages (Article 14 excerpt)",
+      "norm_level": "localRegulation",
+      "enacted_date": "2004-08-27",
+      "amended_date": "2025-10-30",
+      "effective_date": "2025-12-05",
+      "expected_start_article": 14,
+      "parent_law_id": null,
+      "sha256": "cdaa4f1f1d7a12464b0a5f4ce5ee762b94f25b9e625f911c177529b2b0334574",
+      "bytes": 812,
+      "lines": 11,
+      "document_number": "深圳市第七届人民代表大会常务委员会公告第二〇五号"
     }
   ],
   "historical_editions": [

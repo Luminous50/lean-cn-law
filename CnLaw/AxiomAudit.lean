@@ -2820,3 +2820,23 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+
+-- Shenzhen Regulations on Payment of Employee Wages, Article 14(2).
+#print axioms CnLaw.Generated.shenzhen_wage_payment_article_14_numbering_ok
+#print axioms CnLaw.Generated.shenzhen_wage_payment_article_14_increasing_ok
+#print axioms CnLaw.Semantics.ShenzhenBonus.source_location
+#print axioms CnLaw.Semantics.ShenzhenBonus.scope_iff
+#print axioms CnLaw.Semantics.ShenzhenBonus.outside
+#print axioms CnLaw.Semantics.ShenzhenBonus.individual_first
+#print axioms CnLaw.Semantics.ShenzhenBonus.collective_next
+#print axioms CnLaw.Semantics.ShenzhenBonus.lawful_rules_next
+#print axioms CnLaw.Semantics.ShenzhenBonus.prorate_none_iff
+#print axioms CnLaw.Semantics.ShenzhenBonus.missing_time
+#print axioms CnLaw.Semantics.ShenzhenBonus.assess_none_iff
+#print axioms CnLaw.Semantics.ShenzhenBonus.actual_time_iff
+#print axioms CnLaw.Semantics.ShenzhenBonus.zero_work
+#print axioms CnLaw.Semantics.ShenzhenBonus.zero_base
+#print axioms CnLaw.Semantics.ShenzhenBonus.full_work
+#print axioms CnLaw.Semantics.ShenzhenBonus.half_work
+#print axioms CnLaw.Semantics.ShenzhenBonus.half_fen
+#print axioms CnLaw.Semantics.ShenzhenBonus.annual_example
