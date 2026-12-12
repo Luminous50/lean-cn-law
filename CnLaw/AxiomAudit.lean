@@ -2938,3 +2938,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_none_not_zero
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective
+
+-- 住房公积金管理条例第 24 条第 1、2 款
+#print axioms CnLaw.Semantics.HousingFundWithdrawal.eligible_iff
+#print axioms CnLaw.Semantics.HousingFundWithdrawal.no_ground_iff
+#print axioms CnLaw.Semantics.HousingFundWithdrawal.housing_works_iff
+#print axioms CnLaw.Semantics.HousingFundWithdrawal.mayClose_iff
+#print axioms CnLaw.Semantics.HousingFundWithdrawal.closure_requires_eligibility
+#print axioms CnLaw.Semantics.HousingFundWithdrawal.incapacity_boundary
+#print axioms CnLaw.Semantics.HousingFundWithdrawal.sole_incapacity
+#print axioms CnLaw.Semantics.HousingFundWithdrawal.decoration_only_basis
+#print axioms CnLaw.Semantics.HousingFundWithdrawal.other_approved_boundary
+#print axioms CnLaw.Semantics.HousingFundWithdrawal.incapacity_witness
+#print axioms CnLaw.Semantics.HousingFundWithdrawal.concurrent_grounds

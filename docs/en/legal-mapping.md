@@ -1903,3 +1903,23 @@ Corpus source: `corpus/civil_code_general.md` (Arts. 158, 159; Art. 159 sits in 
 | Art. 159: `none` branch of realized benefit never silently defaults to zero | `realizedBenefitFen` | `art159_benefit_none_not_zero`, `art159_realized_benefit_some_iff`, `art159_benefit_preserved_when_effective` |
 
 **Scope boundaries:** This module does not model the effectiveness timing of declarations of intent under Art. 137 itself (the same-batch `ContractFormationTiming` module covers dialogue/non-dialogue/data-message arrival and effectiveness; this module takes only the condition's fulfillment state as input, the two being complementary and non-overlapping); it does not model Art. 146 sham declarations and hidden acts (the same-batch `ShamContractHiddenAct` module covers them — condition fiction and the dual-act validity structure are different institutions); it does not model the contract termination rules of Arts. 563-566 (`ContractTermination.lean` covers them — this module's "condition subsequent" only means the act lapses when the condition is fulfilled, distinct from a termination right); it does not model the Art. 158 classification of conditions/time limits and their general effectiveness rules themselves, only connecting their effect direction; nor the motive and discretion findings on "for own benefit" and "improper", the factual finding of fulfillment, the concrete determination of the fiction day, and restitution/damages after fulfillment. Dates are day indices and amounts are in fen; the module computes no periods, and its period convention follows `CivilTimeLimits.lean`.
+
+## Housing provident fund withdrawals and simultaneous account closure
+
+[Article 24(1)–(2) of the Regulations on the Management of the Housing Provident Fund](https://xzfg.moj.gov.cn/front/law/detail?LawID=1822) is modeled in `CnLaw/Semantics/HousingFundWithdrawal.lean`. The third revision of 10 August 2026 took effect on 20 September 2026 under [State Council Order No. 844](https://nkj.moa.gov.cn/zcjd/202608/t20260821_6486871.htm).
+
+A retired employee redecorates their own home. A withdrawal for decoration carries no authority under paragraph 2 to close the account at the same time. A withdrawal based on retirement allows the employee to choose closure. The theorem `concurrent_grounds` proves this distinction for all values of the remaining facts.
+
+| Item in paragraph 1 | Basis and conditions for this withdrawal | Closure permitted under paragraph 2 |
+|---|---|---|
+| 1–5 | Respectively, paying rent, buying or building or rebuilding or making major repairs to an owner-occupied home, repaying principal and interest on a home purchase loan, decorating an owner-occupied home, paying property management fees for an owner-occupied home | No |
+| 6 | Either form of retirement (离休 or 退休) | Yes |
+| 7 | Total loss of capacity for work and termination of the employment relationship with the employer | Yes |
+| 8 | Leaving the country to settle abroad | Yes |
+| 9 | Other housing consumption approved by the State Council, supplied as an external fact | No |
+
+`qualifies` checks each item. Theorems `eligible_iff` and `no_ground_iff` establish that any one ground suffices and that eligibility fails exactly when all grounds fail. Theorem `housing_works_iff` covers the four alternatives in item 2. Theorem `mayClose_iff` specifies the exact basis and conditions for closure, and `closure_requires_eligibility` proves that closure permission implies eligibility.
+
+Item 7 requires both conditions (`incapacity_boundary`). Given total incapacity and no other ground, neither permission applies while employment continues. Both apply once employment ends (`sole_incapacity`, `incapacity_witness`). Theorems `decoration_only_basis` and `other_approved_boundary` cover items 4 and 9.
+
+This rule check takes established facts and evaluates one basis at a time for the employee’s own withdrawal. It leaves combined applications, death or declared death under Article 24(3), approval and payment under Article 25, and withdrawal bans for unlawful withdrawals or loans under Article 41 outside the model. Eligibility alone does not establish approval.
