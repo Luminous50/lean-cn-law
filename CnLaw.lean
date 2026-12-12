@@ -232,6 +232,7 @@ import CnLaw.Semantics.SaleInspectionPeriod
 import CnLaw.Semantics.SecurityLiquidationAndLimits
 import CnLaw.Semantics.SecurityPriority
 import CnLaw.Semantics.ShanghaiDisabilityFund
+import CnLaw.Semantics.ShanghaiLongTermCare
 import CnLaw.Semantics.ShanghaiMaternityBenefit
 import CnLaw.Semantics.ShanghaiResidentPensionSubsidy
 import CnLaw.Semantics.ShanghaiTransitionalPension

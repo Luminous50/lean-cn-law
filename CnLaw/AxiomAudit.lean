@@ -2871,3 +2871,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_before_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_simultaneous_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_after_iff
+
+-- 上海长期护理保险按季筹资与分账
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.age_boundary
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.outside_window_iff
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.approved_accounts
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.unconfirmed_accounts
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.employee_independent
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.resident_independent
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.zero_boundaries
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.pooled_recalculation
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.subsidy_iff
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.example_accounts

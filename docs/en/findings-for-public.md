@@ -1141,3 +1141,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## What does Shanghai’s 0.5% long-term care insurance rate apply to?
+
+Under [Shanghai’s pilot measures](https://www.shanghai.gov.cn/202602bgtwj/20260122/83a46aaeed2448e4a54666ceb3d663df.html) (Articles 3, 6, 7 and 26), an aggregate employer contribution base of CNY 6 million for employee medical insurance in Q1 2026 gives a CNY 30,000 transfer from the employee pool. For 100 Shanghai resident medical insurance participants aged 60 or older, a hypothetical approved quarterly rate of CNY 80 per person gives a separate CNY 8,000 transfer from the resident pool. The rate is illustrative. These fund transfers provide no basis for a payroll deduction.
+
+The accounts total CNY 38,000. Adding CNY 8,000 to the base and applying 0.5% yields only CNY 30,040 because it scales down an already calculated transfer. `pooled_recalculation` proves that this error understates funding whenever the resident transfer is positive. This checks the separate accounting rule.

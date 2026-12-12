@@ -115,6 +115,11 @@ private def showMedicalLeave : IO Unit := do
   IO.println s!"    - 医疗期{after.band.quotaMonths}个月，观察窗口{after.band.windowMonths}个月。"
   IO.println s!"    - 首次病休{before.creditedUnits}个月，返岗后再休{after.creditedUnits - before.creditedUnits}个月，累计{after.creditedUnits}个月，医疗期额度已用满：{after.exhausted}"
 
+private def showShanghaiLongTermCare : IO Unit := do
+  let some ⟨units, some resident⟩ := CnLaw.Semantics.ShanghaiLongTermCare.illustration
+    | throw (IO.userError "上海长护险筹资算例缺少分账金额")
+  IO.println s!"    - 上海长护险（2026 年第一季度，假设居民人均标准获批为 80 元）：职工医保统筹基金调剂 {formatExactFen units 200}，居民医保统筹基金调剂 {formatFen resident}。"
+
 open CnLaw.Semantics.ShanghaiTransitionalPension in
 private def showShanghaiTransitionalPension : IO Unit := do
   let .assessed pension := assess exampleClaim
@@ -710,6 +715,7 @@ def main : IO Unit := do
       | throw (IO.userError "已核实工伤伤残等级和退休待遇的算例应适用第三十五条第（三）项")
     IO.println s!"    - 工伤保险条例第35条第（三）项：原月伤残津贴 {formatFen allowance}，月基本养老金 {formatFen payment.basicPensionFen}。原津贴停发后支付 {formatFen payment.continuingAllowanceFen}，基金补差 {formatFen payment.fundSupplementFen}，合计 {formatFen payment.totalFen}。"
   showMedicalLeave
+  showShanghaiLongTermCare
   showShanghaiTransitionalPension
   showBreastfeedingProtection
   IO.println "《民法典》第641-643条所有权保留买卖：登记对抗、取回事由与75%悬崖、回赎与再出卖清算"
