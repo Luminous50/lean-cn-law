@@ -5247,3 +5247,17 @@ Corpus source: `corpus/work_injury_regulation_articles_39_41.md` (Art. 39(1)(i)(
 | Art. 39(1)(i)(iii): concrete `decide` examples and negative witnesses | `evalDeathLumpSum`, `evalFuneralGrantOnly`, `evalOneTimeDeathGrantOnly` | `art39_concrete_lump_sum_example`, `art39_concrete_negative_none_and_increment` |
 
 **Scope boundaries:** Annual statistical parameters are externalized inputs in integer fen. Not modeled: Art. 39(1)(ii) survivor pension, Art. 39(2)-(3) disabled-worker death transitions, Art. 41 missing-worker advance, or work-injury determination fact-finding. Orthogonal and complementary to `SurvivorPension.lean`.
+
+---
+
+## Social Insurance Law Art. 60 Duties and Parameterized Base Bounds (`CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean`)
+
+Corpus source: `corpus/social_insurance_law.md` (Art. 60, lines 291, 293, quoted verbatim); 60%/300% bounds are explicitly documented as externalized administrative parameters rather than literal Art. 60 text. Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 60(1)-(2): deferral restriction, direct flexible-worker channel, and employer duty evaluation | `ContributorCategory`, `PaymentChannel`, `statutoryPaymentChannel`, `evalDeferralPermission`, `Art60EmployerDutyInput`, `evalEmployerDuties` | `art60_deferral_prohibited_without_statutory_ground`, `art60_deferral_permitted_with_statutory_ground`, `art60_deferral_none_returns_none`, `art60_flexible_workers_direct_channel`, `art60_missing_any_duty_fact_returns_none`, `art60_full_performance_compliant`, `art60_unpaid_without_ground_noncompliant`, `art60_missing_withholding_or_disclosure_noncompliant` |
+| Externalized administrative parameters (generalized 60%/300%): exact integer cross-multiplication clamping, piecewise exactness, and monotonicity | `BaseBoundsParams`, `BaseZone`, `floorScaled100`, `ceilingScaled100`, `wageScaled100`, `classifyBaseZone`, `effectiveBaseScaled100`, `evalContributionBase` | `base_invalid_bounds_returns_none`, `base_missing_wage_returns_none`, `base_clamped_within_floor_and_ceiling`, `base_below_floor_lifts_to_floor`, `base_within_bounds_preserves_wage`, `base_above_ceiling_caps_at_ceiling`, `base_monotone_in_wage` |
+| Art. 60 and externalized 60%/300% concrete `decide` examples | `evalContributionBase`, `evalEmployerDuties` | `base_concrete_60_300_boundaries`, `art60_concrete_compliance_and_deferral` |
+
+**Scope boundaries:** 60%/300% bounds are externalized administrative inputs, not attributed to Art. 60 literal text. Not modeled: insurance-specific contribution rates, provincial average wage values, or force-majeure fact-finding. Orthogonal and complementary to `Arrears.lean` (Art. 86) and `Assessment.lean` (Art. 62).

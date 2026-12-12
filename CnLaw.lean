@@ -544,6 +544,7 @@ import CnLaw.Semantics.Social.Pension.SystemTransition
 import CnLaw.Semantics.Social.Pension.Verification
 import CnLaw.Semantics.Social.SocialInsurance.Arrears
 import CnLaw.Semantics.Social.SocialInsurance.Assessment
+import CnLaw.Semantics.Social.SocialInsurance.BaseBounds
 import CnLaw.Semantics.Social.SocialInsurance.BeijingFundReward
 import CnLaw.Semantics.Social.SocialInsurance.EmployerInsuranceQuery
 import CnLaw.Semantics.Social.SocialInsurance.ForeignWorkerRegistration
