@@ -60,7 +60,9 @@
         <h1>第三期研究报告（进行中）</h1>
         <p class="article-lead">记录第三阶段的研究发现、法学复核、修法建议和 Lean 证明。 <a href="phase-2.html">第二期研究报告（v0.2.0 归档）</a></p>
       </header>
-      <section id="findings"><h2>研究发现与复核</h2><h3>已经抵扣的进项，什么时候要转出？</h3>
+      <section id="findings"><h2>研究发现与复核</h2><h3>九人董事会何时要从三名独立董事增至五名？</h3>
+<p>按<a href="https://app.www.gov.cn/govdata/gov/202312/16/510314/article.html" target="_blank" rel="noopener">《养老保险公司监督管理暂行办法》第15条</a>（金规〔2023〕13号，2023年11月25日施行），唯一控股股东不属例外时，出资和持股均为 50% 只需 3 席。两项均升至 51% 或仅一项升至 51%，都至少要 5 席。若该控股股东为保险集团（控股）公司或保险公司，养老保险公司适用例外时仍需 3 席。加严比例未必增加整数席位。四人董事会两档都需 2 席，只有人数为 3 或至少为 5 时下限才会上升。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/PensionInsurerBoard.lean" target="_blank" rel="noopener">席位证明</a></p>
+<h3>已经抵扣的进项，什么时候要转出？</h3>
 <p>若两批购进存货的进项税已经抵扣，后来当期分别因已核实的非正常损失、全批改用于集体福利而按规定转出 0.80 元和 0.50 元，且没有其他转出或即征即退项目转出，本期一般项目 0B04 为 1.30 元。这可以超过本期新申报抵扣的金额，模型不把两者强行封顶或提前净额化。未核实用途、对应税额或资料完整时不给出金额。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/VatInputTransfer.lean" target="_blank" rel="noopener">Lean</a></p>
 <h4>增值税两期一般计税校验</h4>
 <p>附一各税率 1A「全部业务」第 12 列可核对到 0B01；普通留抵与加计抵减余额分别保留。合成算例第二期应补 40 分；不是对优惠资格、舍入或申报的核定。</p>
@@ -203,7 +205,11 @@
 <p>假设原单位出具一份同一年度的余数记录，以1/365天为单位。后段覆盖前段之后的全部日历日。前段整天仍留在原单位，后段仅计入该记录一次。<code>carry_conserves</code> 证明三个法定档位的整天合计均能恢复全年份额。以10天档151/214日为例，余数为50/365天，后段由5天变为6天。在15天档中，原单位折算6天、新单位假设承接后9天，6+9=15。原单位若已安排8天，依法保留8天，两段为8+9=17。守恒等式只约束法定折算份额。这是议题所提制度方案的算术检验。现行责任、记录载体、跨单位成本及重复申领的管理机制均须另行研究。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/170" target="_blank" rel="noopener">议题 #170</a></p>
 <h3>破产普通欠薪的法学复核</h3>
 <p>第 113 条第 3 款低薪算例暂列待复核。原稿保留改用平均工资封顶的方案供比较。正式修订建议还需核对普通欠薪在实务中如何计算及其是否与返还工资形成的债权适用同一处理。二审稿第 156 条现有措辞的比较随案保留。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/239" target="_blank" rel="noopener">复核 #239</a></p></section>
-<section id="mapping"><h2>法条与证明映射</h2><h3>已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04</h3>
+<section id="mapping"><h2>法条与证明映射</h2><h3>养老保险公司的独立董事席位</h3>
+<p><a href="https://app.www.gov.cn/govdata/gov/202312/16/510314/article.html" target="_blank" rel="noopener">《养老保险公司监督管理暂行办法》</a>（金规〔2023〕13号，2023年11月25日印发，依第51条当日施行）第15条第1、2款。限第2条所指养老保险公司，不展开第53条的参照适用。第52条的三年期限针对业务范围变更。这里只核验席位比例，不判断独立资格、履职或报告义务。</p>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/PensionInsurerBoard.lean" target="_blank" rel="noopener">Lean 模型</a>以全体董事人数 n 为分母，零人返回 none。输入须列全已认定的控股股东，空表表示确认没有。出资额相对总资本、持股数相对总股数分别用分母为正、分子不超过分母的精确份额表示。任一项的分子加倍后严格大于分母即越线。控股股东为保险集团（控股）公司或保险公司时，养老保险公司可不受第二款比例限制。模型按外部确认的例外适用情况排除该股东的触发作用，保留第一款下限。</p>
+<p>若存在越线且未适用例外的控股股东，独立董事人数 k 须满足 2k ≥ n，否则只需满足 3k ≥ n。对应下限为 (n + 1) 除以 2 或 (n + 2) 除以 3 取整数商。<code>heightened_iff</code>、<code>threshold_iff</code> 和 <code>feasible</code> 分别核验触发条件、下限的充要性和席位可行性。</p>
+<h3>已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04</h3>
 <p><a href="https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html" target="_blank" rel="noopener">增值税法</a>第22条第3、4项及<a href="https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html" target="_blank" rel="noopener">实施条例</a>第19、24条；<a href="https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html" target="_blank" rel="noopener">税务总局公告2026年第24号</a>附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/VatInputTransfer.lean" target="_blank" rel="noopener">Lean</a> · <code>accepted_matches_form</code>、<code>accepted_no_duplicates</code>、<code>mismatch_rejected</code></p>
 <h4>增值税正式新表一般计税主线</h4>
 <p>实现：<code>CnLaw.Semantics.VatGeneralMainline</code>。依据<a href="https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html" target="_blank" rel="noopener">国家税务总局公告 2026 年第 24 号及附件 1、2</a>，限已核定的一般项目、一般计税、0B10 整栏为零的切片；附列资料（一）仅校验完整的 6%、9%、13% 普通内销无差额扣除、整分行。</p>

@@ -842,6 +842,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## When does a nine-member board need five independent directors instead of three?
+
+Under [Article 15 of the Interim Measures for the Supervision and Administration of Pension Insurance Companies](https://app.www.gov.cn/govdata/gov/202312/16/510314/article.html) (Jin Gui [2023] No. 13, effective 25 November 2023), a sole controlling shareholder outside the exception with both capital and shareholding at 50% leaves the minimum at 3. Raising either or both to 51% raises it to 5. If the controller is an insurance group (holding) company or insurance company and the exception applies to the pension insurer, the minimum remains 3. A four-member board needs 2 under either ratio. The higher ratio increases the minimum exactly for boards of 3 or at least 5. [Seat proofs](../../CnLaw/Semantics/PensionInsurerBoard.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

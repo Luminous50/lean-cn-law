@@ -2853,3 +2853,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+
+-- 《养老保险公司监督管理暂行办法》第十五条
+#print axioms CnLaw.Semantics.PensionInsurerBoard.invalid_iff
+#print axioms CnLaw.Semantics.PensionInsurerBoard.heightened_iff
+#print axioms CnLaw.Semantics.PensionInsurerBoard.ordinary_iff
+#print axioms CnLaw.Semantics.PensionInsurerBoard.half_boundary
+#print axioms CnLaw.Semantics.PensionInsurerBoard.exception_preserves_rest
+#print axioms CnLaw.Semantics.PensionInsurerBoard.no_controller
+#print axioms CnLaw.Semantics.PensionInsurerBoard.threshold_iff
+#print axioms CnLaw.Semantics.PensionInsurerBoard.feasible
+#print axioms CnLaw.Semantics.PensionInsurerBoard.increase_iff
+#print axioms CnLaw.Semantics.PensionInsurerBoard.nine_directors
