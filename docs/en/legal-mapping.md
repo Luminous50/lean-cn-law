@@ -4953,3 +4953,19 @@ Corpus source: `corpus/civil_code_tort.md` (Arts. 1188-1189, lines 77-81, quoted
 | Arts. 1188-1189: concrete `decide` examples for 100,000 yuan payment split, mitigation, and delegation fault | `wardPaidFen`, `guardianGapFen`, `entrusteeLiable` | `art1188_payment_and_mitigation_concrete`, `art1189_delegation_fault_concrete` |
 
 **Scope boundaries:** Not modeled: case-by-case factual determination of guardianship duty fulfillment or entrustee fault; discretionary mitigation percentages; and co-defendant joinder, ward living/education expense reservation, or internal contribution under SPC Tort Interpretation I Arts. 4-10. Non-overlapping and complementary to `LiabilityBoundaries.lean`, `MultipleTortfeasors.lean`, `PersonalInjuryDamages.lean`, and `TrafficCompensationOrder.lean`.
+
+---
+
+## Civil Code Employer, Labor Dispatch, Personal Service, and Contracting Tort Liability (`CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Arts. 1191-1193, lines 87-95, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1191(1): employer tort liability, intent/gross-negligence recovery, slight-fault bar, and `none` recovery ceiling | `FaultLevel`, `isIntentOrGrossNegligence`, `EmployerTortCase`, `employerLiable`, `employerCanRecoverFromStaff`, `employerRecoveryCeilingFen` | `art1191_employer_liable_iff`, `art1191_employer_recovery_iff`, `art1191_slight_fault_bars_recovery`, `art1191_recovery_ceiling_none_preserved` |
+| Art. 1191(2): labor dispatch using-entity liability and dispatch agency fault requirement | `usingEntityLiable`, `dispatchAgencyLiable` | `art1191_dispatch_liability_allocation`, `art1191_dispatch_agency_no_fault_exempt` |
+| Art. 1192: personal service liability/recovery, self-harm split conservation, and third-party dual claim & recovery | `PersonalServiceCase`, `serviceRecipientLiableForThirdParty`, `recipientCanRecoverFromProvider`, `providerSelfBurdenFen`, `recipientSelfBurdenFen`, `thirdPartyRecoveryCeilingFen` | `art1192_recipient_liable_and_recovery_iff`, `art1192_self_harm_split_conserved`, `art1192_third_party_dual_claim_and_recovery`, `art1192_third_party_recovery_none_preserved` |
+| Art. 1193: contracting ordering-party default exemption, 3-fault count conservation, and single-fault sufficiency | `ContractingFaultProfile`, `ContractingTortCase`, `establishedOrderingFaultCount`, `unestablishedOrderingFaultCount`, `orderingPartyLiable` | `art1193_ordering_party_default_exempt`, `art1193_ordering_party_liable_iff`, `art1193_fault_partition_conserved`, `art1193_each_fault_sufficient` |
+| Arts. 1191-1193: concrete `decide` examples covering 100,000 yuan recovery, dispatch, self-harm split, and contracting fault | `employerRecoveryCeilingFen`, `providerSelfBurdenFen`, `orderingPartyLiable` | `art1191_1192_employer_and_service_concrete`, `art1193_contracting_fault_concrete` |
+
+**Scope boundaries:** Not modeled: case-by-case factual determination of scope of employment or slight vs. gross negligence; discretionary percentages for corresponding liability of dispatch agencies or ordering parties; and discretionary compensation amounts under Art. 1192(2). Non-overlapping and complementary to `LiabilityBoundaries.lean`, `MultipleTortfeasors.lean`, `PersonalInjuryDamages.lean`, and `TrafficCompensationOrder.lean`.
