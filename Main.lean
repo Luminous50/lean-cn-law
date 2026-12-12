@@ -1413,4 +1413,5 @@ def main : IO Unit := do
   CnLaw.Semantics.GoodSamaritanImmunity.demoOutput
   CnLaw.Semantics.PrescriptionSuspensionWindow.demoOutput
   CnLaw.Semantics.PrescriptionEnumLists.demoOutput
+  CnLaw.Semantics.PrescriptionSpecialStart.demoOutput
   IO.println "======================================================================"
