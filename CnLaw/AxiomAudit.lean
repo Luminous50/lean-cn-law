@@ -6673,3 +6673,22 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.TrialSaleRules.art640_trial_loss_conservation
 #print axioms CnLaw.Semantics.TrialSaleRules.art638_expiry_and_conduct_concrete
 #print axioms CnLaw.Semantics.TrialSaleRules.art639_art640_usage_fee_and_risk_concrete
+
+-- 《女职工劳动保护特别规定》第 7 条第 2 款流产产假天数
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_tier_under_four_iff
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_under_four_months_fifteen
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_four_months_or_more_fortytwo
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_three_vs_four_months_exact
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_entitled_days_monotone
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_entitled_days_two_values
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_entitled_days_bounds
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_missing_scope_returns_none
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_missing_abortion_fact_returns_none
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_missing_months_returns_none
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_out_of_scope_not_applicable
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_no_abortion_not_applicable
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_confirmed_entitled_exact
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_taken_remaining_conserved
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_over_taken_returns_none
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_concrete_tiers_and_none
+#print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_concrete_split_conservation

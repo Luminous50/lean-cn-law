@@ -5217,3 +5217,18 @@ Corpus source: `corpus/civil_code_contracts.md` (Arts. 638-640, lines 663-669, q
 | Arts. 638-640: concrete `decide` examples for 30-day trial, 2,000 yuan usage fee, and 50,000 yuan risk | `evalTrialPurchaseStatus`, `claimableUsageFeeFen`, `trialPeriodRiskBearer` | `art638_expiry_and_conduct_concrete`, `art639_art640_usage_fee_and_risk_concrete` |
 
 **Scope boundaries:** Not modeled: contract interpretation of unclear terms, catch-all disposal acts, Art. 637 gap-filling for omitted trial periods, or post-purchase title and risk transitions. Non-overlapping and complementary to `RetentionOfTitleSale.lean` (Arts. 641-643), `InstallmentSaleTermination.lean` (Art. 634), and sibling topic `RiskTransferDelivery` (Arts. 604-607).
+
+---
+
+## Special Rules on Labor Protection of Female Employees — Abortion Leave Days (`CnLaw/Semantics/Social/LaborContract/AbortionLeaveDays.lean`)
+
+Corpus source: `corpus/women_workers_protection.md` (Art. 2, Art. 7(2), lines 13 and 31, quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 7(2): under-4-months (15 days) vs. 4-months-or-more (42 days) tiers, monotonicity, and bounds | `AbortionLeaveTier`, `tierDays`, `classifyAbortionTier`, `entitledDays` | `art7_2_tier_under_four_iff`, `art7_2_under_four_months_fifteen`, `art7_2_four_months_or_more_fortytwo`, `art7_2_three_vs_four_months_exact`, `art7_2_entitled_days_monotone`, `art7_2_entitled_days_two_values`, `art7_2_entitled_days_bounds` |
+| Art. 2, Art. 7(2): `Option` unknown-fact preservation and non-applicability outcomes | `AbortionLeaveInput`, `AbortionLeaveOutcome`, `evalAbortionLeave` | `art7_2_missing_scope_returns_none`, `art7_2_missing_abortion_fact_returns_none`, `art7_2_missing_months_returns_none`, `art7_2_out_of_scope_not_applicable`, `art7_2_no_abortion_not_applicable`, `art7_2_confirmed_entitled_exact` |
+| Art. 7(2): taken/remaining leave day conservation and over-taken rejection | `splitTakenRemaining` | `art7_2_taken_remaining_conserved`, `art7_2_over_taken_returns_none` |
+| Art. 2, Art. 7(2): concrete `decide` examples | `evalAbortionLeave`, `splitTakenRemaining` | `art7_2_concrete_tiers_and_none`, `art7_2_concrete_split_conservation` |
+
+**Scope boundaries:** Not modeled: Art. 8 maternity allowance and medical expenses, provincial extended leave, or medical fact-finding of abortion and gestation duration. Orthogonal and complementary to `MaternityLeave.lean` (Art. 7(1) childbirth leave).
