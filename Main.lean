@@ -138,6 +138,15 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已知哺乳两名10个月婴儿，未确认同次多胞胎生育：{describe (assess (some true) (some [10, 10]) none)}"
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
+private def showNoncompete : IO Unit := do
+  let result := CnLaw.Semantics.LaborNoncompete.support ⟨12, ⟨false, false⟩, ⟨false, false⟩⟩ ⟨true, false⟩ false
+  unless result == .nonEffect do
+    throw (IO.userError "劳动争议解释（二）第十三条第一款算例未通过")
+  IO.println "劳动争议解释（二）第十三条：约定竞业限制 12 个月，两类保密事项均未知悉、未接触，支持劳动者确认条款不生效的请求。"
+  -- 另案演示已履行竞业限制的补偿差额。
+  let arrears := CnLaw.Semantics.NoncompeteCompensation.periodShortfall (1350000 * 120) (List.replicate 11 259000)
+  IO.println s!"    - 离职竞业补偿：11个已付月份的差额 = {arrears / 120 / 100} 元"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -165,8 +174,7 @@ def main : IO Unit := do
 
   IO.println ""
   IO.println "[2] 专题一：《劳动合同法》现行计算与修法补丁对比"
-  let arrears := CnLaw.Semantics.NoncompeteCompensation.periodShortfall (1350000 * 120) (List.replicate 11 259000)
-  IO.println s!"    - 离职竞业补偿：11个已付月份的差额 = {arrears / 120 / 100} 元"
+  showNoncompete
   let renewal : Art14RenewalCase :=
     { actualConsecutive := 1, art10Applies := true, events := [⟨.negotiatedExtension 12, true⟩],
       noArt39Or40Exclusion := true, employeeChoice := .proposesRenewal, employerConsentsRenewal := false }

@@ -735,6 +735,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborDispute.work_injury_recovery_membership
 #print axioms CnLaw.Semantics.LaborDispute.work_injury_liability_does_not_imply_automatic_recovery
 
+-- 劳动争议解释（二）第十三条
+#print axioms CnLaw.Semantics.LaborNoncompete.nonEffect_iff
+#print axioms CnLaw.Semantics.LaborNoncompete.invalidityOfExcess_iff
+#print axioms CnLaw.Semantics.LaborNoncompete.noConclusion_iff
+#print axioms CnLaw.Semantics.LaborNoncompete.no_requests
+#print axioms CnLaw.Semantics.LaborNoncompete.ip_alone_excludes_nonEffect
+#print axioms CnLaw.Semantics.LaborNoncompete.only_excess
+#print axioms CnLaw.Semantics.LaborNoncompete.unexposed_any_term
+#print axioms CnLaw.Semantics.LaborNoncompete.twelve_months_unexposed
+#print axioms CnLaw.Semantics.LaborNoncompete.twelve_months_excessive_scope
+
 -- Third-party work injuries: distinct administrative decisions and payments under Article 8.
 #print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_returns_only_challenged
 #print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_evidence_examples

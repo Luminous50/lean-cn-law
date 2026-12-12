@@ -1761,3 +1761,12 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 549 条：债务人向受让人的抵销依据（先于/同时到期或同一合同）、到期比较悬崖、抵销金额守恒 | `SetoffWindow`, `canAssertSetoffAgainstAssignee`, `setoffExtinguishedAmount`, `remainingDebtorClaim`, `remainingAssignedDebt` | `art549_earlier_or_same_due_allows_setoff`, `art549_same_contract_allows_later_due_setoff`, `art549_later_due_without_same_contract_bars_setoff`, `art549_setoff_gate_iff`, `art549_setoff_concrete_threestate`, `art549_setoff_amount_conserved`, `art549_no_setoff_without_eligibility`, `art549_setoff_amount_concrete` |
 
 **建模边界：**期间按自然整日序数近似（与 `CivilTimeLimits.lean`、`DivorceCoolingOff.lean` 口径一致），"通知到达日当日即发生清偿对象切换"为本模块口径；转让通知的形式与到达认定（第 137 条）、债权转让合同自身效力、部分/多重转让顺位、第 550 条履行费用负担及抵销权行使方式（第 568 条第 2 款）属外部核定。与同批 `StatutoryOffset.lean`（第 568–569 条一般抵销）分工：第 549 条为转让场景特别抵销权，两模块条文不重叠；与既有 `AssignedClaimSetoff.lean`（第 549 条证据待核式依据判断）接口不同、结论一致、互为补充；`MortgagePriority.lean`/`SuretyshipContract.lean` 中"债权转让"为负面范围声明。
+
+## 竞业限制条款不生效与部分无效
+
+[最高人民法院《关于审理劳动争议案件适用法律问题的解释（二）》](https://www.court.gov.cn/fabu/xiangqing/472691.html)（法释〔2025〕12号，2025 年 9 月 1 日起施行）[第十三条两款](../corpus/labor_dispute_interp2.md#L71-L73)对应 [LaborNoncompete.support](../CnLaw/Semantics/LaborNoncompete.lean)。双方已约定竞业限制，个案适用本解释，事实已经查明。
+
+- 第一款（`nonEffect_iff`）要求劳动者对用人单位的商业秘密和与知识产权相关的保密事项均未知悉、未接触，并请求确认条款不生效。只接触过后一类也排除这一分支。
+- 第二款（`invalidityOfExcess_iff`、`only_excess`）在已知悉或接触至少一类事项时，按劳动者的部分无效请求逐部分核验。范围、地域、期限等与所涉事项是否相适应及超出合理比例的具体部分由外部认定。仅对超出部分给出支持结论。
+
+两项请求可同时输入。`noConclusion_iff` 覆盖未提出相应请求及审查部分未超出等情形，不推定法院驳回或其余部分有效。月数记录约定期限，本模型不裁断期限上限、补偿或违约责任。

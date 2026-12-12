@@ -1103,3 +1103,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Which claim will a court support under a 12-month non-compete?
+
+Suppose a worker never knew of or had access to the employer’s trade secrets. Did the worker know of or have access to IP-related confidential matters? If the answer is also no, the court will support the worker’s request to confirm that the clause never took effect. The agreed 12 months do not change that result.
+
+Now keep the same term but suppose the worker had access to trade secrets and the clause covers too many business activities. The court will support a request to declare the disproportionate portion invalid. Which activities fall outside reasonable limits depends on the information the worker encountered. [Labor Disputes Interpretation (II), Article 13](../../corpus/labor_dispute_interp2.md#L71-L73) · [Both examples](../../CnLaw/Semantics/LaborNoncompete.lean)
