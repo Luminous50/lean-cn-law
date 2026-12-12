@@ -230,6 +230,8 @@ def main : IO Unit := do
   let taxSep := totalTaxSeparateFen 5_000_000 8_400_000 3_000_000
   let taxComb := totalTaxCombinedFen 5_000_000 8_400_000 3_000_000
   IO.println s!"    - 低薪“负税基陷阱”（年薪5万、扣除8.4万、年终奖3万）: 单独计税={formatFen taxSep} vs 合并计税={formatFen taxComb}"
+  let subsidy := CnLaw.Semantics.EarlyRetirementTax.assess .earlyRetirement 2025 24_000_000 3
+  IO.println s!"    - 提前退休一次性补贴24万元、3年（百分之一分）: {repr subsidy}"
 
   IO.println ""
   IO.println "[4] 专题三：《民法典》继承编（第1119–1163条）漏洞与守恒验证"

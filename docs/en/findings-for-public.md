@@ -1103,3 +1103,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## How much tax is due on CNY 240,000 spread over three years?
+
+A resident formally retires exactly three years early and receives a qualifying lump sum. The annual share of CNY 80,000 less the CNY 60,000 allowance leaves CNY 20,000 at 3% with zero quick deduction. Total tax is CNY 600 × 3 = 1,800. For CNY 288,000.01, the extra fen takes the average into the 10% bracket. After the annual quick deduction of CNY 2,520, total tax before rounding is CNY 3,240.001. [Formula check](../../CnLaw/Semantics/EarlyRetirementTax.lean)

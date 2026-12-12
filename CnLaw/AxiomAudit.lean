@@ -2820,3 +2820,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+-- 财税〔2018〕164号第五条第（二）项
+#print axioms CnLaw.Semantics.EarlyRetirementTax.excluded_iff
+#print axioms CnLaw.Semantics.EarlyRetirementTax.tax_eq_progressive
+#print axioms CnLaw.Semantics.EarlyRetirementTax.assessed
+#print axioms CnLaw.Semantics.EarlyRetirementTax.zero_iff
+#print axioms CnLaw.Semantics.EarlyRetirementTax.thresholds
+#print axioms CnLaw.Semantics.EarlyRetirementTax.annual_agreement
+#print axioms CnLaw.Semantics.EarlyRetirementTax.acceptance
