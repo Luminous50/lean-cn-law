@@ -2820,3 +2820,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+
+-- 《事业单位人事管理条例》第12、13条
+#print axioms CnLaw.Generated.public_institution_personnel_numbering_ok
+#print axioms CnLaw.Generated.public_institution_personnel_increasing_ok
+#print axioms CnLaw.Semantics.InstitutionProbation.invalid_iff
+#print axioms CnLaw.Semantics.InstitutionProbation.below_general_iff
+#print axioms CnLaw.Semantics.InstitutionProbation.term_only_iff
+#print axioms CnLaw.Semantics.InstitutionProbation.probation_iff
+#print axioms CnLaw.Semantics.InstitutionProbation.prior_employment
+#print axioms CnLaw.Semantics.InstitutionProbation.crossing_iff

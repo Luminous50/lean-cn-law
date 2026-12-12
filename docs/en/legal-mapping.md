@@ -1807,3 +1807,17 @@ Executable regression script wired into `scripts/verify.py`:
 - **SPC Guiding Case No. 18** (*ZTE Hangzhou v. Wang Peng*, `(2011) Hang Bin Min Chu Zi No. 885`): official holding establishes that bottom-tier performance ranking (Grade C combining C1+C2 at 10%) does not equal incompetence under Art. 40(2); under explicit reconstruction assumptions (6 counted years, prior severance = `1N`, implied sales-inclusive average wage RMB `6,099.38` below 3× Hangzhou average, noting published text gives basic wage RMB `3,840` without commission breakdown), verifies `2N` conservation and consistency with the adjudicated remaining balance of RMB `36,596.28`;
 - **SPC Guiding Case No. 183** (*Fang Yue v. MetLife*, `(2018) Hu 02 Min Zhong No. 11292`, decided `2019-03-04`): official holding covers year-end bonus entitlement upon non-fault dismissal; replays the judgment's 5-month post-expiry non-renewal double-wage difference RMB `192,500` (noting numerical agreement with `doubleWagePenaltyMonths 6 = 5` while distinguishing Art. 82(1) onboarding from post-expiry renewal practice), and adds a supplementary post-2019 separate-tax analysis (`Caishui [2018] No. 164`) of the awarded pre-tax RMB `138,600` bonus (net RMB `124,950` vs. the `144,000 → 144,001` RMB cliff, clearly marked as supplementary analysis rather than adjudicated net pay);
 - **SPC interpretation replays**: exercises key boundaries in `CivilCodeTimeEffect` (Arts. 5, 23, 25, 27) and `BridePriceRules` (Arts. 4, 5 and Family Interp. I Art. 5).
+
+## Public institutions and probation on first employment
+
+[Articles 12 and 13 of the Regulations on Personnel Management in Public Institutions](https://xzfg.moj.gov.cn/front/law/detail?LawID=414) (State Council Order No. 652, promulgated 25 April 2014, effective 1 July 2014) · [Chinese excerpt](../../corpus/public_institution_personnel.md) · [Lean model](../../CnLaw/Semantics/InstitutionProbation.lean)
+
+`InstitutionProbation.assess` covers appointment contracts confirmed to fall under this edition. First employment must be established separately. Joining this institution for the first time is insufficient evidence. Enter the agreed term in whole months without converting days or rounding partial months. Zero months yields `none` for invalid input.
+
+| Term | Employment history | Result under Articles 12 and 13 |
+|---|---|---|
+| 1–35 months | Either | Below the general term in Article 12. Check the basis separately. No finding of invalidity follows. |
+| At least 36 months | Previously employed | The general term is met. Article 13 alone leaves probation undetermined. |
+| At least 36 months | First employment | The general term is met. Article 13 sets probation at 12 months. |
+
+`probation_iff` verifies both conditions and the unique duration. For first employment, `crossing_iff` verifies the transition from 35 to 36 months. Neither of the first two rows implies zero probation. Other rules require separate assessment under [Article 96 of the Labor Contract Law](../../corpus/labor_contract_law.md#L485).
