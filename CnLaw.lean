@@ -136,6 +136,7 @@ import CnLaw.Semantics.ConstructionWageAdvance
 import CnLaw.Semantics.ConsumerFraud
 import CnLaw.Semantics.ContractDebtAllocation
 import CnLaw.Semantics.ContractDeposit
+import CnLaw.Semantics.ContractFormationTiming
 import CnLaw.Semantics.ContractPayment
 import CnLaw.Semantics.ContractTermination
 import CnLaw.Semantics.CorpusPosition
