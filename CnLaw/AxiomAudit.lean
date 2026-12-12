@@ -7,6 +7,18 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Civil Code, Arts. 551–552, with Arts. 518, 520 and 697.
+#print axioms CnLaw.Semantics.DebtAssumption.sources_exist
+#print axioms CnLaw.Semantics.DebtAssumption.invalid_iff
+#print axioms CnLaw.Semantics.DebtAssumption.transfer_effect
+#print axioms CnLaw.Semantics.DebtAssumption.agreement_without_notice
+#print axioms CnLaw.Semantics.DebtAssumption.join_effect
+#print axioms CnLaw.Semantics.DebtAssumption.silence_contrast
+#print axioms CnLaw.Semantics.DebtAssumption.payment_accepted_iff
+#print axioms CnLaw.Semantics.DebtAssumption.shared_discharge
+#print axioms CnLaw.Semantics.DebtAssumption.surety_tracks_original
+#print axioms CnLaw.Semantics.DebtAssumption.ten_wan_four_wan
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff

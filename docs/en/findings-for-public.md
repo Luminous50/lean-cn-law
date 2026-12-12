@@ -908,6 +908,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Who owes the RMB 100,000 if the creditor stays silent?
+
+A third party offers to assume RMB 40,000. Intent is clear and no special agreement or course of dealing applies. Under Civil Code Art. 551, silence throughout a reasonable period after a request for consent leaves the original debtor solely liable for RMB 100,000. Under Art. 552, an accession agreement with notice or a direct declaration to the creditor allows recovery of RMB 40,000 from either debtor under the same silence. Only the original debtor owes the other RMB 60,000. Timely express refusal blocks accession. Once the third party pays RMB 40,000, only RMB 60,000 remains. This verifies two distinct rules and makes no finding of a defect. [Lean](../../CnLaw/Semantics/DebtAssumption.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

@@ -528,6 +528,17 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Creditor silence on debt transfer and accession
+
+[Civil Code](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html) (effective 1 January 2021), Arts. 140, 551 and 552. [DebtAssumption](../../CnLaw/Semantics/DebtAssumption.lean) evaluates a valid, due, transferable money debt at the end of a reasonable period. Intent is clear and no special agreement, course of dealing or other defence intervenes. Timing, receipt and intent are established externally. The proposed amount in fen must be positive and at most the debt, otherwise the result is `none`.
+
+- Art. 551(1)–(2). After the debtor or third party requests consent, transfer requires creditor consent. Silence throughout counts as lack of consent.
+- Art. 552. An accession agreement with notice to the creditor or a direct declaration by the third party permits a joint and several claim absent timely express refusal. An internal agreement alone is insufficient. The paths also differ where a response conveys neither consent nor express refusal.
+- Arts. 518(1) and 520(1). `silence_contrast` compares claim limits. Under `shared_discharge`, performance allocated to the joint portion reduces both claims and counts once toward repayment. Payment allocation priorities are outside scope.
+- Art. 697. `surety_tracks_original` reuses the suretyship model for the initial allocation with unchanged terms, no written consent to transfer by the surety and no contrary agreement.
+
+The [security interpretation](https://www.court.gov.cn/zixun/xiangqing/282721.html) (effective 1 January 2021), Arts. 12 and 36, addresses corporate authority and classification of credit support. Ambiguous undertakings are excluded. Internal recourse under Art. 51 of the [general contract provisions interpretation](https://www.court.gov.cn/zixun/xiangqing/419382.html) (effective 5 December 2023) is assessed separately.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

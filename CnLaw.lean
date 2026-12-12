@@ -151,6 +151,7 @@ import CnLaw.Semantics.CriminalSentenceMerge
 import CnLaw.Semantics.CrossLocalMinimumWage
 import CnLaw.Semantics.DatedLaborReference
 import CnLaw.Semantics.DebtAssignmentNotice
+import CnLaw.Semantics.DebtAssumption
 import CnLaw.Semantics.DeclarationOfDeath
 import CnLaw.Semantics.DelayedRetirementTermination
 import CnLaw.Semantics.DisabilityAllowance
