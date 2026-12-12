@@ -6329,3 +6329,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.ReservedShareHeirs.art1141_insufficient_reservation_supplement_conserved
 #print axioms CnLaw.Semantics.ReservedShareHeirs.art1141_dual_condition_concrete
 #print axioms CnLaw.Semantics.ReservedShareHeirs.art1141_reserve_amount_boundary_concrete
+
+-- 《民法典》继承编遗产分割前夫妻共同财产与家庭共有财产先行析产（第 1153 条）
+#print axioms CnLaw.Semantics.EstatePartitionFirst.art1153_marital_none_default_half
+#print axioms CnLaw.Semantics.EstatePartitionFirst.art1153_marital_even_exact_half
+#print axioms CnLaw.Semantics.EstatePartitionFirst.art1153_marital_agreed_valid
+#print axioms CnLaw.Semantics.EstatePartitionFirst.art1153_marital_agreed_exceeds_none
+#print axioms CnLaw.Semantics.EstatePartitionFirst.art1153_marital_domain_iff
+#print axioms CnLaw.Semantics.EstatePartitionFirst.art1153_marital_fen_conserved
+#print axioms CnLaw.Semantics.EstatePartitionFirst.art1153_family_valid_split
+#print axioms CnLaw.Semantics.EstatePartitionFirst.art1153_family_exceeds_none
+#print axioms CnLaw.Semantics.EstatePartitionFirst.art1153_family_domain_iff
+#print axioms CnLaw.Semantics.EstatePartitionFirst.art1153_family_fen_conserved
+#print axioms CnLaw.Semantics.EstatePartitionFirst.art1153_family_all_others_zero_estate
+#print axioms CnLaw.Semantics.EstatePartitionFirst.art1153_pre_partition_precedes_distribution
+#print axioms CnLaw.Semantics.EstatePartitionFirst.art1153_combined_pool_conserved
+#print axioms CnLaw.Semantics.EstatePartitionFirst.art1153_combined_no_agreement_estate
+#print axioms CnLaw.Semantics.EstatePartitionFirst.art1153_marital_default_vs_agreed_concrete
+#print axioms CnLaw.Semantics.EstatePartitionFirst.art1153_family_and_combined_concrete
