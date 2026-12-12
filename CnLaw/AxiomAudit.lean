@@ -2871,3 +2871,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_before_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_simultaneous_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_after_iff
+
+-- 财社〔2026〕1号，第7条第（二）项及第9、10条
+#print axioms CnLaw.Semantics.PublicPost.extension_iff
+#print axioms CnLaw.Semantics.PublicPost.ordinary_iff
+#print axioms CnLaw.Semantics.PublicPost.changes_iff
+#print axioms CnLaw.Semantics.PublicPost.reset_both
+#print axioms CnLaw.Semantics.PublicPost.no_prior_or_capped
+#print axioms CnLaw.Semantics.PublicPost.no_third
+#print axioms CnLaw.Semantics.PublicPost.blocked_iff
+#print axioms CnLaw.Semantics.PublicPost.recipient_use
+#print axioms CnLaw.Semantics.PublicPost.household_example

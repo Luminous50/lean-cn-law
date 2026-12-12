@@ -855,6 +855,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## What resets on a second public-service job placement?
+
+A worker with employment difficulties from a household with no employed members was 11 years from statutory retirement at the initial assessment of the post subsidy. Suppose the first three-year term ends with eight years left to retirement and 36 months of post subsidy and 30 months of social insurance subsidy recorded. The worker still struggles to find work through other channels and receives a second placement through the prescribed procedure. Both counters restart at zero. The placement count rises to two. Even if all other conditions hold at the end of the second term, this provision cannot support a third placement.
+
+Article 7(ii) of the [Measures for the Administration of Employment Subsidy Funds, Cai She 〔2026〕 No. 1](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm) permits a further placement. Eligibility does not guarantee a job or full payment. Articles 9 and 10 require separate funding checks.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

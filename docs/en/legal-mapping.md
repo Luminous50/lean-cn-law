@@ -528,6 +528,19 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Further placement after the public-service post subsidy expires
+
+The Ministry of Finance and the Ministry of Human Resources and Social Security dated the [Measures for the Administration of Employment Subsidy Funds (Cai She 〔2026〕 No. 1)](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm) 9 January 2026. The page lists 19 January as the publication date. Article 26 provides for effectiveness upon publication and simultaneous repeal of Cai She 〔2023〕 No. 181. Article 25 covers central expenditure through the end of 2030, with continuation subject to evaluation. The model uses the official text directly and assumes this version applies.
+
+| Provision | Checks in CnLaw/Semantics/PublicPost.lean |
+|---|---|
+| Article 7(ii), post subsidy term | `extension_iff` and `ordinary_iff` use age at initial assessment and positive, month-aligned intervals. With fewer than 60 months to statutory retirement, extension to retirement is possible within five years. At exactly 60 months or more, the ceiling is 36 months. |
+| Same item, scope | `Group` distinguishes older workers with employment difficulties, such workers from households with no employed members, persons with severe disabilities, other recognized cases and those outside the scope. Prior employment difficulty status, actual post subsidy expiry, continuing difficulty finding work through other channels and procedural compliance are established externally. |
+| Same item, count | `changes_iff`, `reset_both`, `no_prior_or_capped`, `no_third` and `household_example` verify that only a qualifying actual placement after exactly one placement resets both month counters and preserves the initial assessment. Zero or at least two prior placements leave the record unchanged. |
+| Articles 9 and 10 | `blocked_iff` checks externally established duplicate benefits for an individual or entity under unemployment insurance for the same project, payment to staff on the authorized establishment of government organs or public institutions, or any of the eight prohibited outlays in Article 10(1). Under `recipient_use`, how an individual or entity uses funds lawfully received does not affect this disbursement check. |
+
+Provincial standards and procedures under Articles 9 and 24 require separate review. The local minimum wage guides the post subsidy rate. The model determines no amounts, actual approved terms, independent insurance subsidy ceiling or individual payment entitlement. It makes no defect finding.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`
