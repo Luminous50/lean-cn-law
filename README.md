@@ -76,9 +76,10 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 - **公众报告系列**（面向广泛读者，通俗直观、图文并茂、多举生活算例，[查看全部公众报告](https://lean-cn-law.github.io/public/index.html)）：
   - [第二期公众报告：《给全国三百部现行法律做一次“数学体检”：跨法错位、定义真空与罚则倒挂》](https://lean-cn-law.github.io/public/phase-2.html)（[微信公众号/转发原稿](docs/public-report-phase-2.md)）
   - [第一期公众报告：《当数学证明走进成文法：三部民生法律的边界检视》](https://lean-cn-law.github.io/public/phase-1.html)
-- **研究报告系列**（面向法学、立法与司法实务界，完整呈现形式化验证、修法建议草案对照与法条声明映射）：
-  - [第一期研究报告：《劳动合同法、个人所得税法与民法典继承编的形式化验证与立法建议》](https://lean-cn-law.github.io/research/phase-1.html)（含[白皮书原稿](docs/findings-for-public.md)、[修法草案对照表](docs/amendment-proposals.md)、[法条映射索引](docs/legal-mapping.md)）
+- **研究报告系列**（面向法学、立法与司法实务界，完整呈现形式化验证、修法建议草案对照与法条声明映射，[查看全部研究报告](https://lean-cn-law.github.io/research/index.html)）：
+  - [第三期研究报告（持续更新）：《全国 300 部法律全网扫描与部门法深度扩展》](https://lean-cn-law.github.io/research/phase-3.html)
   - [第二期研究报告（v0.2）：《民法典全编、商事与刑法总则专题及司法解释核验》](https://lean-cn-law.github.io/research/phase-2.html)（涵盖《民法典》七编及附则、公司资本、破产重整、刑法总则、劳动与民事司法解释，以及可复现的边界搜索）
+  - [第一期研究报告：《劳动合同法、个人所得税法与民法典继承编的形式化验证与立法建议》](https://lean-cn-law.github.io/research/phase-1.html)（含[白皮书原稿](docs/findings-for-public.md)、[修法草案对照表](docs/amendment-proposals.md)、[法条映射索引](docs/legal-mapping.md)）
 - **路线图与参与共建**：
   - [演进路线图与优先认领队列](https://lean-cn-law.github.io/docs/roadmap.html)（[Markdown 原稿](docs/ROADMAP.md)）
   - [多轮独立复核与收敛记录](https://lean-cn-law.github.io/docs/audit-log.html)（[Markdown 原稿](docs/audit-log.md)）

@@ -26,5 +26,5 @@
   <!-- Row 3: 2026 Draft Art 81 (1500/2500 = 60%) -->
   <text x="196" y="187" text-anchor="end" font-family="'Noto Serif SC', 'Songti SC', Georgia, serif" font-size="14" font-weight="600" fill="#1854C0">2026 二审稿</text>
   <rect x="210" y="166" width="192" height="30" rx="2" fill="#1854C0"/>
-  <text x="414" y="187" font-family="'Noto Serif SC', Georgia, serif" font-size="14.5" font-weight="600" fill="#1854C0">60%（同口径通过）</text>
+  <text x="412" y="187" font-family="'Noto Serif SC', Georgia, serif" font-size="14.5" font-weight="600" fill="#1854C0">60%（通过）</text>
 </svg>
