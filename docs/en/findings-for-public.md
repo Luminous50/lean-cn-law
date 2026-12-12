@@ -817,6 +817,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## What happens on day 31 of a stoppage in Shenzhen?
+
+Under [Art. 28 of Shenzhen’s Regulation on Employee Wage Payment](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) (fourth amendment effective 5 December 2025), count the first day of a work or production stoppage unrelated to the employee as day one. A 31-day pay cycle gives 30 days of normal-hours pay. A 14-day cycle gives 14 days.
+
+In the 31-day example, if the stoppage continues, no work is assigned, no other labour is provided and employment continues, the allowance applies from day 31 until work or production resumes or the employment relationship is dissolved. The allowance must reach at least 80% of Shenzhen’s minimum wage. Assuming a full-time monthly minimum wage of 2,500 yuan, a whole month under this rule requires at least 2,000 yuan. A payment of 1,999.99 yuan falls short. Day 31 alone cannot determine a partial month’s amount. For assigned work performed after the limit, the parties may use a newly agreed pay standard.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

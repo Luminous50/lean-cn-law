@@ -7,6 +7,15 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Shenzhen employee wage payment regulation, Article 28
+#print axioms CnLaw.Semantics.ShenzhenStoppage.none_iff
+#print axioms CnLaw.Semantics.ShenzhenStoppage.normal_iff
+#print axioms CnLaw.Semantics.ShenzhenStoppage.after_limit
+#print axioms CnLaw.Semantics.ShenzhenStoppage.allowance_iff
+#print axioms CnLaw.Semantics.ShenzhenStoppage.floor_none_iff
+#print axioms CnLaw.Semantics.ShenzhenStoppage.floor_exact
+#print axioms CnLaw.Semantics.ShenzhenStoppage.payment_iff
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff

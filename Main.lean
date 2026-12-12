@@ -104,6 +104,15 @@ private def showConstructionWageAdvance : IO Unit := do
     | throw (IO.userError "已核定的分包欠薪算例应可计算")
   IO.println s!"    - 如查明为分包单位拖欠其招用的农民工工资：总包先行清偿 {formatFen due}，再依法追偿。"
 
+private def showShenzhenStoppage : IO Unit := do
+  let stoppage := CnLaw.Semantics.ShenzhenStoppage.rule true true false false 31
+  let some allowance := CnLaw.Semantics.ShenzhenStoppage.monthlyFloor 250000
+    | throw (IO.userError "月最低工资为正，应有生活费下限")
+  unless stoppage 30 .unassigned == some .normalHours &&
+      stoppage 31 .unassigned == some .livingAllowance do
+    throw (IO.userError "深圳停工第30日与第31日的支付规则不符")
+  IO.println s!"《深圳市员工工资支付条例》第28条：31日周期未安排工作，第30日按正常工作时间付薪，第31日起适用生活费。假设月最低工资2500元，完整适用月下限为{formatFen allowance}。"
+
 open CnLaw.Semantics.MedicalLeave in
 private def showMedicalLeave : IO Unit := do
   let audit := assess (some true) (some exampleService) (some exampleWindow)
@@ -523,6 +532,7 @@ def main : IO Unit := do
   IO.println s!"    - 两种保证都及时行权，第260日一般保证拒绝权消灭：时效起算日分别为 {repr (art694StartDay .general 152 deadline timelyActions (some 260))} 与 {repr (art694StartDay .jointAndSeveral 152 deadline timelyActions (some 260))}"
   IO.println s!"    - 解释第18条：第三人承担40万元赔偿责任并追回10万元，债务人对同一债务所设物保仍有效：{repr (art18DebtorRecourse (.compensation 40_000_000) 10_000_000 true)}"
   IO.println ""
+  showShenzhenStoppage
   IO.println "《企业职工带薪年休假实施办法》第5、12条：同年度换单位的年休假折算"
   let oldArranged := 2
   let newLeave := proratedDays 214 .five
