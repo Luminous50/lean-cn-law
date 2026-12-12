@@ -855,6 +855,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can a training completion certificate support both subsidies?
+
+A registered unemployed urban resident who completes qualifying employment skills training can meet the certificate requirement in point 1 with a training completion certificate alone. Even after a first assessment pass in that trade, point 4 still requires an appropriate assessment certificate. Two prior vocational training subsidies leave room for one more. Three exhaust the personal limit. Each claim also requires checks for duplicate benefits for the same project and staffed establishment posts in government organs or public institutions. [Employment Subsidy Fund Measures, Articles 6(I), 9 and 10](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

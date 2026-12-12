@@ -2871,3 +2871,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_before_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_simultaneous_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_after_iff
+
+-- 就业补助资金管理办法 第6、9、10条
+#print axioms CnLaw.Semantics.EmploymentTraining.training_iff
+#print axioms CnLaw.Semantics.EmploymentTraining.assessment_iff
+#print axioms CnLaw.Semantics.EmploymentTraining.empty_evidence
+#print axioms CnLaw.Semantics.EmploymentTraining.completion_only
+#print axioms CnLaw.Semantics.EmploymentTraining.training_cap
+#print axioms CnLaw.Semantics.EmploymentTraining.third_but_no_fourth
+#print axioms CnLaw.Semantics.EmploymentTraining.prior_same_trade
+#print axioms CnLaw.Semantics.EmploymentTraining.other_trade_irrelevant
+#print axioms CnLaw.Semantics.EmploymentTraining.first_pass_with_certificate
+#print axioms CnLaw.Semantics.EmploymentTraining.completion_irrelevant
+#print axioms CnLaw.Semantics.EmploymentTraining.common_exclusions
