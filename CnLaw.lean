@@ -94,6 +94,7 @@ import CnLaw.Generated.ShanghaiEnterprisePensionNotice
 import CnLaw.Generated.ShanghaiResidentPensionImplementation
 import CnLaw.Generated.ShanghaiResidentPensionSubsidy
 import CnLaw.Generated.SkeletonProofs
+import CnLaw.Generated.SocialInsuranceAdministrationArticle18
 import CnLaw.Generated.SocialInsuranceFundAdvanceMeasures
 import CnLaw.Generated.SocialInsuranceLaw
 import CnLaw.Generated.SocialInsuranceLawImplementation
@@ -211,6 +212,7 @@ import CnLaw.Semantics.OwnersBallots
 import CnLaw.Semantics.OwnersVoting
 import CnLaw.Semantics.PensionAccountAbroad
 import CnLaw.Semantics.PensionBenefitLocation
+import CnLaw.Semantics.PensionDeadline
 import CnLaw.Semantics.PensionSystemTransition
 import CnLaw.Semantics.PerformanceDeposit
 import CnLaw.Semantics.PersonalInjuryDamages

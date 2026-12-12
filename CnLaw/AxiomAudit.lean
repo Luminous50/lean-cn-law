@@ -2781,3 +2781,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+-- Social Insurance Administration, Article 18.
+#print axioms CnLaw.Generated.social_insurance_administration_article_18_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_administration_article_18_increasing_ok
+#print axioms CnLaw.Semantics.PensionDeadline.source_exists
+#print axioms CnLaw.Semantics.PensionDeadline.pending_iff
+#print axioms CnLaw.Semantics.PensionDeadline.reversed_pending
+#print axioms CnLaw.Semantics.PensionDeadline.same_day
+#print axioms CnLaw.Semantics.PensionDeadline.receipt_rule
+#print axioms CnLaw.Semantics.PensionDeadline.nonwork_ignored
+#print axioms CnLaw.Semantics.PensionDeadline.deadline_iff
+#print axioms CnLaw.Semantics.PensionDeadline.twentieth
+#print axioms CnLaw.Semantics.PensionDeadline.twenty_first
+#print axioms CnLaw.Semantics.PensionDeadline.examples

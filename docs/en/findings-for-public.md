@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## When is a basic pension application overdue?
+
+[Article 18 of the Regulations on Social Insurance Administration](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) allows 20 working days for processing. Suppose the receipt date counts as a working day, the first 21 calendar days include two days off, and the next two days are working days. Completion on calendar day 22 is timely because it is working day 20. Completion the next day is overdue. [Worked example](../../CnLaw/Semantics/PensionDeadline.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

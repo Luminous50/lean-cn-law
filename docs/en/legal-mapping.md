@@ -528,6 +528,12 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Deadline for processing a basic pension application
+
+[Article 18](../../corpus/social_insurance_administration_article_18.md), second sentence, of the [Regulations on Social Insurance Administration](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) (State Council Order No. 765, effective 1 December 2023) anchors the period to the agency’s receipt of the application. [PensionDeadline.check](../../CnLaw/Semantics/PensionDeadline.lean) checks only timely completion for applications covered by this provision. Eligibility and payment dates are outside its scope.
+
+The calendar must cover each consecutive date from receipt through the day before completion. An externally verified rule determines whether the receipt date counts (`receipt_rule`). Only working days count, including rescheduled workdays (`nonwork_ignored`). Completion is timely if fewer than 20 working days have elapsed before that date and overdue otherwise (`deadline_iff`, `twentieth`, `twenty_first`). Missing dates, counting rule or verified calendar, reversed dates and calendar length mismatches require review (`pending_iff`).
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

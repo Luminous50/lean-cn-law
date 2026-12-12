@@ -528,6 +528,12 @@
 
 <!-- phase:v0.3 -->
 
+## 基本养老金申领的办结期限
+
+[《社会保险经办条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)（国务院令第 765 号，2023 年 12 月 1 日起施行）[第十八条](../corpus/social_insurance_administration_article_18.md)第二句以经办机构收到申请为起点。[PensionDeadline.check](../CnLaw/Semantics/PensionDeadline.lean) 只核验适用本条的申请是否按期办结，不判断待遇资格或到账时间。
+
+按连续自然日序号核对收件日至办结日前一天的日历长度。收件日是否计入由外部核定（`receipt_rule`），计入时也只算工作日。调休上班计入，非工作日不计（`nonwork_ignored`）。办结日前已用不足 20 个工作日即期限内，已用至少 20 个即逾期（`deadline_iff`、`twentieth`、`twenty_first`）。日期、起算口径或核定日历缺失，日期倒置或日历长度不符均待核（`pending_iff`）。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`
