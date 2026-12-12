@@ -5161,3 +5161,19 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 1145–1149 条：四级顺位、争议指定、过错责任与报酬核算具体算例 | `determineStatutoryAdministrator`, `canApplyCourtDesignation`, `isAdministratorLiable`, `payableRemunerationOptFen`, `estateAfterRemunerationFen` | `art1145_art1146_cascade_concrete`, `art1148_art1149_liability_and_fee_concrete` |
 
 **建模边界：**本模块不建模民政部门与村民委员会之间的城乡管辖分工、人民法院指定遗产管理人的裁量标准、故意与重大过失的个案事实认定及报酬费率裁量。与既有 `Succession/Basic.lean`、`EstateDebts.lean`、`LegacyAcceptance.lean`、`WillFormalityRequirements.lean` 及同批 `EstatePartitionFirst`、`ReservedShareHeirs`、`TestamentaryBequestDiscretion` 条文不重叠、分工互补；与既有 `PerformanceDeposit.lean` 亦无重叠（该模块仅在提存通知对象中提及遗产管理人称谓）。
+
+---
+
+## 《民法典》精神损害赔偿双轨构成要件与数额守恒（`CnLaw/Semantics/CivilCommercial/Tort/MoralDamages.lean`）
+
+语料依据：`corpus/civil_code_tort.md`（第一千一百八十三条，第 63–65 行，全条逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1183 条第 1 款：自然人人身权益路径（一般过失充分、各过错档位均成立）与双轨互斥性 | `VictimType`, `InfringedInterest`, `FaultDegree`, `MoralDamagesTrack`, `eligibleTrack1`, `classifyMoralDamages` | `art1183_tracks_mutually_exclusive`, `art1183_p1_ordinary_negligence_sufficient`, `art1183_p1_any_fault_sufficient` |
+| 第 1183 条第 2 款：具有人身意义的特定物路径（须故意或重大过失，一般过失及无过错不成立） | `isIntentOrGrossNegligence`, `eligibleTrack2` | `art1183_p2_intent_or_gross_negligence_eligible`, `art1183_p2_ordinary_negligence_barred` |
+| 第 1183 条：法人与非法人组织排除、普通财产排除、严重精神损害要件、全称充要条件与归类一致性 | `isNaturalPerson`, `MoralDamagesCase`, `canClaimMoralDamages` | `art1183_legal_person_barred`, `art1183_ordinary_property_barred`, `art1183_serious_distress_required`, `art1183_claim_right_iff`, `art1183_classify_sound` |
+| 第 1183 条：请求数额上限（`Option Nat` 单位：分）、未主张数额保留 `none` 与支持额+差额分守恒 | `recoverableClaimCeilingFen`, `awardedMoralDamagesFen`, `unrecoveredClaimFen`, `awardedOrZeroFen`, `unrecoveredOrZeroFen` | `art1183_unspecified_amount_preserved_none`, `art1183_barred_claim_yields_none`, `art1183_valid_claim_preserves_ceiling`, `art1183_fen_conservation` |
+| 第 1183 条：第一款人身权益与第二款特定物两则具体算例 | `classifyMoralDamages`, `canClaimMoralDamages`, `awardedMoralDamagesFen`, `unrecoveredClaimFen` | `art1183_track1_and_legal_person_concrete`, `art1183_track2_fault_boundary_concrete` |
+
+**建模边界：**本模块不建模“严重精神损害”的个案事实认定标准、“具有人身意义的特定物”的司法识别、故意与重大过失及一般过失的证据评价，亦不建模精神损害赔偿具体数额的自由裁量及违约责任项下精神损害赔偿竞合（第 996 条）。与既有 `LiabilityBoundaries.lean`（第 1176、1198、1217 条）及 `PersonalInjuryDamages.lean`（人身损害财产性赔偿计算）条文不重叠、分工互补。
