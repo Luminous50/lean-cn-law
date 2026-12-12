@@ -2835,3 +2835,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_day_none_unavailable
 #print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_available_iff
 #print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_cliffs_concrete
+
+-- 《社会保险经办条例》第31条
+#print axioms CnLaw.Generated.social_insurance_administration_article_31_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_administration_article_31_increasing_ok
+#print axioms CnLaw.Semantics.SocialInsuranceProof.qualifies_iff
+#print axioms CnLaw.Semantics.SocialInsuranceProof.excluded_iff
+#print axioms CnLaw.Semantics.SocialInsuranceProof.supported_iff
+#print axioms CnLaw.Semantics.SocialInsuranceProof.pending_iff
+#print axioms CnLaw.Semantics.SocialInsuranceProof.unsupported_iff
+#print axioms CnLaw.Semantics.SocialInsuranceProof.no_sources
+#print axioms CnLaw.Semantics.SocialInsuranceProof.mem_flagged
+#print axioms CnLaw.Semantics.SocialInsuranceProof.flagged_nil
+#print axioms CnLaw.Semantics.SocialInsuranceProof.flagged_append
+#print axioms CnLaw.Semantics.SocialInsuranceProof.mixed_requests

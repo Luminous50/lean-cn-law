@@ -1115,3 +1115,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Can one legal basis cover a second social insurance document automatically?
+
+Each request needs its own check. An applicable administrative regulation supports A. B appears only on an internal checklist and review has ruled out any other basis. The Article 31 check flags only B. If the review of B is incomplete, B stays pending. Identity documents are excluded from this check. [Rule and example](legal-mapping.md#authority-for-each-social-insurance-document-request)

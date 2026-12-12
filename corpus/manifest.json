@@ -1892,6 +1892,25 @@
       "bytes": 7120,
       "lines": 107,
       "document_number": "中华人民共和国国务院令第619号"
+    },
+    {
+      "id": "social_insurance_administration_article_31",
+      "local_file": "corpus/social_insurance_administration_article_31.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html",
+      "title_zh": "社会保险经办条例（第三十一条节录）",
+      "title_en": "Regulations on Social Insurance Administration (Article 31 excerpt)",
+      "norm_level": "adminRegulation",
+      "enacted_date": "2023-07-21",
+      "amended_date": "2023-08-16",
+      "effective_date": "2023-12-01",
+      "expected_start_article": 31,
+      "parent_law_id": null,
+      "sha256": "947280219babfc2b23e553ef0c470c82fd1b867f9adc1303a2f2322a8b490ec0",
+      "bytes": 461,
+      "lines": 9,
+      "document_number": "中华人民共和国国务院令第765号"
     }
   ],
   "historical_editions": [
