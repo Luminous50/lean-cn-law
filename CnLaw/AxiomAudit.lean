@@ -2520,6 +2520,25 @@ import CnLaw
 #print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.provision_pinned
 #print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.acceptance_examples
 
+-- 个人养老金跨行换户（人社部发〔2022〕70号）
+#print axioms CnLaw.Generated.personal_pension_measures_numbering_ok
+#print axioms CnLaw.Generated.personal_pension_measures_increasing_ok
+#print axioms CnLaw.Semantics.PersonalPensionTransfer.change_missing_iff
+#print axioms CnLaw.Semantics.PersonalPensionTransfer.change_restricted
+#print axioms CnLaw.Semantics.PersonalPensionTransfer.original_missing
+#print axioms CnLaw.Semantics.PersonalPensionTransfer.original_restricted
+#print axioms CnLaw.Semantics.PersonalPensionTransfer.carry_iff
+#print axioms CnLaw.Semantics.PersonalPensionTransfer.carry_pending
+#print axioms CnLaw.Semantics.PersonalPensionTransfer.carry_exact
+#print axioms CnLaw.Semantics.PersonalPensionTransfer.no_reset
+#print axioms CnLaw.Semantics.PersonalPensionTransfer.assess_pending
+#print axioms CnLaw.Semantics.PersonalPensionTransfer.accepted_iff
+#print axioms CnLaw.Semantics.PersonalPensionTransfer.reject_iff
+#print axioms CnLaw.Semantics.PersonalPensionTransfer.exact_limit
+#print axioms CnLaw.Semantics.PersonalPensionTransfer.one_fen_over
+#print axioms CnLaw.Semantics.PersonalPensionTransfer.provisions_pinned
+#print axioms CnLaw.Semantics.PersonalPensionTransfer.transfer_example
+
 -- Integrated from PR #347
 #print axioms CnLaw.Generated.migrant_worker_wage_payment_regulation_numbering_ok
 #print axioms CnLaw.Generated.migrant_worker_wage_payment_regulation_increasing_ok

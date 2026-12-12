@@ -688,6 +688,15 @@ def main : IO Unit := do
     let some award := CnLaw.Semantics.NonWorkDeathSurvivorBenefits.assess c
       | throw (IO.userError "已核实非因工死亡遗属待遇算例应得到结果")
     IO.println s!"    - 月基数4,000元，个人累计缴费12,000元，缴费{months}个月：名义合计 {formatExactFen award.nominalTotalNumerator 12}，核验合计 {formatExactFen award.payableTotalNumerator 12}"
+  IO.println "个人养老金跨行换户（人社部发〔2022〕70号）：当年已缴9,000元，平台报告剩余3,000元"
+  for yuan in [3000, 3001] do
+    let result := CnLaw.Semantics.PersonalPensionTransfer.assess
+      (some true) (some 900_000) (some 300_000) (some (yuan * 100))
+    let label := match result with
+      | some (.accepted left) => s!"可受理，剩余{left}分"
+      | some .warnAndReject => "提示并拒收"
+      | none => "待核"
+    IO.println s!"    - 新户拟缴{yuan}元：{label}"
   IO.println "个人养老金医保费用领取事由（人社部发〔2025〕39号第一条第（四）项，金额单位：分）"
   let pensionCase (covered outside : Nat) :=
     CnLaw.Semantics.PersonalPensionMedicalExpenses.exampleClaim covered outside

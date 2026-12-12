@@ -82,6 +82,7 @@ import CnLaw.Generated.PensionSystemTransition
 import CnLaw.Generated.PensionTransferMeasures
 import CnLaw.Generated.PensionTransferOpinions
 import CnLaw.Generated.PersonalInjuryInterp
+import CnLaw.Generated.PersonalPensionMeasures
 import CnLaw.Generated.PersonalPensionWithdrawalNotice
 import CnLaw.Generated.PrivateLendingInterp
 import CnLaw.Generated.PropertyServiceInterp
@@ -216,6 +217,7 @@ import CnLaw.Semantics.PerformanceDeposit
 import CnLaw.Semantics.PersonalInjuryDamages
 import CnLaw.Semantics.PersonalNotice
 import CnLaw.Semantics.PersonalPensionMedicalExpenses
+import CnLaw.Semantics.PersonalPensionTransfer
 import CnLaw.Semantics.PortraitLicence
 import CnLaw.Semantics.PrivateLending
 import CnLaw.Semantics.ProbationOverrun

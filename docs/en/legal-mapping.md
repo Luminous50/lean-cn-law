@@ -1514,6 +1514,19 @@ Social Insurance Law Arts. 20 and 22 provide the statutory basis for funding and
 
 `subsidyFen` takes the confirmed ordinary Shanghai resident pension payment, its payment category and processing date as inputs, with amounts in integer fen. At the same valid CNY 1,700 tier, regular annual payment receives CNY 450 and paying arrears for a missed year receives CNY 0. `same_tier_boundary` extends the comparison to all seven valid tiers. `subsidy_none_iff` and `zero_subsidy_iff` distinguish out-of-scope dates or cases and invalid tiers from a valid zero subsidy. This is an express policy distinction, not a recorded defect or interpretive gap. The model does not determine an individual's eligibility for arrears or continued annual payments and does not calculate payments made on behalf of groups facing financial hardship, collective contributions, pension benefits, or transfers between employee and resident schemes. [Lean model](../../CnLaw/Semantics/ShanghaiResidentPensionSubsidy.lean) · [Issue #321](https://github.com/lean-cn-law/lean-cn-law/issues/321)
 
+## Personal pension contribution limits across banks
+
+The [Measures for the Implementation of Personal Pensions](https://app.www.gov.cn/govdata/gov/202211/06/493994/article.html) (人社部发〔2022〕70号) took effect on issuance on 26 October 2022 under Article 51. The [corpus](../../corpus/personal_pension_measures.md) runs from Chapter I through Article 51. The [model](../../CnLaw/Semantics/PersonalPensionTransfer.lean) uses integer fen for one participant in one calendar year under this edition.
+
+| Provisions | Check | Lean theorems |
+|---|---|---|
+| Arts. 8, 9, 11(2), 29 | Contributions across banks this year plus the remaining allowance reported to the new bank must equal RMB 12,000. Total assets transferred cannot stand in for contributions. A new year starts a separate ledger. | `carry_iff`, `carry_exact`, `no_reset` |
+| Arts. 11(1), 28 | External verification covers application to the original bank, platform confirmation, opening the new account, checks by both banks, transfer and reporting. Unconfirmed completion and incomplete or inconsistent records require review. | `carry_pending`, `provisions_pinned` |
+| Art. 26 | A positive deposit may exhaust the allowance. One fen more requires a warning and rejection. Prior contributions, the accepted deposit and the balance of the allowance sum to the cap. Missing or zero amounts require review as an input safeguard. | `assess_pending`, `accepted_iff`, `reject_iff`, `exact_limit`, `one_fen_over`, `transfer_example` |
+| Art. 30 | The bank should decline a switch if a deposit has occurred that day. During the switch the original account cannot take deposits, invest or pay withdrawals. Each check returns pending if its relevant status is unknown. | `change_missing_iff`, `change_restricted`, `original_missing`, `original_restricted` |
+
+Each check covers only its own restriction. The asset transfer required for the switch falls outside the withdrawal test. Applicability, nationwide rollout and the two switches per year under [Notice 87 of 2024, Part I(1)–(2)](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5236500/content.html) are verified externally.
+
 ## Personal pension withdrawals on the medical-expense ground
 
 | Official provision | Rule checked | Lean theorems |

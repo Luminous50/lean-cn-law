@@ -1431,15 +1431,32 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "personal_pension_measures",
+      "title_zh": "个人养老金实施办法",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 51,
+      "paragraphs": 65,
+      "items": 15,
+      "open_texture_articles": 16,
+      "open_texture_breakdown": {
+        "discretionaryMay": 9,
+        "indeterminateStandard": 2,
+        "reasonableScope": 6,
+        "fairnessOrGoodFaith": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 90,
-    "articles": 4294,
+    "corpora_count": 91,
+    "articles": 4345,
     "unnumbered_sections": 7,
-    "paragraphs": 6552,
-    "items": 2103,
-    "open_texture_articles": 1498,
+    "paragraphs": 6617,
+    "items": 2118,
+    "open_texture_articles": 1514,
     "open_texture_unnumbered_sections": 4,
     "resolved_refs": 1163,
     "in_scope_resolved_refs": 1163,

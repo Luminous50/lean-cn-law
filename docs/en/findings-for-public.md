@@ -1063,6 +1063,10 @@ This verifies the existing rule. With RMB 24,000 of qualifying costs and 18 of 3
 
 For the same approved award in continuous payment, the foundation pension method applies with 61 months to statutory retirement. The award is recalculated under the basic pension method at 60 months and paid at the new rate starting at 59 months. The switch does not apply when credited contributions fell short of the minimum at application. The check concerns the method and timing, not whether the amount increases. [Provision mapping](legal-mapping.md#sickness-and-disability-allowance-recalculation-at-exactly-five-years-before-statutory-retirement)
 
+## Personal pension contributions after switching banks
+
+A participant who contributed RMB 9,000 earlier in the calendar year has RMB 3,000 left after a lawful switch. From that same starting point, RMB 3,000 uses up the allowance while RMB 3,001 requires a warning and rejection. The bank should decline a switch on a day when a deposit has already occurred. Deposits, investments and withdrawals on the original account are blocked during the switch. [Rule check and scope](legal-mapping.md#personal-pension-contribution-limits-across-banks)
+
 ## The medical-expense threshold for early personal pension withdrawal
 
 With a provincial benchmark of RMB 40,000, exactly 4,000,000 fen of qualifying catalogue payments in the 12 months before application does not meet this ground. A total of 4,000,001 fen does. A total of 3,999,999 eligible fen plus 2 fen outside the catalogue still does not meet it. Missing material facts require review. This verifies the rule without finding a legislative defect or deciding other grounds. [Provision, model and checked examples](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#personal-pension-withdrawals-on-the-medical-expense-ground)

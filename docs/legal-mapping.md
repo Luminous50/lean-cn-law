@@ -1514,6 +1514,19 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 `subsidyFen` 以已核定的上海普通城乡居保缴费、缴费类型和办理日期为前提，金额用整数分。同为 1,700 元有效档次，正常按年缴费补贴 450 元，补缴中断年度补贴 0 元。`same_tier_boundary` 将该差异推广到七个有效档次，`subsidy_none_iff` 和 `zero_subsidy_iff` 区分越域、过期、无效档次与合法的零补贴。此差异是明文政策区分，不登记为立法瑕疵或解释空白。模型不认定个人是否有权补缴或继续按年缴费，也不计算困难群体代缴、集体补助、养老金待遇或职工与居民养老保险互转。[Lean 模型](../CnLaw/Semantics/ShanghaiResidentPensionSubsidy.lean) · [认领 #321](https://github.com/lean-cn-law/lean-cn-law/issues/321)
 
+## 个人养老金跨行换户的额度守恒
+
+[《个人养老金实施办法》](https://app.www.gov.cn/govdata/gov/202211/06/493994/article.html)（人社部发〔2022〕70号）按第五十一条自2022年10月26日印发之日起施行。[语料](../corpus/personal_pension_measures.md)收录第一章至第五十一条。[模型](../CnLaw/Semantics/PersonalPensionTransfer.lean)按分计算，限定同一参加人、同一自然年度和本版上限。
+
+| 条款 | 核验内容 | Lean 定理 |
+|---|---|---|
+| 第八、九条，第十一条第二款，第二十九条 | 当年各行累计实缴加平台发给新行的剩余额度须等于12,000元。转移资产总额不能代替当年实缴。次年另起账。 | `carry_iff`、`carry_exact`、`no_reset` |
+| 第十一条第一款、第二十八条 | 向原行申请、平台确认、新行开户及两行核验、转移、报送等手续由外部核定。未确认办结、缺失或矛盾的账目均待核。 | `carry_pending`、`provisions_pinned` |
+| 第二十六条 | 新户单笔正额缴存恰好用尽额度可受理，多一分即提示并拒收。受理后原累计、新缴、剩余之和仍为上限。缺金额或零金额待核，零值处理为输入校验。 | `assess_pending`、`accepted_iff`、`reject_iff`、`exact_limit`、`one_fen_over`、`transfer_example` |
+| 第三十条 | 当日已缴存则不应办理换户。办理期间原户不得缴存、投资、支取。两项分别判断，相关状态未知则对应项待核。 | `change_missing_iff`、`change_restricted`、`original_missing`、`original_restricted` |
+
+各项仅判断本项限制。换户所需的资产划转不作为原户支取测试。适用范围及[人社部发〔2024〕87号第一部分第（一）、（二）项](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5236500/content.html)规定的全国实施时间和每年两次换行安排由外部核定。
+
 ## 个人养老金医保费用领取事由
 
 | 法定位置 | 核验规则 | Lean 定理 |

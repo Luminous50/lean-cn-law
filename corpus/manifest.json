@@ -1892,6 +1892,25 @@
       "bytes": 7120,
       "lines": 107,
       "document_number": "中华人民共和国国务院令第619号"
+    },
+    {
+      "id": "personal_pension_measures",
+      "local_file": "corpus/personal_pension_measures.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://app.www.gov.cn/govdata/gov/202211/06/493994/article.html",
+      "title_zh": "个人养老金实施办法",
+      "title_en": "Measures for the Implementation of Personal Pensions",
+      "norm_level": "normativeDocument",
+      "enacted_date": "2022-10-26",
+      "amended_date": "2022-10-26",
+      "effective_date": "2022-10-26",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "75e7db53d86755a34e78d6ecee2c554dca9f7fea9bf6d526757fe0a1230aeb2d",
+      "bytes": 15616,
+      "lines": 183,
+      "document_number": "人社部发〔2022〕70号"
     }
   ],
   "historical_editions": [
