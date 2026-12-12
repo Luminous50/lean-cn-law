@@ -1852,3 +1852,54 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 一致性/不变量：到达日整体平移同一日数不改变撤回效力与要约存活结论 | `withdrawalSucceedsOn`, `offerSurvivesWithdrawalOn` | `art141_translation_invariant` |
 
 **建模边界：**本模块仅比较既定的到达日，不计算期间（期间起算第 200–201 条与节假日顺延第 203 条属外部核定，口径与 `CivilTimeLimits.lean` 一致）；不建模第 137 条意思表示生效时点本身（同批 `ContractFormationTiming` 模块核验对话/非对话/数据电文的到达与生效规则，本模块仅以其到达日为输入，两者互补不重叠）；不建模第 477 条要约撤销与撤回的区分及撤销规则；不建模撤回通知的形式、到达的举证与事实认定、数据电文进入指定系统的时点核算，以及撤回后当事人之间的返还与损害赔偿（衔接 `ContractTermination.lean` 第 563–566 条合同权利义务终止的一般规则，本模块不重复建模）。
+---
+
+## 《民法典》通谋虚伪表示与隐藏行为效力（`CnLaw/Semantics/ShamContractHiddenAct.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第 143、146、153 条；第 146 条实际载于总则编语料，专题菜单标注的 `corpus/civil_code_contracts.md` 未收录该条）、`corpus/civil_code_contracts.md`（第 502 条）、`corpus/civil_code_contract_general_interp.md`（合同编通则解释第 14 条）。本专题为现行规则正面实现核验（22 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 146 条第 1 款：行为人与相对人以虚假的意思表示实施的民事法律行为无效 | `ShamTransaction`, `surfaceActValid` | `art146_surface_void_iff_false_declaration`, `art146_surface_void_concrete` |
+| 第 146 条第 2 款：隐藏行为效力依照有关法律规定处理（第 143 条有效要件、第 153 条无效情形、第 502 条批准生效） | `hiddenActValid`, `mandatoryClauseOk`, `approvalClauseOk` | `art146_hidden_act_valid_iff`, `art146_capacity_required`, `art146_true_intent_required`, `art146_hidden_branches_concrete` |
+| 第 153 条第 1 款：违反强制性规定无效，但书（该规定不导致无效）除外；第 2 款：违背公序良俗无效 | `mandatoryClauseOk` | `art146_mandatory_proviso_iff`, `art146_mandatory_proviso_concrete`, `art146_public_order_void` |
+| 第 502 条：应当办理批准等手续的，未办理批准等手续影响合同生效 | `approvalClauseOk`（`approvalDay : Option Nat`） | `art146_approval_none_not_effective`, `art146_approval_some_effective`, `art146_approval_cliff_concrete` |
+| 隐藏价款价额关系（`none` 分支不静默归零） | `hiddenPriceDivergence`（`hiddenPrice : Option Nat`） | `art146_hidden_price_divergence_iff`, `art146_hidden_price_none_branch`, `art146_hidden_price_divergence_concrete` |
+| 第 146 条第 1、2 款双分支结构化判定 | `ShamValidityBranch`, `shamValidityBranch` | `art146_branch_iff`, `art146_branch_concrete` |
+| 单一评价守恒（同一事实不被双重评价） | `LegalAct`, `effectiveAct`, `effectiveActCount` | `art146_single_evaluation_invariant`, `art146_effective_act_iff`, `art146_hidden_independent_of_surface` |
+| 合同编通则解释第 14 条：规避强制性规定/批准手续的隐藏行为效力认定 | `hiddenActValid`, `mandatoryClauseOk`, `approvalClauseOk` | `art146_evasion_mandatory_branch`, `art146_evasion_approval_branch` |
+
+**建模边界：**金额以分（fen）计量；日期以日序号自然数表示，本模块仅以批准日作时点标记，不计算期间，期间起算（第 201 条）与末日顺延（第 203 条）属外部核定，口径与 `CivilTimeLimits.lean` 一致。通谋虚伪的认定、隐藏行为与表面行为的同一性识别、隐藏行为真实内容的事实查明、规避目的的动机认定均属事实认定与裁量范围，不在本模块建模。本模块不建模合同解除规则（第 563–566 条，`ContractTermination.lean`）、意思表示生效时点（第 137 条，`contract-formation-timing`）、附条件法律行为的条件拟制（第 159 条，`conditions-fabricated`）以及欺诈、胁迫、重大误解、显失公平等可撤销事由（第 147–151 条）；`CompanyLaw.lean`、`CompanyTransactions.lean` 的 `art146_*` 系《公司法》第 146 条，不同法不同条。
+---
+
+## 《民法典》胁迫撤销权除斥期间起算点与一年窗口（`CnLaw/Semantics/DuressRevocableWindow.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第 150 条、第 152 条第 1 款第（二）项、第 201 条）。本专题为现行规则正面实现核验（15 条公开定理，与 `CivilTimeLimits.lean` 互补、与同批 `third-party-fraud-voidable`（第 149 条）不重叠），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 150 条：“一方或者第三人”胁迫行为人 × 违背真实意思 → 受胁迫方撤销权 | `DuressGround`, `hasDuressGround` | `art150_duress_ground_cliffs_concrete`, `art150_duress_ground_iff`, `art150_third_party_ground_iff` |
+| 第 152 条第 1 款第（二）项：一年除斥期间自胁迫行为终止之日起算，届满日仅由终止日决定 | `RevocationWindow`, `revocationDeadline`, `revocationDeadlineAt` | `art150_one_year_cliff_concrete`, `art150_deadline_determined_by_termination`, `art150_correct_anchor_not_earlier` |
+| 起算点悬崖：行为日/知道日起算 vs 终止日起算（第 420 日、第 465 日算例） | `revocationDeadline`, `evaluateRevocation` | `art150_act_anchor_wrong_concrete`, `art150_knowledge_anchor_wrong_concrete` |
+| 撤销权状态三态划分、两两互斥、存续/消灭互补与状态一致性 | `RevocationStatus`, `evaluateRevocation`, `revocationAlive`, `revocationExtinguished` | `art150_status_trichotomy`, `art150_status_mutex`, `art150_alive_extinguished_conserved`, `art150_status_consistency` |
+| 期间长度守恒（届满日 − 终止日 ≡ 365 日） | `oneYearDays`, `revocationDeadline` | `art150_window_length_conserved` |
+| `Option Nat` 终止日兜底：胁迫未终止时期间未起算、撤销权恒存续不消灭 | `RevocationWindow.coercionEndDay`, `evaluateRevocation`, `revocationAlive`, `revocationExtinguished` | `art150_unterminated_alive_iff`, `art150_unterminated_not_extinguished` |
+
+**建模边界：**本模块仅建模第 150 条的起算点“自胁迫行为终止之日”与第 152 条第 1 款第（二）项的一年期间长度口径；一年按 `365` 日平年整日近似（依第 201 条第 1 款次日起算、闭区间），第 200–204 条末日规则已被 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，本模块不重复建模，两者互补。不建模撤销裁决的实体审查（胁迫认定、举证、管辖与仲裁机构选择）、撤销效力（第 155 条）、五年绝对除斥上限（第 152 条第 2 句，由 `CivilTimeLimits.lean` 建模）、第 152 条第 1 款第（一）（三）项事由以及第 148 条欺诈与第 149 条第三人欺诈（由同批 `third-party-fraud-voidable` 建模）。
+---
+
+## 《民法典》附条件法律行为双向拟制（`CnLaw/Semantics/ConditionsFabricated.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第 158、159 条；第 159 条位于总则编，专题菜单标注的 `corpus/civil_code_contracts.md` 实未收录本条）。本专题为现行规则正面实现核验（24 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 159 条：为自己利益不正当阻止条件成就（条件未成就）→ 视为条件已经成就；不正当促成条件成就（条件已成就）→ 视为条件不成就；四象限行为矩阵 | `Conduct`, `PartyConduct`, `distortionCore`, `distortion`, `deemedFulfilled` | `art159_four_quadrants_concrete`, `art159_improper_prevention_deems_achieved`, `art159_improper_promotion_deems_unachieved` |
+| 第 159 条：拟制适用三要件（为自己利益 × 不正当 × 行为与真实成就状态相衔接）的充要刻画 | `distortionCore`, `distortion` | `art159_distortion_core_iff`, `art159_distortion_iff` |
+| 第 159 条：拟制结果与真实成就状态必然相反（守恒/不变量） | `deemedFulfilled`, `distortion` | `art159_deemed_opposite_iff`, `art159_distortion_flips_actual`, `art159_no_distortion_preserves_actual`, `art159_deemed_iff` |
+| 第 159 条：正当行为、非为自己利益、未实施行为、阻止/促成未奏效均不拟制 | `distortion`, `deemedFulfilled` | `art159_proper_conduct_no_fiction`, `art159_not_for_own_benefit_no_fiction`, `art159_neither_conduct_no_fiction`, `art159_incoherent_prevention_no_fiction`, `art159_incoherent_promotion_no_fiction` |
+| 第 159 条：视为成就日 `Option Nat` 与视为成就状态一致；不正当阻止以拟制适用日填充；视为不成就/未成就返回 `none` | `deemedFulfillmentDay`, `actualFulfilled` | `art159_deemed_day_some_iff_deemed`, `art159_unachieved_day_none`, `art159_actual_unfulfilled_iff_day_none`, `art159_improper_prevention_day`, `art159_promotion_deemed_day_none` |
+| 第 159 条衔接第 158 条分类：附生效条件视为成就即生效、附解除条件视为成就即失效的效果切换 | `ConditionKind`, `actEffective` | `art159_efficacy_switch_concrete`, `art159_efficacy_iff` |
+| 第 159 条：已实现利益数额的 `none` 分支不静默归零 | `realizedBenefitFen` | `art159_benefit_none_not_zero`, `art159_realized_benefit_some_iff`, `art159_benefit_preserved_when_effective` |
+
+**建模边界：**本模块不建模第 137 条意思表示生效时点本身（同批 `ContractFormationTiming` 模块核验对话/非对话/数据电文的到达与生效，本模块仅以条件成就状态为输入，两者互补不重叠）；不建模第 146 条通谋虚伪表示与隐藏行为（同批 `ShamContractHiddenAct` 模块核验，条件拟制与双行为效力结构不同制度）；不建模第 563–566 条合同解除规则（`ContractTermination.lean` 核验，本模块的“解除条件”仅指条件成就时法律行为失效，与合同解除权不同）；不建模第 158 条附条件/附期限分类及生效失效一般规则本身，仅衔接其效果方向；不建模“为自己的利益”与“不正当”的动机与裁量认定、条件成就与否的事实查明、拟制适用时点的具体核定，以及条件成就后当事人之间的返还与损害赔偿。日期以日序号表示，金额以分（fen）计量；本模块不计算期间，期间口径与 `CivilTimeLimits.lean` 一致。

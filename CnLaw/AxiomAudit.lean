@@ -2871,3 +2871,70 @@ import CnLaw
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_before_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_simultaneous_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_after_iff
+
+-- 《民法典》第146条通谋虚伪表示（表面行为无效）与隐藏行为效力双分支（第143、153、502条）
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_surface_void_iff_false_declaration
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_surface_void_concrete
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_act_valid_iff
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_capacity_required
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_true_intent_required
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_branches_concrete
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_mandatory_proviso_iff
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_mandatory_proviso_concrete
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_public_order_void
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_approval_none_not_effective
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_approval_some_effective
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_approval_cliff_concrete
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_price_divergence_iff
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_price_none_branch
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_price_divergence_concrete
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_branch_iff
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_branch_concrete
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_single_evaluation_invariant
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_effective_act_iff
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_independent_of_surface
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_evasion_mandatory_branch
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_evasion_approval_branch
+
+-- 《民法典》第 150 条胁迫撤销权除斥期间起算点与一年除斥窗口（第 150 条、第 152 条第 1 款第（二）项）
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_duress_ground_cliffs_concrete
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_duress_ground_iff
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_third_party_ground_iff
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_one_year_cliff_concrete
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_deadline_determined_by_termination
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_correct_anchor_not_earlier
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_act_anchor_wrong_concrete
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_knowledge_anchor_wrong_concrete
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_status_trichotomy
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_status_mutex
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_alive_extinguished_conserved
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_status_consistency
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_window_length_conserved
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_alive_iff
+#print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_not_extinguished
+
+-- 《民法典》附条件民事法律行为不正当促成/阻止的双向拟制（第 159 条）
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_distortion_core_iff
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_distortion_iff
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_deemed_opposite_iff
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_distortion_flips_actual
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_no_distortion_preserves_actual
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_deemed_iff
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_improper_prevention_deems_achieved
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_improper_promotion_deems_unachieved
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_proper_conduct_no_fiction
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_not_for_own_benefit_no_fiction
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_neither_conduct_no_fiction
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_incoherent_prevention_no_fiction
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_incoherent_promotion_no_fiction
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_four_quadrants_concrete
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_deemed_day_some_iff_deemed
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_unachieved_day_none
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_actual_unfulfilled_iff_day_none
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_improper_prevention_day
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_promotion_deemed_day_none
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_efficacy_switch_concrete
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_efficacy_iff
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_none_not_zero
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
+#print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective

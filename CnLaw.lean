@@ -130,6 +130,7 @@ import CnLaw.Semantics.CompanyForfeitureLifecycle
 import CnLaw.Semantics.CompanyLaw
 import CnLaw.Semantics.CompanyReservesWaterfall
 import CnLaw.Semantics.CompanyTransactions
+import CnLaw.Semantics.ConditionsFabricated
 import CnLaw.Semantics.ConstructionPricePriority
 import CnLaw.Semantics.ConstructionTerminationPrice
 import CnLaw.Semantics.ConstructionWageAdvance
@@ -162,6 +163,7 @@ import CnLaw.Semantics.DomesticAnnualTaxBase
 import CnLaw.Semantics.DomesticAnnualTaxPipeline
 import CnLaw.Semantics.DomesticAnnualTaxRows
 import CnLaw.Semantics.DoubleInsurance
+import CnLaw.Semantics.DuressRevocableWindow
 import CnLaw.Semantics.EconomicLayoff
 import CnLaw.Semantics.EmployeePensionPaymentMonths
 import CnLaw.Semantics.EnterpriseAnnuity
@@ -231,6 +233,7 @@ import CnLaw.Semantics.RetentionOfTitleSale
 import CnLaw.Semantics.SaleInspectionPeriod
 import CnLaw.Semantics.SecurityLiquidationAndLimits
 import CnLaw.Semantics.SecurityPriority
+import CnLaw.Semantics.ShamContractHiddenAct
 import CnLaw.Semantics.ShanghaiDisabilityFund
 import CnLaw.Semantics.ShanghaiMaternityBenefit
 import CnLaw.Semantics.ShanghaiResidentPensionSubsidy
