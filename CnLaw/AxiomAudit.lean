@@ -2520,6 +2520,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.provision_pinned
 #print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.acceptance_examples
 
+-- Personal pension withdrawal, item (5): unemployment benefits.
+#print axioms CnLaw.Semantics.PersonalPensionUnemployment.provision_pinned
+#print axioms CnLaw.Semantics.PersonalPensionUnemployment.before_effective_day
+#print axioms CnLaw.Semantics.PersonalPensionUnemployment.needs_review_iff
+#print axioms CnLaw.Semantics.PersonalPensionUnemployment.verified_window
+#print axioms CnLaw.Semantics.PersonalPensionUnemployment.separated_periods
+#print axioms CnLaw.Semantics.PersonalPensionUnemployment.one_month_boundary
+#print axioms CnLaw.Semantics.PersonalPensionUnemployment.zero_months
+#print axioms CnLaw.Semantics.PersonalPensionUnemployment.acceptance_examples
+
 -- Integrated from PR #347
 #print axioms CnLaw.Generated.migrant_worker_wage_payment_regulation_numbering_ok
 #print axioms CnLaw.Generated.migrant_worker_wage_payment_regulation_increasing_ok

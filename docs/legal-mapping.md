@@ -1514,6 +1514,14 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 `subsidyFen` 以已核定的上海普通城乡居保缴费、缴费类型和办理日期为前提，金额用整数分。同为 1,700 元有效档次，正常按年缴费补贴 450 元，补缴中断年度补贴 0 元。`same_tier_boundary` 将该差异推广到七个有效档次，`subsidy_none_iff` 和 `zero_subsidy_iff` 区分越域、过期、无效档次与合法的零补贴。此差异是明文政策区分，不登记为立法瑕疵或解释空白。模型不认定个人是否有权补缴或继续按年缴费，也不计算困难群体代缴、集体补助、养老金待遇或职工与居民养老保险互转。[Lean 模型](../CnLaw/Semantics/ShanghaiResidentPensionSubsidy.lean) · [认领 #321](https://github.com/lean-cn-law/lean-cn-law/issues/321)
 
+## 个人养老金领取条件中的失业保险金月数
+
+[人社部发〔2025〕39号](https://app.www.gov.cn/govdata/gov/202508/19/534954/article.html)第一条第（五）项、第三条及第七条（2025年7月13日署发，9月1日起实施）。[语料](../corpus/personal_pension_withdrawal_notice.md#L25)首段路径为 `[1, 5]`。
+
+[模型](../CnLaw/Semantics/PersonalPensionUnemployment.lean)接收参加人按申请日核定的领金记录，从近到远每月一位，停领月也占一位。月份划分、补发归属和去重由经办核实。记录未核实或不足24个月时，模型保留待核状态（`needs_review_iff`）。通知实施前的申请另列（`before_effective_day`）。
+
+`verified_window` 证明申请日前两年内至少12个月领取失业保险金即满足本项，更早记录不影响判断。`separated_periods` 证明任意停领间隔两侧的领金月数相加。`one_month_boundary` 证明其余23个月已领11个月时，剩下一个月是否领金恰好决定本项是否达标。
+
 ## 个人养老金医保费用领取事由
 
 | 法定位置 | 核验规则 | Lean 定理 |

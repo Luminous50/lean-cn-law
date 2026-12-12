@@ -1514,6 +1514,14 @@ Social Insurance Law Arts. 20 and 22 provide the statutory basis for funding and
 
 `subsidyFen` takes the confirmed ordinary Shanghai resident pension payment, its payment category and processing date as inputs, with amounts in integer fen. At the same valid CNY 1,700 tier, regular annual payment receives CNY 450 and paying arrears for a missed year receives CNY 0. `same_tier_boundary` extends the comparison to all seven valid tiers. `subsidy_none_iff` and `zero_subsidy_iff` distinguish out-of-scope dates or cases and invalid tiers from a valid zero subsidy. This is an express policy distinction, not a recorded defect or interpretive gap. The model does not determine an individual's eligibility for arrears or continued annual payments and does not calculate payments made on behalf of groups facing financial hardship, collective contributions, pension benefits, or transfers between employee and resident schemes. [Lean model](../../CnLaw/Semantics/ShanghaiResidentPensionSubsidy.lean) · [Issue #321](https://github.com/lean-cn-law/lean-cn-law/issues/321)
 
+## Months of unemployment benefits and personal pension withdrawal
+
+[Notice No. 39 of 2025](https://app.www.gov.cn/govdata/gov/202508/19/534954/article.html), sections 1(5), 3 and 7, was issued on 13 July 2025 and took effect on 1 September 2025. Item (5) has path `[1, 5]` in the [first section](../../corpus/personal_pension_withdrawal_notice.md#L25).
+
+The [model](../../CnLaw/Semantics/PersonalPensionUnemployment.lean) takes one entry per month, most recent first, including months without benefits. The agency verifies month boundaries relative to the application date, allocates back payments and removes duplicates. Unverified histories and histories shorter than 24 months require review (`needs_review_iff`). Earlier applications fall outside the notice (`before_effective_day`).
+
+`verified_window` proves that at least 12 months of unemployment benefits in the two years preceding the application satisfy this ground regardless of older records. `separated_periods` adds the counts on either side of any gap. If benefits were received in 11 of the other 23 months, the remaining month decides the outcome (`one_month_boundary`).
+
 ## Personal pension withdrawals on the medical-expense ground
 
 | Official provision | Rule checked | Lean theorems |

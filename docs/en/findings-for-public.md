@@ -1063,6 +1063,10 @@ This verifies the existing rule. With RMB 24,000 of qualifying costs and 18 of 3
 
 For the same approved award in continuous payment, the foundation pension method applies with 61 months to statutory retirement. The award is recalculated under the basic pension method at 60 months and paid at the new rate starting at 59 months. The switch does not apply when credited contributions fell short of the minimum at application. The check concerns the method and timing, not whether the amount increases. [Provision mapping](legal-mapping.md#sickness-and-disability-allowance-recalculation-at-exactly-five-years-before-statutory-retirement)
 
+## Can two spells of unemployment benefits qualify a participant for early personal pension withdrawal?
+
+Yes. Under [Notice No. 39 of 2025, sections 1(5), 3 and 7](https://app.www.gov.cn/govdata/gov/202508/19/534954/article.html), effective 1 September 2025, seven months plus five months of benefits within the two years preceding application meet this ground. Seven plus four fall one month short. An older month outside the window cannot make up the difference. Other grounds may apply independently. The agency still verifies the application. [Checked examples](../../CnLaw/Semantics/PersonalPensionUnemployment.lean)
+
 ## The medical-expense threshold for early personal pension withdrawal
 
 With a provincial benchmark of RMB 40,000, exactly 4,000,000 fen of qualifying catalogue payments in the 12 months before application does not meet this ground. A total of 4,000,001 fen does. A total of 3,999,999 eligible fen plus 2 fen outside the catalogue still does not meet it. Missing material facts require review. This verifies the rule without finding a legislative defect or deciding other grounds. [Provision, model and checked examples](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#personal-pension-withdrawals-on-the-medical-expense-ground)
