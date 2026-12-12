@@ -2912,3 +2912,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_window_length_conserved
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_alive_iff
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_not_extinguished
+
+-- 社会保险个人权益记录管理办法第10至13条、第16条
+#print axioms CnLaw.Semantics.SocialRecordTransfer.after_transfer
+#print axioms CnLaw.Semantics.SocialRecordTransfer.deletion_fails
+#print axioms CnLaw.Semantics.SocialRecordTransfer.before_dispatch
+#print axioms CnLaw.Semantics.SocialRecordTransfer.review_iff
+#print axioms CnLaw.Semantics.SocialRecordTransfer.correction_iff
+#print axioms CnLaw.Semantics.SocialRecordTransfer.no_target_iff
+#print axioms CnLaw.Semantics.SocialRecordTransfer.omitted_months
+#print axioms CnLaw.Semantics.SocialRecordTransfer.zero_boundary
+#print axioms CnLaw.Semantics.SocialRecordTransfer.staffing_iff
+#print axioms CnLaw.Semantics.SocialRecordTransfer.log_iff
+#print axioms CnLaw.Semantics.SocialRecordTransfer.archive_iff
+#print axioms CnLaw.Semantics.SocialRecordTransfer.completed_iff
+#print axioms CnLaw.Semantics.SocialRecordTransfer.no_log
+#print axioms CnLaw.Semantics.SocialRecordTransfer.transfer_example
