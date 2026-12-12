@@ -528,6 +528,16 @@
 
 <!-- phase:v0.3 -->
 
+## 买受人破产时的在途取回与继续交付
+
+[《企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年通过，2007 年 6 月 1 日施行）第三十九条与[最高法破产法规定（二）](https://www.court.gov.cn/fabu/xiangqing/282631.html)（法释〔2013〕22号，依法释〔2020〕18号修正，修正版自 2021 年 1 月 1 日施行）第三十九条两款。`CnLaw.Semantics.Bankruptcy.Transit` 在 `BankruptcyTransit.lean` 中以 `sources` 核验三处款级定位。
+
+- `outside_iff` 固定受理时点。未向债务人买受人发运、已收货或已付金额达到总价（含零价或超付），均不适用本条。`transit_iff` 判断仍在途时可否取回。
+- `allow_iff`、`refuse_iff` 和 `no_application_iff` 区分到货后准许、拒绝及尚无请求。通知承运人、实际占有人等主张取回未果，或到货前已向管理人主张，任一路径均及时。两者可并存。到货后还须向管理人提出请求。
+- `deliver_iff` 和 `one_fen_switch` 采用联读假设。已付金额冲抵总价，管理人补款达到余额且请求交付时，但书优先。付足但未请求时只输出原有资格或时点判断。条文未逐项规定抵扣计算和竞合顺序。`carrier_example` 以 10 万元、已付 9 万元、补款 1 万元验证切换。
+
+仅输入已查明的事实，通知效力及其他等效方式由外部认定。排除取回已完成、所有权保留（规定二第三十四至三十八条）、破产法第三十八条等其他依据及独立抗辩。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

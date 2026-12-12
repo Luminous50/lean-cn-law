@@ -3000,3 +3000,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Enterprise Bankruptcy Law and SPC Interpretation II, Article 39.
+#print axioms CnLaw.Semantics.Bankruptcy.Transit.sources
+#print axioms CnLaw.Semantics.Bankruptcy.Transit.outside_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Transit.deliver_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Transit.transit_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Transit.no_application_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Transit.allow_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Transit.refuse_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Transit.one_fen_switch
+#print axioms CnLaw.Semantics.Bankruptcy.Transit.carrier_example

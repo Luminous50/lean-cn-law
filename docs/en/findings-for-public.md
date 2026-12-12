@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can a seller reclaim goods after they reach the administrator?
+
+When the court accepts a bankruptcy petition concerning the buyer, the goods have been dispatched but the buyer has yet to receive them. The buyer has paid RMB 90,000 of RMB 100,000. The seller asks the carrier to return the goods in transit, but interception fails. The administrator must allow a renewed claim on arrival. If the seller first claims after arrival without any timely exercise, the administrator must refuse.
+
+Under this model, if the administrator pays the remaining RMB 10,000 and requests delivery before the claim is resolved, the seller must deliver or the administrator keeps the goods already received. A shortfall of even one fen leaves a timely claim intact despite the request. This check concerns reclamation in transit and makes no finding of legislative defect.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
