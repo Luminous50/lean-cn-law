@@ -1113,6 +1113,10 @@ This verifies the existing rule. At a local monthly minimum wage of CNY 2,000, a
 
 Verification of existing rules. If the project owner's late disbursement caused CNY 100,000 in arrears and the outstanding contract price is CNY 60,000, the owner must advance CNY 60,000, leaving CNY 40,000 unpaid after the advance. If the outstanding contract price is CNY 120,000, the required advance is CNY 100,000. That ceiling does not apply to the general contractor's first-payment duty when a subcontractor owes overdue wages. [Provisions, proofs and scope](legal-mapping.md#wage-advances-and-first-payment-in-construction-projects)
 
+## Shanghai long-term care choices at grades 4 and 5 (rule check)
+
+Under the [original 2026 terms, Articles 14–19 and 26](https://www.shanghai.gov.cn/202602bgtwj/20260122/83a46aaeed2448e4a54666ceb3d663df.html), assume entitlement, a valid assessment, compliant service and no exclusion. In three separate scenarios with a Shanghai designated provider and a CNY 1,000 fee base at grade 4, the fund pays CNY 900 for home visits, CNY 850 for community day care and CNY 850 for residential elder care. Grade 5 still qualifies by grade for home and residential care but falls outside day care. If the work injury insurance fund owes the charge, long-term care insurance pays CNY 0. [Lean check](../../CnLaw/Semantics/ShanghaiCarePayment.lean)
+
 ## Shanghai enterprise employee transitional pensions
 
 This verifies the current local rule in Parts III–V of Hu Ren She Gui [2026] No. 16. In the fixture, the two monthly amounts of RMB 720 and RMB 200.05 sum to RMB 920.05 and then round up to RMB 920.10 per month. Unconfirmed facts are not treated as zero. The personal account pension is not calculated. [Provisions, proofs and scope](legal-mapping.md#calculation-and-rounding-of-shanghai-enterprise-employee-transitional-pensions)

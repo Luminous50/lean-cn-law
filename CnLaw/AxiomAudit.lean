@@ -7,6 +7,18 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Shanghai long-term care insurance pilot, arts. 14–19 and 26.
+#print axioms CnLaw.Semantics.ShanghaiCarePayment.grade_ranges
+#print axioms CnLaw.Semantics.ShanghaiCarePayment.version_iff
+#print axioms CnLaw.Semantics.ShanghaiCarePayment.none_iff
+#print axioms CnLaw.Semantics.ShanghaiCarePayment.exclusions_zero
+#print axioms CnLaw.Semantics.ShanghaiCarePayment.covered_amount
+#print axioms CnLaw.Semantics.ShanghaiCarePayment.zero_iff
+#print axioms CnLaw.Semantics.ShanghaiCarePayment.positive_iff
+#print axioms CnLaw.Semantics.ShanghaiCarePayment.one_fen
+#print axioms CnLaw.Semantics.ShanghaiCarePayment.split_exact
+#print axioms CnLaw.Semantics.ShanghaiCarePayment.four_to_five
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff

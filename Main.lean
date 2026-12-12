@@ -115,6 +115,16 @@ private def showMedicalLeave : IO Unit := do
   IO.println s!"    - 医疗期{after.band.quotaMonths}个月，观察窗口{after.band.windowMonths}个月。"
   IO.println s!"    - 首次病休{before.creditedUnits}个月，返岗后再休{after.creditedUnits - before.creditedUnits}个月，累计{after.creditedUnits}个月，医疗期额度已用满：{after.exhausted}"
 
+private def showShanghaiCarePayment : IO Unit := do
+  IO.println "上海长护险（沪府办规〔2025〕19号第14至19、26条，2026年原定标准）"
+  let careClaim := CnLaw.Semantics.ShanghaiCarePayment.standard
+  let careShare := fun c => match CnLaw.Semantics.ShanghaiCarePayment.fund c with
+    | some n => formatExactFen n 100
+    | none => "超出模型范围"
+  let home := careClaim .home 4 100000
+  IO.println s!"    - 分别假设基数1000元，四级居家上门、社区日间、养老机构的基金份额依次为 {careShare home}、{careShare (careClaim .day 4 100000)}、{careShare (careClaim .residential 4 100000)}。"
+  IO.println s!"    - 五级社区日间 {careShare (careClaim .day 5 100000)}，四级居家应由工伤保险基金支付时长护险 {careShare { home with workInjuryFund := true }}。"
+
 open CnLaw.Semantics.ShanghaiTransitionalPension in
 private def showShanghaiTransitionalPension : IO Unit := do
   let .assessed pension := assess exampleClaim
@@ -587,6 +597,7 @@ def main : IO Unit := do
   IO.println s!"    - 职保转居保：职保账户全额划转{formatFen toResident.transferredFen}；合计{toResident.credited.length}个月，其中居保来源{l.residentOnly.length}个月。"
   IO.println s!"    - 居保转职保：居保账户全额划转{formatFen toEmployee.transferredFen}；仅计职保{toEmployee.credited.length}个月。"
   IO.println s!"    - 两向均退还居民个人缴费{formatExactFen toResident.personalRefundTwelfths 12}、集体补助{formatExactFen toResident.collectiveRefundTwelfths 12}；清退后转入方账户为{formatExactFen toResident.destinationAfterTwelfths 12}。"
+  showShanghaiCarePayment
   IO.println "上海城乡居民基本养老保险缴费补贴（沪人社规〔2024〕4号第四部分、5号第一部分）"
   let p := CnLaw.Semantics.ShanghaiResidentPensionSubsidy.examplePayment
   let subsidy := CnLaw.Semantics.ShanghaiResidentPensionSubsidy.subsidyFen
