@@ -7,6 +7,18 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Housing Provident Fund Regulation (2026), Arts. 13, 14 and 39.
+#print axioms CnLaw.Semantics.HousingFundOpening.registration_window
+#print axioms CnLaw.Semantics.HousingFundOpening.opening_window
+#print axioms CnLaw.Semantics.HousingFundOpening.inactive
+#print axioms CnLaw.Semantics.HousingFundOpening.invalid_order_iff
+#print axioms CnLaw.Semantics.HousingFundOpening.under_order_iff
+#print axioms CnLaw.Semantics.HousingFundOpening.fine_iff
+#print axioms CnLaw.Semantics.HousingFundOpening.opening_fine_iff
+#print axioms CnLaw.Semantics.HousingFundOpening.registration_fine_iff
+#print axioms CnLaw.Semantics.HousingFundOpening.order_boundary
+#print axioms CnLaw.Semantics.HousingFundOpening.day30_example
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff

@@ -895,6 +895,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can a new employer be fined immediately on day 21 after registration?
+
+The missed deadline alone does not trigger a fine. Under the [Housing Provident Fund Regulation](https://xzfg.moj.gov.cn/front/law/detail?LawID=1822) (third revision, 2026), Arts. 13(2), 14(1) and 39, registration on day 30 after formation gives the employer through day 50 to complete opening formalities for an employee without an account. If still outstanding on day 51 with no prior order, the housing provident fund management center must order compliance within a specified period. Suppose the order takes effect on day 51 and allows compliance through day 60. Only continued noncompliance on day 61 meets the fine threshold in this example. The ordinary range is RMB 50,000 to 300,000. The order supplies its own deadline.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

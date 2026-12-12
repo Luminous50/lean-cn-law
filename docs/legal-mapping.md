@@ -528,6 +528,15 @@
 
 <!-- phase:v0.3 -->
 
+## 新设单位住房公积金登记与开户
+
+[《住房公积金管理条例》](https://xzfg.moj.gov.cn/front/law/detail?LawID=1822)第 2 条、第 13 条第 2 款、第 14 条第 1 款、第 39 条。[国务院令第 844 号](https://nkj.moa.gov.cn/zcjd/202608/t20260821_6486871.htm)于 2026 年 8 月 10 日公布第三次修订，9 月 20 日起施行，原第 37 条改为第 39 条并调整罚额。[Lean 模块](../CnLaw/Semantics/HousingFundOpening.lean)仅核验全程适用该版的新设单位及其在职职工。
+
+- 设立日为 0，按已核实的日序比较，假定无末日调整。未登记时只查 30 日登记期，实际登记日即使迟于第 30 日，仍从该日另算 20 日。见 `registration_window`、`opening_window`、`day30_example`。
+- 每人限一个账户。已有账户、已办理（含补办）或未来登记日期均不输出开户阶段（`inactive`）。`none` 输出不能据以认定免责。第 14 条第 2 款的组织变动、第 15 条录用与离职、第 40 条欠缴少缴、第 49 条自愿缴存另行处理。
+- 仅输入事实已查明的当前未办事项。责令输入为空表示确认未责令，非空须核实管理中心、单位和有关职工身份。模型拒绝错项、原期限内生效、尚未生效或末日早于生效日的记录（`invalid_order_iff`）。责令末日仍可办理，次日仍未办才越过门槛（`under_order_iff`、`order_boundary`、`fine_iff`）。
+- `registration_fine_iff`、`opening_fine_iff` 分别核验同一事项及通常罚款闭区间 [5,000,000, 30,000,000] 分。既往迟办责任、行政处罚程序、不予或减轻处罚及个案定额留待另审。本项不登记缺陷。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`
