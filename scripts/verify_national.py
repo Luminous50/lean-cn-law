@@ -4,14 +4,18 @@
 Runs:
 1. Balanced lexer scan for zero `sorry`, `admit`, `native_decide`, custom `axiom`,
    and `maxRecDepth` overrides across every `.lean` file in `CnLawNational/`.
-2. Full Lean 4.36.0 compilation (`lake build CnLawNational`).
-3. Complete declaration inventory verifying every public `theorem` in `CnLawNational`
-   is audited by `CnLawNational/AxiomAudit.lean`.
+2. Enumerates EVERY `.lean` module under `CnLawNational/` independently of root imports
+   (catching orphan modules) and builds all of them with Lean 4.36.0 (`lake build ...`).
+3. Uses Lean's authoritative parser and compiled environment metadata
+   (`scripts/lean_inventory.lean` via `CnLawAudit.collectInventory`) to inventory
+   every explicit public theorem across all enumerated modules and verify 100%
+   coverage in `CnLawNational/AxiomAudit.lean`.
 4. Strict `#print axioms` allowlist check (`{propext, Classical.choice, Quot.sound}`).
 """
 
 from __future__ import annotations
 
+import json
 import pathlib
 import re
 import sys
@@ -21,7 +25,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from verify import (  # noqa: E402
     lean_cmd,
+    lean_file_path,
     run_cmd,
+    run_native_inventory_query,
     strip_lean_comments_and_strings,
     verify_axiom_output_allowlist,
 )
@@ -33,6 +39,19 @@ def national_lean_files() -> list[pathlib.Path]:
     if root_file.is_file():
         files.append(root_file)
     return files
+
+
+def national_lean_modules() -> list[str]:
+    """Enumerate all CnLawNational source modules independently of root imports."""
+    modules: list[str] = []
+    for path in national_lean_files():
+        if path == ROOT / "CnLawNational" / "AxiomAudit.lean":
+            continue
+        parts = path.relative_to(ROOT).with_suffix("").parts
+        if any(not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", part) for part in parts):
+            raise RuntimeError(f"Unsupported Lean module path: {path.relative_to(ROOT)}")
+        modules.append(".".join(parts))
+    return modules
 
 
 def check_purity(files: list[pathlib.Path]) -> None:
@@ -51,7 +70,7 @@ def check_purity(files: list[pathlib.Path]) -> None:
 
 
 def collect_declared_theorems(files: list[pathlib.Path]) -> set[str]:
-    """Collect fully qualified public theorem names from generated/authored CnLawNational modules."""
+    """Fast offline helper for generator/unit-test use; live verification uses Lean's native inventory."""
     ns_re = re.compile(r"^\s*namespace\s+([A-Za-z0-9_.]+)\s*$")
     end_re = re.compile(r"^\s*end\s+([A-Za-z0-9_.]+)\s*$")
     thm_re = re.compile(r"^\s*(?:(?:protected|noncomputable|@\[[^\]]*\])\s+)*theorem\s+([A-Za-z_][A-Za-z0-9_']*)\b")
@@ -67,7 +86,7 @@ def collect_declared_theorems(files: list[pathlib.Path]) -> set[str]:
                 ns_stack.append(m_ns.group(1))
                 continue
             m_end = end_re.match(line)
-            if m_end and ns_stack:
+            if m_end and ns_stack and m_end.group(1) == ns_stack[-1]:
                 ns_stack.pop()
                 continue
             m_thm = thm_re.match(line)
@@ -79,13 +98,50 @@ def collect_declared_theorems(files: list[pathlib.Path]) -> set[str]:
 
 
 def parse_audit_file(audit_path: pathlib.Path) -> set[str]:
+    """Parse active `#print axioms` directives after stripping comments and string literals."""
     pat = re.compile(r"^\s*#print\s+axioms\s+([A-Za-z0-9_.']+)\s*$")
+    cleaned = strip_lean_comments_and_strings(audit_path.read_text(encoding="utf-8"))
     audited: set[str] = set()
-    for line in audit_path.read_text(encoding="utf-8").splitlines():
+    for line in cleaned.splitlines():
         m = pat.match(line)
         if m:
             audited.add(m.group(1))
     return audited
+
+
+def collect_native_national_theorems(modules: list[str]) -> tuple[list[str], set[str]]:
+    """Query Lean's native parser & compiled environment for every public theorem and audit command."""
+    module_names = "#[" + ", ".join(f"`{m}" for m in modules) + "]"
+    root_literal = json.dumps(lean_file_path(ROOT), ensure_ascii=False)
+    audit_literal = json.dumps(lean_file_path(ROOT / "CnLawNational" / "AxiomAudit.lean"), ensure_ascii=False)
+    result = run_native_inventory_query(
+        f"run_cmd CnLawAudit.collectInventory {root_literal} {module_names} {audit_literal} #[]",
+        modules,
+    )
+    if not isinstance(result, dict) or not isinstance(result.get("theorems"), list):
+        raise RuntimeError("Native Lean inventory returned invalid theorem records for CnLawNational.")
+    public: list[str] = []
+    seen: set[str] = set()
+    for record in result["theorems"]:
+        if (
+            not isinstance(record, dict)
+            or not isinstance(record.get("name"), str)
+            or not record["name"]
+            or record.get("module") not in modules
+        ):
+            raise RuntimeError(f"Invalid native theorem record: {record!r}")
+        name = record["name"]
+        if name in seen:
+            raise RuntimeError(f"Duplicate native theorem record: {name}")
+        seen.add(name)
+        public.append(name)
+    audited = result.get("audited")
+    if not isinstance(audited, list) or any(not isinstance(n, str) or not n for n in audited):
+        raise RuntimeError("Native Lean inventory returned invalid audit declarations.")
+    if not public:
+        raise RuntimeError("Native Lean inventory found no public theorems in CnLawNational.")
+    print(f"Verified native inventory: {len(public)} explicit public theorems in {len(modules)} CnLawNational modules.")
+    return sorted(public), set(audited)
 
 
 def main() -> int:
@@ -94,18 +150,19 @@ def main() -> int:
         raise RuntimeError("No CnLawNational Lean files found.")
     check_purity(files)
 
-    declared = collect_declared_theorems(files)
-    audit_path = ROOT / "CnLawNational" / "AxiomAudit.lean"
-    audited = parse_audit_file(audit_path)
-    missing = sorted(declared - audited)
+    modules = national_lean_modules()
+    # Build every enumerated module explicitly so orphan modules cannot escape compilation.
+    run_cmd(lean_cmd("lake build CnLawNational " + " ".join(modules)))
+
+    public_theorems, audited = collect_native_national_theorems(modules)
+    missing = sorted(set(public_theorems) - audited)
     if missing:
         raise RuntimeError(
-            f"{len(missing)} CnLawNational theorems missing from CnLawNational/AxiomAudit.lean:\n  "
+            f"{len(missing)} CnLawNational public theorems missing from CnLawNational/AxiomAudit.lean:\n  "
             + "\n  ".join(missing[:20])
         )
-    print(f"Verified CnLawNational/AxiomAudit.lean covers all {len(declared)} declared public theorems.")
+    print(f"Verified CnLawNational/AxiomAudit.lean covers all {len(public_theorems)} native public theorems.")
 
-    run_cmd(lean_cmd("lake build CnLawNational"))
     audit_out = run_cmd(lean_cmd("lake env lean CnLawNational/AxiomAudit.lean"), display_output=False)
     if "sorryAx" in audit_out or "error:" in audit_out:
         print(audit_out)

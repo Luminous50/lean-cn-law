@@ -14,7 +14,7 @@ import CnLawNational.S.Helpers
 namespace CnLawNational.S.Constitutional.S010
 open CnLaw CnLawNational.S
 
-def s_0 : Sec := ⟨"cn_02_010#body", "cn_02_010", 0, .inForce, [("4", .inForce), ("6", .inForce), ("8", .inForce), ("10", .inForce), ("12", .inForce), ("14", .inForce), ("16", .inForce), ("18", .inForce), ("20", .inForce), ("22", .inForce), ("24", .inForce), ("26", .inForce)], [], "决定/1984/全国人民代表大会常务委员会关于在沿海港口城市设立海事法院的决定.md", 1, 0, []⟩
+def s_0 : Sec := ⟨"cn_02_010#body", "cn_02_010", 0, .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce), ("11", .inForce), ("12", .inForce)], [.reasonableScope], "决定/1984/全国人民代表大会常务委员会关于在沿海港口城市设立海事法院的决定.md", 13, 0, []⟩
 
 def sections : List Sec :=
   [s_0]

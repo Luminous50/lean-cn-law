@@ -14,7 +14,7 @@ import CnLawNational.S.Helpers
 namespace CnLawNational.S.Constitutional.S013
 open CnLaw CnLawNational.S
 
-def s_0 : Sec := ⟨"cn_02_013#body", "cn_02_013", 0, .inForce, [("4", .inForce), ("6", .inForce)], [], "决定/1988/全国人民代表大会常务委员会关于批准中央军事委员会《关于授予军队离休干部中国人民解放军功勋荣誉章的规定》的决定.md", 1, 0, []⟩
+def s_0 : Sec := ⟨"cn_02_013#body", "cn_02_013", 0, .inForce, [("1", .inForce), ("2", .inForce)], [], "决定/1988/全国人民代表大会常务委员会关于批准中央军事委员会《关于授予军队离休干部中国人民解放军功勋荣誉章的规定》的决定.md", 13, 0, []⟩
 
 def sections : List Sec :=
   [s_0]

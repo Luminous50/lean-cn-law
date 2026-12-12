@@ -14,7 +14,7 @@ import CnLawNational.S.Helpers
 namespace CnLawNational.S.Administrative.S003
 open CnLaw CnLawNational.S
 
-def s_0 : Sec := ⟨"cn_04_003#body", "cn_04_003", 0, .inForce, [("4", .inForce), ("6", .inForce)], [], "决定/1980/第五届全国人民代表大会常务委员会关于批准《国务院关于老干部离职休养的暂行规定》的决议.md", 1, 0, []⟩
+def s_0 : Sec := ⟨"cn_04_003#body", "cn_04_003", 0, .inForce, [("1", .inForce), ("2", .inForce)], [], "决定/1980/第五届全国人民代表大会常务委员会关于批准《国务院关于老干部离职休养的暂行规定》的决议.md", 13, 0, []⟩
 
 def sections : List Sec :=
   [s_0]

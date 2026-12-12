@@ -14,7 +14,7 @@ import CnLawNational.S.Helpers
 namespace CnLawNational.S.Administrative.S002
 open CnLaw CnLawNational.S
 
-def s_0 : Sec := ⟨"cn_04_002#body", "cn_04_002", 0, .inForce, [("4", .inForce), ("6", .inForce)], [], "决定/1978/全国人民代表大会常务委员会关于批准《国务院关于安置老弱病残干部的暂行办法》的决议.md", 1, 0, []⟩
+def s_0 : Sec := ⟨"cn_04_002#body", "cn_04_002", 0, .inForce, [("1", .inForce), ("2", .inForce)], [], "决定/1978/全国人民代表大会常务委员会关于批准《国务院关于安置老弱病残干部的暂行办法》的决议.md", 13, 0, []⟩
 
 def sections : List Sec :=
   [s_0]

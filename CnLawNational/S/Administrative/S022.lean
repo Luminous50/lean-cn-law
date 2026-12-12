@@ -7,7 +7,7 @@ import CnLawNational.S.Helpers
 # CnLawNational.S.Administrative.S022 — 中华人民共和国监狱法
 
 部门：行政法（序号 22） · 镜像路径：`法律/监狱法`
-锚点：`lexifina/china-law@8cfb75cfc5` · 施行日期：2013-01-01
+锚点：`lexifina/china-law@8cfb75cfc5` · 施行日期：2026-11-01
 结构规模：121 条/单元，195 款。
 -/
 
@@ -152,7 +152,7 @@ def statute : Statute :=
     titleEn := "Administrative Statute #22"
     level := NormLevel.nationalLaw
     enactedDate := ""
-    effectiveDate := "2013-01-01"
+    effectiveDate := "2026-11-01"
     chinaLawPath := "法律/监狱法"
     expectedStartArticle := 1
     sections := sections }

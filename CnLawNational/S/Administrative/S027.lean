@@ -7,7 +7,7 @@ import CnLawNational.S.Helpers
 # CnLawNational.S.Administrative.S027 — 中华人民共和国律师法
 
 部门：行政法（序号 27） · 镜像路径：`法律/律师法`
-锚点：`lexifina/china-law@8cfb75cfc5` · 施行日期：2018-01-01
+锚点：`lexifina/china-law@8cfb75cfc5` · 施行日期：2026-09-01
 结构规模：65 条/单元，97 款。
 -/
 
@@ -96,7 +96,7 @@ def statute : Statute :=
     titleEn := "Administrative Statute #27"
     level := NormLevel.nationalLaw
     enactedDate := ""
-    effectiveDate := "2018-01-01"
+    effectiveDate := "2026-09-01"
     chinaLawPath := "法律/律师法"
     expectedStartArticle := 1
     sections := sections }

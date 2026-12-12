@@ -45,18 +45,18 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_national_skeleton import load_live_300_complete  # noqa: E402
 from norm_batch import KINDS  # noqa: E402
-from parsers import Article, article_parts  # noqa: E402
+from parsers import ARTICLE_LABEL_RE, Article, Paragraph, article_parts, parse_article_label  # noqa: E402
 
 SCHEMA = "cnlaw.national_norm.v1"
 PROMPT_VERSION = "cnlaw-national-norm-v1.0"
 VALID_KINDS = sorted(KINDS)
 
 SYSTEM_PROMPT = f"""你是一位严谨的中国成文法形式化规范抽取专家（对标 Lean 4 `CnLaw.Kernel.Norm` 霍菲尔德规范模型）。
-给定一部中国现行全国性法律中的若干连续条文（每条已标明精确 `article` 编号与逐款 `[p1]`, `[p2]` 编号及官方原文），请将每一款中承载的每一条独立法律规范抽取为结构化 JSON 数组。
+给定一部中国现行全国性法律中的若干连续条文（每条已标明精确 `article` 编号与逐款 `[para=1]`, `[para=2]` 编号及官方原文），请将每一款中承载的每一条独立法律规范抽取为结构化 JSON 数组。
 
 【绝对防幻觉红线（Fail-Closed，违反即拒收）】：
 1. **逐款全覆盖**：输入中给出的每一条、每一款（除非空白无字），都必须至少抽取 1 条对应的规范记录（立法目的/总则宣示用 `purpose`，定义条款用 `definition`，生效/施行/废止日期用 `effect`，程序步骤/期限用 `procedure`）。
-2. **ASCII 键名 + 原生中文内容**：JSON 字段名和 `kind` 严格用英文；`who`、`what`、`cond`、`exc`、`when`、`amt`、`scope`、`quote` 全部保持简洁准确的**原生中文**（严禁把中国法律术语生硬翻成英文）。
+2. **ASCII 键名 + 原生中文内容**：JSON 字段名和 `kind` 严格用英文；`who`、`what`、`cond`、`exc`、`when`、`amt`、`scope`、`quote` 全部保持简洁准确的**原生中文**（严禁把中国法律术语生硬翻成英文）。**重要**：即使立法目的、定义或施行日期条款没有显式自然人主体，`who` 也必须填写准确中文主语（如 `本法`、`国家`、`有关机关`、`当事人` 等），绝不可留空字符串或 `null`！
 3. **逐字原文引证（最关键）**：`quote` 必须是从**对应那一款原文中一字不差直接复制的连续子串**（8至100字，若该款不足8字则复制整款），绝对不可增删字、不可改标点、不可把第一款和第二款拼在一起、不可添加省略号！
 4. **`kind` 严格限定为以下 12 个值之一**：
    {", ".join(VALID_KINDS)}
@@ -147,6 +147,43 @@ def clean_str_list(val: Any) -> list[str]:
     return []
 
 
+def normalize_article_key(raw_art: Any) -> str | None:
+    """Strictly normalize an article identifier to canonical Layer-1 art_key (e.g. '47', '120_6', '0')."""
+    if type(raw_art) is int:
+        return str(raw_art) if raw_art >= 0 else None
+    if not isinstance(raw_art, str):
+        return None
+    s = raw_art.strip()
+    if not s:
+        return None
+    if s in {"0", "全文"}:
+        return "0"
+    m_num = re.fullmatch(r"(\d+)(?:[_.\-](\d+))?", s)
+    if m_num:
+        base = int(m_num.group(1))
+        suf = int(m_num.group(2)) if m_num.group(2) is not None else 0
+        return f"{base}_{suf}" if suf else str(base)
+    probe = s if s.startswith("第") else f"第{s}"
+    if not re.search(r"条(?:之[一二三四五六七八九十0-9]+)?$", probe):
+        probe = f"{probe}条"
+    if ARTICLE_LABEL_RE.fullmatch(probe):
+        try:
+            parsed = parse_article_label(probe)
+            return art_key(parsed)
+        except Exception:
+            return None
+    return None
+
+
+def _optional_str(raw_norm: dict[str, Any], key: str, max_len: int) -> tuple[str | None, bool]:
+    if key not in raw_norm or raw_norm[key] is None:
+        return "", True
+    val = raw_norm[key]
+    if not isinstance(val, str):
+        return None, False
+    return val.strip()[:max_len], True
+
+
 def validate_norm(
     raw_norm: dict[str, Any],
     law_id: str,
@@ -156,42 +193,58 @@ def validate_norm(
     if not isinstance(raw_norm, dict):
         return None, "not_object"
 
-    raw_art = raw_norm.get("article")
-    if isinstance(raw_art, int):
-        akey = str(raw_art)
-    elif isinstance(raw_art, str):
-        akey = raw_art.strip().lstrip("第").rstrip("条").strip()
-        akey = akey.replace("之一", "_1").replace("之二", "_2").replace("之三", "_3")
-        akey = akey.replace("-", "_").replace(".", "_")
-    else:
+    akey = normalize_article_key(raw_norm.get("article"))
+    if akey is None:
         return None, "invalid_article"
 
     art = art_map.get(akey)
     if art is None:
         return None, f"unknown_article:{akey}"
 
-    raw_para = raw_norm.get("para", 1)
-    try:
-        para_no = int(raw_para)
-    except Exception:
+    if "para" not in raw_norm:
+        return None, "missing_para"
+    raw_para = raw_norm["para"]
+    if type(raw_para) is int:
+        para_no = raw_para
+    elif isinstance(raw_para, str) and raw_para.strip().isdigit():
+        para_no = int(raw_para.strip())
+    else:
+        return None, "invalid_para"
+    if para_no < 1:
         return None, "invalid_para"
 
     ptext = para_full_text(art, para_no)
     if ptext is None:
-        # If article only has 1 paragraph and model returned para=0 or similar? NO — fail closed!
         return None, f"unknown_para:{akey}#{para_no}"
 
-    kind = str(raw_norm.get("kind", "")).strip()
+    raw_kind = raw_norm.get("kind")
+    if not isinstance(raw_kind, str):
+        return None, "invalid_kind"
+    kind = raw_kind.strip()
     if kind not in KINDS:
         return None, f"unknown_kind:{kind}"
 
-    who = str(raw_norm.get("who", "")).strip()
-    what = str(raw_norm.get("what", "")).strip()
-    quote = str(raw_norm.get("quote", "")).strip()
+    raw_who = raw_norm.get("who")
+    raw_what = raw_norm.get("what")
+    raw_quote = raw_norm.get("quote")
+    if not isinstance(raw_who, str) or not isinstance(raw_what, str):
+        return None, "invalid_who_or_what"
+    if not isinstance(raw_quote, str):
+        return None, "invalid_quote"
+
+    who = raw_who.strip()
+    what = raw_what.strip()
+    quote = raw_quote.strip()
     if not who or not what:
         return None, "empty_who_or_what"
     if not quote:
         return None, "empty_quote"
+
+    when_s, ok_w = _optional_str(raw_norm, "when", 120)
+    amt_s, ok_a = _optional_str(raw_norm, "amt", 180)
+    scope_s, ok_s = _optional_str(raw_norm, "scope", 120)
+    if not (ok_w and ok_a and ok_s):
+        return None, "invalid_qualifier"
 
     n_ptext = norm_ws(ptext)
     n_quote = norm_ws(quote)
@@ -199,7 +252,6 @@ def validate_norm(
     if len(n_quote) < min_len:
         return None, "quote_too_short"
     if n_quote not in n_ptext:
-        # Strict paragraph-level verbatim check (allow stripping leading/trailing quotes only)
         stripped_q = quote.strip("“”\"'「」")
         n_sq = norm_ws(stripped_q)
         if len(n_sq) >= min_len and n_sq in n_ptext:
@@ -217,9 +269,9 @@ def validate_norm(
         "what": what[:300],
         "cond": [c[:180] for c in clean_str_list(raw_norm.get("cond"))[:6]],
         "exc": [e[:180] for e in clean_str_list(raw_norm.get("exc"))[:6]],
-        "when": str(raw_norm.get("when", "") or "").strip()[:120],
-        "amt": str(raw_norm.get("amt", "") or "").strip()[:180],
-        "scope": str(raw_norm.get("scope", "") or "").strip()[:120],
+        "when": when_s or "",
+        "amt": amt_s or "",
+        "scope": scope_s or "",
         "quote": quote[:220],
     }
     return clean, None
@@ -267,6 +319,28 @@ def build_batches(
 
         for art in ordered:
             if not art.paragraphs:
+                continue
+            # Split very long single unnumbered bodies (> 16 paragraphs) so output stays safely within max_tokens
+            if len(art.paragraphs) > 16:
+                flush()
+                for pstart in range(0, len(art.paragraphs), 14):
+                    slice_art = Article(
+                        law_id=art.law_id,
+                        article_no=art.article_no,
+                        header_raw=art.header_raw,
+                        paragraphs=art.paragraphs[pstart : pstart + 14],
+                        open_texture=art.open_texture,
+                        source_file=art.source_file,
+                        line_no=art.line_no,
+                    )
+                    batches.append({
+                        "batch_id": f"{meta['law_id']}_b{bidx:03d}",
+                        "law_id": meta["law_id"],
+                        "title_zh": meta["title_zh"],
+                        "department_en": meta["department_en"],
+                        "articles": [slice_art],
+                    })
+                    bidx += 1
                 continue
             art_len = sum(len(p.text) + sum(len(it) for it in p.items) for p in art.paragraphs)
             if cur_arts and (len(cur_arts) >= max_articles or cur_chars + art_len > max_chars):
@@ -374,11 +448,36 @@ def load_keys(keys_file: pathlib.Path | None) -> dict[str, dict[str, str]]:
         }
     if os.environ.get("STEP_API_KEY"):
         out["step"] = {
-            "base_url": os.environ.get("STEP_BASE_URL", "https://co.air-outer.com/v1"),
+            "base_url": os.environ.get("STEP_BASE_URL", "https://api.stepfun.com/v1"),
             "model": os.environ.get("STEP_NORM_MODEL", "step-5"),
             "api_key": os.environ["STEP_API_KEY"],
         }
     return out
+
+
+def load_done_repair_items(repair_path: pathlib.Path) -> tuple[set[str], set[tuple[str, str, int]]]:
+    """Load already-attempted Pass 2 repair item IDs and covered paragraphs from repair.jsonl."""
+    done_items: set[str] = set()
+    covered: set[tuple[str, str, int]] = set()
+    if not repair_path.is_file():
+        return done_items, covered
+    for line in repair_path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            rec = json.loads(line)
+        except Exception:
+            continue
+        if rec.get("status") != "ok":
+            continue
+        if isinstance(rec.get("repair_id"), str):
+            done_items.add(rec["repair_id"])
+        for iid in rec.get("item_ids", []) or []:
+            if isinstance(iid, str):
+                done_items.add(iid)
+        for n in rec.get("accepted", []):
+            covered.add((n["law_id"], n["article"], n["para"]))
+    return done_items, covered
 
 
 def run_extraction(args: argparse.Namespace) -> int:
@@ -552,36 +651,29 @@ def run_extraction(args: argparse.Namespace) -> int:
         for n in rec.get("accepted", []):
             covered_paras.add((n["law_id"], n["article"], n["para"]))
 
-    done_repairs: dict[str, dict[str, Any]] = {}
-    if repair_path.is_file():
-        for line in repair_path.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            try:
-                rec = json.loads(line)
-                if rec.get("status") == "ok":
-                    done_repairs[rec["repair_id"]] = rec
-                    for n in rec.get("accepted", []):
-                        covered_paras.add((n["law_id"], n["article"], n["para"]))
-            except Exception:
-                pass
+    done_repair_items, repair_covered = load_done_repair_items(repair_path)
+    covered_paras.update(repair_covered)
 
     missing_articles: list[dict[str, Any]] = []
+    seen_missing_ids: set[str] = set()
     for b in batches:
         lid = b["law_id"]
         for art in b["articles"]:
             ak = art_key(art.article_no)
-            miss_ps = [p for p in art.paragraphs if p.text.strip() and (lid, ak, p.para_no) not in covered_paras]
+            rid = f"{lid}__{ak}"
+            if rid in seen_missing_ids or rid in done_repair_items:
+                continue
+            full_art = art_maps[lid][ak]
+            miss_ps = [p for p in full_art.paragraphs if p.text.strip() and (lid, ak, p.para_no) not in covered_paras]
             if miss_ps:
-                rid = f"{lid}__{ak}"
-                if rid not in done_repairs:
-                    missing_articles.append({
-                        "repair_id": rid,
-                        "law_id": lid,
-                        "title_zh": b["title_zh"],
-                        "article": art,
-                        "missing_paras": [p.para_no for p in miss_ps],
-                    })
+                seen_missing_ids.add(rid)
+                missing_articles.append({
+                    "repair_id": rid,
+                    "law_id": lid,
+                    "title_zh": b["title_zh"],
+                    "article": full_art,
+                    "missing_paras": [p.para_no for p in miss_ps],
+                })
 
     log(f"Pass 2 check: {len(missing_articles)} articles have uncovered paragraphs needing targeted repair.")
     if missing_articles and not args.skip_repair:

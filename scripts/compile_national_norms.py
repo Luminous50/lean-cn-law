@@ -432,7 +432,14 @@ def main() -> int:
         if not line.strip():
             continue
         raw_total += 1
-        obj = json.loads(line)
+        try:
+            obj = json.loads(line)
+        except Exception:
+            rejected_counts["invalid_json"] += 1
+            continue
+        if not isinstance(obj, dict):
+            rejected_counts["not_object"] += 1
+            continue
         lid = obj.get("law_id", "")
         if lid not in art_maps:
             rejected_counts["unknown_law"] += 1
@@ -463,8 +470,8 @@ def main() -> int:
     print(
         f"Re-validated {total_accepted}/{raw_total} norms (rejected={sum(rejected_counts.values())} {dict(rejected_counts)}): "
         f"{len(norms_by_law)}/300 statutes, {covered_arts}/{total_non_empty_arts} articles "
-        f"({covered_arts/total_non_empty_arts*100:.2f}%), {covered_paras}/{total_non_empty_paras} paragraphs "
-        f"({covered_paras/total_non_empty_paras*100:.2f}%)."
+        f"({covered_arts/max(1, total_non_empty_arts)*100:.2f}%), {covered_paras}/{total_non_empty_paras} paragraphs "
+        f"({covered_paras/max(1, total_non_empty_paras)*100:.2f}%)."
     )
 
     # Export numeric & penalty catalog for M3.4 Z3 numeric scanning
@@ -503,7 +510,37 @@ def main() -> int:
         for row in tensions:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
+    # Always compute per-department coverage statistics (both with and without --no-lean)
     dept_stats_rows: list[dict[str, Any]] = []
+    for dept_zh, dept_en, _ in DEPT_SPECS:
+        d_metas = [m for m in index_data["statutes"] if m["department_en"] == dept_en]
+        d_arts_cov = 0
+        d_arts_tot = 0
+        d_paras_cov = 0
+        d_paras_tot = 0
+        d_items = 0
+        d_norms = 0
+        for m in d_metas:
+            lid = m["law_id"]
+            ns = norms_by_law.get(lid, [])
+            d_arts_tot += sum(1 for a in art_maps[lid].values() if any(p.text.strip() for p in a.paragraphs))
+            d_arts_cov += len({n["article"] for n in ns})
+            d_paras_tot += sum(1 for a in art_maps[lid].values() for p in a.paragraphs if p.text.strip())
+            d_paras_cov += len({(n["article"], n["para"]) for n in ns})
+            d_items += len({(n["article"], int(n["para"])) for n in ns})
+            d_norms += len(ns)
+        dept_stats_rows.append({
+            "department_zh": dept_zh,
+            "department_en": dept_en,
+            "statutes": len(d_metas),
+            "articles_covered": d_arts_cov,
+            "articles_total": d_arts_tot,
+            "paragraphs_covered": d_paras_cov,
+            "paragraphs_total": d_paras_tot,
+            "items_compiled": d_items,
+            "norms_compiled": d_norms,
+        })
+
     if not args.no_lean:
         outputs: dict[str, str] = {
             "CnLawNational/N/Helpers.lean": render_norm_helpers(),
@@ -512,37 +549,18 @@ def main() -> int:
         for dept_zh, dept_en, _ in DEPT_SPECS:
             d_metas = [m for m in index_data["statutes"] if m["department_en"] == dept_en]
             d_entries: list[tuple[str, int, int]] = []
-            d_arts_cov = 0
-            d_arts_tot = 0
-            d_paras_cov = 0
-            d_paras_tot = 0
             for m in d_metas:
                 lid = m["law_id"]
                 ns = norms_by_law.get(lid, [])
                 sfiles, _, st = render_statute_norms(m, art_maps[lid], ns)
                 outputs.update(sfiles)
                 d_entries.append((f"CnLawNational.N.{dept_en}.S{m['serial']:03d}", st["items"], st["norms"]))
-                d_arts_tot += sum(1 for a in art_maps[lid].values() if any(p.text.strip() for p in a.paragraphs))
-                d_arts_cov += len({n["article"] for n in ns})
-                d_paras_tot += sum(1 for a in art_maps[lid].values() for p in a.paragraphs if p.text.strip())
-                d_paras_cov += len({(n["article"], n["para"]) for n in ns})
 
             d_src, _ = render_dept_norms_index(dept_zh, dept_en, d_entries)
             outputs[f"CnLawNational/N/{dept_en}.lean"] = d_src
             d_items = sum(x[1] for x in d_entries)
             d_norms = sum(x[2] for x in d_entries)
             dept_totals.append((dept_zh, dept_en, len(d_entries), d_items, d_norms))
-            dept_stats_rows.append({
-                "department_zh": dept_zh,
-                "department_en": dept_en,
-                "statutes": len(d_entries),
-                "articles_covered": d_arts_cov,
-                "articles_total": d_arts_tot,
-                "paragraphs_covered": d_paras_cov,
-                "paragraphs_total": d_paras_tot,
-                "items_compiled": d_items,
-                "norms_compiled": d_norms,
-            })
 
         idx_src, _ = render_national_norms_index(dept_totals)
         outputs["CnLawNational/N/Index.lean"] = idx_src

@@ -4,6 +4,6 @@ import CnLawNational.S.Index
 /-!
 # CnLawNational — 中国现行 300 部全国性法律全量形式化独立库
 
-- `CnLawNational.S.*`：Layer-1 确定性结构骨架（300 部现行法律、23,258 条/单元、37,888+ 款）
+- `CnLawNational.S.*`：Layer-1 确定性结构骨架（300 部现行法律、23,258 条/单元、37,894 款）
 - `CnLawNational.N.*`：Layer-2 霍菲尔德规范语义中间层（Norm IR）
 -/

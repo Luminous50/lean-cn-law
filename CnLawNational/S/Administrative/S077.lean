@@ -14,7 +14,7 @@ import CnLawNational.S.Helpers
 namespace CnLawNational.S.Administrative.S077
 open CnLaw CnLawNational.S
 
-def s_0 : Sec := ⟨"cn_04_077#body", "cn_04_077", 0, .inForce, [("4", .inForce), ("6", .inForce), ("8", .inForce), ("10", .inForce), ("12", .inForce), ("14", .inForce), ("16", .inForce), ("18", .inForce), ("20", .inForce), ("22", .inForce), ("24", .inForce), ("26", .inForce), ("28", .inForce), ("30", .inForce), ("32", .inForce), ("34", .inForce), ("36", .inForce), ("38", .inForce)], [], "决定/2022/全国人民代表大会常务委员会关于中国人民解放军现役士兵衔级制度的决定.md", 1, 0, []⟩
+def s_0 : Sec := ⟨"cn_04_077#body", "cn_04_077", 0, .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce), ("11", .inForce), ("12", .inForce), ("13", .inForce), ("14", .inForce), ("15", .inForce), ("16", .inForce), ("17", .inForce), ("18", .inForce)], [], "决定/2022/全国人民代表大会常务委员会关于中国人民解放军现役士兵衔级制度的决定.md", 13, 0, []⟩
 
 def sections : List Sec :=
   [s_0]

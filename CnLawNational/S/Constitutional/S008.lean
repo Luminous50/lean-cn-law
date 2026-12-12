@@ -14,7 +14,7 @@ import CnLawNational.S.Helpers
 namespace CnLawNational.S.Constitutional.S008
 open CnLaw CnLawNational.S
 
-def s_0 : Sec := ⟨"cn_02_008#body", "cn_02_008", 0, .inForce, [("3", .inForce), ("5", .inForce), ("7", .inForce), ("9", .inForce), ("11", .inForce), ("13", .inForce), ("15", .inForce), ("17", .inForce), ("19", .inForce), ("21", .inForce), ("23", .inForce), ("25", .inForce), ("27", .inForce), ("29", .inForce), ("31", .inForce), ("33", .inForce), ("35", .inForce), ("37", .inForce), ("39", .inForce), ("41", .inForce), ("43", .inForce), ("45", .inForce), ("47", .inForce), ("49", .inForce), ("51", .inForce), ("53", .inForce), ("55", .inForce), ("57", .inForce)], [], "法律/全国人民代表大会常务委员会关于县级以下人民代表大会代表直接选举的若干规定/全文.md", 1, 0, []⟩
+def s_0 : Sec := ⟨"cn_02_008#body", "cn_02_008", 0, .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce), ("11", .inForce), ("12", .inForce), ("13", .inForce), ("14", .inForce), ("15", .inForce), ("16", .inForce), ("17", .inForce), ("18", .inForce), ("19", .inForce), ("20", .inForce), ("21", .inForce), ("22", .inForce), ("23", .inForce), ("24", .inForce), ("25", .inForce), ("26", .inForce), ("27", .inForce), ("28", .inForce)], [.discretionaryMay], "法律/全国人民代表大会常务委员会关于县级以下人民代表大会代表直接选举的若干规定/全文.md", 3, 0, []⟩
 
 def sections : List Sec :=
   [s_0]

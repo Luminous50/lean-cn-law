@@ -7,7 +7,7 @@ import CnLawNational.S.Helpers
 # CnLawNational.S.Administrative.S055 — 中华人民共和国国防动员法
 
 部门：行政法（序号 55） · 镜像路径：`法律/国防动员法`
-锚点：`lexifina/china-law@8cfb75cfc5` · 施行日期：2010-07-01
+锚点：`lexifina/china-law@8cfb75cfc5` · 施行日期：2026-10-01
 结构规模：82 条/单元，125 款。
 -/
 
@@ -113,7 +113,7 @@ def statute : Statute :=
     titleEn := "Administrative Statute #55"
     level := NormLevel.nationalLaw
     enactedDate := ""
-    effectiveDate := "2010-07-01"
+    effectiveDate := "2026-10-01"
     chinaLawPath := "法律/国防动员法"
     expectedStartArticle := 1
     sections := sections }
