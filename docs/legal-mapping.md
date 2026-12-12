@@ -1934,3 +1934,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 两维四象限悬崖锚与追认锚（同意/未同意 × 自己/双方；第 30 日追认） | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
 
 **建模边界：**本模块不建模被代理人同意或追认的意思表示形式与到达时点、双方代理中各方被代理人的认定、交易对价与合同履行的事实核算，以及经同意或追认后行为的撤销事由（第 147–151 条撤销权簇另行核验）。本条不涉期间计算，无起算与末日规则；期间的日历调整（第 200–204 条）由 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，与本模块无重叠。与同批 `unauthorized-agency-triple`（第 171 条无权代理）分工互补——本模块处理第 168 条禁止及例外，不处理无权代理；与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠。
+
+## 未成年人犯罪记录封存、前科报告与依法查询
+
+[刑事诉讼法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html)（2018 年 10 月 26 日修正施行）第 286 条两款分别规定封存和提供限制。[刑法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023 年修正，2024 年 3 月 1 日起施行）第 99 条明确以下包括本数，第 100 条两款规定入伍、就业时的如实报告义务及豁免。仅刑法三处款位由 `criminal_sources` 在核心语料中核验。
+
+`CnLaw/Semantics/JuvenileRecord.lean` 的 `assess` 接受犯罪与判决时的周岁、单罪生效有期徒刑的宣告月数和查询请求。零月或判决年龄小于犯罪年龄返回 `none`（`rejected_iff`）。对所有其余输入，`protections_iff` 和 `report_required_iff` 证明封存与免报告同步，恰限犯罪时未满 18 周岁且不超过 60 个月。`one_month_transition_iff` 刻画唯一的加一月转换点，`judgment_age_irrelevant` 排除判决年龄影响，`boundaries` 对照 17/19 岁的 60、61 个月与犯罪时 18 岁。正整月是阈值比较域，定罪、刑责年龄及刑法第 45 条刑期合法性另行审查。
+
+[两高两部《关于未成年人犯罪记录封存的实施办法》](https://www.moj.gov.cn/pub/sfbgwapp/zwgk/tzggApp/202205/t20220530_456107.html)（2022 年 5 月 30 日施行）第 4、9、11、15–19 条限定适用范围。假定应封存的已完成封存。司法办案或有关单位依国家规定查询，须书面申请并经审核，许可结果由外部给定。`confidential_query_iff` 与 `withhold_iff` 区分获准后限用途、范围并须保密的查询和无依据或尚未获准时不得提供。许可还须告知保密要求、签署保密承诺书，不等于开放全卷。未触发封存时 `outsideSealingRule` 不判断一般查询权限。
+
+排除跨 18 周岁的多行为、再审改判、漏罪或新罪。本人或法定代理人申请无犯罪记录证明、涉嫌再次犯罪接受调查时的供述、司法机关开展重新犯罪预防工作的查询另按办法处理，均不编码为 `noGround`。

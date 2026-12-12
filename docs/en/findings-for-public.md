@@ -1208,3 +1208,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Offence at 17, judgment at 19. Must a job applicant report the conviction?
+
+Assume a final sentence of imprisonment for one offence. At exactly 60 months the record must be sealed and the person is exempt from reporting the conviction at enlistment or employment. An ordinary recruiter lacking a basis under national rules cannot obtain the sealed record. A judicial authority handling a case or a qualifying unit acting under national rules must maintain confidentiality even after receiving permission to query.
+
+With a 61-month sentence or an age of 18 at the offence, neither protection applies. The person must report truthfully. The recruiter's access still requires separate analysis. These are separate sentencing scenarios, with no retrial. Reaching adulthood by judgment makes no difference. This check confirms a statutory threshold.

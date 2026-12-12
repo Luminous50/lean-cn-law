@@ -2981,3 +2981,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
+-- Juvenile records, Criminal Procedure Law Art. 286 and Criminal Law Art. 100.
+#print axioms CnLaw.Semantics.JuvenileRecord.criminal_sources
+#print axioms CnLaw.Semantics.JuvenileRecord.rejected_iff
+#print axioms CnLaw.Semantics.JuvenileRecord.protections_iff
+#print axioms CnLaw.Semantics.JuvenileRecord.report_required_iff
+#print axioms CnLaw.Semantics.JuvenileRecord.one_month_transition_iff
+#print axioms CnLaw.Semantics.JuvenileRecord.judgment_age_irrelevant
+#print axioms CnLaw.Semantics.JuvenileRecord.confidential_query_iff
+#print axioms CnLaw.Semantics.JuvenileRecord.withhold_iff
+#print axioms CnLaw.Semantics.JuvenileRecord.boundaries
