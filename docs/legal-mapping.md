@@ -528,6 +528,17 @@
 
 <!-- phase:v0.3 -->
 
+## 劳动能力再次鉴定与复查鉴定的申请期限
+
+[《工伤保险条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)按国务院令第586号修订，自2011年1月1日起施行。`corpus/work_injury_regulation_articles_26_28.md` 连续节录第26至28条。`CnLaw/Semantics/WorkInjuryAssessment.lean` 以 `provisions_pinned` 核对第26、28条的条号和效力状态。第27条的公正与回避要求不在模型内。
+
+| 申请条件 | 入口 | 定理 |
+|---|---|---|
+| 第26条。申请鉴定的单位或者个人不服设区的市级劳动能力鉴定委员会的结论，收到之日起15日内可向省、自治区、直辖市劳动能力鉴定委员会申请再次鉴定。省级结论为最终结论。 | `reassess` | `reassess_iff`, `receipt_boundaries`, `reassess_pending_iff` |
+| 第28条。自结论作出之日起满一年，工伤职工、其近亲属、所在单位或经办机构认为伤残情况发生变化，可申请复查鉴定。 | `review` | `review_iff`, `decision_boundaries`, `review_pending_iff` |
+
+分别输入截至申请时收到后已过日数和作出后已满日历月数。收到当日为0，第15日仍在期限内。满12个月按满一年处理。日期倒置或无法核实的事实应输入 `none`，仅相关路径待核。模型不计算日历日期、节假日顺延或鉴定结果。`expired_but_reviewable` 与 `acceptance_examples` 核验逾期后仍可复查、11与13个月及迟延收到的情形。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

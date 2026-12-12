@@ -106,6 +106,7 @@ import CnLaw.Generated.WomenWorkersProtection
 import CnLaw.Generated.WorkInjuryAdminInterp
 import CnLaw.Generated.WorkInjuryRegulationArticle17
 import CnLaw.Generated.WorkInjuryRegulationArticle35
+import CnLaw.Generated.WorkInjuryRegulationArticles26To28
 import CnLaw.Generated.WorkTimeWageConversion2025
 import CnLaw.CivilCode
 import CnLaw.Semantics.AdministrativePenaltyLimitation
@@ -267,6 +268,7 @@ import CnLaw.Semantics.VatSimplifiedBaseline
 import CnLaw.Semantics.WageAndWelfareAdjustment
 import CnLaw.Semantics.WheelchairRegistration
 import CnLaw.Semantics.WillFormalityRequirements
+import CnLaw.Semantics.WorkInjuryAssessment
 import CnLaw.Semantics.WorkInjuryFilingPeriod
 import CnLaw.Semantics.WorkInjuryFortyEightHours
 import CnLaw.Semantics.WorkInjuryFundAdvance

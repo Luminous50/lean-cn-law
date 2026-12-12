@@ -206,6 +206,8 @@ import CnLaw
 #print axioms CnLaw.Generated.trade_union_law_interp_increasing_ok
 #print axioms CnLaw.Generated.work_injury_admin_interp_numbering_ok
 #print axioms CnLaw.Generated.work_injury_admin_interp_increasing_ok
+#print axioms CnLaw.Generated.work_injury_regulation_articles_26_28_numbering_ok
+#print axioms CnLaw.Generated.work_injury_regulation_articles_26_28_increasing_ok
 #print axioms CnLaw.Generated.work_injury_regulation_article_17_numbering_ok
 #print axioms CnLaw.Generated.work_injury_regulation_article_17_increasing_ok
 #print axioms CnLaw.Generated.public_institution_personnel_interp_numbering_ok
@@ -2664,6 +2666,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art36_out_of_scope_none
 #print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art29_single_fine_conservation
 #print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art37_apply_new_iff
+
+-- 《工伤保险条例》第26、28条再次鉴定与复查鉴定申请
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.provisions_pinned
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.reassess_pending_iff
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.review_pending_iff
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.reassess_iff
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.review_iff
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.receipt_boundaries
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.decision_boundaries
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.expired_but_reviewable
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.acceptance_examples
 
 -- 《工伤保险条例》第十五条第一款第（一）项48小时视同工伤悬崖与第十四条第（六）项上下班途中三要素（含第十六条第（一）项故意犯罪排除及法释〔2014〕9号第一条、第六条）
 #print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.forty_eight_hour_boundary_anchors

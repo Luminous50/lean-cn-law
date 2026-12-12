@@ -528,6 +528,17 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Time limits for reassessment and review of capacity for work
+
+The [Regulation on Work Injury Insurance](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610), revised by State Council Order No. 586, took effect as revised on 1 January 2011. The excerpt in `corpus/work_injury_regulation_articles_26_28.md` includes Articles 26 through 28. In `CnLaw/Semantics/WorkInjuryAssessment.lean`, `provisions_pinned` checks the numbers and in-force status of Articles 26 and 28. Article 27 on impartiality and recusal falls outside the model.
+
+| Application conditions | Function | Theorems |
+|---|---|---|
+| Art. 26. The organization or individual that applied for the assessment and disputes the finding of the work capacity assessment committee of a city divided into districts may seek reassessment from the corresponding committee of the province, autonomous region or directly administered municipality within 15 days of receipt. The provincial-level finding is final. | `reassess` | `reassess_iff`, `receipt_boundaries`, `reassess_pending_iff` |
+| Art. 28. Once a year has elapsed since the finding was made, the injured worker, a close relative, the employer or the administering agency may seek review if they believe the disability has changed. | `review` | `review_iff`, `decision_boundaries`, `review_pending_iff` |
+
+Supply elapsed days since receipt and completed calendar months since issuance as of the application. Receipt is day zero, day 15 is included and 12 completed months count as one year. Enter `none` for reversed dates or unknown facts. Only the affected route remains pending. Calendar calculations, holiday extensions and assessment outcomes are outside scope. `expired_but_reviewable` and `acceptance_examples` cover review after expiry, months 11 and 13, and delayed receipt.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

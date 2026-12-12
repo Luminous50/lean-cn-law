@@ -1201,6 +1201,22 @@ SPECS.append(CorpusSpec(
     ),
 ))
 
+SPECS.append(CorpusSpec(
+    id="work_injury_regulation_articles_26_28", local_file="work_injury_regulation_articles_26_28.md",
+    lawrefbook_path="", china_law_path="",
+    title_zh="工伤保险条例（第二十六条至第二十八条节录）",
+    title_en="Regulation on Work Injury Insurance (Articles 26–28 excerpt)",
+    norm_level="adminRegulation", enacted_date="2003-04-27", amended_date="2010-12-20",
+    effective_date="2011-01-01", expected_start_article=26,
+    document_number="国务院令第375号（国务院令第586号修订）",
+    official_source=OfficialSource(
+        url="https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610",
+        body_selector="class:conter-bottom", start_marker="第二十六条",
+        end_marker="第二十八条",
+        expected_text_sha256="b35f284148fa2a4dde998db0c44a4145805e22da73381095ba91992f1636c32f",
+    ),
+))
+
 # Consumer fraud: official full-text editions, issue #189.
 SPECS.extend([
     CorpusSpec(
