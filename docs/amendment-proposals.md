@@ -144,7 +144,7 @@
 | 第 113 条第 3 款 · `5a5903d5a125` | 第 156 条第 3 款（第 43–44 页）保留董监高工资按本企业职工平均工资计算的表述，第 1 款调整清偿顺位。 | **低薪算例的文字前提保留。** 月薪 4,000 元、职工平均 6,000 元、欠薪六个月时，字面替换结果为 36,000 元，实际欠薪为 24,000 元。这一差额不确定法院将如何核定债权。现行《破产法规定（二）》第 24 条第 3 款已规定该条指定返还工资性收入的处理；二审稿第 45 条另规定追回非正常收入，须区别于一般欠薪。[现行司法解释](https://www.court.gov.cn/fabu/xiangqing/5681.html) |
 | 第 31、32 条 · `58844d14a402` | 第 38、39 条（第 13–14 页）保留以受理日倒推的一年、六个月；关联交易相对人或关联债权人的相应期间延至两年、一年。第 39 条调整受损例外，第 40 条列举不予撤销的个别清偿，第 41 条另定管理人从知道或应当知道撤销事由起一年的行权期限。 | **受理日锚点保留，适用对象和期间有改动。** 对确实属于可撤销范围且适用同一期间的同一行为，申请日相同、受理日推迟仍可能使该行为越过窗口。个别清偿及关联方须先核对相应条款；第 41 条的行权期限与前述回溯窗口分别判断。 |
 
-新核验 `art81_amount_within_electorate` 证明同意方金额总和不超过该事项有表决权的债权总额。`art81_ineligible_excluded` 与 `art81_absent_eligible_amount_boundary` 分别检验无表决权者和有权但缺席者。其余三行复用已审计的 `art43_pay_as_you_go_path_dependence`、`art113_exec_wage_literal_exceeds_actual_debt` 和 `avoidance_lost_by_acceptance_delay`，只将前提仍然相符的模型结论用于比较。[草案核验](../CnLaw/Semantics/BankruptcyDraft20260828.lean) · [现行法模型](../CnLaw/Semantics/Bankruptcy.lean) · [社区复核 #27](https://github.com/lean-cn-law/lean-cn-law/issues/27)
+新核验 `art81_amount_within_electorate` 证明同意方金额总和不超过该事项有表决权的债权总额。`art81_ineligible_excluded` 与 `art81_absent_eligible_amount_boundary` 分别检验无表决权者和有权但缺席者。其余三行复用已审计的 `art43_pay_as_you_go_path_dependence`、`art113_exec_wage_literal_exceeds_actual_debt` 和 `avoidance_lost_by_acceptance_delay`，只将前提仍然相符的模型结论用于比较。[草案核验](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Draft20260828.lean) · [现行法模型](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean) · [社区复核 #27](https://github.com/lean-cn-law/lean-cn-law/issues/27)
 
 对应 PDF 的 SHA-256 为 `dbacd80adc947fc81504bd932b45d51f2b87b131f8de456f755e1e8b249bd664`。
 

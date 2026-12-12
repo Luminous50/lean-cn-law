@@ -165,15 +165,18 @@ import CnLaw.Semantics.Administrative.PublicInstitutionPersonnel.PublicInstituti
 import CnLaw.Semantics.Administrative.Reconsideration.ReconsiderationFine
 import CnLaw.Semantics.Administrative.Reconsideration.ReconsiderationHearing
 import CnLaw.Semantics.Administrative.VehicleRegistration.WheelchairRegistration
-import CnLaw.Semantics.Bankruptcy
-import CnLaw.Semantics.BankruptcyCompromise
-import CnLaw.Semantics.BankruptcyContracts
-import CnLaw.Semantics.BankruptcyDeposit
-import CnLaw.Semantics.BankruptcyDraft20260828
-import CnLaw.Semantics.BankruptcyInterest
-import CnLaw.Semantics.BankruptcyMeeting
-import CnLaw.Semantics.BankruptcyProcedure
-import CnLaw.Semantics.BankruptcyTransit
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.Basic
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.Compromise
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.Contracts
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.Deposit
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.Draft20260828
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.Interest
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.Meeting
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.Procedure
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.ReorganizationPlan
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.Setoff
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.SupplementaryFiling
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.Transit
 import CnLaw.Semantics.CivilCommercial.Company.CompanyAbsorption
 import CnLaw.Semantics.CivilCommercial.Company.CompanyAssistance
 import CnLaw.Semantics.CivilCommercial.Company.CompanyBoardRecusal
@@ -336,7 +339,6 @@ import CnLaw.Semantics.Economic.Taxation.VatRateEdges
 import CnLaw.Semantics.Economic.Taxation.VatSimplifiedBaseline
 import CnLaw.Semantics.Economic.Taxation.WageAndWelfareAdjustment
 import CnLaw.Semantics.ExceptionCases
-import CnLaw.Semantics.InsolvencySetoff
 import CnLaw.Semantics.NationalSweepDiscoveries
 import CnLaw.Semantics.OrganizationAuthority
 import CnLaw.Semantics.PersonalNotice
@@ -374,7 +376,6 @@ import CnLaw.Semantics.Procedural.LaborArbitration.LaborAwardEffect
 import CnLaw.Semantics.Procedural.LaborArbitration.LaborAwardEnforcement
 import CnLaw.Semantics.Procedural.LaborArbitration.LaborAwardRemedies
 import CnLaw.Semantics.Procedural.LaborArbitration.LaborDisputeRepresentatives
-import CnLaw.Semantics.ReorganizationPlan
 import CnLaw.Semantics.Social.Employment.DisabilityEmployment
 import CnLaw.Semantics.Social.Employment.DisabilityFundRelief
 import CnLaw.Semantics.Social.Employment.EmploymentSubsidy
@@ -563,7 +564,6 @@ import CnLaw.Semantics.Social.WorkInjury.WorkInjuryMultipleEmployers
 import CnLaw.Semantics.Social.WorkInjury.WorkInjuryOverseas
 import CnLaw.Semantics.Social.WorkInjury.WorkInjuryRetirementSupplement
 import CnLaw.Semantics.Social.WorkInjury.WorkInjurySecondment
-import CnLaw.Semantics.SupplementaryFiling
 
 /-!
 # CnLaw — Auto-Generated Root Module Registry
