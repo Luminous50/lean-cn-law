@@ -6311,3 +6311,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.HiddenCommonPropertyPenalty.art1092_redivision_iff
 #print axioms CnLaw.Semantics.HiddenCommonPropertyPenalty.art1092_division_penalty_concrete
 #print axioms CnLaw.Semantics.HiddenCommonPropertyPenalty.art1092_post_divorce_redivision_concrete
+
+-- 《民法典》继承编遗嘱必留份构成要件、份额守恒与合规核验（第 1141 条）
+#print axioms CnLaw.Semantics.ReservedShareHeirs.art1141_beneficiary_iff
+#print axioms CnLaw.Semantics.ReservedShareHeirs.art1141_non_heir_excluded
+#print axioms CnLaw.Semantics.ReservedShareHeirs.art1141_work_capacity_excludes
+#print axioms CnLaw.Semantics.ReservedShareHeirs.art1141_livelihood_source_excludes
+#print axioms CnLaw.Semantics.ReservedShareHeirs.art1141_beneficiary_exhaustive
+#print axioms CnLaw.Semantics.ReservedShareHeirs.art1141_estate_fen_conserved
+#print axioms CnLaw.Semantics.ReservedShareHeirs.art1141_reserved_le_net_estate
+#print axioms CnLaw.Semantics.ReservedShareHeirs.art1141_non_beneficiary_zero_reserve
+#print axioms CnLaw.Semantics.ReservedShareHeirs.art1141_beneficiary_within_estate_exact
+#print axioms CnLaw.Semantics.ReservedShareHeirs.art1141_non_beneficiary_not_required
+#print axioms CnLaw.Semantics.ReservedShareHeirs.art1141_omitted_reservation_none_branch
+#print axioms CnLaw.Semantics.ReservedShareHeirs.art1141_none_distinct_from_some_zero
+#print axioms CnLaw.Semantics.ReservedShareHeirs.art1141_sufficient_reservation_compliant
+#print axioms CnLaw.Semantics.ReservedShareHeirs.art1141_insufficient_reservation_supplement_conserved
+#print axioms CnLaw.Semantics.ReservedShareHeirs.art1141_dual_condition_concrete
+#print axioms CnLaw.Semantics.ReservedShareHeirs.art1141_reserve_amount_boundary_concrete
