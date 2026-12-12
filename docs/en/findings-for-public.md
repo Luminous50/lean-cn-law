@@ -1103,3 +1103,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## When does Shenzhen’s fifteen-day wage delay limit start?
+
+Under [Article 12 of the Shenzhen Employee Wage Payment Regulations (fourth amendment, 2025)](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html), the fifteen days include the first five. An employer unable for a reason to pay on the ordinary agreed payday may delay payment by five days without written consent. If production or business difficulties require six days, oral consent alone fails the test. Whether the difficulties require six or fifteen days, written consent from either the employer’s own union or the employee personally suffices. Even written consent from both cannot permit sixteen days. This check covers the conditions for delay alone.

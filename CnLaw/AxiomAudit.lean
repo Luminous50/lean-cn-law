@@ -2820,3 +2820,9 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+-- Shenzhen wage payment, Art. 12
+#print axioms CnLaw.Semantics.ShenzhenWageDelay.noDelay_iff
+#print axioms CnLaw.Semantics.ShenzhenWageDelay.through_five
+#print axioms CnLaw.Semantics.ShenzhenWageDelay.six_to_fifteen
+#print axioms CnLaw.Semantics.ShenzhenWageDelay.past_cap
+#print axioms CnLaw.Semantics.ShenzhenWageDelay.no_writing
