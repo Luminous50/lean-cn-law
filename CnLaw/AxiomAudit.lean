@@ -2853,3 +2853,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+
+-- 劳动争议调解仲裁法第 30 条
+#print axioms CnLaw.Semantics.LaborArbitrationReply.within_limit
+#print axioms CnLaw.Semantics.LaborArbitrationReply.past_limit
+#print axioms CnLaw.Semantics.LaborArbitrationReply.day_zero
+#print axioms CnLaw.Semantics.LaborArbitrationReply.before_service
+#print axioms CnLaw.Semantics.LaborArbitrationReply.service_boundary
+#print axioms CnLaw.Semantics.LaborArbitrationReply.reply_boundary
+#print axioms CnLaw.Semantics.LaborArbitrationReply.unanswered_effect
+#print axioms CnLaw.Semantics.LaborArbitrationReply.filing_without_receipt
+#print axioms CnLaw.Semantics.LaborArbitrationReply.receipt_starts_forwarding
+#print axioms CnLaw.Semantics.LaborArbitrationReply.forwarding_active_iff
+#print axioms CnLaw.Semantics.LaborArbitrationReply.forwarding_boundary
+#print axioms CnLaw.Semantics.LaborArbitrationReply.day_eleven_unanswered

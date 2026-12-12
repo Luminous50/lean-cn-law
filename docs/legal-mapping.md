@@ -1837,3 +1837,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 137 条整体：四种形式规则互斥、同一表示不产生两个生效时点、生效时点锚定事实日、`none` 永不生效 | `effectiveDay`, `effectiveOn` | `art137_rule_isolation_concrete`, `art137_missing_fact_never_effective`, `art137_no_dual_effective_point`, `art137_effective_day_among_fact_days`, `art137_effective_on_iff` |
 
 **建模边界：**知道或者应当知道的个案认定、到达的具体认定标准（信箱投入、代收、领取等）、同一日内时分秒粒度的时点先后均属事实认定，由审理者核定，本模块以整日粒度近似并显式声明；第 138 条无相对人意思表示（表示完成时生效）与第 139 条公告方式（公告发布时生效）属相邻条文，不在本模块建模；第 141 条撤回时序由同批 offer-withdrawal-priority 专题核验；第 490–492 条合同成立方式与时点属备选池 formation-modes 专题；本模块只判定生效事件时点、不计算期间，知道之日作为第 152 条等期间起算事实与 `CivilTimeLimits.lean` 衔接；第 137 条位于总则编，语料为 `corpus/civil_code_general.md`，`DebtAssignmentNotice.lean` 头部列为未建模范围的转让通知到达时点认定由本模块补洞。
+
+## 劳动仲裁中申请书副本的送达与答辩
+
+[《中华人民共和国劳动争议调解仲裁法》第 30 条](../corpus/labor_arbitration_law.md#L143)（2007 年 12 月 29 日通过，2008 年 5 月 1 日施行）与[《劳动人事争议仲裁办案规则》第 33 条](../corpus/labor_arbitration_case_rules.md#L159)（人社部令第 33 号，2017 年 7 月 1 日施行）共同适用。按规则第 80 条，以下均按工作日核验。[法律原文](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356212.shtml) · [规章原文](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229545889175624.pdf)
+
+| 起算事件 | 期限内应完成的行为 | Lean 边界定理 |
+|---|---|---|
+| 仲裁委受理申请 | 5 个工作日内将申请书副本送达被申请人 | `service_boundary` |
+| 被申请人收到副本 | 10 个工作日内向仲裁委提交答辩书 | `reply_boundary`、`unanswered_effect` |
+| 仲裁委收到答辩书 | 5 个工作日内将答辩书副本送达申请人 | `forwarding_active_iff`、`forwarding_boundary` |
+
+[模型](../CnLaw/Semantics/LaborArbitrationReply.lean)限通常程序首次申请，送达与收件一致。按规则第 19、20 条在外部核定期间和送达事实，各段分别输入经过的工作日数，当日记 0。末日完成仍及时，超过末日区分尚未完成与迟延完成。提交后尚在途不启动转送期限，迟交后仲裁委收到仍启动。排除第 44 条增加或变更请求及第 58 条简易处理经与被申请人协商同意后缩短或取消答辩期的情形。
+
+受理后第 5 个工作日送达，收件后第 11 个工作日仍未提交，答辩已逾期，未答辩本身不阻碍仲裁，转送义务尚未触发（`day_eleven_unanswered`）。不据此提前结束答辩期或推断其他程序条件。[认领 #718](https://github.com/lean-cn-law/lean-cn-law/issues/718)

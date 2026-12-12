@@ -1128,3 +1128,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Can labor arbitration continue without a response?
+
+The commission serves the application copy on working day 5 after acceptance, within time. On working day 11 after receipt, the respondent has still filed nothing and the ordinary 10-working-day period has expired. Under Article 30 of the Labor Dispute Mediation and Arbitration Law, non-filing alone does not prevent proceedings from continuing. The commission has received no response, so its 5 working days to serve a copy on the applicant have yet to begin. [Rule check](../../CnLaw/Semantics/LaborArbitrationReply.lean)
