@@ -2853,3 +2853,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+
+#print axioms CnLaw.Semantics.TradeUnionFunds.none_iff
+#print axioms CnLaw.Semantics.TradeUnionFunds.account_iff
+#print axioms CnLaw.Semantics.TradeUnionFunds.zero_due_iff
+#print axioms CnLaw.Semantics.TradeUnionFunds.shortfall_iff
+#print axioms CnLaw.Semantics.TradeUnionFunds.covered_iff
+#print axioms CnLaw.Semantics.TradeUnionFunds.members_only
+#print axioms CnLaw.Semantics.TradeUnionFunds.dues_separate
+#print axioms CnLaw.Semantics.TradeUnionFunds.one_fen_more
+#print axioms CnLaw.Semantics.TradeUnionFunds.payment_boundary
+#print axioms CnLaw.Semantics.TradeUnionFunds.sample_result

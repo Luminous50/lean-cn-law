@@ -842,6 +842,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Do only union members’ wages count?
+
+An employer with a union pays members RMB 300,000 and nonmembers RMB 200,000 in one month. Its contribution is 2% of RMB 500,000, or RMB 10,000. Paying RMB 6,000 on members’ wages alone leaves a shortfall of RMB 4,000. Members’ dues cannot offset that amount. [Trade Union Law, Article 43](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673) · [Proof and example](../../CnLaw/Semantics/TradeUnionFunds.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

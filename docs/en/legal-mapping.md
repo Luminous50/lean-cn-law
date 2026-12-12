@@ -528,6 +528,14 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Monthly payroll for trade union contributions
+
+Under Articles 3 and 43(1)(i)–(ii) of the [Trade Union Law and amending decision](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673) (2021 amendment effective 1 January 2022), enterprises, public institutions, government organs and social organizations in China with a union contribute 2% of all employees’ monthly wages. Members’ dues are separate. The narrower lists for pre-tax treatment in paragraph 2 and payment orders in Article 44 do not restrict this base.
+
+Article 4(2) of the [SPC interpretation](https://www.court.gov.cn/zixun/xiangqing/282621.html) (2020 amendment effective 1 January 2021) cites former Article 42(1)(ii), now Article 43(1)(ii). Employee coverage and total wages are determined externally under the relevant national authorities’ standards. Member and nonmember wages in fen cover the entire payroll of one employer for one month without overlap.
+
+The [Lean model](../../CnLaw/Semantics/TradeUnionFunds.lean) returns `none` without a union and leaves preparatory funds open. For an established union, `account_iff` gives the amount due and nonnegative shortfall in hundredths of a fen. By `dues_separate`, changing dues affects neither. `payment_boundary` checks exact coverage and payroll increases of one and fifty fen. Settlement rounding, local collection and refunds are outside scope.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

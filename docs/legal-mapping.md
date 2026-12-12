@@ -528,6 +528,14 @@
 
 <!-- phase:v0.3 -->
 
+## 工会经费的全员月工资基数
+
+[《工会法》及修改决定](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673)（2021 年修正，2022 年 1 月 1 日起施行）第 3 条、第 43 条第 1 款第（一）（二）项。境内企业、事业单位、机关、社会组织已建工会的，单位按每月全部职工工资总额的 2% 拨缴。会员会费单列。第 2 款税前列支和第 44 条支付令的主体范围不用于缩小拨缴基数。
+
+[最高法工会法解释](https://www.court.gov.cn/zixun/xiangqing/282621.html)（2020 年修正，2021 年 1 月 1 日起施行）第 4 条第 2 款沿用原第 42 条第 1 款第（二）项，现对应第 43 条同款项。全部职工和工资总额按国家有关部门标准外部核定。输入为同一单位同月互不重叠、覆盖全员的会员与非会员工资合计，各以分计。
+
+[Lean](../CnLaw/Semantics/TradeUnionFunds.lean) 中，未建会返回 `none`，不判断筹备金。已建会时，`account_iff` 以百分之一分表示应拨额和非负缺口，`dues_separate` 证明会费变化不影响两者。`payment_boundary` 核对恰足额、工资多 1 分与多 50 分的边界。不处理结算取整、地方代收或返还。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`
