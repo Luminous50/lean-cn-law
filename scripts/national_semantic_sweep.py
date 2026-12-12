@@ -565,12 +565,12 @@ def run_adversarial_skeptic(
             cfg = keys_cfg["step"]
             critic_model = cfg["model"]
             critic_temp = 0.2
-            critic_max = 16384
+            critic_max = 32768
         else:
             cfg = {**keys_cfg["deepseek"], "model": "deepseek-reasoner"}
             critic_model = "deepseek-reasoner"
             critic_temp = None
-            critic_max = 16384
+            critic_max = 32768
 
         ctx = build_context(c)
         user_msg = (
@@ -597,8 +597,10 @@ def run_adversarial_skeptic(
                     json_mode=(critic_model != "deepseek-reasoner"),
                 )
             except RuntimeError as exc_first:
-                if critic_model != "deepseek-reasoner" and "HTTP 400" in str(exc_first):
-                    # Content-filter fallback on sensitive PRC statutes: run independent blind skeptic on deepseek-reasoner
+                if critic_model != "deepseek-reasoner" and (
+                    "HTTP 400" in str(exc_first) or "truncated_or_empty" in str(exc_first)
+                ):
+                    # Content-filter or length-truncation fallback: run independent blind skeptic on deepseek-reasoner
                     fb_cfg = {**keys_cfg["deepseek"], "model": "deepseek-reasoner"}
                     critic_model = "deepseek-reasoner(fallback)"
                     content, _ = call_chat_api(
@@ -608,16 +610,16 @@ def run_adversarial_skeptic(
                         system_prompt=SKEPTIC_SYSTEM_PROMPT,
                         user_prompt=user_msg,
                         temperature=None,
-                        max_tokens=16384,
+                        max_tokens=32768,
                         timeout=240,
                         json_mode=False,
                     )
                 else:
                     raise
             parsed = extract_json_object(content)
-            verdict = str(parsed.get("verdict") or "PLAUSIBLE_NEEDS_EXPERT").strip()
+            verdict = str(parsed.get("verdict") or "SKEPTIC_ERROR").strip()
             if verdict not in {"CONFIRMED_HIGH", "PLAUSIBLE_NEEDS_EXPERT", "CONSTRUCTIVE_LEAVE", "DISPROVED_FALSE_POSITIVE"}:
-                verdict = "PLAUSIBLE_NEEDS_EXPERT"
+                verdict = "SKEPTIC_ERROR"
             out = {
                 "id": c["id"],
                 "critic_model": critic_model,
@@ -629,12 +631,13 @@ def run_adversarial_skeptic(
                 "skeptic_error": None,
             }
         except Exception as exc:
+            # Fail-closed: unscreened error records NEVER enter survived_candidates.jsonl
             out = {
                 "id": c["id"],
                 "critic_model": critic_model,
-                "verdict": "PLAUSIBLE_NEEDS_EXPERT",
-                "taxonomy": c["taxonomy_guess"],
-                "confidence": 0.5,
+                "verdict": "SKEPTIC_ERROR",
+                "taxonomy": "unscreened",
+                "confidence": 0.0,
                 "skeptic_reason": "",
                 "refined_title": "",
                 "skeptic_error": str(exc)[:250],
@@ -668,8 +671,12 @@ def export_reports(
 ) -> dict[str, Any]:
     out_dir.mkdir(parents=True, exist_ok=True)
     verdict_counts = collections.Counter(e.get("verdict", "UNKNOWN") for e in enriched)
-    survived = [e for e in enriched if e.get("verdict") in {"CONFIRMED_HIGH", "PLAUSIBLE_NEEDS_EXPERT"}]
-    confirmed_high = [e for e in enriched if e.get("verdict") == "CONFIRMED_HIGH"]
+    skeptic_errors = [e for e in enriched if e.get("verdict") == "SKEPTIC_ERROR" or e.get("skeptic_error")]
+    survived = [
+        e for e in enriched
+        if e.get("verdict") in {"CONFIRMED_HIGH", "PLAUSIBLE_NEEDS_EXPERT"} and not e.get("skeptic_error")
+    ]
+    confirmed_high = [e for e in survived if e.get("verdict") == "CONFIRMED_HIGH"]
     by_dept = collections.Counter(e["department"] for e in survived)
     by_cat = collections.Counter(e["category"] for e in survived)
 
@@ -682,6 +689,7 @@ def export_reports(
         "adversarial_skeptics": ["deepseek-reasoner", "step-5"],
         "stage2_merge_stats": merge_stats,
         "stage3_verdict_counts": dict(verdict_counts),
+        "skeptic_error_count": len(skeptic_errors),
         "survived_for_expert_review": len(survived),
         "confirmed_high_priority": len(confirmed_high),
         "survived_by_department": dict(by_dept),

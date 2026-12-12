@@ -10,22 +10,22 @@
 |---|---:|---|
 | 1. 两套推理模型各自独立通读 300 部法律 | **1398** | 独立排查跨法错位、逻辑冲突、门槛真空、程序死锁及罚则/算术倒挂 |
 | 2. 官方原文逐字防幻觉校验（去重合并） | **1192** | 逐字核对官方原文，自动淘汰引文不符 14 项；两模型独立共识 **174** 项 |
-| 3. 跨模型反方盲审前置淘汰 | **786** | 自动筛除误报/算例不成立 701 项、立法有意留白 85 项 |
-| **4. 最终留存进入法学专家复核队列** | **406** | 其中**高优先级疑似立法技术瑕疵 146 项**、**待核实解释/衔接空白 260 项** |
+| 3. 跨模型反方盲审前置淘汰 | **799** | 自动筛除误报/算例不成立 712 项、立法有意留白 87 项 |
+| **4. 最终留存进入法学专家复核队列** | **393** | 其中**高优先级疑似立法技术瑕疵 148 项**、**待核实解释/衔接空白 245 项** |
 
 ## 二、按中国法律部门分册清单（点击直达）
 
 | 法律部门 | 分册核查清单 | 认领复核 Issue（零代码直达） | 待复核总数 | 高优先级疑似硬瑕疵 | 其中两模型独立共识 |
 |---|---|---|---:|---:|---:|
 | **宪法** | [01_constitution.md](01_constitution.md) | [前往认领 #442](https://github.com/lean-cn-law/lean-cn-law/issues/442) | **1** | **0** | 0 |
-| **宪法相关法** | [02_constitutional_related.md](02_constitutional_related.md) | [前往认领 #442](https://github.com/lean-cn-law/lean-cn-law/issues/442) | **46** | **15** | 7 |
-| **民法商法** | [03_civil_commercial.md](03_civil_commercial.md) | [前往认领 #443](https://github.com/lean-cn-law/lean-cn-law/issues/443) | **76** | **24** | 12 |
-| **行政法** | [04_administrative.md](04_administrative.md) | [前往认领 #444](https://github.com/lean-cn-law/lean-cn-law/issues/444) | **95** | **27** | 7 |
-| **经济法** | [05_economic.md](05_economic.md) | [前往认领 #445](https://github.com/lean-cn-law/lean-cn-law/issues/445) | **72** | **41** | 15 |
-| **社会法** | [06_social.md](06_social.md) | [前往认领 #446](https://github.com/lean-cn-law/lean-cn-law/issues/446) | **30** | **12** | 8 |
-| **生态环境法** | [07_ecological_environment.md](07_ecological_environment.md) | [前往认领 #447](https://github.com/lean-cn-law/lean-cn-law/issues/447) | **48** | **17** | 9 |
+| **宪法相关法** | [02_constitutional_related.md](02_constitutional_related.md) | [前往认领 #442](https://github.com/lean-cn-law/lean-cn-law/issues/442) | **44** | **15** | 7 |
+| **民法商法** | [03_civil_commercial.md](03_civil_commercial.md) | [前往认领 #443](https://github.com/lean-cn-law/lean-cn-law/issues/443) | **75** | **24** | 12 |
+| **行政法** | [04_administrative.md](04_administrative.md) | [前往认领 #444](https://github.com/lean-cn-law/lean-cn-law/issues/444) | **91** | **28** | 7 |
+| **经济法** | [05_economic.md](05_economic.md) | [前往认领 #445](https://github.com/lean-cn-law/lean-cn-law/issues/445) | **72** | **42** | 15 |
+| **社会法** | [06_social.md](06_social.md) | [前往认领 #446](https://github.com/lean-cn-law/lean-cn-law/issues/446) | **29** | **12** | 8 |
+| **生态环境法** | [07_ecological_environment.md](07_ecological_environment.md) | [前往认领 #447](https://github.com/lean-cn-law/lean-cn-law/issues/447) | **46** | **17** | 9 |
 | **刑法** | [08_criminal.md](08_criminal.md) | [前往认领 #448](https://github.com/lean-cn-law/lean-cn-law/issues/448) | **12** | **6** | 1 |
-| **诉讼与非诉讼程序法** | [09_procedural.md](09_procedural.md) | [前往认领 #449](https://github.com/lean-cn-law/lean-cn-law/issues/449) | **26** | **4** | 1 |
+| **诉讼与非诉讼程序法** | [09_procedural.md](09_procedural.md) | [前往认领 #449](https://github.com/lean-cn-law/lean-cn-law/issues/449) | **23** | **4** | 1 |
 
 ## 三、全网高优先级重点线索 Top 30（优先复核）
 

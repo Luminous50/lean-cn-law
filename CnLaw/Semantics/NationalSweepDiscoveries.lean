@@ -1,21 +1,21 @@
 /-!
-# 全国 300 部现行法律全量多模型语义扫雷：10 项实锤新发现的 Lean 4 形式化证明
+# 全国 300 部现行法律全量多模型语义扫雷：10 项双模型共识实锤发现的 Lean 4 形式化证明
 
 本模块对 2026 年 12 月全国 300 部现行全国性法律全量语义扫雷（DeepSeek-R1 + Step-5 独立双模型通读、
-确定性原文逐字校验、跨模型对抗盲审及人工法条复核）中确认的 **10 项代表性规范缺陷**给出纯 Lean 4.36.0
-形式化模型、反例证明与修法补丁验证（涵盖跨法条号错位、纯整数无解、同法穷尽清单漏项、行政罚则倒挂、
-罪刑区间倒挂、程序接收主体死锁与合议庭审判长唯一性冲突）：
+确定性原文逐字校验、跨模型对抗盲审）中**全部通过反方盲审且均为双模型独立共识（`CONFIRMED_HIGH` + `dual_model_consensus`）的
+10 项代表性规范缺陷**给出纯 Lean 4.36.0 形式化模型、反例证明与修法补丁验证（涵盖跨法条号错位、纯整数无解、
+严格不等号临界真空、同法穷尽清单漏项、行政罚则倒挂与罪刑区间倒挂）：
 
 1. **《国家赔偿法》第 19 条第（三）项 × 2018《刑事诉讼法》**：援引的 4 个刑诉法条号全部因 2018 年修法顺移错位；
 2. **《选举法》第 31 条第 2 款**：换届间接选举应选 1 名代表时，差额比例（多 1/5 至 1/2）在自然数域严格无解；
-3. **《公司法》（2023）第 161 条 × 第 162 条**：相邻条款的穷尽例外清单漏列第 161 条新增的三项异议股东回购情形；
+3. **《耕地占用税法》第 7 条 × 第 8 条**：第 8 条改变用途补税条款明文限定第 7 条第 1、2 款，漏列第 3、4 款农村居民住宅等减免情形；
 4. **《保险法》（2015）第 159 条**：违法所得 49,999 元罚款上限 30 万元，刚满 50,000 元时反降至 25 万元；
 5. **《刑法》第 333 条第 2 款 × 第 234 条第 1 款**：暴力强迫卖血未致伤最低 5 年，字面转致故意伤害轻伤最高却仅 3 年；
-6. **《农民专业合作社法》第 59 条第 2 款 × 第 62 条**：联合社依法不设理事会时，第 62 条“书面提交理事会”接收主体为空；
-7. **《人民法院组织法》第 30 条第 2 款**：院长与庭长同时参加同一合议庭时，“由一名法官担任”与“均由自己担任”势冲突；
-8. **《证券法》第 103、124 条 × 2023《公司法》**：两处仍援引《公司法》第 146 条，该条在 2023 年修订中已变为类别股表决，原任职禁令已顺移至第 178 条；
-9. **《消费者权益保护法》第 56 条**：无违法所得最高可罚 50 万元，有违法所得 1 元时按 10 倍上限反仅能罚 10 元，在 `(0 元, 5 万元)` 全区间倒挂；
-10. **《特种设备安全法》第 72 条 × 第 90、91 条**：第 72 条明定四级事故，但第 90、91 条单位与主要负责人罚款档位均只列至重大事故，漏列特别重大事故。
+6. **《矿产资源法》（2024 修订）第 64 条**：无证采矿市场价值 99,999 元罚款上限 100 万元，刚满 100,000 元时反降至 50 万元；
+7. **《证券投资基金法》第 58 条**：同条封闭式基金写“达到 80% 以上”（含本数），开放式基金却写“超过最低募集份额总额”（不含本数），恰达最低募集额反被字面排除；
+8. **《证券法》第 103、124 条 × 2023《公司法》**：两处仍援引《公司法》第 146 条（2023 修订后已变为类别股表决），原任职禁令顺移至第 178 条；
+9. **《消费者权益保护法》第 56 条**：无违法所得最高可罚 50 万元，有违法所得 1 元时按 10 倍上限反仅能罚 10 元（在无其他特别法优先适用时，`(0 元, 5 万元)` 全区间倒挂）；
+10. **《特种设备安全法》第 72 条 × 第 90、91 条**：第 72 条明定四级事故，但第 90、91 条本法罚则档位均只列至重大事故，漏列特别重大事故。
 
 全部证明严格零 `sorry`、零自定义 `axiom`，仅依赖标准逻辑公理 `{propext, Classical.choice, Quot.sound}`。
 -/
@@ -126,52 +126,36 @@ theorem election_art31_indirect_patched_always_solvable (seats : Nat) (h : seats
     simp only [indirectElectionPatched, h1, ↓reduceIte, indirectElectionValid]
     omega
 
-/-! ## 三、《公司法》（2023 修订）第 161 条 × 第 162 条：相邻条款穷尽例外清单漏项 -/
+/-! ## 三、《耕地占用税法》（2018）第 7 条 × 第 8 条：改变用途补税条款漏列第 3、4 款法定减免 -/
 
-/-- 股份有限公司异议股东回购或法定回购事由分类。 -/
-inductive ShareBuybackGround where
-  | capitalReduction             -- 第162条第1款第（一）项：减少注册资本
-  | mergerWithShareholderCorp    -- 第162条第1款第（二）项：与持有本公司股份的其他公司合并
-  | employeeIncentive            -- 第162条第1款第（三）项：员工持股计划或股权激励
-  | dissentMergerOrSplit         -- 第162条第1款第（四）项：对合并、分立决议持异议
-  | convertibleBond              -- 第162条第1款第（五）项：转换可转债
-  | listedValueDefense           -- 第162条第1款第（六）项：上市公司维护公司价值及股东权益
-  | art161FiveYearNoDividend     -- 第161条第1款第（一）项：连续五年盈利不分配利润（非公开发行）
-  | art161TransferMajorAssets    -- 第161条第1款第（二）项：转让主要财产（非公开发行）
-  | art161TermExtension          -- 第161条第1款第（三）项：营业期限届满修章存续（非公开发行）
+/-- 《耕地占用税法》第 7 条第 1–4 款明确规定的四类法定免征/减征情形。 -/
+inductive FarmlandTaxReliefTier where
+  | para1MilitarySchoolMedical   -- 第7条第1款：军事设施、学校、幼儿园、福利机构、医疗机构（免征）
+  | para2InfraTransport          -- 第7条第2款：铁路、公路、机场、港口、航道、水利工程（减按2元/㎡）
+  | para3RuralHousing            -- 第7条第3款：农村居民新建自用住宅（减半/搬迁免征）
+  | para4RuralSpecialGroups      -- 第7条第4款：农村烈属、残疾军人、低保户新建自用住宅（免征）
   deriving DecidableEq, Repr
 
-/-- 第 161 条第 1 款赋予非公开发行股份公司异议股东请求回购的法定情形。 -/
-def permittedByCompanyArt161 : ShareBuybackGround → Bool
-  | .art161FiveYearNoDividend  => true
-  | .art161TransferMajorAssets => true
-  | .art161TermExtension       => true
-  | _                          => false
+/-- 第 8 条字面补税追缴范围（仅明文列举“本法第七条第一款、第二款”，税收法定下不得作不利纳税人的类推适用）。 -/
+def farmlandArt8RecaptureLiteral : FarmlandTaxReliefTier → Bool
+  | .para1MilitarySchoolMedical => true
+  | .para2InfraTransport        => true
+  | .para3RuralHousing          => false
+  | .para4RuralSpecialGroups    => false
 
-/-- 第 162 条第 1 款穷尽列举（一）至（六）项的字面除外情形（未列明第 161 条情形）。 -/
-def permittedByCompanyArt162Literal : ShareBuybackGround → Bool
-  | .capitalReduction          => true
-  | .mergerWithShareholderCorp => true
-  | .employeeIncentive         => true
-  | .dissentMergerOrSplit      => true
-  | .convertibleBond           => true
-  | .listedValueDefense        => true
-  | _                          => false
+/-- 严格证明漏项：第 7 条第 3 款与第 4 款减免后改变占地用途（如改为商业经营）的，不在第 8 条字面补税追缴范围内。 -/
+theorem farmlandTax_art8_omits_para3_and_para4 :
+    farmlandArt8RecaptureLiteral .para3RuralHousing = false ∧
+    farmlandArt8RecaptureLiteral .para4RuralSpecialGroups = false := by
+  decide
 
-/-- 第 161 条新增的全部三类异议股东回购情形，按第 162 条第 1 款字面穷尽清单均被禁止，构成同法相邻条款逻辑冲突。 -/
-theorem company_art161_art162_all_three_grounds_conflict (g : ShareBuybackGround)
-    (h : permittedByCompanyArt161 g = true) :
-    permittedByCompanyArt162Literal g = false := by
-  cases g <;> simp_all [permittedByCompanyArt161, permittedByCompanyArt162Literal]
+/-- 修法补丁：将第 8 条改为“依照本法第七条第一款至第四款规定免征或者减征耕地占用税后”后，全部四款法定减免改作他用均纳入补税追缴。 -/
+def farmlandArt8RecapturePatched : FarmlandTaxReliefTier → Bool :=
+  fun _ => true
 
-/-- 修法补丁：在第 162 条第 1 款除外清单中增列第 161 条情形后，第 161 条全部情形均获统一允许。 -/
-def permittedByCompanyArt162Patched (g : ShareBuybackGround) : Bool :=
-  permittedByCompanyArt162Literal g || permittedByCompanyArt161 g
-
-theorem company_art161_art162_patched_consistent (g : ShareBuybackGround)
-    (h : permittedByCompanyArt161 g = true) :
-    permittedByCompanyArt162Patched g = true := by
-  simp [permittedByCompanyArt162Patched, h]
+theorem farmlandTax_art8_patched_covers_all_four_tiers (t : FarmlandTaxReliefTier) :
+    farmlandArt8RecapturePatched t = true := by
+  rfl
 
 /-! ## 四、《保险法》（2015 修正）第 159 条：行政罚款上限轻重倒挂（多赚 1 元反少罚 5 万元） -/
 
@@ -220,14 +204,16 @@ theorem insurance_art159_patchB_monotone (g1 g2 : Nat) (h : g1 ≤ g2) :
 
 /-! ## 五、《刑法》第 333 条第 2 款 × 第 234 条第 1 款：暴力强迫卖血致轻伤字面刑罚倒挂 -/
 
-/-- 暴力强迫卖血后果分级。 -/
+/-- 暴力强迫卖血后果分级。
+注：司法实务与通说通常借体系/目的解释将第 333 条第 2 款按“从一重处断”或仅适用于重伤以上（且量刑不低于基本犯）
+加以补救；本模型刻画的是第 2 款字面“依照本法第二百三十四条的规定定罪处罚”的无条件转致后果与“从一重处断”修法补丁。 -/
 inductive ForcedBloodOutcome where
   | noInjury       -- 未造成伤害：第333条第1款后段，5年至10年有期徒刑（60–120个月）
   | minorInjury    -- 造成轻伤：按第333条第2款字面转致第234条第1款，3年以下（0–36个月）
-  | seriousInjury  -- 造成重伤：转致第234条第2款，3年至10年（36–120个月）
+  | seriousInjury  -- 造成重伤：按第234条第2款前段普通重伤为3年至10年（36–120个月）
   deriving DecidableEq, Repr
 
-/-- 按条文字面转致得到的有期徒刑上下限（单位：月）。 -/
+/-- 按条文字面无条件转致得到的有期徒刑上下限（单位：月）。 -/
 def art333LiteralMonthsRange : ForcedBloodOutcome → Nat × Nat
   | .noInjury      => (60, 120)
   | .minorInjury   => (0, 36)
@@ -239,81 +225,81 @@ theorem criminal_art333_minor_injury_ceiling_below_no_injury_floor :
     (art333LiteralMonthsRange .minorInjury).2 < (art333LiteralMonthsRange .noInjury).1 := by
   decide
 
-/-- 修法/合宪性限缩方案：第 333 条第 2 款明确改为“致人重伤或者死亡，或者依照从一重处断原则”，轻伤仍按强迫卖血罪（60–120 个月）从重处罚，下限不再倒挂。 -/
-def art333PatchedMonthsRange : ForcedBloodOutcome → Nat × Nat
-  | .noInjury      => (60, 120)
-  | .minorInjury   => (60, 120)
-  | .seriousInjury => (60, 120)
+/-- 修法方案（明确“依照处罚较重的规定定罪处罚” / 从一重处断原则）：
+由于第 234 条第 2 款普通重伤下限仍为 36 个月（低于第 333 条第 1 款的 60 个月），仅将第 2 款限缩为“重伤”尚不足以消除下限倒挂；
+只有明确采用“从一重处断”（取强迫卖血罪与故意伤害罪法定刑下限/上限之较重者），方可在轻伤与普通重伤情形下均保证下限不低于 60 个月。 -/
+def art333HeavierRuleMonthsRange (o : ForcedBloodOutcome) : Nat × Nat :=
+  let base := art333LiteralMonthsRange .noInjury
+  let alt  := art333LiteralMonthsRange o
+  (max base.1 alt.1, max base.2 alt.2)
 
 theorem criminal_art333_patched_floor_monotone :
-    (art333PatchedMonthsRange .noInjury).1 ≤ (art333PatchedMonthsRange .minorInjury).1 ∧
-    (art333PatchedMonthsRange .minorInjury).1 ≤ (art333PatchedMonthsRange .seriousInjury).1 := by
+    (art333HeavierRuleMonthsRange .noInjury).1 = 60 ∧
+    (art333HeavierRuleMonthsRange .noInjury).1 ≤ (art333HeavierRuleMonthsRange .minorInjury).1 ∧
+    (art333HeavierRuleMonthsRange .minorInjury).1 ≤ (art333HeavierRuleMonthsRange .seriousInjury).1 := by
   decide
 
-/-! ## 六、《农民专业合作社法》第 59 条第 2 款 × 第 62 条：不设理事会联合社退社接收主体落空 -/
+/-! ## 六、《矿产资源法》（2024 修订）第 64 条：无证采矿十万元临界点罚款上限腰斩（100 万→50 万） -/
 
-/-- 农民专业合作社联合社治理机构配置（第 59 条允许仅设成员大会与理事长，不设理事会）。 -/
-structure CooperativeUnionOrg where
-  hasCouncil : Bool    -- 是否根据需要设立理事会（第59条第2款可选）
-  hasChair   : Bool    -- 是否设有理事长/成员大会代表（第59条第1款必设）
-  deriving DecidableEq, Repr
+/-- 2024 年修订《矿产资源法》第 64 条第 1 款法定罚款上限（单位：分）：
+- 没有采出矿产品或违法采出的矿产品市场价值不足 10 万元（`< 10,000,000` 分）：上限 100 万元（`100,000,000` 分）；
+- 市场价值 10 万元以上（`≥ 10,000,000` 分）：上限为市场价值的 5 倍。 -/
+def mineralArt64MaxFineFen (marketValueFen : Nat) : Nat :=
+  if marketValueFen < 10_000_000 then
+    100_000_000
+  else
+    5 * marketValueFen
 
-/-- 按第 62 条字面（仅向理事会提出书面退社），接收退社申请的法定主体是否实际存在。 -/
-def art62LiteralWithdrawalRecipientExists (org : CooperativeUnionOrg) : Bool :=
-  org.hasCouncil
-
-/-- 补齐同法第 25 条“向理事长或者理事会提出”后的接收主体存在性。 -/
-def art62PatchedWithdrawalRecipientExists (org : CooperativeUnionOrg) : Bool :=
-  org.hasCouncil || org.hasChair
-
-/-- 依法不设理事会（`hasCouncil = false`）的合法联合社，按第 62 条字面无法找到书面退社接收主体。 -/
-theorem coop_art59_art62_no_council_recipient_deadlock (org : CooperativeUnionOrg)
-    (hNoCouncil : org.hasCouncil = false) :
-    art62LiteralWithdrawalRecipientExists org = false := by
-  simp [art62LiteralWithdrawalRecipientExists, hNoCouncil]
-
-/-- 补入“理事长或者理事会”后，只要联合社设有法定理事长或理事会，成员退社申请恒有确定接收主体。 -/
-theorem coop_art62_patched_recipient_always_exists (org : CooperativeUnionOrg)
-    (hChair : org.hasChair = true) :
-    art62PatchedWithdrawalRecipientExists org = true := by
-  simp [art62PatchedWithdrawalRecipientExists, hChair]
-
-/-! ## 七、《人民法院组织法》第 30 条第 2 款：院长与庭长同庭参审时的“双审判长”势冲突 -/
-
-/-- 合议庭参审官员配置。 -/
-structure CollegialPanelOfficers where
-  presidentPresent     : Bool  -- 院长是否参加审理
-  divisionChiefPresent : Bool  -- 庭长是否参加审理
-  deriving DecidableEq, Repr
-
-/-- 按第 30 条第 2 款后句“院长或者庭长参加审理案件时，由自己担任审判长”字面统计必须自任审判长的人数。 -/
-def mandatorySelfPresidingCount (p : CollegialPanelOfficers) : Nat :=
-  (if p.presidentPresent then 1 else 0) + (if p.divisionChiefPresent then 1 else 0)
-
-/-- 院长与庭长同时参加同一合议庭审理时，字面强制自任审判长人数为 2，与前句“由一名法官担任审判长”（人数 = 1）直接冲突。 -/
-theorem courtOrg_art30_dual_presiding_conflict :
-    mandatorySelfPresidingCount ⟨true, true⟩ = 2 ∧
-    mandatorySelfPresidingCount ⟨true, true⟩ ≠ 1 := by
+/-- 精准倒挂反例：违法采出市场价值 99,999 元罚款上限 100 万元；多采 1 元至 100,000 元，罚款上限反腰斩至 50 万元（倒挂 50 万元）。 -/
+theorem mineral_art64_ceiling_inversion_witness :
+    mineralArt64MaxFineFen 9_999_900 = 100_000_000 ∧
+    mineralArt64MaxFineFen 10_000_000 = 50_000_000 ∧
+    mineralArt64MaxFineFen 10_000_000 * 2 = mineralArt64MaxFineFen 9_999_900 := by
   decide
 
-/-- 补入层级优先序（院长优先于庭长）后的唯一审判长指派函数。 -/
-inductive PresidingRole where
-  | courtPresident
-  | divisionChief
-  | designatedJudge
-  deriving DecidableEq, Repr
+/-- 全称倒挂区间刻画：违法采出矿产品市场价值在 `[10 万元, 20 万元)` 区间内的任意数额，罚款上限均严格低于无采出/不足 10 万元时的 100 万元上限。 -/
+theorem mineral_art64_inversion_band (valueFen : Nat)
+    (hLo : 10_000_000 ≤ valueFen) (hHi : valueFen < 20_000_000) :
+    mineralArt64MaxFineFen valueFen < mineralArt64MaxFineFen 0 := by
+  unfold mineralArt64MaxFineFen
+  have hnot : ¬ valueFen < 10_000_000 := by omega
+  simp [hnot]
+  omega
 
-def resolvePresidingJudge (p : CollegialPanelOfficers) : PresidingRole :=
-  if p.presidentPresent then .courtPresident
-  else if p.divisionChiefPresent then .divisionChief
-  else .designatedJudge
+/-- 修法补丁（将定额档分界线由 10 万元调至 20 万元，与 100 万 ÷ 5 对齐）：全称证明全局单调不降。 -/
+def mineralArt64PatchedMaxFineFen (marketValueFen : Nat) : Nat :=
+  if marketValueFen < 20_000_000 then 100_000_000 else 5 * marketValueFen
 
-/-- 按优先序指派后，任意参审组合恒产生唯一确定的审判长角色，且院长与庭长同庭时由院长担任。 -/
-theorem courtOrg_art30_priority_resolves_conflict :
-    resolvePresidingJudge ⟨true, true⟩ = .courtPresident ∧
-    resolvePresidingJudge ⟨false, true⟩ = .divisionChief ∧
-    resolvePresidingJudge ⟨false, false⟩ = .designatedJudge := by
-  decide
+theorem mineral_art64_patched_monotone (v1 v2 : Nat) (h : v1 ≤ v2) :
+    mineralArt64PatchedMaxFineFen v1 ≤ mineralArt64PatchedMaxFineFen v2 := by
+  unfold mineralArt64PatchedMaxFineFen
+  split <;> split <;> omega
+
+/-! ## 七、《证券投资基金法》第 58 条：开放式基金“超过最低募集份额总额”临界点含本数冲突 -/
+
+/-- 《证券投资基金法》第 58 条同一句中对两类基金募集达标条件的字面表述差异：
+- 封闭式基金：“达到准予注册规模的百分之八十以上”（含本数，`raised ≥ threshold`）；
+- 开放式基金：“超过准予注册的最低募集份额总额”（严格大于，`raised > minShares`）。 -/
+def closedEndFundMeetsThreshold (raised threshold : Nat) : Bool :=
+  decide (raised ≥ threshold)
+
+def openEndFundMeetsLiteral (raised minShares : Nat) : Bool :=
+  decide (raised > minShares)
+
+/-- 严格证明边界排斥：当开放式基金恰好募集到“准予注册的最低募集份额总额”（`raised = minShares`）时，
+封闭式口径达标，而开放式字面“超过”却判定为未达标。 -/
+theorem fundLaw_art58_exact_minimum_excluded_by_strict_gt (minShares : Nat) :
+    closedEndFundMeetsThreshold minShares minShares = true ∧
+    openEndFundMeetsLiteral minShares minShares = false := by
+  simp [closedEndFundMeetsThreshold, openEndFundMeetsLiteral]
+
+/-- 修法补丁：将开放式基金措辞与同条封闭式基金统一为“达到准予注册的最低募集份额总额以上”（`≥`）后，恰达最低募集额即合法成立。 -/
+def openEndFundMeetsPatched (raised minShares : Nat) : Bool :=
+  decide (raised ≥ minShares)
+
+theorem fundLaw_art58_patched_includes_minimum (raised minShares : Nat) (h : raised ≥ minShares) :
+    openEndFundMeetsPatched raised minShares = true := by
+  simp [openEndFundMeetsPatched, h]
 
 /-! ## 八、《证券法》第 103、124 条 × 2023《公司法》第 146 / 178 条：任职禁令援引条号错位 -/
 
@@ -348,7 +334,7 @@ theorem securities_art103_art124_patched_valid :
 
 /-! ## 九、《消费者权益保护法》第 56 条：零违法所得最高罚 50 万元，有 1 元违法所得反仅最高罚 10 元 -/
 
-/-- 《消费者权益保护法》第 56 条法定罚款上限（单位：分）：
+/-- 《消费者权益保护法》第 56 条兜底罚款上限（适用前提：其他有关法律、法规未对处罚机关和处罚方式另作规定；单位：分）：
 - 没有违法所得（`illegalGainFen = 0`）：上限 50 万元（`50,000,000` 分）；
 - 有违法所得（`illegalGainFen > 0`）：上限为违法所得的 10 倍。 -/
 def consumerArt56MaxFineFen (illegalGainFen : Nat) : Nat :=
@@ -384,7 +370,10 @@ theorem consumer_art56_patched_monotone (g1 g2 : Nat) (h : g1 ≤ g2) :
 
 /-! ## 十、《特种设备安全法》第 72 条 × 第 90、91 条：四级事故体系在罚则中漏列“特别重大事故” -/
 
-/-- 《特种设备安全法》第 72 条规定的四级特种设备事故等级。 -/
+/-- 《特种设备安全法》第 72 条规定的四级特种设备事故等级。
+注：实务中发生特别重大事故时，执法机关通常转而援引 2021 年修正《安全生产法》第 95 条、第 114 条处罚
+（其中主要负责人年收入罚款档位已调整为 40%/60%/80%/100%）；但《特种设备安全法》本法第 90、91 条穷尽列举止于重大事故，
+自身仍存在显性档位漏项。 -/
 inductive SpecialEquipAccidentLevel where
   | general        -- 一般事故
   | larger         -- 较大事故
@@ -406,13 +395,13 @@ def specialEquipArt91ChiefIncomePct : SpecialEquipAccidentLevel → Option Nat
   | .major         => some 60
   | .extraordinary => none
 
-/-- 严格证明漏项：第 72 条明确确立的“特别重大事故”在第 90 条与第 91 条中均无对应罚款档位。 -/
+/-- 严格证明漏项：第 72 条明确确立的“特别重大事故”在本法第 90 条与第 91 条中均无对应罚款档位。 -/
 theorem specialEquip_art90_art91_omit_extraordinary :
     specialEquipArt90UnitFineRangeWan .extraordinary = none ∧
     specialEquipArt91ChiefIncomePct .extraordinary = none := by
   decide
 
-/-- 修法补丁：按《安全生产法》梯度增补第（四）项特别重大事故档位后，全部四级事故均获覆盖且罚款单调递增。 -/
+/-- 修法补丁：增补第（四）项特别重大事故档位（并可同步衔接 2021 年《安全生产法》第 95 条 100% 顶档）后，全部四级事故均获覆盖且罚款严格递增。 -/
 def specialEquipArt90PatchedMinWan : SpecialEquipAccidentLevel → Nat
   | .general       => 10
   | .larger        => 20
@@ -423,7 +412,7 @@ def specialEquipArt91PatchedPct : SpecialEquipAccidentLevel → Nat
   | .general       => 30
   | .larger        => 40
   | .major         => 60
-  | .extraordinary => 80
+  | .extraordinary => 100
 
 theorem specialEquip_patched_all_four_levels_strictly_increasing :
     specialEquipArt90PatchedMinWan .general < specialEquipArt90PatchedMinWan .larger ∧

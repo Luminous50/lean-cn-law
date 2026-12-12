@@ -86,7 +86,7 @@
 
 | 适合角色 | 立即可认领的高价值方向 | 入口与产出位置 |
 |---|---|---|
-| **法学研究者 / 律师 / 法学院师生** | **300 部法律全量语义扫雷分部门复核（零代码门槛，评论区直接认领）**：逐条复核跨模型盲审留存的 406 项线索（含 146 项高优先级疑似瑕疵），核对配套司法解释并给出定性 | [宪法与相关法 #442](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [民法商法 #443](https://github.com/lean-cn-law/lean-cn-law/issues/443) · [行政法 #444](https://github.com/lean-cn-law/lean-cn-law/issues/444) · [经济法 #445](https://github.com/lean-cn-law/lean-cn-law/issues/445) · [社会法 #446](https://github.com/lean-cn-law/lean-cn-law/issues/446) · [生态环境法 #447](https://github.com/lean-cn-law/lean-cn-law/issues/447) · [刑法 #448](https://github.com/lean-cn-law/lean-cn-law/issues/448) · [诉讼程序法 #449](https://github.com/lean-cn-law/lean-cn-law/issues/449) · [分册总览](../reports/national_300_semantic_audit/README.md) |
+| **法学研究者 / 律师 / 法学院师生** | **300 部法律全量语义扫雷分部门复核（零代码门槛，评论区直接认领）**：逐条复核跨模型盲审留存的 393 项线索（含 148 项高优先级疑似瑕疵），核对配套司法解释并给出定性 | [宪法与相关法 #442](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [民法商法 #443](https://github.com/lean-cn-law/lean-cn-law/issues/443) · [行政法 #444](https://github.com/lean-cn-law/lean-cn-law/issues/444) · [经济法 #445](https://github.com/lean-cn-law/lean-cn-law/issues/445) · [社会法 #446](https://github.com/lean-cn-law/lean-cn-law/issues/446) · [生态环境法 #447](https://github.com/lean-cn-law/lean-cn-law/issues/447) · [刑法 #448](https://github.com/lean-cn-law/lean-cn-law/issues/448) · [诉讼程序法 #449](https://github.com/lean-cn-law/lean-cn-law/issues/449) · [分册总览](../reports/national_300_semantic_audit/README.md) |
 | **法学 × Lean 联合贡献者** | **两高司法解释深度形式化与案例反演校准（M3.5）**：选取民商、刑法、劳动、破产、行政诉讼高频司法解释建立可执行 Lean 模型，并用指导性案例/脱敏裁判文书在 `scripts/judgments/` 编写反演校准脚本 | [`scripts/judgments/`](../scripts/judgments/) · [`docs/interpretation-crosscheck.md`](interpretation-crosscheck.md) |
 | **地方规则与合规实务贡献者** | **部门规章与跨省市地方性法规专题对照（M3.6）**：围绕劳动社保、税费征收、市场准入、交通保险等专题，将多省市地方配套规则与上位全国性法律放入同一契约横向比对 | 参照已合入的上海/深圳/北京规则模块与 `CnLaw/Kernel/InterpretiveAuthority.lean` |
 | **形式化与软件工程贡献者** | **批量编译器、Z3 求解与行政法规扩展（M3.3–M3.4）**：扩展 `scripts/norm_batch.py` 全量 `Norm` IR 编译、对接 Z3 数值断崖自动扫描、并将静态体检推广至 600+ 部国务院行政法规 | [`scripts/norm_batch.py`](../scripts/norm_batch.py) · [`scripts/national_batch_audit.py`](../scripts/national_batch_audit.py) |
@@ -97,7 +97,7 @@
 - [x] **历史版本与立法权限基石**：《劳动合同法》2007/2012 两版按日期定位与修法映射已跑通；2023 年修正《立法法》120 条已逐条核验法源与权限边界。[劳动合同法沿革](https://github.com/lean-cn-law/lean-cn-law/pull/54) · [立法法核验](https://github.com/lean-cn-law/lean-cn-law/pull/57) · [逐条核验表](legislation-law.md)
 - [x] **跨法条冲突与跨库标识样例**：已跑通两组 Z3 + Lean 跨条文冲突见证（《劳动合同法》第 42/44/45 条及《民法典》第 1121 条），并公开跨库定位与发现表字段样例。[冲突检验](rule-pairs.md) · [跨库标识样例](external-identifiers.md)
 - [x] **批量语料导入适配器（对接 `lexifina/china-law`）**：已落地 `scripts/national_batch_audit.py`，以固定提交 `lexifina/china-law@8cfb75cfc5` 对账全国人大 310 部现行有效法律目录（通过 Git 历史日期回溯清零全部 138 处单版本目录缺失元数据，精确匹配 292 部、识别 10 部随 2026《生态环境法典》第 1242 条废止并产出 10 条上游勘误/对账清单）。[全网静态体检报告](../reports/national_310_static_audit.md) · [上游勘误清单](../reports/china_law_upstream_errata.md)
-- [x] **大规模分片与自动化注册底座**：已完成 `lakefile.toml` 部门分包构建、`CnLaw/Generated/CompanyLawPart*.lean` 266 条分片、AST 级 `maxRecDepth` 检查、以及 `scripts/sync_registry.py` 全自动模块注册与状态同步。[部门构建检查](../scripts/check_department_builds.py)
+- [x] **大规模分片与自动化注册底座**：已完成 `lakefile.toml` 部门分包构建、`CnLaw/Generated/CompanyLaw/Part*.lean` 266 条分片、AST 级 `maxRecDepth` 检查、以及 `scripts/sync_registry.py` 全自动模块注册与状态同步。[部门构建检查](../scripts/check_department_builds.py)
 
 #### M3.2（v0.4，全国性法律已完成；行政法规待扩展）：全网“零大模型”机械体检
 - [x] **全国 300 部现行法律跨法引用图谱与过时引用扫描**：已完成全部 300 部现行全国性法律（23,257 条、37,866 款、3,503 处显式引用）零大模型确定性扫描，检出 137 处高信号静态问题（含 23 处现行法正文仍援引已废止旧法、1 处全半角括号失衡、98 处过时机构名称与 15 组跨法定义差异），在 250 处变异注入基准上实现 100.0% 召回率，其中 24 项结论由 `CnLaw/Generated/NationalAudit310.lean` 证成。[全网静态体检报告](../reports/national_310_static_audit.md)
@@ -107,7 +107,7 @@
 
 #### M3.3（v0.5，进行中）：全量多模型语义扫雷与 `Norm` IR 防幻觉编译
 - [x] **统一类型化规范原语与多解释内核**：已落地 `CnLaw/Kernel/Norm.lean`、`CnLaw/Kernel/Fault.lean`、`CnLaw/Kernel/RulePair.lean`、`CnLaw/Kernel/Interpretation.lean` 与 `CnLaw/Kernel/InterpretiveAuthority.lean` 五大通用内核底座。
-- [x] **300 部现行全国性法律全量双模型语义扫雷 + 跨模型对抗盲审**：已通过 `scripts/national_semantic_sweep.py` 完成全部 300 部现行全国性法律（23,257 条、854 个语篇单元）的双推理模型独立通读、确定性逐字原文校验门禁（1,384/1,398 通过，合并为 1,192 项独立候选，含 174 项双模型共识）与跨模型盲审淘汰（前置筛除 786 项假阳性与有意留白，留存 **406 项**待法学复核线索，含 **146 项高优先级硬瑕疵**），并将首批 **10 项**跨部门实锤发现（26 条公开定理）写进 `CnLaw/Semantics/NationalSweepDiscoveries.lean`。[全量语义扫雷总览](../reports/national_300_semantic_audit/README.md) · [首批 10 项 Lean 证明](../CnLaw/Semantics/NationalSweepDiscoveries.lean)
+- [x] **300 部现行全国性法律全量双模型语义扫雷 + 跨模型对抗盲审**：已通过 `scripts/national_semantic_sweep.py` 完成全部 300 部现行全国性法律（23,257 条、854 个语篇单元）的双推理模型独立通读、确定性逐字原文校验门禁（1,384/1,398 通过，合并为 1,192 项独立候选，含 174 项双模型共识）与 100% 零报错跨模型盲审淘汰（前置筛除 799 项假阳性与有意留白，留存 **393 项**待法学复核线索，含 **148 项高优先级硬瑕疵**），并将首批 **10 项**双模型共识实锤发现（27 条公开定理）写进 `CnLaw/Semantics/NationalSweepDiscoveries.lean`。[全量语义扫雷总览](../reports/national_300_semantic_audit/README.md) · [首批 10 项 Lean 证明](../CnLaw/Semantics/NationalSweepDiscoveries.lean)
 - [x] **`Norm` IR 试点验证**：完成《个人所得税法》与《劳动合同法》39 条中文 `Norm` IR 试点（39/39 通过三道 Fail-Closed 门禁并产出 117 项 `by decide` 证明，对抗幻觉拦截率 100%）。[试点报告](../results/norm_pilot/compiler_report.json)
 - [ ] **全国性法律全量 `Norm` IR 结构体编译与 1,800 条金标准评测**：将 `scripts/run_norm_llm_batch.py` + `scripts/norm_batch.py` 扩展至全部支柱法典，生成机器可组合的规范中间表示。
 
@@ -161,7 +161,7 @@
 | **14. 民事程序与多元解纷** | 民事诉讼法、仲裁法、人民调解法、涉外民事关系法律适用法 | 专属管辖与协议管辖优先级、举证/上诉/再审期限与涉外准据法冲突规则 |
 | **15. 地方实施与跨地区比较** | 地方立法条例、同一全国性法律在多省市的配套实施法规 | 固定日期与同一组事实，比对地方配套法规与上位法授权边界 |
 
-**认领方式**：基础设施贡献者可直接认领 **M3.1–M3.4** 的批量流水线与编译器任务；法学与领域贡献者可直接从 **M3.5** 的候选缺陷队列或上述 15 条赛道认领单条高价值规则的深度验证（提 Issue 注明目标条款、官方来源与预期算例即可启动）。
+**认领方式**：基础设施贡献者可直接认领 **M3.1–M3.4** 的批量流水线与编译器任务；法学与领域贡献者可直接从 **M3.5–M3.6** 的分部门候选队列（#442–#449）或上述 15 条赛道认领深度验证、司法解释建模、案例反演或地方规则对照（提 Issue 注明目标条款、官方来源与预期算例即可启动）。
 
 ---
 

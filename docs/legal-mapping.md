@@ -1634,17 +1634,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 全国 300 部现行法律语义扫雷的 10 项新发现
 
-2026 年 12 月针对 300 部现行全国性法律（23,257 条，锁定 `lexifina/china-law@8cfb75cfc5`）开展双推理模型通读、逐字原文校验与跨模型盲审后，对首批确认的 10 项跨部门规范缺陷建立纯 Lean 4.36.0 模型与修法补丁证明（共 26 条公开定理，均纳入 `CnLaw/AxiomAudit.lean` 全量审计）。[Lean 模型](../CnLaw/Semantics/NationalSweepDiscoveries.lean) · [分部门核查清单](../reports/national_300_semantic_audit/README.md)
+2026 年 12 月针对 300 部现行全国性法律（23,257 条，锁定 `lexifina/china-law@8cfb75cfc5`）开展双推理模型通读、逐字原文校验与跨模型盲审后，对首批全部通过反方盲审且均为双模型独立共识（`CONFIRMED_HIGH` + `dual_model_consensus`）的 10 项跨部门规范缺陷建立纯 Lean 4.36.0 模型与修法补丁证明（共 27 条公开定理，均纳入 `CnLaw/AxiomAudit.lean` 全量审计）。[Lean 模型](../CnLaw/Semantics/NationalSweepDiscoveries.lean) · [分部门核查清单](../reports/national_300_semantic_audit/README.md)
 
 | 涉及法律与条款 | 问题类型与核验内容 | Lean 公开定理（`CnLaw.Semantics.NationalSweepDiscoveries.*`） |
 |---|---|---|
 | 《国家赔偿法》第 19 条第（三）项 × 2018《刑事诉讼法》 | 所引第 15、173(2)、273(2)、279 条在 2018 年刑诉法中全部顺移错位；改引第 16、177(2)、284(2)、290 条后 4/4 命中免责实体条文。 | `stateComp_art19_all_four_refs_shifted`、`stateComp_art19_ref15_hits_plea_leniency`、`stateComp_art19_patched_all_four_valid` |
 | 《选举法》第 31 条第 2 款 | 换届间接选举应选 1 名代表时 `6n ≤ 5c ∧ 2c ≤ 3n` 无自然数解；对比 2 名唯一解与直接选举恒有解，并证明单名额补丁对任意 `n ≥ 1` 恒有解。 | `election_art31_indirect_one_seat_no_solution`、`election_art31_indirect_two_seats_unique_three`、`election_art31_direct_always_solvable`、`election_art31_indirect_patched_always_solvable` |
-| 《公司法》（2023）第 161 条 × 第 162 条 | 第 161 条新增 3 项非公开发行异议回购情形全部漏列于紧邻的第 162 条第 1 款 6 项穷尽除外清单；增列后逻辑一致。 | `company_art161_art162_all_three_grounds_conflict`、`company_art161_art162_patched_consistent` |
+| 《耕地占用税法》（2018）第 7 条 × 第 8 条 | 第 8 条改变用途补税明文限定第 7 条第 1、2 款，漏列第 3 款农村住宅与第 4 款农村困难群体减免；扩至第 1–4 款后全覆盖。 | `farmlandTax_art8_omits_para3_and_para4`、`farmlandTax_art8_patched_covers_all_four_tiers` |
 | 《保险法》（2015）第 159 条 | 违法所得 49,999 元上限 30 万元、50,000 元反降至 25 万元（`[5 万, 6 万)` 全区间倒挂）；25 万封顶与 6 万分界两套补丁全称单调。 | `insurance_art159_ceiling_inversion_witness`、`insurance_art159_inversion_band`、`insurance_art159_patchA_monotone`、`insurance_art159_patchB_monotone` |
-| 《刑法》第 333 条第 2 款 × 第 234 条第 1 款 | 暴力强迫卖血未致伤下限 60 个月，字面转致故意伤害轻伤上限反为 36 个月（倒挂 24 个月）；限缩至重伤/从一重处断后下限单调。 | `criminal_art333_minor_injury_ceiling_below_no_injury_floor`、`criminal_art333_patched_floor_monotone` |
-| 《农民专业合作社法》第 59 条第 2 款 × 第 62 条 | 联合社合法不设理事会时，第 62 条字面“向理事会书面申请”无接收主体；比照第 25 条补入理事长后恒有确定接收主体。 | `coop_art59_art62_no_council_recipient_deadlock`、`coop_art62_patched_recipient_always_exists` |
-| 《人民法院组织法》第 30 条第 2 款 | 院长与庭长同庭参审时，字面强制自任审判长人数为 2，与前句唯一审判长冲突；补入“院长优先于庭长”顺序后恒唯一确定。 | `courtOrg_art30_dual_presiding_conflict`、`courtOrg_art30_priority_resolves_conflict` |
+| 《刑法》第 333 条第 2 款 × 第 234 条第 1 款 | 暴力强迫卖血未致伤下限 60 个月，字面转致故意伤害轻伤上限反为 36 个月（倒挂 24 个月）；明确采用“从一重处断”后轻伤与普通重伤下限均不低于 60 个月。 | `criminal_art333_minor_injury_ceiling_below_no_injury_floor`、`criminal_art333_patched_floor_monotone` |
+| 《矿产资源法》（2024）第 64 条 | 无证采矿市场价值 99,999 元上限 100 万元、100,000 元反降至 50 万元（`[10 万, 20 万)` 全区间倒挂）；分界线调至 20 万元后全称单调。 | `mineral_art64_ceiling_inversion_witness`、`mineral_art64_inversion_band`、`mineral_art64_patched_monotone` |
+| 《证券投资基金法》第 58 条 | 封闭式基金写“达到 80% 以上”（`≥`），开放式基金却写“超过最低募集份额总额”（`>`），恰达最低募集额本身反被字面排除；统一为 `≥` 后消除冲突。 | `fundLaw_art58_exact_minimum_excluded_by_strict_gt`、`fundLaw_art58_patched_includes_minimum` |
 | 《证券法》第 103、124 条 × 2023《公司法》 | 两处仍静态援引《公司法》第 146 条（2023 年修订后已改为类别股表决），改引第 178 条后全部精确命中董监高任职禁令。 | `securities_art103_art124_company_ref_shifted`、`securities_art103_art124_patched_valid` |
-| 《消费者权益保护法》第 56 条 | 零违法所得上限 50 万元，有 1 元违法所得按 10 倍上限反仅 10 元（`(0, 5 万)` 全区间倒挂）；低额兜底扩至不足 5 万元后全称单调。 | `consumer_art56_one_yuan_inversion_witness`、`consumer_art56_inversion_band`、`consumer_art56_patched_monotone` |
-| 《特种设备安全法》第 72 条 × 第 90、91 条 | 第 72 条明定四级事故，但第 90、91 条单位与主要负责人罚款档位均漏列特别重大事故；补齐第四档后四级严格递增。 | `specialEquip_art90_art91_omit_extraordinary`、`specialEquip_patched_all_four_levels_strictly_increasing` |
+| 《消费者权益保护法》第 56 条 | 在无其他特别法优先适用时，零违法所得上限 50 万元，有 1 元违法所得按 10 倍上限反仅 10 元（`(0, 5 万)` 全区间倒挂）；低额兜底扩至不足 5 万元后全称单调。 | `consumer_art56_one_yuan_inversion_witness`、`consumer_art56_inversion_band`、`consumer_art56_patched_monotone` |
+| 《特种设备安全法》第 72 条 × 第 90、91 条 | 第 72 条明定四级事故，但第 90、91 条本法罚则档位均漏列特别重大事故（实务须援引《安全生产法》补救）；补齐第四档后四级严格递增。 | `specialEquip_art90_art91_omit_extraordinary`、`specialEquip_patched_all_four_levels_strictly_increasing` |

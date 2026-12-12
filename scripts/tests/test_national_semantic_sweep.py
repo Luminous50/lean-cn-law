@@ -10,8 +10,9 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from national_batch_audit import StatuteRecord  # noqa: E402
-from national_semantic_sweep import extract_json_object, normalize_zh, verify_and_merge_candidates  # noqa: E402
+from national_semantic_sweep import export_reports, extract_json_object, normalize_zh, verify_and_merge_candidates  # noqa: E402
 from parsers import Article, Paragraph  # noqa: E402
+import tempfile
 
 
 class NationalSemanticSweepGateTests(unittest.TestCase):
@@ -120,6 +121,51 @@ class NationalSemanticSweepGateTests(unittest.TestCase):
         self.assertTrue(cands[0]["dual_model_consensus"])
         self.assertEqual(cands[0]["sources"], ["deepseek", "step5"])
         self.assertEqual(normalize_zh("a \u3000 b\nc"), "abc")
+
+    def test_export_reports_excludes_skeptic_error_fail_closed(self) -> None:
+        enriched = [
+            {
+                "id": "ok1",
+                "department": "刑法",
+                "short_title": "刑法",
+                "articles": [333],
+                "primary_article": 333,
+                "category": "arithmetic_cliff_or_inversion",
+                "headline": "倒挂",
+                "quote": "以暴力、威胁方法强迫他人出卖血液的",
+                "counterexample": "轻伤低于未致伤",
+                "analysis": "分析",
+                "sources": ["deepseek", "step5"],
+                "dual_model_consensus": True,
+                "verdict": "CONFIRMED_HIGH",
+                "confidence": 0.94,
+                "skeptic_reason": "成立",
+                "skeptic_error": None,
+            },
+            {
+                "id": "err1",
+                "department": "刑法",
+                "short_title": "刑法",
+                "articles": [1],
+                "primary_article": 1,
+                "category": "logical_contradiction_or_deadlock",
+                "headline": "超时未审",
+                "quote": "为了惩罚犯罪",
+                "counterexample": "无",
+                "analysis": "无",
+                "sources": ["deepseek"],
+                "dual_model_consensus": False,
+                "verdict": "SKEPTIC_ERROR",
+                "confidence": 0.0,
+                "skeptic_reason": "",
+                "skeptic_error": "HTTP 522",
+            },
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            summary = export_reports(enriched, {"raw_emitted": 2, "unique_verified_candidates": 2}, 10, Path(tmp))
+            self.assertEqual(summary["survived_for_expert_review"], 1)
+            self.assertEqual(summary["confirmed_high_priority"], 1)
+            self.assertEqual(summary["skeptic_error_count"], 1)
 
 
 if __name__ == "__main__":
