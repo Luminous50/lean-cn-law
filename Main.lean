@@ -138,6 +138,16 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已知哺乳两名10个月婴儿，未确认同次多胞胎生育：{describe (assess (some true) (some [10, 10]) none)}"
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
+open CnLaw.Semantics.FuneralAllowanceChoice in
+private def showFuneralChoice : IO Unit := do
+  IO.println "《社会保险法》第49条第2款（三项资格均已核定）"
+  let options : List (String × Scheme) :=
+    [("基本养老", .pension), ("工伤", .workInjury), ("失业", .unemployment)]
+  for (label, scheme) in options do
+    let some fen := selectedFen exampleFen (assess (some inScope) (single scheme))
+      | throw (IO.userError "丧葬补助金单选应通过")
+    IO.println s!"    - 单选{label}保险丧葬补助金：{formatFen fen}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -682,6 +692,7 @@ def main : IO Unit := do
     let payment := describeBasis (d.map (·.paymentBasisThisMonth))
     let note := if d == some .recalculateAtFiveYears then "（本月重新核算）" else ""
     IO.println s!"    - 剩余 {remaining} 月：核算依据 {calculation}{note}，当月发放依据 {payment}"
+  showFuneralChoice
   IO.println "《企业职工基本养老保险遗属待遇暂行办法》第4–6条（在职、因病或非因工死亡）"
   for months in [59, 60] do
     let c := CnLaw.Semantics.NonWorkDeathSurvivorBenefits.thresholdExample months

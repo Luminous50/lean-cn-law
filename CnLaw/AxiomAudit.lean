@@ -458,6 +458,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.target_provisions_pinned
 #print axioms CnLaw.Semantics.NonWorkDeathSurvivorBenefits.acceptance_examples
 
+-- Social Insurance Law, Article 49(2)
+#print axioms CnLaw.Semantics.FuneralAllowanceChoice.pending_iff
+#print axioms CnLaw.Semantics.FuneralAllowanceChoice.outside_scope
+#print axioms CnLaw.Semantics.FuneralAllowanceChoice.accept_iff
+#print axioms CnLaw.Semantics.FuneralAllowanceChoice.reject_iff
+#print axioms CnLaw.Semantics.FuneralAllowanceChoice.free_choice
+#print axioms CnLaw.Semantics.FuneralAllowanceChoice.selected_none_iff
+#print axioms CnLaw.Semantics.FuneralAllowanceChoice.display_boundary
+#print axioms CnLaw.Semantics.FuneralAllowanceChoice.article_pinned
+#print axioms CnLaw.Semantics.FuneralAllowanceChoice.acceptance_examples
+
 -- Annual leave: eligibility and exact whole-year transfer comparison.
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.statutory_days_eligible
 #print axioms CnLaw.Semantics.AnnualLeaveTransfer.uncertain_or_inconsistent
