@@ -2962,3 +2962,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_shares_conserved
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_bad_faith_bars_good_faith_relief
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_liability_iff
+
+-- 民事诉讼法第 165、166、169 条及民诉法解释的小额诉讼规则
+#print axioms CnLaw.Semantics.SmallClaims.published_first
+#print axioms CnLaw.Semantics.SmallClaims.fallback
+#print axioms CnLaw.Semantics.SmallClaims.partition
+#print axioms CnLaw.Semantics.SmallClaims.cent_boundaries
+#print axioms CnLaw.Semantics.SmallClaims.exclusion_priority
+#print axioms CnLaw.Semantics.SmallClaims.invalid_iff
+#print axioms CnLaw.Semantics.SmallClaims.outcome
+#print axioms CnLaw.Semantics.SmallClaims.exit_iff
+#print axioms CnLaw.Semantics.SmallClaims.counterclaim_exit
+#print axioms CnLaw.Semantics.SmallClaims.objection_review
+#print axioms CnLaw.Semantics.SmallClaims.tenWan

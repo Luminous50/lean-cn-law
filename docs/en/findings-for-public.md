@@ -908,6 +908,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can agreement bring RMB 200,000.01 within small claims?
+
+Assume a local annual average wage of RMB 100,000 for employed persons and an otherwise eligible simple monetary claim before a basic people's court or its dispatched tribunal. Small claims procedure applies by law at RMB 50,000 and requires both parties' agreement at RMB 200,000. Both routes give finality at first instance. One more fen exceeds the ceiling even with agreement.
+
+The amount is only one condition. A counterclaim during proceedings forces the court to leave small claims and apply other summary rules or transfer by ruling if ordinary procedure is required. See the [model of Civil Procedure Law Articles 165, 166 and 169 and the related interpretation](legal-mapping.md#small-claims-finality-at-first-instance-and-mandatory-exit).
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

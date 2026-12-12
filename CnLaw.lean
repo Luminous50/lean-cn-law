@@ -238,6 +238,7 @@ import CnLaw.Semantics.ShanghaiDisabilityFund
 import CnLaw.Semantics.ShanghaiMaternityBenefit
 import CnLaw.Semantics.ShanghaiResidentPensionSubsidy
 import CnLaw.Semantics.ShanghaiTransitionalPension
+import CnLaw.Semantics.SmallClaims
 import CnLaw.Semantics.SmallLowProfitCIT
 import CnLaw.Semantics.SpousalJointDebt
 import CnLaw.Semantics.StateCompensationDiscretion

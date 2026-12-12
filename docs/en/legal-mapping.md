@@ -1918,3 +1918,21 @@ Corpus source: `corpus/civil_code_general.md` (Art. 171, lines 629-635; all four
 | Art. 171(4): fault-based split where the relative knew or ought to have known (shares conserved to 100%) | `actorFaultShare` | `art171_fault_shares_conserved`, `art171_fault_liability_iff` |
 
 **Scope boundaries:** Good faith, notice form and arrival, calendar adjustments for the thirty-day window, factual determination of performance interest and damages, and fault apportionment remain external. Dates are compared as absolute whole days on one timeline; the window is modeled as receipt day plus 30 as the last ratifiable day, while period commencement (Arts. 200-201) and holiday extension (Art. 203) are parameterized by `CivilTimeLimits.lean` as a `Calendar` input and determined there. Complementary to same-batch `self-dealing-agency` (Art. 168); non-overlapping with `ContractTermination.lean` (Arts. 563-566).
+
+## Small claims, finality at first instance and mandatory exit
+
+[SmallClaims.lean](../../CnLaw/Semantics/SmallClaims.lean) independently implements the rules indexed by national Norm items i_265–267 and i_270–271 in `Procedural.S003`. It applies Articles 165, 166 and 169 of the [Civil Procedure Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html) (fifth amendment in 2023, effective 1 January 2024) and Articles 271–273 and 278–279 of the [Supreme People's Court interpretation](https://ipc.court.gov.cn/zh-cn/news/view-6228.html) ([2022 revision](https://www.court.gov.cn/zixun/xiangqing/353731.html), effective 10 April). This verifies a procedural distinction without alleging a defect.
+
+The model covers basic people's courts and their dispatched tribunals. Article 273 separately allows maritime courts to use small claims for maritime and maritime commercial cases, outside this scope. Inputs establish whether the claim seeks payment of money, the facts and respective rights and obligations are clear, the dispute is minor and summary procedure is available (see Articles 256–257 of the interpretation). Any Article 166 bar prevails even with agreement. The bars cover personal relations, determination of property title, a foreign element, required valuation or appraisal, a disputed prelitigation valuation or appraisal, a party of unknown whereabouts, a counterclaim and other unsuitability (`exclusion_priority`).
+
+In fen, A is the amount in dispute and W is the published average annual wage of employed persons for the previous year in the relevant province, autonomous region or municipality directly under the central government. Only before publication does the latest earlier published year apply. The caller verifies region, years and publication status. A missing or zero selected wage prevents classification (`published_first`, `fallback`, `invalid_iff`). A zero claim tests arithmetic only and implies nothing about admissibility.
+
+| Otherwise eligible and W positive | Small claims procedure | W of RMB 100,000 |
+|---|---|---|
+| 2A ≤ W | Applies by law, final at first instance | RMB 50,000 |
+| 2A > W and A ≤ 2W | Requires both parties' agreement, then equally final at first instance | RMB 200,000 |
+| A > 2W | Unavailable even with agreement | RMB 200,000.01 |
+
+`partition` and `outcome` characterize the three mutually exclusive and exhaustive intervals and the effect of agreement in both directions. `cent_boundaries` checks the last whole fen at each limit and the next fen, including odd wages in fen. `tenWan` reproduces the table.
+
+For a pending small claim, `during` returns only the next procedural step. A court finding of unsuitability or a sustained objection requires exit. A counterclaim during proceedings forces exit to other summary rules if available, or transfer by ruling when ordinary procedure is required (`exit_iff`, `counterclaim_exit`). Absent independent grounds for exit, an objection raised before the hearing requires review and, if unfounded, dismissal of the objection by ruling (`objection_review`). Late objections, concurrent rulings, recording oral rulings, dispensing with proof and retrial are outside scope.
