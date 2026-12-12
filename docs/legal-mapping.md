@@ -4977,3 +4977,19 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 1188、1189 条：100,000 元损害支付顺位、尽职减轻与委托监护两态具体算例 | `wardPaidFen`, `guardianGapFen`, `entrusteeLiable` | `art1188_payment_and_mitigation_concrete`, `art1189_delegation_fault_concrete` |
 
 **建模边界：**本模块不建模监护人是否尽到监护职责或受托人过错程度的个案事实认定，不建模减轻责任的具体比例裁量，亦不建模《民法典侵权责任编解释（一）》第 4–10 条涉及的共同被告列明、被监护人必需生活费与义务教育费用保留及监护人与受托人内部追偿比例。与既有 `LiabilityBoundaries.lean`、`MultipleTortfeasors.lean`、`PersonalInjuryDamages.lean` 及 `TrafficCompensationOrder.lean` 条文不重叠、分工互补。
+
+---
+
+## 《民法典》用人单位、劳务派遣、个人劳务与承揽侵权责任（`CnLaw/Semantics/CivilCommercial/Tort/EmployerLiabilityMatrix.lean`）
+
+语料依据：`corpus/civil_code_tort.md`（第一千一百九十一条、第一千一百九十二条、第一千一百九十三条，第 87–95 行，全条逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1191 条第 1 款：用人单位担责、故意或重大过失追偿要件、一般过失不得追偿及 `none` 追偿上限保留 | `FaultLevel`, `isIntentOrGrossNegligence`, `EmployerTortCase`, `employerLiable`, `employerCanRecoverFromStaff`, `employerRecoveryCeilingFen` | `art1191_employer_liable_iff`, `art1191_employer_recovery_iff`, `art1191_slight_fault_bars_recovery`, `art1191_recovery_ceiling_none_preserved` |
+| 第 1191 条第 2 款：劳务派遣用工单位担责与派遣单位过错担责 | `usingEntityLiable`, `dispatchAgencyLiable` | `art1191_dispatch_liability_allocation`, `art1191_dispatch_agency_no_fault_exempt` |
+| 第 1192 条：个人劳务致害追偿、自身受损按过错分担金额守恒与第三人致害补偿及 `none` 追偿上限 | `PersonalServiceCase`, `serviceRecipientLiableForThirdParty`, `recipientCanRecoverFromProvider`, `providerSelfBurdenFen`, `recipientSelfBurdenFen`, `thirdPartyRecoveryCeilingFen` | `art1192_recipient_liable_and_recovery_iff`, `art1192_self_harm_split_conserved`, `art1192_third_party_dual_claim_and_recovery`, `art1192_third_party_recovery_none_preserved` |
+| 第 1193 条：承揽定作人原则免责、定作/指示/选任三类过错计数守恒与单项充分 | `ContractingFaultProfile`, `ContractingTortCase`, `establishedOrderingFaultCount`, `unestablishedOrderingFaultCount`, `orderingPartyLiable` | `art1193_ordering_party_default_exempt`, `art1193_ordering_party_liable_iff`, `art1193_fault_partition_conserved`, `art1193_each_fault_sufficient` |
+| 第 1191–1193 条：100,000 元追偿、劳务派遣、自身受损分担与承揽选任过错具体算例 | `employerRecoveryCeilingFen`, `providerSelfBurdenFen`, `orderingPartyLiable` | `art1191_1192_employer_and_service_concrete`, `art1193_contracting_fault_concrete` |
+
+**建模边界：**本模块不建模“执行工作任务”、一般过失与重大过失的个案事实认定，不建模劳务派遣单位与定作人承担“相应的责任”的具体比例裁量，亦不建模第三人致提供劳务一方损害时接受劳务一方补偿数额的裁量。与既有 `LiabilityBoundaries.lean`、`MultipleTortfeasors.lean`、`PersonalInjuryDamages.lean` 及 `TrafficCompensationOrder.lean` 条文不重叠、分工互补。
