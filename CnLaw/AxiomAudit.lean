@@ -2962,3 +2962,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_shares_conserved
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_bad_faith_bars_good_faith_relief
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_liability_iff
+
+-- 刑事诉讼法第55、56、60条
+#print axioms CnLaw.Semantics.CriminalEvidence.statement_excluded_iff
+#print axioms CnLaw.Semantics.CriminalEvidence.exhibit_excluded_iff
+#print axioms CnLaw.Semantics.CriminalEvidence.unresolved_exhibit_excluded
+#print axioms CnLaw.Semantics.CriminalEvidence.passes_iff
+#print axioms CnLaw.Semantics.CriminalEvidence.excluded_batch_irrelevant
+#print axioms CnLaw.Semantics.CriminalEvidence.only_confessions_block
+#print axioms CnLaw.Semantics.CriminalEvidence.without_confession
+#print axioms CnLaw.Semantics.CriminalEvidence.document_boundary

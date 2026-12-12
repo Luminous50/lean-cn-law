@@ -1194,3 +1194,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Can a confession alone support conviction after the only document is excluded?
+
+Under [Articles 55, 56 and 60 of the Criminal Procedure Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html) (2018 revision), consider a lawfully obtained confession and one document. The court must exclude the document if collection violated procedure, the violation may seriously impair judicial fairness and neither correction nor a reasonable explanation is possible. The confession alone cannot support conviction and punishment. Effective correction or a reasonable explanation removes this ground for exclusion. Remaining reasonable doubt still bars conviction.
+
+[Lean proofs](../../CnLaw/Semantics/CriminalEvidence.lean) cover any number of excluded items. An empty record and confessions alone both fail (`only_confessions_block`). Without a confession, reliable and sufficient other evidence can support conviction and punishment (`without_confession`). The document scenario is checked by `document_boundary`. Passing this test does not compel conviction.
