@@ -3000,3 +3000,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 著作权法第十八条、实施条例第十二条
+#print axioms CnLaw.Semantics.EmploymentWork.outside_iff
+#print axioms CnLaw.Semantics.EmploymentWork.split_iff
+#print axioms CnLaw.Semantics.EmploymentWork.ordinary_iff
+#print axioms CnLaw.Semantics.EmploymentWork.restriction_iff
+#print axioms CnLaw.Semantics.EmploymentWork.sharing_iff
+#print axioms CnLaw.Semantics.EmploymentWork.no_bar_iff
+#print axioms CnLaw.Semantics.EmploymentWork.nonordinary
+#print axioms CnLaw.Semantics.EmploymentWork.rights_invariant
+#print axioms CnLaw.Semantics.EmploymentWork.delivery_to_expiry

@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does copyright change two years after delivery?
+
+An employee writes an ordinary manuscript as part of their duties. The organization prints it in a handbook. At 23 months after delivery, the author needs the organization's consent to license a third party to use it in the same way. With consent, the parties share the proceeds in agreed proportions. Once the two-year period has expired (input 24) and at 25 months, this restriction under Article 18(1) has ended. Copyright remains with the author. Other licensing conditions require separate review. For works under Article 18(2), the author retains attribution alone and expiry does not transfer the remaining rights to the author. [Rule check](../../CnLaw/Semantics/EmploymentWork.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

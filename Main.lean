@@ -138,6 +138,19 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已知哺乳两名10个月婴儿，未确认同次多胞胎生育：{describe (assess (some true) (some [10, 10]) none)}"
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
+private def showCivilCodeDemos : IO Unit := do
+  CnLaw.Semantics.StatutoryOffset.demoOutput
+  CnLaw.Semantics.DebtAssignmentNotice.demoOutput
+  CnLaw.Semantics.ThirdPartyFraudVoidable.demoOutput
+  CnLaw.Semantics.ContractFormationTiming.demoOutput
+  CnLaw.Semantics.OfferWithdrawalPriority.demoOutput
+  CnLaw.Semantics.ShamContractHiddenAct.demoOutput
+  CnLaw.Semantics.DuressRevocableWindow.demoOutput
+  CnLaw.Semantics.ConditionsFabricated.demoOutput
+  CnLaw.Semantics.UnauthorizedAgencyTriple.demoOutput
+  CnLaw.Semantics.SelfDealingAgency.demoOutput
+  CnLaw.Semantics.DamageMitigationSplit.demoOutput
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -741,15 +754,6 @@ def main : IO Unit := do
   IO.println s!"    - 第573条风险承担: 第9日债务人 vs 第10日债权人 vs 未交付: {repr (CnLaw.Semantics.PerformanceDeposit.riskBearerAt ⟨true, 10⟩ 9)} / {repr (CnLaw.Semantics.PerformanceDeposit.riskBearerAt ⟨true, 10⟩ 10)} / {repr (CnLaw.Semantics.PerformanceDeposit.riskBearerAt ⟨false, 10⟩ 2000)}"
   IO.println s!"    - 第574条拒绝领取(未履行未担保) vs 已担保第1826日领取: {repr (CnLaw.Semantics.PerformanceDeposit.creditorMayWithdraw ⟨true, false, false⟩ 0 1826)} / {repr (CnLaw.Semantics.PerformanceDeposit.creditorMayWithdraw ⟨true, false, true⟩ 0 1826)} | 五年悬崖第1826 vs 第1827日: {CnLaw.Semantics.PerformanceDeposit.claimRightAlive 0 1826} / {CnLaw.Semantics.PerformanceDeposit.claimRightAlive 0 1827}"
   IO.println s!"    - 第574条书面放弃+负担费用取回 vs 未负担费用: {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, true⟩)} / {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, false⟩)}"
-  CnLaw.Semantics.StatutoryOffset.demoOutput
-  CnLaw.Semantics.DebtAssignmentNotice.demoOutput
-  CnLaw.Semantics.ThirdPartyFraudVoidable.demoOutput
-  CnLaw.Semantics.ContractFormationTiming.demoOutput
-  CnLaw.Semantics.OfferWithdrawalPriority.demoOutput
-  CnLaw.Semantics.ShamContractHiddenAct.demoOutput
-  CnLaw.Semantics.DuressRevocableWindow.demoOutput
-  CnLaw.Semantics.ConditionsFabricated.demoOutput
-  CnLaw.Semantics.UnauthorizedAgencyTriple.demoOutput
-  CnLaw.Semantics.SelfDealingAgency.demoOutput
-  CnLaw.Semantics.DamageMitigationSplit.demoOutput
+  showCivilCodeDemos
+  CnLaw.Semantics.EmploymentWork.demoOutput
   IO.println "======================================================================"
