@@ -3000,3 +3000,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Insurance Law art. 65 and SPC Interpretation IV art. 15
+#print axioms CnLaw.Semantics.LiabilityInsurance.unpaid_bar
+#print axioms CnLaw.Semantics.LiabilityInsurance.mayFindDelay_iff
+#print axioms CnLaw.Semantics.LiabilityInsurance.outside_iff
+#print axioms CnLaw.Semantics.LiabilityInsurance.duty_iff
+#print axioms CnLaw.Semantics.LiabilityInsurance.claim_iff
+#print axioms CnLaw.Semantics.LiabilityInsurance.unresolved_iff
+#print axioms CnLaw.Semantics.LiabilityInsurance.discretion
+#print axioms CnLaw.Semantics.LiabilityInsurance.claim_bounds
+#print axioms CnLaw.Semantics.LiabilityInsurance.one_fen_short
+#print axioms CnLaw.Semantics.LiabilityInsurance.full_claim_iff
+#print axioms CnLaw.Semantics.LiabilityInsurance.request_redirects

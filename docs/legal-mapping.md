@@ -528,6 +528,16 @@
 
 <!-- phase:v0.3 -->
 
+## 责任保险的直付请求与第三者直索
+
+[《中华人民共和国保险法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html)（2015 年 4 月 24 日第三次修正）第十八条第四款、第六十五条第一至四款与[最高人民法院保险法解释（四）](https://www.court.gov.cn/zixun/xiangqing/110571.html)第十四、十五条。解释自 2018 年 9 月 1 日施行，[修正决定第二十项](https://www.court.gov.cn/fabu/xiangqing/282631.html)自 2021 年 1 月 1 日施行，仅改引言和第二条。本专题限适用修正文本的案件，排除第二十一条所列施行前已终审的再审情形。
+
+`CnLaw/Semantics/LiabilityInsurance.lean` 以分计。外部先确认普通责任保险、单一第三者受损、责任已确定、风险在承保范围、保险人尚未赔付。排除交强险、免赔和其他给付调整。依合同约定，给付为责任额与限额的较小值。第一款依法律或约定直接赔付的许可另行判断。
+
+- `outside_iff` 将零责任、零限额及已有赔偿（含部分赔偿）送回另行核查。`unpaid_bar` 独立于诉讼，检验第三款对未赔时向被保险人支付任何正额保险金的禁止。未命中该条件不表示准许付款。
+- `duty_iff`、`request_redirects` 核验第二款的请求直付义务。`mayFindDelay_iff` 区分零付款与不履行，以第三者起诉时的请求状态和两种被告组合检验第十五条。`discretion`、`claim_iff`、`unresolved_iff` 区分可认定与已认定。仅模拟该认定路径，未决保留其他依据。
+- `claim_bounds`、`full_claim_iff`、`one_fen_short` 证明直索额为正、不超过两项上限，在第十五条条件满足且法院据此认定怠于请求后，限额覆盖责任时可全额直索，少一分即不能全额直索。责任 800 万分、限额 500 万分时，认定怠于请求后直索 500 万分。本项为规则核验。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## How much can the injured third party claim from the liability insurer?
+
+An insured owes one injured party RMB 80,000. The risk falls within ordinary liability cover with a limit of RMB 50,000 and no deductible or other adjustment. While the insured has paid nothing, the insurer must withhold payment to the insured. If the insured requests direct payment, the insurer must pay RMB 50,000 to the injured party.
+
+Suppose the insured fails to perform and has yet to request direct payment when the injured party names the insurer as the sole defendant or names both the insurer and the insured as co-defendants. The court may find that the insured neglected to request payment. With that finding, the injured party may claim RMB 50,000 directly from the insurer. Filing alone does not compel the finding or shift the excess RMB 30,000 to the insurer.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
