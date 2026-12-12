@@ -1620,6 +1620,20 @@ State Council Document Guo Fa [2005] No. 38 was issued and took effect on 3 Dece
 
 For the same RMB 139,000 balance, age 60 gives a divisor of 139 months and RMB 1,000 per month. Age 62 gives a divisor of 125 months and RMB 1,112 per month. Both cases are checked by `same_balance_examples`. The caller verifies schedule applicability and approved age. The model does not determine retirement eligibility or timing under the gradual or flexible retirement arrangements in force from 1 January 2025, compute basic or transitional pension components, or determine the duration of payments. It does not characterize an unresolved case as a defect. [Gradual retirement decision](../../corpus/gradual_retirement_decision.md) · [Payment months are not benefit duration](https://www.cqspb.gov.cn/bm/qrlsbj_63800/bmzn_63827/sbfw_63828/202112/t20211201_10058898.html) · [Lean model](../../CnLaw/Semantics/EmployeePensionPaymentMonths.lean)
 
+## Maternity leave for difficult deliveries and multiple births
+
+Article 7(1) of the *Special Provisions on Labor Protection of Female Employees* (State Council Order No. 619, promulgated and effective April 28, 2012). [Official text](https://xzfg.moj.gov.cn/front/law/detail?LawID=343) · [Corpus](../../corpus/women_workers_protection.md#L29) · [Lean model](../../CnLaw/Semantics/MaternityLeave.lean)
+
+The model assumes coverage, delivery difficulty and the number of infants in one delivery are established. It applies the two increases independently and adds both when both conditions hold.
+
+| Rule | Theorems |
+|---|---|
+| A singleton birth without difficulty gives 98 days. A difficult delivery adds 15 days once. Each infant after the first adds another 15 days. | `singleton`, `difficult_adds_fifteen`, `additional_infant`, `twins` |
+| Taking 0 to 15 days before delivery reduces only the base balance. Days taken plus days remaining equal the total. | `prenatal_within_base`, `prenatal_conservation` |
+| `totalDays` returns no result only for zero infants. `remainingDays` also excludes prenatal allocations above 15 days. These inputs are outside the calculation. | `total_none_iff`, `remaining_none_iff` |
+
+The model excludes miscarriage leave under paragraph 2, local extensions and maternity allowances.
+
 ## Breastfeeding work schedules and time for multiple births
 
 The *Special Provisions on Labor Protection of Female Employees* (State Council Order No. 619) were promulgated and took effect on 28 April 2012. The corpus preserves all 16 articles and the appendix. The semantic model covers only the two paragraphs of Article 9. [Ministry of Justice, National Database of Administrative Regulations](https://xzfg.moj.gov.cn/front/law/detail?LawID=343) · [Pinned corpus](../../corpus/women_workers_protection.md) · [Lean model](../../CnLaw/Semantics/BreastfeedingProtection.lean)

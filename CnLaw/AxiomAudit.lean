@@ -2781,3 +2781,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+-- 《女职工劳动保护特别规定》第七条第一款
+#print axioms CnLaw.Semantics.MaternityLeave.total_none_iff
+#print axioms CnLaw.Semantics.MaternityLeave.remaining_none_iff
+#print axioms CnLaw.Semantics.MaternityLeave.singleton
+#print axioms CnLaw.Semantics.MaternityLeave.difficult_adds_fifteen
+#print axioms CnLaw.Semantics.MaternityLeave.additional_infant
+#print axioms CnLaw.Semantics.MaternityLeave.prenatal_within_base
+#print axioms CnLaw.Semantics.MaternityLeave.prenatal_conservation
+#print axioms CnLaw.Semantics.MaternityLeave.twins

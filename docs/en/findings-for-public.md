@@ -1083,6 +1083,10 @@ This verifies the current local rule in Parts III–V of Hu Ren She Gui [2026] N
 
 Rule verification. With the schedule confirmed to apply and the same RMB 139,000 balance, approved age 60 yields a divisor of 139 months and RMB 1,000 per month. Approved age 62 yields a divisor of 125 months and RMB 1,112 per month. The number of months is a divisor, not the payment duration. [Provisions, proofs and scope](legal-mapping.md#employee-personal-account-pension-payment-months)
 
+## How much maternity leave follows a difficult twin delivery?
+
+Under Article 7(1) of the *Special Provisions on Labor Protection of Female Employees*, the total is **128 days**. A difficult delivery adds 15 days to the base 98, and the second infant adds another 15. The base already includes up to 15 days before delivery. Taking all 15 leaves 113 days. This calculation covers only that paragraph. [Rule and proofs](legal-mapping.md#maternity-leave-for-difficult-deliveries-and-multiple-births)
+
 ## Breastfeeding work schedules and time
 
 This verifies the existing rule. An employer must provide two hours within working time each day for a worker breastfeeding both ten-month-old twins and must not extend her working hours or schedule night work. Breastfeeding one infant under one gives one hour. The model no longer triggers Article 9 protection once the infant turns one and no other infant qualifies. [Provisions, proofs and scope](legal-mapping.md#breastfeeding-work-schedules-and-time-for-multiple-births)

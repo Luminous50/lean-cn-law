@@ -1620,6 +1620,20 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 同为 139,000 元储存额，60 周岁对应 139 个月、1,000 元/月，62 周岁对应 125 个月、1,112 元/月。由 `same_balance_examples` 复核。适用该表与退休年龄由调用方先核实，2025 年 1 月 1 日起施行的渐进式延迟退休及其弹性安排不由本模型推算。不计算基础养老金、过渡性养老金或发放期限，也不将待核归为漏洞。 [渐进式延迟退休决定](../corpus/gradual_retirement_decision.md) · [计发月数不等于领取期限](https://www.cqspb.gov.cn/bm/qrlsbj_63800/bmzn_63827/sbfw_63828/202112/t20211201_10058898.html) · [Lean 模型](../CnLaw/Semantics/EmployeePensionPaymentMonths.lean)
 
+## 难产与多胞胎产假叠加
+
+《女职工劳动保护特别规定》第 7 条第 1 款（国务院令第 619 号，2012 年 4 月 28 日公布施行）。[国家行政法规库](https://xzfg.moj.gov.cn/front/law/detail?LawID=343) · [语料](../corpus/women_workers_protection.md#L29) · [Lean 模型](../CnLaw/Semantics/MaternityLeave.lean)
+
+以适用本款、难产与否及同次生育婴儿数均已查明为前提。模型将两处增加产假的规定分别适用，条件同时满足时累加。
+
+| 规则 | 定理 |
+|---|---|
+| 普通单胎 98 天。难产加 15 天，与婴儿数无关。同次生育从第二名婴儿起每名再加 15 天。 | `singleton`、`difficult_adds_fifteen`、`additional_infant`、`twins` |
+| 产前已休 0 至 15 天只从基础天数中扣除。已休与剩余之和等于总天数。 | `prenatal_within_base`、`prenatal_conservation` |
+| `totalDays` 仅在婴儿数为零时返回空值。`remainingDays` 还排除超过 15 天的产前份额。空值表示本模型不计算。 | `total_none_iff`、`remaining_none_iff` |
+
+不涉及第 2 款流产假、地方延长假或生育津贴。
+
 ## 哺乳期排班限制和多胞胎哺乳时间
 
 《女职工劳动保护特别规定》（国务院令第 619 号）于 2012 年 4 月 28 日公布并施行。语料收录 16 条及附录，语义限第 9 条两款。[司法部国家行政法规库](https://xzfg.moj.gov.cn/front/law/detail?LawID=343) · [锁定语料](../corpus/women_workers_protection.md) · [Lean 模型](../CnLaw/Semantics/BreastfeedingProtection.lean)
