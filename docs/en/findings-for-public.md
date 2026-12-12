@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Domestic work injury insurance during an overseas posting
+
+An employee has worked abroad on assignment for 18 months and legally cannot join the local work injury insurance scheme. Under [Article 44](https://xzfg.moj.gov.cn/front/law/detail?LawID=610) of the Work Injury Insurance Regulations (2010 revision, effective 1 January 2011), the domestic relationship is **not suspended**. The duration alone does not determine the result. A missing enrolment record alone does not establish inability to enrol. [Lean](../../CnLaw/Semantics/WorkInjuryOverseas.lean) · `unable_eighteen_months`
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

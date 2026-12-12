@@ -2538,6 +2538,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConstructionWageAdvance.art30_clears_full_wages
 #print axioms CnLaw.Semantics.ConstructionWageAdvance.acceptance
 
+-- 工伤保险条例第四十四条
+#print axioms CnLaw.Generated.work_injury_regulation_article_44_numbering_ok
+#print axioms CnLaw.Generated.work_injury_regulation_article_44_increasing_ok
+#print axioms CnLaw.Semantics.WorkInjuryOverseas.article_path
+#print axioms CnLaw.Semantics.WorkInjuryOverseas.suspended_iff
+#print axioms CnLaw.Semantics.WorkInjuryOverseas.not_suspended_iff
+#print axioms CnLaw.Semantics.WorkInjuryOverseas.outside_iff
+#print axioms CnLaw.Semantics.WorkInjuryOverseas.review_iff
+#print axioms CnLaw.Semantics.WorkInjuryOverseas.duration_irrelevant
+#print axioms CnLaw.Semantics.WorkInjuryOverseas.unable_eighteen_months
+
 -- Integrated from PR #353
 #print axioms CnLaw.Generated.work_injury_regulation_article_35_numbering_ok
 #print axioms CnLaw.Generated.work_injury_regulation_article_35_increasing_ok

@@ -1892,6 +1892,25 @@
       "bytes": 7120,
       "lines": 107,
       "document_number": "中华人民共和国国务院令第619号"
+    },
+    {
+      "id": "work_injury_regulation_article_44",
+      "local_file": "corpus/work_injury_regulation_article_44.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=610",
+      "title_zh": "工伤保险条例（第四十四条节录）",
+      "title_en": "Work Injury Insurance Regulations (Article 44 excerpt)",
+      "norm_level": "adminRegulation",
+      "enacted_date": "2003-04-27",
+      "amended_date": "2010-12-20",
+      "effective_date": "2011-01-01",
+      "expected_start_article": 44,
+      "parent_law_id": null,
+      "sha256": "894e97a9237cd149df74ae3e3f10712ec5912ea73b48c0796c52c0575297f370",
+      "bytes": 519,
+      "lines": 9,
+      "document_number": "中华人民共和国国务院令第586号（修改决定）"
     }
   ],
   "historical_editions": [

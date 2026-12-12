@@ -138,6 +138,18 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已知哺乳两名10个月婴儿，未确认同次多胞胎生育：{describe (assess (some true) (some [10, 10]) none)}"
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
+private def showWorkInjuryInsurance : IO Unit := do
+  let allowance := 500_000
+  for pension in [420_000, 500_000, 550_000] do
+    let .applies payment := CnLaw.Semantics.WorkInjuryRetirementSupplement.assess
+        ⟨some .one, some true, some allowance, some pension⟩
+      | throw (IO.userError "已核实工伤伤残等级和退休待遇的算例应适用第三十五条第（三）项")
+    IO.println s!"    - 工伤保险条例第35条第（三）项：原月伤残津贴 {formatFen allowance}，月基本养老金 {formatFen payment.basicPensionFen}。原津贴停发后支付 {formatFen payment.continuingAllowanceFen}，基金补差 {formatFen payment.fundSupplementFen}，合计 {formatFen payment.totalFen}。"
+  let .notSuspended := CnLaw.Semantics.WorkInjuryOverseas.assess
+      ⟨some true, none, .unable, 18⟩
+    | throw (IO.userError "派遣出境工作且不能参加当地工伤保险时，国内关系应不中止")
+  IO.println "    - 工伤保险条例第44条：派遣出境工作18个月，依法不能参加当地工伤保险，国内工伤保险关系不中止。"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -703,12 +715,7 @@ def main : IO Unit := do
   IO.println ""
   showArbitrationFinality
   showConstructionWageAdvance
-  let allowance := 500_000
-  for pension in [420_000, 500_000, 550_000] do
-    let .applies payment := CnLaw.Semantics.WorkInjuryRetirementSupplement.assess
-        ⟨some .one, some true, some allowance, some pension⟩
-      | throw (IO.userError "已核实工伤伤残等级和退休待遇的算例应适用第三十五条第（三）项")
-    IO.println s!"    - 工伤保险条例第35条第（三）项：原月伤残津贴 {formatFen allowance}，月基本养老金 {formatFen payment.basicPensionFen}。原津贴停发后支付 {formatFen payment.continuingAllowanceFen}，基金补差 {formatFen payment.fundSupplementFen}，合计 {formatFen payment.totalFen}。"
+  showWorkInjuryInsurance
   showMedicalLeave
   showShanghaiTransitionalPension
   showBreastfeedingProtection

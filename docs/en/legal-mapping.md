@@ -528,6 +528,19 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Domestic work injury insurance during an overseas posting
+
+[Article 44 of the Work Injury Insurance Regulations](https://xzfg.moj.gov.cn/front/law/detail?LawID=610), amended by State Council Order No. 586 on 20 December 2010, effective 1 January 2011. The model concerns an employee posted abroad for work who already has a domestic work injury insurance relationship.
+
+- A confirmed exclusion falls outside the model. Unclear scope always requires review, even if local participation is impossible.
+- For an employee within scope, the domestic relationship is suspended if the law of the destination country or region requires local participation and the employee has enrolled.
+- For an employee within scope who legally cannot participate locally, the domestic relationship remains in effect regardless of the general duty to enrol.
+- All other cases require review, including voluntary enrolment and failure to enrol despite a duty and the ability to do so. The model does not resolve when suspension takes effect in a case of noncompliance.
+
+The applicable foreign law, any treaty exemption and the facts of participation must be established for the same period. Holding these facts fixed, changing the number of completed months (including zero) leaves the result unchanged.
+
+[Lean](../../CnLaw/Semantics/WorkInjuryOverseas.lean) · `suspended_iff` · `not_suspended_iff` · `outside_iff` · `review_iff` · `duration_irrelevant`
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`
