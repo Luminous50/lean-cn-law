@@ -1017,6 +1017,10 @@ For one transfer with basis 100, a first receipt of 40 leaves basis 60 and no ta
 
 In the hypothetical 75-day delay, the same 27 March declaration has opposite outcomes under the two anchor readings. If the gift was known before death but the notice-of-death date is missing, the case reading still uses death and the draft reading remains unresolved. [Rules, examples and assumptions](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#legacy-acceptance-and-parties-to-proceedings)
 
+## How long must the employment contract run for a six-month assignment?
+
+Under Article 5 of the Interim Provisions on Labor Dispatch, a written fixed-term employment contract between the agency and worker for 24 months exactly meets the two-year minimum for a six-month assignment. A 23-month contract falls one month short. Extending the assignment cannot make up that month. This check covers only contract form, type and term.
+
 ## Labor Dispatch 10% Cap
 
 This verifies the existing rule. With 90 direct hires and 10 dispatched workers, the ratio is exactly 10%. Adding one dispatched worker raises it to 11/101, above the cap. Nominally outsourced staff found to be dispatched count in both numerator and denominator. Genuine outsourcing is excluded, and statutory ratio exemptions are treated separately. [Provisions, proofs and scope](legal-mapping.md#labor-dispatch-10-cap-and-article-25-exemptions)

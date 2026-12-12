@@ -364,6 +364,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.NonFullTimeWork.payment_cycle_boundary
 #print axioms CnLaw.Semantics.NonFullTimeWork.independent_checks_example
 
+-- Labor dispatch contracts (Interim Provisions Art. 5)
+#print axioms CnLaw.Semantics.LaborDispatchContract.assignment_independent
+#print axioms CnLaw.Semantics.LaborDispatchContract.scope_checks
+#print axioms CnLaw.Semantics.LaborDispatchContract.form_checks
+#print axioms CnLaw.Semantics.LaborDispatchContract.zero_requires_review
+#print axioms CnLaw.Semantics.LaborDispatchContract.meets_iff
+#print axioms CnLaw.Semantics.LaborDispatchContract.tooShort_iff
+#print axioms CnLaw.Semantics.LaborDispatchContract.month_boundary
+
 -- Labor dispatch ratio (Interim Provisions Arts. 4, 25 and 27)
 #print axioms CnLaw.Semantics.LaborDispatchRatio.ordinary_needs_counts
 #print axioms CnLaw.Semantics.LaborDispatchRatio.unconfirmed_scope_requires_review
