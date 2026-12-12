@@ -2895,3 +2895,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_independent_of_surface
 #print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_evasion_mandatory_branch
 #print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_evasion_approval_branch
+
+-- 欠薪名单信用修复与移出（第 11–14、16、17 条）
+#print axioms CnLaw.Semantics.WageListCreditRepair.removal_iff
+#print axioms CnLaw.Semantics.WageListCreditRepair.expiry_boundary
+#print axioms CnLaw.Semantics.WageListCreditRepair.revocation_iff
+#print axioms CnLaw.Semantics.WageListCreditRepair.revocation_steps
+#print axioms CnLaw.Semantics.WageListCreditRepair.application_iff
+#print axioms CnLaw.Semantics.WageListCreditRepair.first_anniversary
+#print axioms CnLaw.Semantics.WageListCreditRepair.intake_cases
+#print axioms CnLaw.Semantics.WageListCreditRepair.passes_iff
+#print axioms CnLaw.Semantics.WageListCreditRepair.repeat_blocks
+#print axioms CnLaw.Semantics.WageListCreditRepair.intake_boundary
+#print axioms CnLaw.Semantics.WageListCreditRepair.decision_boundary
+#print axioms CnLaw.Semantics.WageListCreditRepair.grant_effects
