@@ -1,4 +1,4 @@
-import CnLaw.Generated.CompanyLaw
+import CnLaw.Generated.CivilCommercial.CompanyLaw
 import CnLaw.Generated.CivilCodeContracts
 import CnLaw.Generated.CorpusDigests
 import CnLaw.Kernel.Organization
