@@ -6562,3 +6562,23 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.PensionFifteenYearThreshold.art16_shortfall_paths_exhaustive
 #print axioms CnLaw.Semantics.PensionFifteenYearThreshold.art16_179_vs_180_months_concrete
 #print axioms CnLaw.Semantics.PensionFifteenYearThreshold.art16_age_enrollment_and_none_concrete
+
+-- 《民法典》继承编遗产管理人顺位、职责、过错责任与报酬守恒（第 1145–1149 条）
+#print axioms CnLaw.Semantics.EstateAdministrator.art1145_executor_first
+#print axioms CnLaw.Semantics.EstateAdministrator.art1145_heirs_elected_second
+#print axioms CnLaw.Semantics.EstateAdministrator.art1145_joint_heirs_third
+#print axioms CnLaw.Semantics.EstateAdministrator.art1145_public_agency_fourth
+#print axioms CnLaw.Semantics.EstateAdministrator.art1145_roles_exhaustive
+#print axioms CnLaw.Semantics.EstateAdministrator.art1146_dispute_enables_court_application
+#print axioms CnLaw.Semantics.EstateAdministrator.art1147_six_duties_conserved
+#print axioms CnLaw.Semantics.EstateAdministrator.art1147_duty_item_injective
+#print axioms CnLaw.Semantics.EstateAdministrator.art1148_intent_with_harm_liable
+#print axioms CnLaw.Semantics.EstateAdministrator.art1148_gross_negligence_with_harm_liable
+#print axioms CnLaw.Semantics.EstateAdministrator.art1148_ordinary_negligence_not_liable
+#print axioms CnLaw.Semantics.EstateAdministrator.art1148_no_harm_not_liable
+#print axioms CnLaw.Semantics.EstateAdministrator.art1148_liability_iff
+#print axioms CnLaw.Semantics.EstateAdministrator.art1149_unspecified_fee_preserved_none
+#print axioms CnLaw.Semantics.EstateAdministrator.art1149_fee_within_estate_preserved
+#print axioms CnLaw.Semantics.EstateAdministrator.art1149_remuneration_fen_conserved
+#print axioms CnLaw.Semantics.EstateAdministrator.art1145_art1146_cascade_concrete
+#print axioms CnLaw.Semantics.EstateAdministrator.art1148_art1149_liability_and_fee_concrete
