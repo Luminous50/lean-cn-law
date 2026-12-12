@@ -2820,3 +2820,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+-- 《社会保险经办条例》第十条
+#print axioms CnLaw.Semantics.SocialRegistration.outsideScope_iff
+#print axioms CnLaw.Semantics.SocialRegistration.cleared_iff
+#print axioms CnLaw.Semantics.SocialRegistration.outstanding_iff
+#print axioms CnLaw.Semantics.SocialRegistration.oneFen_blocks
+#print axioms CnLaw.Semantics.SocialRegistration.notStarted_iff
+#print axioms CnLaw.Semantics.SocialRegistration.within_limit
+#print axioms CnLaw.Semantics.SocialRegistration.past_limit
+#print axioms CnLaw.Semantics.SocialRegistration.deadline_boundary

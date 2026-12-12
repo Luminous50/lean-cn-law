@@ -138,6 +138,11 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已知哺乳两名10个月婴儿，未确认同次多胞胎生育：{describe (assess (some true) (some [10, 10]) none)}"
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
+open CnLaw.Semantics.SocialRegistration in
+private def showSocialRegistration : IO Unit := do
+  let r := Request.employerCancellation ⟨0, 0, 10000⟩
+  IO.println s!"    - 社会保险经办条例第10条，仅余罚款100元，第10/11个工作日办结 {repr (check r (.completed 10))} / {repr (check r (.completed 11))}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -712,6 +717,7 @@ def main : IO Unit := do
   showMedicalLeave
   showShanghaiTransitionalPension
   showBreastfeedingProtection
+  showSocialRegistration
   IO.println "《民法典》第641-643条所有权保留买卖：登记对抗、取回事由与75%悬崖、回赎与再出卖清算"
   IO.println s!"    - 第641条登记对抗(未登记×善意 / 已登记×善意 / 未登记×恶意): {repr (CnLaw.Semantics.RetentionOfTitleSale.canOpposeThirdParty false true)} / {repr (CnLaw.Semantics.RetentionOfTitleSale.canOpposeThirdParty true true)} / {repr (CnLaw.Semantics.RetentionOfTitleSale.canOpposeThirdParty false false)}"
   IO.println s!"    - 买卖合同解释第26条75%悬崖(总价100万, 已付749999 / 750000 / 750001): {repr (CnLaw.Semantics.RetentionOfTitleSale.retrievalBarredBy75Percent 749999 1000000)} / {repr (CnLaw.Semantics.RetentionOfTitleSale.retrievalBarredBy75Percent 750000 1000000)} / {repr (CnLaw.Semantics.RetentionOfTitleSale.retrievalBarredBy75Percent 750001 1000000)}"
