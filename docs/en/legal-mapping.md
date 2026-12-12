@@ -4848,3 +4848,18 @@ Corpus source: `corpus/civil_code_family_interp1.md` (Art. 29, lines 113 and 115
 | Share conservation in fen, `none` isolation, and concrete examples | `allocatedSharesFen`, `contributionFen` | `art29_allocated_shares_conserved`, `art29_contribution_none_returns_none`, `art29_personal_share_full_amount`, `art29_joint_share_even_exact_half`, `art29_pre_marriage_two_states_concrete`, `art29_post_marriage_agreement_and_default_concrete` |
 
 **Scope boundaries:** Not modeled: evidentiary determination of whether parents explicitly expressed a gift to both spouses or whether an agreement is clear; validity of the gift contract; loan-versus-gift characterization disputes; real-property title registration disputes; and discretionary divorce-stage compensation under Family Interpretation (II) (Fa Shi [2025] No. 1) Art. 8. Complementary to `CnLaw/Semantics/CivilCommercial/Family/SpousalProperty.lean`, which explicitly excludes parental home-purchase contributions.
+
+---
+
+## Civil Code Family Interpretation (I): Pre-Marriage Mortgage Joint-Repayment Compensation (`CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean`)
+
+Corpus source: `corpus/civil_code_family_interp1.md` (Art. 78, lines 293 and 295) and `corpus/civil_code_family.md` (Art. 1087(1), line 227; quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 78(1): four statutory prerequisites, inapplicability on missing element, and agreement priority | `MortgageCase`, `meetsArt78Prerequisites`, `divorceOutcome` | `art78_prerequisites_iff`, `art78_missing_prerequisite_not_applicable`, `art78_agreement_first` |
+| Art. 78(2): no-agreement award to registered spouse, personal debt for remaining loan, and trichotomy | `DivorcePropertyOutcome`, `divorceOutcome`, `personalDebtOptionFen` | `art78_no_agreement_to_registered_party`, `art78_outcome_exhaustive`, `art78_agreement_or_inapplicable_no_court_comp` |
+| Art. 78(2) equal-division compensation: conservation, exact 2x bounds, even-fen equality, and monotonicity | `equalCompensationFen`, `registeredRetainedShareFen`, `compensationOptionFen`, `retainedShareOptionFen` | `art78_compensation_retained_conserved`, `art78_compensation_double_bounds`, `art78_compensation_even_exact_double`, `art78_compensation_monotone`, `art78_option_conservation` |
+| `Option Nat` unknown-amount isolation and concrete examples | `remainingLoanFen`, `jointRepayFen`, `appreciationFen` | `art78_joint_repay_none_no_comp`, `art78_appreciation_none_no_comp`, `art78_remaining_loan_none_no_debt`, `art78_compensation_and_debt_concrete`, `art78_prerequisites_and_none_concrete` |
+
+**Scope boundaries:** Not modeled: real-estate market appraisal and appreciation-rate calculation methods; bank principal-and-interest ledger reconciliation; evidentiary tracing of pre-marriage down-payment funds; and case-by-case equitable deviation from equal division under Civil Code Art. 1087(1).

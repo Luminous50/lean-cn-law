@@ -6241,3 +6241,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.ParentalHomePurchase.art29_joint_share_even_exact_half
 #print axioms CnLaw.Semantics.ParentalHomePurchase.art29_pre_marriage_two_states_concrete
 #print axioms CnLaw.Semantics.ParentalHomePurchase.art29_post_marriage_agreement_and_default_concrete
+
+-- 《婚姻家庭编解释（一）》第 78 条婚前按揭婚后共同还贷补偿与分额守恒（衔接民法典第 1087 条第 1 款）
+#print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_prerequisites_iff
+#print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_missing_prerequisite_not_applicable
+#print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_agreement_first
+#print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_no_agreement_to_registered_party
+#print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_outcome_exhaustive
+#print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_compensation_retained_conserved
+#print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_compensation_double_bounds
+#print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_compensation_even_exact_double
+#print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_compensation_monotone
+#print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_option_conservation
+#print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_joint_repay_none_no_comp
+#print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_appreciation_none_no_comp
+#print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_remaining_loan_none_no_debt
+#print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_agreement_or_inapplicable_no_court_comp
+#print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_compensation_and_debt_concrete
+#print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_prerequisites_and_none_concrete
