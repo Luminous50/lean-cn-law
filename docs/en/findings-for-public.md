@@ -1220,3 +1220,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## When must substitute performance stop?
+
+Under [China’s Administrative Compulsion Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_c5b6bfc45a5e45ca91b4a1ad2a1d2d93.html) (adopted 30 June 2011, effective 1 January 2012), Articles 50–52 and 69, continued default after a demand following expiry of the deadline is one condition for ordinary substitute performance. The authority must also issue a reminder three working days before execution. Statutory holidays do not count. Once the party performs, the authority must stop even if all earlier conditions were met.
+
+If a spill on a road needs immediate removal and the party cannot clear it, the authority may decide to act immediately. If the party was absent during execution, the authority must notify the party immediately afterwards and handle the matter according to law. Absence alone does not establish inability. An able party’s refusal fails this exception. This check makes no finding of legislative defect.

@@ -3000,3 +3000,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 行政强制法第 50–52、69 条
+#print axioms CnLaw.Semantics.SubstitutePerformance.sources_live
+#print axioms CnLaw.Semantics.SubstitutePerformance.stop_iff
+#print axioms CnLaw.Semantics.SubstitutePerformance.proceed_iff
+#print axioms CnLaw.Semantics.SubstitutePerformance.holiday_invariant
+#print axioms CnLaw.Semantics.SubstitutePerformance.third_workday
+#print axioms CnLaw.Semantics.SubstitutePerformance.no_reminder
+#print axioms CnLaw.Semantics.SubstitutePerformance.incomplete_decision
+#print axioms CnLaw.Semantics.SubstitutePerformance.ordinary_witness
+#print axioms CnLaw.Semantics.SubstitutePerformance.immediate_iff
+#print axioms CnLaw.Semantics.SubstitutePerformance.refusal_insufficient
+#print axioms CnLaw.Semantics.SubstitutePerformance.duties_discharged_iff
+#print axioms CnLaw.Semantics.SubstitutePerformance.road_spill

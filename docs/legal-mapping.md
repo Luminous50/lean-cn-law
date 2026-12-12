@@ -1947,3 +1947,15 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 591 条第 2 款：防止损失扩大支出的合理费用由违约方负担、`Option Nat` 兜底与违约方负担守恒 | `breacherMitigationCostFen`, `breacherTotalBurdenFen` | `art591_cost_some_passthrough`, `art591_cost_none_zero`, `art591_total_burden_conserved` |
 
 **建模边界：**何者为「适当措施」的裁量认定、未采取适当措施与损失扩大之间因果关系的举证与认定、损失数额与扩大数额的事实核定、减损费用的合理性认定与数额核定，均属外部事实认定，不在本模块建模。与同批 `UnforeseeableDamagesCap`（第 584 条可预见性上限）分工：第 584 条划定违约方赔偿责任的上限，本模块在该上限之内再行减损切割，两模块先后衔接、条文不重叠。与既有 `ContractTermination`（第 563–566 条）分工：解除权成立与解除后果由他模块建模，本模块仅以违约已发生为前提，不处理解除。第 592 条双方违约与有过失的酌减亦不在本模块建模。金额以分（fen）计量；日期以日序号自然数表示；第 591 条不含期间规则，期间口径与 `CivilTimeLimits.lean` 一致（第 201 条次日起算、闭区间），第 200–204 条末日规则已被该模块参数化为 `Calendar` 输入，与本模块无交叉。
+
+## 行政代履行的一般程序与立即清除
+
+[《中华人民共和国行政强制法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_c5b6bfc45a5e45ca91b4a1ad2a1d2d93.html)（2011 年 6 月 30 日通过，依第 71 条自 2012 年 1 月 1 日施行）。`CnLaw/Semantics/SubstitutePerformance.lean` 复用全国骨架 S057，`sources_live` 核对下列条款位置和库内效力。
+
+| 条款 | 输入与证明 |
+| --- | --- |
+| 第 50 条 | `proceed_iff` 要求依法作出排除妨碍、恢复原状等义务决定，逾期经催告仍不履行，后果已经或将危害交通安全、造成环境污染或破坏自然资源。限机关自行实施或委托无利害关系第三人。 |
+| 第 51 条第 1 款第 1、2 项及第 69 条 | `Decision.complete` 核验事前送达及姓名或名称、地址、理由、依据、方式、时间、标的、费用预算和代履行人。`incomplete_decision`、`no_reminder` 排除缺项及漏催告。`third_workday`、`holiday_invariant` 核验从两个到三个工作日及插入法定节假日的影响。`stop_iff` 保证履行优先停止，`ordinary_witness` 展示可通过情形。 |
+| 第 52 条 | `immediate_iff` 穷尽道路、河道、航道或公共场所与遗洒物、障碍物或污染物的组合，另须立即清除且当事人不能清除。见 `refusal_insufficient`、`road_spill`。对已实施事件，`duties_discharged_iff` 单独核对缺席时事后立即通知和依法处理两项义务。 |
+
+模型假定事实已查明。按至少提前三个工作日核验，计入区间、调休及日期分类由外部核定。一般程序仅检查实施前条件，不判断第 51 条的现场监督、签章、费用及例外、手段合法性，也不推论立即程序一概免除其他要求。
