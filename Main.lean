@@ -1209,4 +1209,5 @@ def main : IO Unit := do
   CnLaw.Semantics.ECommercePlatform.demoOutput
   CnLaw.Semantics.EmploymentWork.demoOutput
   CnLaw.Semantics.AutomatedDecision.demoOutput
+  CnLaw.Semantics.UnforeseeableDamagesCap.demoOutput
   IO.println "======================================================================"

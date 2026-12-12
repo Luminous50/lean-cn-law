@@ -4201,3 +4201,19 @@ Applicability under Articles 3 and 72 is assumed. Personal or family affairs of 
 | Both paragraphs, `assess` | `choice_independent` and `rights_independent` establish independence in both directions. By `repair_preserves_rights`, adding either safeguard after failure satisfies the choice check while preserving the decision results. |
 
 Paragraph 1 requires separate checks for transparency, fair and impartial outcomes and unreasonable differential treatment. Items IX(4) and (5) of the annex to the [Personal Information Protection Compliance Audit Measures](https://www.cac.gov.cn/2025-02/14/c_1741233507681519.htm) (effective 1 May 2025) separately address refusal and explanation safeguards for significant decisions and choices for pushes and marketing. For automated pushes by online platform providers, Article 42 of the [Network Data Security Management Regulations](https://cqca.miit.gov.cn/zwgk/zcwj/flfg/art/2026/art_9d4083d322864ee4a9640ab21b20edb8.html) (effective 1 January 2025) separately requires controls including disabling personalized recommendations, refusing pushes and deleting user tags.
+---
+
+## Civil Code Foreseeable-Loss Damages Cap (`CnLaw/Semantics/UnforeseeableDamagesCap.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Art. 584, line 513). Positive rule verification (21 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 584: the award takes the lower of the actual loss (incl. lost profits) and the foreseeable-at-contracting loss | `foreseeabilityStandard`, `awardAmountFen`, `foreseeableCappedDamages` | `art584_award_amount_eq_min`, `art584_cap_iff`, `art584_cap_cliff_concrete`, `art584_boundary_identity` |
+| Art. 584: an undetermined (`none`) cap is not presumed; the composite award is `none` iff the cap is undetermined | `foreseeableCappedDamages`, `damagesAwardFen` | `art584_cap_none_no_award`, `art584_total_award_none_iff_cap_none`, `art584_total_award_none_concrete` |
+| Art. 584: the award never exceeds the actual loss or the foreseeable amount (conservation/consistency) | `awardAmountFen` | `art584_award_le_actual`, `art584_award_le_foreseeable`, `art584_award_monotone_in_actual`, `art584_award_monotone_in_cap` |
+| Art. 584: "including the benefits obtainable after performance" - lost profits enter the base, never silently back-filled when undetermined | `BreachLoss`, `lossBaseFen` | `art584_lost_profit_included`, `art584_lost_profit_none_base_direct`, `art584_lost_profit_raises_base`, `art584_base_includes_direct` |
+| Art. 584: disjunctive foreseeability standard ("foreseen or ought to have been foreseen") | `foreseeabilityStandard` | `art584_foreseeability_standard_iff`, `art584_foreseeability_standard_concrete` |
+| Art. 584: the composite award never exceeds the loss base or the foreseeable amount | `damagesAwardFen` | `art584_total_award_some_iff`, `art584_total_award_le_base`, `art584_total_award_le_cap`, `art584_total_award_concrete` |
+
+**Scope boundaries:** This module does not model Art. 585 liquidated-damages adjustment (`LiquidatedDamagesAdjustment.lean` covers increase/reduction and takes the established actual loss as a parameter, citing Art. 584 only as the basis of actual loss; this module does not duplicate Art. 585); it does not model Arts. 563-566 contract termination and its consequences (`ContractTermination.lean` covers them - this module only addresses the damages cap, a different institution); it does not model Art. 591 mitigation or Art. 590 force majeure (other same-batch topics); nor the case-specific discretion on the foreseeability standard, the concrete computation of lost profits, causation between breach and loss, or punitive damages (Art. 584 is compensatory). Amounts are in fen; the module computes no periods, and its period convention follows `CivilTimeLimits.lean`.

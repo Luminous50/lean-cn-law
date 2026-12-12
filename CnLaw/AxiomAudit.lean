@@ -5428,3 +5428,26 @@ import CnLaw
 #print axioms CnLaw.Semantics.AutomatedDecision.rights_independent
 #print axioms CnLaw.Semantics.AutomatedDecision.repair_preserves_rights
 #print axioms CnLaw.Semantics.AutomatedDecision.major_decision_modes
+
+-- 《民法典》违约损失赔偿的可预见性上限（额度参数化取低结构，第 584 条）
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_foreseeability_standard_iff
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_foreseeability_standard_concrete
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_award_amount_eq_min
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_cap_iff
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_award_le_actual
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_award_le_foreseeable
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_award_monotone_in_actual
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_award_monotone_in_cap
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_boundary_identity
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_cap_cliff_concrete
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_cap_none_no_award
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_lost_profit_included
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_lost_profit_none_base_direct
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_lost_profit_raises_base
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_base_includes_direct
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_none_iff_cap_none
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_some_iff
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_le_base
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_le_cap
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_concrete
+#print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_total_award_none_concrete
