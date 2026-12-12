@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can a qualifying proposal make up for a day of missing notice?
+
+Creditors proposing a later meeting to the chair hold exactly RMB 1 million out of RMB 4 million. Splitting the same group's amount into RMB 400,000 and RMB 600,000 preserves eligibility. In ordinary proceedings, if even one known creditor gets only 14 days’ notice from the administrator, increasing the proponents’ claims cannot satisfy the 15-day requirement. Expedited proceedings with unanimous consent of known creditors to a shorter period are treated separately. The check does not decide the validity of resolutions. [Lean](../../CnLaw/Semantics/BankruptcyMeeting.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

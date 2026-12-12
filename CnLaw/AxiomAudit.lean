@@ -3000,3 +3000,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Enterprise Bankruptcy Law, Arts. 62–63
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.quarter_invalid
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.quarter_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.below_quarter_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.split_claim
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.independent_ground
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.creditors_only
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.first_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.unresolved_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.meets_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.missing_notice
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.short_notice
+#print axioms CnLaw.Semantics.Bankruptcy.Meeting.first_feasible
