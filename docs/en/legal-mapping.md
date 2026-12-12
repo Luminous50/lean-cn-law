@@ -1094,6 +1094,18 @@ The model takes the assessed bases and unit funding category as inputs. It keeps
 
 Ministry of Finance document Caikuai [2021] No. 19 took effect on 1 January 2022. Section III(1) of its annex distinguishes recording outstanding principal and interest in a memorandum ledger before funding from recognizing contribution income based on cash actually received. Accounts 40010202 and 40010203 also cover policy changes and funding events other than retirement. Those paths are outside this model. [Ministry of Finance notice](https://kjs.mof.gov.cn/zt/zfkjzz/fylkj/202109/t20210910_3752030.htm) · [Accounting rules annex](https://kjs.mof.gov.cn/zt/zfkjzz/fylkj/202109/P020210910543309722538.pdf)
 
+## Public-sector occupational annuity elections under Article 9(1)
+
+Under the Measures for Occupational Annuities of Government Agencies and Public Institutions (Guobanfa [2015] No. 18, effective 1 October 2014), staff who meet national retirement conditions and have lawfully completed retirement formalities personally choose how to receive monthly benefits. [Ministry of Finance](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201504/t20150406_1213145.htm) · [Corpus](../../corpus/occupational_annuity_measures.md) · [Lean](../../CnLaw/Semantics/OccupationalAnnuityElection.lean) · [#535](https://github.com/lean-cn-law/lean-cn-law/issues/535)
+
+| Question | Rule | Lean theorems |
+|---|---|---|
+| Can the person make a first election? | Missing evidence on either retirement requirement, personal choice, prior election or requested method leaves the assessment pending. With complete facts, all three prerequisites must hold and the absence of a prior election must be confirmed. | `pending_iff`, `prerequisites_unmet_iff`, `first_choice` |
+| What does each method entail? | A single purchase of commercial pension insurance gives benefits and corresponding inheritance rights under the contract. Alternatively, the divisor applicable at retirement sets the monthly benefit until the account is exhausted. The remaining balance is inheritable. | `insurance_terms`, `account_terms` |
+| Can the election change? | The same method stands. A switch in either direction is barred from the moment of election, including before payment begins and after three months of account payments. | `same_method`, `change_denied_iff`, `before_first_payment`, `after_three_months` |
+
+The model assumes any recorded election was validly made by the individual. It excludes benefit calculations, contract interpretation, identification of heirs and items (2) and (3). This check records no defect.
+
 ## Articles 5–7 of the Interim Measures for Linking Urban and Rural Pension Insurance Systems
 
 The [Ministry of Finance publication](https://www.mof.gov.cn/gp/xxgkml/shbzs/201403/t20140304_2512271.htm) identifies the measures as MOHRSS [2014] No. 17, issued on 24 February 2014. Article 11 sets 1 July 2014 as the effective date. The [pinned corpus](../../corpus/pension_system_transition.md) contains all 11 articles. The generated skeleton is `CnLaw.Generated.PensionSystemTransition`, with numbering checked by `pension_system_transition_numbering_ok`. See [PensionSystemTransition.lean](../../CnLaw/Semantics/PensionSystemTransition.lean) for the semantics.

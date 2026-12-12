@@ -1094,6 +1094,18 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 财会〔2021〕19 号自 2022 年 1 月 1 日起施行。附件第三（一）区分未记实前备查登记本息与记实时按实收金额确认缴费收入。附件明细科目 40010202、40010203 另涵盖政策调整以及退休以外的记实情形，本模型不处理这些路径。[财政部印发通知](https://kjs.mof.gov.cn/zt/zfkjzz/fylkj/202109/t20210910_3752030.htm) · [会计处理规定附件](https://kjs.mof.gov.cn/zt/zfkjzz/fylkj/202109/P020210910543309722538.pdf)
 
+## 机关事业单位职业年金办法第 9 条第（一）项
+
+国办发〔2015〕18 号，自 2014 年 10 月 1 日起实施。工作人员达到国家规定的退休条件并依法办理退休手续后，由本人选择按月领取职业年金待遇的方式。[财政部原文](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201504/t20150406_1213145.htm) · [锁定语料](../corpus/occupational_annuity_measures.md) · [Lean 模型](../CnLaw/Semantics/OccupationalAnnuityElection.lean) · [认领 #535](https://github.com/lean-cn-law/lean-cn-law/issues/535)
+
+| 问题 | 核验规则 | Lean 定理 |
+|---|---|---|
+| 能否首次选择 | 退休条件、合法手续、本人选择、既往选择状态、申请方式任一不明即待核。事实齐备时须满足前三项，并确认此前未选，才能首次选择。 | `pending_iff`、`prerequisites_unmet_iff`、`first_choice` |
+| 两种方式有何区别 | 一次性购买商业养老保险产品后，依据保险契约领取待遇并享受相应继承权。另一种方式按本人退休时对应的计发月数计发月待遇，发完为止，个人账户余额可继承。 | `insurance_terms`、`account_terms` |
+| 选定后能否更改 | 同一方式维持原选择。两种方式自选定起均不得改为另一种，涵盖尚未领取及按计发月数领取 3 个月后改选的情形。 | `same_method`、`change_denied_iff`、`before_first_payment`、`after_three_months` |
+
+既往选择以已核实的本人有效选择为前提。模型不计算待遇金额，不解释保险契约，不确定继承人，不处理第（二）（三）项。本次规则核验不登记缺陷。
+
 ## 城乡养老保险制度衔接暂行办法第 5–7 条
 
 [财政部发布的办法](https://www.mof.gov.cn/gp/xxgkml/shbzs/201403/t20140304_2512271.htm)为人社部发〔2014〕17 号，2014 年 2 月 24 日印发，第 11 条规定自 2014 年 7 月 1 日起施行。[锁定语料](../corpus/pension_system_transition.md)收录正文 11 条，生成骨架为 `CnLaw.Generated.PensionSystemTransition`，条号检查见 `pension_system_transition_numbering_ok`。语义见 [PensionSystemTransition.lean](../CnLaw/Semantics/PensionSystemTransition.lean)。

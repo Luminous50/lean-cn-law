@@ -205,6 +205,7 @@ import CnLaw.Semantics.NonWorkDeathSurvivorBenefits
 import CnLaw.Semantics.NoncompeteCompensation
 import CnLaw.Semantics.NonresidentEquityInstallments
 import CnLaw.Semantics.OccupationalAnnuity
+import CnLaw.Semantics.OccupationalAnnuityElection
 import CnLaw.Semantics.OnlineReturns
 import CnLaw.Semantics.OrganizationAuthority
 import CnLaw.Semantics.OwnersBallots

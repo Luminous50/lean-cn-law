@@ -2484,6 +2484,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.OccupationalAnnuity.fund_cannot_repeat
 #print axioms CnLaw.Semantics.OccupationalAnnuity.ten_thousand_yuan_postings
 
+#print axioms CnLaw.Semantics.OccupationalAnnuityElection.pending_iff
+#print axioms CnLaw.Semantics.OccupationalAnnuityElection.prerequisites_unmet_iff
+#print axioms CnLaw.Semantics.OccupationalAnnuityElection.first_choice
+#print axioms CnLaw.Semantics.OccupationalAnnuityElection.insurance_terms
+#print axioms CnLaw.Semantics.OccupationalAnnuityElection.account_terms
+#print axioms CnLaw.Semantics.OccupationalAnnuityElection.same_method
+#print axioms CnLaw.Semantics.OccupationalAnnuityElection.change_denied_iff
+#print axioms CnLaw.Semantics.OccupationalAnnuityElection.before_first_payment
+#print axioms CnLaw.Semantics.OccupationalAnnuityElection.after_three_months
+
 -- Integrated from PR #328
 #print axioms CnLaw.Generated.shanghai_resident_pension_implementation_numbering_ok
 #print axioms CnLaw.Generated.shanghai_resident_pension_implementation_increasing_ok
