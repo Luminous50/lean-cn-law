@@ -1576,6 +1576,18 @@ In the acceptance example, 8 years of total service and 2 years with the current
 
 ---
 
+## Employee medical insurance during receipt of unemployment benefits
+
+[Article 48(1)–(2) of the Social Insurance Law](../../corpus/social_insurance_law.md) uses the amendment effective 29 December 2018. Both paragraphs were checked against the [official text published by SAMR](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html). In the [Lean module](../../CnLaw/Semantics/UnemploymentMedicalInsurance.lean), `sources_valid` checks both paragraph references and their in-force flags.
+
+| Basis | Result for the period under review | Theorems |
+| --- | --- | --- |
+| Paragraph 1 | Unemployed people receiving unemployment insurance benefits participate in basic medical insurance for employees and are entitled to basic medical insurance benefits. | `coverage_iff` |
+| Paragraph 2 | The unemployment insurance fund pays the full assessed premium. The individual pays zero. Assessments of zero and one fen are preserved exactly. | `fund_pays_full_premium`, `zero_or_one_fen` |
+| Evidence | Unknown receipt status requires review. Confirmed non-receipt puts the period outside Article 48 and leaves other coverage and payment obligations open. If receipt is confirmed but the premium is unknown, only the fund amount remains pending. | `receipt_needs_review_iff`, `outside_period_iff`, `pending_amount_iff` |
+
+In `monthly_400_yuan`, the fund pays all 40,000 fen assessed for a month of benefit receipt. The individual pays zero. Receipt status and the assessed premium are external inputs. The model does not determine eligibility, contribution bases, rates or medical expense reimbursements.
+
 ## Retaining or settling an employee basic pension account after settling abroad
 
 The existing [Social Insurance Law, Article 14](../../corpus/social_insurance_law.md) uses the version amended and effective on 29 December 2018. Its wording was checked against the [State Taxation Administration text](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5192937/content.html). The [implementing provisions corpus](../../corpus/social_insurance_law_implementation.md) pins the [Ministry of Culture and Tourism's reproduction of MOHRSS Order No. 13](https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html), promulgated on 29 June 2011 and effective from 1 July 2011. It includes the opening statement and Articles 1–30, excluding the promulgation notice and webpage extras. The procedure in Article 6(1) was cross-checked against the [Jiayuguan human resources and social security bureau's reproduction](https://www.jyg.gov.cn/rsj/zwxxgk/zc/xzfg/cxjmshbx/art/2022/art_1b39cf5c3a8342d7ad7a3612242a83cd.html). See [PensionAccountAbroad.lean](../../CnLaw/Semantics/PensionAccountAbroad.lean) for the model.

@@ -1941,6 +1941,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.PensionSystemTransition.six_months_to_resident
 #print axioms CnLaw.Semantics.PensionSystemTransition.six_months_to_employee
 
+-- 《社会保险法》第 48 条：领金期间的职工医保
+#print axioms CnLaw.Semantics.UnemploymentMedicalInsurance.sources_valid
+#print axioms CnLaw.Semantics.UnemploymentMedicalInsurance.receipt_needs_review_iff
+#print axioms CnLaw.Semantics.UnemploymentMedicalInsurance.outside_period_iff
+#print axioms CnLaw.Semantics.UnemploymentMedicalInsurance.coverage_iff
+#print axioms CnLaw.Semantics.UnemploymentMedicalInsurance.pending_amount_iff
+#print axioms CnLaw.Semantics.UnemploymentMedicalInsurance.fund_pays_full_premium
+#print axioms CnLaw.Semantics.UnemploymentMedicalInsurance.zero_or_one_fen
+#print axioms CnLaw.Semantics.UnemploymentMedicalInsurance.monthly_400_yuan
+
 -- 社会保险法第14条及人社部令第13号第6条第1款
 #print axioms CnLaw.Generated.social_insurance_law_implementation_numbering_ok
 #print axioms CnLaw.Generated.social_insurance_law_implementation_increasing_ok

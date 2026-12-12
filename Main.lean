@@ -40,6 +40,14 @@ private def formatExactFen (num den : Nat) : String :=
     let g := Nat.gcd num den
     s!"{num / g}/{den / g} 分"
 
+private def showUnemploymentMedicalInsurance : IO Unit := do
+  IO.println "领取失业保险金期间的职工医保（社会保险法第48条）"
+  let premium := 40000
+  let .employeeCoverageWithBenefits (some fund) personal :=
+      CnLaw.Semantics.UnemploymentMedicalInsurance.assess (some true) (some premium)
+    | throw (IO.userError "领金期间已核定医保费，应能确定缴费分担")
+  IO.println s!"    - 参加职工基本医疗保险并享受基本医疗保险待遇。当月应缴 {formatFen premium}，失业保险基金支付 {formatFen fund}，个人缴纳 {formatFen personal}。"
+
 open CnLaw.Semantics.EmployeePensionPaymentMonths in
 private def showEmployeePensionPaymentMonths : IO Unit := do
   IO.println "国发〔2005〕38号第六部分及附件：职工个人账户养老金月标准"
@@ -594,6 +602,8 @@ def main : IO Unit := do
   let some arrears := subsidy { p with kind := .missedYearArrears }
     | throw (IO.userError "补缴中断年度算例应返回补贴金额")
   IO.println s!"    - 同为 {formatFen p.contributionFen} 档：正常按年缴费补贴 {formatFen annual}，补缴中断年度补贴 {formatFen arrears}。"
+
+  showUnemploymentMedicalInsurance
 
   IO.println "离境定居后职工基本养老保险个人账户（社会保险法第14条、人社部令第13号第6条第1款）"
   let describeAccount : CnLaw.Semantics.PensionAccountAbroad.Outcome → String

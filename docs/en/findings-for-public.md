@@ -1075,6 +1075,10 @@ This verifies the existing rule. At a local monthly minimum wage of CNY 2,000, a
 
 Verification of existing rules. If the project owner's late disbursement caused CNY 100,000 in arrears and the outstanding contract price is CNY 60,000, the owner must advance CNY 60,000, leaving CNY 40,000 unpaid after the advance. If the outstanding contract price is CNY 120,000, the required advance is CNY 100,000. That ceiling does not apply to the general contractor's first-payment duty when a subcontractor owes overdue wages. [Provisions, proofs and scope](legal-mapping.md#wage-advances-and-first-payment-in-construction-projects)
 
+## Who pays the medical insurance premium while unemployment benefits are being paid?
+
+Under [Article 48 of the Social Insurance Law (2018 amendment)](legal-mapping.md#employee-medical-insurance-during-receipt-of-unemployment-benefits), recipients of unemployment insurance benefits participate in basic medical insurance for employees and are entitled to benefits. For a monthly premium of RMB 400, the unemployment insurance fund pays RMB 400 and the individual pays zero. Zero personal premiums do not imply zero out-of-pocket medical expenses.
+
 ## Shanghai enterprise employee transitional pensions
 
 This verifies the current local rule in Parts III–V of Hu Ren She Gui [2026] No. 16. In the fixture, the two monthly amounts of RMB 720 and RMB 200.05 sum to RMB 920.05 and then round up to RMB 920.10 per month. Unconfirmed facts are not treated as zero. The personal account pension is not calculated. [Provisions, proofs and scope](legal-mapping.md#calculation-and-rounding-of-shanghai-enterprise-employee-transitional-pensions)

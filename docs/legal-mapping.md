@@ -1576,6 +1576,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 领取失业保险金期间的职工医保
+
+[《社会保险法》第 48 条第 1、2 款](../corpus/social_insurance_law.md)采用 2018 年 12 月 29 日修正并生效的版本，已与[市场监管总局公布文本](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html)逐字核对。[Lean 模块](../CnLaw/Semantics/UnemploymentMedicalInsurance.lean)用 `sources_valid` 核验两款的位置和效力标记。
+
+| 依据 | 同一期间的核验结果 | 定理 |
+| --- | --- | --- |
+| 第 1 款 | 失业人员领取失业保险金期间，参加职工基本医疗保险并享受基本医疗保险待遇。 | `coverage_iff` |
+| 第 2 款 | 失业保险基金全额支付核定应缴的基本医疗保险费，个人缴费为零。已核定的 0 分和 1 分均按原额处理。 | `fund_pays_full_premium`、`zero_or_one_fen` |
+| 事实边界 | 领金事实不明则待核。确认不在领金期间时，本条不适用，其他医保权益和缴费责任另行判断。已确认领金但金额不明时，仅基金支付额待核。 | `receipt_needs_review_iff`、`outside_period_iff`、`pending_amount_iff` |
+
+`monthly_400_yuan` 核验当月领金且应缴 40,000 分时，基金支付 40,000 分，个人缴纳 0 分。领金状态与应缴金额由外部核定。模型不计算领金资格、缴费基数、费率或医疗费用报销额。
+
 ## 离境定居后职工基本养老保险个人账户的保留与一次性支付
 
 [《社会保险法》第 14 条语料](../corpus/social_insurance_law.md)复用 2018 年 12 月 29 日修正生效的版本，已与[国家税务总局公开文本](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5192937/content.html)逐字核对。[《实施〈中华人民共和国社会保险法〉若干规定》语料](../corpus/social_insurance_law_implementation.md)锁定[文化和旅游部转载的人社部令第 13 号正文](https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html)，2011 年 6 月 29 日公布、7 月 1 日起施行，收录正文引言与第 1 至 30 条，不含公布令和页面附加内容。第 6 条第 1 款的程序也与[嘉峪关市人社局转载](https://www.jyg.gov.cn/rsj/zwxxgk/zc/xzfg/cxjmshbx/art/2022/art_1b39cf5c3a8342d7ad7a3612242a83cd.html)交叉核对。形式化见 [PensionAccountAbroad.lean](../CnLaw/Semantics/PensionAccountAbroad.lean)。
