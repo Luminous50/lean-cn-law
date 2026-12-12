@@ -1,4 +1,5 @@
 import CnLaw
+import CnLaw.Semantics.LaborInspectionPeriod
 
 /-!
 # CnLaw.AxiomAudit — 全量核心定理公理依赖审计
@@ -270,6 +271,27 @@ import CnLaw
 #print axioms CnLaw.Semantics.ECommercePlatform.second_only_iff
 #print axioms CnLaw.Semantics.ECommercePlatform.independent
 
+-- Social Insurance Administration Regulations, Article 46
+#print axioms CnLaw.Semantics.PensionOverpaymentRecovery.source_article
+#print axioms CnLaw.Semantics.PensionOverpaymentRecovery.post_rejected_iff
+#print axioms CnLaw.Semantics.PensionOverpaymentRecovery.reconcile_accounting
+#print axioms CnLaw.Semantics.PensionOverpaymentRecovery.missing_facts_pending
+#print axioms CnLaw.Semantics.PensionOverpaymentRecovery.incomplete_entry_pending
+#print axioms CnLaw.Semantics.PensionOverpaymentRecovery.post_balance_boundary
+#print axioms CnLaw.Semantics.PensionOverpaymentRecovery.zero_balance_blocks_post
+#print axioms CnLaw.Semantics.PensionOverpaymentRecovery.updated_balance_examples
+
+-- Personal pension tax preferences, first numbered section.
+#print axioms CnLaw.Semantics.PersonalPensionTax.source_location
+#print axioms CnLaw.Semantics.PersonalPensionTax.contribution_pending_iff
+#print axioms CnLaw.Semantics.PersonalPensionTax.contribution_at_or_below_limit
+#print axioms CnLaw.Semantics.PersonalPensionTax.contribution_at_or_above_limit
+#print axioms CnLaw.Semantics.PersonalPensionTax.contribution_boundaries
+#print axioms CnLaw.Semantics.PersonalPensionTax.withdrawal_pending_iff
+#print axioms CnLaw.Semantics.PersonalPensionTax.withdrawal_separate
+#print axioms CnLaw.Semantics.PersonalPensionTax.withdrawal_zero_and_one_fen
+#print axioms CnLaw.Semantics.PersonalPensionTax.acceptance_example
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff
@@ -296,6 +318,8 @@ import CnLaw
 #print axioms CnLaw.Semantics.SmallLowProfitCIT.year_endpoints
 #print axioms CnLaw.Semantics.SmallLowProfitCIT.post_threshold_residual_lower_iff
 
+#print axioms CnLaw.Generated.heat_prevention_measures_numbering_ok
+#print axioms CnLaw.Generated.heat_prevention_measures_increasing_ok
 #print axioms CnLaw.Generated.legislation_law_numbering_ok
 #print axioms CnLaw.Generated.legislation_law_increasing_ok
 
@@ -435,6 +459,8 @@ import CnLaw
 #print axioms CnLaw.Generated.labor_contract_law_increasing_ok
 #print axioms CnLaw.Generated.labor_contract_law_impl_numbering_ok
 #print axioms CnLaw.Generated.labor_contract_law_impl_increasing_ok
+#print axioms CnLaw.Generated.collective_contract_rules_numbering_ok
+#print axioms CnLaw.Generated.collective_contract_rules_increasing_ok
 #print axioms CnLaw.Generated.labor_dispatch_interim_rules_numbering_ok
 #print axioms CnLaw.Generated.labor_dispatch_interim_rules_increasing_ok
 #print axioms CnLaw.Generated.annual_leave_regulation_numbering_ok
@@ -494,6 +520,16 @@ import CnLaw
 #print axioms CnLaw.Generated.labor_arbitration_law_increasing_ok
 #print axioms CnLaw.Generated.labor_arbitration_case_rules_numbering_ok
 #print axioms CnLaw.Generated.labor_arbitration_case_rules_increasing_ok
+#print axioms CnLaw.Generated.public_institution_absence_numbering_ok
+#print axioms CnLaw.Generated.public_institution_absence_increasing_ok
+#print axioms CnLaw.Semantics.PublicInstitutionAbsence.consecutive_iff
+#print axioms CnLaw.Semantics.PublicInstitutionAbsence.cumulative_iff
+#print axioms CnLaw.Semantics.PublicInstitutionAbsence.met_iff
+#print axioms CnLaw.Semantics.PublicInstitutionAbsence.unmet_iff
+#print axioms CnLaw.Semantics.PublicInstitutionAbsence.fromRuns_consecutive_iff
+#print axioms CnLaw.Semantics.PublicInstitutionAbsence.fromRuns_cumulative_iff
+#print axioms CnLaw.Semantics.PublicInstitutionAbsence.two_short_runs
+#print axioms CnLaw.Semantics.PublicInstitutionAbsence.separate_extra_day
 #print axioms CnLaw.Generated.public_institution_service_reply_numbering_ok
 #print axioms CnLaw.Generated.public_institution_service_reply_increasing_ok
 #print axioms CnLaw.Generated.trade_union_law_interp_numbering_ok
@@ -502,6 +538,12 @@ import CnLaw
 #print axioms CnLaw.Generated.work_injury_admin_interp_increasing_ok
 #print axioms CnLaw.Generated.work_injury_regulation_articles_26_28_numbering_ok
 #print axioms CnLaw.Generated.work_injury_regulation_articles_26_28_increasing_ok
+#print axioms CnLaw.Generated.labor_inspection_regulation_article_20_numbering_ok
+#print axioms CnLaw.Generated.labor_inspection_regulation_article_20_increasing_ok
+#print axioms CnLaw.Generated.social_insurance_handling_article_26_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_handling_article_26_increasing_ok
+#print axioms CnLaw.Generated.social_insurance_handling_article_20_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_handling_article_20_increasing_ok
 #print axioms CnLaw.Generated.work_injury_regulation_article_17_numbering_ok
 #print axioms CnLaw.Generated.work_injury_regulation_article_17_increasing_ok
 #print axioms CnLaw.Generated.public_institution_personnel_interp_numbering_ok
@@ -751,6 +793,8 @@ import CnLaw
 #print axioms CnLaw.Generated.social_insurance_law_increasing_ok
 #print axioms CnLaw.Generated.enterprise_pension_survivor_measures_numbering_ok
 #print axioms CnLaw.Generated.enterprise_pension_survivor_measures_increasing_ok
+#print axioms CnLaw.Generated.social_insurance_administration_article_46_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_administration_article_46_increasing_ok
 #print axioms CnLaw.Generated.unemployment_insurance_regulation_numbering_ok
 #print axioms CnLaw.Generated.unemployment_insurance_regulation_increasing_ok
 #print axioms CnLaw.Generated.unemployment_benefit_measures_numbering_ok
@@ -3192,6 +3236,8 @@ import CnLaw
 -- Integrated from PR #327
 #print axioms CnLaw.Generated.occupational_annuity_measures_numbering_ok
 #print axioms CnLaw.Generated.occupational_annuity_measures_increasing_ok
+#print axioms CnLaw.Generated.pension_fund_investment_numbering_ok
+#print axioms CnLaw.Generated.pension_fund_investment_increasing_ok
 #print axioms CnLaw.Semantics.OccupationalAnnuity.contribution_rates_exact
 #print axioms CnLaw.Semantics.OccupationalAnnuity.post_fully_fiscal
 #print axioms CnLaw.Semantics.OccupationalAnnuity.post_not_fully_fiscal
@@ -3206,6 +3252,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.OccupationalAnnuity.fund_conserves
 #print axioms CnLaw.Semantics.OccupationalAnnuity.fund_cannot_repeat
 #print axioms CnLaw.Semantics.OccupationalAnnuity.ten_thousand_yuan_postings
+
+-- 上海城乡居民基本养老保险办法第十六条
+#print axioms CnLaw.Generated.shanghai_resident_pension_measures_numbering_ok
+#print axioms CnLaw.Generated.shanghai_resident_pension_measures_increasing_ok
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionDeath.stopped_none_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionDeath.stopped_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionDeath.december_rollover
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionDeath.funding_none_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionDeath.funding_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionDeath.recovery_boundary
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionDeath.june_example
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionDeath.edition_boundaries
 
 -- Shanghai long-term care insurance pilot, Articles 3, 8, 13 and 26.
 #print axioms CnLaw.Semantics.ShanghaiLongTermCare.outside_version_iff
@@ -3296,6 +3354,8 @@ import CnLaw
 #print axioms CnLaw.Semantics.ShanghaiTownPensionTransfer.version_matches_corpus
 
 -- Integrated from PR #331
+#print axioms CnLaw.Generated.personal_pension_tax_notice_numbering_ok
+#print axioms CnLaw.Generated.personal_pension_tax_notice_increasing_ok
 #print axioms CnLaw.Generated.personal_pension_withdrawal_notice_numbering_ok
 #print axioms CnLaw.Generated.personal_pension_withdrawal_notice_increasing_ok
 #print axioms CnLaw.Semantics.PersonalPensionOpening.ready_iff
@@ -3366,6 +3426,8 @@ import CnLaw
 #print axioms CnLaw.Semantics.WageFundProtection.pending_iff
 
 -- Integrated from PR #347
+#print axioms CnLaw.Generated.construction_wage_guarantee_numbering_ok
+#print axioms CnLaw.Generated.construction_wage_guarantee_increasing_ok
 #print axioms CnLaw.Generated.migrant_worker_wage_payment_regulation_numbering_ok
 #print axioms CnLaw.Generated.migrant_worker_wage_payment_regulation_increasing_ok
 #print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_no_wages
@@ -3449,6 +3511,8 @@ import CnLaw
 -- Integrated from PR #358
 #print axioms CnLaw.Generated.medical_leave_regulation_numbering_ok
 #print axioms CnLaw.Generated.medical_leave_regulation_increasing_ok
+#print axioms CnLaw.Generated.shenzhen_wage_payment_numbering_ok
+#print axioms CnLaw.Generated.shenzhen_wage_payment_increasing_ok
 #print axioms CnLaw.Semantics.MedicalLeave.quota_lt_window
 #print axioms CnLaw.Semantics.MedicalLeave.all_quota_window_pairs
 #print axioms CnLaw.Semantics.MedicalLeave.art3_rejects_bad_service
@@ -3474,6 +3538,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.MedicalLeave.assess_invalid_window_or_ledger
 #print axioms CnLaw.Semantics.MedicalLeave.assess_confirmed_no_credit
 #print axioms CnLaw.Semantics.MedicalLeave.example_eight_and_two
+
+-- 国发〔2015〕48号，第38条
+#print axioms CnLaw.Semantics.PensionFutures.source_valid
+#print axioms CnLaw.Semantics.PensionFutures.cap_pending_iff
+#print axioms CnLaw.Semantics.PensionFutures.cap_pass_iff
+#print axioms CnLaw.Semantics.PensionFutures.cap_fail_iff
+#print axioms CnLaw.Semantics.PensionFutures.zero_boundaries
+#print axioms CnLaw.Semantics.PensionFutures.assess_pass_iff
+#print axioms CnLaw.Semantics.PensionFutures.assess_fail_iff
+#print axioms CnLaw.Semantics.PensionFutures.assess_pending_iff
+#print axioms CnLaw.Semantics.PensionFutures.equality_and_one_fen
+#print axioms CnLaw.Semantics.PensionFutures.nonhedging_fails
+#print axioms CnLaw.Semantics.PensionFutures.stock_index_examples
 
 #print axioms CnLaw.Semantics.MedicalInsuranceTransfer.follows_iff
 #print axioms CnLaw.Semantics.MedicalInsuranceTransfer.employee_never_optional
@@ -3546,8 +3623,10 @@ import CnLaw
 -- Integrated from PR #381
 #print axioms CnLaw.Generated.women_workers_protection_numbering_ok
 #print axioms CnLaw.Generated.women_workers_protection_increasing_ok
-#print axioms CnLaw.Generated.shenzhen_wage_payment_numbering_ok
-#print axioms CnLaw.Generated.shenzhen_wage_payment_increasing_ok
+#print axioms CnLaw.Generated.child_labor_prohibition_numbering_ok
+#print axioms CnLaw.Generated.child_labor_prohibition_increasing_ok
+#print axioms CnLaw.Generated.social_insurance_handling_article_55_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_handling_article_55_increasing_ok
 #print axioms CnLaw.Semantics.BreastfeedingProtection.unknown_worker_needs_review
 #print axioms CnLaw.Semantics.BreastfeedingProtection.unknown_nursing_facts_need_review
 #print axioms CnLaw.Semantics.BreastfeedingProtection.outside_scope
@@ -5428,6 +5507,364 @@ import CnLaw
 #print axioms CnLaw.Semantics.AutomatedDecision.rights_independent
 #print axioms CnLaw.Semantics.AutomatedDecision.repair_preserves_rights
 #print axioms CnLaw.Semantics.AutomatedDecision.major_decision_modes
+#print axioms CnLaw.Semantics.LaborInspectionPeriod.oneOff_start
+#print axioms CnLaw.Semantics.LaborInspectionPeriod.continuing_start
+#print axioms CnLaw.Semantics.LaborInspectionPeriod.unresolved_start
+#print axioms CnLaw.Semantics.LaborInspectionPeriod.barred_iff
+#print axioms CnLaw.Semantics.LaborInspectionPeriod.notBarred_on_lastDay
+#print axioms CnLaw.Semantics.LaborInspectionPeriod.inconsistent_history_needsReview
+#print axioms CnLaw.Semantics.LaborInspectionPeriod.unresolved_after_lastDay_needsReview
+#print axioms CnLaw.Semantics.LaborInspectionPeriod.notBarred_of_timelyEvent
+#print axioms CnLaw.Semantics.LaborInspectionPeriod.future_start_needsReview
+
+-- 京人社发〔2026〕7号第二项
+#print axioms CnLaw.Generated.beijing_social_insurance_bases_2026_increasing_ok
+#print axioms CnLaw.Generated.beijing_social_insurance_bases_2026_numbering_ok
+#print axioms CnLaw.Semantics.BeijingFlexiblePension.scope_missing
+#print axioms CnLaw.Semantics.BeijingFlexiblePension.scope_complete
+#print axioms CnLaw.Semantics.BeijingFlexiblePension.pending_iff
+#print axioms CnLaw.Semantics.BeijingFlexiblePension.outside_iff
+#print axioms CnLaw.Semantics.BeijingFlexiblePension.invalid_iff
+#print axioms CnLaw.Semantics.BeijingFlexiblePension.valid_iff
+#print axioms CnLaw.Semantics.BeijingFlexiblePension.boundaries
+#print axioms CnLaw.Semantics.BeijingFlexiblePension.july_examples
+
+#print axioms CnLaw.Semantics.ChildLaborHiring.age_unknown
+#print axioms CnLaw.Semantics.ChildLaborHiring.age_at_least_sixteen
+#print axioms CnLaw.Semantics.ChildLaborHiring.special_craft_review
+#print axioms CnLaw.Semantics.ChildLaborHiring.underage_prohibited_iff
+#print axioms CnLaw.Semantics.ChildLaborHiring.compliant_iff
+#print axioms CnLaw.Semantics.ChildLaborHiring.safeguards_breached_iff
+#print axioms CnLaw.Semantics.ChildLaborHiring.underage_pending_iff
+#print axioms CnLaw.Semantics.ChildLaborHiring.restaurant_and_athlete
+
+#print axioms CnLaw.Generated.beijing_pension_adjustment_2025_numbering_ok
+#print axioms CnLaw.Generated.beijing_pension_adjustment_2025_increasing_ok
+#print axioms CnLaw.Semantics.BeijingPensionAdjustment2025.lower_band
+#print axioms CnLaw.Semantics.BeijingPensionAdjustment2025.top_up_iff
+#print axioms CnLaw.Semantics.BeijingPensionAdjustment2025.plateau_iff
+#print axioms CnLaw.Semantics.BeijingPensionAdjustment2025.upper_tail
+#print axioms CnLaw.Semantics.BeijingPensionAdjustment2025.adjusted_mono
+#print axioms CnLaw.Semantics.BeijingPensionAdjustment2025.examples
+
+-- 防暑降温措施管理办法第八条第（一）项、第二十四条
+#print axioms CnLaw.Semantics.OutdoorHeat.pending_iff
+#print axioms CnLaw.Semantics.OutdoorHeat.exception_iff
+#print axioms CnLaw.Semantics.OutdoorHeat.below_iff
+#print axioms CnLaw.Semantics.OutdoorHeat.shorten_iff
+#print axioms CnLaw.Semantics.OutdoorHeat.limited_iff
+#print axioms CnLaw.Semantics.OutdoorHeat.stop_iff
+#print axioms CnLaw.Semantics.OutdoorHeat.rotation_requirements
+#print axioms CnLaw.Semantics.OutdoorHeat.limited_requirements
+#print axioms CnLaw.Semantics.OutdoorHeat.stop_requires_zero
+#print axioms CnLaw.Semantics.OutdoorHeat.boundary_399_400
+
+-- 人社部发〔2024〕76号第一、二、五部分及执行期
+#print axioms CnLaw.Generated.older_unemployed_pension_notice_increasing_ok
+#print axioms CnLaw.Generated.older_unemployed_pension_notice_numbering_ok
+#print axioms CnLaw.Semantics.OlderUnemployedPension.pending_iff
+#print axioms CnLaw.Semantics.OlderUnemployedPension.excluded_iff
+#print axioms CnLaw.Semantics.OlderUnemployedPension.split_iff
+#print axioms CnLaw.Semantics.OlderUnemployedPension.conserved
+#print axioms CnLaw.Semantics.OlderUnemployedPension.at_or_above_minimum
+#print axioms CnLaw.Semantics.OlderUnemployedPension.zero_payment
+#print axioms CnLaw.Semantics.OlderUnemployedPension.cessation
+#print axioms CnLaw.Semantics.OlderUnemployedPension.outside_window
+#print axioms CnLaw.Semantics.OlderUnemployedPension.too_early
+#print axioms CnLaw.Semantics.OlderUnemployedPension.extension_parity
+
+-- Social Insurance Administration, Article 18.
+#print axioms CnLaw.Generated.social_insurance_administration_article_18_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_administration_article_18_increasing_ok
+#print axioms CnLaw.Semantics.PensionDeadline.source_exists
+#print axioms CnLaw.Semantics.PensionDeadline.pending_iff
+#print axioms CnLaw.Semantics.PensionDeadline.reversed_pending
+#print axioms CnLaw.Semantics.PensionDeadline.same_day
+#print axioms CnLaw.Semantics.PensionDeadline.receipt_rule
+#print axioms CnLaw.Semantics.PensionDeadline.nonwork_ignored
+#print axioms CnLaw.Semantics.PensionDeadline.deadline_iff
+#print axioms CnLaw.Semantics.PensionDeadline.twentieth
+#print axioms CnLaw.Semantics.PensionDeadline.twenty_first
+#print axioms CnLaw.Semantics.PensionDeadline.examples
+
+-- Foreign worker registration, Articles 3–4 and 9.
+#print axioms CnLaw.Generated.foreign_worker_insurance_numbering_ok
+#print axioms CnLaw.Generated.foreign_worker_insurance_increasing_ok
+#print axioms CnLaw.Semantics.ForeignWorkerRegistration.domestic_hire
+#print axioms CnLaw.Semantics.ForeignWorkerRegistration.dispatch
+#print axioms CnLaw.Semantics.ForeignWorkerRegistration.pending_iff
+#print axioms CnLaw.Semantics.ForeignWorkerRegistration.exemption
+#print axioms CnLaw.Semantics.ForeignWorkerRegistration.timely_iff
+#print axioms CnLaw.Semantics.ForeignWorkerRegistration.late_iff
+#print axioms CnLaw.Semantics.ForeignWorkerRegistration.same_day
+#print axioms CnLaw.Semantics.ForeignWorkerRegistration.deadline
+#print axioms CnLaw.Semantics.ForeignWorkerRegistration.representative_office_boundary
+
+-- 工伤保险条例第37条第（一）项、第64条第2款
+#print axioms CnLaw.Generated.work_injury_regulation_article_37_numbering_ok
+#print axioms CnLaw.Generated.work_injury_regulation_article_37_increasing_ok
+#print axioms CnLaw.Generated.work_injury_regulation_article_64_numbering_ok
+#print axioms CnLaw.Generated.work_injury_regulation_article_64_increasing_ok
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.source_paths
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.pending_iff
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.assessed
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.floor_grant
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.middle_grant
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.capped_grant
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.wage_monotone
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.month_schedule
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.grade_strict
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.one_fen
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.acceptance
+
+-- Interim Provisions on Wage Payment, Article 16.
+#print axioms CnLaw.Generated.wage_payment_numbering_ok
+#print axioms CnLaw.Generated.wage_payment_increasing_ok
+#print axioms CnLaw.Semantics.WageLossDeduction.pending_iff
+#print axioms CnLaw.Semantics.WageLossDeduction.assessed
+#print axioms CnLaw.Semantics.WageLossDeduction.within_cap_iff
+#print axioms CnLaw.Semantics.WageLossDeduction.one_fen_over
+#print axioms CnLaw.Semantics.WageLossDeduction.zero_iff
+#print axioms CnLaw.Semantics.WageLossDeduction.one_fen_room
+#print axioms CnLaw.Semantics.WageLossDeduction.payment_spec
+#print axioms CnLaw.Semantics.WageLossDeduction.wage_3000
+
+-- 《集体合同规定》第 36 条第 2 款
+#print axioms CnLaw.Semantics.CollectiveContractVote.review_iff
+#print axioms CnLaw.Semantics.CollectiveContractVote.passes_iff
+#print axioms CnLaw.Semantics.CollectiveContractVote.fails_iff
+#print axioms CnLaw.Semantics.CollectiveContractVote.present_majority_insufficient
+#print axioms CnLaw.Semantics.CollectiveContractVote.exact_thresholds
+#print axioms CnLaw.Semantics.CollectiveContractVote.below_quorum
+#print axioms CnLaw.Semantics.CollectiveContractVote.ninety_voters
+
+-- 《社会保险经办条例》第26条
+#print axioms CnLaw.Semantics.PensionVerification.delegation_iff
+#print axioms CnLaw.Semantics.PensionVerification.delegation_pending_iff
+#print axioms CnLaw.Semantics.PensionVerification.investigation_iff
+#print axioms CnLaw.Semantics.PensionVerification.investigation_pending_iff
+#print axioms CnLaw.Semantics.PensionVerification.stop_iff
+#print axioms CnLaw.Semantics.PensionVerification.stop_pending_iff
+#print axioms CnLaw.Semantics.PensionVerification.suspicion_pending
+#print axioms CnLaw.Semantics.PensionVerification.failed_self_service
+
+-- 财税〔2018〕164号第四部分第一段：退休年金定期领取。
+#print axioms CnLaw.Generated.iit_transition_notice_increasing_ok
+#print axioms CnLaw.Generated.iit_transition_notice_numbering_ok
+#print axioms CnLaw.Semantics.RetirementAnnuity.pending_iff
+#print axioms CnLaw.Semantics.RetirementAnnuity.outside
+#print axioms CnLaw.Semantics.RetirementAnnuity.separate_full
+#print axioms CnLaw.Semantics.RetirementAnnuity.annual_table
+#print axioms CnLaw.Semantics.RetirementAnnuity.quarterly_exact
+#print axioms CnLaw.Semantics.RetirementAnnuity.quarterly_months
+#print axioms CnLaw.Semantics.RetirementAnnuity.quarterly_comparison
+#print axioms CnLaw.Semantics.RetirementAnnuity.first_band
+#print axioms CnLaw.Semantics.RetirementAnnuity.zero_and_one
+#print axioms CnLaw.Semantics.RetirementAnnuity.quarter_boundary
+#print axioms CnLaw.Semantics.RetirementAnnuity.enterprise_9000
+
+-- Interim Provisions on Wage Payment, Article 7 (payment date).
+#print axioms CnLaw.Semantics.WagePayday.due_iff
+#print axioms CnLaw.Semantics.WagePayday.pending_iff
+#print axioms CnLaw.Semantics.WagePayday.agreed_workday
+#print axioms CnLaw.Semantics.WagePayday.advance
+#print axioms CnLaw.Semantics.WagePayday.zero_date
+#print axioms CnLaw.Semantics.WagePayday.missing_day
+#print axioms CnLaw.Semantics.WagePayday.sunday_payday
+#print axioms CnLaw.Semantics.MaternityDeadline.manual_limit
+#print axioms CnLaw.Semantics.MaternityDeadline.allowance_limit
+#print axioms CnLaw.Semantics.MaternityDeadline.direct_excluded
+#print axioms CnLaw.Semantics.MaternityDeadline.manual_unknown
+#print axioms CnLaw.Semantics.MaternityDeadline.allowance_unknown
+#print axioms CnLaw.Semantics.MaternityDeadline.boundary
+#print axioms CnLaw.Semantics.MaternityDeadline.zero
+#print axioms CnLaw.Semantics.MaternityDeadline.intervals
+#print axioms CnLaw.Semantics.MaternityDeadline.eleventh_workday
+
+-- Shenzhen Regulations on Payment of Employee Wages, Article 14(2).
+#print axioms CnLaw.Semantics.ShenzhenBonus.source_location
+#print axioms CnLaw.Semantics.ShenzhenBonus.scope_iff
+#print axioms CnLaw.Semantics.ShenzhenBonus.outside
+#print axioms CnLaw.Semantics.ShenzhenBonus.individual_first
+#print axioms CnLaw.Semantics.ShenzhenBonus.collective_next
+#print axioms CnLaw.Semantics.ShenzhenBonus.lawful_rules_next
+#print axioms CnLaw.Semantics.ShenzhenBonus.prorate_none_iff
+#print axioms CnLaw.Semantics.ShenzhenBonus.missing_time
+#print axioms CnLaw.Semantics.ShenzhenBonus.assess_none_iff
+#print axioms CnLaw.Semantics.ShenzhenBonus.actual_time_iff
+#print axioms CnLaw.Semantics.ShenzhenBonus.zero_work
+#print axioms CnLaw.Semantics.ShenzhenBonus.zero_base
+#print axioms CnLaw.Semantics.ShenzhenBonus.full_work
+#print axioms CnLaw.Semantics.ShenzhenBonus.half_work
+#print axioms CnLaw.Semantics.ShenzhenBonus.half_fen
+#print axioms CnLaw.Semantics.ShenzhenBonus.annual_example
+-- Social Insurance Administration, Article 55.
+#print axioms CnLaw.Semantics.SocialInsuranceFundFraud.source_exists
+#print axioms CnLaw.Semantics.SocialInsuranceFundFraud.no_result_iff
+#print axioms CnLaw.Semantics.SocialInsuranceFundFraud.established_result
+#print axioms CnLaw.Semantics.SocialInsuranceFundFraud.fine_iff
+#print axioms CnLaw.Semantics.SocialInsuranceFundFraud.fine_boundaries
+#print axioms CnLaw.Semantics.SocialInsuranceFundFraud.service_routes
+#print axioms CnLaw.Semantics.SocialInsuranceFundFraud.suspension_iff
+#print axioms CnLaw.Semantics.SocialInsuranceFundFraud.revocation_iff
+#print axioms CnLaw.Semantics.SocialInsuranceFundFraud.other_provider_example
+
+-- 深圳市员工工资支付条例第 23 条
+#print axioms CnLaw.Semantics.ShenzhenSickPay.none_iff
+#print axioms CnLaw.Semantics.ShenzhenSickPay.some_iff
+#print axioms CnLaw.Semantics.ShenzhenSickPay.meets_iff
+#print axioms CnLaw.Semantics.ShenzhenSickPay.one_fen_short
+#print axioms CnLaw.Semantics.ShenzhenSickPay.minimum_controls
+#print axioms CnLaw.Semantics.ShenzhenSickPay.normal_controls
+#print axioms CnLaw.Semantics.ShenzhenSickPay.equal_bases
+#print axioms CnLaw.Semantics.ShenzhenSickPay.tie
+-- 《社会保险经办条例》第24条及第3款证书与期限
+#print axioms CnLaw.Generated.social_insurance_administration_article_24_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_administration_article_24_increasing_ok
+#print axioms CnLaw.Semantics.TrainingSubsidy.missing_iff
+#print axioms CnLaw.Semantics.TrainingSubsidy.verified_iff
+#print axioms CnLaw.Semantics.TrainingSubsidy.verified_implies_supplied
+#print axioms CnLaw.Semantics.TrainingSubsidy.skill_suffices
+#print axioms CnLaw.Semantics.TrainingSubsidy.qualification_suffices
+#print axioms CnLaw.Semantics.TrainingSubsidy.interchangeable
+#print axioms CnLaw.Semantics.TrainingSubsidy.not_started_iff
+#print axioms CnLaw.Semantics.TrainingSubsidy.completed_iff
+#print axioms CnLaw.Semantics.TrainingSubsidy.pending_iff
+#print axioms CnLaw.Semantics.TrainingSubsidy.verifiedAndTimely_iff
+#print axioms CnLaw.Semantics.TrainingSubsidy.boundary
+
+#print axioms CnLaw.Generated.medical_security_fund_regulation_numbering_ok
+#print axioms CnLaw.Generated.medical_security_fund_regulation_increasing_ok
+#print axioms CnLaw.Semantics.MedicalFundConsent.requiresConsent_iff
+#print axioms CnLaw.Semantics.MedicalFundConsent.itemSix_iff
+#print axioms CnLaw.Semantics.MedicalFundConsent.anyConsent_excludes
+#print axioms CnLaw.Semantics.MedicalFundConsent.special_excludes
+#print axioms CnLaw.Semantics.MedicalFundConsent.paymentOutsideScope_iff
+#print axioms CnLaw.Semantics.MedicalFundConsent.fee_irrelevant
+#print axioms CnLaw.Semantics.MedicalFundConsent.outpatient_boundary
+-- Medical security fund regulation, Article 17(1)–(2)
+#print axioms CnLaw.Semantics.MedicalProxyPurchase.credentialDuties_iff
+#print axioms CnLaw.Semantics.MedicalProxyPurchase.complete_iff
+#print axioms CnLaw.Semantics.MedicalProxyPurchase.missing_iff
+#print axioms CnLaw.Semantics.MedicalProxyPurchase.scope_iff
+#print axioms CnLaw.Semantics.MedicalProxyPurchase.supply_agent
+
+-- 《事业单位人事管理条例》第12、13条
+#print axioms CnLaw.Generated.public_institution_personnel_numbering_ok
+#print axioms CnLaw.Generated.public_institution_personnel_increasing_ok
+#print axioms CnLaw.Semantics.InstitutionProbation.invalid_iff
+#print axioms CnLaw.Semantics.InstitutionProbation.below_general_iff
+#print axioms CnLaw.Semantics.InstitutionProbation.term_only_iff
+#print axioms CnLaw.Semantics.InstitutionProbation.probation_iff
+#print axioms CnLaw.Semantics.InstitutionProbation.prior_employment
+#print axioms CnLaw.Semantics.InstitutionProbation.crossing_iff
+
+-- 沪府规〔2023〕18号第十八条
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.application_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.noTransfer_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.outside_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.effect_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.noEffect_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.receiving_blocks
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.zero_and_one_fen
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.migration_example
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.version_endpoints
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.corpus_endpoints
+#print axioms CnLaw.Generated.public_institution_personnel_article_14_numbering_ok
+#print axioms CnLaw.Generated.public_institution_personnel_article_14_increasing_ok
+#print axioms CnLaw.Semantics.PublicInstitutionRetirement.outside_iff
+#print axioms CnLaw.Semantics.PublicInstitutionRetirement.required_iff
+#print axioms CnLaw.Semantics.PublicInstitutionRetirement.not_triggered_iff
+#print axioms CnLaw.Semantics.PublicInstitutionRetirement.ten_years_remaining
+#print axioms CnLaw.Semantics.PublicInstitutionRetirement.short_service
+#print axioms CnLaw.Semantics.PublicInstitutionRetirement.no_request
+#print axioms CnLaw.Semantics.PublicInstitutionRetirement.ten_years_service
+#print axioms CnLaw.Semantics.WageGuarantee.invalid_issue_iff
+#print axioms CnLaw.Semantics.WageGuarantee.excluded_iff
+#print axioms CnLaw.Semantics.WageGuarantee.cash_iff
+#print axioms CnLaw.Semantics.WageGuarantee.cash_missing
+#print axioms CnLaw.Semantics.WageGuarantee.bank_iff
+#print axioms CnLaw.Semantics.WageGuarantee.bank_missing
+#print axioms CnLaw.Semantics.WageGuarantee.opened_only
+#print axioms CnLaw.Semantics.WageGuarantee.superseded_iff
+#print axioms CnLaw.Semantics.WageGuarantee.no_opening
+#print axioms CnLaw.Semantics.WageGuarantee.residual_fails
+
+-- Construction wage deposits, Arts. 12–13
+#print axioms CnLaw.Semantics.WageGuarantee.relief_none_iff
+#print axioms CnLaw.Semantics.WageGuarantee.relief_limit_iff
+#print axioms CnLaw.Semantics.WageGuarantee.exemption_iff
+#print axioms CnLaw.Semantics.WageGuarantee.neither_no_relief
+#print axioms CnLaw.Semantics.WageGuarantee.two_years
+#print axioms CnLaw.Semantics.WageGuarantee.three_years
+#print axioms CnLaw.Semantics.WageGuarantee.increase_none_iff
+#print axioms CnLaw.Semantics.WageGuarantee.increase_half_iff
+#print axioms CnLaw.Semantics.WageGuarantee.increase_double_iff
+#print axioms CnLaw.Semantics.WageGuarantee.zero_rejected
+#print axioms CnLaw.Semantics.WageGuarantee.reduction_iff
+#print axioms CnLaw.Semantics.WageGuarantee.half_increase_iff
+#print axioms CnLaw.Semantics.WageGuarantee.double_iff
+#print axioms CnLaw.Semantics.WageGuarantee.doubled_implies_half_increase
+#print axioms CnLaw.Semantics.WageGuarantee.sharp_limits
+
+-- 事业单位人事管理条例第十六条
+#print axioms CnLaw.Generated.public_institution_article_16_numbering_ok
+#print axioms CnLaw.Generated.public_institution_article_16_increasing_ok
+#print axioms CnLaw.Semantics.InstitutionAssessment.withheld_iff
+#print axioms CnLaw.Semantics.InstitutionAssessment.satisfied_iff
+#print axioms CnLaw.Semantics.InstitutionAssessment.no_current_failure
+#print axioms CnLaw.Semantics.InstitutionAssessment.single_failure
+#print axioms CnLaw.Semantics.InstitutionAssessment.repeated_failure
+#print axioms CnLaw.Semantics.InstitutionAssessment.no_writing
+#print axioms CnLaw.Semantics.InstitutionAssessment.short_notice
+#print axioms CnLaw.Semantics.InstitutionAssessment.notice_boundary
+
+-- 《劳动保障监察条例》第十七条
+#print axioms CnLaw.Generated.labor_inspection_regulation_article_17_numbering_ok
+#print axioms CnLaw.Generated.labor_inspection_regulation_article_17_increasing_ok
+#print axioms CnLaw.Semantics.LaborInspectionInvestigation.limit_bounds
+#print axioms CnLaw.Semantics.LaborInspectionInvestigation.within_sixty
+#print axioms CnLaw.Semantics.LaborInspectionInvestigation.extension_window
+#print axioms CnLaw.Semantics.LaborInspectionInvestigation.beyond_ninety
+#print axioms CnLaw.Semantics.LaborInspectionInvestigation.endpoints
+
+-- MOHRSS Order No. 9, disability compensation (Arts. 2, 3 and 5).
+#print axioms CnLaw.Generated.illegal_employment_compensation_numbering_ok
+#print axioms CnLaw.Generated.illegal_employment_compensation_increasing_ok
+#print axioms CnLaw.Semantics.IllegalEmploymentCompensation.source_paths
+#print axioms CnLaw.Semantics.IllegalEmploymentCompensation.scope_iff
+#print axioms CnLaw.Semantics.IllegalEmploymentCompensation.no_award_iff
+#print axioms CnLaw.Semantics.IllegalEmploymentCompensation.grade_table
+#print axioms CnLaw.Semantics.IllegalEmploymentCompensation.strict_drop
+#print axioms CnLaw.Semantics.IllegalEmploymentCompensation.grade_eight_example
+
+-- 《社会保险经办条例》第31条
+#print axioms CnLaw.Generated.social_insurance_administration_article_31_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_administration_article_31_increasing_ok
+#print axioms CnLaw.Semantics.SocialInsuranceProof.qualifies_iff
+#print axioms CnLaw.Semantics.SocialInsuranceProof.excluded_iff
+#print axioms CnLaw.Semantics.SocialInsuranceProof.supported_iff
+#print axioms CnLaw.Semantics.SocialInsuranceProof.pending_iff
+#print axioms CnLaw.Semantics.SocialInsuranceProof.unsupported_iff
+#print axioms CnLaw.Semantics.SocialInsuranceProof.no_sources
+#print axioms CnLaw.Semantics.SocialInsuranceProof.mem_flagged
+#print axioms CnLaw.Semantics.SocialInsuranceProof.flagged_nil
+#print axioms CnLaw.Semantics.SocialInsuranceProof.flagged_append
+#print axioms CnLaw.Semantics.SocialInsuranceProof.mixed_requests
+
+-- 基本养老保险基金投资管理办法第 29、44 条
+#print axioms CnLaw.Semantics.PensionFundReserves.sources_valid
+#print axioms CnLaw.Semantics.PensionFundReserves.manager_rate
+#print axioms CnLaw.Semantics.PensionFundReserves.manager_zero_iff
+#print axioms CnLaw.Semantics.PensionFundReserves.accrue_always
+#print axioms CnLaw.Semantics.PensionFundReserves.accrue_zero_iff
+#print axioms CnLaw.Semantics.PensionFundReserves.stop_iff
+#print axioms CnLaw.Semantics.PensionFundReserves.denied_iff
+#print axioms CnLaw.Semantics.PensionFundReserves.empty_balance
+#print axioms CnLaw.Semantics.PensionFundReserves.first_eligible_fen
+#print axioms CnLaw.Semantics.PensionFundReserves.independent_at_threshold
+#print axioms CnLaw.Semantics.PensionFundReserves.one_fen
+#print axioms CnLaw.Semantics.PensionFundReserves.acceptance
 
 -- 《民法典》违约损失赔偿的可预见性上限（额度参数化取低结构，第 584 条）
 #print axioms CnLaw.Semantics.UnforeseeableDamagesCap.art584_foreseeability_standard_iff

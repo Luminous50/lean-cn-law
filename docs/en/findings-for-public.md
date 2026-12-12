@@ -948,6 +948,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## If payday falls on Sunday, does a working Saturday change the due date?
+
+Under Article 7 of the Interim Provisions on Wage Payment, suppose wages are due on the 15th each month and this month Sunday the 15th is a rest day. If Saturday the 14th is also a rest day and Friday the 13th is a working day, wages are due on the 13th. If Saturday is a scheduled make-up workday, wages are due on the 14th. If Saturday’s status is unknown, confirmation that Friday is a working day alone cannot settle the date. See [the proofs](../../CnLaw/Semantics/WagePayday.lean) `sunday_payday` and `missing_day`.
+
 ## Does copyright change two years after delivery?
 
 An employee writes an ordinary manuscript as part of their duties. The organization prints it in a handbook. At 23 months after delivery, the author needs the organization's consent to license a third party to use it in the same way. With consent, the parties share the proceeds in agreed proportions. Once the two-year period has expired (input 24) and at 25 months, this restriction under Article 18(1) has ended. Copyright remains with the author. Other licensing conditions require separate review. For works under Article 18(2), the author retains attribution alone and expiry does not transfer the remaining rights to the author. [Rule check](../../CnLaw/Semantics/EmploymentWork.lean)
@@ -1251,6 +1255,68 @@ If two years of parole supervision ended successfully, only four years have elap
 
 Suppose a valid written agreement between spouses covers only wages. An ordinary gift received by one spouse during marriage remains joint property unless the gift contract designates that spouse alone. In that case the gift is separate property. This assumes a known source and no commingling and excludes special cases such as parental contributions to a home purchase. [Rules and proofs](legal-mapping.md#assets-outside-the-scope-of-a-marital-property-agreement)
 
+## How does one yuan affect Beijing’s minimum contribution base?
+
+Under [section II of Beijing notice 京人社发〔2026〕7号](https://www.beijing.gov.cn/zhengce/zhengcefagui/202608/t20260821_4831679.html), an eligible individual choosing a base for July 2026 falls below the minimum at CNY 7,269. A base of CNY 7,270 qualifies and gives a monthly pension contribution of CNY 1,454. The maximum of CNY 36,348 also qualifies and gives CNY 7,269.60. Adjustments to past payments are a separate question. [Boundary proofs](../../CnLaw/Semantics/BeijingFlexiblePension.lean)
+
+## Can a restaurant hire a 15-year-old waiter with guardian consent?
+
+No. Even with written guardian consent, an ordinary restaurant cannot hire a 15-year-old waiter. With the same consent, a sports organization hiring a 15-year-old professional athlete qualifies for the exception and must protect the athlete’s physical and mental health and right to compulsory education. Written consent is a fact of the example. Neither employer is a special craft employer. If such status is confirmed or remains possible, separate review is required under [Article 15(2) of the Labor Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d9aa750028b14b99a776cb93726a360d.html) and applicable national rules. [Articles 2(1) and 13(1) of the Provisions on the Prohibition of Child Labor](https://xzfg.moj.gov.cn/front/law/detail?LawID=604) · [Scope](legal-mapping.md#hiring-under-age-16-and-the-arts-and-sports-exception)
+
+## Open-air work at 39.9°C and 40.0°C (rule verification)
+
+Under Arts. 8(1) and 24 of the Administrative Measures for Heatstroke Prevention and Cooling, absent the emergency exception, a forecast daily high of 39.9°C caps open-air work at six hours. Even a six-hour schedule must avoid the hottest three hours and respect national limits on continuous work. At exactly 40.0°C all open-air work must stop for the day. [Scope](legal-mapping.md#scheduling-outdoor-work-in-the-open-air-during-hot-weather) · [Theorem `boundary_399_400`](../../CnLaw/Semantics/OutdoorHeat.lean)
+
+## When is a basic pension application overdue?
+
+[Article 18 of the Regulations on Social Insurance Administration](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) allows 20 working days for processing. Suppose the receipt date counts as a working day, the first 21 calendar days include two days off, and the next two days are working days. Completion on calendar day 22 is timely because it is working day 20. Completion the next day is overdue. [Worked example](../../CnLaw/Semantics/PensionDeadline.lean)
+
+## Can an employer deduct RMB 600 from monthly wages of RMB 3,000 for economic loss?
+
+Suppose the worker caused the employer a loss, the employment contract provides for compensation, RMB 2,000 remains due and the local monthly minimum is RMB 2,600. Under Article 16 of the Interim Provisions on Wage Payment, 20% of wages is RMB 600, but at least RMB 2,600 must remain. The most deductible this month is RMB 400. A smaller deduction or zero also respects both limits. [Lean example](../../CnLaw/Semantics/WageLossDeduction.lean) · `wage_3000`
+
+## Do 44 votes suffice when 60 of 90 representatives attend?
+
+Under Article 36(2) of the Provisions on Collective Contracts, 60 just meets the quorum. Although 44 is a majority of those present, it falls one short of half of all representatives. Both 45 and 46 approvals meet the two numerical requirements. With only 59 present, even unanimous approval cannot cure the quorum shortfall. [Lean proof](../../CnLaw/Semantics/CollectiveContractVote.lean)
+
+## Does one failed self-service check mean pension payments must stop?
+
+A retiree’s self-service check fails and data matching cannot confirm eligibility either. Under [Article 26 of the Regulations on Social Insurance Administration](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693), the agency may ask the employer or a third-party institution to verify eligibility. Those two results alone do not require payment to stop. If the retiree continues to collect benefits after a suspected loss of eligibility, the agency must investigate. Payment stops under this provision once the investigation confirms ineligibility. [Lean example](../../CnLaw/Semantics/PensionVerification.lean)
+
+## Tax on a quarterly annuity of CNY 9,000
+
+Under [Part IV, first paragraph of Caishui (2018) No. 164](../../corpus/iit_transition_notice.md), effective 1 January 2019, a qualifying enterprise annuity taxable in full at statutory retirement age averages CNY 3,000 per month. At 3%, tax is CNY 90 per month or CNY 270 per quarter. Applying the monthly schedule once to the whole quarter would incorrectly yield CNY 900 less CNY 210, or CNY 690. The same calculation applies to occupational annuities. This verifies the calculation and makes no finding of legislative defect. [Model and scope](legal-mapping.md#individual-income-tax-on-quarterly-retirement-annuities)
+
+## Does leaving a Shenzhen job midyear mean half a bonus?
+
+First establish entitlement and confirm that the payment cycle was incomplete when employment ended. Under Article 14(2) of the Shenzhen Regulations on Payment of Employee Wages, check the employment contract, collective agreement and lawfully adopted enterprise rules in order. Only if all three are silent does actual work time control. Half the full-year work time gives CNY 6,000 on a CNY 12,000 base. The departure month alone cannot establish that fraction.
+
+[Gazette](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) · [Article 14](../../corpus/shenzhen_wage_payment.md) · [Lean](../../CnLaw/Semantics/ShenzhenBonus.lean)
+
+## When do Shanghai resident pension payments stop after death?
+
+Suppose a Shanghai resident pension recipient dies on 15 June 2026. Death does not trigger a stop in June. Payments stop from July. Under the original Article 16 rate, the family may claim RMB 6,000. The municipality and the district of the recipient’s household registration each bear RMB 3,000. Any excess or fraudulently claimed pension covered by the recovery rule must be recovered before payment can be processed. [Lean](../../CnLaw/Semantics/ShanghaiResidentPensionDeath.lean)
+
+## Shanghai resident pensions after a move
+
+Rule check under [沪府规〔2023〕18号, Art. 18](https://www.shanghai.gov.cn/qtsj/20250610/ef1f63e47f4d4d0697632a54aacc67cc.html). A participant moving household registration from Shanghai to another province during the contribution period may apply at the destination if a transfer is needed. On completion, a settled balance of 30,000 yuan transfers in full and the prior 12 years count. Two further credited years bring the total to 14. Once benefits are lawfully being received, the relationship stays with the original location even after a move. [Worked example](../../CnLaw/Semantics/ShanghaiResidentPensionTransfer.lean)
+
+## Do both ten-year thresholds include equality?
+
+A staff member has worked continuously for 120 months at the same public institution and requests a contract through retirement. With exactly 120 months until statutory retirement age, [Article 14](https://xzfg.moj.gov.cn/front/law/detail?LawID=414) does not require the institution to sign. With 119 months left, it does. With only 119 months of continuous service or without that specific request, the duty under this article does not arise. [Verified examples](../../CnLaw/Semantics/PublicInstitutionRetirement.lean)
+
+## Do two separate 15-day absences in one year suffice?
+
+Suppose a public institution employee returns to work between two unauthorized absences of 15 working days each and has no other absences. The longest spell is 15 days and the total is 30. Neither exceeds the limit in Article 15 of the Regulations on Personnel Management of Public Institutions. One more working day of unauthorized absence in the same period brings the total to 31. The cumulative test then passes even if no spell exceeds 15 days. The institution must still decide whether to terminate the appointment contract in accordance with law.
+
+## Unsatisfactory annual assessments and termination by public institutions
+
+Where Article 16 applies and other bars have been ruled out, two consecutive unsatisfactory annual ratings and 30 days’ advance written notice satisfy the provision even if the employee agrees to reassignment. Neither 29 days nor oral notice alone suffices. With only one such year, agreement defeats this ground, while disagreement and 30 days’ written notice suffice. Termination remains optional. [Lean](../../CnLaw/Semantics/InstitutionAssessment.lean)
+
+## Is a labor inspection investigation completed on working day 75 late?
+
+This example applies the national rule to a verified count of working days. Article 17 of the Regulation on Labor and Social Security Inspection generally allows 60 working days from filing to complete the investigation. Even in a complex case, an extension without approval from the head of the labor and social security administrative department leaves completion on working day 75 late. If the department obtains that approval and extends the period by 30 working days in the same complex case, day 75 is timely. Working day 90 is the last day of the extended period. The subsequent decision has a separate deadline.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
@@ -1370,6 +1436,10 @@ Suppose an agency refuses work-injury benefits because the worker has sued the t
 ### Who pays the two subsidies when a grade 8 worker leaves employment in Guangdong?
 
 Under [Guangdong’s 2019 amended regulation](https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html), Article 32 paragraph 2 and Articles 33 and 64, assume ordinary coverage, lawful dissolution, no basic pension benefits and no other exclusion. The worker’s statutory personal wage is CNY 7,000. Contributory wages of CNY 64,000 over eight actual contribution months in the last twelve average CNY 8,000. Both provincial benchmarks are CNY 10,000 and neither city benchmark is higher. The average falls within CNY 6,000–30,000 and exceeds CNY 7,000. The fund pays four months of medical subsidy (CNY 32,000) and the employer pays fifteen months of employment subsidy (CNY 120,000). Receipt of basic pension benefits or death excludes this route. [Lean](../../CnLaw/Semantics/GuangdongInjuryExit.lean)
+
+### Which wage determines a grade 10 disability grant?
+
+Under Article 37 item (1) and Article 64 paragraph 2 of the Work Injury Insurance Regulations, a grade 10 grant covers seven months. Suppose the pooling area's monthly employee average is RMB 10,000. An average monthly contribution wage of RMB 4,000 over the 12 months before injury uses the RMB 6,000 floor, yielding RMB 42,000. A wage of RMB 10,000 yields RMB 70,000. A wage of RMB 35,000 uses the RMB 30,000 cap, yielding RMB 210,000. Wages exactly at the floor or cap give the same respective grants.
 
 ### Retirement benefit supplement for workers with grade 1–4 work injuries
 
@@ -1508,6 +1578,12 @@ The Shanghai case yields an eleven-month shortfall of 120,010 yuan. The model se
 ## Credit carryforward between consecutive official VAT returns
 
 With output tax of RMB 100 and row 0B05 of −RMB 15, row 0B06 is −RMB 15, row 0B07 is RMB 115 and row 0B08 is zero. The next period therefore opens with zero credit. Row 0B07 is not the final amount payable. [Lean](../../CnLaw/Semantics/VatCreditCarryforward.lean) · [模型边界 / Model scope](../vat-credit-carryforward.md)
+
+## Can the investment manager stop setting aside reserves when the trustee reaches 5%?
+
+That threshold applies only to the trustee. Under Articles 29 and 44 of the Measures for the Investment Management of Basic Pension Insurance Funds, suppose net assets are RMB 100 million and annual net income is RMB 2 million. A trustee reserve of RMB 5 million is exactly 5% of net assets. The trustee may stop or continue to set aside 1% of annual net income, or RMB 20,000. One fen less in the reserve would leave the trustee below the threshold.
+
+The investment manager must still set aside 20% of the RMB 100,000 in management fees collected this period. The two amounts happen to equal RMB 20,000 each, but the parties and calculation bases differ.
 
 ## Book credits and cash funding in public-sector occupational annuities
 
@@ -1709,6 +1785,22 @@ This verifies the current local rule in Parts III–V of Hu Ren She Gui [2026] N
 ## Employee personal-account pension payment months
 
 Rule verification. With the schedule confirmed to apply and the same RMB 139,000 balance, approved age 60 yields a divisor of 139 months and RMB 1,000 per month. Approved age 62 yields a divisor of 125 months and RMB 1,112 per month. The number of months is a divisor, not the payment duration. [Provisions, proofs and scope](legal-mapping.md#employee-personal-account-pension-payment-months)
+
+## Futures hedging by basic pension insurance funds
+
+With a hedged item carried at RMB 1,000,000, short stock index futures worth RMB 1,000,000 at the close meet the cap. One more yuan exceeds it. A purely speculative trade worth RMB 900,000 passes the amount test but fails the purpose test under Article 38 of the Measures for Investment Management of Basic Pension Insurance Funds.
+
+## What replaces a bank guarantee after an RMB 80,000 draw?
+
+Under Article 20 of the Provisions on Wage Guarantees for Migrant Workers in Construction, after a bank pays RMB 80,000 under an RMB 300,000 guarantee, the general contractor cannot satisfy the rule by delivering a replacement for RMB 220,000 with the same scope on working day ten. Delivery of a same-scope RMB 300,000 guarantee that day meets the test. Delivery on day eleven is late. Issuing the new guarantee immediately extinguishes the old one, but issuance alone does not establish timely delivery. For an initially full cash deposit with no other principal movements, replenishing RMB 80,000 within ten working days of use restores the required balance.
+
+## Does one certificate suffice for a vocational training subsidy?
+
+Yes. Under Article 24(3) of the Regulations on Social Insurance Administration, a verified vocational skill level certificate alone meets the certificate requirement. An occupational qualification certificate also suffices on its own. Both can be present. The agency must review the evidence and finish processing within ten working days of receipt. With only the verified skill level certificate, completion on day ten passes both checks. On day eleven only the timing check fails. Eligibility and payment remain separate questions. [Article 24(3)](../../corpus/social_insurance_administration_article_24.md#L13) · [Lean](../../CnLaw/Semantics/TrainingSubsidy.lean)
+
+## Processing deadlines for maternity expenses and maternity allowance
+
+An agency receives two complete applications on the same day. One is for manual reimbursement of maternity medical expenses in special circumstances. The other is an insured individual’s maternity allowance claim. Under [Article 20(2)–(3)](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693), if both remain pending, neither is overdue during working day 10. Only the allowance claim is overdue on working days 11 through 30. Once working day 30 ends, both are overdue. This checks processing deadlines only. Eligibility and payment dates are separate questions.
 
 ## What happens when an objection succeeds on only one payment claim?
 
@@ -2138,3 +2230,48 @@ Under ordinary procedure, a hearing is mandatory if the case is major, difficult
 ## Can someone who can opt out of marketing still ask for a credit decision to be explained?
 
 Suppose a platform uses automated decision-making for commercial marketing. It offers only a one-click refusal confirmed to be convenient, with no concurrent option independent of personal characteristics. This satisfies the choice requirement in Article 24(2) of the Personal Information Protection Law. If the platform separately makes a credit decision solely by algorithm with a significant impact on the individual's rights and interests, the individual can still request an explanation and refuse that solely automated process under paragraph 3. Significant impact is assumed in this example. The model implies no automatic human review, credit approval, overall compliance or legislative defect.
+
+
+## Beijing’s 2025 pension top-up
+
+Under Part II(3) of 京人社养发〔2025〕6号, an original monthly basic pension of CNY 7,118 gains CNY 18 to reach 7,136. A pension of CNY 7,119 first gains CNY 3 to reach 7,122. A CNY 14 top-up brings it to the same amount. At CNY 7,133 the CNY 3 increase alone reaches the floor. Lean proves that the original pension plus this item is nondecreasing. The proof covers only this subtotal. No defect is registered.
+
+## Does the fund contribute exactly one year before retirement?
+
+[Joint Notice No. 76 of 2024](https://app.www.gov.cn/govdata/gov/202411/06/521356/article.html), Parts I, II and V and the closing term (2025–2039). With other conditions met and 11 months remaining, a monthly payment of CNY 1,800 against a local minimum of CNY 1,200 leaves CNY 1,200 to the fund and CNY 600 to the individual. Exactly 12 months is too early. Support ends at statutory retirement age or on a statutory ground for stopping benefits. [Legal mapping](legal-mapping.md#pension-contributions-for-older-unemployment-benefit-recipients)
+
+## Who registers a foreign worker for social insurance?
+
+An overseas employer signs an employment contract with a foreign worker and assigns the worker to its representative office registered in China. Under the ordinary rule, the office must register the worker. Counting from the processing of employment documents, registration on verified day 30 is timely and on day 31 is late. For a lawful direct hire in China, the employer registers the worker. If the effect of an agreement on this registration remains unclear, the case requires review. [2024 Interim Measures for Participation in Social Insurance by Foreigners Employed in China, Articles 3, 4 and 9](../../corpus/foreign_worker_insurance.md)
+
+## How much is the fine on top of returning CNY 20,000?
+
+Under the ordinary rule in [Article 55](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) of the Regulations on Social Insurance Administration (effective 1 December 2023), a social insurance service provider outside the designated medical and pharmacy category that fraudulently obtains CNY 20,000 must return it and faces a fine of CNY 40,000 to 100,000. The handling agency terminates its agreement. Designated medical institutions and pharmacies face the same fine range and suspension of the responsible departments’ fund-related social insurance services for six months to one year, up to termination by the agency. This implies no exemption from termination. Individual reductions or waivers require separate assessment. [Lean example](../../CnLaw/Semantics/SocialInsuranceFundFraud.lean)
+
+## When the minimum wage determines sick pay in Shenzhen
+
+Under Article 23 of the Shenzhen Regulations on Payment of Employee Wages (fourth amendment, 2025), consider a covered employee who stops work for treatment of an illness or non-work injury within the national statutory medical period. Assume a normal working hours wage of 3,000 yuan and a municipal minimum wage of 2,500 yuan for the same period. At 1,800 yuan, 60% of the former falls 200 yuan short of 80% of the latter. The floor is therefore 2,000 yuan. The first amount becomes higher when the normal working hours wage exceeds 4/3 of the minimum wage.
+
+`ShenzhenSickPay` compares the exact amounts before finding the smallest whole number of fen satisfying both. This follows mathematically for payment in whole fen. Article 23 specifies no separate rounding rule. The example neither states the current minimum wage nor caps higher entitlements.
+
+## Rule check — Does the rescue exception to consent expand fund coverage?
+
+A designated provider supplies CNY 800 in uncovered outpatient services. If no special circumstances apply and neither the insured person nor a close relative or guardian has given valid consent, the facts satisfy Article 39(6) of the Regulation on Supervision and Administration of the Use of Healthcare Security Funds. If the service qualifies as rescue care, that item does not apply. Article 15(2) still limits what the fund may pay. [Statutory mapping and proofs](legal-mapping.md)
+
+## Whose proof of identity does a daughter need to buy medicine for a parent?
+
+When special circumstances make it necessary for an insured parent to entrust a daughter with buying medicine, the parent’s proof of identity alone leaves the daughter’s proof missing. Supplying hers completes the pair required by Article 17(2). Kinship cannot replace either document. At a designated retail pharmacy, [Article 21 of the pharmacy measures](https://www.nhsa.gov.cn/art/2021/1/8/art_173_10988.html) specifically requires showing both identity cards.
+
+Missing proof alone does not establish impersonation, and a complete pair cannot override established impersonation. This check covers purchase identification under [Article 17 of the regulation](https://jdjc.mof.gov.cn/fgzd/202206/t20220614_3817705.htm). It does not decide reimbursement.
+
+## Does a three-year appointment at a public institution always mean twelve months of probation?
+
+Employment history matters. Under [Articles 12 and 13 of the Regulations on Personnel Management in Public Institutions](https://xzfg.moj.gov.cn/front/law/detail?LawID=414) (State Council Order No. 652, effective 1 July 2014), a 36-month appointment on first employment carries 12 months of probation. For someone previously employed elsewhere, Article 13 alone cannot determine probation even on their first appointment at this institution for the same term. A 35-month term falls below the general benchmark, which alone does not invalidate the contract. [Rule verification](legal-mapping.md)
+
+## How far must a 2% construction wage deposit rate fall?
+
+Assume a local base rate of 2%. After depositing funds or submitting a bank guarantee, a general contractor with two consecutive years free of wage arrears on projects in the area must receive a rate of **1% or less** on new projects. After three such years, compliance with both real-name and dedicated account requirements makes exemption possible under Article 12(1). It remains discretionary. Local project arrears in the two years before deposit or submission give a 3% floor. Listing for serious dishonesty due to migrant wage arrears gives a 4% floor. These [relative bounds](legal-mapping.md#differential-wage-deposits-for-migrant-workers-in-construction) leave specific rates to local rules.
+
+## Can one legal basis cover a second social insurance document automatically?
+
+Each request needs its own check. An applicable administrative regulation supports A. B appears only on an internal checklist and review has ruled out any other basis. The Article 31 check flags only B. If the review of B is incomplete, B stays pending. Identity documents are excluded from this check. [Rule and example](legal-mapping.md#authority-for-each-social-insurance-document-request)
