@@ -182,7 +182,7 @@ Not modeled: transitional 5-year paid-in capital adjustment rules for pre-2024 c
 
 ---
 
-## X. *Criminal Law of the PRC* (Part I: General Provisions) Skeleton & Article 69 Mapping (`CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean`, Stage II v0.2 Increment)
+## X. *Criminal Law of the PRC* (Part I: General Provisions) Skeleton & Article 69 Mapping (`CnLaw/Semantics/Criminal/Sentencing/FixedTermCombination.lean`, Stage II v0.2 Increment)
 
 ### 1. Corpus Skeleton & Inserted Article Numbering
 
@@ -524,7 +524,7 @@ The published ranges are I, 1–204; II, 205–462; III, 463–988; IV, 989–10
 
 The text adopted on 28 May 2020 and effective 1 January 2021 was compared against the Supreme People's Court publication and Yueyang municipal government's publication of Presidential Order No. 45. The comparison preserves the numeric article identifier, paragraph and item breaks and punctuation, ignoring whitespace within each segment. The repository and both publications produce the same SHA-256 over all 1,260 articles. The regression test separately scans all 62 explicit article-number mentions in the body and its items and verifies a resolved target for each. Contracts Articles 466, 474, 475, 484 and 485 point to General Provisions Articles 142, 137, 141, 137 and 141 respectively. No external target in the repository audit refers to a Civil Code article. [SPC text](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [Yueyang publication](https://www.yueyang.gov.cn/web/2570/2611/3940/content_1738813.html) · [Full-text and reference regression tests](../../scripts/test_civil_code_complete.py)
 
-[Supplementary Article 1259](../../corpus/civil_code_supplementary.md) supplies inclusive endpoints for the terms rendered as “at least”, “at most”, “within” and “expiry”, and excludes equality for “short of”, “exceeds” and “outside”. `exact_endpoint` checks that classification, with `within_iff` and `exceeds_iff` as concrete interval rules. Article 1260 specifies the Code's commencement and nine simultaneous repeals. `repeal_iff`, `nine_distinct_repeals` and `commencement_boundaries` verify the list and the effective day. Which law applies to earlier facts is separately governed by the SPC transitional provisions. [Model and theorems](../../CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilCodeSupplement.lean) · [SPC transitional provisions](../../corpus/civil_code_time_effect.md)
+[Supplementary Article 1259](../../corpus/civil_code_supplementary.md) supplies inclusive endpoints for the terms rendered as “at least”, “at most”, “within” and “expiry”, and excludes equality for “short of”, “exceeds” and “outside”. `exact_endpoint` checks that classification, with `within_iff` and `exceeds_iff` as concrete interval rules. Article 1260 specifies the Code's commencement and nine simultaneous repeals. `repeal_iff`, `nine_distinct_repeals` and `commencement_boundaries` verify the list and the effective day. Which law applies to earlier facts is separately governed by the SPC transitional provisions. [Model and theorems](../../CnLaw/Semantics/CivilCommercial/CivilCodeSupplement.lean) · [SPC transitional provisions](../../corpus/civil_code_time_effect.md)
 
 <!-- phase:v0.3 -->
 

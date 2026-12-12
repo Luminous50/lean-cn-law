@@ -346,7 +346,7 @@
 - **法条原文**（《刑法》第六十九条第一款，结合第四十五条、第九十九条）：
   > “判决宣告以前一人犯数罪的，除判处死刑和无期徒刑的以外，应当在总和刑期以下、数刑中最高刑期以上，酌情决定执行的刑期，但是管制最高不能超过三年，拘役最高不能超过一年，有期徒刑总和刑期不满三十五年的，最高不能超过二十年，总和刑期在三十五年以上的，最高不能超过二十五年。”
 - **核验结论与算例**：针对一次判决中数罪均宣告普通有期徒刑（单项介于第 45 条规定的 6 个月至 180 个月）的情形，我们证明了合法执行区间始终非空、与各罪输入顺序无关，且精确对应法定上下限。例如同次判决的三项有期徒刑分别为 15 年、10 年、9 年 11 个月（合计 419 个月）时，第 69 条给出的执行区间为 **15 至 20 年**；若第三项增至 10 年，三项正好合计 35 年（420 个月），区间变为 **15 至 25 年**。增加五年的是法院可选的上限，具体执行刑期仍由法院依法酌定。同时给出软件实现反例：若系统逐对归并并提前截断上限，原始总和丢失会导致同一组宣告刑 `[180, 120, 120]`（单位：月，即 15 年、10 年、10 年）按不同分组顺序分别算出 240 个月（20 年）或 300 个月（25 年），既破坏排列不变性，又可能错误丢失 25 年法定上限。
-- **Lean 4 证明**：[`art69_supported_iff`](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean)、[`art69_range_spec`](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean)、[`art69_range_nonempty`](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean)、[`art69_range_perm`](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean)、[`art69_35_year_boundary`](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean) 与 [`art69_pairwise_cap_loses_total`](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean)（[法条原文](../corpus/criminal_law_general.md)）。
+- **Lean 4 证明**：[`art69_supported_iff`](../CnLaw/Semantics/Criminal/Sentencing/FixedTermCombination.lean)、[`art69_range_spec`](../CnLaw/Semantics/Criminal/Sentencing/FixedTermCombination.lean)、[`art69_range_nonempty`](../CnLaw/Semantics/Criminal/Sentencing/FixedTermCombination.lean)、[`art69_range_perm`](../CnLaw/Semantics/Criminal/Sentencing/FixedTermCombination.lean)、[`art69_35_year_boundary`](../CnLaw/Semantics/Criminal/Sentencing/FixedTermCombination.lean) 与 [`art69_pairwise_cap_loses_total`](../CnLaw/Semantics/Criminal/Sentencing/FixedTermCombination.lean)（[法条原文](../corpus/criminal_law_general.md)）。
 
 #### 刑法第87、89条：追诉期限如何分档，何时重新起算？
 
@@ -354,7 +354,7 @@
 
 一般从犯罪之日起算；犯罪行为有连续或者继续状态的，从行为终了之日起算。对每个起点和法定年数，调用者按适用的日历核定**最后一个仍在期限内的日期**，输入该日与起点的日序差。后罪发生在这一天，前罪的期限从该后罪日起重新计算；晚一天则无法触发本次重新起算。多起后罪先按日期排序，每次重新起算都重新读取日历期限。各段期限均为正时，可以构造一条有限的后罪链，让前罪的最后期限超过任意给定日期。
 
-这里核验追诉期限这一项条件。第88条不受追诉期限限制的例外、分档之外的拘役和管制等刑种，以及后罪是否成立，均需另行审查。[法条](../corpus/criminal_law_general.md) · [模型与证明](../CnLaw/Semantics/Criminal/Sentencing/CriminalLaw.lean)
+这里核验追诉期限这一项条件。第88条不受追诉期限限制的例外、分档之外的拘役和管制等刑种，以及后罪是否成立，均需另行审查。[法条](../corpus/criminal_law_general.md) · [模型与证明](../CnLaw/Semantics/Criminal/Sentencing/FixedTermCombination.lean)
 
 ### 专题八：担保制度解释第 57 条动产价款优先权：同一天登记，谁先受偿？
 
