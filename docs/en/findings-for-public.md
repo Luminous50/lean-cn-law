@@ -934,6 +934,15 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does a missed qualification check always mean joint and several liability?
+
+Consider two cases under [Article 38 of the E-Commerce Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_14453aa523094819aa8f1d4530ce3cc4.html). Both involve covered third-party transactions on a platform with no special liability rule.
+
+- Ordinary goods do not concern life or health. The platform knows of another infringement of lawful consumer rights by the merchant and takes no necessary measures. Paragraph 1 imposes joint and several liability with the merchant.
+- A service concerning life or health fails safety requirements. Assume the platform neither knew nor should have known this and there was no other infringement. Its failure to review qualifications caused consumer harm. Only paragraph 2 applies. It imposes corresponding liability and alone does not determine whether liability is joint and several.
+
+If the platform in the second case should have known and failed to take necessary measures, both paragraphs apply. The information available to the platform and the causal link between breach and harm require findings in each case.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

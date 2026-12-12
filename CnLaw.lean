@@ -165,6 +165,7 @@ import CnLaw.Semantics.DomesticAnnualTaxPipeline
 import CnLaw.Semantics.DomesticAnnualTaxRows
 import CnLaw.Semantics.DoubleInsurance
 import CnLaw.Semantics.DuressRevocableWindow
+import CnLaw.Semantics.ECommercePlatform
 import CnLaw.Semantics.EconomicLayoff
 import CnLaw.Semantics.EmployeePensionPaymentMonths
 import CnLaw.Semantics.EnterpriseAnnuity

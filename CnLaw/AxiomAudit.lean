@@ -7,6 +7,14 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- E-Commerce Law, Article 38
+#print axioms CnLaw.Semantics.ECommercePlatform.excluded_iff
+#print axioms CnLaw.Semantics.ECommercePlatform.joint_iff
+#print axioms CnLaw.Semantics.ECommercePlatform.corresponding_iff
+#print axioms CnLaw.Semantics.ECommercePlatform.measures_preserve_second
+#print axioms CnLaw.Semantics.ECommercePlatform.second_only_iff
+#print axioms CnLaw.Semantics.ECommercePlatform.independent
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff
