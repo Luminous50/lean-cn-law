@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Bankruptcy
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.Basic
 import Std.Time.Date.PlainDate
 
 /-! 《中华人民共和国企业破产法》（2007-06-01 施行）第45、48、56条。

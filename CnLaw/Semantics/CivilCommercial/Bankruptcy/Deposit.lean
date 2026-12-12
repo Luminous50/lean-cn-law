@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Bankruptcy
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.Basic
 
 /-!
 《企业破产法》（2007-06-01 施行）第118、119条。每笔均为管理人已提存的货币分配额。

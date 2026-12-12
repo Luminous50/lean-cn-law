@@ -65,7 +65,7 @@
 
 <!-- phase:v0.2 -->
 
-## 五、《企业破产法》骨架与语义映射（`CnLaw/Semantics/Bankruptcy.lean`，第二阶段 v0.2 增量）
+## 五、《企业破产法》骨架与语义映射（`CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean`，第二阶段 v0.2 增量）
 
 [公司资本、股份回购和破产重整六项条件](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/commercial-rules.md)
 
@@ -662,7 +662,7 @@
 
 ## 企业破产法第十八条的两项期限与担保请求
 
-[《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年通过，2007 年 6 月 1 日起施行）第十八条两款。[Lean](../CnLaw/Semantics/BankruptcyContracts.lean) 的 `outside_iff` 排除未受理、受理前尚未成立、任一方已履行完毕或须特别处理的情形。[施行时未审结案件规定](https://www.court.gov.cn/zixun/xiangqing/1171.html)第二条另定起算点。[破产法规定（二）](https://www.court.gov.cn/zixun/xiangqing/5681.html)第 34 条（2020 年修正本该条未变）将约定所有权保留、所有权尚未依法转移时一方破产的买卖合同纳入双方均未履行完毕的范围。合同归类、第 26、69 条许可与报告事项另核。
+[《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年通过，2007 年 6 月 1 日起施行）第十八条两款。[Lean](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Contracts.lean) 的 `outside_iff` 排除未受理、受理前尚未成立、任一方已履行完毕或须特别处理的情形。[施行时未审结案件规定](https://www.court.gov.cn/zixun/xiangqing/1171.html)第二条另定起算点。[破产法规定（二）](https://www.court.gov.cn/zixun/xiangqing/5681.html)第 34 条（2020 年修正本该条未变）将约定所有权保留、所有权尚未依法转移时一方破产的买卖合同纳入双方均未履行完毕的范围。合同归类、第 26、69 条许可与报告事项另核。
 
 - 第一款。以受理日为第 0 日，输入核定的二个月期末日序，零值报错。答复期从收到有效催告起算 30 日，另加已核定的顺延天数。按每日截止后观察，截止前及截止时的行为均计入。分别记录首次有效决定通知与首次有效答复，同一行为兼具两种效力时两处均记。空值表示确认没有该行为，事实不明时不运行。`lapse_iff` 和 `lapse_persists` 刻画任一期满未及时行动及其持续效力。`first_expiry` 证明持续沉默取两期较早者，无催告只看通知期。`express_termination_iff` 单列明示解除。
 - 第二款。`timely_performance` 和 `security_iff` 区分继续履行及经要求不提供担保的拟制解除。担保状态按观察时点核定，尚待处理不推定为不提供，不另设担保期限。只核验本条效果，不评价损害赔偿或认定立法缺陷。
@@ -685,7 +685,7 @@
 
 [《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年通过，依第 136 条自 2007 年 6 月 1 日起施行）第 44 条以受理时享有债权为程序起点。第 46 条第 1 款处理未到期债权，第 2 款规定附息债权自受理时起停息。两款分别作用于到期日和利息，即使债权已经到期，也要单独核对有效计息期间。
 
-`CnLaw/Semantics/BankruptcyInterest.lean` 仅处理受理日前成立、受理时仍存续的无担保普通附息金钱债权。债权性质、正数本金和固定日息（分）、有效计息区间均由外部核定。排除第 42 条共益债务、受理后新融资和附条件债权（第 47 条允许申报）。[破产法司法解释（三）](https://fgw.sh.gov.cn/cmsres/24/24aa466173944f66a9b829b0de22caf2/6d67f5b5c1022694ddb3a54c3a0a1fa7.pdf)（2020 年修正）第 2 条处理符合条件的继续营业借款的清偿顺位，第 3 条规定受理后产生的该条所列滞纳金作为破产债权申报时不予确认，两者均不纳入本模型。`no_valuation_iff` 和 `excluded` 界定范围外、日期倒置、金额不合要求或受理前观察等输入，返回 `none` 不代表债权不存在。
+`CnLaw/Semantics/CivilCommercial/Bankruptcy/Interest.lean` 仅处理受理日前成立、受理时仍存续的无担保普通附息金钱债权。债权性质、正数本金和固定日息（分）、有效计息区间均由外部核定。排除第 42 条共益债务、受理后新融资和附条件债权（第 47 条允许申报）。[破产法司法解释（三）](https://fgw.sh.gov.cn/cmsres/24/24aa466173944f66a9b829b0de22caf2/6d67f5b5c1022694ddb3a54c3a0a1fa7.pdf)（2020 年修正）第 2 条处理符合条件的继续营业借款的清偿顺位，第 3 条规定受理后产生的该条所列滞纳金作为破产债权申报时不予确认，两者均不纳入本模型。`no_valuation_iff` 和 `excluded` 界定范围外、日期倒置、金额不合要求或受理前观察等输入，返回 `none` 不代表债权不存在。
 
 `maturity` 保留已到期和当日到期的日期，提前其余到期日。按整日、左闭右开计算，`valuation` 的天数为 `max(0, min(stop, accepted) − first)`，其中 stop 为独立核定的计息终点。空区间或尚未起息时仅计本金（`principal_only`）。`day_increment` 逐日核验截断，`delay_invariant` 证明受理后观察日任意推迟均不改变本息。若受理日自身推迟一天，原受理日落在有效区间且两次均符合条件，则恰多计一天（`acceptance_shift`）。
 
@@ -995,7 +995,7 @@
 
 ## 破产清算中的补充申报与已完成分配
 
-[《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日施行）对应 `CnLaw/Semantics/SupplementaryFiling.lean`。本专题核验明文规则，不作漏洞认定。
+[《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日施行）对应 `CnLaw/Semantics/CivilCommercial/Bankruptcy/SupplementaryFiling.lean`。本专题核验明文规则，不作漏洞认定。
 
 | 条款 | 可执行规则与证明 |
 |---|---|
@@ -1638,7 +1638,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 [《企业破产法》第 113 条第 3 款](../corpus/enterprise_bankruptcy_law.md)使用企业职工平均工资作为董监高工资的计算依据。最高法《破产法规定（二）》第 24 条第一款第（二）项及第三款处理普遍拖欠职工工资期间取得的工资性收入返还后形成的债权。按企业职工平均工资确定工资清偿顺位，高出部分可以作为普通破产债权。须先查明收入性质、实际返还和司法解释适用。普通欠薪另行核定，特别是本人工资低于平均工资的情形。[最高法规定（二）第 24 条，2020 年修正、2021 年 1 月 1 日施行](https://www.court.gov.cn/fabu/xiangqing/282631.html) · [Penryn-wu 的复核 #239](https://github.com/lean-cn-law/lean-cn-law/issues/239)
 
-`reviewExecutiveWageClaim` 分开接收普通欠薪、已核实属于第 24 条的返还债权和来由待查的输入。普通欠薪返回待复核的算式对照；符合返还条款的输入复用 `returnedExecutiveRanking`。同样的月数与平均工资，普通欠薪 24,000 元的字面替换为 36,000 元，返还 24,000 元的低额情形仍待解释，已核实返还 45,000 元的工资性收入则分列为 36,000 元工资顺位和 9,000 元普通债权。当前发现库将 `5a5903d5a125` 计入待复核。[Lean 源码](../CnLaw/Semantics/Bankruptcy.lean)
+`reviewExecutiveWageClaim` 分开接收普通欠薪、已核实属于第 24 条的返还债权和来由待查的输入。普通欠薪返回待复核的算式对照；符合返还条款的输入复用 `returnedExecutiveRanking`。同样的月数与平均工资，普通欠薪 24,000 元的字面替换为 36,000 元，返还 24,000 元的低额情形仍待解释，已核实返还 45,000 元的工资性收入则分列为 36,000 元工资顺位和 9,000 元普通债权。当前发现库将 `5a5903d5a125` 计入待复核。[Lean 源码](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)
 
 ## 上海生育待遇申领的历史与现行材料核验
 
@@ -2334,7 +2334,7 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 本专题不判断活动风险程度、故意/重大过失、因果关系、场所性质、营运/无偿属性及“相应”“减轻”的具体幅度；上述事实与裁量均由外部认定。原文以2020年5月28日通过、2021年1月1日起施行的《民法典》公布本为准，见[侵权责任编语料](../corpus/civil_code_tort.md)。
 ## 企业破产中的债务抵销
 
-按 2006 年《企业破产法》第 40 条，核对受理前是否负有债务、受理后是否取得他人债权，以及明知后负债、取债的两种情形。法定原因和破产申请一年前的原因分别检验；日期按公历，恰在周年界线的法律判断留作已核实输入。解释（二）第 41 条限定管理人主动抵销，第 42 条区分约定期限和收到通知起三个月。2025 年 1 月 31 日收到通知，未顺延时三个月对应 4 月 30 日。管理人起诉后的实体结果由法院决定，驳回抵销无效请求时效力回到通知到达日。第 43 条列出的未届期和标的不同，与第 46 条股东欠缴、抽逃出资等异议有不同后果。受理前已实际清偿的撤销及第 45 条特定优先权需依各自规则另查。 明知指在负债或取债时已知债务人不能清偿到期债务或已有破产申请。对债权人主张核验通知效力。管理人主动抵销须使债务人财产受益；受益已证时进入独立程序，后续效力另行认定。 [企业破产法](../corpus/enterprise_bankruptcy_law.md) · [破产法解释（二）](../corpus/bankruptcy_interp2.md) · [模型](../CnLaw/Semantics/InsolvencySetoff.lean)
+按 2006 年《企业破产法》第 40 条，核对受理前是否负有债务、受理后是否取得他人债权，以及明知后负债、取债的两种情形。法定原因和破产申请一年前的原因分别检验；日期按公历，恰在周年界线的法律判断留作已核实输入。解释（二）第 41 条限定管理人主动抵销，第 42 条区分约定期限和收到通知起三个月。2025 年 1 月 31 日收到通知，未顺延时三个月对应 4 月 30 日。管理人起诉后的实体结果由法院决定，驳回抵销无效请求时效力回到通知到达日。第 43 条列出的未届期和标的不同，与第 46 条股东欠缴、抽逃出资等异议有不同后果。受理前已实际清偿的撤销及第 45 条特定优先权需依各自规则另查。 明知指在负债或取债时已知债务人不能清偿到期债务或已有破产申请。对债权人主张核验通知效力。管理人主动抵销须使债务人财产受益；受益已证时进入独立程序，后续效力另行认定。 [企业破产法](../corpus/enterprise_bankruptcy_law.md) · [破产法解释（二）](../corpus/bankruptcy_interp2.md) · [模型](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Setoff.lean)
 ## 网购无理由退货的商品、通知和退款
 
 对生活消费的网购商品，《消费者权益保护法》第 25 条、暂行办法第 6–11、13、17、18、20 条和网络消费解释（一）第 2、3 条分别核验退货范围和两个期限。法定除外的商品仍可有商家自愿退货承诺。依性质排除退货的第 7 条商品须在该次购买中显著确认。必要拆封且商品完好可退，价值贬损程度有争议时待查。签收次日为第一日，发出通知和寄件分别记时。以连续日序号计，第 100 日签收、第 107 日通知，第 111 日商家收到完好退件，未顺延时第 118 日退回实际支付的 88 元仍在期限内。普通退回运费由消费者承担，另有约定从其约定。示例限单件现金实付；组合优惠、积分及原包邮条件另查。 办法第 11 条要求商家及时提供真实、准确的退货信息；消费者获得该信息后应及时退回商品。程序分别核对通知、寄件、商家签收的先后，“及时”仍须结合事实判断。 [消费者权益保护法](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html) · [市场监管总局规章定本](https://sjfg.samr.gov.cn/law/file/pdf/3235243/1663578568290.pdf) · [网络消费解释（一）](../corpus/online_consumer_interp1.md) · [模型](../CnLaw/Semantics/OnlineReturns.lean)
@@ -3275,7 +3275,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 破产分配额提存后的再分配
 
-[《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日起施行）第 118、119 条。[Lean 模型](../CnLaw/Semantics/BankruptcyDeposit.lean)从管理人已提存的一笔货币分配额开始。排除第 117 条附生效条件或解除条件的债权。
+[《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日起施行）第 118、119 条。[Lean 模型](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Deposit.lean)从管理人已提存的一笔货币分配额开始。排除第 117 条附生效条件或解除条件的债权。
 
 | 分配时的分类 | 再分配条件 | 法律效果与执行主体 |
 |---|---|---|
@@ -3316,7 +3316,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 破产受理与管理人接管财产的程序效力
 
-[《企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日施行）第十三、十九、二十条。[BankruptcyProcedure.lean](../CnLaw/Semantics/BankruptcyProcedure.lean) 按同一申请的事件先后计算，不要求跨日。受理时指定管理人，接管指管理人实际接管债务人财产。只输入已核实事项，事实不全传入 `none`。输出 `none` 表示本模型不作判断。
+[《企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日施行）第十三、十九、二十条。[BankruptcyProcedure.lean](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Procedure.lean) 按同一申请的事件先后计算，不要求跨日。受理时指定管理人，接管指管理人实际接管债务人财产。只输入已核实事项，事实不全传入 `none`。输出 `none` 表示本模型不作判断。
 
 | 范围 | 证明 |
 |---|---|
@@ -3347,7 +3347,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 - `decideClaim` 返回 `some` 即免赔。`unrequested` 区分未提出停止请求，`support_iff` 与 `exception_iff` 刻画第二十五条第一款的应予支持及使用者例外。`payment_changes_iff` 证明固定其他认定后，补足已付合理对价的证明恰在抗辩成立且权利人请求停止使用时改变结果。`use_vs_resale` 对照三种行为。`outside_iff` 中的 `none` 不推定应赔或应停止。
 - [《最高人民法院关于知识产权民事诉讼证据的若干规定》第四条](https://www.court.gov.cn/fabu/xiangqing/272241.html)（2020 年 11 月 18 日起施行）涉及购货渠道、合理价格、直接供货方等及不知情推定。模型接收证据评价后的认定，区分来源证明与已付合理对价的证明，不自动推定善意。解释（二）第二十六条基于国家利益、公共利益以合理费用替代停止行为的裁量另行处理。
 
-## 企业破产法第 62、63 条的会议排期（`CnLaw/Semantics/BankruptcyMeeting.lean`）
+## 企业破产法第 62、63 条的会议排期（`CnLaw/Semantics/CivilCommercial/Bankruptcy/Meeting.lean`）
 
 [企业破产法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日施行），库内文本见 `corpus/enterprise_bankruptcy_law.md`。
 
@@ -4328,7 +4328,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ## 破产和解的表决与法院认可
 
-[《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日起施行）第 59 条、第 61 条第一款第七项、第 97 至 99 条。[库内原文](../corpus/enterprise_bankruptcy_law.md) · [Lean 模型](../CnLaw/Semantics/BankruptcyCompromise.lean)
+[《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日起施行）第 59 条、第 61 条第一款第七项、第 97 至 99 条。[库内原文](../corpus/enterprise_bankruptcy_law.md) · [Lean 模型](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Compromise.lean)
 
 三名有票者各有 20 万元无担保债权，全部出席，两人同意。另有一人持有 80 万元全额担保债权，保留优先受偿权，出席并反对。该人对和解协议无表决权。两票超过三人的一半，40 万元恰占 60 万元的三分之二，决议通过。若另有一名缺席者持有 1 分无担保债权，同意额便低于门槛（`boundary_result`、`absent_fen_tips_vote`）。
 
