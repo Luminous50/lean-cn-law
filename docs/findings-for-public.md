@@ -816,6 +816,18 @@
 - **第 548 条抗辩延续**：债务人接到转让通知且对让与人有抗辩事由的，该抗辩可以向受让人主张，充要条件全称核验（[`art548_defense_continuation_iff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art548_defense_concrete`](../CnLaw/Semantics/DebtAssignmentNotice.lean)）。
 - **第 549 条债务人抵销权与金额守恒**：核验债务人的债权先于或同时于转让债权到期可抵销、晚于到期且非同一合同不可抵销、基于同一合同产生的即使晚于到期亦可抵销的三态悬崖，并全称证明抵销额为两笔债权额中较小者、抵销额与余额之和恒等于原债权额的金额守恒（40 万元对 25 万元算例：抵销 250,000 元、债务人对让与人的债权余 150,000 元）（[`art549_earlier_or_same_due_allows_setoff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_later_due_without_same_contract_bars_setoff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_same_contract_allows_later_due_setoff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_setoff_gate_iff`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_setoff_amount_conserved`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_no_setoff_without_eligibility`](../CnLaw/Semantics/DebtAssignmentNotice.lean)、[`art549_setoff_amount_concrete`](../CnLaw/Semantics/DebtAssignmentNotice.lean)）。
 
+
+---
+
+### 《民法典》总则编增补核验：第三人欺诈可撤销要件、相对人善意悬崖与撤销请求现实可提性（第 149 条）
+
+本专题在 `CnLaw/Semantics/ThirdPartyFraudVoidable.lean` 中对《民法典》第 149 条进行 Lean 4 正面核验（14 条公开定理，不新增立法缺陷记录；与既有 `CivilTimeLimits.lean`（第 152 条除斥期间总伞、第 188/192/195/199 条时效）分工互补——该模块已把撤销权行使期间参数化建模，本模块仅核验撤销权的成立要件；与同批 `duress-revocable-window`（第 150 条胁迫，不同条、不同起算点）互相声明边界）。
+
+- **第 149 条四要件与相对人善意悬崖**：以第三人实施欺诈行为、使一方在违背真实意思的情况下实施、民事法律行为已实施、对方知道或者应当知道该欺诈行为四项要件建模，核验“相对人明知”（知道为真、应当知道为假）与“应知而不知”（知道为假、应当知道为真）两侧撤销权均成立，而“善意无过失”（既不知道且不应当知道）时撤销权不成立的布尔悬崖；全称证明四要件充要条件与“知道或者应当知道”择一充分性（[`art149_revocation_cliffs_concrete`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_revocable_iff`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_good_faith_bars`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_counterparty_bad_faith_iff`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_knew_suffices`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_ought_to_know_suffices`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)）。
+- **要件缺失的全称边界**：核验第三人未实施欺诈、未使一方违背真实意思实施时撤销权均不成立（[`art149_third_party_fraud_required`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_against_true_intent_required`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)）。
+- **善意与非善意的互补守恒**：全称证明相对人善意当且仅当非善意不成立，且善意与非善意必居其一，二者既互斥又穷尽，无第三种状态；并在前三要件齐备时证明撤销权成立与非善意成立互为充要（[`art149_good_faith_iff_not_bad_faith`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_faith_exhaustive`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_given_elements_revocable_iff_bad_faith`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)）。
+- **撤销请求的现实可提性**：以 `Option Nat` 承载请求撤销之日，`none` 表示尚未请求；核验撤销权成立且已请求的方可提出，撤销权成立但未请求（`none`）的不可提出，撤销权不成立的无论是否请求均不可提出（[`art149_request_day_none_unavailable`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_request_available_iff`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)、[`art149_request_cliffs_concrete`](../CnLaw/Semantics/ThirdPartyFraudVoidable.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
