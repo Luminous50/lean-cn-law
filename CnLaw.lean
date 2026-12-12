@@ -230,6 +230,7 @@ import CnLaw.Semantics.PublicBenefitDonation
 import CnLaw.Semantics.RegistryProtectionBonaFide
 import CnLaw.Semantics.ReorganizationPlan
 import CnLaw.Semantics.RetentionOfTitleSale
+import CnLaw.Semantics.RetirementEngagement
 import CnLaw.Semantics.SaleInspectionPeriod
 import CnLaw.Semantics.SecurityLiquidationAndLimits
 import CnLaw.Semantics.SecurityPriority

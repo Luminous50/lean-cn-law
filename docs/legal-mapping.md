@@ -1903,3 +1903,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 159 条：已实现利益数额的 `none` 分支不静默归零 | `realizedBenefitFen` | `art159_benefit_none_not_zero`, `art159_realized_benefit_some_iff`, `art159_benefit_preserved_when_effective` |
 
 **建模边界：**本模块不建模第 137 条意思表示生效时点本身（同批 `ContractFormationTiming` 模块核验对话/非对话/数据电文的到达与生效，本模块仅以条件成就状态为输入，两者互补不重叠）；不建模第 146 条通谋虚伪表示与隐藏行为（同批 `ShamContractHiddenAct` 模块核验，条件拟制与双行为效力结构不同制度）；不建模第 563–566 条合同解除规则（`ContractTermination.lean` 核验，本模块的“解除条件”仅指条件成就时法律行为失效，与合同解除权不同）；不建模第 158 条附条件/附期限分类及生效失效一般规则本身，仅衔接其效果方向；不建模“为自己的利益”与“不正当”的动机与裁量认定、条件成就与否的事实查明、拟制适用时点的具体核定，以及条件成就后当事人之间的返还与损害赔偿。日期以日序号表示，金额以分（fen）计量；本模块不计算期间，期间口径与 `CivilTimeLimits.lean` 一致。
+
+## 提前退休返聘与弹性延迟退休
+
+[《超龄劳动者基本权益保障暂行规定》](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5249960/content.html)（五部门令第 56 号，2026 年 5 月 10 日公布，7 月 1 日施行）。[Lean 模型](../CnLaw/Semantics/RetirementEngagement.lean)核验同一用工在评价日的规则，本专题不提出修法建议。
+
+| 条款 | 核验范围 | 定理 |
+|---|---|---|
+| 第 24 条 | 距施行日的有符号天数小于零时不适用，零当天纳入。事实未核定时保留待核状态。 | `before_commencement`、`unknown_pending`、`opening_day_examples` |
+| 第 2 条第 1、2 款 | 限境内单位招用。普通路径要求严格超过本人法定退休年龄、受单位劳动管理并从事单位安排的有报酬劳动。第二款单列符合规定提前退休后才受聘者，无须等到超龄。 | `agreement_iff`、`ordinary_at_or_below` |
+| 第 23 条 | 依法弹性延迟退休期间的原关系按单位性质适用劳动合同法、事业单位人事管理条例等，任何第 8 条事件均不改变分流。 | `delay_priority`、`no_effects_iff` |
+| 第 6、7 条 | 单位应订立书面用工协议。双方协商一致可变更约定，合意变更本身不构成合意解除。 | `writing_iff`、`variation_iff` |
+| 第 8 条第 1、2 款 | 协议期满、双方约定的工作完成、约定终止条件出现、双方协商一致解除协议，任一项即足以终止用工。 | `termination_iff`、`early_rehire_completion` |
+
+退休资格、退休与招用先后、实际年龄比较和协议事实由外部核定。仅算例用整月差。模型只核验书面形式义务，不检查协议各项内容。未输出第 6 至 8 条效果不表示原合同必然存续，原劳动合同的终止节点另见[延迟退休模型](../CnLaw/Semantics/DelayedRetirementTermination.lean)。

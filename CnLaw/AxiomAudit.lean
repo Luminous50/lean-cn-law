@@ -2938,3 +2938,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_none_not_zero
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective
+
+-- 超龄劳动者基本权益保障暂行规定 第2、6至8、23、24条
+#print axioms CnLaw.Semantics.RetirementEngagement.before_commencement
+#print axioms CnLaw.Semantics.RetirementEngagement.unknown_pending
+#print axioms CnLaw.Semantics.RetirementEngagement.agreement_iff
+#print axioms CnLaw.Semantics.RetirementEngagement.ordinary_at_or_below
+#print axioms CnLaw.Semantics.RetirementEngagement.delay_priority
+#print axioms CnLaw.Semantics.RetirementEngagement.no_effects_iff
+#print axioms CnLaw.Semantics.RetirementEngagement.writing_iff
+#print axioms CnLaw.Semantics.RetirementEngagement.variation_iff
+#print axioms CnLaw.Semantics.RetirementEngagement.termination_iff
+#print axioms CnLaw.Semantics.RetirementEngagement.early_rehire_completion
+#print axioms CnLaw.Semantics.RetirementEngagement.opening_day_examples
