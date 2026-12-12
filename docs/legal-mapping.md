@@ -1761,6 +1761,55 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 549 条：债务人向受让人的抵销依据（先于/同时到期或同一合同）、到期比较悬崖、抵销金额守恒 | `SetoffWindow`, `canAssertSetoffAgainstAssignee`, `setoffExtinguishedAmount`, `remainingDebtorClaim`, `remainingAssignedDebt` | `art549_earlier_or_same_due_allows_setoff`, `art549_same_contract_allows_later_due_setoff`, `art549_later_due_without_same_contract_bars_setoff`, `art549_setoff_gate_iff`, `art549_setoff_concrete_threestate`, `art549_setoff_amount_conserved`, `art549_no_setoff_without_eligibility`, `art549_setoff_amount_concrete` |
 
 **建模边界：**期间按自然整日序数近似（与 `CivilTimeLimits.lean`、`DivorceCoolingOff.lean` 口径一致），"通知到达日当日即发生清偿对象切换"为本模块口径；转让通知的形式与到达认定（第 137 条）、债权转让合同自身效力、部分/多重转让顺位、第 550 条履行费用负担及抵销权行使方式（第 568 条第 2 款）属外部核定。与同批 `StatutoryOffset.lean`（第 568–569 条一般抵销）分工：第 549 条为转让场景特别抵销权，两模块条文不重叠；与既有 `AssignedClaimSetoff.lean`（第 549 条证据待核式依据判断）接口不同、结论一致、互为补充；`MortgagePriority.lean`/`SuretyshipContract.lean` 中"债权转让"为负面范围声明。
+
+---
+
+## 《民法典》时间效力司法解释深度形式化（`CnLaw/Semantics/CivilCodeTimeEffect.lean`）
+
+语料依据：`corpus/civil_code_time_effect.md`（最高人民法院法释〔2020〕15号，第 1–5、8、14–15、20、23、25、27–28 条，2021-01-01 施行）。本专题为 M3.5 司法解释深度可执行建模（22 条全称与边界公开定理），显式刻画终审再审不溯及红线、一般时际路由及第 23 条双施行前遗嘱跨施行日死亡的解释边界（`interpretiveGap`），不新增 `SEMANTIC_FAULTS`。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 28 条联动第 5 条：`2021-01-01` 施行，适用于未审结一审/二审及施行后终审再审，排除施行前已终审再审 | `CaseStage`, `appliesArt28` | `art28_before_commencement_false`, `art28_applies_on_or_after_iff` |
+| 第 1–5 条：施行前终审再审一律适用旧法红线、施行后恒适用民法典、施行前特别溯及但书、跨越施行日持续事实、第 2 条“三更有利”有利溯及、第 3 条空白填补可溯及（`mayApplyCivilCode`）与三项除外红线、第 4 条原则性旧法 + 民法典具体说理 | `GeneralCase`, `FactTiming`, `OldLawState`, `GoverningRegime`, `resolveGeneral` | `art5_final_judgment_retrial_always_old`, `art1_para1_after_always_code`, `art1_para2_special_override_code`, `art1_para3_spanning_iff`, `art2_beneficial_retroactivity_iff`, `art3_gap_filling_iff`, `art4_principle_only_reasoning` |
+| 第 8 条：施行前成立但旧法无效、民法典有效的合同救济有效（受第 5 条终审红线约束） | `resolveArt8ContractValidity` | `art8_rescues_pre2021_contract_iff` |
+| 第 14 条：被继承人施行前死亡、**遗产无人继承又无人受遗赠**且遗产未在施行前处理完毕时，侄甥代位继承溯及适用民法典第 1128 条第 2、3 款 | `resolveArt14NieceNephewSubrogation` | `art14_subrogation_retroactive_iff` |
+| 第 15 条：施行前打印遗嘱在遗产未于施行前处理完毕时溯及适用民法典第 1136 条 | `resolveArt15PrintedWill` | `art15_printed_will_retroactive_iff` |
+| 第 20 条：跨施行日履行合同按引发争议的履行行为时段在 `2021-01-01` 切分（施行后适用民法典第三编第四章和第五章） | `Art20Regime`, `resolveArt20SpanningContract` | `art20_applies_civil_code_iff`, `art20_boundary_anchors` |
+| 第 23 条：针对施行前公证遗嘱与后立非公证新遗嘱抵触场景，校验时间顺序有效性、施行前死亡适用旧法、跨法新遗嘱适用民法典第 1142 条第 3 款，并将两份遗嘱均立于施行前（含同日）而死亡于施行后显式标注为 `bothPre2021DeathPost2021Gap` | `Art23WillOutcome`, `resolveArt23NotarizedWill` | `art23_invalid_chronology_iff`, `art23_cross_era_new_will_uses_civil_code`, `art23_pre2021_death_uses_old_law`, `art23_both_pre2021_death_post2021_gap_iff` |
+| 第 25 条：显式校验全部四项前提（施行前合同、旧法无规定、当事人无约定、对方未催告）与第 5 条，施行前知悉自 `2021-01-01` 起算一年，施行后知悉适用民法典第 564 条第 2 款（一年或催告后合理期限） | `Art25Case`, `Art25TerminationWindow`, `resolveArt25TerminationWindow` | `art25_one_year_from_commencement_iff`, `art25_post_commencement_uses_art564_iff` |
+| 第 27 条：显式校验施行前成立保证合同且主债务在施行前届满，支持未届满的旧法过渡保证期间（约定不明 24 个月 / 无约定 6 个月，区别于民法典第 692 条第 2 款统一 6 个月新规） | `SuretyClauseKind`, `Art27Case`, `art27SupportedTransitionalMonths` | `art27_ambiguous_supported_iff`, `art27_omitted_supported_iff` |
+
+**建模边界：**第 2 条“三更有利”与第 3 条三项除外情形属开放价值判断，由外部布尔前提输入；第 27 条以主债务届满至施行日已满整月数（向下取整）刻画“不满二年/不满六个月”；第 6–7、9–13、16–19、21–22、24、26 条其余具体溯及与衔接条款待后续按专题补充。
+
+---
+
+## 最高法涉彩礼纠纷司法解释深度形式化（`CnLaw/Semantics/BridePriceRules.lean`）
+
+语料依据：`corpus/bride_price_rules.md`（最高人民法院法释〔2024〕1号，第 1–7 条，2024-02-01 施行）联动 `corpus/civil_code_family_interp1.md`（最高人民法院法释〔2020〕22号，第 5 条）。本专题为 M3.5 司法解释深度可执行建模（12 条全称与边界公开定理），无新增 `SEMANTIC_FAULTS`。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 2 条：以彩礼为名借婚姻索取财物无论是否登记结婚、共同生活、离婚或生活困难均应予支持返还 | `TransferNature`, `ReturnCase`, `decideReturn` | `art2_extortion_always_returns` |
+| 第 3 条第 2 款：节日纪念日小额礼金、日常感情消费支出、其他价值不大财物不属于彩礼 | `qualifiesAsBridePrice` | `art3_exclusions_not_bride_price` |
+| 第 4 条：婚约财产纠纷可列实际给付父母为共同原告、实际接收父母为共同被告；离婚纠纷严格限定夫妻双方 | `SuitKind`, `parentsCanBeCoParties` | `art4_divorce_bars_parent_co_parties`, `art4_engagement_allows_actual_parents_iff` |
+| 第 5 条联动婚姻家庭编解释（一）第 5 条：已登记未离婚不得直接判令返还常规彩礼；未登记未共同生活或已登记离婚且确未共同生活/导致生活困难的予以支持返还；已登记共同生活离婚且未致生活困难时，须同时满足“共同生活时间较短 ∧ 彩礼数额过高”方进入“是否返还以及返还的具体比例”裁量通道，单要件不足 | `ReturnDisposition`, `decideReturn` | `art5_married_without_divorce_requires_divorce`, `family_interp1_art5_unmarried_no_cohab_supported`, `family_interp1_art5_divorced_grounds_supported`, `art5_married_cohabited_exception_iff`, `art5_single_prong_insufficient` |
+| 第 6 条：未办理结婚登记但已共同生活的，统一进入综合考量“是否返还以及返还的具体比例”通道 | `decideReturn` | `art6_unmarried_cohabited_discretionary` |
+| 第 7 条：`2024-02-01` 施行，适用于施行后未审结一审/二审及施行后终审再审，排除施行前已终审再审 | `ProceduralStage`, `appliesArt7` | `art7_before_effective_false`, `art7_on_or_after_effective_iff` |
+
+**建模边界：**“生活困难”“共同生活时间较短”“彩礼数额过高”以及“是否返还与具体返还比例”均属司法综合裁量要素，由布尔前提输入与 `discretionaryWhetherAndProportion` 通道承接；`returnSupported` 忠实对应条文“人民法院应当予以支持”，不夸大为无条件全额 100% 返还。
+
+---
+
+## 最高法指导性案例第 18 号、第 183 号与司法解释边界回放（`scripts/judgments/guiding_cases_labor_and_time_effect.lean`）
+
+本脚本将 M3.5 判例回放扩展至最高人民法院公开发布的指导性案例与上述两件最高法司法解释深度模型（已接入 `scripts/verify.py` 全量回归）：
+- **指导性案例 18 号**（中兴通讯（杭州）诉王鹏，`(2011)杭滨民初字第885号`）：官方裁判要点明确 C 类（含 C1、C2）合计占 10% 的末位等次不等同于不能胜任工作；在显式反推假设下（折算工龄 6 年、已付补偿恰为 `1N`、反推月均工资 `6,099.38` 元低于三倍社平上限，并诚实注明公开文本仅载明基本工资 `3,840` 元而未拆列销售提成），校验 `2N` 守恒及扣除 `1N` 后的差额与生效判决余额 `36,596.28` 元一致；
+- **指导性案例 183 号**（房玥诉大都会人寿，`(2018)沪02民终11292号`，`2019-03-04` 终审）：官方裁判要点针对非因劳动者过失/主动辞职解除时的年终奖给付；同时复验裁判结果中 5 个月未续签书面劳动合同二倍工资差额 `192,500` 元（注明本案系期满未续签而 `LaborContract.doubleWagePenaltyMonths` 按入职首月宽限建模，二者月数 `5` 一致），并对改判税前年终奖 `138,600` 元在 `2019-03-04` 判决后适用财税〔2018〕164号单独计税模型作补充税后复算（净额 `124,950` 元）与相邻 `144,000 → 144,001` 元税负断崖对照（注明税后净额系延伸模型分析，非判决主文数额）；
+- **最高法司法解释边界回放**：同步回归验证 `CivilCodeTimeEffect`（第 5、23、25、27 条）与 `BridePriceRules`（第 4、5 条及婚姻家庭编解释（一）第 5 条）可执行判定结果。
+
+---
+
 ## 多领基本养老金的退回与抵扣
 
 《社会保险经办条例》第 46 条自 2023 年 12 月 1 日起施行。个人多享受社会保险待遇，由经办机构责令退回。难以一次性退回时，条文规定可签订还款协议分期退回，或从后续待遇、个人账户余额中抵扣。语料收录第 46 条全条，定位为第 1 款 `[1]`。同条例第 55 条另行规定骗取社会保险基金支出的责任。上海经办公告明确在相关款项结算时抵扣未退回部分，可作为实务参照。[国务院令第 765 号](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html) · [国家行政法规库](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) · [锁定语料](../corpus/social_insurance_administration_article_46.md) · [上海经办公告](https://rsj.sh.gov.cn/tsbjhzsgg_17345/20260928/a4cf7a3fc1bf440fafe20f07ed27bef1.html)

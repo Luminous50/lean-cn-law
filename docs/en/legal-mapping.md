@@ -1762,6 +1762,54 @@ Corpus source: `corpus/civil_code_contracts.md` (Arts. 546-549). Positive rule v
 
 **Scope boundaries:** Periods are modeled as integer day ordinals (consistent with `CivilTimeLimits.lean` and `DivorceCoolingOff.lean`); the switch takes effect on the arrival day itself. Notice form/arrival determination (Art. 137), validity of the assignment contract itself, partial/multiple assignment priority, Art. 550 performance costs, and setoff exercise mechanics (Art. 568(2)) remain external. Boundary with the same-batch `StatutoryOffset.lean` (Arts. 568-569 general setoff): Art. 549 is the transfer-scenario special setoff right, no article overlap; the existing `AssignedClaimSetoff.lean` (evidence-pending Art. 549 basis assessor) uses a different interface with consistent legal conclusions; mentions in `MortgagePriority.lean`/`SuretyshipContract.lean` are negative-scope declarations.
 
+---
+
+## SPC Civil Code Temporal Effect Interpretation (`CnLaw/Semantics/CivilCodeTimeEffect.lean`)
+
+Corpus source: `corpus/civil_code_time_effect.md` (SPC Fa Shi [2020] No. 15, Arts. 1–5, 8, 14–15, 20, 23, 25, 27–28, effective `2021-01-01`). Executable M3.5 judicial-interpretation formalization (22 universal and boundary public theorems); explicitly models the Art. 5 non-retroactivity bar for pre-2021 final judgments, Art. 28 temporal scope, general intertemporal routing, and the Art. 23 interpretive boundary (`interpretiveGap`) where both conflicting wills precede 2021 while death occurs on or after `2021-01-01`. Adds no `SEMANTIC_FAULTS`.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 28 linked with Art. 5: effective `2021-01-01`, applies to pending 1st/2nd-instance suits and post-2021 final retrials, excludes pre-2021 final retrials | `CaseStage`, `appliesArt28` | `art28_before_commencement_false`, `art28_applies_on_or_after_iff` |
+| Arts. 1–5: non-retroactivity of pre-2021 final judgments on retrial; post-2021 application; Art. 1(2)–(3) special overrides & spanning facts; Art. 2 three-prong beneficial retroactivity; Art. 3 permissive gap-filling (`mayApplyCivilCode`) vs. adverse bars; Art. 4 principle-only old law with Civil Code reasoning | `GeneralCase`, `FactTiming`, `OldLawState`, `GoverningRegime`, `resolveGeneral` | `art5_final_judgment_retrial_always_old`, `art1_para1_after_always_code`, `art1_para2_special_override_code`, `art1_para3_spanning_iff`, `art2_beneficial_retroactivity_iff`, `art3_gap_filling_iff`, `art4_principle_only_reasoning` |
+| Art. 8: pre-2021 contracts void under old law but valid under the Civil Code rescued (subject to Art. 5) | `resolveArt8ContractValidity` | `art8_rescues_pre2021_contract_iff` |
+| Art. 14: pre-2021 death with a **vacant estate** (`遗产无人继承又无人受遗赠`) and estate unsettled before 2021 triggers niece/nephew subrogation under Civil Code Art. 1128(2)–(3) | `resolveArt14NieceNephewSubrogation` | `art14_subrogation_retroactive_iff` |
+| Art. 15: pre-2021 printed will with estate unsettled before 2021 applies Civil Code Art. 1136 | `resolveArt15PrintedWill` | `art15_printed_will_retroactive_iff` |
+| Art. 20: spanning contract performance split at `2021-01-01` (post-2021 disputes governed by Civil Code Book III Chapters 4–5) | `Art20Regime`, `resolveArt20SpanningContract` | `art20_applies_civil_code_iff`, `art20_boundary_anchors` |
+| Art. 23: pre-2021 notarized will vs. subsequent non-notarized conflicting will; guards chronological validity, pre-2021 death (old law), post-2021 new will (Civil Code Art. 1142(3)), and tags both-pre-2021 (incl. same-day) wills with post-2021 death as `bothPre2021DeathPost2021Gap` | `Art23WillOutcome`, `resolveArt23NotarizedWill` | `art23_invalid_chronology_iff`, `art23_cross_era_new_will_uses_civil_code`, `art23_pre2021_death_uses_old_law`, `art23_both_pre2021_death_post2021_gap_iff` |
+| Art. 25: checks all four gating prerequisites (pre-2021 contract, no old-law period, no agreed period, no counterparty demand) + Art. 5; splits pre-2021 knowledge (`2021-01-01` + 1 year) vs. post-2021 knowledge (Civil Code Art. 564(2): 1 year or reasonable period after demand) | `Art25Case`, `Art25TerminationWindow`, `resolveArt25TerminationWindow` | `art25_one_year_from_commencement_iff`, `art25_post_commencement_uses_art564_iff` |
+| Art. 27: checks pre-2021 surety contract and pre-2021 principal-debt maturity, preserving unexpired old-law transitional surety periods (24 months ambiguous / 6 months omitted, distinct from Civil Code Art. 692(2)'s uniform 6-month rule) | `SuretyClauseKind`, `Art27Case`, `art27SupportedTransitionalMonths` | `art27_ambiguous_supported_iff`, `art27_omitted_supported_iff` |
+
+**Scope boundaries:** Open-textured evaluative standards in Art. 2 and Art. 3 are supplied as Boolean premises; Art. 27 uses floored whole elapsed months from principal-debt maturity to `2021-01-01` (`< 24` / `< 6`); the remaining specific transitional articles (Arts. 6–7, 9–13, 16–19, 21–22, 24, 26) are deferred to topic modules.
+
+---
+
+## SPC Bride-Price Dispute Interpretation (`CnLaw/Semantics/BridePriceRules.lean`)
+
+Corpus source: `corpus/bride_price_rules.md` (SPC Fa Shi [2024] No. 1, Arts. 1–7, effective `2024-02-01`), linked with `corpus/civil_code_family_interp1.md` (SPC Fa Shi [2020] No. 22, Art. 5). Executable M3.5 judicial-interpretation formalization (12 universal and boundary public theorems); adds no `SEMANTIC_FAULTS`.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 2: property extorted under the guise of marriage is always returnable regardless of registration, cohabitation, divorce, or hardship | `TransferNature`, `ReturnCase`, `decideReturn` | `art2_extortion_always_returns` |
+| Art. 3(2): small holiday/birthday gifts, routine courtship spending, and other low-value transfers excluded from bride price | `qualifiesAsBridePrice` | `art3_exclusions_not_bride_price` |
+| Art. 4: engagement-property suits allow actual paying parents as co-plaintiffs and actual receiving parents as co-defendants; divorce suits strictly limit parties to spouses | `SuitKind`, `parentsCanBeCoParties` | `art4_divorce_bars_parent_co_parties`, `art4_engagement_allows_actual_parents_iff` |
+| Art. 5 linked with Family Interp. I Art. 5: registered marriage without divorce bars ordinary return; unmarried non-cohabitants or divorced spouses without cohabitation / facing financial hardship receive `returnSupported`; divorced married cohabitants without hardship enter judicial determination of **whether to return and in what proportion** iff both short cohabitation and excessive amount hold | `ReturnDisposition`, `decideReturn` | `art5_married_without_divorce_requires_divorce`, `family_interp1_art5_unmarried_no_cohab_supported`, `family_interp1_art5_divorced_grounds_supported`, `art5_married_cohabited_exception_iff`, `art5_single_prong_insufficient` |
+| Art. 6: unmarried cohabitants enter holistic judicial determination of **whether to return and in what proportion** | `decideReturn` | `art6_unmarried_cohabited_discretionary` |
+| Art. 7: effective `2024-02-01`, applies to pending 1st/2nd-instance suits and post-effective final retrials, barred for pre-effective final judgments on retrial | `ProceduralStage`, `appliesArt7` | `art7_before_effective_false`, `art7_on_or_after_effective_iff` |
+
+**Scope boundaries:** Determinations of "financial hardship," "short cohabitation," "excessive amount," and whether/how much to return remain judicial balancing factors modeled via Boolean inputs and `discretionaryWhetherAndProportion`; `returnSupported` faithfully mirrors the statutory "shall support" (`应当予以支持`) without overclaiming an unconditional 100% refund.
+
+---
+
+## SPC Guiding Cases No. 18 & No. 183 and SPC Interpretation Boundary Replay (`scripts/judgments/guiding_cases_labor_and_time_effect.lean`)
+
+Executable regression script wired into `scripts/verify.py`:
+- **SPC Guiding Case No. 18** (*ZTE Hangzhou v. Wang Peng*, `(2011) Hang Bin Min Chu Zi No. 885`): official holding establishes that bottom-tier performance ranking (Grade C combining C1+C2 at 10%) does not equal incompetence under Art. 40(2); under explicit reconstruction assumptions (6 counted years, prior severance = `1N`, implied sales-inclusive average wage RMB `6,099.38` below 3× Hangzhou average, noting published text gives basic wage RMB `3,840` without commission breakdown), verifies `2N` conservation and consistency with the adjudicated remaining balance of RMB `36,596.28`;
+- **SPC Guiding Case No. 183** (*Fang Yue v. MetLife*, `(2018) Hu 02 Min Zhong No. 11292`, decided `2019-03-04`): official holding covers year-end bonus entitlement upon non-fault dismissal; replays the judgment's 5-month post-expiry non-renewal double-wage difference RMB `192,500` (noting numerical agreement with `doubleWagePenaltyMonths 6 = 5` while distinguishing Art. 82(1) onboarding from post-expiry renewal practice), and adds a supplementary post-2019 separate-tax analysis (`Caishui [2018] No. 164`) of the awarded pre-tax RMB `138,600` bonus (net RMB `124,950` vs. the `144,000 → 144,001` RMB cliff, clearly marked as supplementary analysis rather than adjudicated net pay);
+- **SPC interpretation replays**: exercises key boundaries in `CivilCodeTimeEffect` (Arts. 5, 23, 25, 27) and `BridePriceRules` (Arts. 4, 5 and Family Interp. I Art. 5).
+
+---
+
 ## Recovery of overpaid basic pension by repayment and offset
 
 Article 46 of the Social Insurance Administration Regulations took effect on 1 December 2023. The administering agency orders the return of excess social insurance benefits. Where lump-sum repayment is difficult, Article 46 permits repayment in instalments under an agreement or offset against later benefits or the balance of an individual account. The pinned corpus contains the whole article, located at paragraph 1, path `[1]`. Article 55 separately addresses fraudulent claims on social insurance funds. A Shanghai administration notice illustrates offsetting the unpaid portion when settling certain benefits. [State Council Order No. 765](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html) · [National administrative regulations database](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) · [Pinned text](../../corpus/social_insurance_administration_article_46.md) · [Shanghai administration notice](https://rsj.sh.gov.cn/tsbjhzsgg_17345/20260928/a4cf7a3fc1bf440fafe20f07ed27bef1.html)
