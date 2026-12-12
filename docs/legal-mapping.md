@@ -4811,3 +4811,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 949 条第 2 款：违反退出移交义务丧失终止后物业费请求权、触发业主损失赔偿与金额守恒 | `postTerminationFeeAllowedFen`, `forfeitedPostTerminationFeeFen`, `providerBreachDamagesFen` | `art949_breach_bars_post_termination_fee`, `art949_breach_triggers_owner_damages`, `art949_compliant_handover_no_breach_damages`, `art949_post_fee_conserved`, `art946_949_compensation_and_handover_concrete` |
 
 **建模边界：**本模块不重复 `CnLaw/Semantics/CivilCommercial/Property/OwnersVoting.lean` 与 `CnLaw/Semantics/CivilCommercial/Property/OwnersBallots.lean` 对第 278 条业主共同决定参与比例、同意比例与表决票的核验，而是将其结果作为 `statutoryJointDecision` 输入；期间末日遇法定休假日的顺延调整（第 203 条）须另行结合 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilTimeLimits.lean` 核定；不建模不可归责事由与合理退出期限的个案事实认定、第 950 条接管前费率核算以及《物业服务司法解释》（法释〔2020〕17 号）第 3 条预收物业费退还账目清算。
+
+---
+
+## 《民法典》中介合同绕开中介人直接订立合同支付报酬（`CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 965 条，第 1677 行；第 963 条第 1 款，第 1671 行，逐字引用）。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 965 条：四项累积构成要件充要条件与交易机会/媒介服务择一满足 | `BrokerContribution`, `usedBrokerContribution`, `jumpClauseTriggered` | `art965_trigger_iff`, `art965_trading_opportunity_suffices`, `art965_intermediary_service_suffices`, `art965_trigger_exhaustive` |
+| 第 965 条：四项要件逐项缺失均不触发且应付报酬为 `none` | `BrokerJumpCase`, `payableRemunerationFen` | `art965_no_accepted_service_not_triggered`, `art965_neither_contribution_not_triggered`, `art965_no_bypass_not_triggered`, `art965_no_direct_contract_not_triggered`, `art965_not_triggered_payable_none`, `art965_elements_concrete` |
+| 第 965 条、第 963 条第 1 款：约定报酬优先、无约定时转合理报酬、双缺返 `none` 及分配守恒 | `baseRemunerationFen`, `unpaidClaimedFeeFen` | `art965_agreed_fee_takes_precedence`, `art965_fallback_to_reasonable_fee_when_agreed_none`, `art965_both_fees_none_returns_none`, `art965_remuneration_allocation_conserved`, `art965_fee_resolution_concrete` |
+
+**建模边界：**本模块不建模交易机会是否具独家性或可公开获取的事实认定、多家房产中介提供同一房源时的因果关系判断、借用近亲属或关联主体名义订立合同的实质主体认定、第 963 条第 1 款合理报酬的劳务估价，以及违约金酌减或第 964 条必要费用请求。

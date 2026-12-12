@@ -196,6 +196,7 @@ import CnLaw.Semantics.CivilCommercial.ConsumerProtection.Defect
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.Fraud
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.OnlineReturns
 import CnLaw.Semantics.CivilCommercial.Contracts.AssignedClaimSetoff
+import CnLaw.Semantics.CivilCommercial.Contracts.BrokerJumpClause
 import CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt
 import CnLaw.Semantics.CivilCommercial.Contracts.ConstructionMortgagePriority
 import CnLaw.Semantics.CivilCommercial.Contracts.ConstructionPricePriority

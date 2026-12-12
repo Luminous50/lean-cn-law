@@ -4787,3 +4787,17 @@ Corpus sources: `corpus/civil_code_contracts.md` (Art. 946, lines 1613-1615; Art
 | Art. 949(2): handover breach barring post-termination fees, triggering owner damages, and fee conservation | `postTerminationFeeAllowedFen`, `forfeitedPostTerminationFeeFen`, `providerBreachDamagesFen` | `art949_breach_bars_post_termination_fee`, `art949_breach_triggers_owner_damages`, `art949_compliant_handover_no_breach_damages`, `art949_post_fee_conserved`, `art946_949_compensation_and_handover_concrete` |
 
 **Scope boundaries:** Does not duplicate Art. 278 quorum and ballot verification in `CnLaw/Semantics/CivilCommercial/Property/OwnersVoting.lean` and `CnLaw/Semantics/CivilCommercial/Property/OwnersBallots.lean`, which supply `statutoryJointDecision`. Statutory holiday end-day adjustments (Art. 203) must be verified separately alongside `CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilTimeLimits.lean`. Does not model factual findings on attributability or reasonable exit deadlines, Art. 950 interim service fee rates, or accounting for prepaid fee refunds under Property Service Judicial Interpretation Art. 3.
+
+---
+
+## Civil Code Brokerage Bypass Remuneration Obligation (`CnLaw/Semantics/CivilCommercial/Contracts/BrokerJumpClause.lean`)
+
+Corpus sources: `corpus/civil_code_contracts.md` (Art. 965, line 1677; Art. 963(1), line 1671; quoted verbatim). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 965: four cumulative elements biconditional, trading opportunity or intermediary service sufficiency, and dichotomy | `BrokerContribution`, `usedBrokerContribution`, `jumpClauseTriggered` | `art965_trigger_iff`, `art965_trading_opportunity_suffices`, `art965_intermediary_service_suffices`, `art965_trigger_exhaustive` |
+| Art. 965: per-element omission leaves duty untriggered and payable remuneration `none` | `BrokerJumpCase`, `payableRemunerationFen` | `art965_no_accepted_service_not_triggered`, `art965_neither_contribution_not_triggered`, `art965_no_bypass_not_triggered`, `art965_no_direct_contract_not_triggered`, `art965_not_triggered_payable_none`, `art965_elements_concrete` |
+| Art. 965 & Art. 963(1): agreed fee priority, reasonable fee fallback, both-`none` preservation, and conservation | `baseRemunerationFen`, `unpaidClaimedFeeFen` | `art965_agreed_fee_takes_precedence`, `art965_fallback_to_reasonable_fee_when_agreed_none`, `art965_both_fees_none_returns_none`, `art965_remuneration_allocation_conserved`, `art965_fee_resolution_concrete` |
+
+**Scope boundaries:** Not modeled: factual exclusivity or public availability of trading opportunities, causation across multiple competing brokers offering the same listing, disguised contracting through relatives or affiliates, labor-based valuation of reasonable remuneration under Art. 963(1), liquidated damages adjustment, or Art. 964 necessary-expense claims.

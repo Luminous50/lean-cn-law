@@ -6172,3 +6172,20 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.art946_sixty_day_notice_concrete
 #print axioms CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.art946_contractual_override_concrete
 #print axioms CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.art946_949_compensation_and_handover_concrete
+
+-- 《民法典》合同编中介合同绕开中介人直接订立合同支付报酬（第 965 条）
+#print axioms CnLaw.Semantics.BrokerJumpClause.art965_trigger_iff
+#print axioms CnLaw.Semantics.BrokerJumpClause.art965_trading_opportunity_suffices
+#print axioms CnLaw.Semantics.BrokerJumpClause.art965_intermediary_service_suffices
+#print axioms CnLaw.Semantics.BrokerJumpClause.art965_no_accepted_service_not_triggered
+#print axioms CnLaw.Semantics.BrokerJumpClause.art965_neither_contribution_not_triggered
+#print axioms CnLaw.Semantics.BrokerJumpClause.art965_no_bypass_not_triggered
+#print axioms CnLaw.Semantics.BrokerJumpClause.art965_no_direct_contract_not_triggered
+#print axioms CnLaw.Semantics.BrokerJumpClause.art965_not_triggered_payable_none
+#print axioms CnLaw.Semantics.BrokerJumpClause.art965_agreed_fee_takes_precedence
+#print axioms CnLaw.Semantics.BrokerJumpClause.art965_fallback_to_reasonable_fee_when_agreed_none
+#print axioms CnLaw.Semantics.BrokerJumpClause.art965_both_fees_none_returns_none
+#print axioms CnLaw.Semantics.BrokerJumpClause.art965_remuneration_allocation_conserved
+#print axioms CnLaw.Semantics.BrokerJumpClause.art965_trigger_exhaustive
+#print axioms CnLaw.Semantics.BrokerJumpClause.art965_elements_concrete
+#print axioms CnLaw.Semantics.BrokerJumpClause.art965_fee_resolution_concrete
