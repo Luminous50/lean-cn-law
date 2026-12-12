@@ -2076,6 +2076,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.EnterpriseAnnuity.six_year_resignation_vs_employer_termination
 #print axioms CnLaw.Semantics.EnterpriseAnnuity.illustrative_vesting_deadline_boundary
 
+#print axioms CnLaw.Semantics.EnterpriseAnnuityWithdrawal.mayReceive_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuityWithdrawal.reached_age
+#print axioms CnLaw.Semantics.EnterpriseAnnuityWithdrawal.at_threshold
+#print axioms CnLaw.Semantics.EnterpriseAnnuityWithdrawal.complete_loss
+#print axioms CnLaw.Semantics.EnterpriseAnnuityWithdrawal.installments_before_age_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuityWithdrawal.settlement_only
+#print axioms CnLaw.Semantics.EnterpriseAnnuityWithdrawal.barred_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuityWithdrawal.barred_excludes_payment
+#print axioms CnLaw.Semantics.EnterpriseAnnuityWithdrawal.partial_before_age
+#print axioms CnLaw.Semantics.EnterpriseAnnuityWithdrawal.two_years_before
+
 -- 《民法典》第 301、305–306 条及《物权编解释（一）》第 9、11–13 条按份共有处分与优先购买权
 #print axioms CnLaw.Semantics.CoOwnershipPreemption.art301_two_thirds_and_joint_concrete
 #print axioms CnLaw.Semantics.CoOwnershipPreemption.art301_zero_total_share_rejected

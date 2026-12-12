@@ -833,6 +833,10 @@ Verification of the existing rule. With 8 years of total service and 2 years wit
 
 The same illustrative plan vests one eighth per completed year. After six years, RMB 3,000 of RMB 4,000 in credited employer contributions and returns vests on ordinary voluntary resignation with no other full-vesting ground. Changing only the reason to dismissal by the employer without worker fault vests all RMB 4,000 under Art. 20 item (3). Personal contributions and returns vest in both cases. Transfer or retention under Art. 22 does not change the vested amount. This is a rule check. [Lean](../../CnLaw/Semantics/EnterpriseAnnuity.lean)
 
+## Enterprise annuity payments before retirement age
+
+An employee is two years (24 months) short of the applicable retirement age and has no other ground for withdrawal. Partial loss of capacity for work leaves early withdrawal barred. With complete loss established, the employee may receive installments. Upon reaching the applicable retirement age, the employee may receive installments on age grounds alone, even with only partial loss of capacity for work. This verifies Articles 24(i) and 25 of the Measures for Enterprise Annuities. [Lean](../../CnLaw/Semantics/EnterpriseAnnuityWithdrawal.lean)
+
 ## VAT rate treatment under Articles 12 and 13
 
 For 9% and 13%, a verified single transaction with the 9% activity principal uses 9%. Verified multiple transactions with sales amounts not separately accounted for use 13%. Merely missing evidence does not trigger the higher rate. [Lean](../../CnLaw/Semantics/VatRateEdges.lean) · [模型边界 / Scope](../vat-rate-edges.md)

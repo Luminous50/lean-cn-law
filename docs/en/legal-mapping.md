@@ -990,6 +990,16 @@ Related administration rules checked through December 11, 2026 include Art. 69 o
 
 This is a check of existing rules, not a reported legislative defect.
 
+## Enterprise annuity withdrawals under Articles 24 and 25
+
+The model applies Order No. 36 of the Ministry of Human Resources and Social Security and the Ministry of Finance, issued on 18 December 2017 and effective from 1 February 2018. It covers direct payments to a living employee from their own enterprise annuity account. The applicable retirement age and loss of capacity for work are established externally. The signed offset is negative before that age and zero at it. Use exact units to preserve the sign.
+
+Under Article 24(i), reaching that age or completely losing capacity for work independently permits monthly payments, installments or a lump sum. Both grounds may coexist. The option to use all or part of the funds to buy commercial pension insurance and the resulting contractual benefits and inheritance rights are outside the model.
+
+Article 25 bars early withdrawal when no ground applies. Under Article 24(ii), settlement abroad alone supports only a lump sum on personal request. Without that request, the model grants no payment on this ground and does not infer that the ground is absent. Article 24(iii) concerns inheritance of the balance after an employee or retiree dies. This is outside the living employee's claim.
+
+[Official text](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230641789213268.pdf#page=7) · [Corpus](../../corpus/enterprise_annuity_measures.md#L121-L129) · [Lean](../../CnLaw/Semantics/EnterpriseAnnuityWithdrawal.lean)
+
 ## Labor arbitration limitation period under Article 27
 
 The Labor Dispute Mediation and Arbitration Law took effect on 1 May 2008. This contribution adds all 54 articles to the corpus and models only Article 27, read with Articles 26–28 of the ministry's arbitration rules. Whether a limitation defense can be raised in court remains a separate question, covered by the existing model of Article 20 of SPC Interpretation II. [Statutory corpus](../../corpus/labor_arbitration_law.md) · [State Bureau for Letters and Calls reproduction](https://www.gjxfj.gov.cn/gjxfj/fgwj/flfg/webinfo/2014/05/1601761496835395.htm) · [Ministry rules](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229545889175624.pdf) · [SPC Interpretation II](../../corpus/labor_dispute_interp2.md)

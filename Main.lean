@@ -186,6 +186,9 @@ def main : IO Unit := do
   let employerShare := fun w : CnLaw.Semantics.EnterpriseAnnuity.WorkerEquity =>
     formatExactFen w.employerNum w.den
   IO.println s!"    - 企业年金第19–22条：示例方案每满一年归属八分之一。满6年普通主动离职，企业缴费及收益归属 {employerShare resigned.worker}；非因职工过错由企业解除，归属 {employerShare dismissed.worker}。"
+  let installments := fun loss =>
+    CnLaw.Semantics.EnterpriseAnnuityWithdrawal.mayReceive (-24) loss .notSettledAbroad .installments
+  IO.println s!"    - 企业年金第24、25条：距规定退休年龄还有24个月，无其他领取事由，能否分次领取？部分丧失劳动能力 {installments .partialLoss}，完全丧失劳动能力 {installments .complete}。"
 
   for months in [60, 120, 240] do
     let some x := CnLaw.Semantics.AnnualLeaveTransfer.compareForService ⟨12, months, some false⟩ (months + 11) 151 2
