@@ -220,6 +220,7 @@ import CnLaw.Semantics.PensionAccountAbroad
 import CnLaw.Semantics.PensionBenefitLocation
 import CnLaw.Semantics.PensionSystemTransition
 import CnLaw.Semantics.PerformanceDeposit
+import CnLaw.Semantics.PersonalInfoDeletion
 import CnLaw.Semantics.PersonalInjuryDamages
 import CnLaw.Semantics.PersonalNotice
 import CnLaw.Semantics.PersonalPensionMedicalExpenses

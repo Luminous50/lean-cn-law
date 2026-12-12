@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can marketing continue during the last day of mandatory retention?
+
+Suppose marketing relies solely on consent. When the individual withdraws consent, the processor must still retain the same record for one day by law. Under Article 47 of the Personal Information Protection Law, marketing must stop that day. Only storage and necessary security measures fall outside the restriction. Once the term expires the next day, the processor must delete proactively if technically feasible, without waiting for a request. The individual may request deletion if the record remains. Technical difficulty keeps the restriction in place. The one day is hypothetical. The actual retention requirement must be established separately under a law or administrative regulation.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

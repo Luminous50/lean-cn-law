@@ -528,6 +528,22 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Personal Information Protection Law, Article 47 — deletion and restricted processing
+
+The [deletion model](../../CnLaw/Semantics/PersonalInfoDeletion.lean) covers both paragraphs of Article 47 of the [Personal Information Protection Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f374e8245320413181742e6d1baf4366.html) (adopted 20 August 2021, effective 1 November 2021). Establish applicability, including Article 72, and the facts first. List all grounds established for the same record and purpose under paragraph 1:
+
+1. The purpose has been achieved, is impossible to achieve, or no longer requires the information.
+2. The processor stops providing the product or service, or the retention period expires.
+3. The individual withdraws the consent on which this processing relies (under Article 15, withdrawal leaves the effect of prior processing based on that consent unchanged).
+4. Processing violates a law, an administrative regulation or an agreement.
+5. Other circumstances prescribed by laws or administrative regulations.
+
+Any ground triggers proactive deletion. If the record remains, the individual may request deletion (`request_iff`). The model reads paragraph 2 as limiting performance while preserving the right to request. Immediate execution is not guaranteed. Only retention mandated by law or administrative regulation counts towards `daysLeft`. Zero may mean no such requirement and does not establish item 2. An empty list or completed deletion leaves no deletion task.
+
+For a record due for deletion but still held, while mandatory retention remains or deletion is technically difficult, all processing must stop except storage and necessary security measures (`stop_iff`). With grounds unchanged, the record still present and no new retention requirement, proactive deletion applies exactly when elapsed days cover the remaining term and deletion is then feasible (`release_iff`). Suppose marketing relies solely on consent and the individual withdraws it with one mandatory day left. Marketing must stop that day. The next day, technical difficulty would keep restrictions in place. Otherwise the processor must delete proactively and the individual can request deletion if it remains outstanding (`withdrawal_boundary`). A false stop flag grants no marketing authorization.
+
+[Personal information compliance audit guidelines](https://www.cac.gov.cn/2025-02/14/c_1741233507681519.htm), XVI(6), also check these restrictions. Article 24 of the [Network Data Security Management Regulations](https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm) provides for deletion or anonymization in specific network contexts. The model does not generalize that alternative to consent withdrawal. This is a rule verification only.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

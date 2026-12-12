@@ -7,6 +7,18 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Personal Information Protection Law, Article 47.
+#print axioms CnLaw.Semantics.PersonalInfoDeletion.source_locations
+#print axioms CnLaw.Semantics.PersonalInfoDeletion.alreadyDeleted_iff
+#print axioms CnLaw.Semantics.PersonalInfoDeletion.noGround_iff
+#print axioms CnLaw.Semantics.PersonalInfoDeletion.request_iff
+#print axioms CnLaw.Semantics.PersonalInfoDeletion.restricted_iff
+#print axioms CnLaw.Semantics.PersonalInfoDeletion.proactive_iff
+#print axioms CnLaw.Semantics.PersonalInfoDeletion.stop_iff
+#print axioms CnLaw.Semantics.PersonalInfoDeletion.release_iff
+#print axioms CnLaw.Semantics.PersonalInfoDeletion.restriction_persists
+#print axioms CnLaw.Semantics.PersonalInfoDeletion.withdrawal_boundary
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff
