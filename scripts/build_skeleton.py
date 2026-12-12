@@ -69,6 +69,7 @@ MODULE_NAMES: Dict[str, str] = {
     "labor_contract_law": "LaborContractLaw",
     "labor_contract_law_2007": "LaborContractLaw2007",
     "labor_contract_law_impl": "LaborContractLawImpl",
+    "collective_contract_rules": "CollectiveContractRules",
     "labor_dispatch_interim_rules": "LaborDispatchInterimRules",
     "labor_arbitration_law": "LaborArbitrationLaw",
     "labor_arbitration_case_rules": "LaborArbitrationCaseRules",

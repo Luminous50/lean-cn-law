@@ -528,6 +528,12 @@
 
 <!-- phase:v0.3 -->
 
+## 集体合同草案表决的两道人数门槛
+
+[《集体合同规定》](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388371.html)（劳动和社会保障部令第22号，2004年5月1日起施行）[第36条第2款](../corpus/collective_contract_rules.md#L263)适用于集体合同和专项集体合同草案。假定第1款的协商一致与提交已查明。职代会取全体代表人数，全体职工讨论取全体职工人数。两项“以上”均按含本数理解。“半数以上”与“过半数”有别，[《民法典》第1259条](../corpus/civil_code_supplementary.md)仅作民法用语对照，不直接决定本规章解释。
+
+[CollectiveContractVote](../CnLaw/Semantics/CollectiveContractVote.lean) 的 `passes_iff` 和 `fails_iff` 对同次表决的有效人数证明，须同时满足 `3 × 出席 ≥ 2 × 全体` 和 `2 × 同意 ≥ 全体`。`review_iff` 将事实不全、全体为零、出席超过全体或同意超过出席列为待核。仅判断本款人数条件，其他适用规则、签字及合同生效另核。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

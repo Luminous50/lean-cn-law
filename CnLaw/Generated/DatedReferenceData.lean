@@ -39,6 +39,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "civil_code_tort_interp1", 20240927, none⟩,
   ⟨.corpus "civil_criminal_overlap", 20260922, none⟩,
   ⟨.corpus "civil_limitation_interp", 20210101, none⟩,
+  ⟨.corpus "collective_contract_rules", 20040501, none⟩,
   ⟨.corpus "company_law", 20240701, none⟩,
   ⟨.corpus "condominium_ownership_interp", 20210101, none⟩,
   ⟨.corpus "construction_contract_interp1", 20210101, none⟩,

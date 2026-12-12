@@ -36,6 +36,7 @@ import CnLaw.Generated.CivilCodeTort
 import CnLaw.Generated.CivilCodeTortInterp1
 import CnLaw.Generated.CivilCriminalOverlap
 import CnLaw.Generated.CivilLimitationInterp
+import CnLaw.Generated.CollectiveContractRules
 import CnLaw.Generated.CompanyLaw
 import CnLaw.Generated.CondominiumOwnershipInterp
 import CnLaw.Generated.ConstructionContractInterp1
@@ -122,6 +123,7 @@ import CnLaw.Semantics.CivilCodeSupplement
 import CnLaw.Semantics.CivilProcedureAndCompensation
 import CnLaw.Semantics.CivilTimeLimits
 import CnLaw.Semantics.CoOwnershipPreemption
+import CnLaw.Semantics.CollectiveContractVote
 import CnLaw.Semantics.CollectiveDistributionRemedies
 import CnLaw.Semantics.CompanyBoardRecusal
 import CnLaw.Semantics.CompanyForfeitureLifecycle

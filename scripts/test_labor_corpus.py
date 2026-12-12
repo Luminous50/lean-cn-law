@@ -104,6 +104,7 @@ class LaborSnapshotTests(unittest.TestCase):
         "labor_law": 107,
         "work_time_wage_conversion_2025": 0,
         "medical_leave_regulation": 9,
+        "collective_contract_rules": 57,
         "labor_dispatch_interim_rules": 29,
         "labor_dispute_interp1": 54,
         "labor_dispute_interp2": 21,
@@ -191,6 +192,16 @@ class LaborSnapshotTests(unittest.TestCase):
                     path.write_text("<!-- INFO END -->\n\n" + body, encoding="utf-8")
                     with self.assertRaisesRegex(ValueError, error):
                         parse("test_notice", path, "notice.md")
+
+    def test_collective_contract_vote_paragraph(self):
+        law = "collective_contract_rules"
+        relative = f"corpus/{law}.md"
+        articles = {a.article_no: a for a in parse_single_markdown(law, ROOT / relative, relative)}
+        submission, vote = articles[36].paragraphs
+        self.assertIn("应当提交职工代表大会或者全体职工讨论", submission.text)
+        self.assertEqual(vote.para_no, 2)
+        self.assertIn("三分之二以上职工代表或者职工出席", vote.text)
+        self.assertIn("全体职工代表半数以上或者全体职工半数以上同意", vote.text)
 
     def test_dispatch_quota_paragraphs_and_references(self):
         statute_ids = ("labor_dispatch_interim_rules", "labor_contract_law")

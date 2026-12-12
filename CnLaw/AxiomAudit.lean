@@ -141,6 +141,8 @@ import CnLaw
 #print axioms CnLaw.Generated.labor_contract_law_increasing_ok
 #print axioms CnLaw.Generated.labor_contract_law_impl_numbering_ok
 #print axioms CnLaw.Generated.labor_contract_law_impl_increasing_ok
+#print axioms CnLaw.Generated.collective_contract_rules_numbering_ok
+#print axioms CnLaw.Generated.collective_contract_rules_increasing_ok
 #print axioms CnLaw.Generated.labor_dispatch_interim_rules_numbering_ok
 #print axioms CnLaw.Generated.labor_dispatch_interim_rules_increasing_ok
 #print axioms CnLaw.Generated.annual_leave_regulation_numbering_ok
@@ -2781,3 +2783,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+-- 《集体合同规定》第 36 条第 2 款
+#print axioms CnLaw.Semantics.CollectiveContractVote.review_iff
+#print axioms CnLaw.Semantics.CollectiveContractVote.passes_iff
+#print axioms CnLaw.Semantics.CollectiveContractVote.fails_iff
+#print axioms CnLaw.Semantics.CollectiveContractVote.present_majority_insufficient
+#print axioms CnLaw.Semantics.CollectiveContractVote.exact_thresholds
+#print axioms CnLaw.Semantics.CollectiveContractVote.below_quorum
+#print axioms CnLaw.Semantics.CollectiveContractVote.ninety_voters

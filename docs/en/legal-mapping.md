@@ -528,6 +528,12 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Attendance and approval for draft collective contracts
+
+[Article 36(2)](../../corpus/collective_contract_rules.md#L263) of the [Provisions on Collective Contracts](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388371.html) (Ministry of Labor and Social Security Order No. 22, effective 1 May 2004) covers both general and special drafts. Assume agreement and submission under paragraph 1. Both thresholds use the full number of representatives at a congress or the entire workforce for an employee vote. We read 以上 inclusively, so exactly half suffices for approval. [Civil Code Article 1259](../../corpus/civil_code_supplementary.md) illustrates civil-law usage only.
+
+[CollectiveContractVote](../../CnLaw/Semantics/CollectiveContractVote.lean) proves in `passes_iff` and `fails_iff` that valid counts for the same vote must meet both `3 × present ≥ 2 × total` and `2 × yes ≥ total`. Under `review_iff`, missing facts, a zero total, attendance above the total or more approvals than attendees require review. Other applicable rules, signatures and contract effectiveness are separate questions.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`
