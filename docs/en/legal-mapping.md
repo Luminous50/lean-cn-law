@@ -4833,3 +4833,18 @@ Corpus source: `corpus/civil_code_family.md` (Art. 1084, lines 211-215, all thre
 | Concrete `decide` examples at ages 1 vs 2, 7 vs 8, and `none` | `CustodyCase`, `classifyAgeTier`, `resolveCustodyRule` | `art1084_age_one_vs_two_concrete`, `art1084_age_seven_vs_eight_and_none_concrete` |
 
 **Scope boundaries:** Not modeled: statutory exceptions where the mother is unsuitable for direct custody (e.g., Family Interpretation I Art. 44), case-by-case weighing of each parent's circumstances under the best-interest principle, evidentiary procedures for ascertaining the child's true wishes, Art. 1085 child support amounts, and Art. 1086 visitation rights. Complementary to `DivorceRegistration.lean`, `DivorceCoolingOff.lean`, and `DivorceLitigation.lean` (Arts. 1076-1082).
+
+---
+
+## Civil Code Family Interpretation (I): Parental Home-Purchase Contribution Attribution (`CnLaw/Semantics/CivilCommercial/Family/ParentalHomePurchase.lean`)
+
+Corpus source: `corpus/civil_code_family_interp1.md` (Art. 29, lines 113 and 115) and `corpus/civil_code_family.md` (Arts. 1062(1)(4) and 1063(3), lines 97, 105, 111, and 117; quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 29(1): pre-marriage personal gift default, explicit gift-to-both exception, and independence from post-marriage fields | `ParentalContributionCase`, `classifyContribution`, `personalOf` | `art29_pre_marriage_default_personal`, `art29_pre_marriage_explicit_both_joint`, `art29_pre_marriage_ignores_post_agreement` |
+| Art. 29(2) clause 1: post-marriage clear agreement governs attribution | `PostMarriageAgreement`, `classifyContribution` | `art29_post_marriage_clear_agreement_personal`, `art29_post_marriage_clear_agreement_joint`, `art29_post_marriage_clear_agreement_other`, `art29_post_marriage_clear_agreement_overrides_default` |
+| Art. 29(2) clause 2 with Civil Code Arts. 1062(1)(4) & 1063(3): no/unclear agreement defaults to joint property unless gift contract specifies one spouse | `giftContractExclusiveToOne`, `classifyContribution` | `art29_post_marriage_no_or_unclear_agreement_default_joint`, `art29_post_marriage_no_or_unclear_agreement_art1063_3_personal`, `art29_attribution_exhaustive` |
+| Share conservation in fen, `none` isolation, and concrete examples | `allocatedSharesFen`, `contributionFen` | `art29_allocated_shares_conserved`, `art29_contribution_none_returns_none`, `art29_personal_share_full_amount`, `art29_joint_share_even_exact_half`, `art29_pre_marriage_two_states_concrete`, `art29_post_marriage_agreement_and_default_concrete` |
+
+**Scope boundaries:** Not modeled: evidentiary determination of whether parents explicitly expressed a gift to both spouses or whether an agreement is clear; validity of the gift contract; loan-versus-gift characterization disputes; real-property title registration disputes; and discretionary divorce-stage compensation under Family Interpretation (II) (Fa Shi [2025] No. 1) Art. 8. Complementary to `CnLaw/Semantics/CivilCommercial/Family/SpousalProperty.lean`, which explicitly excludes parental home-purchase contributions.

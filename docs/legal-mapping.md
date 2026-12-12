@@ -4857,3 +4857,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 两周岁（1 岁与 2 岁）及八周岁（7 岁与 8 岁）两侧与空值分支具体算例 | `CustodyCase`, `classifyAgeTier`, `resolveCustodyRule` | `art1084_age_one_vs_two_concrete`, `art1084_age_seven_vs_eight_and_none_concrete` |
 
 **建模边界：**本模块不建模母亲存在不宜直接抚养的例外情形（《婚姻家庭编解释（一）》第 44 条等）、双方的具体情况及最有利于未成年子女原则的综合裁量因素、子女真实意愿的查明方式，以及第 1085 条抚养费负担数额与第 1086 条探望权。与 `DivorceRegistration.lean`、`DivorceCoolingOff.lean`、`DivorceLitigation.lean`（第 1076–1082 条离婚程序与离婚请求权）分工互补。
+
+---
+
+## 《婚姻家庭编解释（一）》父母为子女购房出资归属与份额守恒（`CnLaw/Semantics/CivilCommercial/Family/ParentalHomePurchase.lean`）
+
+语料依据：`corpus/civil_code_family_interp1.md`（第 29 条，第 113、115 行），衔接 `corpus/civil_code_family.md`（第 1062 条第 1 款第 4 项、第 1063 条第 3 项，第 97、105、111、117 行，逐字引用）。本专题为现行规则正面核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 29 条第 1 款：婚前父母出资个人赠与推定、明示赠与双方除外及独立适用 | `ParentalContributionCase`, `classifyContribution`, `personalOf` | `art29_pre_marriage_default_personal`, `art29_pre_marriage_explicit_both_joint`, `art29_pre_marriage_ignores_post_agreement` |
+| 第 29 条第 2 款前段：婚后父母出资有明确约定时依照约定处理 | `PostMarriageAgreement`, `classifyContribution` | `art29_post_marriage_clear_agreement_personal`, `art29_post_marriage_clear_agreement_joint`, `art29_post_marriage_clear_agreement_other`, `art29_post_marriage_clear_agreement_overrides_default` |
+| 第 29 条第 2 款后段衔接民法典第 1062(1)(4)、1063(3) 条：无约定或约定不明确时原则归共同所有，赠与合同确定只归一方的除外 | `giftContractExclusiveToOne`, `classifyContribution` | `art29_post_marriage_no_or_unclear_agreement_default_joint`, `art29_post_marriage_no_or_unclear_agreement_art1063_3_personal`, `art29_attribution_exhaustive` |
+| 出资分额守恒、未查明数额隔离与具体算例 | `allocatedSharesFen`, `contributionFen` | `art29_allocated_shares_conserved`, `art29_contribution_none_returns_none`, `art29_personal_share_full_amount`, `art29_joint_share_even_exact_half`, `art29_pre_marriage_two_states_concrete`, `art29_post_marriage_agreement_and_default_concrete` |
+
+**建模边界：**本模块不建模“明确表示赠与双方”或约定是否明确的个案证据认定、赠与合同效力审查、出资系借贷抑或赠与的性质争议、房屋不动产登记名义与所有权归属纠纷，以及《婚姻家庭编解释（二）》（法释〔2025〕1号）第 8 条离婚分割阶段的自由裁量补偿规则。与既有 `CnLaw/Semantics/CivilCommercial/Family/SpousalProperty.lean`（显式排除父母购房出资等特别情形）分工互补。

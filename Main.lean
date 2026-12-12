@@ -1423,4 +1423,5 @@ def main : IO Unit := do
   CnLaw.Semantics.BrokerJumpClause.demoOutput
   CnLaw.Semantics.ConcealedIllnessMarriage.demoOutput
   CnLaw.Semantics.CustodyAgePrinciples.demoOutput
+  CnLaw.Semantics.ParentalHomePurchase.demoOutput
   IO.println "======================================================================"
