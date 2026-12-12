@@ -528,6 +528,20 @@
 
 <!-- phase:v0.3 -->
 
+## 保理回款的分配（《民法典》第766、767条）
+
+[民法典合同编](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html)（2020年5月28日通过，2021年1月1日起施行）对应 `corpus/civil_code_contracts.md`。第766条允许保理人向债权人主张返还融资款本息或回购，也允许向债务人主张债权。第767条要求向债务人主张。这里只计算后一条路径上的实际回款。
+
+限单一真实应收账款、已向债务人主张且只从债务人取得回款，排除已回购、重复受偿和多重转让。有追索权保理人一并起诉债权人与债务人本身不排除适用。未确认任一前提或约定不明时返回 `none`。本息及相关费用已核定，均以分计。保留额只表示扣除本次法定应返还额后的余额，不判断其他请求权或不足额追偿。
+
+| 核验内容 | 定理 |
+| --- | --- |
+| 语料款位、拒绝及接受条件 | `source_exists`, `rejected_iff`, `accepted_iff` |
+| 有追索时返还实收超过本息与相关费用之和的正差，无追索时无需返还。保留额加返还额等于实收 | `recourse_split`, `nonrecourse_split`, `conservation` |
+| 正返还及两种返还额不同的充要条件、未超基准、零回款、超一分 | `refund_positive_iff`, `refunds_differ_iff`, `at_or_below`, `zero_collection`, `one_fen_over` |
+
+[担保制度解释第66条](https://www.court.gov.cn/zixun/xiangqing/282721.html)涉及顺位、诉讼受理及返还本息或回购后的履行，均在模型外。[时间效力规定第12条](https://www.court.gov.cn/zixun/xiangqing/282051.html)明确民法典施行前订立的保理合同发生争议也适用合同编第十六章。模型不自行判定个案时际适用。 [FactoringSurplus](../CnLaw/Semantics/FactoringSurplus.lean)
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

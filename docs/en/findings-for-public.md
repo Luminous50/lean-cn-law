@@ -922,6 +922,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Who gets the extra RMB 100,000 collected by a factor?
+
+Assume RMB 780,000 in financing principal and interest and RMB 20,000 in related fees. If the factor claims against the debtor and collects RMB 800,000, neither agreement leaves a surplus. At RMB 900,000, a factor with recourse must return RMB 100,000 to the receivables creditor. A factor without recourse need not return that sum. The two results first diverge one fen above RMB 800,000. Civil Code Articles 766 and 767 expressly draw this distinction. [FactoringSurplus](../../CnLaw/Semantics/FactoringSurplus.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

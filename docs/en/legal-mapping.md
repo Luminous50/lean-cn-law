@@ -528,6 +528,20 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Allocation of factoring collections (Civil Code Articles 766 and 767)
+
+The [Civil Code](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html) (adopted 28 May 2020, effective 1 January 2021) is represented here by `corpus/civil_code_contracts.md`. Article 766 allows the factor to seek repayment of principal and interest or repurchase from the creditor, or to claim against the debtor. Article 767 requires a claim against the debtor. The model covers actual collections on the debtor route only.
+
+The factor claims against the debtor on a single genuine receivable and collects only from that debtor. A factor with recourse may sue both creditor and debtor without that fact alone excluding the case. Repurchase, double recovery and multiple assignments are excluded. Any unconfirmed condition or unclear recourse terms yield `none`. Principal, interest and related fees are established inputs in fen. Retention means the balance after the statutory return alone. Other claims and shortfalls are outside scope.
+
+| Check | Theorems |
+| --- | --- |
+| Corpus paragraph locations, rejection and acceptance | `source_exists`, `rejected_iff`, `accepted_iff` |
+| With recourse, return the positive excess over principal, interest and related fees. Without recourse, no return is due. Retained plus return due equals actual collections | `recourse_split`, `nonrecourse_split`, `conservation` |
+| Exact conditions for a positive return and for different returns, collections at or below the threshold, zero and one fen over | `refund_positive_iff`, `refunds_differ_iff`, `at_or_below`, `zero_collection`, `one_fen_over` |
+
+[Article 66 of the security interpretation](https://www.court.gov.cn/zixun/xiangqing/282721.html) addresses priority, acceptance of suits and performance after repayment or repurchase, all outside scope. [Article 12 of the temporal rules](https://www.court.gov.cn/zixun/xiangqing/282051.html) applies Chapter XVI of the Contracts Book to disputes over pre-Code factoring agreements too. Temporal applicability is assessed externally. [FactoringSurplus](../../CnLaw/Semantics/FactoringSurplus.lean)
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

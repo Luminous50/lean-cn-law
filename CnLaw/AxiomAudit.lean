@@ -2981,3 +2981,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
+-- Civil Code arts. 766–767: factoring collections.
+#print axioms CnLaw.Semantics.FactoringSurplus.source_exists
+#print axioms CnLaw.Semantics.FactoringSurplus.rejected_iff
+#print axioms CnLaw.Semantics.FactoringSurplus.accepted_iff
+#print axioms CnLaw.Semantics.FactoringSurplus.recourse_split
+#print axioms CnLaw.Semantics.FactoringSurplus.nonrecourse_split
+#print axioms CnLaw.Semantics.FactoringSurplus.conservation
+#print axioms CnLaw.Semantics.FactoringSurplus.refund_positive_iff
+#print axioms CnLaw.Semantics.FactoringSurplus.refunds_differ_iff
+#print axioms CnLaw.Semantics.FactoringSurplus.at_or_below
+#print axioms CnLaw.Semantics.FactoringSurplus.zero_collection
+#print axioms CnLaw.Semantics.FactoringSurplus.one_fen_over
