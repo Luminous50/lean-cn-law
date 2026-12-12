@@ -5256,3 +5256,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 2 条、第 7 条第 2 款：具体算例（两档、缺失、不适用与拆算守恒） | `evalAbortionLeave`, `splitTakenRemaining` | `art7_2_concrete_tiers_and_none`, `art7_2_concrete_split_conservation` |
 
 **建模边界：**本模块不建模第 8 条生育津贴及医疗费用、地方延长产假及流产与孕周医学事实认定。与既有 `MaternityLeave.lean`（第 7 条第 1 款生育产假）条文不重叠、分工互补。
+
+---
+
+## 《工伤保险条例》丧葬补助金与一次性工亡补助金（`CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean`）
+
+语料依据：`corpus/work_injury_regulation_articles_39_41.md`（第 39 条第 1 款第（一）（三）项，第 9、11、15 行，逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 39 条第 1 款第（一）（三）项：6 倍丧葬补助金、20 倍一次性工亡补助金及合并总额守恒无重算 | `funeralGrantFen`, `oneTimeDeathGrantFen`, `DeathLumpSumResult`, `evalDeathLumpSum` | `art39_funeral_exact`, `art39_one_time_exact`, `art39_combined_total_conserved`, `art39_no_double_counting` |
+| 第 39 条第 1 款第（一）（三）项：单调性、线性增量与严格正性 | `funeralGrantFen`, `oneTimeDeathGrantFen` | `art39_funeral_monotone`, `art39_one_time_monotone`, `art39_combined_monotone`, `art39_funeral_linear_increment`, `art39_one_time_linear_increment`, `art39_positive_params_yield_positive_grants` |
+| 第 39 条第 1 款：因工死亡认定与年度统计参数 `Option` 缺失保留及非因工死亡不适用 | `DeathLumpSumInput`, `DeathLumpSumOutcome`, `evalDeathLumpSum` | `art39_missing_death_fact_returns_none`, `art39_non_work_death_not_applicable`, `art39_missing_wage_returns_none`, `art39_missing_income_returns_none` |
+| 第 39 条第 1 款第（一）（三）项：具体金额算例与负例见证 | `evalDeathLumpSum`, `evalFuneralGrantOnly`, `evalOneTimeDeathGrantOnly` | `art39_concrete_lump_sum_example`, `art39_concrete_negative_none_and_increment` |
+
+**建模边界：**年度统计参数全部外置输入，金额单位为分；本模块不建模第（二）项供养亲属抚恤金、第 39 条第 2 款与第 3 款伤残职工死亡转待遇、第 41 条下落不明预支及因工死亡认定事实。与既有 `SurvivorPension.lean` 条文分项不重叠、分工互补。

@@ -584,6 +584,7 @@ import CnLaw.Semantics.Social.WagePayment.ShenzhenWagePayment
 import CnLaw.Semantics.Social.WagePayment.ShenzhenWageRecipient
 import CnLaw.Semantics.Social.WagePayment.ShenzhenWitnessPay
 import CnLaw.Semantics.Social.WorkInjury.Assessment
+import CnLaw.Semantics.Social.WorkInjury.DeathLumpSum
 import CnLaw.Semantics.Social.WorkInjury.DecisionPeriod
 import CnLaw.Semantics.Social.WorkInjury.DependentChild
 import CnLaw.Semantics.Social.WorkInjury.DisabilityGrant

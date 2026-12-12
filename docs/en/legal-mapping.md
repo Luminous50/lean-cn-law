@@ -5232,3 +5232,18 @@ Corpus source: `corpus/women_workers_protection.md` (Art. 2, Art. 7(2), lines 13
 | Art. 2, Art. 7(2): concrete `decide` examples | `evalAbortionLeave`, `splitTakenRemaining` | `art7_2_concrete_tiers_and_none`, `art7_2_concrete_split_conservation` |
 
 **Scope boundaries:** Not modeled: Art. 8 maternity allowance and medical expenses, provincial extended leave, or medical fact-finding of abortion and gestation duration. Orthogonal and complementary to `MaternityLeave.lean` (Art. 7(1) childbirth leave).
+
+---
+
+## Work-Related Injury Insurance Regulations — Funeral and One-Time Death Grants (`CnLaw/Semantics/Social/WorkInjury/DeathLumpSum.lean`)
+
+Corpus source: `corpus/work_injury_regulation_articles_39_41.md` (Art. 39(1)(i)(iii), lines 9, 11, 15, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 39(1)(i)(iii): 6x funeral grant, 20x one-time death grant, combined conservation, and no double counting | `funeralGrantFen`, `oneTimeDeathGrantFen`, `DeathLumpSumResult`, `evalDeathLumpSum` | `art39_funeral_exact`, `art39_one_time_exact`, `art39_combined_total_conserved`, `art39_no_double_counting` |
+| Art. 39(1)(i)(iii): monotonicity, linear increments, and positivity | `funeralGrantFen`, `oneTimeDeathGrantFen` | `art39_funeral_monotone`, `art39_one_time_monotone`, `art39_combined_monotone`, `art39_funeral_linear_increment`, `art39_one_time_linear_increment`, `art39_positive_params_yield_positive_grants` |
+| Art. 39(1): `Option` missing-fact preservation and non-work-related exclusion | `DeathLumpSumInput`, `DeathLumpSumOutcome`, `evalDeathLumpSum` | `art39_missing_death_fact_returns_none`, `art39_non_work_death_not_applicable`, `art39_missing_wage_returns_none`, `art39_missing_income_returns_none` |
+| Art. 39(1)(i)(iii): concrete `decide` examples and negative witnesses | `evalDeathLumpSum`, `evalFuneralGrantOnly`, `evalOneTimeDeathGrantOnly` | `art39_concrete_lump_sum_example`, `art39_concrete_negative_none_and_increment` |
+
+**Scope boundaries:** Annual statistical parameters are externalized inputs in integer fen. Not modeled: Art. 39(1)(ii) survivor pension, Art. 39(2)-(3) disabled-worker death transitions, Art. 41 missing-worker advance, or work-injury determination fact-finding. Orthogonal and complementary to `SurvivorPension.lean`.
