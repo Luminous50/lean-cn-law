@@ -1,4 +1,4 @@
-import CnLaw.Generated.CriminalLawGeneral
+import CnLaw.Generated.Criminal.CriminalLawGeneral
 import CnLaw.Generated.CorpusDigests
 import CnLaw.Kernel.TextPosition
 

@@ -37,10 +37,10 @@ import CnLaw.Generated.CivilCodeSupplementary
 import CnLaw.Generated.CivilCodeTimeEffect
 import CnLaw.Generated.CivilCodeTort
 import CnLaw.Generated.CivilCodeTortInterp1
+import CnLaw.Generated.CivilCommercial.CompanyLaw
 import CnLaw.Generated.CivilCriminalOverlap
 import CnLaw.Generated.CivilLimitationInterp
 import CnLaw.Generated.CollectiveContractRules
-import CnLaw.Generated.CompanyLaw
 import CnLaw.Generated.CondominiumOwnershipInterp
 import CnLaw.Generated.ConstructionContractInterp1
 import CnLaw.Generated.ConstructionContractInterp2
@@ -48,7 +48,7 @@ import CnLaw.Generated.ConstructionWageGuarantee
 import CnLaw.Generated.ConsumerProtectionImpl
 import CnLaw.Generated.ConsumerProtectionLaw
 import CnLaw.Generated.CorpusDigests
-import CnLaw.Generated.CriminalLawGeneral
+import CnLaw.Generated.Criminal.CriminalLawGeneral
 import CnLaw.Generated.DatedReferenceData
 import CnLaw.Generated.DisabilityAllowanceMeasures
 import CnLaw.Generated.EcologicalPunitiveInterp

@@ -1,6 +1,6 @@
-import CnLaw.Generated.CompanyLaw.Part001
-import CnLaw.Generated.CompanyLaw.Part002
-import CnLaw.Generated.CompanyLaw.Part003
+import CnLaw.Generated.CivilCommercial.CompanyLaw.Part001
+import CnLaw.Generated.CivilCommercial.CompanyLaw.Part002
+import CnLaw.Generated.CivilCommercial.CompanyLaw.Part003
 
 /-!
 # CnLaw.Generated.CompanyLaw — 中华人民共和国公司法（自动生成结构骨架）
