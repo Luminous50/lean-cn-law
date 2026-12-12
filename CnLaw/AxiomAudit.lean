@@ -2484,6 +2484,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.OccupationalAnnuity.fund_cannot_repeat
 #print axioms CnLaw.Semantics.OccupationalAnnuity.ten_thousand_yuan_postings
 
+-- 沪人社规〔2024〕4号五（五）
+#print axioms CnLaw.Semantics.ShanghaiPensionResumption.next_month_exact
+#print axioms CnLaw.Semantics.ShanghaiPensionResumption.suspended_iff
+#print axioms CnLaw.Semantics.ShanghaiPensionResumption.community_excluded
+#print axioms CnLaw.Semantics.ShanghaiPensionResumption.outside_receipt
+#print axioms CnLaw.Semantics.ShanghaiPensionResumption.completion_alone
+#print axioms CnLaw.Semantics.ShanghaiPensionResumption.before_review
+#print axioms CnLaw.Semantics.ShanghaiPensionResumption.inconsistent_review_iff
+#print axioms CnLaw.Semantics.ShanghaiPensionResumption.reviewed_iff
+#print axioms CnLaw.Semantics.ShanghaiPensionResumption.march_april_may
+#print axioms CnLaw.Semantics.ShanghaiPensionResumption.december_application_january_review
+#print axioms CnLaw.Semantics.ShanghaiPensionResumption.corpus_window
+
 -- Integrated from PR #328
 #print axioms CnLaw.Generated.shanghai_resident_pension_implementation_numbering_ok
 #print axioms CnLaw.Generated.shanghai_resident_pension_implementation_increasing_ok

@@ -1506,6 +1506,14 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 《工伤认定办法》第 4、5 条重述两条申请路径。《意见（二）》第 8 点补充了申请逾期中延误不计入的行政执行口径。《意见（三）》第 10 点规定了受理阶段劳动关系确认及有争议时告知通过仲裁、诉讼确认的程序，并不规定本例的重叠计日。本专题核验现行规则的算术实现，不登记立法缺陷。[工伤认定办法](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229575169955860.pdf) · [意见（二）](https://www.qingxin.gov.cn/bmxz/bm/qxqshbxjjglj/gzwj/zcwj/content/mpost_690124.html) · [意见（三）解读](https://www.gsjn.gov.cn/zfxxgk/zfbmxxgk/rsj/fdzdgknr/zcjd/art/2026/art_defabad146024df39abb444fc207c06b.html)
 
+## 上海城乡居保服刑停发与期满恢复
+
+[沪人社规〔2024〕4号](https://rsj.sh.gov.cn/tshbx_17729/20240424/t0035_1423725.html)第五部分第（五）项对应[固定语料](../corpus/shanghai_resident_pension_implementation.md#L55)的无条号路径 `[5, 5]`。第十三部分规定的有效期为 2024 年 5 月 1 日至 2029 年 4 月 30 日。`corpus_window` 核对首尾日及相邻两日。个案适用该版本、上海城乡居保身份和同日事件先后由外部核定。
+
+[Lean 模型](../CnLaw/Semantics/ShanghaiPensionResumption.lean)跟踪同一次服刑。`suspended_iff` 和 `community_excluded` 限定停发条件。领取养老金期间服刑的人员中，社区矫正对象不进入本项停发和恢复流程。其他停发事由另行判断。
+
+服刑期满后，本人应携相关材料到经办机构办理申请。`completion_alone` 和 `before_review` 分别保留待申请、待审核状态。申请早于期满或审核早于申请时，模型提示日期矛盾。`reviewed_iff` 和 `next_month_exact` 证明经审核可恢复时，申请月前进一个自然月即为起发月。即使 12 月申请、次年 1 月审核，起发月仍为 1 月。模型不推断实际到账日、补发安排或停发的具体起始日。
+
 ## 上海城乡居民养老保险同档缴费的补贴边界
 
 两份上海市行政规范性文件均于 2024 年 3 月 20 日印发，自 2024 年 5 月 1 日起施行，有效期至 2029 年 4 月 30 日（含当日）。沪人社规〔2024〕4 号第四部分第（四）项按**办理补缴时**的年度缴费标准选档，不按中断年度的旧标准选档。第（五）项区分补缴和继续按年缴费，前者不享受政府缴费补贴，后者仍享受。沪人社规〔2024〕5 号第一部分列明正常按年缴费的七档及相应补贴。语料以无条号正文记录，结构路径分别为 `[4, 4]`、`[4, 5]` 和 `[1]`，不改称“第四条”“第一条”。[4 号官方文本](https://rsj.sh.gov.cn/tshbx_17729/20240424/t0035_1423725.html) · [4 号固定语料](../corpus/shanghai_resident_pension_implementation.md#L41) · [5 号官方文本](https://www.shanghai.gov.cn/gwk/search/content/t0035_1423726) · [5 号固定语料](../corpus/shanghai_resident_pension_subsidy.md#L13)

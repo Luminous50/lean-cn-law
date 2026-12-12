@@ -1075,6 +1075,10 @@ This verifies the existing rule. At a local monthly minimum wage of CNY 2,000, a
 
 Verification of existing rules. If the project owner's late disbursement caused CNY 100,000 in arrears and the outstanding contract price is CNY 60,000, the owner must advance CNY 60,000, leaving CNY 40,000 unpaid after the advance. If the outstanding contract price is CNY 120,000, the required advance is CNY 100,000. That ceiling does not apply to the general contractor's first-payment duty when a subcontractor owes overdue wages. [Provisions, proofs and scope](legal-mapping.md#wage-advances-and-first-payment-in-construction-projects)
 
+## When do Shanghai resident pensions resume after a sentence ends?
+
+Under Part V, item (5) of Shanghai Notice No. 4 of 2024, payments stop for recipients serving a sentence, except those under community correction. Suppose the sentence ends in March. The recipient applies in person with the relevant documents in April and the agency clears resumption that month. Payments start in May, the month after application. [Rule and proofs](legal-mapping.md#suspension-and-resumption-of-shanghai-resident-pensions)
+
 ## Shanghai enterprise employee transitional pensions
 
 This verifies the current local rule in Parts III–V of Hu Ren She Gui [2026] No. 16. In the fixture, the two monthly amounts of RMB 720 and RMB 200.05 sum to RMB 920.05 and then round up to RMB 920.10 per month. Unconfirmed facts are not treated as zero. The personal account pension is not calculated. [Provisions, proofs and scope](legal-mapping.md#calculation-and-rounding-of-shanghai-enterprise-employee-transitional-pensions)

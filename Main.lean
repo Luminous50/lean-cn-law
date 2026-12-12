@@ -595,6 +595,10 @@ def main : IO Unit := do
     | throw (IO.userError "补缴中断年度算例应返回补贴金额")
   IO.println s!"    - 同为 {formatFen p.contributionFen} 档：正常按年缴费补贴 {formatFen annual}，补缴中断年度补贴 {formatFen arrears}。"
 
+  let .resumeFrom year month := CnLaw.Semantics.ShanghaiPensionResumption.aprilCase
+    | throw (IO.userError "上海城乡居保刑满申请算例缺少起发月")
+  IO.println s!"上海城乡居保（沪人社规〔2024〕4号五（五））3 月刑满，4 月申请并经审核，{year} 年 {month} 月起恢复发放。"
+
   IO.println "离境定居后职工基本养老保险个人账户（社会保险法第14条、人社部令第13号第6条第1款）"
   let describeAccount : CnLaw.Semantics.PensionAccountAbroad.Outcome → String
     | .retain => "保留账户，不终止、不支付"
