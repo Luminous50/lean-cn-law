@@ -6277,3 +6277,20 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.ChildSupportRatio.art49_multi_child_above_50_exceeds
 #print axioms CnLaw.Semantics.ChildSupportRatio.art49_single_child_boundaries_concrete
 #print axioms CnLaw.Semantics.ChildSupportRatio.art49_multi_child_nonfixed_and_none_concrete
+
+-- 《民法典》婚姻家庭编离婚损害赔偿五项法定情形与无过错方要件（第 1091 条）
+#print axioms CnLaw.Semantics.DivorceDamagesList.art1091_five_grounds_conserved
+#print axioms CnLaw.Semantics.DivorceDamagesList.art1091_ground_item_injective
+#print axioms CnLaw.Semantics.DivorceDamagesList.art1091_ground_partition_conserved
+#print axioms CnLaw.Semantics.DivorceDamagesList.art1091_has_ground_iff_count_pos
+#print axioms CnLaw.Semantics.DivorceDamagesList.art1091_no_ground_bars_claim
+#print axioms CnLaw.Semantics.DivorceDamagesList.art1091_each_single_ground_sufficient
+#print axioms CnLaw.Semantics.DivorceDamagesList.art1091_divorce_causation_required
+#print axioms CnLaw.Semantics.DivorceDamagesList.art1091_claimant_fault_bars_claim
+#print axioms CnLaw.Semantics.DivorceDamagesList.art1091_claim_right_iff
+#print axioms CnLaw.Semantics.DivorceDamagesList.art1091_claim_exhaustive
+#print axioms CnLaw.Semantics.DivorceDamagesList.art1091_unspecified_amount_preserved_none
+#print axioms CnLaw.Semantics.DivorceDamagesList.art1091_barred_claim_yields_none
+#print axioms CnLaw.Semantics.DivorceDamagesList.art1091_valid_claim_preserves_amount
+#print axioms CnLaw.Semantics.DivorceDamagesList.art1091_five_grounds_and_none_concrete
+#print axioms CnLaw.Semantics.DivorceDamagesList.art1091_causation_and_nofault_concrete
