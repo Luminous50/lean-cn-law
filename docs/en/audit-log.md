@@ -521,3 +521,68 @@ Insurance Law, Articles 60–62. The checks use the time of insurance payment. A
 ## Personal Information Protection Law, Article 24(2)–(3)
 
 Independent review covered choices for pushes and marketing, both rights for significant decisions, the scope of refusal of solely automated processes, the proofs, the axiom inventory and both language versions. The revision clarifies separate checks for independent channels and updates the official link for Article 42 of the Network Data Security Management Regulations.
+
+## Deadline for processing basic pension applications (Article 18)
+
+The independent read-only review for [issue 485](https://github.com/lean-cn-law/lean-cn-law/issues/485) checked Article 18 of the Regulations on Social Insurance Administration against the Ministry of Justice text, the version, corpus digest and bilingual mapping. Additional Lean checks covered exclusion of the receipt date, receipt on a day off and calendar length mismatches. The author also checked the generated skeleton and registered the numbering and increasing-order theorems. Whether the receipt date counts remains an external input.
+
+## Individual income tax on quarterly retirement annuities
+
+[Issue #534](https://github.com/lean-cn-law/lean-cn-law/issues/534). Independent read-only review covered the text of Caishui (2018) No. 164, all seven rates and quick deductions in its annex, 11 semantic theorems and two skeleton theorems and their audit entries, bilingual mappings and archive boundaries. Nested brackets left three English source links as raw Markdown. The reviewer confirmed that replacing the inner brackets with parentheses and regenerating the site fixed all three. This entry verifies a calculation rule.
+
+## Processing deadlines for maternity expenses and maternity allowance
+
+[Issue #582](https://github.com/lean-cn-law/lean-cn-law/issues/582) checks all three paragraphs of Article 20 of State Council Order No. 765 and pins the excerpt’s digest. For pending applications received on the same day, the checks cover zero days, missing facts, the 10- and 30-working-day limits and the different outcomes on working day 11. This verifies the existing rule only.
+
+## Shenzhen Regulations on Payment of Employee Wages, Article 14(2)
+
+[Issue #587](https://github.com/lean-cn-law/lean-cn-law/issues/587). Checked both paragraphs against the gazette HTML and PDF following the fourth amendment. The rule check covers source priority, unresolved facts and exact proration, separating cycle expiry from work performed. No defect is claimed.
+
+[Gazette](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) · [Article 14](../../corpus/shenzhen_wage_payment.md) · [Lean](../../CnLaw/Semantics/ShenzhenBonus.lean)
+
+## Fines and provider measures for fraudulent social insurance fund expenditure
+
+Independent read-only review covered Article 55 of the Regulations on Social Insurance Administration, monetary bounds, service agreements and both language versions. The model leaves the application of Social Insurance Law Article 87 open and infers no exemption from termination from suspension. The reviewer identified two missing generated numbering proofs in the axiom audit and confirmed their registration alongside nine semantic theorems, for eleven additions.
+
+## Shenzhen sick pay floor
+
+The calculation uses Article 23 of the fourth amended edition of the Shenzhen Regulations on Payment of Employee Wages. Independent read-only review found that the initial audit list covered all eight semantic theorems but omitted the generated proofs of consecutive and strictly increasing article numbers. Both proofs were added to the axiom audit and the bilingual counts were synchronized.
+
+## Phase 3 · Vocational training subsidy certificates
+
+The three paragraphs of Article 24 were checked against [the official text](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html). Paragraph 3 governs the certificates. The model separates provision, review and completion, and checks both sides of the ten-working-day limit from receipt. No new defect is registered. [Article 24(3)](../../corpus/social_insurance_administration_article_24.md#L13) · [Lean](../../CnLaw/Semantics/TrainingSubsidy.lean)
+
+## Identification for purchases of medicine by proxy (#619)
+
+Checked the effective date in Article 50 and the scope of Article 17(1)–(2) of State Council Order No. 735. The model distinguishes personal credential duties, proxy identification and established impersonation. Article 21 of NHSA Order No. 3 separately specifies identity cards at designated retail pharmacies. Two skeleton theorems and five semantic theorems cover structure, missing proof, supplementation and scope.
+
+## Public institution personnel regulations, Articles 12 and 13 (#628)
+
+Checked [State Council Order No. 652](https://xzfg.moj.gov.cn/front/law/detail?LawID=414) (effective 1 July 2014) and pinned the digest of both articles. The model separates the general term from first employment and checks zero input, the 35-to-36-month boundary and prior employment. This rule verification adds no defect classification.
+
+
+## Shanghai resident pension transfers (Issue #610)
+
+The 28 article captions in 沪府规〔2023〕18号 are part of the headings. Tests locate both paragraphs of Art. 18 and check the first and last effective days and their immediate neighbors against Art. 28. The proofs separate permission to apply from completion and cover zero and one fen.
+
+Independent review found that the numbering and strict increase proofs were missing from the axiom audit. A second check confirmed both entries after registration and regeneration of the bilingual counts.
+
+## Public institution contracts through retirement (Article 14)
+
+[Rule check](../../CnLaw/Semantics/PublicInstitutionRetirement.lean) covers both ten-year boundaries, the specific request and the exclusion of cases at or beyond statutory retirement age. The [excerpt](../../corpus/public_institution_personnel_article_14.md) matches the [official text](https://xzfg.moj.gov.cn/front/law/detail?LawID=414).
+
+## Unauthorized absence at public institutions
+
+Article 15 of the Regulations on Personnel Management of Public Institutions uses separate consecutive and cumulative working-day tests. `two_short_runs` covers two spells of at most 15 days each. `separate_extra_day` covers an additional isolated day after 30 days in short spells. This is rule verification with no finding of legislative defect.
+
+## Unsatisfactory annual assessments and termination by public institutions · [#636](https://github.com/lean-cn-law/lean-cn-law/issues/636)
+
+Checked Article 16 of State Council Order No. 652 against Article 30(5) of MOHRSS [2023] No. 6. The proofs cover the role of disagreement in each route and the shared written notice period. No new defect is registered.
+
+## Authority for each social insurance document request
+
+[Issue #669](https://github.com/lean-cn-law/lean-cn-law/issues/669) cross-checks the State Council text against the national administrative regulations database and pins the Article 31 digest. Checks cover identity documents, authority per request, empty lists and incomplete versus negative reviews. The mixed application flags only B. No new defect is registered.
+
+## Futures hedging by basic pension insurance funds
+
+Checked Article 38 of Guo Fa [2015] No. 48 against both official texts. The model separates purpose, exchange rules and the closing cap. It covers equality, one fen over, zero and unresolved facts. Rule verification only. [#685](https://github.com/lean-cn-law/lean-cn-law/issues/685)
