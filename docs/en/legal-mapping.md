@@ -528,6 +528,14 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Objections to an oral change to an employment contract
+
+[Labor Contract Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) Art. 35(1) (2012 amendment, effective 1 July 2013) permits changes by mutual agreement and requires writing. In `CnLaw/Semantics/LaborContractChange.lean`, `meetsWritingRequirement` checks form alone. Paragraph 2 on each party retaining a copy is outside scope.
+
+Under [Labor Dispute Interpretation (I)](https://www.court.gov.cn/zixun/xiangqing/282121.html) Art. 43 (Fa Shi [2020] No. 26, effective 1 January 2021), `assess` checks an invalidity claim based on lack of writing. The court rejects that ground when both parties agreed to the oral change, actually performed the amended contract for over one month, and the terms comply with laws, administrative regulations, public order and good morals (`unsupported_iff`). Other grounds require separate review.
+
+Any unknown material fact takes priority and returns pending (`pending_iff`). With complete facts, a failed condition means only that Art. 43 is not triggered (`not_triggered_iff`). The one-month mark is established externally without assuming a fixed number of days. `job_change_boundary` covers the mark itself and every positive whole number of days thereafter.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

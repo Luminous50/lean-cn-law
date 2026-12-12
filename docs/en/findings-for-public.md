@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can a party challenge an oral reassignment after exactly one month?
+
+Suppose both parties agreed orally to a new role and the terms comply with laws, administrative regulations, public order and good morals. Labor Contract Law Art. 35(1) requires writing. Exactly one month of work in the new role falls short of Labor Dispute Interpretation (I) Art. 43, which leaves validity undecided at that point. One month and one day into performance, the court will reject a claim of invalidity based solely on lack of writing. The model returns pending if the duration or another material fact is unknown.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

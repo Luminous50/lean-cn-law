@@ -7,6 +7,15 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Labor Contract Law Art. 35(1) and Labor Dispute Interpretation (I) Art. 43.
+#print axioms CnLaw.Semantics.LaborContractChange.sources_exist
+#print axioms CnLaw.Semantics.LaborContractChange.writing_iff
+#print axioms CnLaw.Semantics.LaborContractChange.pending_iff
+#print axioms CnLaw.Semantics.LaborContractChange.unsupported_iff
+#print axioms CnLaw.Semantics.LaborContractChange.not_triggered_iff
+#print axioms CnLaw.Semantics.LaborContractChange.at_most_one_month
+#print axioms CnLaw.Semantics.LaborContractChange.job_change_boundary
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff

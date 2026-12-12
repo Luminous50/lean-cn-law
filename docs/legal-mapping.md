@@ -528,6 +528,14 @@
 
 <!-- phase:v0.3 -->
 
+## 口头变更劳动合同的书面形式异议
+
+[《劳动合同法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html)（2012 年修正，2013 年 7 月 1 日起施行）第 35 条第 1 款允许双方协商一致变更约定内容，并要求采用书面形式。`CnLaw/Semantics/LaborContractChange.lean` 的 `meetsWritingRequirement` 只核对形式，不涉及第 2 款的文本持有。
+
+[《劳动争议解释（一）》](https://www.court.gov.cn/zixun/xiangqing/282121.html)（法释〔2020〕26号，2021 年 1 月 1 日起施行）第 43 条对应 `assess`。双方协商一致口头变更，实际履行超过一个月，内容不违反法律、行政法规且不违背公序良俗时，法院不支持以未采用书面形式为由提出的变更无效主张（`unsupported_iff`）。其他无效理由另行审查。
+
+任一关键事实未核实，模型优先返回待核（`pending_iff`）。事实齐备但要件不全时，仅标记本条未触发（`not_triggered_iff`）。履行期间由外部核定，不按固定天数折算。`job_change_boundary` 证明恰满一个月与此后任意正整数天的处理差异。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`
