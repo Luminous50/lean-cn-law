@@ -2835,3 +2835,9 @@ import CnLaw
 #print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_day_none_unavailable
 #print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_available_iff
 #print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_cliffs_concrete
+
+-- 深圳市员工工资支付条例第26条
+#print axioms CnLaw.Semantics.ShenzhenRestPay.invalid_iff
+#print axioms CnLaw.Semantics.ShenzhenRestPay.duty_iff
+#print axioms CnLaw.Semantics.ShenzhenRestPay.noConclusion_iff
+#print axioms CnLaw.Semantics.ShenzhenRestPay.threshold

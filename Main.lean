@@ -744,4 +744,7 @@ def main : IO Unit := do
   CnLaw.Semantics.StatutoryOffset.demoOutput
   CnLaw.Semantics.DebtAssignmentNotice.demoOutput
   CnLaw.Semantics.ThirdPartyFraudVoidable.demoOutput
+  for hours in [159, 160] do
+    let result := CnLaw.Semantics.ShenzhenRestPay.assess ⟨true, true, 672, 160, hours, 648, 672⟩
+    IO.println s!"《深圳市员工工资支付条例》第26条：已工作 {hours}/160 小时，随后休息一天 → {repr result}"
   IO.println "======================================================================"

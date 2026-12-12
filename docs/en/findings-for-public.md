@@ -829,6 +829,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Shenzhen: Is a day of rest paid after reaching the cycle threshold?
+
+Assume Article 26 of the [Shenzhen Employee Wage Payment Regulations](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) applies and normal working time is 160 hours in a 28-day cycle. If the employee has already worked at least 160 hours in that cycle before resting on the last day, the employer must treat the employee as having provided normal labor and pay wages. At 159 hours, Article 26 alone establishes neither that duty nor that the rest is unpaid. The 160 hours are an example.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
