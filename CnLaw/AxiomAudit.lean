@@ -2853,3 +2853,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+
+-- Shanghai assistive devices before work capacity assessment, arts. 8–9.
+#print axioms CnLaw.Semantics.ShanghaiAssistiveReview.confirmation_iff
+#print axioms CnLaw.Semantics.ShanghaiAssistiveReview.confirmation_boundary
+#print axioms CnLaw.Semantics.ShanghaiAssistiveReview.delivery_iff
+#print axioms CnLaw.Semantics.ShanghaiAssistiveReview.both_service_boundaries
+#print axioms CnLaw.Semantics.ShanghaiAssistiveReview.review_iff
+#print axioms CnLaw.Semantics.ShanghaiAssistiveReview.review_unavailable_iff
+#print axioms CnLaw.Semantics.ShanghaiAssistiveReview.missing_receipt
+#print axioms CnLaw.Semantics.ShanghaiAssistiveReview.review_boundary
+#print axioms CnLaw.Semantics.ShanghaiAssistiveReview.late_service_preserves_review
+#print axioms CnLaw.Semantics.ShanghaiAssistiveReview.acceptance_example
