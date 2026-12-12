@@ -6019,3 +6019,25 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_status_trichotomy
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_status_mutex
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_status_consistency
+
+-- 《民法典》总则编不适用诉讼时效的四类请求权清单与时效期间约定无效（第 196、197 条）
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_category_sizes_conserved
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_injunction_like_always_exempt
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_support_always_exempt
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_property_return_iff
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_property_return_cliff_concrete
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_unregistered_movable_not_exempt
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_other_statutory_iff
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_other_statutory_no_basis_not_exempt
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_exemption_iff
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_exemption_decision_concrete
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_agreement_iff
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_extension_invalid
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_shortening_invalid
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_extension_shortening_cliff_concrete
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_effective_period_conserved
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_effective_period_invariant
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_agreement_exhaustive
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_advance_waiver_iff
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_advance_waiver_concrete
+#print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_exempt_independent_of_period_agreement
