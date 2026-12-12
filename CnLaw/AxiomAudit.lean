@@ -2835,3 +2835,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_day_none_unavailable
 #print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_available_iff
 #print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_cliffs_concrete
+
+-- 工会法第44条
+#print axioms CnLaw.Semantics.UnionPaymentOrder.orderBasis_iff
+#print axioms CnLaw.Semantics.UnionPaymentOrder.justified_excluded
+#print axioms CnLaw.Semantics.UnionPaymentOrder.execution_iff
+#print axioms CnLaw.Semantics.UnionPaymentOrder.execution_blocked
+#print axioms CnLaw.Semantics.UnionPaymentOrder.premature_or_contested
+#print axioms CnLaw.Semantics.UnionPaymentOrder.both_applicants

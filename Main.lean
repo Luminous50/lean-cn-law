@@ -744,4 +744,5 @@ def main : IO Unit := do
   CnLaw.Semantics.StatutoryOffset.demoOutput
   CnLaw.Semantics.DebtAssignmentNotice.demoOutput
   CnLaw.Semantics.ThirdPartyFraudVoidable.demoOutput
+  CnLaw.Semantics.UnionPaymentOrder.demoOutput
   IO.println "======================================================================"

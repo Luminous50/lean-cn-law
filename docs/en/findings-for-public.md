@@ -1115,3 +1115,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Can a union seek enforcement after two months of unpaid contributions?
+
+If an enterprise refuses to pay without justification and procedural requirements are met, either a higher-level or grassroots union may apply for a payment order. Two months is illustrative. Article 44 sets no minimum number of months. Without an order this route cannot support enforcement. A union with creditor standing that meets the other statutory requirements may seek enforcement once the fifteen-day period from receipt of a valid order has expired, no objection bars enforcement and the debtor refuses compliance. [Rule check and sources](legal-mapping.md#trade-union-funds-and-enforcement-of-payment-orders)
