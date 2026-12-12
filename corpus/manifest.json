@@ -1892,6 +1892,25 @@
       "bytes": 7120,
       "lines": 107,
       "document_number": "中华人民共和国国务院令第619号"
+    },
+    {
+      "id": "illegal_employment_compensation",
+      "local_file": "corpus/illegal_employment_compensation.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229574474654247.pdf",
+      "title_zh": "非法用工单位伤亡人员一次性赔偿办法",
+      "title_en": "Measures for Lump-Sum Compensation for Injuries and Deaths in Illegal Employment",
+      "norm_level": "departmentalRule",
+      "enacted_date": "2010-12-31",
+      "amended_date": "2010-12-31",
+      "effective_date": "2011-01-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "108e613da01b8e3717a78d6c094e9b5793a958dbe3fa0ecef3a4274979fed23f",
+      "bytes": 3155,
+      "lines": 33,
+      "document_number": "人力资源社会保障部令第9号"
     }
   ],
   "historical_editions": [

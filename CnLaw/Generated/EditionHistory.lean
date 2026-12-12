@@ -50,6 +50,7 @@ def versions : List Version := [
   ⟨"facial_recognition_rules", "facial_recognition_rules", "09a1b4e7faf1ee8541eba152061c26905964fd9ce53aaa0414dc4c559dde650b", 20210801, none⟩,
   ⟨"flexible_retirement_interim_measures", "flexible_retirement_interim_measures", "a148c332bfca31683da69259cbd6a62b3c61a2d592917d25594a36cc7872ad55", 20250101, none⟩,
   ⟨"gradual_retirement_decision", "gradual_retirement_decision", "6329e98d80b0f91a3ce0ac2b235acdc88633dddb7bf767a5029da7152e59540f", 20250101, none⟩,
+  ⟨"illegal_employment_compensation", "illegal_employment_compensation", "108e613da01b8e3717a78d6c094e9b5793a958dbe3fa0ecef3a4274979fed23f", 20110101, none⟩,
   ⟨"income_tax_impl", "income_tax_impl", "a446e421817436caf81febc10edf2b320f9a74a7c30779f57624f47803003b43", 20190101, none⟩,
   ⟨"income_tax_law", "income_tax_law", "09f7537808cedd341e04822c4f26442ae5b85d37462619beff5fe3e61359beb3", 20190101, none⟩,
   ⟨"insurance_law_2015_article_56", "insurance_law_2015_article_56", "91e1fc865010654e6286ae163f4b227cc7c94efc6fbf0719b174519ad5015aff", 20150424, none⟩,

@@ -2820,3 +2820,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+
+-- MOHRSS Order No. 9, disability compensation (Arts. 2, 3 and 5).
+#print axioms CnLaw.Generated.illegal_employment_compensation_numbering_ok
+#print axioms CnLaw.Generated.illegal_employment_compensation_increasing_ok
+#print axioms CnLaw.Semantics.IllegalEmploymentCompensation.source_paths
+#print axioms CnLaw.Semantics.IllegalEmploymentCompensation.scope_iff
+#print axioms CnLaw.Semantics.IllegalEmploymentCompensation.no_award_iff
+#print axioms CnLaw.Semantics.IllegalEmploymentCompensation.grade_table
+#print axioms CnLaw.Semantics.IllegalEmploymentCompensation.strict_drop
+#print axioms CnLaw.Semantics.IllegalEmploymentCompensation.grade_eight_example

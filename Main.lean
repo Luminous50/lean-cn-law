@@ -743,4 +743,6 @@ def main : IO Unit := do
   IO.println s!"    - 第574条书面放弃+负担费用取回 vs 未负担费用: {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, true⟩)} / {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, false⟩)}"
   CnLaw.Semantics.StatutoryOffset.demoOutput
   CnLaw.Semantics.DebtAssignmentNotice.demoOutput
+  let exampleFacts := CnLaw.Semantics.IllegalEmploymentCompensation.gradeEightExample
+  IO.println s!"人社部令第9号第5条：无照单位职工八级伤残，年基数100000元，赔偿金（分，治疗期间费用另计）{repr (CnLaw.Semantics.IllegalEmploymentCompensation.awardFen exampleFacts)}"
   IO.println "======================================================================"

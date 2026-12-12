@@ -35,6 +35,18 @@ class CourtSourceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "matches 0"):
             extract_official_pdf_text(source, raw.replace("第二条", "第三条"))
 
+    def test_pdf_paragraphs_survive_line_wraps(self):
+        body = "第一条 例。\n\n前款所称示例。\n\n第二条 终。\n"
+        source = OfficialSource(
+            "https://www.mohrss.gov.cn/sample.pdf", "第一条", "第二条",
+            expected_text_sha256=hashlib.sha256(body.encode()).hexdigest(),
+            pdf_running_lines=("样本规章",), pdf_paragraph_starts=("前款所称",),
+        )
+        raw = "第一条 例。\n前款所称示\n例。\n第二条 终。"
+        self.assertEqual(extract_official_pdf_text(source, raw), body)
+        with self.assertRaisesRegex(ValueError, "text drift"):
+            extract_official_pdf_text(source, raw.replace("。\n前款", "。前款"))
+
     def test_scoped_content(self):
         raw = (
             '<p>第一条 本页为新闻稿。</p><div class="txt_txt">'

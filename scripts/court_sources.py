@@ -36,6 +36,7 @@ class OfficialSource:
     expected_text_sha256: str | None = None
     mark_headings: bool = True
     pdf_running_lines: tuple[str, ...] = ()
+    pdf_paragraph_starts: tuple[str, ...] = ()
 
 
 def _key(value: str) -> str:
@@ -158,7 +159,10 @@ def extract_official_pdf_text(source: OfficialSource, raw: str) -> str:
     for line in lines:
         if line in running or re.fullmatch(r"-[0-9]+-", line):
             continue
-        if ARTICLE.match(line) or re.match(rf"^（{NUMERAL}）", line) or not blocks:
+        if (
+            not blocks or ARTICLE.match(line) or re.match(rf"^（{NUMERAL}）", line)
+            or line.startswith(source.pdf_paragraph_starts)
+        ):
             blocks.append(line)
         else:
             blocks[-1] += line

@@ -528,6 +528,16 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Lump-sum disability compensation in illegal employment
+
+[MOHRSS Order No. 9](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229574474654247.pdf), promulgated on 31 December 2010, took effect on 1 January 2011 and repealed the 2003 measures on that date (Art. 9). The model assumes this edition applies.
+
+Articles 2 and 3 cover employees of units lacking a business licence, required registration or filing, or whose licence, registration or filing has been lawfully revoked. A child disabled as a result of the employer’s use of child labour qualifies independently of those unit conditions. Both routes require accidental injury or occupational disease and a grade assessed by the labour capacity appraisal committee of the city divided into districts where the unit is located. Death falls under Art. 6.
+
+Article 5 uses the prior year's average annual employee wage in the work injury insurance pooling area where the unit is located. Grades 1 through 10 multiply it by 16, 14, 12, 10, 8, 6, 4, 3, 2 and 1 respectively. An employee of an unlicensed unit assessed at grade 8 after an accident receives CNY 300000 on a CNY 100000 annual base. The broader compensation under Art. 3 also includes treatment-period expenses calculated separately under Art. 4. The unit pays the appraisal fee.
+
+`CnLaw.Semantics.IllegalEmploymentCompensation.awardFen` computes in fen. Excluded cases, death, a missing or invalid assessed grade and a missing or zero base yield `none` (no calculation for this component). Rejecting zero is an input safeguard. Universal proofs cover all ten amounts and their strict decrease as the grade number rises for any positive base.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`
