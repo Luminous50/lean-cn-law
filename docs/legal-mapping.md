@@ -4917,3 +4917,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 1091 条：五项情形、因果关系、无过错方要件与 `none` 数额具体算例 | `canClaimDivorceDamages`, `recoverableClaimCeilingFen` | `art1091_five_grounds_and_none_concrete`, `art1091_causation_and_nofault_concrete` |
 
 **建模边界：**本模块不建模重婚、与他人同居、家庭暴力、虐待或遗弃及“有其他重大过错”的个案事实认定与证据标准，不建模物质损害与精神损害赔偿的具体数额裁量，亦不建模协议离婚后提出损害赔偿的期限及与离婚经济补偿（第 1088 条）、离婚经济帮助（第 1090 条）的竞合关系。与既有 `DivorceRegistration.lean`、`DivorceCoolingOff.lean`、`DivorceLitigation.lean`、`SpousalProperty.lean`、`SpousalJointDebt.lean` 以及同批 `HiddenCommonPropertyPenalty`（第 1092 条）条文不重叠、分工互补。
+
+---
+
+## 《民法典》侵占夫妻共同财产分割惩罚与离婚后再次分割（`CnLaw/Semantics/CivilCommercial/Family/HiddenCommonPropertyPenalty.lean`）
+
+语料依据：`corpus/civil_code_family.md`（第一千零九十二条，第 249 行，全条逐字引用）。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1092 条前段：六类侵占夫妻共同财产行为清单、互斥性与已实施/未实施计数守恒 | `PropertyMisconduct`, `misconductIndex`, `allPropertyMisconducts`, `MisconductProfile`, `hasPropertyMisconduct`, `misconductCount`, `nonMisconductCount` | `art1092_six_misconducts_conserved`, `art1092_misconduct_index_injective`, `art1092_misconduct_partition_conserved`, `art1092_has_misconduct_iff_count_pos` |
+| 第 1092 条前段：离婚分割时少分或者不分、无侵占行为均分基准与夫妻共同财产分值总额守恒 | `PenaltyChoice`, `DivisionAllocation`, `equalBaselineAllocation`, `computeDivision` | `art1092_division_fen_conserved`, `art1092_fault_share_le_half`, `art1092_no_misconduct_equal_baseline`, `art1092_zero_share_gives_all_to_innocent`, `art1092_reduced_share_strictly_less_than_half` |
+| 第 1092 条后段：离婚后发现上述行为提起再次分割诉讼的诉权要件与 `Option Nat` 未发现分支 | `PostDivorceCase`, `canSueForRedivision`, `redivisionTargetFen` | `art1092_redivision_none_discovery_bars_suit`, `art1092_redivision_not_after_divorce_bars_suit`, `art1092_redivision_no_misconduct_bars_suit`, `art1092_redivision_iff` |
+| 第 1092 条：1,000,000 元共同财产少分/不分算例与第 100 日离婚后再次分割诉权算例 | `computeDivision`, `canSueForRedivision`, `redivisionTargetFen` | `art1092_division_penalty_concrete`, `art1092_post_divorce_redivision_concrete` |
+
+**建模边界：**本模块不建模隐藏、转移、变卖、毁损、挥霍与伪造夫妻共同债务的个案事实认定及“企图侵占”主观要件证明，不建模少分的具体比例裁量，不建模离婚后请求再次分割的三年诉讼时效（见婚姻家庭编解释（一）第 84 条及《民法典》第 188 条），亦不建模第 1087 条一般离婚财产分割综合裁量。与既有 `SpousalProperty.lean`、`SpousalJointDebt.lean`、`DivorceRegistration.lean`、`DivorceCoolingOff.lean`、`DivorceLitigation.lean` 以及同批 `DivorceDamagesList`（第 1091 条）条文不重叠、分工互补。

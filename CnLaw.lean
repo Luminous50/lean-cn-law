@@ -241,6 +241,7 @@ import CnLaw.Semantics.CivilCommercial.Family.DivorceCoolingOff
 import CnLaw.Semantics.CivilCommercial.Family.DivorceDamagesList
 import CnLaw.Semantics.CivilCommercial.Family.DivorceLitigation
 import CnLaw.Semantics.CivilCommercial.Family.DivorceRegistration
+import CnLaw.Semantics.CivilCommercial.Family.HiddenCommonPropertyPenalty
 import CnLaw.Semantics.CivilCommercial.Family.MarriageInvalidity
 import CnLaw.Semantics.CivilCommercial.Family.MortgageRepayCompensation
 import CnLaw.Semantics.CivilCommercial.Family.ParentalHomePurchase
