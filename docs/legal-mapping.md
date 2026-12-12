@@ -971,6 +971,18 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 两个验收例均于 2026-06-01 入职且无例外。2026-08-05 补签的，计算 2026-07-01 至 2026-08-04，8 月 1–2 日未工作、3–4 日工作，得到 1 整月和 2 个实际工作日（`august_fifth_example`）。至 2027-06-01 仍未签的，计算 2026 年 7 月至 2027 年 5 月共 11 整月，自 2027-06-01 起适用合同拟制、可请求补订且不续计二倍工资（`anniversary_example`）。
 
+## 企业年金方案何时因无异议生效
+
+[《企业年金办法》](https://zhrsj.zhuhai.gov.cn/gkmlpt/content/2/2714/mmpost_2714680.html)（人力资源社会保障部、财政部令第 36 号，2017 年 12 月 18 日公布，2018 年 2 月 1 日起施行）第十条原文：
+
+> 人力资源社会保障行政部门自收到企业年金方案文本之日起15日内未提出异议的，企业年金方案即行生效。
+
+以第 6–8 条的建立和方案条件已经核实为前提。第 9 条按企业情况确定报送机关，中央所属、跨省和省内跨地区企业有专门规定。第 11 条变更后重新报送的文本另建记录。第 32 条废止原试行办法，施行时已生效方案的过渡变更另论。
+
+[EnterpriseAnnuity.lean](https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/EnterpriseAnnuity.lean) 中，每份 `Filing` 代表一次报送。主管部门未收到文本或收件早于报送，`objectionDeadline` 不给出期限。以收件为零点，按已核定的法定日序计，首次异议偏移量 0 至 15 均阻断本路径，空值表示已确认截至观察时无异议。证据不全不能按无异议输入。`silence_event_iff` 刻画 `effectiveBySilence` 返回生效时点的充要条件。期满后首次提出异议不改变期满时的判断，后续效力另论。
+
+[人社部发〔2025〕77 号](https://rst.ln.gov.cn/rst/ztzl/shbxxx/cjshbxqk/2026020316041143738/index.shtml)涉及简易范本和网上备案。[上海办事指南](https://zwdt.sh.gov.cn/govPortals/bsfw/item/c6f5b2bd-ffe3-4363-9dd0-3c4eea01865e)列明受理后出具复函的时限。模型仅核验第十条，不以受理或复函替代收件，不推算具体日历日期或节假日顺延。
+
 ## 《企业年金办法》第 19–22 条：权益归属与换岗账户处理
 
 人力资源社会保障部、财政部令第 36 号于 2017 年 12 月 18 日公布，自 2018 年 2 月 1 日起施行。第 32 条同时废止《企业年金试行办法》，并要求不一致的既有方案自施行之日起一年内变更。本次锁定整部 32 条正式文本，语义核验只覆盖第 19–22 条。 [人社部规章库 PDF](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230641789213268.pdf) · [中国政府网转载](https://www.gov.cn/zhengce/2022-08/31/content_5711313.htm) · [锁定语料](../corpus/enterprise_annuity_measures.md) · [Lean 模块](../CnLaw/Semantics/EnterpriseAnnuity.lean) · [认领 #303](https://github.com/lean-cn-law/lean-cn-law/issues/303)

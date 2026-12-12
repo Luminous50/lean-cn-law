@@ -2052,6 +2052,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_org_bridge_regression
 #print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_joint_evaluation
 
+-- Enterprise annuity plan effectiveness under Article 10.
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.submission_alone
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.receipt_before_submission
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.deadline_from_receipt
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.silence_event_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.before_deadline
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.silence_at_expiry
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.timely_objection_blocks
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.late_objection_preserves_event
+
 -- Enterprise annuity vesting and account treatment under Articles 19–22.
 #print axioms CnLaw.Generated.enterprise_annuity_measures_numbering_ok
 #print axioms CnLaw.Generated.enterprise_annuity_measures_increasing_ok
