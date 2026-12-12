@@ -5131,3 +5131,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 1131 条：两项分支、继承人排除、`none` 分支与遗产净额上限具体算例 | `isEligibleForArt1131Share`, `classifyEligibility`, `allottedShareOptFen`, `remainingEstateFen` | `art1131_two_branches_concrete`, `art1131_exclusions_and_none_concrete`, `art1131_cap_concrete` |
 
 **建模边界：**本模块不建模依靠扶养或扶养较多的个案事实认定标准、适当遗产比例裁量及多名请求人并存时的内部顺位与分配。与既有 `Succession/Basic.lean`（第 1125–1128 条法定继承顺位与份额核算引擎）及同批 `ReservedShareHeirs`（第 1141 条法定继承人必留份）分工明确，第 1131 条仅面向继承人以外之人且属酌情分给规则；同时与既有 `EstateDebts.lean`、`LegacyAcceptance.lean`、`WillFormalityRequirements.lean` 及同批 `EstatePartitionFirst` 条文不重叠、分工互补。
+
+---
+
+## 《社会保险法》基本养老金累计缴费满十五年条件与衔接路径（`CnLaw/Semantics/Social/Pension/PensionFifteenYearThreshold.lean`）
+
+语料依据：`corpus/social_insurance_law.md`（第十六条，第 69–71 行，全条逐字引用）。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 16 条：15 年精确折合 180 个月、不足十五年差额守恒、补足后恰满 180 个月及已满 180 个月差额归零 | `monthsPerYear`, `minimumContributionYears`, `minimumContributionMonths`, `shortfallMonthsTo15Years`, `excessMonthsOver15Years`, `meetsFifteenYearRequirement`, `totalMonthsAfterMakeup` | `art16_fifteen_years_eq_180_months`, `art16_shortfall_conserved`, `art16_makeup_reaches_180_months`, `art16_met_shortfall_zero` |
+| 第 16 条第一款、第二款：参保、达到法定退休年龄、`Option Nat` 未核定月数、按月领取充要条件及不足十五年两条法定衔接路径 | `AlternativePath`, `PensionEntitlementOutcome`, `BasicPensionCase`, `assessArt16Entitlement`, `resolvesToMonthlyBasicPension` | `art16_not_enrolled_bars_entitlement`, `art16_under_retirement_age_defers`, `art16_unspecified_months_pending`, `art16_full_180_months_monthly_pension`, `art16_under_180_months_shortfall_options`, `art16_monthly_pension_iff`, `art16_continue_paying_yields_monthly_pension`, `art16_transfer_to_resident_not_employee_monthly`, `art16_shortfall_paths_exhaustive` |
+| 第 16 条：179 个月与 180 个月、未达法定退休年龄、未参保及 `none` 分支具体算例 | `assessArt16Entitlement`, `totalMonthsAfterMakeup`, `resolvesToMonthlyBasicPension`, `shortfallMonthsTo15Years` | `art16_179_vs_180_months_concrete`, `art16_age_enrollment_and_none_concrete` |
+
+**建模边界：**本模块严格依据《社会保险法》（2018 年修正版）第 16 条原文建模；2024 年全国人大常委会关于实施渐进式延迟法定退休年龄的决定（自 2030 年 1 月 1 日起逐步提高最低缴费年限至二十年）属第 16 条原文之外的新增改革规则，本模块不予建模。本模块亦不建模法定退休年龄的具体核定、视同缴费年限认定、基本养老金计发公式及城乡居民养老保险衔接细则。与既有 `CnLaw/Semantics/Social/Pension/` 下 `BenefitLocation.lean`、`EmployeePensionPaymentMonths.lean`、`FlexibleRetirement.lean`、`SystemTransition.lean` 及年金/个人养老金模块条文不重叠、分工互补。

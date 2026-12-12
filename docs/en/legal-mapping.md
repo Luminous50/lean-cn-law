@@ -5107,3 +5107,17 @@ Corpus source: `corpus/civil_code_succession.md` (Art. 1131, line 83, quoted ver
 | Art. 1131: concrete `decide` examples for both branches, heir exclusion, `none` preservation, and estate cap | `isEligibleForArt1131Share`, `classifyEligibility`, `allottedShareOptFen`, `remainingEstateFen` | `art1131_two_branches_concrete`, `art1131_exclusions_and_none_concrete`, `art1131_cap_concrete` |
 
 **Scope boundaries:** Not modeled: case-by-case factual determination of dependency or substantial support, discretionary share sizing, and multi-claimant allocation priority. Distinct from `Succession/Basic.lean` (Arts. 1125-1128 statutory heirs engine) and sibling `ReservedShareHeirs` (Art. 1141 mandatory necessary share for heirs), Art. 1131 governs discretionary shares solely for non-heirs; non-overlapping and complementary to `EstateDebts.lean`, `LegacyAcceptance.lean`, `WillFormalityRequirements.lean`, and `EstatePartitionFirst`.
+
+---
+
+## Social Insurance Law Basic Pension 15-Year Contribution Requirement (`CnLaw/Semantics/Social/Pension/PensionFifteenYearThreshold.lean`)
+
+Corpus source: `corpus/social_insurance_law.md` (Art. 16, lines 69-71, quoted verbatim). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 16: exact 15-year = 180-month conversion, shortfall conservation, makeup to 180 months, and zero-shortfall excess conservation | `monthsPerYear`, `minimumContributionYears`, `minimumContributionMonths`, `shortfallMonthsTo15Years`, `excessMonthsOver15Years`, `meetsFifteenYearRequirement`, `totalMonthsAfterMakeup` | `art16_fifteen_years_eq_180_months`, `art16_shortfall_conserved`, `art16_makeup_reaches_180_months`, `art16_met_shortfall_zero` |
+| Art. 16(1)-(2): enrollment, statutory retirement age, `Option Nat` pending verification, monthly pension biconditional, and two exhaustive shortfall fallback paths | `AlternativePath`, `PensionEntitlementOutcome`, `BasicPensionCase`, `assessArt16Entitlement`, `resolvesToMonthlyBasicPension` | `art16_not_enrolled_bars_entitlement`, `art16_under_retirement_age_defers`, `art16_unspecified_months_pending`, `art16_full_180_months_monthly_pension`, `art16_under_180_months_shortfall_options`, `art16_monthly_pension_iff`, `art16_continue_paying_yields_monthly_pension`, `art16_transfer_to_resident_not_employee_monthly`, `art16_shortfall_paths_exhaustive` |
+| Art. 16: concrete `decide` examples for 179 vs 180 months, under-retirement-age deferral, non-enrollment, and `none` months | `assessArt16Entitlement`, `totalMonthsAfterMakeup`, `resolvesToMonthlyBasicPension`, `shortfallMonthsTo15Years` | `art16_179_vs_180_months_concrete`, `art16_age_enrollment_and_none_concrete` |
+
+**Scope boundaries:** Modeled strictly against the verbatim text of Social Insurance Law Art. 16 (2018 amended version). The 2024 NPC Standing Committee Decision on progressive statutory retirement age and gradually raising the minimum basic pension contribution period from 15 to 20 years starting in 2030 lies outside Art. 16 verbatim text and is left unmodeled. Also not modeled: individual statutory retirement age determination, deemed contribution periods, monthly benefit formulas, and resident-pension transfer implementation rules. Non-overlapping and complementary to `BenefitLocation.lean`, `EmployeePensionPaymentMonths.lean`, `FlexibleRetirement.lean`, `SystemTransition.lean`, and annuity/personal-pension modules in `CnLaw/Semantics/Social/Pension/`.
