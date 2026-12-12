@@ -908,6 +908,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does pay revert when a demotion ends?
+
+For non-managerial public institution staff, a demotion ends automatically on expiry if the person showed repentance and committed no further misconduct during the term. National rules then govern appraisal and promotion, but release alone does not restore former pay. If review or appeal establishes unclear facts and insufficient evidence, the decision must be revoked and made anew, directly or by order to the original unit. Actual revocation with a need for restoration calls for corresponding pay to be restored. An assessed pay loss of 6,000 yuan (600,000 fen) must be compensated. Reduction also triggers compensation for lost pay. A changed decision requires adjustment as needed, but a change without reduction does not trigger this compensation. [Arts. 32 and 36–38](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html) · [Lean](../../CnLaw/Semantics/InstitutionDisciplinePay.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

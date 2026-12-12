@@ -2962,3 +2962,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_shares_conserved
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_bad_faith_bars_good_faith_relief
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_liability_iff
+
+-- Public institution staff discipline, Articles 32 and 36–38.
+#print axioms CnLaw.Semantics.InstitutionDisciplinePay.release_iff
+#print axioms CnLaw.Semantics.InstitutionDisciplinePay.release_effects
+#print axioms CnLaw.Semantics.InstitutionDisciplinePay.revocation_iff
+#print axioms CnLaw.Semantics.InstitutionDisciplinePay.change_iff
+#print axioms CnLaw.Semantics.InstitutionDisciplinePay.treatment_iff
+#print axioms CnLaw.Semantics.InstitutionDisciplinePay.compensation_exact
+#print axioms CnLaw.Semantics.InstitutionDisciplinePay.compensation_without_adjustment
+#print axioms CnLaw.Semantics.InstitutionDisciplinePay.compensation_positive_iff
+#print axioms CnLaw.Semantics.InstitutionDisciplinePay.compensation_zero_iff
+#print axioms CnLaw.Semantics.InstitutionDisciplinePay.demotion_review

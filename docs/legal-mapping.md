@@ -528,6 +528,14 @@
 
 <!-- phase:v0.3 -->
 
+## 事业单位处分解除与工资恢复
+
+[《事业单位工作人员处分规定》](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html)（人社部发〔2023〕58号，2023年11月6日印发，第45条规定自发布之日起施行）。[InstitutionDisciplinePay](../CnLaw/Semantics/InstitutionDisciplinePay.lean) 限第2条下非管理人员，前提是已确认本版适用。第42条下施行前已结案的复核、申诉适用当时规定，未结案的须先判断行为时规定及新规不再认定或处理较轻的例外。第40条参照适用和第41条部门具体办法另核。
+
+- 第32条第1、2款。实际处分期是否已满作为输入。`release_iff` 排除开除、未期满、无悔改表现或期间再有违规违纪违法。`release_effects` 区分一般规则、降岗后不恢复原岗位、职员等级和工资待遇，以及无岗位、职员等级可降而降低薪级工资后不恢复原薪级工资。
+- 第35至37条。复核、申诉期间继续执行，不因申请而加重。`revocation_iff` 核对事实不清、证据不足这一完整事由、程序违规且影响公正处理、超越或滥用职权。应撤销并重作或责令原单位重作。`change_iff` 核对适用法律法规规章错误、情节认定有误或处分不当，应变更或责令原单位变更。两组事由独立检验，竞合顺序另判。
+- 第38条第1、2款。`treatment_iff` 按实际结果及必要性区分调整与恢复。需恢复时按原岗位、职员等级安排相应岗位、职员等级，恢复相应工资待遇，并在原决定公布范围内恢复名誉。`compensation_exact`、`compensation_positive_iff` 和 `compensation_zero_iff` 核对撤销或减轻时的工资损失补偿。`compensation_without_adjustment` 证明无需调整或恢复时仍应补偿损失。`demotion_review` 对照解除与撤销。金额为外部核定的损失金额（分），不推算工资标准，不处理财物返还、赔偿。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`
