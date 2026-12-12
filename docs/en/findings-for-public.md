@@ -1181,3 +1181,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## What if a worker past retirement age disputes both unpaid remuneration and termination?
+
+Consider two claims covered by [joint Order No. 56 on basic rights of workers past retirement age](https://www.cncaprc.gov.cn/xwllxw/771633.jhtml), effective 1 July 2026. The employer has withheld two months of pay without justification in an established breach of Art. 12. Under Art. 19(1), the Labor Dispute Mediation and Arbitration Law governs the pay dispute. Art. 20 also allows a complaint to the human resources and social security authority. There is no two-month waiting period under that article.
+
+The separate dispute over termination of the agreement has been classified outside the four categories. Under Art. 19(2), the parties may lawfully sue in a people's court. Neither termination alone nor the accompanying pay claim supplies an Art. 20 ground for the termination dispute. Art. 21 separately requires the responsible authorities to address employer violations involving work safety or occupational disease prevention according to law.

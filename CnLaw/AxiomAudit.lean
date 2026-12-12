@@ -2938,3 +2938,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_none_not_zero
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective
+
+-- 五部门令第56号，第19至21、24条
+#print axioms CnLaw.Semantics.OverageDisputes.labor_iff
+#print axioms CnLaw.Semantics.OverageDisputes.suit_iff
+#print axioms CnLaw.Semantics.OverageDisputes.unresolved_iff
+#print axioms CnLaw.Semantics.OverageDisputes.complaint_iff
+#print axioms CnLaw.Semantics.OverageDisputes.regulator_iff
+#print axioms CnLaw.Semantics.OverageDisputes.withheld_iff
+#print axioms CnLaw.Semantics.OverageDisputes.per_claim
+#print axioms CnLaw.Semantics.OverageDisputes.arrears_concurrent
