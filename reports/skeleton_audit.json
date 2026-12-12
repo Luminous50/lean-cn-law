@@ -1431,14 +1431,28 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "beijing_pension_adjustment_2025",
+      "title_zh": "关于2025年调整本市退休人员基本养老金的通知",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 0,
+      "unnumbered_sections": 1,
+      "paragraphs": 4,
+      "items": 10,
+      "open_texture_articles": 0,
+      "open_texture_unnumbered_sections": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 90,
+    "corpora_count": 91,
     "articles": 4294,
-    "unnumbered_sections": 7,
-    "paragraphs": 6552,
-    "items": 2103,
+    "unnumbered_sections": 8,
+    "paragraphs": 6556,
+    "items": 2113,
     "open_texture_articles": 1498,
     "open_texture_unnumbered_sections": 4,
     "resolved_refs": 1163,

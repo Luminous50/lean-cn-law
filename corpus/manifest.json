@@ -1892,6 +1892,26 @@
       "bytes": 7120,
       "lines": 107,
       "document_number": "中华人民共和国国务院令第619号"
+    },
+    {
+      "id": "beijing_pension_adjustment_2025",
+      "local_file": "corpus/beijing_pension_adjustment_2025.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://rsj.beijing.gov.cn/xxgk/2024zcwj/202507/t20250728_4160549.html",
+      "title_zh": "关于2025年调整本市退休人员基本养老金的通知",
+      "title_en": "Beijing Notice on the 2025 Adjustment of Basic Pensions for Retirees",
+      "norm_level": "normativeDocument",
+      "enacted_date": "2025-07-25",
+      "amended_date": "2025-07-25",
+      "effective_date": "2025-01-01",
+      "expected_start_article": 0,
+      "parent_law_id": null,
+      "sha256": "361a939748d3e4fc00720043b95f809d9dbb67c8a6e41367af57a3abbc44431e",
+      "bytes": 4571,
+      "lines": 55,
+      "document_number": "京人社养发〔2025〕6号",
+      "format": "unnumbered_notice"
     }
   ],
   "historical_editions": [

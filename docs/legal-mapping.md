@@ -1761,3 +1761,15 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 549 条：债务人向受让人的抵销依据（先于/同时到期或同一合同）、到期比较悬崖、抵销金额守恒 | `SetoffWindow`, `canAssertSetoffAgainstAssignee`, `setoffExtinguishedAmount`, `remainingDebtorClaim`, `remainingAssignedDebt` | `art549_earlier_or_same_due_allows_setoff`, `art549_same_contract_allows_later_due_setoff`, `art549_later_due_without_same_contract_bars_setoff`, `art549_setoff_gate_iff`, `art549_setoff_concrete_threestate`, `art549_setoff_amount_conserved`, `art549_no_setoff_without_eligibility`, `art549_setoff_amount_concrete` |
 
 **建模边界：**期间按自然整日序数近似（与 `CivilTimeLimits.lean`、`DivorceCoolingOff.lean` 口径一致），"通知到达日当日即发生清偿对象切换"为本模块口径；转让通知的形式与到达认定（第 137 条）、债权转让合同自身效力、部分/多重转让顺位、第 550 条履行费用负担及抵销权行使方式（第 568 条第 2 款）属外部核定。与同批 `StatutoryOffset.lean`（第 568–569 条一般抵销）分工：第 549 条为转让场景特别抵销权，两模块条文不重叠；与既有 `AssignedClaimSetoff.lean`（第 549 条证据待核式依据判断）接口不同、结论一致、互为补充；`MortgagePriority.lean`/`SuretyshipContract.lean` 中"债权转让"为负面范围声明。
+
+## 北京 2025 年退休人员基本养老金调整第二部分第（三）项
+
+北京市人力资源和社会保障局、北京市财政局[京人社养发〔2025〕6号](https://rsj.beijing.gov.cn/xxgk/2024zcwj/202507/t20250728_4160549.html)为地方行政规范性文件，2025 年 7 月 25 日成文，7 月 28 日发布，自 1 月 1 日起调整，仅核验 2025 年度方案。[《社会保险法》第十八条](../corpus/social_insurance_law.md)确立正常调整机制。[人社部发〔2025〕38号](https://app.www.gov.cn/govdata/gov/202507/10/532540/article.html)第三、五部分规定调整办法，要求各地制定具体方案并按两部备案同意的方案执行。分档金额由北京方案规定。在京中央和国家机关及所属事业单位另按两部方案办理。
+
+[通知正文](../corpus/beijing_pension_adjustment_2025.md)按无条号路径 [2, 3] 定位，含补足续段。适用资格须按第一、四部分事先核定，包括北京职工基本养老保险参保范围、2024 年 12 月 31 日前退休手续及特殊情形。模型只接收调整前月基本养老金（整数分），不叠加第（一）、（二）项或其他增额。
+
+| 规则 | `CnLaw.Semantics.BeijingPensionAdjustment2025` |
+|---|---|
+| 原额不超过 7,118 元加 18 元，超过则加 3 元 | `beforeTopUp`、`lower_band` |
+| 高档增加后不足 7,136 元才补足。原额从 7,118.01 元到 7,132.99 元实际获补 | `adjusted`、`top_up_iff` |
+| 原额在 7,118 至 7,133 元之间（含两端）恰得 7,136 元，之后按原额加 3 元。原额加本项后全域单调不减 | `plateau_iff`、`upper_tail`、`adjusted_mono`、`examples` |

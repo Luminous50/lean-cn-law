@@ -1103,3 +1103,8 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+
+## Beijing’s 2025 pension top-up
+
+Under Part II(3) of 京人社养发〔2025〕6号, an original monthly basic pension of CNY 7,118 gains CNY 18 to reach 7,136. A pension of CNY 7,119 first gains CNY 3 to reach 7,122. A CNY 14 top-up brings it to the same amount. At CNY 7,133 the CNY 3 increase alone reaches the floor. Lean proves that the original pension plus this item is nondecreasing. The proof covers only this subtotal. No defect is registered.

@@ -43,6 +43,7 @@ from parsers import (  # noqa: E402
 MODULE_NAMES: Dict[str, str] = {
     "administrative_penalty_law": "AdministrativePenaltyLaw",
     "legal_aid_law": "LegalAidLaw",
+    "beijing_pension_adjustment_2025": "BeijingPensionAdjustment2025",
     "shanghai_enterprise_pension_notice": "ShanghaiEnterprisePensionNotice",
     pension_payment_schedule.CORPUS_ID: "EmployeePensionDecision",
     "pension_system_transition": "PensionSystemTransition",

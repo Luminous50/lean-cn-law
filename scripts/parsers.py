@@ -434,7 +434,7 @@ def parse_unnumbered_sections(
     """Keep explicit 一、二、 blocks without fabricating an official article number.
 
     Notices can span multiple prose blocks and optional （一） items per section.
-    Trailing issuer + date lines (when both match) are omitted from section text.
+    Trailing issuer(s) + date lines (when both match) are omitted from section text.
     """
     lines = path.read_text(encoding="utf-8").splitlines()
     markers = [i for i, line in enumerate(lines) if line.strip() == "<!-- INFO END -->"]
@@ -447,7 +447,9 @@ def parse_unnumbered_sections(
         and re.fullmatch(r"[0-9]{4}年[0-9]{1,2}月[0-9]{1,2}日", body[-1][1])
         and re.fullmatch(r"[\u4e00-\u9fff]+", body[-2][1])
     ):
-        body = body[:-2]
+        # The Beijing notice prints its two issuing authorities on separate lines.
+        joint = [line for _, line in body[-3:-1]] == ["北京市人力资源和社会保障局", "北京市财政局"]
+        body = body[:-3] if joint else body[:-2]
     paras: List[Paragraph] = []
     for i, line in body:
         m = re.match(r"^([一二三四五六七八九十]+)、", line)

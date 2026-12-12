@@ -2781,3 +2781,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+#print axioms CnLaw.Generated.beijing_pension_adjustment_2025_numbering_ok
+#print axioms CnLaw.Generated.beijing_pension_adjustment_2025_increasing_ok
+#print axioms CnLaw.Semantics.BeijingPensionAdjustment2025.lower_band
+#print axioms CnLaw.Semantics.BeijingPensionAdjustment2025.top_up_iff
+#print axioms CnLaw.Semantics.BeijingPensionAdjustment2025.plateau_iff
+#print axioms CnLaw.Semantics.BeijingPensionAdjustment2025.upper_tail
+#print axioms CnLaw.Semantics.BeijingPensionAdjustment2025.adjusted_mono
+#print axioms CnLaw.Semantics.BeijingPensionAdjustment2025.examples
