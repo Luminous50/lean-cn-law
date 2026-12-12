@@ -275,3 +275,7 @@ An independent read-only review compared Arbitration Law Art. 47(1), Order No. 3
 Rule verification for the second paragraph of Section VI and the appendix of State Council Document Guo Fa [2005] No. 38. All 31 pairs in the original schedule were checked against a government reprint. The body and table have separate SHA-256 pins. The model verifies the whole-age range, positive divisors, missing facts, exact amounts and two worked examples. It adds no defect classification or amendment proposal. [Issue #361](https://github.com/lean-cn-law/lean-cn-law/issues/361) · [Phase 3 provision mapping](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#employee-personal-account-pension-payment-months)
 
 The independent reviewer used exact fractions as a separate oracle and checked all 31 divisors, 93 amounts and six boundary cases with the Lean kernel. The initial review found two generated skeleton theorems missing from the audit list. Both are now registered.
+
+## Monthly pay after return to a dispatch agency
+
+[Issue #674](https://github.com/lean-cn-law/lean-cn-law/issues/674) checks Article 12(2) of the Interim Provisions on Labor Dispatch. `DispatchMonthlyPay.equal_totals_still_short` proves that matching totals can conceal a monthly shortfall even when the minimum changes. No change to registered findings.

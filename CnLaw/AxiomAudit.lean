@@ -364,6 +364,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.NonFullTimeWork.payment_cycle_boundary
 #print axioms CnLaw.Semantics.NonFullTimeWork.independent_checks_example
 
+-- Interim Provisions on Labor Dispatch, Art. 12(2)
+#print axioms CnLaw.Semantics.DispatchMonthlyPay.gap_none_iff
+#print axioms CnLaw.Semantics.DispatchMonthlyPay.gap_exact
+#print axioms CnLaw.Semantics.DispatchMonthlyPay.meets_floor_iff
+#print axioms CnLaw.Semantics.DispatchMonthlyPay.unpaid
+#print axioms CnLaw.Semantics.DispatchMonthlyPay.one_fen_boundary
+#print axioms CnLaw.Semantics.DispatchMonthlyPay.empty_iff
+#print axioms CnLaw.Semantics.DispatchMonthlyPay.month_in_context
+#print axioms CnLaw.Semantics.DispatchMonthlyPay.equal_totals_still_short
+#print axioms CnLaw.Semantics.DispatchMonthlyPay.acceptance
+
 -- Labor dispatch ratio (Interim Provisions Arts. 4, 25 and 27)
 #print axioms CnLaw.Semantics.LaborDispatchRatio.ordinary_needs_counts
 #print axioms CnLaw.Semantics.LaborDispatchRatio.unconfirmed_scope_requires_review

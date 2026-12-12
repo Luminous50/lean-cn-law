@@ -1150,6 +1150,12 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 90 名直签加 10 名派遣为 `10/100 = 10%`，未超限。增 1 名派遣（包括另 1 名已查明实为派遣的名义外包人员）是 `11/101 > 10%`。如额外 1 人属于真正外包，仍为 `10/100`。`at_cap_then_one_more` 证明任何正用工总量恰达上限时，同一单位直签人数不变，增加 1 名按第 27 条计入的派遣人员即超限。第 25 条也涉及岗位“三性”限制，但模型仅核验比例，不判断岗位、合同、处罚或个案责任。这是现行规则核验，不新增缺陷或修法建议。 [Lean 模型](../CnLaw/Semantics/LaborDispatchRatio.lean) · [人社部劳动关系司答记者问](https://rst.ln.gov.cn/rst/zxzx/ldgx/2C16CCA86098493D85AE5710378542C6/index.shtml) · [议题 #304](https://github.com/lean-cn-law/lean-cn-law/issues/304)
 ---
 
+## 劳务派遣退回后的按月报酬下限
+
+[《劳务派遣暂行规定》第 12 条第 2 款](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20240813/t0035_1427021.html)（人社部令第 22 号，2014 年 1 月 24 日公布，3 月 1 日起施行）规定退回后无工作期间派遣单位按月支付报酬的下限。参见《劳动合同法》（2012 年修正）第 58 条第 2 款。先按规定第 2、25–27 条核定范围，排除第 26 条所列情形，纳入第 27 条已认定的名义外包等实际派遣。第 25 条仅放宽岗位和比例限制。第 12 条第 1 款、第 13 条涉及的退回条件与第 14–16 条涉及的合同解除、终止分别核定。
+
+[Lean 模型](../CnLaw/Semantics/DispatchMonthlyPay.lean)按同一劳动者每月一行录入。须确认规定适用、已退回、整月劳动合同存续且整月无工作。金额为当月适用的当地月最低工资标准与派遣单位归属该月的实付额，单位为分。条件未确认、金额缺失或标准为零时保留该月位置且不核算（`gap_none_iff`）。空表不作结论。各月差额最低为零，不受其他月份影响（`month_in_context`）。不足整月、地域选择、支付日期及补发归属另行核定。
+
 ## 《民法典》按份共有处分与优先购买权分层规则（`CnLaw/Semantics/CoOwnershipPreemption.lean`）
 
 语料依据：`corpus/civil_code_property.md`（第 301、305、306 条）与 `corpus/civil_code_property_interp1.md`（第 9、11、12、13 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
