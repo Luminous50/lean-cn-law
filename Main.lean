@@ -138,6 +138,25 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已知哺乳两名10个月婴儿，未确认同次多胞胎生育：{describe (assess (some true) (some [10, 10]) none)}"
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
+private def showPersonalPension : IO Unit := do
+  let checkOpening := CnLaw.Semantics.PersonalPensionOpening.conforms
+    CnLaw.Semantics.PersonalPensionOpening.resident
+  let fresh := checkOpening .absent 0 (CnLaw.Semantics.PersonalPensionOpening.residentEvents 7)
+  let parallel := checkOpening (.unique 7) 1 [.verifiedViaPlatform 7, .openedFunds, .boundTo 7]
+  IO.println s!"个人养老金首次开户（城乡居民基本养老保险）：核对证明、平台开户后开立并绑定资金账户符合路径={fresh}，并开第二户符合路径={parallel}"
+  IO.println "个人养老金医保费用领取事由（人社部发〔2025〕39号第一条第（四）项，金额单位：分）"
+  let pensionCase (covered outside : Nat) :=
+    CnLaw.Semantics.PersonalPensionMedicalExpenses.exampleClaim covered outside
+  let assessMedical := CnLaw.Semantics.PersonalPensionMedicalExpenses.assess
+  let describeMedical : CnLaw.Semantics.PersonalPensionMedicalExpenses.Outcome → String
+    | .needsReview => "待核"
+    | .notInForce => "通知尚未实施"
+    | .notTriggered => "本项未触发"
+    | .triggered => "本项触发"
+  for (covered, outside) in [(4_000_000, 0), (4_000_001, 0), (3_999_999, 2)] do
+    IO.println s!"    - 基准 4000000，目录内自付 {covered}、目录外 {outside}：{describeMedical (assessMedical (pensionCase covered outside))}"
+  IO.println s!"    - 省级收入基准缺失：{describeMedical (assessMedical { pensionCase 4_000_001 0 with income := none })}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -688,18 +707,7 @@ def main : IO Unit := do
     let some award := CnLaw.Semantics.NonWorkDeathSurvivorBenefits.assess c
       | throw (IO.userError "已核实非因工死亡遗属待遇算例应得到结果")
     IO.println s!"    - 月基数4,000元，个人累计缴费12,000元，缴费{months}个月：名义合计 {formatExactFen award.nominalTotalNumerator 12}，核验合计 {formatExactFen award.payableTotalNumerator 12}"
-  IO.println "个人养老金医保费用领取事由（人社部发〔2025〕39号第一条第（四）项，金额单位：分）"
-  let pensionCase (covered outside : Nat) :=
-    CnLaw.Semantics.PersonalPensionMedicalExpenses.exampleClaim covered outside
-  let assessMedical := CnLaw.Semantics.PersonalPensionMedicalExpenses.assess
-  let describeMedical : CnLaw.Semantics.PersonalPensionMedicalExpenses.Outcome → String
-    | .needsReview => "待核"
-    | .notInForce => "通知尚未实施"
-    | .notTriggered => "本项未触发"
-    | .triggered => "本项触发"
-  for (covered, outside) in [(4_000_000, 0), (4_000_001, 0), (3_999_999, 2)] do
-    IO.println s!"    - 基准 4000000，目录内自付 {covered}、目录外 {outside}：{describeMedical (assessMedical (pensionCase covered outside))}"
-  IO.println s!"    - 省级收入基准缺失：{describeMedical (assessMedical { pensionCase 4_000_001 0 with income := none })}"
+  showPersonalPension
   IO.println ""
   showArbitrationFinality
   showConstructionWageAdvance

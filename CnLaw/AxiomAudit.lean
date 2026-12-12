@@ -2501,6 +2501,14 @@ import CnLaw
 -- Integrated from PR #331
 #print axioms CnLaw.Generated.personal_pension_withdrawal_notice_numbering_ok
 #print axioms CnLaw.Generated.personal_pension_withdrawal_notice_increasing_ok
+#print axioms CnLaw.Semantics.PersonalPensionOpening.ready_iff
+#print axioms CnLaw.Semantics.PersonalPensionOpening.fresh_iff
+#print axioms CnLaw.Semantics.PersonalPensionOpening.existing_iff
+#print axioms CnLaw.Semantics.PersonalPensionOpening.parallel_excluded
+#print axioms CnLaw.Semantics.PersonalPensionOpening.multiple_excluded
+#print axioms CnLaw.Semantics.PersonalPensionOpening.failed_checks
+#print axioms CnLaw.Semantics.PersonalPensionOpening.resident_boundary
+
 #print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.includes_iff
 #print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.window_endpoints
 #print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.aligned_iff
