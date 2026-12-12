@@ -1431,16 +1431,32 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "iit_transition_notice",
+      "title_zh": "财政部 税务总局关于个人所得税法修改后有关优惠政策衔接问题的通知",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 0,
+      "unnumbered_sections": 1,
+      "paragraphs": 9,
+      "items": 24,
+      "open_texture_articles": 0,
+      "open_texture_unnumbered_sections": 1,
+      "open_texture_breakdown": {
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 90,
+    "corpora_count": 91,
     "articles": 4294,
-    "unnumbered_sections": 7,
-    "paragraphs": 6552,
-    "items": 2103,
+    "unnumbered_sections": 8,
+    "paragraphs": 6561,
+    "items": 2127,
     "open_texture_articles": 1498,
-    "open_texture_unnumbered_sections": 4,
+    "open_texture_unnumbered_sections": 5,
     "resolved_refs": 1163,
     "in_scope_resolved_refs": 1163,
     "located_historical_refs": 1,

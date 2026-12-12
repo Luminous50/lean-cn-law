@@ -528,6 +528,14 @@
 
 <!-- phase:v0.3 -->
 
+## 退休年金按季领取的个税折算
+
+[财税〔2018〕164号](../corpus/iit_transition_notice.md)第四部分第一段、第九部分及[月度税率表附件](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202364/content.html)，自2019年1月1日起执行。正文固定至第九部分第（十四）项，附件另核。[第九部分第（四）项所涉财税〔2013〕103号](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html)第三条第1、3项同时废止。第2项既往已纳税缴费的减计须另核。
+
+[RetirementAnnuity.assess](../CnLaw/Semantics/RetirementAnnuity.lean) 仅处理本版本下企业年金、职业年金定期领取。种类、达到国家规定退休年龄与否、符合103号且适用全额规则与否、周期、金额任一缺失均待核（`pending_iff`）。条件已知不符则超出范围，第四部分第二段一次性领取不进入周期类型。符合条件时不并入综合所得，按全额单独计税（`separate_full`）。
+
+金额以分输入。月领用附件，季领以季额的三分之一选月档，合计扣除三次月速算扣除数；年领按[个税法税率表一](../corpus/income_tax_law.md)，`annual_table` 核对整分结果。税额以百分之一分表示，未规定申报舍入。`quarterly_comparison` 比较全部金额，`quarter_boundary` 检查9,000元再增一分。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

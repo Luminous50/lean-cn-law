@@ -528,6 +528,14 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Individual income tax on quarterly retirement annuities
+
+[Caishui (2018) No. 164](../../corpus/iit_transition_notice.md), Part IV, first paragraph, and Part IX, effective 1 January 2019. The pinned body ends at IX(14). The [monthly schedule attached to the notice](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202364/content.html) was checked separately. IX(4) repealed III(1) and III(3) of [Caishui (2013) No. 103](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html). Adjustments for previously taxed contributions under III(2) require separate review.
+
+[RetirementAnnuity.assess](../../CnLaw/Semantics/RetirementAnnuity.lean) covers periodic enterprise and occupational annuities under this version. Missing plan, statutory retirement age status, eligibility for full taxation under the notice and No. 103, period or amount yields pending review (`pending_iff`). Known ineligibility with complete facts is outside scope. The period type excludes lump sums under the second paragraph. Qualifying receipts are taxed separately in full and excluded from comprehensive income (`separate_full`).
+
+Inputs are in fen. Monthly receipts use the annex. Quarterly receipts use one third to select the monthly band and deduct three monthly quick deductions in total. For annual receipts, `annual_table` checks whole fen against [IIT Law Schedule I](../../corpus/income_tax_law.md). Tax is exact in hundredths of a fen before filing adjustments. `quarterly_comparison` covers all amounts and `quarter_boundary` tests one fen above CNY 9,000.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

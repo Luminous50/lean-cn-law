@@ -2781,3 +2781,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+-- 财税〔2018〕164号第四部分第一段：退休年金定期领取。
+#print axioms CnLaw.Generated.iit_transition_notice_increasing_ok
+#print axioms CnLaw.Generated.iit_transition_notice_numbering_ok
+#print axioms CnLaw.Semantics.RetirementAnnuity.pending_iff
+#print axioms CnLaw.Semantics.RetirementAnnuity.outside
+#print axioms CnLaw.Semantics.RetirementAnnuity.separate_full
+#print axioms CnLaw.Semantics.RetirementAnnuity.annual_table
+#print axioms CnLaw.Semantics.RetirementAnnuity.quarterly_exact
+#print axioms CnLaw.Semantics.RetirementAnnuity.quarterly_months
+#print axioms CnLaw.Semantics.RetirementAnnuity.quarterly_comparison
+#print axioms CnLaw.Semantics.RetirementAnnuity.first_band
+#print axioms CnLaw.Semantics.RetirementAnnuity.zero_and_one
+#print axioms CnLaw.Semantics.RetirementAnnuity.quarter_boundary
+#print axioms CnLaw.Semantics.RetirementAnnuity.enterprise_9000

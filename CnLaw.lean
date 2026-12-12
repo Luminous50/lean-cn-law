@@ -56,6 +56,7 @@ import CnLaw.Generated.EnterprisePensionSurvivorMeasures
 import CnLaw.Generated.FacialRecognitionRules
 import CnLaw.Generated.FlexibleRetirementInterimMeasures
 import CnLaw.Generated.GradualRetirementDecision
+import CnLaw.Generated.IitTransitionNotice
 import CnLaw.Generated.IncomeTaxImpl
 import CnLaw.Generated.IncomeTaxLaw
 import CnLaw.Generated.InsuranceLawArticle56
@@ -224,6 +225,7 @@ import CnLaw.Semantics.PublicBenefitDonation
 import CnLaw.Semantics.RegistryProtectionBonaFide
 import CnLaw.Semantics.ReorganizationPlan
 import CnLaw.Semantics.RetentionOfTitleSale
+import CnLaw.Semantics.RetirementAnnuity
 import CnLaw.Semantics.SaleInspectionPeriod
 import CnLaw.Semantics.SecurityLiquidationAndLimits
 import CnLaw.Semantics.SecurityPriority

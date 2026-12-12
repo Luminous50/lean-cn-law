@@ -1892,6 +1892,26 @@
       "bytes": 7120,
       "lines": 107,
       "document_number": "中华人民共和国国务院令第619号"
+    },
+    {
+      "id": "iit_transition_notice",
+      "local_file": "corpus/iit_transition_notice.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202364/content.html",
+      "title_zh": "财政部 税务总局关于个人所得税法修改后有关优惠政策衔接问题的通知",
+      "title_en": "Notice on Transitional Preferences Following the Individual Income Tax Law Amendment",
+      "norm_level": "normativeDocument",
+      "enacted_date": "2018-12-27",
+      "amended_date": "2018-12-27",
+      "effective_date": "2019-01-01",
+      "expected_start_article": 0,
+      "parent_law_id": "income_tax_law",
+      "sha256": "d6ed67d3678424e590252164895a1cfba7aff57c12f7f0ee1851b905ef0e4e73",
+      "bytes": 10131,
+      "lines": 99,
+      "document_number": "财税〔2018〕164号",
+      "format": "unnumbered_notice"
     }
   ],
   "historical_editions": [

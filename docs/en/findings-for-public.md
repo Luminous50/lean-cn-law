@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Tax on a quarterly annuity of CNY 9,000
+
+Under [Part IV, first paragraph of Caishui (2018) No. 164](../../corpus/iit_transition_notice.md), effective 1 January 2019, a qualifying enterprise annuity taxable in full at statutory retirement age averages CNY 3,000 per month. At 3%, tax is CNY 90 per month or CNY 270 per quarter. Applying the monthly schedule once to the whole quarter would incorrectly yield CNY 900 less CNY 210, or CNY 690. The same calculation applies to occupational annuities. This verifies the calculation and makes no finding of legislative defect. [Model and scope](legal-mapping.md#individual-income-tax-on-quarterly-retirement-annuities)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
