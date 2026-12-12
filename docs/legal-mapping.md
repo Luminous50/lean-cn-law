@@ -4872,3 +4872,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 出资分额守恒、未查明数额隔离与具体算例 | `allocatedSharesFen`, `contributionFen` | `art29_allocated_shares_conserved`, `art29_contribution_none_returns_none`, `art29_personal_share_full_amount`, `art29_joint_share_even_exact_half`, `art29_pre_marriage_two_states_concrete`, `art29_post_marriage_agreement_and_default_concrete` |
 
 **建模边界：**本模块不建模“明确表示赠与双方”或约定是否明确的个案证据认定、赠与合同效力审查、出资系借贷抑或赠与的性质争议、房屋不动产登记名义与所有权归属纠纷，以及《婚姻家庭编解释（二）》（法释〔2025〕1号）第 8 条离婚分割阶段的自由裁量补偿规则。与既有 `CnLaw/Semantics/CivilCommercial/Family/SpousalProperty.lean`（显式排除父母购房出资等特别情形）分工互补。
+
+---
+
+## 《婚姻家庭编解释（一）》婚前按揭婚后共同还贷补偿与分额守恒（`CnLaw/Semantics/CivilCommercial/Family/MortgageRepayCompensation.lean`）
+
+语料依据：`corpus/civil_code_family_interp1.md`（第 78 条，第 293、295 行），衔接 `corpus/civil_code_family.md`（第 1087 条第 1 款，第 227 行，逐字引用）。本专题为现行规则正面核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 78 条第 1 款：四项前置要件充要条件、要件缺失不适用与协议优先 | `MortgageCase`, `meetsArt78Prerequisites`, `divorceOutcome` | `art78_prerequisites_iff`, `art78_missing_prerequisite_not_applicable`, `art78_agreement_first` |
+| 第 78 条第 2 款：协议不成归登记一方、余贷归其个人债务及三态穷尽 | `DivorcePropertyOutcome`, `divorceOutcome`, `personalDebtOptionFen` | `art78_no_agreement_to_registered_party`, `art78_outcome_exhaustive`, `art78_agreement_or_inapplicable_no_court_comp` |
+| 第 78 条第 2 款均等基准补偿公式：守恒、精确二倍界、偶分精确平分与单调性 | `equalCompensationFen`, `registeredRetainedShareFen`, `compensationOptionFen`, `retainedShareOptionFen` | `art78_compensation_retained_conserved`, `art78_compensation_double_bounds`, `art78_compensation_even_exact_double`, `art78_compensation_monotone`, `art78_option_conservation` |
+| `Option Nat` 未查明数额隔离与具体算例 | `remainingLoanFen`, `jointRepayFen`, `appreciationFen` | `art78_joint_repay_none_no_comp`, `art78_appreciation_none_no_comp`, `art78_remaining_loan_none_no_debt`, `art78_compensation_and_debt_concrete`, `art78_prerequisites_and_none_concrete` |
+
+**建模边界：**本模块不建模不动产市场评估价与相对应增值率的个案测算方法、银行贷款本息明细对账、婚前首付款资金来源的证据认定，以及《民法典》第 1087 条第 1 款“照顾子女、女方和无过错方权益的原则”在个案中的偏离均等比例裁量。

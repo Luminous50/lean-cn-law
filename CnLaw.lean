@@ -240,6 +240,7 @@ import CnLaw.Semantics.CivilCommercial.Family.DivorceCoolingOff
 import CnLaw.Semantics.CivilCommercial.Family.DivorceLitigation
 import CnLaw.Semantics.CivilCommercial.Family.DivorceRegistration
 import CnLaw.Semantics.CivilCommercial.Family.MarriageInvalidity
+import CnLaw.Semantics.CivilCommercial.Family.MortgageRepayCompensation
 import CnLaw.Semantics.CivilCommercial.Family.ParentalHomePurchase
 import CnLaw.Semantics.CivilCommercial.Family.SpousalJointDebt
 import CnLaw.Semantics.CivilCommercial.Family.SpousalProperty
