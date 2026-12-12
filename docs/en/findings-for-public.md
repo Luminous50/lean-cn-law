@@ -893,6 +893,12 @@ Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input
 
 Verification of the existing rule. With 8 years of total service and 2 years with the current employer, the quota is 3 months and the observation window is 6 months. Confirmed spells of 1 and 2 months within that window exhaust the quota. Returning to work in between does not reset the total. [Provisions, proofs and scope](legal-mapping.md#medical-leave-quotas-and-accumulation-for-illness-or-non-work-injury)
 
+## Can a new employer see earlier contributions?
+
+A participating employer presents valid proof to query three records for a worker hired in July and still employed in August. Under Articles 2, 15 and 22 of the [Measures for the Administration of Individual Social Insurance Rights Records](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5195216/content.html) (Ministry Order No. 14, effective July 1, 2011), June contributions at the previous employer predate the job and August benefit receipts fall outside the permitted categories. Only August contributions at the new employer pass both tests.
+
+The [worked example](../../CnLaw/Semantics/EmployerInsuranceQuery.lean) covers only Article 15(3). Separate provisions govern the worker’s own query. The agency may never exchange the entire database, even if each field passes the filter.
+
 ## Worked example of enterprise annuity vesting on changing jobs
 
 The same illustrative plan vests one eighth per completed year. After six years, RMB 3,000 of RMB 4,000 in credited employer contributions and returns vests on ordinary voluntary resignation with no other full-vesting ground. Changing only the reason to dismissal by the employer without worker fault vests all RMB 4,000 under Art. 20 item (3). Personal contributions and returns vest in both cases. Transfer or retention under Art. 22 does not change the vested amount. This is a rule check. [Lean](../../CnLaw/Semantics/EnterpriseAnnuity.lean)

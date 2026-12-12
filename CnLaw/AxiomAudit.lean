@@ -2912,3 +2912,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_window_length_conserved
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_alive_iff
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_not_extinguished
+
+-- Social insurance personal rights records, Articles 2, 15(3) and 22.
+#print axioms CnLaw.Semantics.EmployerInsuranceQuery.blocked
+#print axioms CnLaw.Semantics.EmployerInsuranceQuery.own_iff
+#print axioms CnLaw.Semantics.EmployerInsuranceQuery.employee_iff
+#print axioms CnLaw.Semantics.EmployerInsuranceQuery.spell_boundaries
+#print axioms CnLaw.Semantics.EmployerInsuranceQuery.july_hire
