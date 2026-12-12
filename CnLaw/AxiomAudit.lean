@@ -7,6 +7,17 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- 劳务派遣暂行规定第十条第二款
+#print axioms CnLaw.Semantics.DispatchDiagnosis.paragraph_in_force
+#print axioms CnLaw.Semantics.DispatchDiagnosis.inactive_iff
+#print axioms CnLaw.Semantics.DispatchDiagnosis.active_iff
+#print axioms CnLaw.Semantics.DispatchDiagnosis.handling_iff
+#print axioms CnLaw.Semantics.DispatchDiagnosis.host_missing_iff
+#print axioms CnLaw.Semantics.DispatchDiagnosis.host_inaccurate_iff
+#print axioms CnLaw.Semantics.DispatchDiagnosis.agency_missing_iff
+#print axioms CnLaw.Semantics.DispatchDiagnosis.no_materials
+#print axioms CnLaw.Semantics.DispatchDiagnosis.workplace_test_only
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff

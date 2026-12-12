@@ -48,6 +48,13 @@ private def showEmployeePensionPaymentMonths : IO Unit := do
       | throw (IO.userError "职工个人账户养老金算例应命中计发月数表")
     IO.println s!"    - 账户储存额 139,000 元，已核定 {years} 周岁：计发月数 {r.paymentMonths}，月标准 {formatExactFen r.balanceFen r.paymentMonths}。"
 
+open CnLaw.Semantics.DispatchDiagnosis in
+private def showDispatchDiagnosis : IO Unit := do
+  let expected : Report := ⟨false, [.workplaceTest], [], []⟩
+  unless assess true .diagnosis fourItems == some expected do
+    throw <| IO.userError "职业病诊断材料分工核验失败"
+  IO.println "《劳务派遣暂行规定》第10条第2款：派遣单位已交齐其他材料，用工单位仅缺工作场所职业病危害因素检测结果。"
+
 open CnLaw.Semantics.LaborDispatchRatio in
 private def showDispatchRatio : IO Unit := do
   let atCap : Counts := ⟨90, 10, 0, 0⟩
@@ -609,6 +616,7 @@ def main : IO Unit := do
 
   showEmployeePensionPaymentMonths
   showDispatchRatio
+  showDispatchDiagnosis
   IO.println "《民法典》第301/305-306条按份共有处分门槛与优先购买权分层期限"
   IO.println s!"    - 100份中66份 vs 67份处分: {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 66, 100, 0, 0⟩} vs {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 67, 100, 0, 0⟩}"
   IO.println s!"    - 第306条二人竞合按40:20比例分30份: {repr (CnLaw.Semantics.CoOwnershipPreemption.allocateCompetingPreemption 30 40 20)}"

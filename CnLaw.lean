@@ -152,6 +152,7 @@ import CnLaw.Semantics.DebtAssignmentNotice
 import CnLaw.Semantics.DeclarationOfDeath
 import CnLaw.Semantics.DelayedRetirementTermination
 import CnLaw.Semantics.DisabilityAllowance
+import CnLaw.Semantics.DispatchDiagnosis
 import CnLaw.Semantics.DivorceCoolingOff
 import CnLaw.Semantics.DivorceLitigation
 import CnLaw.Semantics.DivorceRegistration
