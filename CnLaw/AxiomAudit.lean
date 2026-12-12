@@ -3000,3 +3000,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+#print axioms CnLaw.Semantics.PatentLawfulSource.exempt_iff
+#print axioms CnLaw.Semantics.PatentLawfulSource.outside_iff
+#print axioms CnLaw.Semantics.PatentLawfulSource.unrequested
+#print axioms CnLaw.Semantics.PatentLawfulSource.exception_iff
+#print axioms CnLaw.Semantics.PatentLawfulSource.support_iff
+#print axioms CnLaw.Semantics.PatentLawfulSource.payment_changes_iff
+#print axioms CnLaw.Semantics.PatentLawfulSource.use_vs_resale
