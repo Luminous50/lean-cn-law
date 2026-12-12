@@ -14,7 +14,7 @@ from verify import ROOT, lean_cmd, lean_file_path, run_cmd
 PILOTS = {
     "CnLawSocialLaw": "CnLaw/Generated/LaborContractLaw.olean",
     "CnLawCivilCommercialLaw": "CnLaw/Generated/CivilCodeContracts.olean",
-    "CnLawCriminalLaw": "CnLaw/Generated/CriminalLawGeneral.olean",
+    "CnLawCriminalLaw": "CnLaw/Generated/Criminal/CriminalLawGeneral.olean",
     "CnLawEconomicLaw": "CnLaw/Generated/IncomeTaxLaw.olean",
 }
 KERNEL = "CnLaw/Kernel/Basic.olean"
