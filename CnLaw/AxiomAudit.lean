@@ -2912,3 +2912,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_window_length_conserved
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_alive_iff
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_not_extinguished
+
+-- 医疗机构医疗保障定点管理暂行办法第十二条（三）至（八）
+#print axioms CnLaw.Semantics.MedicalDesignation.barred_iff
+#print axioms CnLaw.Semantics.MedicalDesignation.clear_iff
+#print axioms CnLaw.Semantics.MedicalDesignation.empty_clear
+#print axioms CnLaw.Semantics.MedicalDesignation.penalty_independent
+#print axioms CnLaw.Semantics.MedicalDesignation.discovery_window
+#print axioms CnLaw.Semantics.MedicalDesignation.violation_clear
+#print axioms CnLaw.Semantics.MedicalDesignation.breach_clear
+#print axioms CnLaw.Semantics.MedicalDesignation.one_to_three
+#print axioms CnLaw.Semantics.MedicalDesignation.former_institution_window
+#print axioms CnLaw.Semantics.MedicalDesignation.listing_independent

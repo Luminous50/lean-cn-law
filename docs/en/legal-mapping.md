@@ -1886,3 +1886,20 @@ Corpus sources: `corpus/civil_code_general.md` (Art. 150; Art. 152(1)(2); Art. 2
 | `Option Nat` termination fallback: period not started while coercion continues; right always alive | `RevocationWindow.coercionEndDay`, `evaluateRevocation`, `revocationAlive`, `revocationExtinguished` | `art150_unterminated_alive_iff`, `art150_unterminated_not_extinguished` |
 
 **Scope boundaries:** This module models only the Art. 150 start point 'the day the coercion ended' and the Art. 152(1)(2) one-year length; one year is a 365-day common-year approximation (commencing the next day under Art. 201(1), closed interval), and the Arts. 200–204 end-day rules are parameterized as `Calendar` input by `CivilTimeLimits.lean`, which this module does not duplicate (the two are complementary). Not modeled: merits review of the revocation (finding of coercion, proof, jurisdiction and forum), revocation effect (Art. 155), the five-year absolute cap (Art. 152(2), modeled by `CivilTimeLimits.lean`), the Art. 152(1)(1) and (3) grounds, and Arts. 148/149 fraud (Art. 149 modeled by the same-batch `third-party-fraud-voidable`).
+
+## Prior events and outstanding obligations in medical insurance designation
+
+Article 12 of the [Interim Measures for the Administration of Medical Insurance Designation of Medical Institutions, NHSA Order No. 2](https://www.nhsa.gov.cn/art/2021/1/8/art_37_4243.html), effective 1 February 2021. The table summarizes the rules in `CnLaw.Semantics.MedicalDesignation`.
+
+| Item | Ground for refusing to process an application | Theorem |
+|---|---|---|
+| (3) | Failure to discharge administrative penalty obligations as required by law, independently of any termination | `penalty_independent` |
+| (4) | Less than three years since discovery of an application made by improper means such as deception | `discovery_window` |
+| (5) | Termination for violations of laws or regulations less than three years ago, or administrative penalty obligations still outstanding after three years | `violation_clear` |
+| (6) | Termination for serious breach of the medical insurance agreement less than one year ago, or contractual liability still outstanding after one year | `breach_clear`, `one_to_three` |
+| (7) | A legal representative, principal person in charge or actual controller caused a former designated institution to lose its agreement through serious violations of laws or regulations less than five years ago | `former_institution_window` |
+| (8) | Anyone in those three roles is on the dishonesty list, without a five-year condition | `listing_independent` |
+
+Enter a `Record` for each applicable ground established at application, including overlapping grounds for the same event. Count completed years from discovery for (4) and from the respective termination for (5)–(7). Zero means less than one year. Fact finding, calendar calculations and completeness checks are external. Suspension, expiry without renewal or termination alone cannot establish the required cause (Articles 41–44).
+
+`barred_iff`, `clear_iff` and `empty_clear` cover any triggering record, clearance of all records and a verified empty history. Check items (1), (2) and (9), the one-year bar on reapplication after a second failed assessment under Article 9, and other application requirements separately.

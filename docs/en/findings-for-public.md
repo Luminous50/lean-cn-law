@@ -1167,3 +1167,15 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Medical insurance designation one year after termination
+
+Under [Article 12(3)–(8) of the Interim Measures for the Administration of Medical Insurance Designation of Medical Institutions](https://www.nhsa.gov.cn/art/2021/1/8/art_37_4243.html) (National Healthcare Security Administration Order No. 2, effective 1 February 2021), consider three institutions applying on the first anniversary of termination. Assume no other grounds for refusal.
+
+| Reason for termination | Performance of the relevant obligations | Remaining bar among the six items |
+|---|---|---|
+| Serious breach of the medical insurance agreement | Contractual liability only partly or wholly unfulfilled | Item (6) |
+| Serious breach of the medical insurance agreement | Contractual liability fully discharged | None |
+| Violation of laws or regulations | Administrative penalty obligations fully discharged | Item (5), less than three years have elapsed |
+
+The reason for termination determines which obligations matter. Full performance cannot shorten the minimum period. Each concurrent ground must be checked separately. Clearing these six bars guarantees neither acceptance for processing nor designation.
