@@ -3000,3 +3000,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- National Social Security Fund domestic investment, Order No. 117.
+#print axioms CnLaw.Semantics.NssfAdmission.outside_iff
+#print axioms CnLaw.Semantics.NssfAdmission.pass_iff
+#print axioms CnLaw.Semantics.NssfAdmission.fail_iff
+#print axioms CnLaw.Semantics.NssfAdmission.pending_iff
+#print axioms CnLaw.Semantics.NssfAdmission.compliance_veto
+#print axioms CnLaw.Semantics.NssfAdmission.manager_shortfall
+#print axioms CnLaw.Semantics.NssfAdmission.custodian_boundary
+#print axioms CnLaw.Semantics.NssfAdmission.custodian_shortfall
+#print axioms CnLaw.Semantics.NssfAdmission.manager_only_band
+#print axioms CnLaw.Semantics.NssfAdmission.custodian_independent

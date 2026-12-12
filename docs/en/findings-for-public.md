@@ -1220,3 +1220,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## How do National Social Security Fund managers and custodians differ?
+
+Under [Order No. 117, Arts. 23–25, 31–33 and 59](https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm), consider the same institution separately for each role from 1 January 2027. Assume all qualitative conditions for each role hold. RMB 100 million in paid-in capital, RMB 1 billion in net assets and five years of domestic securities investment management meet all three manager thresholds exactly. The institution still falls RMB 7.9 billion short of the custodian capital requirement.
+
+By `manager_only_band`, given those qualitative conditions and sufficient net assets and experience, the difference holds from RMB 100 million through one fen below RMB 8 billion in paid-in capital. At RMB 8 billion the custodian capital requirement is also met. Extensive custody experience requires separate assessment. Neither screen determines appointment. This comparison makes no finding of legislative defect.
