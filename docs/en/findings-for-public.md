@@ -895,6 +895,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Where to file after moving maternity insurance to city B in Guangdong?
+
+Assume coverage in city A at delivery on 15 August 2024, a transfer to B in 2026 and filing on 1 June 2026. If direct settlement is impossible, apply to the agency in A within the three years starting the day after delivery. An enabled facility alone does not establish settlement. Art. 16 excludes the same expense once directly settled. National rules govern interprovincial direct settlement. [Rules and proofs](legal-mapping.md#guangdong-maternity-reimbursement-venue)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

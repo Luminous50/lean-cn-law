@@ -2938,3 +2938,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_none_not_zero
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective
+
+-- Guangdong maternity medical expenses (Arts. 13–16, 33).
+#print axioms CnLaw.Semantics.GuangdongMaternityVenue.transfer_iff
+#print axioms CnLaw.Semantics.GuangdongMaternityVenue.direct_iff
+#print axioms CnLaw.Semantics.GuangdongMaternityVenue.timely_iff
+#print axioms CnLaw.Semantics.GuangdongMaternityVenue.from_next_day
+#print axioms CnLaw.Semantics.GuangdongMaternityVenue.anniversary
+#print axioms CnLaw.Semantics.GuangdongMaternityVenue.inEdition_iff
+#print axioms CnLaw.Semantics.GuangdongMaternityVenue.venue_iff
+#print axioms CnLaw.Semantics.GuangdongMaternityVenue.no_venue_iff
+#print axioms CnLaw.Semantics.GuangdongMaternityVenue.transfer_invariant
+#print axioms CnLaw.Semantics.GuangdongMaternityVenue.cannot_redirect
+#print axioms CnLaw.Semantics.GuangdongMaternityVenue.settled_excluded
