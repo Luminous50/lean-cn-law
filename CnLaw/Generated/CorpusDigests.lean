@@ -80,6 +80,7 @@ def corpusDigest? : String → Option String
   | "occupational_annuity_measures" => some "d2e198a14ea17c5bf74330f0e8a9bff44d4925c252830150dda97144391ae5c8"
   | "shanghai_resident_pension_implementation" => some "44cddf39f07f9b5a03f1c639e7737b578262e0ddfebe1c7307e2c1b8d356b791"
   | "shanghai_resident_pension_subsidy" => some "527cf7c5fc213f573ab709dff2700518adca6b2ad1759a00d4d9862d5334f65e"
+  | "personal_pension_tax_notice" => some "80e66cc3276b4d1fcec739c514ff8459a8ddf71b7064749c35b2194dac3b4a97"
   | "personal_pension_withdrawal_notice" => some "8259b1d2ddee86eaa0a0ff3fb004aa2f750c277187faeab31c5222a5353aca9a"
   | "labor_law" => some "f2c2cc4726d184f41ca1568102969fe1713d20e916048acc4795fba6ac3848c0"
   | "work_time_wage_conversion_2025" => some "57330dc59d69d9a3829dc7d749a323770a9c8d73c2df36a1a613c57049970b93"

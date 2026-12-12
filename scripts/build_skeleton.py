@@ -57,6 +57,7 @@ MODULE_NAMES: Dict[str, str] = {
     "work_injury_regulation_article_35": "WorkInjuryRegulationArticle35",
     "unemployment_benefit_measures": "UnemploymentBenefitMeasures",
     "disability_allowance_measures": "DisabilityAllowanceMeasures",
+    "personal_pension_tax_notice": "PersonalPensionTaxNotice",
     "personal_pension_withdrawal_notice": "PersonalPensionWithdrawalNotice",
     "insurance_law_2015_article_56": "InsuranceLawArticle56",
 

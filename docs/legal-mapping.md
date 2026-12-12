@@ -1761,3 +1761,14 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 549 条：债务人向受让人的抵销依据（先于/同时到期或同一合同）、到期比较悬崖、抵销金额守恒 | `SetoffWindow`, `canAssertSetoffAgainstAssignee`, `setoffExtinguishedAmount`, `remainingDebtorClaim`, `remainingAssignedDebt` | `art549_earlier_or_same_due_allows_setoff`, `art549_same_contract_allows_later_due_setoff`, `art549_later_due_without_same_contract_bars_setoff`, `art549_setoff_gate_iff`, `art549_setoff_concrete_threestate`, `art549_setoff_amount_conserved`, `art549_no_setoff_without_eligibility`, `art549_setoff_amount_concrete` |
 
 **建模边界：**期间按自然整日序数近似（与 `CivilTimeLimits.lean`、`DivorceCoolingOff.lean` 口径一致），"通知到达日当日即发生清偿对象切换"为本模块口径；转让通知的形式与到达认定（第 137 条）、债权转让合同自身效力、部分/多重转让顺位、第 550 条履行费用负担及抵销权行使方式（第 568 条第 2 款）属外部核定。与同批 `StatutoryOffset.lean`（第 568–569 条一般抵销）分工：第 549 条为转让场景特别抵销权，两模块条文不重叠；与既有 `AssignedClaimSetoff.lean`（第 549 条证据待核式依据判断）接口不同、结论一致、互为补充；`MortgagePriority.lean`/`SuretyshipContract.lean` 中"债权转让"为负面范围声明。
+
+## 个人养老金年度缴费扣除与领取单独计税
+
+财政部、税务总局公告 2024 年第 21 号于 2024 年 12 月 12 日成文。第一部分规定税惠政策自 2024 年 1 月 1 日起在全国实施。个人养老金制度自 2024 年 12 月 15 日起全面实施，第六部分另规定 36 个先行城市（地区）自公告发布之日起统一按该公告执行。语料锁定原文“一、”全文，其税惠起算日单独登记。骨架按原序号索引至 `sec_1` 下的 `[1]`。个案的时际适用由调用方先核实。[官方公告](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5237110/content.html) · [财政部文告](https://www.mof.gov.cn/gkml/caizhengwengao/wg2024/wg202412/202503/P020250325406179296724.pdf#page=7) · [人社部发〔2024〕87 号](https://fgk.chinatax.gov.cn/zcfgk/c100013/c5236500/content.html) · [锁定语料](../corpus/personal_pension_tax_notice.md#L9)
+
+| 对应条文 | 输入与结果 | 定理 |
+|---|---|---|
+| 第一部分缴费环节，第二部分扣除凭证 | 输入经核实的扣除所得类别（综合所得或经营所得），以及本人个人养老金资金账户同一纳税年度有凭证支持的实缴总额。可扣除额为实缴总额与 12,000 元的较小值。任一事实缺失时待核。 | `contribution_pending_iff`、`contribution_at_or_below_limit`、`contribution_at_or_above_limit`、`contribution_boundaries` |
+| 第一部分领取环节 | 输入已核准领取的金额，单独计税 3%，对综合所得的计入额为零。未提供经核实的金额时待核。原文另将所缴税款归入工资、薪金所得项目。 | `withdrawal_pending_iff`、`withdrawal_separate`、`withdrawal_zero_and_one_fen` |
+
+工资薪金纳税人当年实缴 8,000 元，可扣除 8,000 元。已核准领取 10,000 元，单独计税 300 元，计入综合所得 0 元。两次核验分别提交各自的事实。任一环节待核时，另一环节仍可独立计算。算例由 `acceptance_example` 核对。缴费及领取金额使用整数分，领取税额保留至百分之一分以精确表达 3%，结算取整、凭证及申报流程、投资环节和领取资格或时间均在本模型范围之外。[模型与定理](../CnLaw/Semantics/PersonalPensionTax.lean) · [认领 #463](https://github.com/lean-cn-law/lean-cn-law/issues/463)

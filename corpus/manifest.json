@@ -1662,6 +1662,26 @@
       "format": "unnumbered_notice"
     },
     {
+      "id": "personal_pension_tax_notice",
+      "local_file": "corpus/personal_pension_tax_notice.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5237110/content.html",
+      "title_zh": "财政部 税务总局关于在全国范围实施个人养老金个人所得税优惠政策的公告（第一部分节录）",
+      "title_en": "Announcement on Nationwide Individual Income Tax Preferences for Personal Pensions (Section I excerpt)",
+      "norm_level": "normativeDocument",
+      "enacted_date": "2024-12-12",
+      "amended_date": "2024-12-12",
+      "effective_date": "2024-01-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "80e66cc3276b4d1fcec739c514ff8459a8ddf71b7064749c35b2194dac3b4a97",
+      "bytes": 862,
+      "lines": 9,
+      "document_number": "财政部 税务总局公告2024年第21号",
+      "format": "enumerated_md"
+    },
+    {
       "id": "personal_pension_withdrawal_notice",
       "local_file": "corpus/personal_pension_withdrawal_notice.md",
       "lawrefbook_path": "",

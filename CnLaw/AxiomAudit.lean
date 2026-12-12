@@ -7,6 +7,17 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Personal pension tax preferences, first numbered section.
+#print axioms CnLaw.Semantics.PersonalPensionTax.source_location
+#print axioms CnLaw.Semantics.PersonalPensionTax.contribution_pending_iff
+#print axioms CnLaw.Semantics.PersonalPensionTax.contribution_at_or_below_limit
+#print axioms CnLaw.Semantics.PersonalPensionTax.contribution_at_or_above_limit
+#print axioms CnLaw.Semantics.PersonalPensionTax.contribution_boundaries
+#print axioms CnLaw.Semantics.PersonalPensionTax.withdrawal_pending_iff
+#print axioms CnLaw.Semantics.PersonalPensionTax.withdrawal_separate
+#print axioms CnLaw.Semantics.PersonalPensionTax.withdrawal_zero_and_one_fen
+#print axioms CnLaw.Semantics.PersonalPensionTax.acceptance_example
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff
@@ -2499,6 +2510,8 @@ import CnLaw
 #print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.version_endpoints_match_corpus
 
 -- Integrated from PR #331
+#print axioms CnLaw.Generated.personal_pension_tax_notice_numbering_ok
+#print axioms CnLaw.Generated.personal_pension_tax_notice_increasing_ok
 #print axioms CnLaw.Generated.personal_pension_withdrawal_notice_numbering_ok
 #print axioms CnLaw.Generated.personal_pension_withdrawal_notice_increasing_ok
 #print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.includes_iff

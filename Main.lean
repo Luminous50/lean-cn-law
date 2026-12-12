@@ -138,6 +138,16 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已知哺乳两名10个月婴儿，未确认同次多胞胎生育：{describe (assess (some true) (some [10, 10]) none)}"
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
+open CnLaw.Semantics.PersonalPensionTax in
+private def showPersonalPensionTax : IO Unit := do
+  let deduction := assessContribution (some .comprehensiveIncome) (some 800000)
+  let withdrawal := assessWithdrawal (some 1000000)
+  match deduction, withdrawal with
+  | some d, some w =>
+    let tax := formatExactFen w.separateTaxHundredthsOfFen 100
+    IO.println s!"个人养老金：年度可扣除 {formatFen d.deductibleFen}，领取单独计税 {tax}，计入综合所得 {formatFen w.addedToComprehensiveIncomeFen}。"
+  | _, _ => IO.println "个人养老金：待核。"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -711,6 +721,7 @@ def main : IO Unit := do
     IO.println s!"    - 工伤保险条例第35条第（三）项：原月伤残津贴 {formatFen allowance}，月基本养老金 {formatFen payment.basicPensionFen}。原津贴停发后支付 {formatFen payment.continuingAllowanceFen}，基金补差 {formatFen payment.fundSupplementFen}，合计 {formatFen payment.totalFen}。"
   showMedicalLeave
   showShanghaiTransitionalPension
+  showPersonalPensionTax
   showBreastfeedingProtection
   IO.println "《民法典》第641-643条所有权保留买卖：登记对抗、取回事由与75%悬崖、回赎与再出卖清算"
   IO.println s!"    - 第641条登记对抗(未登记×善意 / 已登记×善意 / 未登记×恶意): {repr (CnLaw.Semantics.RetentionOfTitleSale.canOpposeThirdParty false true)} / {repr (CnLaw.Semantics.RetentionOfTitleSale.canOpposeThirdParty true true)} / {repr (CnLaw.Semantics.RetentionOfTitleSale.canOpposeThirdParty false false)}"
