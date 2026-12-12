@@ -271,6 +271,8 @@
 <p>同一示例方案约定每满一年归属八分之一。满六年普通主动离职且无其他完全归属事由时，已计入个人账户的 4,000 元企业缴费及收益归属 3,000 元。仅将离职原因改为非因职工过错由企业解除，按第 20 条第（三）项全额归属 4,000 元。两案个人缴费及收益均全额归属，第 22 条的转移或保留不改变归属额。此为规则核验。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/EnterpriseAnnuity.lean" target="_blank" rel="noopener">Lean</a></p>
 <h3>退休年龄前能否分次领取企业年金</h3>
 <p>距国家规定的退休年龄还有 2 年（24 个月），无其他领取事由。部分丧失劳动能力时不得提前提取，核定为完全丧失劳动能力后即可分次领取。恰好达到规定退休年龄时，即使只部分丧失劳动能力，也可凭年龄条件分次领取。这是对《企业年金办法》第 24 条第（一）项及第 25 条的规则核验。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/EnterpriseAnnuityWithdrawal.lean" target="_blank" rel="noopener">Lean</a></p>
+<h3>企业年金理事会的职工代表席位</h3>
+<p>《企业年金办法》第 26 条第 1 款规则核验。企业代表 4 人、职工代表 3 人、外聘专业理事 2 人，共 9 席，3 名职工代表恰好达标。再增加 1 名外聘理事后，10 席至少需要 4 名职工代表，原有 3 名不足。同为 10 席，三类人数分别为 4、4、2 时达标。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/EnterpriseAnnuity.lean" target="_blank" rel="noopener">Lean</a></p>
 <h3>增值税法第12、13条的税率边界</h3>
 <p>同样涉及 9% 和 13%，已核实为一项交易且 9% 业务为主时用 9%；核实为多项且销售额未分别核算时用 13%。只缺核算证据时不自动从高。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/VatRateEdges.lean" target="_blank" rel="noopener">Lean</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/vat-rate-edges.md" target="_blank" rel="noopener">模型边界 / Scope</a></p>
 <h3>普通正税率境内销项额的精确复算</h3>
@@ -305,6 +307,8 @@
 <p>按<a href="https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html" target="_blank" rel="noopener">广东省工伤保险条例</a>（2019年修正）第32条第2款、第33条及第64条，假设正常参保的八级职工依法解除劳动关系，未享受基本养老保险待遇且无其他排除情形。本人工资为7000元，离职前十二个月内实际缴费8个月，缴费工资共64000元，月均8000元。假设两期适用的省均资均为10000元，市标不更高。8000元在6000至30000元之间且高于7000元，因此基金付4个月医疗补助32000元，单位付15个月就业补助120000元。若已享受基本养老保险待遇或职工死亡，该款不适用。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/GuangdongInjuryExit.lean" target="_blank" rel="noopener">Lean</a></p>
 <h4>十级工伤的补助金按多少工资计算？</h4>
 <p>按《工伤保险条例》第37条第（一）项和第64条第2款，若统筹地区职工月平均工资为10,000元，十级工伤按7个月计发。伤前12个月平均月缴费工资为4,000元时，按6,000元保底，补助42,000元；为10,000元时，补助70,000元；为35,000元时，按30,000元封顶，补助210,000元。两端恰好等于限额时也是同一结果。</p>
+<h4>按时作出结论，专家组人数就一定合规吗？</h4>
+<p>设区的市级劳动能力鉴定委员会抽取4名专家，收到申请后第55日作出结论。按《工伤保险条例》第25条，结论在60日内作出，但4人不符合3人或5人的要求。反过来，抽取5名专家，在没有延长或顺延时第61日才作出结论，人数合规，期限却已超过。这两项核验不能单独决定鉴定结论的效力。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/WorkInjuryAssessment.lean" target="_blank" rel="noopener">模型与证明</a></p>
 <h4>一级至四级工伤职工退休后的待遇差额</h4>
 <p>工伤职工已达到适用退休年龄、依法办妥退休手续且月基本养老金已核定时，第35条第（三）项规定停发原伤残津贴。原津贴每月5,000元、养老金4,200元时，由工伤保险基金补800元，合计5,000元而非9,200元。养老金为5,000元或5,500元时，基金补差为0元。必要事实缺失时，模型保留待核结果。<a href="#mapping">法条与适用范围</a></p>
 <h4>平年换一次单位时的年休假折算边界</h4>
@@ -708,7 +712,9 @@
 <h3>农民工工资保证金从 2% 降到多少？</h3>
 <p>假设当地适用基准为 2%。总包存储或提交银行保函后，在管理地区承建工程连续两年无欠薪，新增工程的比例应降至 <strong>1% 或以下</strong>。连续满三年且按要求落实实名制和专户制度，才可依第 12 条第 1 款免存，免存并不自动生效。办理前两年内当地承建工程发生欠薪，相应下限为 3%；因拖欠农民工工资列入严重失信主体名单，下限为 4%。这是<a href="#mapping">相对幅度核验</a>，实际比例还要查当地办法。</p>
 <h3>社保窗口要求两份证明，一份有依据就够了吗？</h3>
-<p>每份都要单独核对。假设甲有适用的行政法规依据，乙只在窗口内部清单上，且已查明确无其他依据。《社会保险经办条例》第31条的核验只标记乙。若乙还没查完，就保留为待查。身份证件不参加这项检查。<a href="#mapping">规则与算例</a></p></section>
+<p>每份都要单独核对。假设甲有适用的行政法规依据，乙只在窗口内部清单上，且已查明确无其他依据。《社会保险经办条例》第31条的核验只标记乙。若乙还没查完，就保留为待查。身份证件不参加这项检查。<a href="#mapping">规则与算例</a></p>
+<h3>社保欠费时，账户余额够不够与是否已经缴足有何区别？</h3>
+<p>责令期限届满后，用人单位仍欠 10,000 元，账户有 9,999 元，确认未提供担保。《社会保险法》第 63 条第 2 款的余额条件和第 3 款的申请条件同时满足。征收机构可以要求担保、签订延期缴费协议，也可以在符合其他法定程序时申请法院执行。提供有效担保后，第 3 款的无担保条件不再成立。若只把余额补到 10,000 元，余额不足的条件消失，钱仍在账户里并不代表已经缴费。</p></section>
 <section id="amendments"><h2>修法建议</h2><h3>无固定期限劳动合同续订的复核与旧方案</h3>
 <p>旧版表格中的劳动合同续订措辞方案保留作历史比较。最高法典型案例和 2025 年解释已回应其主要场景，当前模型按施行日期和个案范围选择规则。提出进一步改写法条时，需指出仍未覆盖的具体问题与相应个案证据。 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/239" target="_blank" rel="noopener">#239</a></p>
 <h3>年休假折算余数的一次承接比较</h3>
@@ -1240,6 +1246,11 @@
 <p>模型以已核定的完整本企业工龄月、按整月节点生效的归属表和已查明的事由为输入。未查明不等于无事由。使用按缴费来源区分的非负账户净额，投资盈亏已反映在各余额，不另算收益或损失，也不对分数分取整。未建模的事项包括第 23 条方案终止后的账户处理、个案能否参加新计划、实际划拨、税和待遇领取。</p>
 <p>配套经办规则核对至 2026 年 12 月 11 日。《企业年金基金管理办法》第 69 条补充企业年金转移及集合计划保留账户；人社部规〔2017〕1 号第六部分及第七部分第（四）项，以及人社厅发〔2017〕7 号第 10、15、16 条另规定企业年金与职业年金的衔接及经办。人社厅函〔2026〕89 号第 4、6、7 条规定归属比例与转移金额确认、基金项目及争议处理，第 11 条将企业年金与职业年金互转交由前述规则处理；该规程自 2027 年 1 月 1 日实施。本模型不提前适用这些经办流程。 <a href="https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229553899666697.pdf#page=26" target="_blank" rel="noopener">基金管理办法</a> · <a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202008/t20200818_1985413.html" target="_blank" rel="noopener">人社部规〔2017〕1 号</a> · <a href="https://jlsi.jl.gov.cn/zcfgjjd/jgsydwylbx/201703/t20170315_7254213.html" target="_blank" rel="noopener">人社厅发〔2017〕7 号</a> · <a href="https://rsj.panjin.gov.cn/2026_07/27_08/content-569698.html" target="_blank" rel="noopener">人社厅函〔2026〕89 号</a></p>
 <p>这是现行规则核验，不登记为立法缺陷。</p>
+<h3>企业年金理事会的职工代表席位</h3>
+<p><a href="https://zhrsj.zhuhai.gov.cn/gkmlpt/content/2/2714/mmpost_2714680.html" target="_blank" rel="noopener">《企业年金办法》</a>（2017 年 12 月 18 日公布的人力资源社会保障部、财政部令第 36 号）第 5 条、第 26 条第 1 款。仅核验企业成立理事会作为受托人的情形。法人受托机构、第 31 条的参照执行和第 32 条对不一致的存量方案规定的一年变更期均不在模型内。办法自 2018 年 2 月 1 日起施行，2004 年《企业年金试行办法》同时废止。</p>
+<p>对照<a href="https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229553899666697.pdf#page=5" target="_blank" rel="noopener">《企业年金基金管理办法》第 16–18 条</a>（第 11 号令，2015 年修订），职工代表和理事会中的外聘专业人员由民主选举产生，企业代表由企业方聘任。输入以产生程序和资格已经核实为前提。模型将比例理解为占全体理事的比例，按三类身份逐人计一次。未任理事的顾问和工作人员不计入。第 20 条的出席和决议表决另论。</p>
+<p>企业和职工双方均须有代表，外聘理事可以为零。固定总席位 N 时，职工代表下限为 ⌈N/3⌉。对任意 N ≥ 2，该下限可实现，少一席即不足。原已达标时，增加一名外聘理事后不再达标，当且仅当原职工代表恰占三分之一。</p>
+<p>企业代表 4 人、职工代表 3 人、外聘专业理事 2 人，共 9 席，3 名职工代表恰好达标。再增加 1 名外聘理事后，10 席至少需要 4 名职工代表，原有 3 名不足。同为 10 席，三类人数分别为 4、4、2 时达标。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/enterprise_annuity_measures.md#L133" target="_blank" rel="noopener">Art. 26(1)</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/EnterpriseAnnuity.lean" target="_blank" rel="noopener">Lean</a></p>
 <h3>《企业年金办法》第 24、25 条的本人领取条件</h3>
 <p>人力资源社会保障部、财政部令第 36 号于 2017 年 12 月 18 日公布，自 2018 年 2 月 1 日起施行。模型仅核验在世职工本人从其企业年金个人账户直接领取的条件。适用的国家规定退休年龄和劳动能力丧失程度由外部核定。距该年龄的时间差在到龄前为负，恰好到龄为零，须用精确单位保留正负号。</p>
 <p>依第 24 条第（一）项，达到该年龄或完全丧失劳动能力，任一条件即足以按月、分次或一次性领取，两者可以同时成立。以全部或部分账户资金购买商业养老保险产品的选择及相应合同待遇和继承权不在模型内。</p>
@@ -1611,6 +1622,10 @@
 <h3>七至十级工伤一次性伤残补助金</h3>
 <p><a href="https://xzfg.moj.gov.cn/front/law/detail?LawID=610" target="_blank" rel="noopener">《工伤保险条例》</a>（国务院令第586号修订，自2011年1月1日起施行）第37条第（一）项 <code>[1, 1]</code>、第64条第2款 <code>[2]</code> 对应 <code>CnLaw.Semantics.WorkInjuryDisabilityGrant</code>。工伤及等级由外部核定。<code>month_schedule</code> 核对七、八、九、十级分别由工伤保险基金按13、11、9、7个月本人工资支付。第37条第（二）项的医疗和就业补助不在计算范围内。</p>
 <p><code>assess</code> 接收等级、事故伤害或患职业病前12个月平均月缴费工资 w、统筹地区职工平均工资月额 a。两项工资以分输入，缺项或零值待核（<code>pending_iff</code>，零值是数据校验约定）。<code>baseFifths</code> 以五分之一分为单位取 min(15a, max(3a, 5w))，再乘月数，不设舍入规则。<code>floor_grant</code>、<code>middle_grant</code>、<code>capped_grant</code> 覆盖两端等号。<code>wage_monotone</code> 固定地区均资与等级证明金额随 w 不减，<code>grade_strict</code> 固定两项正工资证明等级数字越小金额越高。</p>
+<h3>劳动能力鉴定专家组人数与作出结论的期限</h3>
+<p><a href="https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610" target="_blank" rel="noopener">《工伤保险条例》</a>（国务院令第586号修订，2011年1月1日起施行）<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/work_injury_regulation_article_25.md" target="_blank" rel="noopener">第25条</a>第1款要求设区的市级劳动能力鉴定委员会从自建医疗卫生专家库中随机抽取3名或5名相关专家。这里只核不同专家的人数。专家组提出意见，第2款的计时区间是委员会收到申请至作出结论，与提出意见、送达的日期分开。</p>
+<p>对适用<a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202507/t20250702_4139790.html" target="_blank" rel="noopener">《劳动能力鉴定管理办法》</a>（第55号令，2025年7月1日起施行）的案件，依第10至12、14条核实输入。限收件时材料完整、未视为放弃且未终止的情形。第10条列明伤病情复杂、涉及医疗卫生专业较多的情形。须分别查明延长是否必要、是否实际延长30日。被鉴定人因故不能按时参加鉴定，经委员会同意调整现场鉴定时间的，依第12条另计已核实的顺延日数。</p>
+<p>无顺延时，第60日仍及时。第61至90日须两项延长事实均成立才及时，任一已否定即逾期，其余待核。第91日逾期。顺延使两道上限同量后移。确认无顺延填零，日期缺失、倒置或顺延不明则期间待核。人数未知只使人数一项待核。抽4名专家、第55日作出结论，仅人数不合规。此为规则核验，不作缺陷认定。 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/WorkInjuryAssessment.lean" target="_blank" rel="noopener">模型与证明</a></p>
 <h3>一级至四级工伤职工退休后的待遇差额</h3>
 <p>《工伤保险条例》第35条第（三）项适用国务院令第586号修订文本，自2011年1月1日起施行。节录第35条全条，骨架定位为第1款第（三）项 <code>[1, 3]</code>。模型以已核定的工伤伤残等级、是否达到适用退休年龄并依法办妥退休手续、原月伤残津贴及同一给付期核定的月基本养老保险待遇为输入。《社会保险法》第40条同样规定停发伤残津贴、享受基本养老保险待遇和由工伤保险基金补差。本模型不推算退休日期、劳动合同终止时点、养老金领取资格或两项金额。<a href="https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610" target="_blank" rel="noopener">国家行政法规库</a> · <a href="https://www.moj.gov.cn/pub/sfbgw/zcjd/201012/t20101224_389943.html" target="_blank" rel="noopener">第586号令</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/work_injury_regulation_article_35.md" target="_blank" rel="noopener">第35条节录</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/social_insurance_law.md" target="_blank" rel="noopener">《社会保险法》第40条</a></p>
 <p>适用时停发原伤残津贴。工伤保险基金仅补足基本养老金低于原伤残津贴的差额，合计是两者中的较高额。必要事实未查明则待核，已查明等级或退休事实不符合适用前提则不适用本项。定理穷尽适用、待核及不适用三种分支，并以整数分核验等额、相差一分和零金额边界。原月伤残津贴为5,000元时，月基本养老金为4,200／5,000／5,500元，基金补差分别为800／0／0元，合计分别为5,000／5,000／5,500元。此为规则核验，不认定法规缺陷。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/WorkInjuryRetirementSupplement.lean" target="_blank" rel="noopener">模型与定理</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/350" target="_blank" rel="noopener">认领 #350</a></p>
@@ -2271,6 +2286,11 @@
 <p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/social_insurance_administration_article_31.md" target="_blank" rel="noopener">《社会保险经办条例》第31条</a>（国务院令第765号，2023年12月1日起施行）适用于用人单位或个人办理社会保险事务时，社会保险经办机构要求其提供证明材料的场景。依<a href="https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693" target="_blank" rel="noopener">条例第2、60、61、63条</a>先核实事项、主体和时点。签约服务机构不因签约就成为经办机构。主动提交的材料不进入清单，身份证件排除在本条的依据核验之外。</p>
 <p>原文为“应当有法律、法规和国务院决定依据”。参照<a href="https://xzfg.moj.gov.cn/front/law/detail?LawID=447" target="_blank" rel="noopener">《优化营商环境条例》第44条第1款</a>（2020年1月1日起施行）对证明事项使用的“或者”，将“和”理解为列举依据种类。每一项有一类适用依据即可。法规包括行政法规、地方性法规等，规章和窗口内部清单自身均不能替代列举依据。法源性质、效力、地域和对这项要求的具体授权由外部核实。</p>
 <p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/SocialInsuranceProof.lean" target="_blank" rel="noopener">模型</a>按要求记录来源。已有适用依据即通过本项检查。没有合格来源时，核查未完成则待查，已完成才标记缺乏依据。空来源表也按此处理。空申请清单无标记，合并清单保留顺序和重名记录。例见条例第20条第2款，因特殊情况个人申请手工报销时，甲为该款列明的诊断证明，乙假设仅见于窗口清单且已排除其他依据，只标记乙。</p>
+<p>有依据仍须另核能否索要。适用《优化营商环境条例》第44条时，还须按第2、3款核查设定的必要性及替代途径，并检查公布的证明事项清单，清单外不得索要。<a href="https://xzfg.moj.gov.cn/front/law/detail?LawID=445" target="_blank" rel="noopener">《国务院关于在线政务服务的若干规定》第7条</a>（2019年4月26日起施行）禁止在线办理时另行索取通过数据共享能够获得的信息。本模型不判断能否重复索取、待遇资格或法律责任。</p>
+<h3>社保欠费的担保与法院执行申请</h3>
+<p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html" target="_blank" rel="noopener">《中华人民共和国社会保险法》</a>（2018 年 12 月 29 日修正施行）第 63 条第 2、3 款对应 <code>CnLaw.Semantics.SocialInsuranceArrears</code>。模型限于第 1 款责令期限已过的用人单位。按同一时点、同一笔费款以分计，应缴额依第 60 条排除依法减免和缓缴未到期的部分，已缴含已实际划拨入账的金额。</p>
+<ul><li>第 2 款后句。账户余额严格少于尚应缴费额时，征收机构可以要求担保、签订延期缴费协议。<code>security_iff</code> 等价地比较已缴额加余额与应缴额。余额门槛本身不决定是否重复要求担保。</li><li>第 3 款。<code>court_iff</code> 核验未足额且确认未提供担保。该款未另列余额不足。征收机构可以申请人民法院扣押、查封、拍卖价值与应缴费额相当的财产，以拍卖所得抵缴。申请还需另核适用程序，包括<a href="https://www.samr.gov.cn/fgs/zcfg/art/2023/art_3dacc237ebea4f4083529f4b20141266.html" target="_blank" rel="noopener">《行政强制法》第 53、54 条</a>适用时的期限与催告。模型不推断法院准予执行。</li></ul>
+<p><code>balance_boundary</code> 核验差一分、相等及超额。缴足后两项均不成立。仍欠费时，余额或担保事实不明只令对应判断返回 <code>none</code>。担保效力由外部核实。依<a href="https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html" target="_blank" rel="noopener">人社部令第 13 号第 21、22 条</a>，应区分不可抗力获批缓缴与担保缓缴，不能仅凭担保推出已签协议或免收滞纳金。人社部令第 20 号已于 2021 年 12 月 22 日由<a href="https://chinajob.mohrss.gov.cn/h5/c/2022-01-30/340877.shtml" target="_blank" rel="noopener">第 46 号令</a>废止。</p></section>
 <p>有依据仍须另核能否索要。适用《优化营商环境条例》第44条时，还须按第2、3款核查设定的必要性及替代途径，并检查公布的证明事项清单，清单外不得索要。<a href="https://xzfg.moj.gov.cn/front/law/detail?LawID=445" target="_blank" rel="noopener">《国务院关于在线政务服务的若干规定》第7条</a>（2019年4月26日起施行）禁止在线办理时另行索取通过数据共享能够获得的信息。本模型不判断能否重复索取、待遇资格或法律责任。</p></section>
 <h3>《民法典》违约损失赔偿可预见性上限（<code>CnLaw/Semantics/UnforeseeableDamagesCap.lean</code>）</h3>
 <p>语料依据：<code>corpus/civil_code_contracts.md</code>（第 584 条，第 513 行）。本专题为现行规则正面实现核验（21 条公开定理），不新增 <code>SEMANTIC_FAULTS</code> 或修法草案。</p>

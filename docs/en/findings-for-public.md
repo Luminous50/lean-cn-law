@@ -1371,6 +1371,10 @@ The same illustrative plan vests one eighth per completed year. After six years,
 
 An employee is two years (24 months) short of the applicable retirement age and has no other ground for withdrawal. Partial loss of capacity for work leaves early withdrawal barred. With complete loss established, the employee may receive installments. Upon reaching the applicable retirement age, the employee may receive installments on age grounds alone, even with only partial loss of capacity for work. This verifies Articles 24(i) and 25 of the Measures for Enterprise Annuities. [Lean](../../CnLaw/Semantics/EnterpriseAnnuityWithdrawal.lean)
 
+## Employee seats on an enterprise annuity council
+
+Rule check under Article 26(1). Four employer representatives, three employee representatives and two outside professionals serving as members fill nine seats. Three employee representatives meet the minimum exactly. Adding a third outside member raises the minimum to four for ten seats. At ten seats, a split of 4, 4 and 2 meets the rule. [Lean](../../CnLaw/Semantics/EnterpriseAnnuity.lean)
+
 ## VAT rate treatment under Articles 12 and 13
 
 For 9% and 13%, a verified single transaction with the 9% activity principal uses 9%. Verified multiple transactions with sales amounts not separately accounted for use 13%. Merely missing evidence does not trigger the higher rate. [Lean](../../CnLaw/Semantics/VatRateEdges.lean) · [模型边界 / Scope](../vat-rate-edges.md)
@@ -1440,6 +1444,10 @@ Under [Guangdong’s 2019 amended regulation](https://rsj.gz.gov.cn/zcfg/flfg/co
 ### Which wage determines a grade 10 disability grant?
 
 Under Article 37 item (1) and Article 64 paragraph 2 of the Work Injury Insurance Regulations, a grade 10 grant covers seven months. Suppose the pooling area's monthly employee average is RMB 10,000. An average monthly contribution wage of RMB 4,000 over the 12 months before injury uses the RMB 6,000 floor, yielding RMB 42,000. A wage of RMB 10,000 yields RMB 70,000. A wage of RMB 35,000 uses the RMB 30,000 cap, yielding RMB 210,000. Wages exactly at the floor or cap give the same respective grants.
+
+### Can a timely assessment still have the wrong panel size?
+
+A municipal work capacity assessment committee in a city divided into districts draws four experts and issues its conclusion on day 55 after receipt. The conclusion falls within 60 days, but four is neither three nor five. Conversely, five experts meet the headcount rule even if the conclusion is late on day 61 with no extension or postponement. These checks under Article 25 of the Work Injury Insurance Regulations do not decide whether the conclusion is valid. [Model and proofs](../../CnLaw/Semantics/WorkInjuryAssessment.lean)
 
 ### Retirement benefit supplement for workers with grade 1–4 work injuries
 
@@ -2275,3 +2283,7 @@ Assume a local base rate of 2%. After depositing funds or submitting a bank guar
 ## Can one legal basis cover a second social insurance document automatically?
 
 Each request needs its own check. An applicable administrative regulation supports A. B appears only on an internal checklist and review has ruled out any other basis. The Article 31 check flags only B. If the review of B is incomplete, B stays pending. Identity documents are excluded from this check. [Rule and example](legal-mapping.md#authority-for-each-social-insurance-document-request)
+
+## Does a sufficient account balance count as payment of social insurance contributions?
+
+After the ordered deadline, an employer still owes CNY 10,000, has CNY 9,999 in its account and has provided no security. Both the balance test in Article 63(2) of the Social Insurance Law and the application conditions in paragraph 3 are met. The collection agency may require security and agree to deferred payment. It may also apply for court enforcement if other procedural requirements are satisfied. Valid security defeats the no-security condition in paragraph 3. Raising the balance to CNY 10,000 alone eliminates the balance shortfall but leaves the contributions unpaid.
