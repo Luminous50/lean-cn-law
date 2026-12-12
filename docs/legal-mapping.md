@@ -971,6 +971,14 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 两个验收例均于 2026-06-01 入职且无例外。2026-08-05 补签的，计算 2026-07-01 至 2026-08-04，8 月 1–2 日未工作、3–4 日工作，得到 1 整月和 2 个实际工作日（`august_fifth_example`）。至 2027-06-01 仍未签的，计算 2026 年 7 月至 2027 年 5 月共 11 整月，自 2027-06-01 起适用合同拟制、可请求补订且不续计二倍工资（`anniversary_example`）。
 
+## 《企业年金办法》第 15 条的年度缴费上限
+
+人力资源社会保障部、财政部令第 36 号，2017 年 12 月 18 日公布，2018 年 2 月 1 日起施行。核验第 15 条第 1 款前两句。[官方原文](https://zhrsj.zhuhai.gov.cn/gkmlpt/content/2/2714/mmpost_2714680.html) · [入库文本](../corpus/enterprise_annuity_measures.md) · [Lean](../CnLaw/Semantics/EnterpriseAnnuityCaps.lean)
+
+以分为单位，W、E、P 分别为同一企业同一年度经核定的职工工资总额、企业缴费和全体职工个人缴费之和。第一句要求 `100 × E ≤ 8 × W`，第二句要求 `100 × (E + P) ≤ 12 × W`。`check` 分别给出两项结果，`passes_iff` 证明两项都满足才通过，且两项满足即通过。任一金额缺失时待核（`pending_iff`）。工资总额确为零时，仅两项缴费均为零才通过（`zero_payroll_iff`）。
+
+`both_at_limit` 证明两项均取各自允许的最大整分额时通过。此时职工再多缴一分，仅合计超限（`combined_only_over`）。工资总额至少 25 分时，从职工缴费中移一分给企业承担，合计不变，仅企业超限（`employer_only_over`）。25 分是保证有一分可移的充分条件。模型不推定职工固定缴费 4%，也不核验协商过程、代扣代缴或方案整体合规性。
+
 ## 《企业年金办法》第 19–22 条：权益归属与换岗账户处理
 
 人力资源社会保障部、财政部令第 36 号于 2017 年 12 月 18 日公布，自 2018 年 2 月 1 日起施行。第 32 条同时废止《企业年金试行办法》，并要求不一致的既有方案自施行之日起一年内变更。本次锁定整部 32 条正式文本，语义核验只覆盖第 19–22 条。 [人社部规章库 PDF](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230641789213268.pdf) · [中国政府网转载](https://www.gov.cn/zhengce/2022-08/31/content_5711313.htm) · [锁定语料](../corpus/enterprise_annuity_measures.md) · [Lean 模块](../CnLaw/Semantics/EnterpriseAnnuity.lean) · [认领 #303](https://github.com/lean-cn-law/lean-cn-law/issues/303)

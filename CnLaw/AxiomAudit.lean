@@ -2052,6 +2052,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_org_bridge_regression
 #print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_joint_evaluation
 
+-- Enterprise annuity contribution caps under Article 15.
+#print axioms CnLaw.Semantics.EnterpriseAnnuityCaps.pending_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuityCaps.passes_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuityCaps.zero_payroll_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuityCaps.employer_only_over
+#print axioms CnLaw.Semantics.EnterpriseAnnuityCaps.combined_only_over
+#print axioms CnLaw.Semantics.EnterpriseAnnuityCaps.both_at_limit
+#print axioms CnLaw.Semantics.EnterpriseAnnuityCaps.million_yuan_examples
+
 -- Enterprise annuity vesting and account treatment under Articles 19–22.
 #print axioms CnLaw.Generated.enterprise_annuity_measures_numbering_ok
 #print axioms CnLaw.Generated.enterprise_annuity_measures_increasing_ok
