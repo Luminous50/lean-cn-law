@@ -4755,3 +4755,20 @@ Corpus source: `corpus/civil_code_contracts.md` (Arts. 679-680, lines 791-797; q
 | Art. 680(2)-(3): zero-interest rule for unstipulated loans, natural vs. non-natural bifurcation for unclear terms, supplemental agreement priority, and principal conservation | `InterestStipulation`, `InterestOutcome`, `resolveInterest`, `repaymentUnderOutcome` | `art680_none_agreed_always_zero`, `art680_unclear_natural_zero`, `art680_unclear_non_natural_external`, `art680_supplement_overrides_unclear`, `art680_zero_interest_repayment_conserved`, `art680_interest_structure_concrete` |
 
 **Scope boundaries:** Not modeled: specific statutory or regulatory interest-rate cap schedules for financial institutions, case-by-case valuation of trading practices, customs, or market interest rates, validity review of supplemental agreements, and factual determination of disbursement methods. Complementary and non-overlapping with `CnLaw/Semantics/CivilCommercial/Contracts/PrivateLending.lean` (SPC Private Lending Interpretation 4x LPR cap, pre-deducted interest, and compound interest rules).
+
+---
+
+## Civil Code Mandate Contract Termination at Will and Damages Scope (`CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Art. 933, line 1569; quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 933 (first sentence): termination at will by principal or agent and party symmetry | `MandateParty`, `canTerminateAtWill`, `totalDamagesFen` | `art933_both_parties_can_terminate_at_will`, `art933_party_symmetry` |
+| Art. 933 (exemption clause): non-attributable cause exempts all compensation | `MandateTerminationCase.nonAttributableCause`, `directLossCompensable`, `expectationProfitCompensable` | `art933_non_attributable_exempts_all` |
+| Art. 933 (gratuitous mandate): improper-timing condition, direct loss only, never expectation profit | `MandateKind.gratuitous`, `MandateTerminationCase.improperTiming` | `art933_gratuitous_proper_timing_no_damages`, `art933_gratuitous_improper_timing_direct_only`, `art933_gratuitous_never_pays_expectation`, `art933_gratuitous_timing_concrete` |
+| Art. 933 (paid mandate): attributable termination compensates direct loss and expectation profit regardless of timing | `MandateKind.paid` | `art933_paid_compensates_direct_and_expectation`, `art933_paid_independent_of_improper_timing`, `art933_paid_vs_gratuitous_concrete` |
+| Missing-loss `Option Nat` `none` branches | `directLossFen`, `expectationProfitFen` | `art933_none_direct_loss_zero`, `art933_none_expectation_paid_direct_only`, `art933_both_none_zero_damages` |
+| Loss allocation conservation and paid vs. gratuitous comparison invariants | `uncompensatedLossFen`, `totalClaimedLossFen` | `art933_loss_allocation_conserved`, `art933_paid_ge_gratuitous`, `art933_paid_vs_gratuitous_gap` |
+
+**Scope boundaries:** Not modeled: factual determination of non-attributable causes, case-by-case assessment of improper timing in gratuitous mandates, evidentiary quantification of direct loss and expectation profit, foreseeability caps (Art. 584), mitigation duties (Art. 591), and judicial limitations on arbitrary termination in commercial mandates. Complementary to `CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean` (Arts. 562-566).

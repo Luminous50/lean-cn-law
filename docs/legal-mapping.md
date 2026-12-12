@@ -4779,3 +4779,20 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 680 条第 2、3 款：无约定一律无息、约定不明主客体分流、补充协议优先及无息本金守恒 | `InterestStipulation`, `InterestOutcome`, `resolveInterest`, `repaymentUnderOutcome` | `art680_none_agreed_always_zero`, `art680_unclear_natural_zero`, `art680_unclear_non_natural_external`, `art680_supplement_overrides_unclear`, `art680_zero_interest_repayment_conserved`, `art680_interest_structure_concrete` |
 
 **建模边界：**本模块不建模金融机构借款利率监管细则及国家有关规定具体上限之确定、交易方式/交易习惯/市场利率之个案估值核算、补充协议效力审查，以及借款交付方式（现金、转账、票据等）之事实认定。与既有 `CnLaw/Semantics/CivilCommercial/Contracts/PrivateLending.lean`（民间借贷司法解释一年期 LPR 四倍上限、砍头息还原与复利双约束）层次互补、条文不重叠。
+
+---
+
+## 《民法典》委托合同任意解除权与损害赔偿范围（`CnLaw/Semantics/CivilCommercial/Contracts/MandateTermination.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 933 条，第 1569 行，全条逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 933 条前段：委托人或受托人随时解除权与双方地位对称 | `MandateParty`, `canTerminateAtWill`, `totalDamagesFen` | `art933_both_parties_can_terminate_at_will`, `art933_party_symmetry` |
+| 第 933 条中段：不可归责于解除方的事由免除全部赔偿 | `MandateTerminationCase.nonAttributableCause`, `directLossCompensable`, `expectationProfitCompensable` | `art933_non_attributable_exempts_all` |
+| 第 933 条后段：无偿委托合同以解除时间不当为要件，仅赔偿直接损失、不赔履行利益 | `MandateKind.gratuitous`, `MandateTerminationCase.improperTiming` | `art933_gratuitous_proper_timing_no_damages`, `art933_gratuitous_improper_timing_direct_only`, `art933_gratuitous_never_pays_expectation`, `art933_gratuitous_timing_concrete` |
+| 第 933 条末段：有偿委托合同可归责解除赔偿直接损失与履行利益（不以解除时间不当为要件） | `MandateKind.paid` | `art933_paid_compensates_direct_and_expectation`, `art933_paid_independent_of_improper_timing`, `art933_paid_vs_gratuitous_concrete` |
+| 缺失损失分支（`Option Nat` 的 `none` 显式覆盖） | `directLossFen`, `expectationProfitFen` | `art933_none_direct_loss_zero`, `art933_none_expectation_paid_direct_only`, `art933_both_none_zero_damages` |
+| 损失分担守恒与有偿无偿比较不变量 | `uncompensatedLossFen`, `totalClaimedLossFen` | `art933_loss_allocation_conserved`, `art933_paid_ge_gratuitous`, `art933_paid_vs_gratuitous_gap` |
+
+**建模边界：**本模块不建模不可归责事由的个案事实认定、无偿委托解除时间是否不当的个案裁量、直接损失与履行利益的举证核算、第 584 条可预见性规则、第 591 条减损规则以及商事委托限制任意解除权的司法裁判路径。本模块与既有 `CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean`（第 562–566 条）分工互补。

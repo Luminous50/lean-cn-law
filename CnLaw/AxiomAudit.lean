@@ -6136,3 +6136,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.LoanInterestStructure.art680_rate_split_conserved
 #print axioms CnLaw.Semantics.LoanInterestStructure.art680_zero_interest_repayment_conserved
 #print axioms CnLaw.Semantics.LoanInterestStructure.art680_interest_structure_concrete
+
+-- 《民法典》合同编委托合同任意解除权与无偿/有偿损害赔偿范围（第 933 条）
+#print axioms CnLaw.Semantics.MandateTermination.art933_both_parties_can_terminate_at_will
+#print axioms CnLaw.Semantics.MandateTermination.art933_party_symmetry
+#print axioms CnLaw.Semantics.MandateTermination.art933_non_attributable_exempts_all
+#print axioms CnLaw.Semantics.MandateTermination.art933_gratuitous_proper_timing_no_damages
+#print axioms CnLaw.Semantics.MandateTermination.art933_gratuitous_improper_timing_direct_only
+#print axioms CnLaw.Semantics.MandateTermination.art933_gratuitous_never_pays_expectation
+#print axioms CnLaw.Semantics.MandateTermination.art933_paid_compensates_direct_and_expectation
+#print axioms CnLaw.Semantics.MandateTermination.art933_paid_independent_of_improper_timing
+#print axioms CnLaw.Semantics.MandateTermination.art933_none_direct_loss_zero
+#print axioms CnLaw.Semantics.MandateTermination.art933_none_expectation_paid_direct_only
+#print axioms CnLaw.Semantics.MandateTermination.art933_both_none_zero_damages
+#print axioms CnLaw.Semantics.MandateTermination.art933_loss_allocation_conserved
+#print axioms CnLaw.Semantics.MandateTermination.art933_paid_ge_gratuitous
+#print axioms CnLaw.Semantics.MandateTermination.art933_paid_vs_gratuitous_gap
+#print axioms CnLaw.Semantics.MandateTermination.art933_gratuitous_timing_concrete
+#print axioms CnLaw.Semantics.MandateTermination.art933_paid_vs_gratuitous_concrete
