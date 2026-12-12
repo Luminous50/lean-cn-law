@@ -312,6 +312,7 @@ import CnLaw.Semantics.CivilCommercial.Tort.PersonalInjuryDamages
 import CnLaw.Semantics.CivilCommercial.Tort.PersonalInjuryYears
 import CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack
 import CnLaw.Semantics.CivilCommercial.Tort.TrafficCompensationOrder
+import CnLaw.Semantics.CivilCommercial.Tort.TrafficPropertyCompulsory
 import CnLaw.Semantics.CivilCommercial.Tort.TrafficRecovery
 import CnLaw.Semantics.CivilCommercial.Tort.TrafficVictimReservation
 import CnLaw.Semantics.Constitutional.Legislation.AdministrativeRegulations

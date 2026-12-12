@@ -5285,3 +5285,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 60 条与外置 60%/300% 参数具体算例 | `evalContributionBase`, `evalEmployerDuties` | `base_concrete_60_300_boundaries`, `art60_concrete_compliance_and_deferral` |
 
 **建模边界：**本模块明确将 60%/300% 标注为经办核定外置参数输入，不伪造为第 60 条字面；不建模各险种具体费率、省级社平工资取值及不可抗力个案认定。与既有 `Arrears.lean`（第 86 条）及 `Assessment.lean`（第 62 条）条文不重叠、分工互补。
+
+---
+
+## 《道路交通事故损害赔偿解释》第 12、14、15 条财产损失清单与交强险赔付追偿（`CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean`）
+
+语料依据：`corpus/traffic_accident_interp1.md`（第 12、14、15 条，第 49–57、65、67–75 行，逐字引用）。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 12 条：四项财产损失清单编号单射、总额守恒、经营/非经营互斥、维修费单调性与缺失保留 | `PropertyLossCategory`, `categoryNumber`, `allPropertyLossCategories`, `Art12PropertyInput`, `PropertyLossBreakdown`, `evalArt12PropertyLoss` | `art12_four_categories_conserved`, `art12_category_number_injective`, `art12_total_conserved`, `art12_commercial_excludes_substitute`, `art12_noncommercial_excludes_downtime`, `art12_missing_commercial_status_returns_none`, `art12_total_monotone_in_repair` |
+| 第 14 条：允许驾驶人致投保人损害交强险限额内赔付、本车上人员除外与缺失保留 | `Art14PolicyholderDamageInput`, `Art14Outcome`, `evalArt14` | `art14_onboard_policyholder_excluded`, `art14_unpermitted_driver_excluded`, `art14_permitted_offboard_capped`, `art14_missing_facts_returns_none` |
+| 第 15 条：三类特定违法情形第三人人身损害限额内赔付、追偿权等额封顶与实际赔偿日起算时效 | `Art15Misconduct`, `Art15SpecialAdvanceInput`, `Art15Result`, `Art15Outcome`, `evalArt15` | `art15_no_personal_injury_not_covered`, `art15_missing_injury_or_misconduct_returns_none`, `art15_subrogation_equals_payable_and_capped`, `art15_subrogation_start_day_matches_actual_payout` |
+| 第 12、14、15 条：具体算例 | `evalArt12PropertyLoss`, `evalArt14`, `evalArt15` | `art12_art14_concrete_examples`, `art15_concrete_three_misconducts_and_subrogation` |
+
+**建模边界：**金额统一以整数分计量，交强险责任限额为外置参数；本模块不建模伤残等级评定、交警事故责任比例认定、合理停运损失或替代交通费数额裁量及诉讼时效中止中断。与既有 `TrafficCompensationOrder.lean`、`TrafficRecovery.lean`、`TrafficVictimReservation.lean` 条文不重叠、分工互补。

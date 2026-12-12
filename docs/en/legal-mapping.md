@@ -5261,3 +5261,18 @@ Corpus source: `corpus/social_insurance_law.md` (Art. 60, lines 291, 293, quoted
 | Art. 60 and externalized 60%/300% concrete `decide` examples | `evalContributionBase`, `evalEmployerDuties` | `base_concrete_60_300_boundaries`, `art60_concrete_compliance_and_deferral` |
 
 **Scope boundaries:** 60%/300% bounds are externalized administrative inputs, not attributed to Art. 60 literal text. Not modeled: insurance-specific contribution rates, provincial average wage values, or force-majeure fact-finding. Orthogonal and complementary to `Arrears.lean` (Art. 86) and `Assessment.lean` (Art. 62).
+
+---
+
+## Road Traffic Accident Interpretation I Arts. 12, 14, 15 Property Loss and Compulsory Insurance Scope (`CnLaw/Semantics/CivilCommercial/Tort/TrafficPropertyCompulsory.lean`)
+
+Corpus source: `corpus/traffic_accident_interp1.md` (Arts. 12, 14, 15, lines 49-57, 65, 67-75, quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 12: four property loss items bijective numbering, total conservation, commercial/non-commercial mutual exclusion, monotonicity, and missing-status preservation | `PropertyLossCategory`, `categoryNumber`, `allPropertyLossCategories`, `Art12PropertyInput`, `PropertyLossBreakdown`, `evalArt12PropertyLoss` | `art12_four_categories_conserved`, `art12_category_number_injective`, `art12_total_conserved`, `art12_commercial_excludes_substitute`, `art12_noncommercial_excludes_downtime`, `art12_missing_commercial_status_returns_none`, `art12_total_monotone_in_repair` |
+| Art. 14: permitted driver injuring policyholder within limit, on-board exclusion, and missing-fact preservation | `Art14PolicyholderDamageInput`, `Art14Outcome`, `evalArt14` | `art14_onboard_policyholder_excluded`, `art14_unpermitted_driver_excluded`, `art14_permitted_offboard_capped`, `art14_missing_facts_returns_none` |
+| Art. 15: three statutory misconducts third-party personal injury payout, equal subrogation cap, and actual-payout-day limitation start | `Art15Misconduct`, `Art15SpecialAdvanceInput`, `Art15Result`, `Art15Outcome`, `evalArt15` | `art15_no_personal_injury_not_covered`, `art15_missing_injury_or_misconduct_returns_none`, `art15_subrogation_equals_payable_and_capped`, `art15_subrogation_start_day_matches_actual_payout` |
+| Arts. 12, 14, 15: concrete `decide` examples | `evalArt12PropertyLoss`, `evalArt14`, `evalArt15` | `art12_art14_concrete_examples`, `art15_concrete_three_misconducts_and_subrogation` |
+
+**Scope boundaries:** Amounts are in integer fen and compulsory insurance limits are externalized inputs. Not modeled: disability grading, traffic fault ratios, reasonableness discretion for downtime or substitute transport, or limitation suspension/interruption. Orthogonal and complementary to `TrafficCompensationOrder.lean`, `TrafficRecovery.lean`, and `TrafficVictimReservation.lean`.
