@@ -5393,3 +5393,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 11、12 条：平闰年窗口两侧与 12,000 元应纳税额补退具体算例 | `inComprehensiveWindow`, `inBusinessWindow`, `evalSettlementAmount`, `evalFilingTimeliness` | `art11_art12_window_concrete`, `art11_art12_settlement_concrete` |
 
 **建模边界：**年度应纳税额与已预缴税额作为外部核定输入（分），不重复建模七级税率表、年终奖单独计税、专项附加扣除及部门规章汇算豁免标准，亦不建模法定节假日末日顺延调整。与既有 `Economic/Taxation/IncomeTax.lean` 正交互补。
+
+---
+
+## 《个人所得税法》免税清单与减征授权规则（`CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean`）
+
+语料依据：`corpus/income_tax_law.md`（第四条、第五条，第 57–88 行，逐字引用）。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 4 条：十项免征清单项号守恒、互斥性、第十项备案义务及免征优先全额免税 | `ExemptItem`, `exemptItemNumber`, `allExemptItems`, `requiresNpcStandingCommitteeFiling`, `evalTaxRelief`, `outcomePayableFen` | `art4_ten_exempt_items_conserved`, `art4_exempt_item_number_injective`, `art4_only_tenth_item_requires_npc_filing`, `art4_exempt_overrides_reduction`, `art4_exempt_zero_tax` |
+| 第 5 条：省级/国务院分级授权与备案、未核定保留、超期恢复全额纳税、减征守恒与精确整数交叉相乘上界 | `ReductionGround`, `AuthorizingBody`, `FilingBody`, `reductionAuthorization`, `calcReductionFen`, `calcPayableAfterReductionFen`, `evalTaxRelief` | `art5_provincial_grounds_authorization`, `art5_state_council_ground_authorization`, `art5_missing_rate_pending`, `art5_missing_term_pending`, `art5_outside_term_standard_tax`, `art5_invalid_rate_over_10000_pending`, `art5_reduction_conserved`, `art5_reduction_cross_mul_bound`, `art5_zero_rate_no_reduction`, `art5_full_rate_zero_payable` |
+| 第 4、5 条：备案分级与 10,000 元原应纳税额免征/减征具体算例 | `requiresNpcStandingCommitteeFiling`, `reductionAuthorization`, `evalTaxRelief` | `art4_art5_exempt_and_filing_concrete`, `art5_reduction_calculation_concrete` |
+
+**建模边界：**本模块不建模具体补贴津贴是否属国家统一规定的事实认定、自然灾害重大损失评估及年终奖优惠衔接。与既有 `Economic/Taxation/IncomeTax.lean` 正交互补。
