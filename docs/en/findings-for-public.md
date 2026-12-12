@@ -829,6 +829,10 @@ Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input
 
 Verification of the existing rule. With 8 years of total service and 2 years with the current employer, the quota is 3 months and the observation window is 6 months. Confirmed spells of 1 and 2 months within that window exhaust the quota. Returning to work in between does not reset the total. [Provisions, proofs and scope](legal-mapping.md#medical-leave-quotas-and-accumulation-for-illness-or-non-work-injury)
 
+## Enterprise annuity allocation at the fivefold limit
+
+An employer credits RMB 10,000 to 10 participants in one period. The average is RMB 1,000. A maximum of RMB 5,000 meets the Article 18 limit exactly. Moving one fen from another account to the largest allocation raises it to RMB 5,000.01 and breaches the limit. RMB 5,001 also exceeds it. This example checks only the numerical cap. [Lean](../../CnLaw/Semantics/EnterpriseAnnuityAllocation.lean)
+
 ## Worked example of enterprise annuity vesting on changing jobs
 
 The same illustrative plan vests one eighth per completed year. After six years, RMB 3,000 of RMB 4,000 in credited employer contributions and returns vests on ordinary voluntary resignation with no other full-vesting ground. Changing only the reason to dismissal by the employer without worker fault vests all RMB 4,000 under Art. 20 item (3). Personal contributions and returns vest in both cases. Transfer or retention under Art. 22 does not change the vested amount. This is a rule check. [Lean](../../CnLaw/Semantics/EnterpriseAnnuity.lean)

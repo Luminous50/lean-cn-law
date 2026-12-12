@@ -971,6 +971,16 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 两个验收例均于 2026-06-01 入职且无例外。2026-08-05 补签的，计算 2026-07-01 至 2026-08-04，8 月 1–2 日未工作、3–4 日工作，得到 1 整月和 2 个实际工作日（`august_fifth_example`）。至 2027-06-01 仍未签的，计算 2026 年 7 月至 2027 年 5 月共 11 整月，自 2027-06-01 起适用合同拟制、可请求补订且不续计二倍工资（`anniversary_example`）。
 
+## 《企业年金办法》第 18 条个人账户分配额的五倍上限
+
+人力资源社会保障部、财政部令第 36 号，自 2018 年 2 月 1 日起施行。模型核验第 18 条第二句的数值上限。第一句要求合理确定差距，第 17 条要求按方案分配，两者另行核实。
+
+同一企业、同一期、同一组经核定的 n 名参加职工，以分计量企业缴费实际计入这些个人账户的总额 T 和最高额 M。排除个人缴费、收益及第 21 条暂未分配款。仅在当期企业缴费全部计入这组账户时，才可直接使用缴费总额。任一事实缺失、n = 0、M > T 或 T > M × n 时待核。人数为正、全部入账额为零时满足乘积不等式。
+
+对一致的输入，`compliant_iff` 和 `exceeds_iff` 以 M × n ≤ 5 × T 和严格超出区分结果，无需舍入平均额。固定人数和总额，降低最高额且数据仍可实现时保持合规。在最高额增加一分仍不超过总额的前提下，恰好跨过上限的充要条件为 M × n ≤ 5 × T < M × n + n（`one_fen_crossing`）。
+
+[第 18 条 / Art. 18](https://zhrsj.zhuhai.gov.cn/gkmlpt/content/2/2714/mmpost_2714680.html) · [Corpus](../corpus/enterprise_annuity_measures.md#L91) · [Lean](../CnLaw/Semantics/EnterpriseAnnuityAllocation.lean) · [#533](https://github.com/lean-cn-law/lean-cn-law/issues/533)
+
 ## 《企业年金办法》第 19–22 条：权益归属与换岗账户处理
 
 人力资源社会保障部、财政部令第 36 号于 2017 年 12 月 18 日公布，自 2018 年 2 月 1 日起施行。第 32 条同时废止《企业年金试行办法》，并要求不一致的既有方案自施行之日起一年内变更。本次锁定整部 32 条正式文本，语义核验只覆盖第 19–22 条。 [人社部规章库 PDF](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230641789213268.pdf) · [中国政府网转载](https://www.gov.cn/zhengce/2022-08/31/content_5711313.htm) · [锁定语料](../corpus/enterprise_annuity_measures.md) · [Lean 模块](../CnLaw/Semantics/EnterpriseAnnuity.lean) · [认领 #303](https://github.com/lean-cn-law/lean-cn-law/issues/303)

@@ -179,6 +179,12 @@ def main : IO Unit := do
   IO.println s!"    - 调解仲裁法第27条欠薪算例（在职、终止满一年截止前、次日）：{repr wages}"
   IO.println s!"    - 同条普通争议算例（期内中断、中止92天、届满后才主张）：{repr adjustments}"
 
+  let allocationResult := fun highest =>
+    match CnLaw.Semantics.EnterpriseAnnuityAllocation.check (some ⟨10, 1000000, highest⟩) with
+    | some true => "合规"
+    | some false => "超限"
+    | none => "待核"
+  IO.println s!"    - 企业年金第18条五倍上限：10人当期企业缴费入账合计10,000元，最高5,000元时{allocationResult 500000}，最高5,000.01元时{allocationResult 500001}。"
   let plan := CnLaw.Semantics.EnterpriseAnnuity.VestingPlan.exampleEightYears
   let annuity := CnLaw.Semantics.EnterpriseAnnuity.exampleBalances
   let resigned := CnLaw.Semantics.EnterpriseAnnuity.settle plan 72 [] annuity

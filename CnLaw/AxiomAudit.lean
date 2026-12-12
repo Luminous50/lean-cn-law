@@ -2055,6 +2055,16 @@ import CnLaw
 -- Enterprise annuity vesting and account treatment under Articles 19–22.
 #print axioms CnLaw.Generated.enterprise_annuity_measures_numbering_ok
 #print axioms CnLaw.Generated.enterprise_annuity_measures_increasing_ok
+#print axioms CnLaw.Semantics.EnterpriseAnnuityAllocation.source_exists
+#print axioms CnLaw.Semantics.EnterpriseAnnuityAllocation.pending_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuityAllocation.zero_participants
+#print axioms CnLaw.Semantics.EnterpriseAnnuityAllocation.compliant_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuityAllocation.exceeds_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuityAllocation.zero_total
+#print axioms CnLaw.Semantics.EnterpriseAnnuityAllocation.lower_highest
+#print axioms CnLaw.Semantics.EnterpriseAnnuityAllocation.one_fen_crossing
+#print axioms CnLaw.Semantics.EnterpriseAnnuityAllocation.exact_boundary
+#print axioms CnLaw.Semantics.EnterpriseAnnuityAllocation.ten_participants
 #print axioms CnLaw.Semantics.EnterpriseAnnuity.agreed_rate_without_ground
 #print axioms CnLaw.Semantics.EnterpriseAnnuity.agreed_rate_nondecreasing
 #print axioms CnLaw.Semantics.EnterpriseAnnuity.from_outset_full

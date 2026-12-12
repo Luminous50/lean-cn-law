@@ -971,6 +971,16 @@ Inputs use consecutive Gregorian day ordinals. The first chargeable day, the ann
 
 Both acceptance examples begin employment on 2026-06-01 with no exception. Signing on 2026-08-05 sets the period to 2026-07-01 through 2026-08-04. With no work on August 1–2 and actual work on August 3–4, the result is 1 full month and 2 actual workdays (`august_fifth_example`). If still unsigned on 2027-06-01, the period covers 11 full months from July 2026 through May 2027. From 2027-06-01 an open-ended contract is deemed to exist, the worker may still request a written contract, and no further double wages accrue on this basis (`anniversary_example`).
 
+## Enterprise Annuity Measures, Article 18 — five times the average
+
+Order No. 36 of the Ministry of Human Resources and Social Security and the Ministry of Finance, effective February 1, 2018. The second sentence caps the highest credit. The first sentence separately requires a reasonable spread. The model leaves that assessment and compliance with the plan under Article 17 to review.
+
+For one employer, period and confirmed group of n participants, T is the sum of employer contributions credited to their individual accounts and M is the largest such credit, in fen. Exclude employee contributions, returns and unallocated amounts under Article 21. Use the full employer contribution only if fully credited to this group. If any fact is missing, n = 0, M > T or T > M × n, the result is pending review. With positive headcount and all credits zero, the product test passes.
+
+For consistent inputs, `compliant_iff` and `exceeds_iff` distinguish M × n ≤ 5 × T from strict excess without rounding the average. At fixed n and T, reducing M preserves compliance while the figures remain feasible. Increasing M by one fen within T crosses the limit exactly when M × n ≤ 5 × T < M × n + n (`one_fen_crossing`).
+
+[第 18 条 / Art. 18](https://zhrsj.zhuhai.gov.cn/gkmlpt/content/2/2714/mmpost_2714680.html) · [Corpus](../../corpus/enterprise_annuity_measures.md#L91) · [Lean](../../CnLaw/Semantics/EnterpriseAnnuityAllocation.lean) · [#533](https://github.com/lean-cn-law/lean-cn-law/issues/533)
+
 ## Enterprise annuity vesting and account treatment under Articles 19–22
 
 The Ministry of Human Resources and Social Security and Ministry of Finance promulgated Order No. 36 on December 18, 2017, effective February 1, 2018. Article 32 repealed the Trial Measures on that date and gave inconsistent existing plans one year from that date to amend. The corpus pins all 32 articles. The model covers Articles 19–22 only. [Ministry PDF](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230641789213268.pdf) · [Central government republication](https://www.gov.cn/zhengce/2022-08/31/content_5711313.htm) · [Pinned text](../../corpus/enterprise_annuity_measures.md) · [Lean module](../../CnLaw/Semantics/EnterpriseAnnuity.lean) · [Issue #303](https://github.com/lean-cn-law/lean-cn-law/issues/303)
