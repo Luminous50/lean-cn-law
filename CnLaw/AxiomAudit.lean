@@ -730,6 +730,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborArbitrationFinality.group_above_iff
 #print axioms CnLaw.Semantics.LaborArbitrationFinality.sum_above_but_items_within
 #print axioms CnLaw.Semantics.LaborArbitrationFinality.wages_and_compensation_example
+#print axioms CnLaw.Semantics.LaborAwardEffect.scope_iff
+#print axioms CnLaw.Semantics.LaborAwardEffect.ineffective_iff
+#print axioms CnLaw.Semantics.LaborAwardEffect.effective_iff
+#print axioms CnLaw.Semantics.LaborAwardEffect.pending_iff
+#print axioms CnLaw.Semantics.LaborAwardEffect.mustAccept_iff
+#print axioms CnLaw.Semantics.LaborAwardEffect.acceptance_pending_iff
+#print axioms CnLaw.Semantics.LaborAwardEffect.three_workers_example
 #print axioms CnLaw.Semantics.LaborDispute.education_service_outside_scope_all
 #print axioms CnLaw.Semantics.LaborDispute.education_service_keeps_scope_and_discretion
 #print axioms CnLaw.Semantics.LaborDispute.work_injury_recovery_membership
