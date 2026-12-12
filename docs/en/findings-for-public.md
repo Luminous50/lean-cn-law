@@ -1208,3 +1208,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Does learning the filing period always leave six months after omitted notice?
+
+Suppose a direct challenge is available and the authority gave no notice of the filing period. You knew the contents and the implementing authority on the day of the act. You learned of the filing period ten months later and had no reason to know it earlier. Six more months would take you to month 16, but the one-year cap comes first. Within the ordinary five-year limit, filing at 11 months is timely and at 13 months is late. This checks time alone and assumes no special period, excluded time, extension or holiday adjustment. [Rules and scope](legal-mapping.md#knowledge-and-outer-limits-for-direct-administrative-actions)

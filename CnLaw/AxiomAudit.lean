@@ -2981,3 +2981,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
+-- Direct administrative filing periods (Arts. 46, 48 and 法释〔2026〕3号).
+#print axioms CnLaw.Semantics.DirectAdminFiling.anchor_eq_max
+#print axioms CnLaw.Semantics.DirectAdminFiling.unresolved_iff
+#print axioms CnLaw.Semantics.DirectAdminFiling.timely_iff
+#print axioms CnLaw.Semantics.DirectAdminFiling.correct_iff
+#print axioms CnLaw.Semantics.DirectAdminFiling.omitted_iff
+#print axioms CnLaw.Semantics.DirectAdminFiling.unaware_iff
+#print axioms CnLaw.Semantics.DirectAdminFiling.annual_binds
+#print axioms CnLaw.Semantics.DirectAdminFiling.last_day
+#print axioms CnLaw.Semantics.DirectAdminFiling.past_deadline
+#print axioms CnLaw.Semantics.DirectAdminFiling.outer_bar
+#print axioms CnLaw.Semantics.DirectAdminFiling.knowledge_too_late
+#print axioms CnLaw.Semantics.DirectAdminFiling.outer_binds
