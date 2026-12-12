@@ -2484,6 +2484,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.OccupationalAnnuity.fund_cannot_repeat
 #print axioms CnLaw.Semantics.OccupationalAnnuity.ten_thousand_yuan_postings
 
+-- Occupational annuity, Article 8.
+#print axioms CnLaw.Semantics.OccupationalAnnuityTransfer.unresolved_iff
+#print axioms CnLaw.Semantics.OccupationalAnnuityTransfer.transfer_iff
+#print axioms CnLaw.Semantics.OccupationalAnnuityTransfer.retention_iff
+#print axioms CnLaw.Semantics.OccupationalAnnuityTransfer.balance_preserved
+#print axioms CnLaw.Semantics.OccupationalAnnuityTransfer.zero_and_one_fen
+#print axioms CnLaw.Semantics.OccupationalAnnuityTransfer.enterprise_example
+
 -- Integrated from PR #328
 #print axioms CnLaw.Generated.shanghai_resident_pension_implementation_numbering_ok
 #print axioms CnLaw.Generated.shanghai_resident_pension_implementation_increasing_ok

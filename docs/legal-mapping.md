@@ -1094,6 +1094,14 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 财会〔2021〕19 号自 2022 年 1 月 1 日起施行。附件第三（一）区分未记实前备查登记本息与记实时按实收金额确认缴费收入。附件明细科目 40010202、40010203 另涵盖政策调整以及退休以外的记实情形，本模型不处理这些路径。[财政部印发通知](https://kjs.mof.gov.cn/zt/zfkjzz/fylkj/202109/t20210910_3752030.htm) · [会计处理规定附件](https://kjs.mof.gov.cn/zt/zfkjzz/fylkj/202109/P020210910543309722538.pdf)
 
+## 调入企业时的职业年金账户
+
+[国办发〔2015〕18 号](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201504/t20150406_1213145.htm)于 2015 年 3 月 27 日印发，依第 16 条自 2014 年 10 月 1 日起实施。[第 8 条](../corpus/occupational_annuity_measures.md)首句说明可以随同转移，后两句明确去向。新单位已建立职业年金或企业年金制度，资金随同转移（`transfer_iff`）。升学、参军、失业期间或新单位两种制度均未实行，由原管理机构继续管理运营（`retention_iff`）。情形未查明时不作判断（`unresolved_iff`）。
+
+[人社部规〔2017〕1 号第六部分](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202008/t20200818_1985413.html)和[人社厅发〔2017〕7 号第 5、10、11、15、17 条](https://jlsi.jl.gov.cn/zcfgjjd/qyzgylbx/201703/t20170315_7261965.html)区分账户去向与基金划转。调入已建企业年金的企业，由原参保单位或参保人员申请，涉及补记、记实的先完成相关业务，赎回资金划至企业年金受托财产托管账户。保留账户仍须按规定办理适用的补记、记实。省内机关事业单位之间流动在特定情形下只转关系、不转基金。[人社厅函〔2026〕89 号第 11、13 条](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=106448)对两种年金互转援引上述 2017 年规定，自 2027 年 1 月 1 日起实施。
+
+[模型](../CnLaw/Semantics/OccupationalAnnuityTransfer.lean)以整数分追踪已核定的全部资金（`balance_preserved`、`zero_and_one_fen`），不认定参保资格、不计算收益、不模拟实际结算。`enterprise_example` 以 8,000,000 分核验调入已建企业年金的企业及两种制度均未实行时的两种结果。[认领 #593](https://github.com/lean-cn-law/lean-cn-law/issues/593)
+
 ## 城乡养老保险制度衔接暂行办法第 5–7 条
 
 [财政部发布的办法](https://www.mof.gov.cn/gp/xxgkml/shbzs/201403/t20140304_2512271.htm)为人社部发〔2014〕17 号，2014 年 2 月 24 日印发，第 11 条规定自 2014 年 7 月 1 日起施行。[锁定语料](../corpus/pension_system_transition.md)收录正文 11 条，生成骨架为 `CnLaw.Generated.PensionSystemTransition`，条号检查见 `pension_system_transition_numbering_ok`。语义见 [PensionSystemTransition.lean](../CnLaw/Semantics/PensionSystemTransition.lean)。
