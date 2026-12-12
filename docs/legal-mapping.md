@@ -4993,3 +4993,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 1191–1193 条：100,000 元追偿、劳务派遣、自身受损分担与承揽选任过错具体算例 | `employerRecoveryCeilingFen`, `providerSelfBurdenFen`, `orderingPartyLiable` | `art1191_1192_employer_and_service_concrete`, `art1193_contracting_fault_concrete` |
 
 **建模边界：**本模块不建模“执行工作任务”、一般过失与重大过失的个案事实认定，不建模劳务派遣单位与定作人承担“相应的责任”的具体比例裁量，亦不建模第三人致提供劳务一方损害时接受劳务一方补偿数额的裁量。与既有 `LiabilityBoundaries.lean`、`MultipleTortfeasors.lean`、`PersonalInjuryDamages.lean` 及 `TrafficCompensationOrder.lean` 条文不重叠、分工互补。
+
+---
+
+## 《民法典》网络侵权通知、反通知期限闭环与连带责任（`CnLaw/Semantics/CivilCommercial/Tort/OnlineInfringeNoticeLoop.lean`）
+
+语料依据：`corpus/civil_code_tort.md`（第一千一百九十五条至第一千一百九十七条，第 99–109 行）及 `corpus/civil_code_general.md`（第二百零一条第一款，第 803 行，全条逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1195 条第 1–3 款、第 1197 条：有效通知要件、及时采取措施免于扩大部分连带、扩大部分与全部损害连带、损害总额守恒、`none` 扩大损害保留及错误通知责任 | `InfringeNotice`, `isValidNotice`, `PlatformLiabilityCase`, `totalDamageFen`, `art1195JointLiabilityOnExpansion`, `art1197FullJointLiability`, `platformJointLiabilityAmountFen`, `rightHolderWrongfulNoticeLiable` | `art1195_valid_notice_iff`, `art1195_timely_measures_exempts_expansion_joint`, `art1195_untimely_measures_expansion_joint_iff`, `art1195_damage_conservation`, `art1195_expanded_none_preserved`, `art1195_wrongful_notice_liable_iff`, `art1197_full_joint_liability_iff` |
+| 第 1196 条、第 201 条第 1 款：有效反通知要件、次日起算 15 日期间守恒、`none` 未收到投诉/起诉通知届满终止措施及期内通知阻却终止 | `CounterNotice`, `isValidCounterNotice`, `defaultCounterNoticeWindowDays`, `counterNoticeWindowStartDay`, `counterNoticeWindowEndDay`, `isWithinCounterNoticeWindow`, `counterNoticeWindowLength`, `CounterNoticeLoopCase`, `receivedTimelyComplaintOrSuit`, `mustTerminateMeasures` | `art1196_valid_counter_notice_iff`, `art1196_art201_window_excludes_forward_day`, `art1196_art201_window_start_and_end_in`, `art1196_window_length_conserved`, `art1196_none_complaint_after_window_terminates`, `art1196_timely_complaint_blocks_termination`, `art1196_within_window_not_yet_terminate` |
+| 第 1195–1197 条、第 201 条第 1 款：30,000 元 + 20,000 元损害分层与第 100–116 日反通知期间具体算例 | `platformJointLiabilityAmountFen`, `isWithinCounterNoticeWindow`, `mustTerminateMeasures` | `art1195_1197_damage_and_notice_concrete`, `art1196_fifteen_day_window_concrete` |
+
+**建模边界：**本模块不建模“初步证据”“及时”“必要措施”“知道或者应当知道”的个案事实认定，不建模第 203 条末日遇法定休假日顺延（由 `CivilTimeLimits.lean` 参数化 `Calendar` 另行核验，个案适用的末日调整须另行核定），亦不建模第 1195 条第 3 款“法律另有规定的，依照其规定”所涉《电子商务法》恶意错误通知加倍赔偿。第 1196 条第 2 款原文为“合理期限内”，本模块将期限日数参数化并提供实务通行的 15 日默认口径。与既有 `LiabilityBoundaries.lean`、`MultipleTortfeasors.lean`、`PersonalInjuryDamages.lean` 及 `TrafficCompensationOrder.lean` 条文不重叠、分工互补。

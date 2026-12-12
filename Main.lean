@@ -1432,4 +1432,5 @@ def main : IO Unit := do
   CnLaw.Semantics.EstatePartitionFirst.demoOutput
   CnLaw.Semantics.GuardianLiabilityStructure.demoOutput
   CnLaw.Semantics.EmployerLiabilityMatrix.demoOutput
+  CnLaw.Semantics.OnlineInfringeNoticeLoop.demoOutput
   IO.println "======================================================================"
