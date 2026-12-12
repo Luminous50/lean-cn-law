@@ -40,6 +40,21 @@ private def formatExactFen (num den : Nat) : String :=
     let g := Nat.gcd num den
     s!"{num / g}/{den / g} 分"
 
+open CnLaw.Semantics.PensionOverpaymentRecovery in
+private def showPensionOverpaymentRecovery : IO Unit := do
+  let debt := some (⟨1, 480_000⟩ : Debt)
+  let repayment : Recovery := ⟨1, 1, .repayment, 180_000⟩
+  let offset (amount : Nat) : Recovery := ⟨1, 2, .offset, amount⟩
+  let remaining (history : List (Option Recovery)) :=
+    (reconcile debt (some history)).map Ledger.remainingFen
+  let afterRepayment := remaining [some repayment]
+  let excessive := remaining [some repayment, some (offset 350_000)]
+  let settled := remaining [some repayment, some (offset 300_000)]
+  IO.println "\n[社会保险经办条例第46条] 基本养老金多领款回收"
+  IO.println s!"  退回 1,800 元后的余额：{afterRepayment.map formatFen |>.getD "待核"}"
+  IO.println s!"  抵扣 3,500 元：{excessive.map formatFen |>.getD "拦截"}"
+  IO.println s!"  抵扣 3,000 元后的余额：{settled.map formatFen |>.getD "待核"}"
+
 open CnLaw.Semantics.EmployeePensionPaymentMonths in
 private def showEmployeePensionPaymentMonths : IO Unit := do
   IO.println "国发〔2005〕38号第六部分及附件：职工个人账户养老金月标准"
@@ -608,6 +623,7 @@ def main : IO Unit := do
   IO.println s!"    - 经书面告知并由本人书面确认：{describeAccount (assessAccount confirmed)}。"
 
   showEmployeePensionPaymentMonths
+  showPensionOverpaymentRecovery
   showDispatchRatio
   IO.println "《民法典》第301/305-306条按份共有处分门槛与优先购买权分层期限"
   IO.println s!"    - 100份中66份 vs 67份处分: {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 66, 100, 0, 0⟩} vs {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 67, 100, 0, 0⟩}"

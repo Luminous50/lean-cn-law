@@ -1761,3 +1761,15 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 549 条：债务人向受让人的抵销依据（先于/同时到期或同一合同）、到期比较悬崖、抵销金额守恒 | `SetoffWindow`, `canAssertSetoffAgainstAssignee`, `setoffExtinguishedAmount`, `remainingDebtorClaim`, `remainingAssignedDebt` | `art549_earlier_or_same_due_allows_setoff`, `art549_same_contract_allows_later_due_setoff`, `art549_later_due_without_same_contract_bars_setoff`, `art549_setoff_gate_iff`, `art549_setoff_concrete_threestate`, `art549_setoff_amount_conserved`, `art549_no_setoff_without_eligibility`, `art549_setoff_amount_concrete` |
 
 **建模边界：**期间按自然整日序数近似（与 `CivilTimeLimits.lean`、`DivorceCoolingOff.lean` 口径一致），"通知到达日当日即发生清偿对象切换"为本模块口径；转让通知的形式与到达认定（第 137 条）、债权转让合同自身效力、部分/多重转让顺位、第 550 条履行费用负担及抵销权行使方式（第 568 条第 2 款）属外部核定。与同批 `StatutoryOffset.lean`（第 568–569 条一般抵销）分工：第 549 条为转让场景特别抵销权，两模块条文不重叠；与既有 `AssignedClaimSetoff.lean`（第 549 条证据待核式依据判断）接口不同、结论一致、互为补充；`MortgagePriority.lean`/`SuretyshipContract.lean` 中"债权转让"为负面范围声明。
+## 多领基本养老金的退回与抵扣
+
+《社会保险经办条例》第 46 条自 2023 年 12 月 1 日起施行。个人多享受社会保险待遇，由经办机构责令退回。难以一次性退回时，条文规定可签订还款协议分期退回，或从后续待遇、个人账户余额中抵扣。语料收录第 46 条全条，定位为第 1 款 `[1]`。同条例第 55 条另行规定骗取社会保险基金支出的责任。上海经办公告明确在相关款项结算时抵扣未退回部分，可作为实务参照。[国务院令第 765 号](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html) · [国家行政法规库](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) · [锁定语料](../corpus/social_insurance_administration_article_46.md) · [上海经办公告](https://rsj.sh.gov.cn/tsbjhzsgg_17345/20260928/a4cf7a3fc1bf440fafe20f07ed27bef1.html)
+
+| 条款与核验范围 | 模型与定理 |
+|---|---|
+| 第 46 条第 1 款，锁定条号及款位 | `source_article` |
+| 账本绑定债务标识，按整数分逐笔核算同一笔债务。余额与已入账金额之和恒等于核定多领额，两种渠道共用交易标识，每个标识最多入账一次。 | `reconcile`、`reconcile_accounting` |
+| 核定债务、完整流水或单笔关键事实缺失则待核。错配债务、重复标识、零金额及超额流水拦截入账。余额为零后拦截任何入账，差一分即超额。 | `missing_facts_pending`、`incomplete_entry_pending`、`post_rejected_iff`、`post_balance_boundary`、`zero_balance_blocks_post` |
+| 核定 4,800 元，先退回 1,800 元，余额 3,000 元。再报 3,500 元全额抵扣则拦截，恰抵扣 3,000 元则清零。重复报送首笔交易也拦截。 | `updated_balance_examples` |
+
+经办方提供按发生顺序排列的完整流水，为同一笔资金变动分配统一且稳定的交易标识，并预先核定债务归属、渠道和金额。模型校验账务守恒，抵扣来源的合法性、每期抵扣比例或金额、还款协议效力和骗领认定由模型外核实。余额是账务上限，具体抵扣额还取决于适用规则及已核定的事实。本专题核验现行规则的账务边界。[Lean 模型](../CnLaw/Semantics/PensionOverpaymentRecovery.lean) · [认领 #462](https://github.com/lean-cn-law/lean-cn-law/issues/462)

@@ -7,6 +7,16 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Social Insurance Administration Regulations, Article 46
+#print axioms CnLaw.Semantics.PensionOverpaymentRecovery.source_article
+#print axioms CnLaw.Semantics.PensionOverpaymentRecovery.post_rejected_iff
+#print axioms CnLaw.Semantics.PensionOverpaymentRecovery.reconcile_accounting
+#print axioms CnLaw.Semantics.PensionOverpaymentRecovery.missing_facts_pending
+#print axioms CnLaw.Semantics.PensionOverpaymentRecovery.incomplete_entry_pending
+#print axioms CnLaw.Semantics.PensionOverpaymentRecovery.post_balance_boundary
+#print axioms CnLaw.Semantics.PensionOverpaymentRecovery.zero_balance_blocks_post
+#print axioms CnLaw.Semantics.PensionOverpaymentRecovery.updated_balance_examples
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff
@@ -420,6 +430,8 @@ import CnLaw
 #print axioms CnLaw.Generated.social_insurance_law_increasing_ok
 #print axioms CnLaw.Generated.enterprise_pension_survivor_measures_numbering_ok
 #print axioms CnLaw.Generated.enterprise_pension_survivor_measures_increasing_ok
+#print axioms CnLaw.Generated.social_insurance_administration_article_46_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_administration_article_46_increasing_ok
 #print axioms CnLaw.Generated.unemployment_insurance_regulation_numbering_ok
 #print axioms CnLaw.Generated.unemployment_insurance_regulation_increasing_ok
 #print axioms CnLaw.Generated.unemployment_benefit_measures_numbering_ok
