@@ -1220,3 +1220,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Must a major administrative reconsideration case still be heard if the applicant refuses to attend?
+
+Under ordinary procedure, a hearing is mandatory if the case is major, difficult or complex. Suppose the applicant in a major case received notice and refuses to attend without justification. Article 51(2) of the Administrative Reconsideration Law deems the hearing right waived. Article 6 of the Ministry of Justice measures on ordinary reconsideration hearings requires the institution to proceed in absentia. The refusal leaves the duty under Article 50(1) intact.
+
+`ReconsiderationHearing.refusal_preserves_mandate` proves this relationship. Absence alone does not establish unjustified refusal.

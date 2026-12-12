@@ -3000,3 +3000,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+#print axioms CnLaw.Semantics.ReconsiderationHearing.mandatory_iff
+#print axioms CnLaw.Semantics.ReconsiderationHearing.discretionary_iff
+#print axioms CnLaw.Semantics.ReconsiderationHearing.noGround_iff
+#print axioms CnLaw.Semantics.ReconsiderationHearing.absence_effects
+#print axioms CnLaw.Semantics.ReconsiderationHearing.refusal_preserves_mandate
+#print axioms CnLaw.Semantics.ReconsiderationHearing.preparation_iff
+#print axioms CnLaw.Semantics.ReconsiderationHearing.shortfall
+#print axioms CnLaw.Semantics.ReconsiderationHearing.substitution_iff
+#print axioms CnLaw.Semantics.ReconsiderationHearing.personal_attendance
+#print axioms CnLaw.Semantics.ReconsiderationHearing.major_boundary
