@@ -7,6 +7,23 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Company Law, Articles 61–63 (LLC extraordinary meetings).
+#print axioms CnLaw.Semantics.CompanyMeeting.provisions_live
+#print axioms CnLaw.Semantics.CompanyMeeting.rejected_iff
+#print axioms CnLaw.Semantics.CompanyMeeting.triggered_iff
+#print axioms CnLaw.Semantics.CompanyMeeting.untriggered_iff
+#print axioms CnLaw.Semantics.CompanyMeeting.chair_iff
+#print axioms CnLaw.Semantics.CompanyMeeting.vice_iff
+#print axioms CnLaw.Semantics.CompanyMeeting.elected_iff
+#print axioms CnLaw.Semantics.CompanyMeeting.pending_iff
+#print axioms CnLaw.Semantics.CompanyMeeting.supervisors_iff
+#print axioms CnLaw.Semantics.CompanyMeeting.self_iff
+#print axioms CnLaw.Semantics.CompanyMeeting.below_iff
+#print axioms CnLaw.Semantics.CompanyMeeting.proposal_independent
+#print axioms CnLaw.Semantics.CompanyMeeting.directors_only
+#print axioms CnLaw.Semantics.CompanyMeeting.candidate_minimum
+#print axioms CnLaw.Semantics.CompanyMeeting.meeting_examples
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff

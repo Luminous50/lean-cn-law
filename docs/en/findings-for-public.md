@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can two directors require an extraordinary meeting and then chair it themselves?
+
+Consider a multi-shareholder LLC with both boards, after its first shareholders’ meeting. Under [Company Law arts. 61–63](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (2023 revision effective 1 July 2024), a proposal by two of six directors requires an extraordinary meeting. When the board convenes and both the chair and vice-chair are unable to act, three directors backing the same director to preside make up only half. Four suffice.
+
+If the board cannot or does not convene, the supervisory board takes over both roles. Only if it too fails to convene and chair may shareholders representing 10% of voting rights do both themselves. A group with 9% falls short. This verifies the order of authority without identifying a legislative defect.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

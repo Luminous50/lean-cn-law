@@ -128,6 +128,7 @@ import CnLaw.Semantics.CollectiveDistributionRemedies
 import CnLaw.Semantics.CompanyBoardRecusal
 import CnLaw.Semantics.CompanyForfeitureLifecycle
 import CnLaw.Semantics.CompanyLaw
+import CnLaw.Semantics.CompanyMeeting
 import CnLaw.Semantics.CompanyReservesWaterfall
 import CnLaw.Semantics.CompanyTransactions
 import CnLaw.Semantics.ConditionsFabricated
