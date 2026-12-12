@@ -842,6 +842,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Where does a second bond from the same issuer count?
+
+Under Articles 40 and 47 of the [Interim Measures for the Supervision and Administration of Pension Insurance Companies](https://app.www.gov.cn/govdata/gov/202312/16/510314/article.html), consider insurance and pension funds with prior quarter-end assets of RMB 60 million and 40 million. Their current total is RMB 120 million. At this quarter end they hold RMB 2 million and 3 million of one bond respectively. Insurance funds hold another RMB 3 million in a second bond from the same issuer. Assume the issuer is the verified legal-entity counterparty and book and counterparty balances coincide here.
+
+Both percentages use the prior RMB 100 million. The first bond accounts for **5%** (5 million / 100 million) and the entity for **8%** (8 million / 100 million). Reporting to both recipients on working day 10 after quarter end is timely. Reporting to either on day 11 is late. [Lean example](../../CnLaw/Semantics/PensionConcentration.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

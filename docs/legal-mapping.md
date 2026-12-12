@@ -528,6 +528,13 @@
 
 <!-- phase:v0.3 -->
 
+## 养老保险公司季度投资集中度与报告
+
+[《养老保险公司监督管理暂行办法》](https://app.www.gov.cn/govdata/gov/202312/16/510314/article.html)（金规〔2023〕13号，第51条规定自2023年11月25日印发之日起施行）。[PensionConcentration](../CnLaw/Semantics/PensionConcentration.lean) 假设已按第2条核定公司和受托管理的养老基金。第53条规定养老金管理公司参照适用，第52条三年过渡仅涉及业务范围变更。
+
+- 第40条第2款第1、2项。输入两个经核实、完整去重的季末持仓清单，金额为分。共同投资范围、统一资产标识及法人归属由外部核定。按固定收益类、权益类、不动产类或其他金融资产中的单一资产汇总账面余额，另按单一法人主体（交易对手）汇总余额。两项可独立查询，空匹配计零。两分子各乘100，分母同为上季末两类资金总资产之和，合计为零时返回 `none`。见 `across_funds`、`same_entity_other_asset`、`same_asset_other_entity`、`exact_percentages`、`unavailable_iff`、`current_total_irrelevant`。不判断第1款另引的监管限额。
+- 第47条。已向国务院保险监督管理机构及其派出机构报告第40条指标时，分别输入季末后工作日序号。任一为零不判定，两者均在1至10内才及时。日历、未报情形与第46条重大事项报告另查。见 `invalid_day_iff`、`timely_iff`、`late_iff`、`quarter_example`。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

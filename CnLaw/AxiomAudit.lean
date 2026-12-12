@@ -2853,3 +2853,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+
+-- Pension insurance companies, Jin Gui [2023] No. 13, Arts. 40 and 47.
+#print axioms CnLaw.Semantics.PensionConcentration.across_funds
+#print axioms CnLaw.Semantics.PensionConcentration.same_entity_other_asset
+#print axioms CnLaw.Semantics.PensionConcentration.same_asset_other_entity
+#print axioms CnLaw.Semantics.PensionConcentration.unavailable_iff
+#print axioms CnLaw.Semantics.PensionConcentration.exact_percentages
+#print axioms CnLaw.Semantics.PensionConcentration.current_total_irrelevant
+#print axioms CnLaw.Semantics.PensionConcentration.invalid_day_iff
+#print axioms CnLaw.Semantics.PensionConcentration.timely_iff
+#print axioms CnLaw.Semantics.PensionConcentration.late_iff
+#print axioms CnLaw.Semantics.PensionConcentration.quarter_example

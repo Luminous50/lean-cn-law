@@ -214,6 +214,7 @@ import CnLaw.Semantics.OwnersBallots
 import CnLaw.Semantics.OwnersVoting
 import CnLaw.Semantics.PensionAccountAbroad
 import CnLaw.Semantics.PensionBenefitLocation
+import CnLaw.Semantics.PensionConcentration
 import CnLaw.Semantics.PensionSystemTransition
 import CnLaw.Semantics.PerformanceDeposit
 import CnLaw.Semantics.PersonalInjuryDamages
