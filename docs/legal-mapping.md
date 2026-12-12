@@ -528,6 +528,14 @@
 
 <!-- phase:v0.3 -->
 
+## 单方解除劳动合同未事先通知工会的诉前补正
+
+[《劳动合同法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html)（2012 年修正，2013 年 7 月 1 日起施行）第 43 条要求用人单位事先将解除理由通知工会。[劳动争议司法解释（一）](https://www.court.gov.cn/zixun/xiangqing/282121.html)（法释〔2020〕26 号，2021 年 1 月 1 日起施行）第 47 条规定了赔偿金请求的支持条件与诉前补正例外。
+
+`CnLaw.Semantics.UnionNoticeCure.assess` 限于已建工会、解除符合第 39 条或第 40 条、未依第 43 条事先通知工会且劳动者仅据此请求违法解除赔偿金的情形。第 40 条对劳动者的书面预告或额外支付一个月工资等条件须另行核实。`assessment_iff` 区分前提缺失、明确超出范围与进入时序判断三种情形。
+
+`timing_exception_iff` 和 `timing_support_iff` 比较同一时间轴上首次有效补正与起诉的时点。严格早于起诉才排除仅据该理由的支持，同时、晚于起诉或确认未补正均支持。`timing_pending_iff` 覆盖起诉时点缺失或补正情况不明。同日先后不清用 `Cure.unknown`。补正效力与起诉时点由外部核实，模型不判断解除整体是否合法，也不计算金额。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

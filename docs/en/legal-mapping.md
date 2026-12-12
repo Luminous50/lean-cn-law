@@ -528,6 +528,14 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Curing omitted union notice before suit
+
+Article 43 of the [Labor Contract Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) (2012 amendment, effective 1 July 2013) requires advance notice of the reasons for unilateral termination to the union. Article 47 of the [SPC Labor Dispute Interpretation (I)](https://www.court.gov.cn/zixun/xiangqing/282121.html) (Fa Shi [2020] No. 26, effective 1 January 2021) governs the damages claim and the pre-suit exception.
+
+`CnLaw.Semantics.UnionNoticeCure.assess` covers an employer with an established union, termination satisfying Article 39 or 40, omission of Article 43 prior notice and a worker claiming damages for unlawful termination solely on that ground. Article 40 compliance requires separate verification, including written advance notice to the worker or an extra month’s pay. `assessment_iff` distinguishes missing prerequisites, cases outside scope and cases requiring a timing check.
+
+`timing_exception_iff` and `timing_support_iff` compare the first effective cure and filing on a common timeline. Only a strictly earlier cure defeats this ground. Simultaneous or later cure and verified absence of cure support the claim. `timing_pending_iff` covers missing filing time or uncertain cure evidence. Use `Cure.unknown` for unresolved same-day order. Effectiveness and filing time require external verification. The model leaves overall lawfulness and amounts open.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

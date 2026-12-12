@@ -7,6 +7,14 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Prior union notice and pre-suit cure (SPC Interpretation I, Article 47).
+#print axioms CnLaw.Semantics.UnionNoticeCure.source_locations_exist
+#print axioms CnLaw.Semantics.UnionNoticeCure.timing_pending_iff
+#print axioms CnLaw.Semantics.UnionNoticeCure.timing_exception_iff
+#print axioms CnLaw.Semantics.UnionNoticeCure.timing_support_iff
+#print axioms CnLaw.Semantics.UnionNoticeCure.assessment_iff
+#print axioms CnLaw.Semantics.UnionNoticeCure.june_examples
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff

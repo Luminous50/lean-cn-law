@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## What if the employer cures omitted union notice before suit?
+
+An employer with a union satisfies Article 39 of the Labor Contract Law but omits prior union notice under Article 43. The worker files on June 10 and seeks damages for unlawful termination solely on that ground. Under Article 47 of the SPC Labor Dispute Interpretation (I), an effective cure on June 9 defeats that ground. The court should support the claim if the first effective cure occurs on June 11 or absence of cure is confirmed. If both events occurred on June 10, their order still needs verification.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
