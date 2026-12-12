@@ -276,3 +276,7 @@
 国发〔2005〕38号第六部分第二段与附件的规则复算。国务院原附表与政府转载表格的 31 组数据逐项核对，正文和附表分别锁定 SHA-256。模型核验整岁范围、正除数、缺少事实、精确金额及两组算例，不增加漏洞定性或修法建议。 [议题 #361](https://github.com/lean-cn-law/lean-cn-law/issues/361) · [第三阶段条文映射](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/legal-mapping.md#职工个人账户养老金的计发月数)
 
 独立复核另用精确分数对照，交由 Lean 内核复查全表 31 项除数、93 项金额和 6 项边界算例。初审发现两项生成骨架定理未登记，已补入公理审计。
+
+## 企业年金个人缴费扣除（#596）
+
+核对[财税〔2013〕103号](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html)第一条第 2–4 项的企业年金个人缴费口径。[Lean](../CnLaw/Semantics/EnterpriseAnnuityDeduction.lean) 覆盖三倍工资封顶、4% 限额、整分临界点、零缴费、本人均资为零及拆分守恒。仅作规则核验。

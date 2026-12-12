@@ -179,6 +179,9 @@ def main : IO Unit := do
   IO.println s!"    - 调解仲裁法第27条欠薪算例（在职、终止满一年截止前、次日）：{repr wages}"
   IO.println s!"    - 同条普通争议算例（期内中断、中止92天、届满后才主张）：{repr adjustments}"
 
+  let averages : CnLaw.Semantics.EnterpriseAnnuityDeduction.Wages := ⟨1000000, 4000000, by decide⟩
+  let parts := CnLaw.Semantics.EnterpriseAnnuityDeduction.split averages 160000
+  IO.println s!"企业年金个人缴费 1600 元，计税基数 {CnLaw.Semantics.EnterpriseAnnuityDeduction.base averages} 分，暂扣除 {parts.deductible25}/25 分，并入工资薪金 {parts.wages25}/25 分"
   let plan := CnLaw.Semantics.EnterpriseAnnuity.VestingPlan.exampleEightYears
   let annuity := CnLaw.Semantics.EnterpriseAnnuity.exampleBalances
   let resigned := CnLaw.Semantics.EnterpriseAnnuity.settle plan 72 [] annuity

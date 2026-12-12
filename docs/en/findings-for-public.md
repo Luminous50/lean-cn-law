@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Why is only RMB 1,200 of a RMB 1,600 enterprise annuity contribution deductible?
+
+Suppose the prior-year monthly wage averages are RMB 10,000 for employees in the city divided into districts where the employee works and RMB 40,000 for the employee under the prescribed statistical rules. Under [Article 1 items 2–4 of Cai Shui (2013) No. 103](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html), first cap the base at RMB 30,000, then apply 4%. Of the qualifying employee contribution, RMB 1,200 is provisionally deductible from current taxable income. The remaining RMB 400 counts as current wages and salaries. The tax due is calculated separately. [Lean](../../CnLaw/Semantics/EnterpriseAnnuityDeduction.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

@@ -528,6 +528,18 @@
 
 <!-- phase:v0.3 -->
 
+## 企业年金个人缴费的计税基数与当期扣除
+
+[财税〔2013〕103号](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html)第七条规定自 2014 年 1 月 1 日起执行。[财税〔2018〕164号](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202364/content.html)第九条第（四）项自 2019 年 1 月 1 日起废止前者第三条第 1、3 项，第一条的缴费规则仍适用。第六条所引《企业年金试行办法》已于 2018 年 2 月 1 日由《企业年金办法》第 32 条废止。模型以已确认符合国家政策的企业年金个人缴费为前提。
+
+| 第一条 | 规则与 [Lean](../CnLaw/Semantics/EnterpriseAnnuityDeduction.lean) 定理 |
+|---|---|
+| 第 4 项第一段 | 本人上一年度月平均工资按国家统计局规定列入工资总额统计的项目计算。以职工工作地所在设区城市上一年度职工月平均工资的 300% 为上限。模型要求城市均资为正。 `base_uncapped`、`base_capped`、`base_one_fen` |
+| 第 2 项 | 当期个人缴费在基数 4% 以内（含等号）的部分暂从当期应纳税所得额中扣除。 `full_iff`、`first_excess_fen` |
+| 第 3 项个人部分 | 超额并入当期工资、薪金所得。两部分合计等于实缴额。 `excess`、`wages_positive_iff`、`conserved` |
+
+输入以整分计，输出以 1/25 分计，不推定申报舍入方式。第 4 项第二段的职业年金另有工资口径。单位缴费、代扣申报、领取和实际税款均在范围外。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

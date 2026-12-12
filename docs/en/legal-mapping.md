@@ -528,6 +528,18 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Enterprise annuity contributions by employees
+
+[Cai Shui (2013) No. 103](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204162/content.html) took effect on 1 January 2014 under Article 7. Article 9(4) of [Cai Shui (2018) No. 164](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202364/content.html) repealed Article 3 items 1 and 3 from 1 January 2019, leaving Article 1 on contributions intact. Article 32 of the Enterprise Annuity Measures repealed the trial measures cited in Article 6 on 1 February 2018. The model assumes a qualifying employee contribution under national policy.
+
+| Article 1 | Rule and [Lean](../../CnLaw/Semantics/EnterpriseAnnuityDeduction.lean) theorems |
+|---|---|
+| Item 4, first paragraph | Use the employee’s prior-year monthly average wage, including items counted in total wages under National Bureau of Statistics rules. Cap it at 300% of the prior-year monthly average wage of employees in the city divided into districts where the employee works. The model requires a positive city average. `base_uncapped`, `base_capped`, `base_one_fen` |
+| Item 2 | Provisionally deduct the portion up to and including 4% of the base from current taxable income. `full_iff`, `first_excess_fen` |
+| Item 3, employee portion | Include the excess in current wages and salaries. The two parts sum to the contribution. `excess`, `wages_positive_iff`, `conserved` |
+
+Inputs are whole fen. Outputs use units of 1/25 fen without assuming a filing rounding rule. Occupational annuities use a different wage definition under item 4, second paragraph. Employer contributions, withholding, filing, distributions and tax due are outside scope.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

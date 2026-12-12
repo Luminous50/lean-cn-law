@@ -2052,6 +2052,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_org_bridge_regression
 #print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_joint_evaluation
 
+-- Employee contributions under Cai Shui (2013) No. 103, Art. 1(2)–(4).
+#print axioms CnLaw.Semantics.EnterpriseAnnuityDeduction.base_uncapped
+#print axioms CnLaw.Semantics.EnterpriseAnnuityDeduction.base_capped
+#print axioms CnLaw.Semantics.EnterpriseAnnuityDeduction.base_one_fen
+#print axioms CnLaw.Semantics.EnterpriseAnnuityDeduction.full_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuityDeduction.excess
+#print axioms CnLaw.Semantics.EnterpriseAnnuityDeduction.wages_positive_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuityDeduction.conserved
+#print axioms CnLaw.Semantics.EnterpriseAnnuityDeduction.zero_payment
+#print axioms CnLaw.Semantics.EnterpriseAnnuityDeduction.zero_personal
+#print axioms CnLaw.Semantics.EnterpriseAnnuityDeduction.first_excess_fen
+#print axioms CnLaw.Semantics.EnterpriseAnnuityDeduction.example_amounts
+
 -- Enterprise annuity vesting and account treatment under Articles 19–22.
 #print axioms CnLaw.Generated.enterprise_annuity_measures_numbering_ok
 #print axioms CnLaw.Generated.enterprise_annuity_measures_increasing_ok
