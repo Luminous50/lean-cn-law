@@ -2871,3 +2871,20 @@ import CnLaw
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_before_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_simultaneous_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_after_iff
+
+-- 就业补助资金管理办法（财社〔2026〕1号）第5条第（三）项、第9、10条
+#print axioms CnLaw.Semantics.EmploymentSubsidy.rejected_iff
+#print axioms CnLaw.Semantics.EmploymentSubsidy.excluded
+#print axioms CnLaw.Semantics.EmploymentSubsidy.prior_payment
+#print axioms CnLaw.Semantics.EmploymentSubsidy.graduate_hire_iff
+#print axioms CnLaw.Semantics.EmploymentSubsidy.graduate_flexible_iff
+#print axioms CnLaw.Semantics.EmploymentSubsidy.excluded_shares
+#print axioms CnLaw.Semantics.EmploymentSubsidy.ceiling_iff
+#print axioms CnLaw.Semantics.EmploymentSubsidy.last_fen
+#print axioms CnLaw.Semantics.EmploymentSubsidy.ordinary
+#print axioms CnLaw.Semantics.EmploymentSubsidy.near_retirement
+#print axioms CnLaw.Semantics.EmploymentSubsidy.over_three_years_iff
+#print axioms CnLaw.Semantics.EmploymentSubsidy.term_bounds
+#print axioms CnLaw.Semantics.EmploymentSubsidy.hardship_hire_iff
+#print axioms CnLaw.Semantics.EmploymentSubsidy.hardship_flexible_iff
+#print axioms CnLaw.Semantics.EmploymentSubsidy.retirement_examples

@@ -1141,3 +1141,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## How much support can a flexible worker receive after paying CNY 900?
+
+Under Articles 5(3), 9 and 10 of the [Measures for the Administration of Employment Subsidy Funds](https://sbs.mof.gov.cn/zxzyzf/jybzzj/202601/t20260119_3982161.htm) (Cai She [2026] No. 1), a worker with employment difficulties who paid CNY 900 after entering flexible employment has a ceiling of CNY 600, assuming no exclusions such as duplicate unemployment insurance support for the same project. CNY 600.01 exceeds two thirds of the payment. Provincial human resources and social security departments and finance departments set the specific standards.
+
+Exactly 60 months before statutory retirement at the first assessment, the limit is 36 months. With 59 months left, an approved extension can run to retirement. It cannot provide a full 60 months. The same duration rule applies to employers hiring workers with employment difficulties. Their calculation base includes only employer payments for basic pension, basic medical and unemployment insurance and excludes the worker’s own share.
