@@ -5369,3 +5369,17 @@ Corpus source: `corpus/income_tax_law.md` (Arts. 11-12, lines 143-150, quoted ve
 | Arts. 11-12: concrete `decide` examples for calendar windows and settlement balances | `inComprehensiveWindow`, `inBusinessWindow`, `evalSettlementAmount`, `evalFilingTimeliness` | `art11_art12_window_concrete`, `art11_art12_settlement_concrete` |
 
 **Scope boundaries:** Annual tax due and prepaid tax are external assessed inputs (fen); rate brackets, annual bonus rules, itemized deductions, departmental filing waivers, and holiday deadline extensions are not modeled. Orthogonal and complementary to `Economic/Taxation/IncomeTax.lean`.
+
+---
+
+## Individual Income Tax Law Exempt Items and Reduction Rules (`CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean`)
+
+Corpus source: `corpus/income_tax_law.md` (Arts. 4-5, lines 57-88, quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 4: ten exempt items numbering conservation, injectivity, item-10 filing duty, and exemption precedence | `ExemptItem`, `exemptItemNumber`, `allExemptItems`, `requiresNpcStandingCommitteeFiling`, `evalTaxRelief`, `outcomePayableFen` | `art4_ten_exempt_items_conserved`, `art4_exempt_item_number_injective`, `art4_only_tenth_item_requires_npc_filing`, `art4_exempt_overrides_reduction`, `art4_exempt_zero_tax` |
+| Art. 5: provincial/State Council authorization and filing, pending preservation, expired-term restoration, reduction conservation, and cross-multiplication bound | `ReductionGround`, `AuthorizingBody`, `FilingBody`, `reductionAuthorization`, `calcReductionFen`, `calcPayableAfterReductionFen`, `evalTaxRelief` | `art5_provincial_grounds_authorization`, `art5_state_council_ground_authorization`, `art5_missing_rate_pending`, `art5_missing_term_pending`, `art5_outside_term_standard_tax`, `art5_invalid_rate_over_10000_pending`, `art5_reduction_conserved`, `art5_reduction_cross_mul_bound`, `art5_zero_rate_no_reduction`, `art5_full_rate_zero_payable` |
+| Arts. 4-5: concrete `decide` examples for filing tiers and 10,000 CNY reduction calculations | `requiresNpcStandingCommitteeFiling`, `reductionAuthorization`, `evalTaxRelief` | `art4_art5_exempt_and_filing_concrete`, `art5_reduction_calculation_concrete` |
+
+**Scope boundaries:** Not modeled: factual qualification of specific state subsidies/allowances, disaster loss valuation, or annual bonus preferential rules. Orthogonal and complementary to `Economic/Taxation/IncomeTax.lean`.

@@ -362,6 +362,7 @@ import CnLaw.Semantics.Economic.Taxation.EarlyRetirementTax
 import CnLaw.Semantics.Economic.Taxation.EnterpriseAnnuityDeduction
 import CnLaw.Semantics.Economic.Taxation.FiveYearLossCarryforward
 import CnLaw.Semantics.Economic.Taxation.IncomeTax
+import CnLaw.Semantics.Economic.Taxation.IndividualIncomeTaxExempt
 import CnLaw.Semantics.Economic.Taxation.LandAppreciationTail
 import CnLaw.Semantics.Economic.Taxation.NonresidentEquityInstallments
 import CnLaw.Semantics.Economic.Taxation.PersonalNotice
