@@ -4601,3 +4601,19 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 - 第 3 款。`court_iff` 核验未足额且确认未提供担保。该款未另列余额不足。征收机构可以申请人民法院扣押、查封、拍卖价值与应缴费额相当的财产，以拍卖所得抵缴。申请还需另核适用程序，包括[《行政强制法》第 53、54 条](https://www.samr.gov.cn/fgs/zcfg/art/2023/art_3dacc237ebea4f4083529f4b20141266.html)适用时的期限与催告。模型不推断法院准予执行。
 
 `balance_boundary` 核验差一分、相等及超额。缴足后两项均不成立。仍欠费时，余额或担保事实不明只令对应判断返回 `none`。担保效力由外部核实。依[人社部令第 13 号第 21、22 条](https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html)，应区分不可抗力获批缓缴与担保缓缴，不能仅凭担保推出已签协议或免收滞纳金。人社部令第 20 号已于 2021 年 12 月 22 日由[第 46 号令](https://chinajob.mohrss.gov.cn/h5/c/2022-01-30/340877.shtml)废止。
+---
+
+## 《民法典》违约损失赔偿可预见性上限（`CnLaw/Semantics/UnforeseeableDamagesCap.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 584 条，第 513 行）。本专题为现行规则正面实现核验（21 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 584 条：损失赔偿额以实际损失（含可得利益）为基数、以订约时可预见损失为上限，取低 | `foreseeabilityStandard`, `awardAmountFen`, `foreseeableCappedDamages` | `art584_award_amount_eq_min`, `art584_cap_iff`, `art584_cap_cliff_concrete`, `art584_boundary_identity` |
+| 第 584 条：可预见额度未认定（`none`）不推定，综合入口 `none` 当且仅当上限未认定 | `foreseeableCappedDamages`, `damagesAwardFen` | `art584_cap_none_no_award`, `art584_total_award_none_iff_cap_none`, `art584_total_award_none_concrete` |
+| 第 584 条：赔偿额恒不越实际损失与可预见额度（守恒/一致性） | `awardAmountFen` | `art584_award_le_actual`, `art584_award_le_foreseeable`, `art584_award_monotone_in_actual`, `art584_award_monotone_in_cap` |
+| 第 584 条：“包括合同履行后可以获得的利益”——可得利益计入赔偿基数，未确定不静默填补 | `BreachLoss`, `lossBaseFen` | `art584_lost_profit_included`, `art584_lost_profit_none_base_direct`, `art584_lost_profit_raises_base`, `art584_base_includes_direct` |
+| 第 584 条：“预见到或者应当预见到”的可预见性标准之析取 | `foreseeabilityStandard` | `art584_foreseeability_standard_iff`, `art584_foreseeability_standard_concrete` |
+| 第 584 条：综合赔偿额恒不越损失基数与可预见额度 | `damagesAwardFen` | `art584_total_award_some_iff`, `art584_total_award_le_base`, `art584_total_award_le_cap`, `art584_total_award_concrete` |
+
+**建模边界：**本模块不建模第 585 条违约金调整（`LiquidatedDamagesAdjustment.lean` 已建模违约金的增加与适当减少，并把经认定的实际损失作为参数输入，其注释仅引用第 584 条为实际损失基础；本模块不重复 585）；不建模第 563–566 条合同解除与解除后果（`ContractTermination.lean` 核验，本模块仅处理违约损失赔偿额度的上限，与解除制度不同）；不建模第 591 条减损义务、第 590 条不可抗力免责（同批其他专题）；不建模可预见性标准的个案裁量认定、可得利益的具体计算、违约与损失间因果关系的认定，以及惩罚性赔偿（本条为补偿性赔偿）。金额以分（fen）计量；本模块不计算期间，期间口径与 `CivilTimeLimits.lean` 一致。
