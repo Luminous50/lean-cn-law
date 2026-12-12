@@ -5309,3 +5309,19 @@ Corpus source: `corpus/ecological_tort_interp.md` (Arts. 5–11, 23–24, quoted
 | Arts. 5–11, 23–24: concrete `decide` examples covering regimes, cap, prior harm, and recourse | `classifyRegime`, `art7VictimCappedRecoveryFen`, `art8RemainingLiabilityFen`, `recourseAmountFen` | `art5_to_11_regime_and_art7_8_concrete`, `art23_recourse_and_punitive_bar_concrete` |
 
 **Scope boundaries:** Orthogonal and complementary to `Tort/MultipleTortfeasors.lean` (Civil Code Arts. 1168, 1170–1172); does not model restoration plan selection, pollutant forensic appraisal, or discretionary weighting of Art. 24 factors.
+
+---
+
+## Enterprise Bankruptcy Law Debt Discharge Remainder and Procedure Termination (`CnLaw/Semantics/CivilCommercial/Bankruptcy/DischargeRemainder.lean`)
+
+Corpus source: `corpus/enterprise_bankruptcy_law.md` (Arts. 43(4), 94, 106, 120, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 94, 106: discharge on completion, non-discharge while incomplete, and track symmetry | `DebtReliefTrack`, `PlanExecutionStatus`, `DebtReliefCase`, `evaluateDebtDischarge` | `art94_reorg_completed_discharges_reduced`, `art106_compromise_completed_discharges_reduced`, `art94_art106_incomplete_no_discharge`, `art94_art106_track_symmetry` |
+| Arts. 94, 106: reduction conservation, total debt conservation, and `Option Nat` preservation | `DischargeBreakdown`, `evaluateDebtDischarge` | `art94_art106_reduction_conservation`, `art94_art106_total_debt_conservation`, `art94_art106_unspecified_amount_preserves_none` |
+| Arts. 43(4), 120(1)–(2): three mandatory administrator termination petition grounds | `TerminationPetitionInput`, `isInsufficientForExpenses`, `administratorMustPetitionTermination` | `art43_insufficient_for_expenses_triggers_termination`, `art43_exact_expenses_not_insufficient`, `art120_no_distributable_assets_triggers_termination`, `art120_final_distribution_requires_report` |
+| Arts. 43(4), 120(3): 15-day court ruling period (excluding receipt day) and announcement duty | `courtRulingWithin15Days`, `announcementRequiredOnTermination` | `art43_120_ruling_deadline_excludes_request_day`, `art43_120_ruling_deadline_bounds`, `art43_120_termination_requires_announcement` |
+| Arts. 43, 94, 106, 120: concrete `decide` examples for discharge, 1-fen expense boundary, and 15-day window | `evaluateDebtDischarge`, `administratorMustPetitionTermination`, `courtRulingWithin15Days` | `art94_art106_discharge_concrete`, `art43_120_termination_and_15day_concrete` |
+
+**Scope boundaries:** Orthogonal and complementary to `Bankruptcy/Basic.lean`, `Compromise.lean`, `ReorganizationPlan.lean`, and `SupplementaryFiling.lean`; does not model supplementary distribution for unfiled claims (Art. 56), two-year post-termination additional distribution (Art. 123), or guarantor/co-debtor continuing liability exceptions (Arts. 92(3), 101, 124); holiday end-date adjustments require separate calendar verification.
