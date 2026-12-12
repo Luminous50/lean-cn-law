@@ -971,6 +971,14 @@ Inputs use consecutive Gregorian day ordinals. The first chargeable day, the ann
 
 Both acceptance examples begin employment on 2026-06-01 with no exception. Signing on 2026-08-05 sets the period to 2026-07-01 through 2026-08-04. With no work on August 1–2 and actual work on August 3–4, the result is 1 full month and 2 actual workdays (`august_fifth_example`). If still unsigned on 2027-06-01, the period covers 11 full months from July 2026 through May 2027. From 2027-06-01 an open-ended contract is deemed to exist, the worker may still request a written contract, and no further double wages accrue on this basis (`anniversary_example`).
 
+## Account fees under Article 56 of the Measures for the Administration of Enterprise Annuity Funds
+
+[Joint Order No. 11, p. 22](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229553899666697.pdf#page=22) was promulgated on 12 February 2011 and took effect on 1 May 2011 under Article 88. This model uses the text revised on 30 April 2015. First rule out any applicable change to the cap under Article 59 or overriding State Council provision under Article 87.
+
+Under paragraph 1 the enterprise establishing the plan pays separately. Paragraph 2 permits beneficiaries with retained or retiree accounts to bear the fee through deductions from their own accounts if the contract so provides. All other accounts are called ordinary here. `CnLaw.Semantics.AnnuityAccountFee` applies the same 500 fen monthly cap to both payment routes. It checks statutory permission and leaves any contractual obligation to use a particular route for separate review.
+
+Verify account status and contractual authorization externally. Combine all charges for each account in each month into exactly one row. Multiply accounts by months only for complete records with a constant account count. Otherwise use the actual number of account-months.
+
 ## Enterprise annuity vesting and account treatment under Articles 19–22
 
 The Ministry of Human Resources and Social Security and Ministry of Finance promulgated Order No. 36 on December 18, 2017, effective February 1, 2018. Article 32 repealed the Trial Measures on that date and gave inconsistent existing plans one year from that date to amend. The corpus pins all 32 articles. The model covers Articles 19–22 only. [Ministry PDF](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230641789213268.pdf) · [Central government republication](https://www.gov.cn/zhengce/2022-08/31/content_5711313.htm) · [Pinned text](../../corpus/enterprise_annuity_measures.md) · [Lean module](../../CnLaw/Semantics/EnterpriseAnnuity.lean) · [Issue #303](https://github.com/lean-cn-law/lean-cn-law/issues/303)

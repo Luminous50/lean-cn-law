@@ -179,6 +179,9 @@ def main : IO Unit := do
   IO.println s!"    - 调解仲裁法第27条欠薪算例（在职、终止满一年截止前、次日）：{repr wages}"
   IO.println s!"    - 同条普通争议算例（期内中断、中止92天、届满后才主张）：{repr adjustments}"
 
+  let feeCap := CnLaw.Semantics.AnnuityAccountFee.ceilingFen 100 12
+  IO.println s!"    - 企业年金基金管理办法第56条：100个普通账户各12个月，管理费合计上限{feeCap / 100}元。独立核验每户每月。"
+
   let plan := CnLaw.Semantics.EnterpriseAnnuity.VestingPlan.exampleEightYears
   let annuity := CnLaw.Semantics.EnterpriseAnnuity.exampleBalances
   let resigned := CnLaw.Semantics.EnterpriseAnnuity.settle plan 72 [] annuity

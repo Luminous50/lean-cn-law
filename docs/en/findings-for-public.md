@@ -829,6 +829,10 @@ Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input
 
 Verification of the existing rule. With 8 years of total service and 2 years with the current employer, the quota is 3 months and the observation window is 6 months. Confirmed spells of 1 and 2 months within that window exhaust the quota. Returning to work in between does not reset the total. [Provisions, proofs and scope](legal-mapping.md#medical-leave-quotas-and-accumulation-for-illness-or-non-work-injury)
 
+## Can an average establish compliance with the enterprise annuity account fee cap?
+
+Article 56 of the Measures for the Administration of Enterprise Annuity Funds applies to each account each month. For 100 ordinary accounts billed for 12 months each, the enterprise establishing the plan pays separately, up to RMB 6,000 in total. Two accounts charged RMB 5.01 and RMB 4.99 in one month average RMB 5, yet the first exceeds the cap. The same cap applies to contractually authorized deductions from beneficiaries’ own retained or retiree accounts.
+
 ## Worked example of enterprise annuity vesting on changing jobs
 
 The same illustrative plan vests one eighth per completed year. After six years, RMB 3,000 of RMB 4,000 in credited employer contributions and returns vests on ordinary voluntary resignation with no other full-vesting ground. Changing only the reason to dismissal by the employer without worker fault vests all RMB 4,000 under Art. 20 item (3). Personal contributions and returns vest in both cases. Transfer or retention under Art. 22 does not change the vested amount. This is a rule check. [Lean](../../CnLaw/Semantics/EnterpriseAnnuity.lean)

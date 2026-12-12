@@ -2052,6 +2052,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_org_bridge_regression
 #print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_joint_evaluation
 
+-- Enterprise annuity fund management, Article 56.
+#print axioms CnLaw.Semantics.AnnuityAccountFee.enterprise_iff
+#print axioms CnLaw.Semantics.AnnuityAccountFee.deduction_iff
+#print axioms CnLaw.Semantics.AnnuityAccountFee.accepted_bound
+#print axioms CnLaw.Semantics.AnnuityAccountFee.over_limit_rejects
+#print axioms CnLaw.Semantics.AnnuityAccountFee.total_bound
+#print axioms CnLaw.Semantics.AnnuityAccountFee.full_period_bound
+#print axioms CnLaw.Semantics.AnnuityAccountFee.attainable
+
 -- Enterprise annuity vesting and account treatment under Articles 19–22.
 #print axioms CnLaw.Generated.enterprise_annuity_measures_numbering_ok
 #print axioms CnLaw.Generated.enterprise_annuity_measures_increasing_ok
