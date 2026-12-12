@@ -5406,3 +5406,47 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 11、12 条：平闰年窗口两侧与 12,000 元应纳税额补退具体算例 | `inComprehensiveWindow`, `inBusinessWindow`, `evalSettlementAmount`, `evalFilingTimeliness` | `art11_art12_window_concrete`, `art11_art12_settlement_concrete` |
 
 **建模边界：**年度应纳税额与已预缴税额作为外部核定输入（分），不重复建模七级税率表、年终奖单独计税、专项附加扣除及部门规章汇算豁免标准，亦不建模法定节假日末日顺延调整。与既有 `Economic/Taxation/IncomeTax.lean` 正交互补。
+
+---
+
+## 《个人所得税法》免税清单与减征授权规则（`CnLaw/Semantics/Economic/Taxation/IndividualIncomeTaxExempt.lean`）
+
+语料依据：`corpus/income_tax_law.md`（第四条、第五条，第 57–88 行，逐字引用）。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 4 条：十项免征清单项号守恒、互斥性、第十项备案义务及免征优先全额免税 | `ExemptItem`, `exemptItemNumber`, `allExemptItems`, `requiresNpcStandingCommitteeFiling`, `evalTaxRelief`, `outcomePayableFen` | `art4_ten_exempt_items_conserved`, `art4_exempt_item_number_injective`, `art4_only_tenth_item_requires_npc_filing`, `art4_exempt_overrides_reduction`, `art4_exempt_zero_tax` |
+| 第 5 条：省级/国务院分级授权与备案、未核定保留、超期恢复全额纳税、减征守恒与精确整数交叉相乘上界 | `ReductionGround`, `AuthorizingBody`, `FilingBody`, `reductionAuthorization`, `calcReductionFen`, `calcPayableAfterReductionFen`, `evalTaxRelief` | `art5_provincial_grounds_authorization`, `art5_state_council_ground_authorization`, `art5_missing_rate_pending`, `art5_missing_term_pending`, `art5_outside_term_standard_tax`, `art5_invalid_rate_over_10000_pending`, `art5_reduction_conserved`, `art5_reduction_cross_mul_bound`, `art5_zero_rate_no_reduction`, `art5_full_rate_zero_payable` |
+| 第 4、5 条：备案分级与 10,000 元原应纳税额免征/减征具体算例 | `requiresNpcStandingCommitteeFiling`, `reductionAuthorization`, `evalTaxRelief` | `art4_art5_exempt_and_filing_concrete`, `art5_reduction_calculation_concrete` |
+
+**建模边界：**本模块不建模具体补贴津贴是否属国家统一规定的事实认定、自然灾害重大损失评估及年终奖优惠衔接。与既有 `Economic/Taxation/IncomeTax.lean` 正交互补。
+
+---
+
+## 《民法典》离婚家务劳动经济补偿要件与资产守恒（`CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicCompensation.lean`）
+
+语料依据：`corpus/civil_code_family.md`（第一千零八十八条，第 231 行，全条逐字引用）。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1088 条：三项明文举示例项计数守恒、补偿请求权充要要件及未请求排除 | `ExtraDutyProfile`, `enumeratedDutyCount`, `untriggeredEnumeratedCount`, `hasHeavierDuty`, `compensationRightArises`, `compensationDutyTriggered` | `art1088_enumerated_duty_partition_conserved`, `art1088_each_duty_establishes_right`, `art1088_right_iff`, `art1088_not_divorcing_no_right`, `art1088_no_extra_duty_no_right`, `art1088_unrequested_no_duty` |
+| 第 1088 条：协议优先、协议不成人民法院判决兜底及 `Option Nat` 未决保留 | `CompensationPath`, `DivorceCompensationCase`, `compensationPath`, `determinedCompFen` | `art1088_no_duty_path_and_none`, `art1088_agreement_precedence_path`, `art1088_agreement_fixes_amount`, `art1088_court_fallback_path`, `art1088_unfixed_court_preserves_none`, `art1088_court_fixes_amount` |
+| 第 1088 条：支付上限、双方总资产守恒与增减等额对称 | `actualPaidFen`, `claimantAssetsAfterFen`, `obligorAssetsAfterFen` | `art1088_paid_le_obligor_assets`, `art1088_both_parties_assets_conserved`, `art1088_transfer_symmetry` |
+| 第 1088 条：要件两态与协议/判决/未决资产守恒具体算例 | `compensationDutyTriggered`, `compensationPath`, `claimantAssetsAfterFen`, `obligorAssetsAfterFen` | `art1088_prerequisites_concrete`, `art1088_agreement_court_conservation_concrete` |
+
+**建模边界：**本模块不建模家务劳动价值裁量细则、负担较多义务的程度认定及分期/实物折抵方式。与第四批 `DivorceEconomicAid.lean`（第 1090 条经济帮助）及 `DivorceDamagesList.lean`（第 1091 条损害赔偿）正交分工。
+
+---
+
+## 《民法典》离婚时夫妻共同财产分割原则与总额守恒（`CnLaw/Semantics/CivilCommercial/Family/DivorcePropertyDivision.lean`）
+
+语料依据：`corpus/civil_code_family.md`（第 1087 条，第 227、229 行，全条逐字引用）。本专题为现行规则正面核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1087 条第 1 款前段：协议优先处理原则与协议分割总额守恒 | `evalDivorceDivision` | `art1087_agreement_priority_over_care_tilt`, `art1087_agreement_conserved` |
+| 第 1087 条第 1 款后段：照顾子女、女方和无过错方权益倾斜、计分上界与方向互斥 | `CareFactors`, `careScore`, `respectsCarePrinciple` | `art1087_care_tilt_favoring_A_requires_more`, `art1087_care_tilt_favoring_B_requires_more`, `art1087_care_score_bounded`, `art1087_care_tilt_antireflexive`, `art1087_single_care_factor_grants_advantage` |
+| 共同财产总额分配守恒、总额不守恒拦截与第 1087 条第 2 款家庭土地承包经营权益保护 | `DivisionVerdict`, `evalDivorceDivision` | `art1087_judgment_conserved`, `art1087_any_approved_conserved`, `art1087_mismatch_sum_rejected`, `art1087_land_right_unprotected_rejected` |
+| `Option Nat` 未查明数额隔离与 100 万元共同财产 1 分精度具体算例 | `DivorceDivisionCase` | `art1087_total_none_undetermined`, `art1087_agreement_missing_shares_undetermined`, `art1087_judgment_missing_shares_undetermined`, `art1087_agreement_and_conservation_concrete`, `art1087_court_tilt_and_land_right_concrete` |
+
+**建模边界：**本模块与既有 `HiddenCommonPropertyPenalty.lean`（第 1092 条隐藏转移少分不分）及 `SpousalProperty.lean`（第 1062、1063、1065 条财产归属）正交；不建模具体倾斜比例的酌定幅度、离婚财产分割协议可撤销事由（《婚姻家庭编解释（一）》第 70 条）以及土地承包经营权折价补偿的具体评估方法。
