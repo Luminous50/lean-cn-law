@@ -528,6 +528,14 @@
 
 <!-- phase:v0.3 -->
 
+## 破产受理时的到期日与计息终点
+
+[《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年通过，依第 136 条自 2007 年 6 月 1 日起施行）第 44 条以受理时享有债权为程序起点。第 46 条第 1 款处理未到期债权，第 2 款规定附息债权自受理时起停息。两款分别作用于到期日和利息，即使债权已经到期，也要单独核对有效计息期间。
+
+`CnLaw/Semantics/BankruptcyInterest.lean` 仅处理受理日前成立、受理时仍存续的无担保普通附息金钱债权。债权性质、正数本金和固定日息（分）、有效计息区间均由外部核定。排除第 42 条共益债务、受理后新融资和附条件债权（第 47 条允许申报）。[破产法司法解释（三）](https://fgw.sh.gov.cn/cmsres/24/24aa466173944f66a9b829b0de22caf2/6d67f5b5c1022694ddb3a54c3a0a1fa7.pdf)（2020 年修正）第 2 条处理符合条件的继续营业借款的清偿顺位，第 3 条规定受理后产生的该条所列滞纳金作为破产债权申报时不予确认，两者均不纳入本模型。`no_valuation_iff` 和 `excluded` 界定范围外、日期倒置、金额不合要求或受理前观察等输入，返回 `none` 不代表债权不存在。
+
+`maturity` 保留已到期和当日到期的日期，提前其余到期日。按整日、左闭右开计算，`valuation` 的天数为 `max(0, min(stop, accepted) − first)`，其中 stop 为独立核定的计息终点。空区间或尚未起息时仅计本金（`principal_only`）。`day_increment` 逐日核验截断，`delay_invariant` 证明受理后观察日任意推迟均不改变本息。若受理日自身推迟一天，原受理日落在有效区间且两次均符合条件，则恰多计一天（`acceptance_shift`）。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

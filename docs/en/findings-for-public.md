@@ -922,6 +922,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Ten days to maturity — does interest continue after acceptance?
+
+An ordinary unsecured monetary claim arose before acceptance and remains outstanding. Principal is CNY 100,000, interest is CNY 10 per day, 20 days have accrued and maturity is ten days away. Under Arts. 44 and 46 of the [Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (effective 1 June 2007), the claim is deemed due and interest stops when the court accepts the petition. This whole-day example excludes the acceptance day and leaves intraday timing open. The balance is **CNY 100,200**, with no extra CNY 10 that day.
+
+With acceptance fixed, later filing, declaration of bankruptcy or distribution cannot increase this balance. Recovery still depends on procedure and available assets. Under Art. 56, a creditor filing late before final distribution cannot reclaim missed distributions and bears the cost of reviewing and confirming the late claim.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

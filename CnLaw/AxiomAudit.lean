@@ -92,6 +92,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.performance_cutoffs
 #print axioms CnLaw.Semantics.CompanyLaw.subscription_cutoff
 #print axioms CnLaw.Semantics.CompanyLaw.review_thresholds_and_finding
+#print axioms CnLaw.Semantics.BankruptcyInterest.no_valuation_iff
+#print axioms CnLaw.Semantics.BankruptcyInterest.excluded
+#print axioms CnLaw.Semantics.BankruptcyInterest.day_increment
+#print axioms CnLaw.Semantics.BankruptcyInterest.principal_only
+#print axioms CnLaw.Semantics.BankruptcyInterest.valuation
+#print axioms CnLaw.Semantics.BankruptcyInterest.maturity
+#print axioms CnLaw.Semantics.BankruptcyInterest.delay_invariant
+#print axioms CnLaw.Semantics.BankruptcyInterest.acceptance_shift
+#print axioms CnLaw.Semantics.BankruptcyInterest.twenty_days
 #print axioms CnLaw.Semantics.InsolvencySetoff.after_acceptance_bars
 #print axioms CnLaw.Semantics.InsolvencySetoff.statutory_cause_exception
 #print axioms CnLaw.Semantics.InsolvencySetoff.older_cause_exception
