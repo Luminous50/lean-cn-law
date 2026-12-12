@@ -1852,3 +1852,16 @@ Corpus sources: `corpus/civil_code_general.md` (Art. 141: a declarant may withdr
 | Consistency invariant: shifting both arrival days by the same offset preserves withdrawal effect and offer survival | `withdrawalSucceedsOn`, `offerSurvivesWithdrawalOn` | `art141_translation_invariant` |
 
 **Scope boundaries:** This module compares given arrival days only and computes no periods (period commencement Arts. 200-201 and holiday extension Art. 203 remain externally determined, consistent with `CivilTimeLimits.lean`). It does not model the effectiveness timing of declarations of intent under Art. 137 itself (the same-batch `ContractFormationTiming` module covers dialogue/non-dialogue/data-message arrival and effectiveness; this module takes their arrival days as input, the two being complementary and non-overlapping); it does not model the distinction between revocation and withdrawal of offers or the revocation rules of Art. 477; nor the form of withdrawal notices, proof and factual findings on arrival, the timing of data messages entering designated systems, or restitution and damages between the parties after withdrawal (which connect to `ContractTermination.lean` Arts. 563-566 and are not re-modeled here).
+
+## Crediting prior insurance periods on return to the mainland
+
+[Interim Measures for Hong Kong, Macao and Taiwan Residents Participating in Social Insurance on the Mainland](https://www.nhsa.gov.cn/art/2019/11/30/art_104_6466.html), joint Order No. 41 of the Ministry of Human Resources and Social Security and the National Healthcare Security Administration, promulgated on 29 November 2019 and effective from 1 January 2020 under Article 15. The table maps to `CnLaw/Semantics/ReturnInsurance.lean`.
+
+| Provision | Verified facts and rule | Theorems |
+| --- | --- | --- |
+| Art. 12 | Refer the matter to any applicable specific arrangement. If applicability is unknown, withhold the total. | `arrangement_priority`, `unknown_arrangement` |
+| Arts. 1 and 7(2) | Absent such an arrangement, check for a former mainland resident who has acquired Hong Kong or Macao resident status as a Chinese citizen, or Taiwan resident status. No total follows for people outside this scope or where status or the choice at departure is unknown. | `outside_scope`, `unknown_status`, `status_alone_insufficient` |
+| Art. 7(2), first limb | After retention at departure, combine periods upon return for employment or residence with continued participation. Distinguish an unmet condition from missing evidence. | `combine_iff`, `retained_pending`, `retained_months` |
+| Art. 7(2), second limb | Choosing termination at departure excludes prior periods regardless of subsequent return or participation. | `exclude_iff`, `terminated_months` |
+
+`months` uses two verified, non-overlapping periods in whole months under the same scheme. Use zero when no later months have accrued. Unknown durations must be verified first. `no_total_iff` identifies every case where the model withholds a total. The model imports neither the pension condition nor the written application requirement from paragraph 1. It leaves out lump-sum account payments under paragraph 2, exemptions under Article 11 and benefit eligibility.

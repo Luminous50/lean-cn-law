@@ -2871,3 +2871,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_before_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_simultaneous_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_after_iff
+
+-- Order No. 41, Articles 7(2) and 12: prior insurance periods on return.
+#print axioms CnLaw.Semantics.ReturnInsurance.arrangement_priority
+#print axioms CnLaw.Semantics.ReturnInsurance.unknown_arrangement
+#print axioms CnLaw.Semantics.ReturnInsurance.unknown_status
+#print axioms CnLaw.Semantics.ReturnInsurance.outside_scope
+#print axioms CnLaw.Semantics.ReturnInsurance.status_alone_insufficient
+#print axioms CnLaw.Semantics.ReturnInsurance.retained_pending
+#print axioms CnLaw.Semantics.ReturnInsurance.combine_iff
+#print axioms CnLaw.Semantics.ReturnInsurance.exclude_iff
+#print axioms CnLaw.Semantics.ReturnInsurance.no_total_iff
+#print axioms CnLaw.Semantics.ReturnInsurance.retained_months
+#print axioms CnLaw.Semantics.ReturnInsurance.terminated_months
+#print axioms CnLaw.Semantics.ReturnInsurance.equal_totals_iff_zero_prior
