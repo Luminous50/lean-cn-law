@@ -3000,3 +3000,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Enterprise Bankruptcy Law, Arts. 59, 61(1)(7), 97–99.
+#print axioms CnLaw.Semantics.Bankruptcy.Compromise.total_eq_unsecured
+#print axioms CnLaw.Semantics.Bankruptcy.Compromise.passes_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Compromise.half_fails
+#print axioms CnLaw.Semantics.Bankruptcy.Compromise.two_thirds_iff_majority
+#print axioms CnLaw.Semantics.Bankruptcy.Compromise.insufficient_attendance
+#print axioms CnLaw.Semantics.Bankruptcy.Compromise.secured_insert
+#print axioms CnLaw.Semantics.Bankruptcy.Compromise.recognition_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Compromise.bankruptcy_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Compromise.passage_alone
+#print axioms CnLaw.Semantics.Bankruptcy.Compromise.boundary_result
+#print axioms CnLaw.Semantics.Bankruptcy.Compromise.absent_fen_tips_vote

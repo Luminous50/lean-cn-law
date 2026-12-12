@@ -138,6 +138,10 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已知哺乳两名10个月婴儿，未确认同次多胞胎生育：{describe (assess (some true) (some [10, 10]) none)}"
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
+private def showBankruptcyCompromise : IO Unit := do
+  IO.println ""
+  IO.println s!"破产和解（有票者 3 人出席，2 人同意，金额 40 万/60 万元）通过={Compromise.passes Compromise.boundary}，法院不认可时应终止和解并宣告破产={decide (Compromise.outcome Compromise.boundary .refused = .terminateAndDeclareBankruptcy)}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -415,7 +419,7 @@ def main : IO Unit := do
   let deposited := CnLaw.Semantics.StatutoryDeposit.effects true true .missingCreditor (.original 40) 100 (some .creditor)
   if let some delivery := deposited then
     IO.println s!"    - 第571条：欠100件，合法提存后视为交付 {delivery.delivered} 件，剩余 {delivery.outstanding} 件"
-  IO.println ""
+  showBankruptcyCompromise
   IO.println s!"破产抵销：债权人通知于第 100 日到达，法院第 150 日驳回无效请求，生效日为 {repr (CnLaw.Semantics.InsolvencySetoff.effectiveness 100 (some 190) (.dismissed 150))}。"
   IO.println "[12] 《民法典》第278条业主共同决定的数量门槛"
   let records := CnLaw.Semantics.OwnersBallots.renewalParcels

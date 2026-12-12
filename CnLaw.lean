@@ -114,6 +114,7 @@ import CnLaw.Semantics.AnnualLeave
 import CnLaw.Semantics.AnnualLeaveTransfer
 import CnLaw.Semantics.AssignedClaimSetoff
 import CnLaw.Semantics.Bankruptcy
+import CnLaw.Semantics.BankruptcyCompromise
 import CnLaw.Semantics.BankruptcyDraft20260828
 import CnLaw.Semantics.BeneficialOwnership
 import CnLaw.Semantics.BreastfeedingProtection
