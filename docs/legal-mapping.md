@@ -528,6 +528,14 @@
 
 <!-- phase:v0.3 -->
 
+## 借调期间的工伤保险责任与补偿约定
+
+[《工伤保险条例》第43条第3款](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)适用2010年修订本，[国务院令第586号](https://www.moj.gov.cn/pub/sfbgw/zcjd/201012/t20101224_389943.html)自2011年1月1日起施行。[第43条节录](../corpus/work_injury_regulation_article_43.md)保留全部四款，模型只取路径 `[3]`。
+
+[Lean 模型](../CnLaw/Semantics/WorkInjurySecondment.lean)以该版本适用于个案为前提。事故发生在借调期间且属于工伤事故伤害时，由原用人单位承担工伤保险责任，两单位可以约定补偿办法。任一前提已否定，本款不适用。没有前提被否定但仍有事实未明时，暂不判断。后两种结果均不指定责任单位，也不排除其他依据。工伤认定及第16条排除情形由外部核实。
+
+`applies_iff` 同时核对责任主体和原样保留的约定信息。`agreement_independent` 证明无约定、约定借调单位负担费用、其他约定及约定情况未明之间的变化均不影响主体。[法释〔2014〕9号](https://www.court.gov.cn/fabu/xiangqing/6775.html)（2014年9月1日起施行）第3条第1款第（二）、（三）项分别涉及劳务派遣与单位指派。本模型不据此推定借调关系，也不把该条第2款针对第（四）、（五）项的追偿规则用于借调。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

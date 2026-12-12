@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Who bears liability if the borrowing unit agrees to cover costs?
+
+An employee of A suffers a work-related accident injury while on secondment to B. Under [Article 43(3) of the Work Injury Insurance Regulations](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610), A bears work injury insurance liability even if the units agree that B will cover the costs. The result is the same without an agreement. The units may agree on compensation. The [model](../../CnLaw/Semantics/WorkInjurySecondment.lean) leaves enforceability and actual benefit payments to separate assessment.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

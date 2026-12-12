@@ -2552,6 +2552,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.assessed_payment_total
 #print axioms CnLaw.Semantics.WorkInjuryRetirementSupplement.monthly_examples
 
+-- Work Injury Insurance Regulations, Article 43(3)
+#print axioms CnLaw.Generated.work_injury_regulation_article_43_numbering_ok
+#print axioms CnLaw.Generated.work_injury_regulation_article_43_increasing_ok
+#print axioms CnLaw.Semantics.WorkInjurySecondment.article_path
+#print axioms CnLaw.Semantics.WorkInjurySecondment.applies_iff
+#print axioms CnLaw.Semantics.WorkInjurySecondment.outside_iff
+#print axioms CnLaw.Semantics.WorkInjurySecondment.pending_iff
+#print axioms CnLaw.Semantics.WorkInjurySecondment.no_unit_iff
+#print axioms CnLaw.Semantics.WorkInjurySecondment.agreement_independent
+#print axioms CnLaw.Semantics.WorkInjurySecondment.borrower_never_selected
+#print axioms CnLaw.Semantics.WorkInjurySecondment.original_for_all_terms
+
 -- Integrated from PR #358
 #print axioms CnLaw.Generated.medical_leave_regulation_numbering_ok
 #print axioms CnLaw.Generated.medical_leave_regulation_increasing_ok
