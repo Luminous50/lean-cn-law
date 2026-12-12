@@ -6748,3 +6748,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.TrafficPropertyCompulsory.art15_subrogation_start_day_matches_actual_payout
 #print axioms CnLaw.Semantics.TrafficPropertyCompulsory.art12_art14_concrete_examples
 #print axioms CnLaw.Semantics.TrafficPropertyCompulsory.art15_concrete_three_misconducts_and_subrogation
+
+-- 《民法典》第 1232 条与《生态环境侵权惩罚性赔偿解释》构成要件、二倍上限与清偿顺位（第 3–4、8–11 条）
+#print axioms CnLaw.Semantics.EcologicalPunitiveDamages.art3_subsequent_suit_inadmissible
+#print axioms CnLaw.Semantics.EcologicalPunitiveDamages.art4_all_three_elements_required
+#print axioms CnLaw.Semantics.EcologicalPunitiveDamages.art4_missing_any_element_not_eligible
+#print axioms CnLaw.Semantics.EcologicalPunitiveDamages.art8_private_base_exact
+#print axioms CnLaw.Semantics.EcologicalPunitiveDamages.art8_private_missing_loss_pending
+#print axioms CnLaw.Semantics.EcologicalPunitiveDamages.art11_public_interest_base_exact
+#print axioms CnLaw.Semantics.EcologicalPunitiveDamages.art9_general_cap_is_double_base
+#print axioms CnLaw.Semantics.EcologicalPunitiveDamages.art9_fine_never_exempts_punitive
+#print axioms CnLaw.Semantics.EcologicalPunitiveDamages.art9_fine_recorded_for_consideration
+#print axioms CnLaw.Semantics.EcologicalPunitiveDamages.art10_waterfall_asset_conservation
+#print axioms CnLaw.Semantics.EcologicalPunitiveDamages.art10_other_civil_priority_over_punitive
+#print axioms CnLaw.Semantics.EcologicalPunitiveDamages.art10_civil_priority_over_admin_criminal
+#print axioms CnLaw.Semantics.EcologicalPunitiveDamages.art10_waterfall_no_overpayment
+#print axioms CnLaw.Semantics.EcologicalPunitiveDamages.art10_sufficient_assets_full_satisfaction
+#print axioms CnLaw.Semantics.EcologicalPunitiveDamages.art9_cap_and_fine_concrete
+#print axioms CnLaw.Semantics.EcologicalPunitiveDamages.art10_waterfall_priority_concrete
