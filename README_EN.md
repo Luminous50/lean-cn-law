@@ -2,7 +2,7 @@
 
 # Formal Verification and Legislative Analysis of PRC Law
 
-[**Online Portal (EN)**](https://lean-cn-law.github.io/en/) | [**About Lean (Primer)**](https://lean-cn-law.github.io/en/docs/about-lean.html) | [**Phase-1 Public Report**](https://lean-cn-law.github.io/en/public/phase-1.html) | [**Phase-1 Research Report**](https://lean-cn-law.github.io/en/research/phase-1.html) | [**Phase-2 Research Report**](https://lean-cn-law.github.io/en/research/phase-2.html) | [**Roadmap**](https://lean-cn-law.github.io/en/docs/roadmap.html) | [**简体中文**](README.md)
+[**Online Portal (EN)**](https://lean-cn-law.github.io/en/) | [**About Lean (Primer)**](https://lean-cn-law.github.io/en/docs/about-lean.html) | [**Phase-2 Public Report**](https://lean-cn-law.github.io/en/public/phase-2.html) | [**Phase-1 Public Report**](https://lean-cn-law.github.io/en/public/phase-1.html) | [**Research Reports**](https://lean-cn-law.github.io/en/research/index.html) | [**Roadmap**](https://lean-cn-law.github.io/en/docs/roadmap.html) | [**简体中文**](README.md)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law/ci.yml?branch=main&label=CI)](https://github.com/lean-cn-law/lean-cn-law/actions/workflows/ci.yml)
 [![Pages](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law.github.io/pages.yml?branch=main&label=Pages)](https://lean-cn-law.github.io/en/)
@@ -73,7 +73,8 @@ For more machine-verified findings and draft proposals, see the [Phase-2 Researc
 
 - **Online Portal (Bilingual EN / ZH)**: [**https://lean-cn-law.github.io/en/**](https://lean-cn-law.github.io/en/)
 - **Start Here (Zero-Prerequisite Primer)**: [What Is Lean: Principles, Architecture & Vision](https://lean-cn-law.github.io/en/docs/about-lean.html)
-- **Public Reports Series** (accessible, illustrated, example-driven essays for general readers):
+- **Public Reports Series** (accessible, illustrated, example-driven essays for general readers, [browse all Public Reports](https://lean-cn-law.github.io/en/public/index.html)):
+  - [Phase-2 Public Report: *A Mathematical Health Check Across All 300 Active PRC National Statutes*](https://lean-cn-law.github.io/en/public/phase-2.html)
   - [Phase-1 Public Report: *When Mathematical Proof Enters Statutory Law*](https://lean-cn-law.github.io/en/public/phase-1.html)
 - **Research Reports Series** (comprehensive formal audits, amendment drafts, policy trade-offs, and article-to-theorem mapping):
   - [Phase-1 Research Report: *Formal Verification and Legislative Proposals for Three Everyday PRC Statutes*](https://lean-cn-law.github.io/en/research/phase-1.html) ([Whitepaper MD](docs/en/findings-for-public.md) | [Amendment Proposals MD](docs/en/amendment-proposals.md) | [Legal Mapping MD](docs/en/legal-mapping.md))
