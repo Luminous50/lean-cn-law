@@ -2981,3 +2981,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
+-- Execution objection actions, Article 11.
+#print axioms CnLaw.Semantics.HousingConsumer.timely_total_iff
+#print axioms CnLaw.Semantics.HousingConsumer.support_iff
+#print axioms CnLaw.Semantics.HousingConsumer.full_payment
+#print axioms CnLaw.Semantics.HousingConsumer.single_top_up
+#print axioms CnLaw.Semantics.HousingConsumer.invalid_account
+#print axioms CnLaw.Semantics.HousingConsumer.shortfall
+#print axioms CnLaw.Semantics.HousingConsumer.transfer_iff
+#print axioms CnLaw.Semantics.HousingConsumer.return_iff
+#print axioms CnLaw.Semantics.HousingConsumer.million_example

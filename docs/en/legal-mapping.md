@@ -1934,3 +1934,18 @@ Corpus source: `corpus/civil_code_general.md` (Art. 168, lines 615-617; both par
 | Two-dimensional four-quadrant cliff anchors and ratification anchor (consent/no-consent x self/dual; day-30 ratification) | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
 
 **Scope boundaries:** Not modeled: the form and arrival of the principal's consent or ratification, identification of the principals in dual agency, factual accounting of consideration and performance, and grounds for revoking an act after consent or ratification (the Arts. 147-151 revocation cluster is verified separately). Art. 168 involves no period computation and no commencement/end-day rules; calendar adjustments for periods (Arts. 200-204) are parameterized by `CivilTimeLimits.lean` as a `Calendar` input and do not overlap with this module. Complementary to the same-batch `unauthorized-agency-triple` (Art. 171) — this module handles the Art. 168 prohibition and its exception, not want of authority; non-overlapping with `ContractTermination.lean` (Arts. 563-566).
+
+## Homebuyers seeking exclusion from enforcement and return of the balance
+
+[Supreme People's Court interpretation on actions contesting enforcement](https://www.court.gov.cn/zixun/xiangqing/471731.html) (Fa Shi [2025] No. 10, Articles 11 and 23, effective 24 July 2025). The following maps the rule to `CnLaw/Semantics/HousingConsumer.lean`.
+
+The model assumes the interpretation applies and the court can reach the merits of a non-party's action as a consumer seeking exclusion from enforcement. Inputs represent proven facts, event order and integer fen. Enforcement must target a newly built commercial housing unit registered to the developer against which enforcement is sought. Before seizure the buyer must have signed a lawful, valid written sale contract with the developer or other relevant party. The home must meet the family's residential needs.
+
+| Provision | Boundary checked |
+|---|---|
+| Paragraph 1 | `support_iff` covers priority claims for construction payments, mortgages and ordinary monetary claims alike. Full payment before seizure needs no further payment (`full_payment`). A positive partial payment must comply with the contract. The balance must reach the court for enforcement after seizure and before the close of first-instance oral argument. |
+| Paragraph 1, item 2 | `timely_total_iff` and `single_top_up` check multiple receipts and a single receipt. Only the balance delivered to the court for enforcement counts. Every positive receipt must fall strictly inside the window. Any shortfall fails this paragraph (`shortfall`). |
+| Paragraph 2 | `transfer_iff` requires a request that the judgment debtor complete title transfer registration and satisfaction of paragraph 1. |
+| Paragraph 3 | `return_iff` takes a judgment dismissing the non-party's claims as an independent input. The balance actually delivered for enforcement must be returned promptly, excluding pre-seizure payments. No fixed number of days is assumed. |
+
+`invalid_account` reserves zero prices and overpayments for reconciliation. No amount is output without a positive balance to return, a dismissal judgment and coherent accounts. Failure under paragraph 1 does not imply dismissal. Other grounds, including Article 12 claims following contract termination and Article 13 payment of the principal debt, are outside scope.

@@ -1208,3 +1208,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## What if the homebuyer is one yuan short?
+
+Under [Article 11 of the interpretation on actions contesting enforcement](https://www.court.gov.cn/zixun/xiangqing/471731.html) (effective 24 July 2025), assume the property, contract and family residential conditions are proven. The buyer pays 400,000 yuan as agreed before seizure on a 1,000,000 yuan home. Delivering 600,000 yuan to the court for enforcement after seizure and before first-instance oral argument closes supports exclusion against all three claim types. Delivering 599,999 yuan falls one yuan short under this paragraph. Dismissal is a separate judicial decision. If the claims are dismissed by judgment, the court deposit of 599,999 yuan must be returned promptly. This example tests a payment boundary and makes no finding of legislative defect.
