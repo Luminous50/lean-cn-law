@@ -1527,6 +1527,18 @@ The pinned edition was issued on 13 July 2025. The corpus runs from the document
 
 **Checked examples.** Assume a provincial benchmark of RMB 40,000 (4,000,000 fen). Qualifying personal payments of 4,000,000 fen do not meet this ground. An extra fen brings the total to 4,000,001 and meets it. With 3,999,999 eligible fen and 2 fen outside the catalogue, this ground is not met even though the amounts together exceed the benchmark. This verifies the stated rule and does not add a legislative defect or decide other grounds, such as unemployment benefits or minimum living assistance, or final approval. [Lean model and examples](../../CnLaw/Semantics/PersonalPensionMedicalExpenses.lean) · [Issue #319](https://github.com/lean-cn-law/lean-cn-law/issues/319)
 
+## Contributions after personal pension withdrawal
+
+Section IV of the [Notice on Personal Pension Withdrawals](https://app.www.gov.cn/govdata/gov/202508/19/534954/article.html) (MOHRSS No. 39 of 2025, issued July 13, effective September 1, 2025) distinguishes two cases. Section I lists the grounds and section III governs verification and account status. The original ground for withdrawal cannot be inferred from current age alone.
+
+| Provision | Rule checked | Lean theorems |
+|---|---|---|
+| IV, first paragraph and I(1) | After withdrawal on reaching the age for receiving a basic pension, withdrawal status persists through any sequence of contributions and reviews. | `age_permanent` |
+| IV, second paragraph and I(2)–(6) | For all other grounds, a new contribution to the participant’s own personal pension funds account restores contribution status. Zero represents no payment. One fen suffices. | `reset_iff`, `zero_unchanged`, `one_fen` |
+| III and IV, second paragraph | Further payments leave the account in contribution status. Returning to withdrawal status requires fresh verification of a qualifying ground, possibly a different one. Pending review and confirmed absence of grounds are distinct inputs. | `saving_contribution`, `reentry_iff`, `no_carry_over`, `allowance_example` |
+
+The administering agency supplies the original ground and the new review outcome. This model checks the express rule from the effective date onward. It does not decide whether a contribution can be accepted, whether payments continue without a new contribution, or how funds are transferred. [Corpus](../../corpus/personal_pension_withdrawal_notice.md) · [Lean model](../../CnLaw/Semantics/PersonalPensionRecontribution.lean) · [Issue #570](https://github.com/lean-cn-law/lean-cn-law/issues/570)
+
 ## Per-Item Amount Cap for Final Labor Arbitration Awards
 
 The Labor Dispute Mediation and Arbitration Law was promulgated by Presidential Order No. 80 and took effect on May 1, 2008. This contribution reuses the existing corpus. MOHRSS Order No. 33 was promulgated on May 8, 2017, and took effect on July 1, 2017, repealing Order No. 2 on that date. All 81 articles of Order No. 33 are included, using the Shanghai human resources bureau's official reprint cross-checked against the ministry's China Employment Network reprint. [Statutory corpus](../../corpus/labor_arbitration_law.md) · [Arbitration rules corpus](../../corpus/labor_arbitration_case_rules.md) · [Shanghai reprint](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388307.html) · [Ministry reprint](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356204.shtml)

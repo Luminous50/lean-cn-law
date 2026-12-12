@@ -1527,6 +1527,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 **验收。** 假定适用省级基准为40,000元（4,000,000分）。合规目录内自付为4,000,000分时本项未触发，增至4,000,001分才触发。若目录内为3,999,999分，另有2分目录外费用，即使合计超过基准，本项仍未触发。这是明示门槛的规则核验，不新增立法缺陷，不判断失业保险、低保等其他领取事由或申请是否获准。 [Lean 模型和算例](../CnLaw/Semantics/PersonalPensionMedicalExpenses.lean) · [认领 #319](https://github.com/lean-cn-law/lean-cn-law/issues/319)
 
+## 个人养老金领取后再缴费
+
+[《关于领取个人养老金有关问题的通知》](https://app.www.gov.cn/govdata/gov/202508/19/534954/article.html)（人社部发〔2025〕39号，2025年7月13日署发，9月1日起实施）第四条分两款处理。第一条列明事由，第三条规定申请核实与状态变更。模型以实际据以领取的事由为准，不能仅凭当前年龄推定原事由。
+
+| 法定位置 | 核验规则 | Lean 定理 |
+|---|---|---|
+| 第四条第一款、第一条第（一）项 | 因达到领取基本养老金年龄领取后，任何再缴费与核实事件序列均不改变领取状态。 | `age_permanent` |
+| 第四条第二款、第一条第（二）至（六）项 | 其他事由领取后，向本人个人养老金资金账户实际再缴费即恢复缴存。零分表示未缴，一分已触发。 | `reset_iff`、`zero_unchanged`、`one_fen` |
+| 第三条、第四条第二款 | 缴存期间继续缴费不恢复领取。重新达到条件并核实通过后才能恢复领取，事由可以不同。待核与确认无事由分开记录。 | `saving_contribution`、`reentry_iff`、`no_carry_over`、`allowance_example` |
+
+原领取依据和新申请核实结果均由经办环节提供。模型限于通知实施后的状态变更，不判断能否受理缴费、未再缴时后续款项如何支付或资金划转。此处仅核验明文规则。[语料](../corpus/personal_pension_withdrawal_notice.md) · [Lean 模型](../CnLaw/Semantics/PersonalPensionRecontribution.lean) · [认领 #570](https://github.com/lean-cn-law/lean-cn-law/issues/570)
+
 ## 劳动仲裁终局裁决的单项金额门槛
 
 《劳动争议调解仲裁法》由主席令第八十号公布，自 2008 年 5 月 1 日起施行，复用现有语料。《劳动人事争议仲裁办案规则》为人社部令第 33 号，2017 年 5 月 8 日公布，自 7 月 1 日起施行，同时废止第 2 号令。本次收录第 33 号令全部 81 条，以上海市人社局官方转载为底本，与人社部中国就业网转载交叉核对。 [法律语料](../corpus/labor_arbitration_law.md) · [办案规则语料](../corpus/labor_arbitration_case_rules.md) · [上海市人社局](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388307.html) · [人社部中国就业网](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356204.shtml)

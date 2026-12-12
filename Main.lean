@@ -138,6 +138,27 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已知哺乳两名10个月婴儿，未确认同次多胞胎生育：{describe (assess (some true) (some [10, 10]) none)}"
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
+private def showPersonalPensionWithdrawal : IO Unit := do
+  IO.println "个人养老金再缴费（人社部发〔2025〕39号第四条）"
+  let pensionStep := CnLaw.Semantics.PersonalPensionRecontribution.step
+  let afterPayment := pensionStep (.receiving (.other .minimumLivingAllowance)) (.contribution 100_000)
+  let .saving := afterPayment | throw (IO.userError "低保领取后再缴费应恢复缴存")
+  let .saving := pensionStep afterPayment (.review .noGround)
+    | throw (IO.userError "无当前事由不得恢复领取")
+  IO.println "    - 低保领取后退出低保，再缴1,000元，恢复缴存。无其他事由，不能沿用原资格。"
+  IO.println "个人养老金医保费用领取事由（人社部发〔2025〕39号第一条第（四）项，金额单位：分）"
+  let pensionCase (covered outside : Nat) :=
+    CnLaw.Semantics.PersonalPensionMedicalExpenses.exampleClaim covered outside
+  let assessMedical := CnLaw.Semantics.PersonalPensionMedicalExpenses.assess
+  let describeMedical : CnLaw.Semantics.PersonalPensionMedicalExpenses.Outcome → String
+    | .needsReview => "待核"
+    | .notInForce => "通知尚未实施"
+    | .notTriggered => "本项未触发"
+    | .triggered => "本项触发"
+  for (covered, outside) in [(4_000_000, 0), (4_000_001, 0), (3_999_999, 2)] do
+    IO.println s!"    - 基准 4000000，目录内自付 {covered}、目录外 {outside}：{describeMedical (assessMedical (pensionCase covered outside))}"
+  IO.println s!"    - 省级收入基准缺失：{describeMedical (assessMedical { pensionCase 4_000_001 0 with income := none })}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -688,18 +709,7 @@ def main : IO Unit := do
     let some award := CnLaw.Semantics.NonWorkDeathSurvivorBenefits.assess c
       | throw (IO.userError "已核实非因工死亡遗属待遇算例应得到结果")
     IO.println s!"    - 月基数4,000元，个人累计缴费12,000元，缴费{months}个月：名义合计 {formatExactFen award.nominalTotalNumerator 12}，核验合计 {formatExactFen award.payableTotalNumerator 12}"
-  IO.println "个人养老金医保费用领取事由（人社部发〔2025〕39号第一条第（四）项，金额单位：分）"
-  let pensionCase (covered outside : Nat) :=
-    CnLaw.Semantics.PersonalPensionMedicalExpenses.exampleClaim covered outside
-  let assessMedical := CnLaw.Semantics.PersonalPensionMedicalExpenses.assess
-  let describeMedical : CnLaw.Semantics.PersonalPensionMedicalExpenses.Outcome → String
-    | .needsReview => "待核"
-    | .notInForce => "通知尚未实施"
-    | .notTriggered => "本项未触发"
-    | .triggered => "本项触发"
-  for (covered, outside) in [(4_000_000, 0), (4_000_001, 0), (3_999_999, 2)] do
-    IO.println s!"    - 基准 4000000，目录内自付 {covered}、目录外 {outside}：{describeMedical (assessMedical (pensionCase covered outside))}"
-  IO.println s!"    - 省级收入基准缺失：{describeMedical (assessMedical { pensionCase 4_000_001 0 with income := none })}"
+  showPersonalPensionWithdrawal
   IO.println ""
   showArbitrationFinality
   showConstructionWageAdvance

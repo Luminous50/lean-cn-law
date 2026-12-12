@@ -2820,3 +2820,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+
+-- Personal pension withdrawal notice, section IV (2025).
+#print axioms CnLaw.Semantics.PersonalPensionRecontribution.provision_pinned
+#print axioms CnLaw.Semantics.PersonalPensionRecontribution.age_permanent
+#print axioms CnLaw.Semantics.PersonalPensionRecontribution.reset_iff
+#print axioms CnLaw.Semantics.PersonalPensionRecontribution.zero_unchanged
+#print axioms CnLaw.Semantics.PersonalPensionRecontribution.one_fen
+#print axioms CnLaw.Semantics.PersonalPensionRecontribution.saving_contribution
+#print axioms CnLaw.Semantics.PersonalPensionRecontribution.reentry_iff
+#print axioms CnLaw.Semantics.PersonalPensionRecontribution.no_carry_over
+#print axioms CnLaw.Semantics.PersonalPensionRecontribution.allowance_example
