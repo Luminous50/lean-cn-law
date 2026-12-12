@@ -1620,6 +1620,14 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 同为 139,000 元储存额，60 周岁对应 139 个月、1,000 元/月，62 周岁对应 125 个月、1,112 元/月。由 `same_balance_examples` 复核。适用该表与退休年龄由调用方先核实，2025 年 1 月 1 日起施行的渐进式延迟退休及其弹性安排不由本模型推算。不计算基础养老金、过渡性养老金或发放期限，也不将待核归为漏洞。 [渐进式延迟退休决定](../corpus/gradual_retirement_decision.md) · [计发月数不等于领取期限](https://www.cqspb.gov.cn/bm/qrlsbj_63800/bmzn_63827/sbfw_63828/202112/t20211201_10058898.html) · [Lean 模型](../CnLaw/Semantics/EmployeePensionPaymentMonths.lean)
 
+## 生育医疗费用手工报销与生育津贴的办结期限
+
+[《社会保险经办条例》第 20 条](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693)（国务院令第 765 号，2023 年 7 月 21 日通过，8 月 16 日公布，12 月 1 日起施行）。[三款原文](../corpus/social_insurance_handling_article_20.md) · [Lean 模型](../CnLaw/Semantics/MaternityDeadline.lean)
+
+第 1 款规定基金应付部分经审核后直接结算，模型排除此路径。第 2 款也涉及个人医疗费用，这里只取生育医疗费用。个人因特殊情况申请手工报销，经办机构审核收费票据、费用清单、诊断证明和病历资料，须在 30 个工作日内办结。第 3 款适用于参加生育保险的个人申领生育津贴，审核病历资料，期限为 10 个工作日。
+
+两项均自经办机构收到申请之日起算。材料齐全（已提供或已依法调取）是本次核验的前提。适用版本、收件日是否计入和工作日历由外部核定。对仍未办结的申请，`overdue` 比较观察时点前已结束的计期工作日数与期限，达到上限即超期，包括末日结束后遇到休息日的情形。范围、材料或计数未确认时返回 `none`，不推定补正会重启计时。
+
 ## 哺乳期排班限制和多胞胎哺乳时间
 
 《女职工劳动保护特别规定》（国务院令第 619 号）于 2012 年 4 月 28 日公布并施行。语料收录 16 条及附录，语义限第 9 条两款。[司法部国家行政法规库](https://xzfg.moj.gov.cn/front/law/detail?LawID=343) · [锁定语料](../corpus/women_workers_protection.md) · [Lean 模型](../CnLaw/Semantics/BreastfeedingProtection.lean)

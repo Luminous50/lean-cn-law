@@ -741,6 +741,7 @@ def main : IO Unit := do
   IO.println s!"    - 第573条风险承担: 第9日债务人 vs 第10日债权人 vs 未交付: {repr (CnLaw.Semantics.PerformanceDeposit.riskBearerAt ⟨true, 10⟩ 9)} / {repr (CnLaw.Semantics.PerformanceDeposit.riskBearerAt ⟨true, 10⟩ 10)} / {repr (CnLaw.Semantics.PerformanceDeposit.riskBearerAt ⟨false, 10⟩ 2000)}"
   IO.println s!"    - 第574条拒绝领取(未履行未担保) vs 已担保第1826日领取: {repr (CnLaw.Semantics.PerformanceDeposit.creditorMayWithdraw ⟨true, false, false⟩ 0 1826)} / {repr (CnLaw.Semantics.PerformanceDeposit.creditorMayWithdraw ⟨true, false, true⟩ 0 1826)} | 五年悬崖第1826 vs 第1827日: {CnLaw.Semantics.PerformanceDeposit.claimRightAlive 0 1826} / {CnLaw.Semantics.PerformanceDeposit.claimRightAlive 0 1827}"
   IO.println s!"    - 第574条书面放弃+负担费用取回 vs 未负担费用: {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, true⟩)} / {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, false⟩)}"
+  IO.println s!"《社会保险经办条例》第20条 同日收件、材料齐全，第11个工作日仍未办结，是否超期（特殊情况手工报销、参保人生育津贴）{repr (CnLaw.Semantics.MaternityDeadline.comparePending 10)}"
   CnLaw.Semantics.StatutoryOffset.demoOutput
   CnLaw.Semantics.DebtAssignmentNotice.demoOutput
   IO.println "======================================================================"

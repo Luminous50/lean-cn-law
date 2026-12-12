@@ -206,6 +206,8 @@ import CnLaw
 #print axioms CnLaw.Generated.trade_union_law_interp_increasing_ok
 #print axioms CnLaw.Generated.work_injury_admin_interp_numbering_ok
 #print axioms CnLaw.Generated.work_injury_admin_interp_increasing_ok
+#print axioms CnLaw.Generated.social_insurance_handling_article_20_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_handling_article_20_increasing_ok
 #print axioms CnLaw.Generated.work_injury_regulation_article_17_numbering_ok
 #print axioms CnLaw.Generated.work_injury_regulation_article_17_increasing_ok
 #print axioms CnLaw.Generated.public_institution_personnel_interp_numbering_ok
@@ -2820,3 +2822,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+#print axioms CnLaw.Semantics.MaternityDeadline.manual_limit
+#print axioms CnLaw.Semantics.MaternityDeadline.allowance_limit
+#print axioms CnLaw.Semantics.MaternityDeadline.direct_excluded
+#print axioms CnLaw.Semantics.MaternityDeadline.manual_unknown
+#print axioms CnLaw.Semantics.MaternityDeadline.allowance_unknown
+#print axioms CnLaw.Semantics.MaternityDeadline.boundary
+#print axioms CnLaw.Semantics.MaternityDeadline.zero
+#print axioms CnLaw.Semantics.MaternityDeadline.intervals
+#print axioms CnLaw.Semantics.MaternityDeadline.eleventh_workday
