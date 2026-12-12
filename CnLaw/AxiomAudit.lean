@@ -6083,3 +6083,22 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.PeriodEndDayAdjust.art203_cutoff_none_midnight
 #print axioms CnLaw.Semantics.PeriodEndDayAdjust.art203_cutoff_some_business
 #print axioms CnLaw.Semantics.PeriodEndDayAdjust.art203_cutoff_within_day
+
+-- 《民法典》合同编房屋承租人优先购买权、拍卖五日前通知与侵害赔偿（第 726–728 条）
+#print axioms CnLaw.Semantics.FirstPurchaseRightLease.art726_coowner_excludes_preemption
+#print axioms CnLaw.Semantics.FirstPurchaseRightLease.art726_close_relative_excludes_preemption
+#print axioms CnLaw.Semantics.FirstPurchaseRightLease.art726_non_house_excludes_preemption
+#print axioms CnLaw.Semantics.FirstPurchaseRightLease.art726_preemption_iff
+#print axioms CnLaw.Semantics.FirstPurchaseRightLease.art726_no_notice_never_waived
+#print axioms CnLaw.Semantics.FirstPurchaseRightLease.art726_no_reply_after_notice_waived
+#print axioms CnLaw.Semantics.FirstPurchaseRightLease.art726_reply_window_iff
+#print axioms CnLaw.Semantics.FirstPurchaseRightLease.art726_notified_exercise_waiver_partition
+#print axioms CnLaw.Semantics.FirstPurchaseRightLease.art726_fifteen_day_window_concrete
+#print axioms CnLaw.Semantics.FirstPurchaseRightLease.art727_no_notice_untimely
+#print axioms CnLaw.Semantics.FirstPurchaseRightLease.art727_timely_notice_iff
+#print axioms CnLaw.Semantics.FirstPurchaseRightLease.art727_unattended_timely_waived
+#print axioms CnLaw.Semantics.FirstPurchaseRightLease.art727_attended_never_waived
+#print axioms CnLaw.Semantics.FirstPurchaseRightLease.art727_five_day_auction_concrete
+#print axioms CnLaw.Semantics.FirstPurchaseRightLease.art728_damages_iff
+#print axioms CnLaw.Semantics.FirstPurchaseRightLease.art728_third_party_sale_validity_invariant
+#print axioms CnLaw.Semantics.FirstPurchaseRightLease.art728_infringement_concrete

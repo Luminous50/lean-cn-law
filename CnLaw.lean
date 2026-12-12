@@ -207,6 +207,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.DebtAssignmentNotice
 import CnLaw.Semantics.CivilCommercial.Contracts.DebtAssumption
 import CnLaw.Semantics.CivilCommercial.Contracts.Deposit
 import CnLaw.Semantics.CivilCommercial.Contracts.FactoringSurplus
+import CnLaw.Semantics.CivilCommercial.Contracts.FirstPurchaseRightLease
 import CnLaw.Semantics.CivilCommercial.Contracts.ForceMajeureExemption
 import CnLaw.Semantics.CivilCommercial.Contracts.FormationTiming
 import CnLaw.Semantics.CivilCommercial.Contracts.GiftRevocation
