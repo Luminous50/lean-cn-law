@@ -2853,3 +2853,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+
+-- 《工会法》第十九条：基层工会人员劳动合同自动延长
+#print axioms CnLaw.Semantics.UnionContractExtension.excluded
+#print axioms CnLaw.Semantics.UnionContractExtension.fullTime_adds_service
+#print axioms CnLaw.Semantics.UnionContractExtension.nonFullTime_short
+#print axioms CnLaw.Semantics.UnionContractExtension.nonFullTime_equal_or_longer
+#print axioms CnLaw.Semantics.UnionContractExtension.nonFullTime_extends_iff
+#print axioms CnLaw.Semantics.UnionContractExtension.fullTime_extends_iff
+#print axioms CnLaw.Semantics.UnionContractExtension.never_shortens
+#print axioms CnLaw.Semantics.UnionContractExtension.same_duration_gap

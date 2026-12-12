@@ -1837,3 +1837,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 137 条整体：四种形式规则互斥、同一表示不产生两个生效时点、生效时点锚定事实日、`none` 永不生效 | `effectiveDay`, `effectiveOn` | `art137_rule_isolation_concrete`, `art137_missing_fact_never_effective`, `art137_no_dual_effective_point`, `art137_effective_day_among_fact_days`, `art137_effective_on_iff` |
 
 **建模边界：**知道或者应当知道的个案认定、到达的具体认定标准（信箱投入、代收、领取等）、同一日内时分秒粒度的时点先后均属事实认定，由审理者核定，本模块以整日粒度近似并显式声明；第 138 条无相对人意思表示（表示完成时生效）与第 139 条公告方式（公告发布时生效）属相邻条文，不在本模块建模；第 141 条撤回时序由同批 offer-withdrawal-priority 专题核验；第 490–492 条合同成立方式与时点属备选池 formation-modes 专题；本模块只判定生效事件时点、不计算期间，知道之日作为第 152 条等期间起算事实与 `CivilTimeLimits.lean` 衔接；第 137 条位于总则编，语料为 `corpus/civil_code_general.md`，`DebtAssignmentNotice.lean` 头部列为未建模范围的转让通知到达时点认定由本模块补洞。
+
+## 基层工会人员劳动合同的自动延长
+
+[《中华人民共和国工会法》第十九条](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673)（2021 年 12 月 24 日修正，2022 年 1 月 1 日起施行）适用于基层工会主席、副主席或者委员。以下核验限于任职日仍有剩余期限的固定期限劳动合同。`CnLaw/Semantics/UnionContractExtension.lean` 以同一单位的正整数表示各段期限。
+
+- 无例外时，专职人员在原剩余期限上加实际任职期间（`fullTime_adds_service`）。非专职人员仅在剩余期限短于任期时补足至任期期满，等长或更长均保持原值（`nonFullTime_short`、`nonFullTime_equal_or_longer`）。
+- 任职期间个人严重过失或达到法定退休年龄，任一项成立即排除两类人员的本条增量（`excluded`）。`fullTime_extends_iff` 和 `nonFullTime_extends_iff` 分别给出严格增加的充要条件。`never_shortens` 仅说明本条计算不会扣减原期限，不能据此认定合同继续履行。
+- 若任职期间等于任期且无例外，两者的差额等于原剩余期限与任期的较小值（`same_duration_gap`）。例如任职日剩 12 个月，任职期间和任期均为 36 个月，专职加总为 48 个月，非专职补足至 36 个月。
+
+**裁判边界。** [最高法工会法司法解释第二条](https://www.court.gov.cn/zixun/xiangqing/282621.html)（法释〔2020〕17 号修正，2021 年 1 月 1 日起施行，沿用修法前第十八条编号）将个人严重过失限定为劳动法第二十五条第（二）至（四）项情形。模型接收已核定的过失和退休年龄事实。该解释规定，法院在劳动争议中确定专职人员延长的劳动合同期限时，从工会职务任职期限届满之日起计算，延长时长等于任职期间。上述 48 个月仅表示任职日原剩余期限与法定增量之和，不据此推算裁判中的合同到期日。
