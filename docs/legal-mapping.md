@@ -4720,3 +4720,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 期间长度守恒（届满日 − 起算日 ≡ 1095 日）与状态一致性、`Option Nat` 兜底 | `threeYearDays`, `SpecialPeriodStatus`, `representationStatus`, `minorAssaultStatus`, `representationBarred`, `minorAssaultBarred` | `art190_window_length_conserved`, `art191_window_length_conserved`, `art190_status_consistency`, `art191_status_consistency`, `art190_unstarted_not_extinguished` |
 
 **建模边界：**本模块仅建模第 190、191 条的两个特殊起算点与三年期间长度口径（`1095` 日平年整日近似，依第 201 条第 1 款次日起算、闭区间）；第 188 条普通起算、第 192–195 条、第 199 条与第 200–204 条末日规则由 `CivilTimeLimits.lean` 建模，本模块不重复。不建模法定代理终止事由的事实认定、性侵害事实认定与损害赔偿数额、请求权本身的成立与抗辩；三年按 `1095` 日平年整日近似，个案闰年日历核算与节假日顺延属外部核定。
+
+---
+
+## 《民法典》期间末日对应日规则与法定休假日顺延（`CnLaw/Semantics/CivilCommercial/GeneralProvisions/PeriodEndDayAdjust.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第 202 条，第 807 行；第 203 条第 1 款，第 809 行；第 203 条第 2 款，第 811 行；全条逐字引用）。**条号更正（三处声明之三）**：第四批菜单与任务书将本主题标注为民法典 202/204，并把末日顺延规则描述为第 204 条；经逐字核对语料，该规则实际位于第 203 条，第 204 条为转致条款。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 202 条：按照年、月计算期间的，到期月的对应日为期间的最后一日；没有对应日的，月末日为期间的最后一日 | `Date`, `isLeapYear`, `daysInMonth`, `periodEndMonths`, `periodEndYears`, `periodEnd` | `art202_corresponding_day_cliff_concrete`, `art202_leap_day_cliff_concrete`, `art202_corresponding_day_iff`, `art202_no_clamp_when_corresponding_exists`, `art202_clamp_when_no_corresponding_day`, `art202_month_arithmetic`, `art202_years_months_combined` |
+| 第 203 条第 1 款：期间的最后一日是法定休假日的，以法定休假日结束的次日为期间的最后一日 | `nextDate`, `isHolidayOf`, `adjustLastDay`, `periodLastDay` | `art203_holiday_shift_cliff_concrete`, `art203_holiday_shift_iff`, `art203_no_holiday_no_shift`, `art202_203_pipeline_cliff_concrete` |
+| 第 202 条 + 第 203 条整链一致性（非休假日不调整 / 休假日顺延至结束次日，二者必居其一） | `periodLastDay`, `periodEnd`, `adjustLastDay` | `art202_203_consistency`, `art202_203_pipeline_no_holiday`, `art202_203_pipeline_holiday` |
+| 第 203 条第 2 款：期间的最后一日的截止时间为二十四时；有业务时间的，停止业务活动的时间为截止时间（`Option Nat` 分钟） | `deadlineMinute` | `art203_cutoff_none_midnight`, `art203_cutoff_some_business`, `art203_cutoff_within_day` |
+
+**建模边界：**本模块不建模第 200 条期间计量单位（小时）、第 201 条开始的当日不计入与次日起算、第 204 条“法律另有规定或者当事人另有约定的除外”的转致与约定优先（该条属法律适用条款，非日历计算规则）；不建模法定休假日的具体认定（国务院放假通知、调休与补班）与有业务时间的具体业务活动停止时点，二者分别以 `Date → Bool` 判定函数与 `Option Nat` 参数由调用方提供；不建模期间最后一日二十四时的时针比较（`CivilTimeLimits.afterClosing` 已参数化建模）。**互补关系（边界声明）**：`CivilTimeLimits.lean` 将第 200–204 条日历规则参数化为 `Calendar := Nat → Duration → Option Nat` 输入，本模块正是该抽象接口在第 202/203 条上的具体实现；与 `DivorceRegistration.lean`（第 1076–1078 条，以 `coolingHolidayExtension` 参数承载第 203 条顺延）、`LegacyAcceptance.lean`（第 201/203 条，以 `ClosingCalendar` 参数承载第 203 条顺延）分工互补——上述模块将末日调整作为外部参数消费，本模块提供其具体日历实现，条文与参数各司其职、互不重叠。
