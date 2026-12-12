@@ -2538,6 +2538,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConstructionWageAdvance.art30_clears_full_wages
 #print axioms CnLaw.Semantics.ConstructionWageAdvance.acceptance
 
+-- Work Injury Insurance Regulations, Article 34
+#print axioms CnLaw.Generated.work_injury_regulation_article_34_numbering_ok
+#print axioms CnLaw.Generated.work_injury_regulation_article_34_increasing_ok
+#print axioms CnLaw.Semantics.WorkInjuryLivingCare.source_paths
+#print axioms CnLaw.Semantics.WorkInjuryLivingCare.payable_iff
+#print axioms CnLaw.Semantics.WorkInjuryLivingCare.pending_iff
+#print axioms CnLaw.Semantics.WorkInjuryLivingCare.confirmed_amount
+#print axioms CnLaw.Semantics.WorkInjuryLivingCare.three_rates
+#print axioms CnLaw.Semantics.WorkInjuryLivingCare.payment_mono
+#print axioms CnLaw.Semantics.WorkInjuryLivingCare.zero_pending
+#print axioms CnLaw.Semantics.WorkInjuryLivingCare.one_fen
+#print axioms CnLaw.Semantics.WorkInjuryLivingCare.monthly_examples
+
 -- Integrated from PR #353
 #print axioms CnLaw.Generated.work_injury_regulation_article_35_numbering_ok
 #print axioms CnLaw.Generated.work_injury_regulation_article_35_increasing_ok

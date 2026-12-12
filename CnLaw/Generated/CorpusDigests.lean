@@ -85,6 +85,7 @@ def corpusDigest? : String → Option String
   | "work_time_wage_conversion_2025" => some "57330dc59d69d9a3829dc7d749a323770a9c8d73c2df36a1a613c57049970b93"
   | "labor_arbitration_case_rules" => some "4a01ab37913f0d6900b029b496a1242d97d0925ad805d623512cfa8318748cec"
   | "migrant_worker_wage_payment_regulation" => some "90a68184ecd110661fad81bbf472e0375eb0f3520f008afd6b16ce46dac734a1"
+  | "work_injury_regulation_article_34" => some "17fbe576c631dfcc6f9c366bb83c3b6344a14dca25fa1c2413c4fc5359c2ebf3"
   | "work_injury_regulation_article_35" => some "3c7e8c23e29633d1bac89b48a0173ff1a1c7221e3439a772f3a90ac51b6b4014"
   | "medical_leave_regulation" => some "11e0f1a2f57b07b22e2dc4f6a606659d12888f94e48b5cba9958e5d5c7448bb5"
   | "social_insurance_law_implementation" => some "d3e7d7ddc863ddfa22369f7b346391fc6ad8fd129311381de464d5aa98b67933"
