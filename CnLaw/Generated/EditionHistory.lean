@@ -98,6 +98,8 @@ def versions : List Version := [
   ⟨"work_injury_admin_interp", "work_injury_admin_interp", "5895c4733255e95ea4e446be3c3ec1d8eb16f35c201e1295e144551b6bed5e84", 20140901, none⟩,
   ⟨"work_injury_regulation_article_17", "work_injury_regulation_article_17", "429ea1612e91e36ef1640ccafe7b6c4853ccb7cdda99d01c43abf32590cd87d3", 20110101, none⟩,
   ⟨"work_injury_regulation_article_35", "work_injury_regulation_article_35", "3c7e8c23e29633d1bac89b48a0173ff1a1c7221e3439a772f3a90ac51b6b4014", 20110101, none⟩,
+  ⟨"work_injury_regulation_article_37", "work_injury_regulation_article_37", "472d8165a942477869ced728b63b6709d65dccca18affe3eaff81a79c43a4a5f", 20110101, none⟩,
+  ⟨"work_injury_regulation_article_64", "work_injury_regulation_article_64", "f5ad861a981ade1879056d1803d9dc06a460bb719be93ea301bfc9bf3208defe", 20110101, none⟩,
   ⟨"work_time_wage_conversion_2025", "work_time_wage_conversion_2025", "57330dc59d69d9a3829dc7d749a323770a9c8d73c2df36a1a613c57049970b93", 20250101, none⟩]
 
 def events : List Event := [

@@ -55,6 +55,8 @@ MODULE_NAMES: Dict[str, str] = {
     "social_insurance_fund_advance_measures": "SocialInsuranceFundAdvanceMeasures",
     "unemployment_insurance_regulation": "UnemploymentInsuranceRegulation",
     "work_injury_regulation_article_35": "WorkInjuryRegulationArticle35",
+    "work_injury_regulation_article_37": "WorkInjuryRegulationArticle37",
+    "work_injury_regulation_article_64": "WorkInjuryRegulationArticle64",
     "unemployment_benefit_measures": "UnemploymentBenefitMeasures",
     "disability_allowance_measures": "DisabilityAllowanceMeasures",
     "personal_pension_withdrawal_notice": "PersonalPensionWithdrawalNotice",

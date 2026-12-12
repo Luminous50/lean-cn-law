@@ -92,6 +92,8 @@ def corpusDigest? : String → Option String
   | "employee_pension_decision" => some "5bdec477a7154195ccf2c3184946189b1a3079247fa6124a322d072f4e2c9e1b"
   | "social_insurance_fund_advance_measures" => some "ae6e24bacbdee72f6e56125c519718d2329c1d7cb549e873e29d81d7b81fbe0d"
   | "women_workers_protection" => some "7f576b888c1ff7594d547043c0e8a9a37baf5a4884ee60e9aa4333ce1ff07f34"
+  | "work_injury_regulation_article_37" => some "472d8165a942477869ced728b63b6709d65dccca18affe3eaff81a79c43a4a5f"
+  | "work_injury_regulation_article_64" => some "f5ad861a981ade1879056d1803d9dc06a460bb719be93ea301bfc9bf3208defe"
   | "legislation_law_2015" => some "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6"
   | "labor_contract_law_2007" => some "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0"
   | _ => none

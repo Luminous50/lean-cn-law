@@ -105,6 +105,8 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "work_injury_admin_interp", 20140901, none⟩,
   ⟨.corpus "work_injury_regulation_article_17", 20110101, none⟩,
   ⟨.corpus "work_injury_regulation_article_35", 20110101, none⟩,
+  ⟨.corpus "work_injury_regulation_article_37", 20110101, none⟩,
+  ⟨.corpus "work_injury_regulation_article_64", 20110101, none⟩,
   ⟨.corpus "work_time_wage_conversion_2025", 20250101, none⟩,
 ]
 

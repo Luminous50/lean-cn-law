@@ -2781,3 +2781,20 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+-- 工伤保险条例第37条第（一）项、第64条第2款
+#print axioms CnLaw.Generated.work_injury_regulation_article_37_numbering_ok
+#print axioms CnLaw.Generated.work_injury_regulation_article_37_increasing_ok
+#print axioms CnLaw.Generated.work_injury_regulation_article_64_numbering_ok
+#print axioms CnLaw.Generated.work_injury_regulation_article_64_increasing_ok
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.source_paths
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.pending_iff
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.assessed
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.floor_grant
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.middle_grant
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.capped_grant
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.wage_monotone
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.month_schedule
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.grade_strict
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.one_fen
+#print axioms CnLaw.Semantics.WorkInjuryDisabilityGrant.acceptance
