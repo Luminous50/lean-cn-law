@@ -4726,3 +4726,18 @@ Corpus source: `corpus/civil_code_contracts.md` (Arts. 726-728, lines 951-957; q
 | Art. 728: damages claim for non-notice or obstruction and invariance of third-party sale contract validity | `InfringementCase`, `canClaimDamages`, `thirdPartySaleEffective` | `art728_damages_iff`, `art728_third_party_sale_validity_invariant`, `art728_infringement_concrete` |
 
 **Scope boundaries:** Not modeled: factual determination of a reasonable advance notice period, holistic assessment of equivalent terms, kinship verification for close relatives, case-specific forms of other obstruction, quantification of damages, and Art. 203 holiday end-day adjustments (case-specific end-day adjustments must be verified separately). Non-overlapping and complementary to `CnLaw/Semantics/CivilCommercial/Contracts/LeaseTerms.lean` (Arts. 705, 707, 716-718) and `CnLaw/Semantics/CivilCommercial/Property/CoOwnershipPreemption.lean` (Art. 305).
+
+---
+
+## Civil Code Rent Arrears Demand, Reasonable Grace Period, and Lease Termination (`CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Art. 722, line 935; quoted verbatim). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 722: rent payment conservation, timely full payment, and unpaid (`none`) / delayed default | `RentArrearsCase`, `arrearsFen`, `hasRentDefault` | `art722_rent_payment_conserved`, `art722_full_timely_payment_no_default`, `art722_unpaid_none_is_default` |
+| Art. 722 clause 1: just-cause defense blocking demand and termination, and demand-first prerequisite invariant | `canDemandPayment`, `RentArrearsCase.hasJustCause` | `art722_just_cause_blocks_demand`, `art722_just_cause_blocks_termination`, `art722_termination_implies_demand` |
+| Art. 722 clause 2: mandatory demand and positive grace period, `none` branches, closed cure period, and cure-vs-termination partition | `withinGracePeriod`, `curedWithinGrace`, `canTerminateLease` | `art722_no_demand_blocks_termination`, `art722_no_grace_blocks_termination`, `art722_zero_grace_blocks_termination`, `art722_grace_window_iff`, `art722_cured_in_grace_blocks_termination`, `art722_unpaid_after_demand_allows_termination`, `art722_post_demand_partition` |
+| Art. 722 concrete examples: 15-day grace period boundaries, `none` non-payment, just cause, and absent demand | `art722_grace_window_concrete`, `art722_just_cause_and_no_demand_concrete` | `art722_grace_window_concrete`, `art722_just_cause_and_no_demand_concrete` |
+
+**Scope boundaries:** Not modeled: substantive assessment of just cause (such as simultaneous performance defense, rent reduction grounds, or force majeure), discretionary determination of reasonable grace duration, and Art. 203 holiday end-day adjustments (case-specific end-day adjustments must be verified separately). Non-overlapping and complementary to `CnLaw/Semantics/CivilCommercial/Contracts/LeaseTerms.lean` (Arts. 705, 707, 716-718) and `CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean` (Arts. 563-566).

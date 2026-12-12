@@ -6102,3 +6102,20 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.FirstPurchaseRightLease.art728_damages_iff
 #print axioms CnLaw.Semantics.FirstPurchaseRightLease.art728_third_party_sale_validity_invariant
 #print axioms CnLaw.Semantics.FirstPurchaseRightLease.art728_infringement_concrete
+
+-- 《民法典》合同编承租人欠租催告、合理期限与租赁合同解除权（第 722 条）
+#print axioms CnLaw.Semantics.RentArrearsTermination.art722_rent_payment_conserved
+#print axioms CnLaw.Semantics.RentArrearsTermination.art722_full_timely_payment_no_default
+#print axioms CnLaw.Semantics.RentArrearsTermination.art722_unpaid_none_is_default
+#print axioms CnLaw.Semantics.RentArrearsTermination.art722_just_cause_blocks_demand
+#print axioms CnLaw.Semantics.RentArrearsTermination.art722_just_cause_blocks_termination
+#print axioms CnLaw.Semantics.RentArrearsTermination.art722_no_demand_blocks_termination
+#print axioms CnLaw.Semantics.RentArrearsTermination.art722_no_grace_blocks_termination
+#print axioms CnLaw.Semantics.RentArrearsTermination.art722_zero_grace_blocks_termination
+#print axioms CnLaw.Semantics.RentArrearsTermination.art722_termination_implies_demand
+#print axioms CnLaw.Semantics.RentArrearsTermination.art722_grace_window_iff
+#print axioms CnLaw.Semantics.RentArrearsTermination.art722_cured_in_grace_blocks_termination
+#print axioms CnLaw.Semantics.RentArrearsTermination.art722_unpaid_after_demand_allows_termination
+#print axioms CnLaw.Semantics.RentArrearsTermination.art722_post_demand_partition
+#print axioms CnLaw.Semantics.RentArrearsTermination.art722_grace_window_concrete
+#print axioms CnLaw.Semantics.RentArrearsTermination.art722_just_cause_and_no_demand_concrete
