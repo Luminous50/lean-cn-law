@@ -40,6 +40,7 @@ import CnLaw.Generated.CompanyLaw
 import CnLaw.Generated.CondominiumOwnershipInterp
 import CnLaw.Generated.ConstructionContractInterp1
 import CnLaw.Generated.ConstructionContractInterp2
+import CnLaw.Generated.ConstructionWageGuarantee
 import CnLaw.Generated.ConsumerProtectionImpl
 import CnLaw.Generated.ConsumerProtectionLaw
 import CnLaw.Generated.CorpusDigests
@@ -267,6 +268,7 @@ import CnLaw.Semantics.VatMonthlySmallPolicy
 import CnLaw.Semantics.VatRateEdges
 import CnLaw.Semantics.VatSimplifiedBaseline
 import CnLaw.Semantics.WageAndWelfareAdjustment
+import CnLaw.Semantics.WageGuarantee
 import CnLaw.Semantics.WheelchairRegistration
 import CnLaw.Semantics.WillFormalityRequirements
 import CnLaw.Semantics.WorkInjuryFilingPeriod

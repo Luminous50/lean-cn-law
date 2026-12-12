@@ -1431,18 +1431,34 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "construction_wage_guarantee",
+      "title_zh": "工程建设领域农民工工资保证金规定",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 29,
+      "paragraphs": 52,
+      "items": 2,
+      "open_texture_articles": 10,
+      "open_texture_breakdown": {
+        "discretionaryMay": 4,
+        "reasonableScope": 5,
+        "indeterminateStandard": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 90,
-    "articles": 4294,
+    "corpora_count": 91,
+    "articles": 4323,
     "unnumbered_sections": 7,
-    "paragraphs": 6552,
-    "items": 2103,
-    "open_texture_articles": 1498,
+    "paragraphs": 6604,
+    "items": 2105,
+    "open_texture_articles": 1508,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1163,
-    "in_scope_resolved_refs": 1163,
+    "resolved_refs": 1169,
+    "in_scope_resolved_refs": 1169,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

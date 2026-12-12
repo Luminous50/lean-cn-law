@@ -2521,6 +2521,8 @@ import CnLaw
 #print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.acceptance_examples
 
 -- Integrated from PR #347
+#print axioms CnLaw.Generated.construction_wage_guarantee_numbering_ok
+#print axioms CnLaw.Generated.construction_wage_guarantee_increasing_ok
 #print axioms CnLaw.Generated.migrant_worker_wage_payment_regulation_numbering_ok
 #print axioms CnLaw.Generated.migrant_worker_wage_payment_regulation_increasing_ok
 #print axioms CnLaw.Semantics.ConstructionWageAdvance.art29_no_wages
@@ -2820,3 +2822,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+#print axioms CnLaw.Semantics.WageGuarantee.invalid_issue_iff
+#print axioms CnLaw.Semantics.WageGuarantee.excluded_iff
+#print axioms CnLaw.Semantics.WageGuarantee.cash_iff
+#print axioms CnLaw.Semantics.WageGuarantee.cash_missing
+#print axioms CnLaw.Semantics.WageGuarantee.bank_iff
+#print axioms CnLaw.Semantics.WageGuarantee.bank_missing
+#print axioms CnLaw.Semantics.WageGuarantee.opened_only
+#print axioms CnLaw.Semantics.WageGuarantee.superseded_iff
+#print axioms CnLaw.Semantics.WageGuarantee.no_opening
+#print axioms CnLaw.Semantics.WageGuarantee.residual_fails

@@ -1892,6 +1892,25 @@
       "bytes": 7120,
       "lines": 107,
       "document_number": "中华人民共和国国务院令第619号"
+    },
+    {
+      "id": "construction_wage_guarantee",
+      "local_file": "corpus/construction_wage_guarantee.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202204/t20220417_2679306.html",
+      "title_zh": "工程建设领域农民工工资保证金规定",
+      "title_en": "Provisions on Wage Guarantees for Migrant Workers in Construction",
+      "norm_level": "normativeDocument",
+      "enacted_date": "2021-08-17",
+      "amended_date": "2021-08-17",
+      "effective_date": "2021-11-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "9dd6f840258427e86716024a62f31a5e6a2dc0b35723ce31bde1de88c3bb76c7",
+      "bytes": 13081,
+      "lines": 125,
+      "document_number": "人社部发〔2021〕65号"
     }
   ],
   "historical_editions": [

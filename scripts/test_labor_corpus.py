@@ -114,6 +114,7 @@ class LaborSnapshotTests(unittest.TestCase):
         "public_institution_personnel_interp": 3,
         "enterprise_annuity_measures": 32,
         "women_workers_protection": 16,
+        "construction_wage_guarantee": 29,
     }
 
     def test_occupational_annuity_paragraph_boundaries_and_dates(self):
@@ -235,6 +236,16 @@ class LaborSnapshotTests(unittest.TestCase):
             for r in extract_refs_for_corpus({law: articles})
             if r.resolved and r.target_law_id == law
         ])
+
+    def test_construction_wage_guarantee_use_and_transition(self):
+        law = "construction_wage_guarantee"
+        relative = f"corpus/{law}.md"
+        articles = {a.article_no: a for a in parse_single_markdown(law, ROOT / relative, relative)}
+        cash, bank = articles[20].paragraphs
+        self.assertIn("自使用之日起10个工作日内将工资保证金补足", cash.text)
+        self.assertIn("在10个工作日内提供与原保函相同担保范围和担保金额的新保函", bank.text)
+        self.assertTrue(bank.text.endswith("开立新保函后，原保函即行失效。"))
+        self.assertIn("按照原有规定执行", articles[29].paragraphs[1].text)
 
     def test_women_workers_protection_article_nine_and_appendix_boundary(self):
         law = "women_workers_protection"
