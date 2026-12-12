@@ -1431,18 +1431,30 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "labor_inspection_regulation_article_20",
+      "title_zh": "劳动保障监察条例（第二十条节录）",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 1,
+      "paragraphs": 2,
+      "items": 0,
+      "open_texture_articles": 0,
+      "open_texture_breakdown": {},
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 90,
-    "articles": 4294,
+    "corpora_count": 91,
+    "articles": 4295,
     "unnumbered_sections": 7,
-    "paragraphs": 6552,
+    "paragraphs": 6554,
     "items": 2103,
     "open_texture_articles": 1498,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1163,
-    "in_scope_resolved_refs": 1163,
+    "resolved_refs": 1164,
+    "in_scope_resolved_refs": 1164,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

@@ -1761,3 +1761,16 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 549 条：债务人向受让人的抵销依据（先于/同时到期或同一合同）、到期比较悬崖、抵销金额守恒 | `SetoffWindow`, `canAssertSetoffAgainstAssignee`, `setoffExtinguishedAmount`, `remainingDebtorClaim`, `remainingAssignedDebt` | `art549_earlier_or_same_due_allows_setoff`, `art549_same_contract_allows_later_due_setoff`, `art549_later_due_without_same_contract_bars_setoff`, `art549_setoff_gate_iff`, `art549_setoff_concrete_threestate`, `art549_setoff_amount_conserved`, `art549_no_setoff_without_eligibility`, `art549_setoff_amount_concrete` |
 
 **建模边界：**期间按自然整日序数近似（与 `CivilTimeLimits.lean`、`DivorceCoolingOff.lean` 口径一致），"通知到达日当日即发生清偿对象切换"为本模块口径；转让通知的形式与到达认定（第 137 条）、债权转让合同自身效力、部分/多重转让顺位、第 550 条履行费用负担及抵销权行使方式（第 568 条第 2 款）属外部核定。与同批 `StatutoryOffset.lean`（第 568–569 条一般抵销）分工：第 549 条为转让场景特别抵销权，两模块条文不重叠；与既有 `AssignedClaimSetoff.lean`（第 549 条证据待核式依据判断）接口不同、结论一致、互为补充；`MortgagePriority.lean`/`SuretyshipContract.lean` 中"债权转让"为负面范围声明。
+
+## 劳动保障监察条例第 20 条 · 两年查处期限
+
+国务院令第 423 号于 2004 年 11 月 1 日公布，2004 年 12 月 1 日施行。节录第 20 条两款，逐字比对北京市政府所载国务院令、市场监管总局文本和国家行政法规库，正文指纹以北京市政府页面为准。[语料](../corpus/labor_inspection_regulation_article_20.md) · [市场监管总局](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_88c06f0e9d2e4653b74ebd1409854ecd.html) · [国家行政法规库](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=128)
+
+| 条款 | 建模符号 | 核验 |
+|---|---|---|
+| 第 2 款 | `startDates` | `oneOff_start`、`continuing_start`、`unresolved_start`。一次性行为取发生日，已认定存在连续或继续状态的行为取终了日。状态或终了日未查明、日期自相矛盾时返回待核。 |
+| 第 1 款 | `lastDay`、`assess` | `barred_iff`、`notBarred_on_lastDay`。期限届满且三个渠道均已核实无及时事件时才阻却。行政部门发现、举报、投诉任一渠道的及时事件均可排除阻却，持续期间已有的相关事件也计入。 |
+
+模型以已确认第 20 条适用并采用公历基准末日为前提。末日为两周年对应日，计入当日，无对应日期时取月末。特别的末日规则可能改变结果时，应按适用规则复核。连续或继续状态及三个渠道的事实须由个案查明。届满后仍缺少足以判定阻却的事实返回待核。已知存在及时事件即可排除阻却，已知的逾期事件只有在核实为该渠道首次事件时才足以排除更早事件。第 20 条期限判断与劳动仲裁时效、投诉的其他受理条件及实体处理分别适用。人社部《关于实施〈劳动保障监察条例〉若干规定》（2022 年修订）第 18 条第 1 款第 1 项另设投诉受理的两年条件。例如，行政部门在期限内已经发现违法行为时，第 20 条不阻却查处，但后来才提出的投诉能否受理仍须单独审查。[人社部规章](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020230918620876273277.pdf)
+
+2022 年 1 月发生，2025 年 1 月首次投诉。一次性行为且此前未被发现或举报时受阻却，经认定持续至 2024 年 12 月时不受该期限阻却。[Lean 模块](../CnLaw/Semantics/LaborInspectionPeriod.lean)

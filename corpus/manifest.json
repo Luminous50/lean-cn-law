@@ -1892,6 +1892,25 @@
       "bytes": 7120,
       "lines": 107,
       "document_number": "中华人民共和国国务院令第619号"
+    },
+    {
+      "id": "labor_inspection_regulation_article_20",
+      "local_file": "corpus/labor_inspection_regulation_article_20.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201208/t20120810_780948.html",
+      "title_zh": "劳动保障监察条例（第二十条节录）",
+      "title_en": "Regulations on Labor Security Inspection (Article 20 excerpt)",
+      "norm_level": "adminRegulation",
+      "enacted_date": "2004-10-26",
+      "amended_date": "2004-11-01",
+      "effective_date": "2004-12-01",
+      "expected_start_article": 20,
+      "parent_law_id": null,
+      "sha256": "a1b6b6291cd2b3cff9b62182b2f67deea5135f9bae9e10c2019a6518ec348ea1",
+      "bytes": 688,
+      "lines": 11,
+      "document_number": "中华人民共和国国务院令第423号"
     }
   ],
   "historical_editions": [

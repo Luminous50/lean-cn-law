@@ -138,6 +138,18 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已知哺乳两名10个月婴儿，未确认同次多胞胎生育：{describe (assess (some true) (some [10, 10]) none)}"
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
+private def printLaborInspectionPeriod : IO Unit := do
+  let inspectionOccurrence := date("2022-01-15")
+  let inspectionComplaint := date("2025-01-15")
+  let inspectionHistory : CnLaw.Semantics.LaborInspectionPeriod.History :=
+    ⟨.confirmedAbsent, .confirmedAbsent, .firstOn inspectionComplaint⟩
+  let oneOff := CnLaw.Semantics.LaborInspectionPeriod.assess
+    (.oneOff inspectionOccurrence) inspectionComplaint inspectionHistory
+  let continuing := CnLaw.Semantics.LaborInspectionPeriod.assess
+    (.continuing inspectionOccurrence (some (date("2024-12-15"))))
+    inspectionComplaint inspectionHistory
+  IO.println s!"《劳动保障监察条例》第20条，2025年1月首次投诉：一次性行为 {repr oneOff}，持续至2024年12月 {repr continuing}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -726,6 +738,7 @@ def main : IO Unit := do
   IO.println s!"    - 第36条五年档悬崖(发生日100): 1925日={repr (CnLaw.Semantics.AdministrativePenaltyLimitation.limitationVerdict false true true 100 1925)} / 1926日={repr (CnLaw.Semantics.AdministrativePenaltyLimitation.limitationVerdict false true true 100 1926)}"
   IO.println s!"    - 第36条连续违法起算位移(发生50终了100): 830日={repr (CnLaw.Semantics.AdministrativePenaltyLimitation.limitationVerdictContinuous false false false 50 100 830)} / 831日={repr (CnLaw.Semantics.AdministrativePenaltyLimitation.limitationVerdictContinuous false false false 50 100 831)} / 781日={repr (CnLaw.Semantics.AdministrativePenaltyLimitation.limitationVerdictContinuous false false false 50 100 781)}"
   IO.println s!"    - 第29条一事不再罚款孰高: {repr (CnLaw.Semantics.AdministrativePenaltyLimitation.highestFine 3000 1000)} / 第37条从旧兼从轻: 新较轻={repr (CnLaw.Semantics.AdministrativePenaltyLimitation.applicableRule true 3000 (some 1000))} / 等额={repr (CnLaw.Semantics.AdministrativePenaltyLimitation.applicableRule true 3000 (some 3000))} / 新不认为违法={repr (CnLaw.Semantics.AdministrativePenaltyLimitation.applicableRule true 3000 none)}"
+  printLaborInspectionPeriod
   IO.println "《工伤保险条例》第十五条第一款第（一）项48小时视同工伤悬崖与第十四条第（六）项上下班途中三要素"
   IO.println s!"    - 突发疾病死亡时点47:59/48:00整/48:01/抢救中未死亡: {CnLaw.Semantics.WorkInjuryFortyEightHours.deemedSuddenIllness .suddenIllness ⟨true, true, some 2879⟩}/{CnLaw.Semantics.WorkInjuryFortyEightHours.deemedSuddenIllness .suddenIllness ⟨true, true, some 2880⟩}/{CnLaw.Semantics.WorkInjuryFortyEightHours.deemedSuddenIllness .suddenIllness ⟨true, true, some 2881⟩}/{CnLaw.Semantics.WorkInjuryFortyEightHours.deemedSuddenIllness .suddenIllness ⟨true, true, none⟩}"
   IO.println s!"    - 上下班途中三要素(法释第六条四情形全真 vs 缺合理时间 vs 缺合理路线 vs 缺非本人主要责任): {CnLaw.Semantics.WorkInjuryFortyEightHours.recognizedCommuteAccident .commuteAccident ⟨.homeDormitory, true, true, true, true⟩}/{CnLaw.Semantics.WorkInjuryFortyEightHours.recognizedCommuteAccident .commuteAccident ⟨.homeDormitory, false, true, true, true⟩}/{CnLaw.Semantics.WorkInjuryFortyEightHours.recognizedCommuteAccident .commuteAccident ⟨.homeDormitory, true, false, true, true⟩}/{CnLaw.Semantics.WorkInjuryFortyEightHours.recognizedCommuteAccident .commuteAccident ⟨.homeDormitory, true, true, true, false⟩}"

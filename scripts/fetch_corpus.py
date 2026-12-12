@@ -1186,6 +1186,21 @@ SPECS.append(CorpusSpec(
 ))
 
 SPECS.append(CorpusSpec(
+    id="labor_inspection_regulation_article_20", local_file="labor_inspection_regulation_article_20.md",
+    lawrefbook_path="", china_law_path="",
+    title_zh="劳动保障监察条例（第二十条节录）",
+    title_en="Regulations on Labor Security Inspection (Article 20 excerpt)",
+    norm_level="adminRegulation", enacted_date="2004-10-26", amended_date="2004-11-01",
+    effective_date="2004-12-01", expected_start_article=20,
+    document_number="中华人民共和国国务院令第423号",
+    official_source=OfficialSource(
+        url="https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201208/t20120810_780948.html",
+        body_selector="id:mainText", start_marker="第二十条", end_marker="前款规定的期限",
+        expected_text_sha256="3d996941fd814aeaafbdca59c1ae7f08eb2b8870df2d99cc0b7ed3db63e8c916",
+    ),
+))
+
+SPECS.append(CorpusSpec(
     id="work_injury_regulation_article_17", local_file="work_injury_regulation_article_17.md",
     lawrefbook_path="", china_law_path="",
     title_zh="工伤保险条例（第十七条节录）",

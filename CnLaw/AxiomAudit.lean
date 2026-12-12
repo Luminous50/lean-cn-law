@@ -1,4 +1,5 @@
 import CnLaw
+import CnLaw.Semantics.LaborInspectionPeriod
 
 /-!
 # CnLaw.AxiomAudit — 全量核心定理公理依赖审计
@@ -206,6 +207,8 @@ import CnLaw
 #print axioms CnLaw.Generated.trade_union_law_interp_increasing_ok
 #print axioms CnLaw.Generated.work_injury_admin_interp_numbering_ok
 #print axioms CnLaw.Generated.work_injury_admin_interp_increasing_ok
+#print axioms CnLaw.Generated.labor_inspection_regulation_article_20_numbering_ok
+#print axioms CnLaw.Generated.labor_inspection_regulation_article_20_increasing_ok
 #print axioms CnLaw.Generated.work_injury_regulation_article_17_numbering_ok
 #print axioms CnLaw.Generated.work_injury_regulation_article_17_increasing_ok
 #print axioms CnLaw.Generated.public_institution_personnel_interp_numbering_ok
@@ -2781,3 +2784,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+#print axioms CnLaw.Semantics.LaborInspectionPeriod.oneOff_start
+#print axioms CnLaw.Semantics.LaborInspectionPeriod.continuing_start
+#print axioms CnLaw.Semantics.LaborInspectionPeriod.unresolved_start
+#print axioms CnLaw.Semantics.LaborInspectionPeriod.barred_iff
+#print axioms CnLaw.Semantics.LaborInspectionPeriod.notBarred_on_lastDay
+#print axioms CnLaw.Semantics.LaborInspectionPeriod.inconsistent_history_needsReview
+#print axioms CnLaw.Semantics.LaborInspectionPeriod.unresolved_after_lastDay_needsReview
+#print axioms CnLaw.Semantics.LaborInspectionPeriod.notBarred_of_timelyEvent
+#print axioms CnLaw.Semantics.LaborInspectionPeriod.future_start_needsReview
