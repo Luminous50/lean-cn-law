@@ -842,6 +842,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does missing the filing deadline for HR consulting trigger a fine?
+
+A commercial provider offering only HR management consulting can still file on day 15. If it has yet to file on day 16, the human resources and social security authority must order correction. The CNY 5,000–10,000 fine applies only upon refusal to comply with that order. Late filing alone does not establish unlicensed job placement. If the provider also recommends workers to employers, check licensing for that activity separately. [Rule and proofs](../../CnLaw/Semantics/HumanResourceServices.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

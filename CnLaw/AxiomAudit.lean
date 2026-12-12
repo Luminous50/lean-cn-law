@@ -2853,3 +2853,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+
+-- 《人力资源市场暂行条例》第18、42条
+#print axioms CnLaw.Semantics.HumanResourceServices.placement_gains
+#print axioms CnLaw.Semantics.HumanResourceServices.placement_threshold
+#print axioms CnLaw.Semantics.HumanResourceServices.compliant_and_separate
+#print axioms CnLaw.Semantics.HumanResourceServices.invalid_iff
+#print axioms CnLaw.Semantics.HumanResourceServices.period_open_iff
+#print axioms CnLaw.Semantics.HumanResourceServices.correction_iff
+#print axioms CnLaw.Semantics.HumanResourceServices.refusal_fine_iff
+#print axioms CnLaw.Semantics.HumanResourceServices.filing_never_placement
+#print axioms CnLaw.Semantics.HumanResourceServices.no_fine_iff
+#print axioms CnLaw.Semantics.HumanResourceServices.fine_ranges
+#print axioms CnLaw.Semantics.HumanResourceServices.fine_edges
+#print axioms CnLaw.Semantics.HumanResourceServices.consulting_deadline
