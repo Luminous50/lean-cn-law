@@ -179,6 +179,11 @@ def main : IO Unit := do
   IO.println s!"    - 调解仲裁法第27条欠薪算例（在职、终止满一年截止前、次日）：{repr wages}"
   IO.println s!"    - 同条普通争议算例（期内中断、中止92天、届满后才主张）：{repr adjustments}"
 
+  let stillPossible := CnLaw.Semantics.EnterpriseAnnuity.Termination.terminates
+    ⟨false, .occurredWithoutCausingImpossibility, false, false⟩
+  let floodReport := CnLaw.Semantics.EnterpriseAnnuity.Termination.flood .causedImpossibility
+  IO.println s!"    - 企业年金第12–13条：洪灾后仍能履行且无其他事由，是否终止？{stillPossible}。若因此终止且已通知受托人，第10日、11日首次报告是否逾期？{(floodReport 10).reporting == .late}、{(floodReport 11).reporting == .late}。"
+
   let plan := CnLaw.Semantics.EnterpriseAnnuity.VestingPlan.exampleEightYears
   let annuity := CnLaw.Semantics.EnterpriseAnnuity.exampleBalances
   let resigned := CnLaw.Semantics.EnterpriseAnnuity.settle plan 72 [] annuity

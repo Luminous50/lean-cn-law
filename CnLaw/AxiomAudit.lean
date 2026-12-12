@@ -2052,6 +2052,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_org_bridge_regression
 #print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_joint_evaluation
 
+-- Enterprise annuity plan termination and follow-up duties (Articles 12–13).
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Termination.terminates_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Termination.occurrence_alone
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Termination.vesting_ground_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Termination.termination_full_vesting
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Termination.no_event
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Termination.amendment_only
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Termination.termination_duties
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Termination.filed_boundary
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Termination.outstanding_boundary
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Termination.late_despite_notice
+
 -- Enterprise annuity vesting and account treatment under Articles 19–22.
 #print axioms CnLaw.Generated.enterprise_annuity_measures_numbering_ok
 #print axioms CnLaw.Generated.enterprise_annuity_measures_increasing_ok

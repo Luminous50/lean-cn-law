@@ -829,6 +829,10 @@ Column 12 of the Annex I 1A total-activity rows can be reconciled to 0B01. Input
 
 Verification of the existing rule. With 8 years of total service and 2 years with the current employer, the quota is 3 months and the observation window is 6 months. Confirmed spells of 1 and 2 months within that window exhaust the quota. Returning to work in between does not reset the total. [Provisions, proofs and scope](legal-mapping.md#medical-leave-quotas-and-accumulation-for-illness-or-non-work-injury)
 
+## Does a flood end an enterprise annuity plan?
+
+Even if the flood qualifies as force majeure, the plan continues if performance remains possible and no other ground applies. If the flood makes performance impossible and the enterprise has notified the trustee, its first report to the human resources and social security authority is timely on day 10 after termination and late on day 11. Fund liquidation and Chapter IV account handling still require separate checks. [Rule check under Articles 12 and 13](legal-mapping.md#enterprise-annuity-plan-termination-and-follow-up-duties)
+
 ## Worked example of enterprise annuity vesting on changing jobs
 
 The same illustrative plan vests one eighth per completed year. After six years, RMB 3,000 of RMB 4,000 in credited employer contributions and returns vests on ordinary voluntary resignation with no other full-vesting ground. Changing only the reason to dismissal by the employer without worker fault vests all RMB 4,000 under Art. 20 item (3). Personal contributions and returns vest in both cases. Transfer or retention under Art. 22 does not change the vested amount. This is a rule check. [Lean](../../CnLaw/Semantics/EnterpriseAnnuity.lean)
