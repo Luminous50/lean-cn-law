@@ -1220,3 +1220,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## What happens after three years of suspended administrative enforcement?
+
+Under Arts. 39–40 of the Administrative Compulsion Law, assume no ground for termination, no obvious social harm and confirmed inability to comply. Suspension continues after 35 full months. After 36 months without resumption, enforcement ceases. If capacity returns in month 35 and all other grounds for suspension have lapsed, the authority must resume. Temporary inability alone is insufficient for cessation even at 36 months. Revocation of the underlying decision terminates the proceeding, so later recovery cannot restart it. This [rule boundary check](legal-mapping.md#suspension-and-termination-of-administrative-enforcement) makes no finding of legislative defect.

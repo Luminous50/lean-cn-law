@@ -3000,3 +3000,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 行政强制法第39、40条
+#print axioms CnLaw.Semantics.EnforcementSuspension.stay_iff
+#print axioms CnLaw.Semantics.EnforcementSuspension.party_conditions
+#print axioms CnLaw.Semantics.EnforcementSuspension.terminate_iff
+#print axioms CnLaw.Semantics.EnforcementSuspension.start_iff
+#print axioms CnLaw.Semantics.EnforcementSuspension.cease_iff
+#print axioms CnLaw.Semantics.EnforcementSuspension.time_alone_insufficient
+#print axioms CnLaw.Semantics.EnforcementSuspension.resume_iff
+#print axioms CnLaw.Semantics.EnforcementSuspension.remain_iff
+#print axioms CnLaw.Semantics.EnforcementSuspension.three_year_boundary
+#print axioms CnLaw.Semantics.EnforcementSuspension.restart_clock
+#print axioms CnLaw.Semantics.EnforcementSuspension.termination_final
