@@ -5169,3 +5169,18 @@ Corpus source: `corpus/civil_code_personality.md` (Arts. 1025-1026, lines 137-15
 | Arts. 1025-1026: concrete `decide` examples for immunity, exceptions, and six verification factors | `isExemptFromCivilLiability`, `exposedClaimCeilingFen`, `allSixFactorsConsidered`, `consideredFactorCount` | `art1025_art1026_immunity_and_exceptions_concrete`, `art1026_six_factors_concrete` |
 
 **Scope boundaries:** Not modeled: substantive boundaries of public interest, factual determination of serious untruth, semantic assessment of insulting language, case-by-case weighing of the six Art. 1026 factors and burden of proof, literary/artistic works (Art. 1027), media correction/deletion duties (Art. 1028), or credit evaluation objections (Art. 1029). Non-overlapping and complementary to `PortraitLicence.lean` (Arts. 1022-1023) and `PersonalNotice.lean`.
+
+---
+
+## Civil Code Late Acceptance and Content Modification Rules (`CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Arts. 486-489, lines 119-125, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 488: eight enumerated substantial modification items, injectivity, and changed/unchanged count conservation | `SubstantialChangeItem`, `substantialItemNumber`, `allSubstantialItems`, `SubstantialChangeProfile`, `changedItemCount`, `unchangedItemCount`, `hasSubstantialChange` | `art488_eight_substantial_items_conserved`, `art488_item_number_injective`, `art488_change_partition_conserved`, `art488_has_substantial_iff_count_pos` |
+| Arts. 486-487: late dispatch, normally untimely transmission, external delay, and `Option Nat` missing-date preservation | `LateAcceptanceInput`, `AcceptanceLegalEffect`, `evalLateAcceptance` | `art486_missing_dispatch_returns_none`, `art486_missing_arrival_returns_none`, `art486_late_dispatch_default_new_offer`, `art486_late_dispatch_cured_by_notice`, `art486_normally_untimely_default_new_offer`, `art487_external_delay_default_effective`, `art487_external_delay_rejected_by_notice` |
+| Arts. 488-489: substantial change as new offer, non-substantial change governed by acceptance, and objection/prohibition bars | `ContentModificationInput`, `ContractTermsSource`, `evalContentModification` | `art488_each_substantial_item_yields_new_offer`, `art489_non_substantial_effective_as_accepted`, `art489_objection_or_prohibition_bars_effectiveness` |
+| Arts. 486-489: concrete `decide` examples covering timing and content modification boundaries | `evalLateAcceptance`, `evalContentModification` | `art486_art487_timing_concrete`, `art488_art489_content_change_concrete` |
+
+**Scope boundaries:** Not modeled: factual standards for timely notice, timely objection, normal transmission timeliness, catch-all substantial changes, or intra-day timestamps. Non-overlapping and complementary to `FormationTiming.lean`, `OfferWithdrawalPriority.lean`, `Termination.lean` (Arts. 563-566), and `Payment.lean`.

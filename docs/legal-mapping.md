@@ -5193,3 +5193,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 1025、1026 条：免责与三项除外算例、六项因素完整与缺项算例 | `isExemptFromCivilLiability`, `exposedClaimCeilingFen`, `allSixFactorsConsidered`, `consideredFactorCount` | `art1025_art1026_immunity_and_exceptions_concrete`, `art1026_six_factors_concrete` |
 
 **建模边界：**本模块不建模“公共利益”的实体边界、“严重失实”的事实认定、“侮辱性言辞”的语义评价，亦不建模第 1026 条六项考量因素在个案中的综合权衡与举证责任分配，不建模文学艺术作品名誉侵权（第 1027 条）、媒体更正删除义务（第 1028 条）及信用评价异议（第 1029 条）。与既有 `PortraitLicence.lean`（第 1022–1023 条）及 `PersonalNotice.lean` 条文不重叠、分工互补。
+
+---
+
+## 《民法典》逾期承诺与承诺内容变更效力（`CnLaw/Semantics/CivilCommercial/Contracts/AcceptanceLateChangeRules.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第四百八十六条至第四百八十九条，第 119–125 行，全条逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 488 条：实质性变更八项明文要素编号、互斥性与已变更/未变更计数守恒 | `SubstantialChangeItem`, `substantialItemNumber`, `allSubstantialItems`, `SubstantialChangeProfile`, `changedItemCount`, `unchangedItemCount`, `hasSubstantialChange` | `art488_eight_substantial_items_conserved`, `art488_item_number_injective`, `art488_change_partition_conserved`, `art488_has_substantial_iff_count_pos` |
+| 第 486–487 条：逾期发出、通常不能及时到达、正常传达迟到及发出日/到达日 `Option Nat` 缺失分支 | `LateAcceptanceInput`, `AcceptanceLegalEffect`, `evalLateAcceptance` | `art486_missing_dispatch_returns_none`, `art486_missing_arrival_returns_none`, `art486_late_dispatch_default_new_offer`, `art486_late_dispatch_cured_by_notice`, `art486_normally_untimely_default_new_offer`, `art487_external_delay_default_effective`, `art487_external_delay_rejected_by_notice` |
+| 第 488–489 条：实质性变更为新要约、非实质性变更有效且以承诺为准及反对/禁止变更排除 | `ContentModificationInput`, `ContractTermsSource`, `evalContentModification` | `art488_each_substantial_item_yields_new_offer`, `art489_non_substantial_effective_as_accepted`, `art489_objection_or_prohibition_bars_effectiveness` |
+| 第 486–489 条：时效规则与内容变更规则具体算例 | `evalLateAcceptance`, `evalContentModification` | `art486_art487_timing_concrete`, `art488_art489_content_change_concrete` |
+
+**建模边界：**本模块不建模“及时通知”“及时表示反对”“按照通常情形能够及时到达”及“等”字兜底的个案事实认定标准，亦不建模同一日内时分秒先后次序。与既有 `FormationTiming.lean`、`OfferWithdrawalPriority.lean`、`Termination.lean`（第 563–566 条）及 `Payment.lean` 条文不重叠、分工互补。
