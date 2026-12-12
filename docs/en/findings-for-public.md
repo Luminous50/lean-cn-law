@@ -908,6 +908,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can a fine rise from 1,000 to 1,200 yuan on reconsideration?
+
+Assume the revised regulations effective 1 July 2026 apply, only the amount is disputed and all other conditions are met. Review establishes that the fine should rise from 1,000 to 1,200 yuan. Without a contrary request from a third party, the authority must dismiss the applicant’s request, even for an increase of just one fen. Dismissal does not establish that the original amount was correct. If a third party expressly seeks the contrary outcome of 1,200 yuan, the authority may apply the independently established increase. Mere participation is insufficient and a request alone creates no ground for variation. If the correct amount is 800 yuan, the authority must reduce the fine to that amount. [Lean](../../CnLaw/Semantics/ReconsiderationFine.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

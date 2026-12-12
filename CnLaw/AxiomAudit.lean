@@ -2962,3 +2962,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_shares_conserved
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_bad_faith_bars_good_faith_relief
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_liability_iff
+
+-- Administrative reconsideration of a single fine (Art. 63 and Regulation Art. 61).
+#print axioms CnLaw.Semantics.ReconsiderationFine.ground_iff
+#print axioms CnLaw.Semantics.ReconsiderationFine.outside_iff
+#print axioms CnLaw.Semantics.ReconsiderationFine.dismiss_iff
+#print axioms CnLaw.Semantics.ReconsiderationFine.vary_iff
+#print axioms CnLaw.Semantics.ReconsiderationFine.exception_effect_iff
+#print axioms CnLaw.Semantics.ReconsiderationFine.one_fen
