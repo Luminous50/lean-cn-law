@@ -878,6 +878,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.art146_one_vote_boundary
 #print axioms CnLaw.Semantics.CompanyLaw.art146_pooling_counterexample
 
+-- Criminal Law (General Provisions) Arts. 22–24
+#print axioms CnLaw.Semantics.CriminalInchoate.preparation_iff
+#print axioms CnLaw.Semantics.CriminalInchoate.attempt_iff
+#print axioms CnLaw.Semantics.CriminalInchoate.discontinuation_iff
+#print axioms CnLaw.Semantics.CriminalInchoate.unresolved_iff
+#print axioms CnLaw.Semantics.CriminalInchoate.optional_relief_iff
+#print axioms CnLaw.Semantics.CriminalInchoate.mandatory_relief_iff
+#print axioms CnLaw.Semantics.CriminalInchoate.pending_iff
+#print axioms CnLaw.Semantics.CriminalInchoate.harm_changes_rule_iff
+#print axioms CnLaw.Semantics.CriminalInchoate.discontinuation_rules
+
 -- Criminal Law (General Provisions) Art. 69 combined-punishment range
 #print axioms CnLaw.Semantics.CriminalLaw.art69_supported_iff
 #print axioms CnLaw.Semantics.CriminalLaw.art69_range_spec

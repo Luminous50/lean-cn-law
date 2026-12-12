@@ -138,6 +138,14 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已知哺乳两名10个月婴儿，未确认同次多胞胎生育：{describe (assess (some true) (some [10, 10]) none)}"
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
+private def showCriminalDiscontinuation : IO Unit := do
+  IO.println ""
+  IO.println "《刑法》第24条：着手后自动有效防止结果发生"
+  for harm in [false, true] do
+    let result := CnLaw.Semantics.CriminalInchoate.rule .executing .voluntaryEffectivePrevention (some harm)
+    IO.println s!"    - 造成损害={harm}，处罚约束={repr result}"
+  IO.println ""
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -372,7 +380,7 @@ def main : IO Unit := do
     | some false => "未达标"
   IO.println "    - 第146条第1款，减资议案的股东会赞成表决权为 210/300。"
   IO.println s!"      * 类别股会议 59/90：{voteResult (some classVote)}；60/90：{voteResult (some { classVote with yes := 60 })}；缺少记录：{voteResult none}。"
-  IO.println ""
+  showCriminalDiscontinuation
   IO.println "[9] 专题七：《刑法》第69条：同次判决中数项普通有期徒刑的执行区间"
   for terms in [[180, 120, 119], [180, 120, 120]] do
     let some r := CnLaw.Semantics.CriminalLaw.art69FixedTermRange terms
