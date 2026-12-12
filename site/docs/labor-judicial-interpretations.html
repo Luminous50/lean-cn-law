@@ -51,7 +51,8 @@
       <ul class="toc-list">
           <li><a href="#sec-1">官方文本、版本和范围</a></li>
           <li><a href="#sec-2">哪些事实可核验，哪些要先认定</a></li>
-          <li><a href="#sec-3">自查与复现</a></li>
+          <li><a href="#sec-3">合同期满后继续工作，劳动者提出了哪项请求？</a></li>
+          <li><a href="#sec-4">自查与复现</a></li>
       </ul>
     </aside>
 
@@ -69,7 +70,12 @@
 <p>详见 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/LaborDispute.lean" target="_blank" rel="noopener">Lean 语义模块</a> 及 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/AxiomAudit.lean" target="_blank" rel="noopener">公理审计</a>。仅验证模型中的确定分支，不新增所谓“法律漏洞”结论。</p>
 <p>第八条第一款审查行政部门拒绝受理或认定工伤的具体理由。职工或其近亲属确已起诉致伤第三人或获得民事赔偿时，这一事实本身不足以支持拒绝；查明该说法不实，属于与证据矛盾；仍不清楚，须查证。第二款要求已作出工伤认定，且职工或其近亲属已起诉经办机构请求待遇。查明未起诉第三人或尚未获赔，法院即应支持请求，待遇种类与金额仍须核定。</p>
 <p>第三款针对经办机构以已起诉第三人为由拒付待遇。已起诉时，仅第三人实际支付的医疗费用落入例外；起诉说法不实、尚待查证或确为其他拒付理由，各有不同审查结果。第三人或其保险人代其直接向医院支付、且已核对到该笔费用的款项可计入例外。医院收到这笔款项，不能单独证明职工或近亲属已获得民事赔偿。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/work_injury_admin_interp.md" target="_blank" rel="noopener">第八条原文</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/ThirdPartyWorkInjury.lean" target="_blank" rel="noopener">第八条模型</a></p>
-<h2 id="sec-3">自查与复现</h2>
+<h2 id="sec-3">合同期满后继续工作，劳动者提出了哪项请求？</h2>
+<p>先核实劳动争议解释（二）第八条等规定的法定续延情形，确认劳动合同确已期满，劳动者仍在该单位工作。以下只讨论这一场景，按<a href="https://www.court.gov.cn/fabu/xiangqing/472691.html" target="_blank" rel="noopener">解释（二）第十一条</a>逐项核对劳动者的请求。</p>
+<div class="table-scroll"><table><thead><tr><th>劳动者请求</th><th>该款支持请求的条件</th></tr></thead><tbody><tr><td>按原条件续订</td><td>单位未表示异议的期间超过一个月（第一款）</td></tr><tr><td>按原条件订立无固定期限劳动合同</td><td>符合订立无固定期限劳动合同的情形（第二款）</td></tr><tr><td>单位依法承担解除劳动合同的法律后果</td><td>用人单位解除了劳动合同（第三款）</td></tr></tbody></table></div>
+<p>例如，没有其他订约依据时，单位未异议恰满一个月，第一款的时间条件尚未满足。继续工作且单位仍无异议，超过一个月后，同一续订请求应获支持。只核对实际提出的请求，不推定自动续订。第二、三款不另加首款的等待期。第三款也不直接判定解除违法或给付金额。</p>
+<p>依第二十一条，法释〔2025〕12号自 2025 年 9 月 1 日起施行。<a href="https://www.court.gov.cn/zixun/xiangqing/282121.html" target="_blank" rel="noopener">解释（一）</a>第三十四条第一款涉及原条件继续履行，未被明文整款废止。此前司法解释与新解释不一致之处以新解释为准，不能用旧条的继续履行规则省去首款的续订门槛。</p>
+<h2 id="sec-4">自查与复现</h2>
 <p>限定官方网页正文范围，不把发布会导语、修正命令其他条文、新闻尾注和典型案例当作规范正文。保留原文非空白字符及顺序，调整网页版缩进/换行和条号后空格以供 Markdown 解析。来源正文的 SHA-256 在抓取规格中锁定，仓库文件的 SHA-256 在 manifest 中另行锁定。若官网页面不稳定，可用独立下载的同一官方 HTML 快照复现；两条路径都会核查正文哈希。</p>
 <p>四份有独立镜像的原文（劳动争议（一）、（二）、工会、人事争议）对比后，去空白的逐条文本一致。工伤镜像将末条并入前条，本仓库保留最高人民法院官网明确列出的第十条。批复网页的正式正文止于“二、”；随后的网页相关链接不计入正文。</p>
     </article>

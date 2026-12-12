@@ -30,6 +30,20 @@ Article 8(1) examines why the department refused to accept an application or rec
 
 Paragraph 3 addresses a refusal based on an alleged suit against the third party. When the suit is established, the exception covers only medical costs actually paid by the third party. A disproved suit, an unverified suit and a genuinely different reason for refusal have distinct outcomes. Payment directly to a hospital by the third party or an insurer acting on its behalf can fall within the exception when matched to the relevant bill. The hospital’s receipt alone does not establish that the employee or relative received civil compensation. [Article 8](../../corpus/work_injury_admin_interp.md) · [Model](../../CnLaw/Semantics/ThirdPartyWorkInjury.lean)
 
+## What did the worker request after the contract expired?
+
+Check statutory extensions, including those under Article 8 of Labor Dispute Interpretation II, before confirming actual expiry and continued work for the same employer. Within that setting, assess each request separately under [Interpretation II, Article 11](https://www.court.gov.cn/fabu/xiangqing/472691.html).
+
+| Worker’s request | Condition for support under the relevant paragraph |
+|---|---|
+| Renewal on the original terms | The employer raised no objection for more than one month (paragraph 1) |
+| An open-ended contract on the original terms | The worker qualifies for an open-ended contract (paragraph 2) |
+| The employer bears the legal consequences of termination | The employer terminated the contract (paragraph 3) |
+
+For example, with no other basis for contracting, exactly one month without objection falls short under paragraph 1. If work continues without objection beyond one month, the same renewal request should be supported. The model assesses actual requests and infers no automatic renewal. Paragraphs 2 and 3 impose no additional wait under paragraph 1. Paragraph 3 alone determines neither unlawfulness nor an amount payable.
+
+Under Article 21, Fa Shi [2025] No. 12 took effect on 1 September 2025. [Interpretation I](https://www.court.gov.cn/zixun/xiangqing/282121.html), Article 34(1), addresses continued performance on the original terms and was not expressly repealed in full. Interpretation II prevails over inconsistent earlier judicial interpretations. Continued performance under the earlier rule cannot dispense with the threshold for renewal under Article 11(1).
+
 ## Reproducibility and cross-check
 
 The extractor scopes the official normative wording, excluding news releases, unrelated instruments in omnibus republished texts, web footers and linked cases. It preserves non-whitespace characters and their order. Independent hashes pin the official body in the source specification and the repository file in the corpus manifest. Four available mirrors agree on normalized article wording; the work-injury mirror folds the last article into the preceding article, so the explicitly numbered SPC original controls. The original official reply ends after “二、”, before the page's related-links section.

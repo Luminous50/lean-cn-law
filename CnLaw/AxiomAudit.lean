@@ -687,6 +687,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.NoncompeteCompensation.shanghai_eleven_months
 #print axioms CnLaw.Semantics.NoncompeteCompensation.exact_boundaries
 
+#print axioms CnLaw.Semantics.LaborExpiryClaims.outside_scope
+#print axioms CnLaw.Semantics.LaborExpiryClaims.unresolved
+#print axioms CnLaw.Semantics.LaborExpiryClaims.renewal_iff
+#print axioms CnLaw.Semantics.LaborExpiryClaims.one_month_boundary
+#print axioms CnLaw.Semantics.LaborExpiryClaims.open_ended_result
+#print axioms CnLaw.Semantics.LaborExpiryClaims.article14_handoff
+#print axioms CnLaw.Semantics.LaborExpiryClaims.termination_result
+
 #print axioms CnLaw.Semantics.LaborDispute.repeal_boundary
 #print axioms CnLaw.Semantics.LaborDispute.repeal_preserves_paragraph_two
 #print axioms CnLaw.Semantics.LaborDispute.repeal_paragraph_one_from_20250901

@@ -1870,3 +1870,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 合同编通则解释第 14 条：规避强制性规定/批准手续的隐藏行为效力认定 | `hiddenActValid`, `mandatoryClauseOk`, `approvalClauseOk` | `art146_evasion_mandatory_branch`, `art146_evasion_approval_branch` |
 
 **建模边界：**金额以分（fen）计量；日期以日序号自然数表示，本模块仅以批准日作时点标记，不计算期间，期间起算（第 201 条）与末日顺延（第 203 条）属外部核定，口径与 `CivilTimeLimits.lean` 一致。通谋虚伪的认定、隐藏行为与表面行为的同一性识别、隐藏行为真实内容的事实查明、规避目的的动机认定均属事实认定与裁量范围，不在本模块建模。本模块不建模合同解除规则（第 563–566 条，`ContractTermination.lean`）、意思表示生效时点（第 137 条，`contract-formation-timing`）、附条件法律行为的条件拟制（第 159 条，`conditions-fabricated`）以及欺诈、胁迫、重大误解、显失公平等可撤销事由（第 147–151 条）；`CompanyLaw.lean`、`CompanyTransactions.lean` 的 `art146_*` 系《公司法》第 146 条，不同法不同条。
+
+## 期满后继续工作的三类请求
+
+[劳动争议解释（二）第十一、二十一条](../corpus/labor_dispute_interp2.md) · [Lean 模型](../CnLaw/Semantics/LaborExpiryClaims.lean) · [请求对照](labor-judicial-interpretations.md)
+
+法释〔2025〕12号的规范快照自 2025-09-01 起有效。有效日期用 YYYYMMDD 表示。个案适用、实际期满、期满后继续工作均须另行确认。逐项调用 `supports`，无相应请求、缺少必要事实、超出范围或一个月时长为零均返回 `none`（`outside_scope`、`unresolved`）。`some false` 仅表示该款要件未齐。
+
+- 第一款按相同起点、相同单位核定未异议时长和一个月的时长，不固定按 30 天计算。异议已提出时，未异议期间止于异议，不能以全部在岗时间替代。`renewal_iff` 和 `one_month_boundary` 证明严格超过的充要条件及恰满与再多任意正时长的差别。
+- 第二款的资格另行核定（`open_ended_result`）。涉及劳动合同法第十四条第二款第三项时，`article14_handoff` 保留同日 `mustSignOpenEndedAt` 的结果，包括待查，不重复计算订约次数。
+- 第三款的 `termination_result` 单独核对单位解除事实。该款支持承担法定后果的请求，具体赔偿数额不由本模型确定。
