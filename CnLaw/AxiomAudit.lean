@@ -2853,3 +2853,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+
+-- 沪人社规〔2024〕23号第十五、二十条：异地配置与费用承担
+#print axioms CnLaw.Semantics.ShanghaiAwayDevice.eligible_iff
+#print axioms CnLaw.Semantics.ShanghaiAwayDevice.standard_iff
+#print axioms CnLaw.Semantics.ShanghaiAwayDevice.noncontracted
+#print axioms CnLaw.Semantics.ShanghaiAwayDevice.unknown_provider
+#print axioms CnLaw.Semantics.ShanghaiAwayDevice.dentures_separate
+#print axioms CnLaw.Semantics.ShanghaiAwayDevice.contracted_charges

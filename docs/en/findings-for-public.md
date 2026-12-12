@@ -1100,6 +1100,14 @@ This verifies the existing rule. At a local monthly minimum wage of CNY 2,000, a
 
 Verification of existing rules. If the project owner's late disbursement caused CNY 100,000 in arrears and the outstanding contract price is CNY 60,000, the owner must advance CNY 60,000, leaving CNY 40,000 unpaid after the advance. If the outstanding contract price is CNY 120,000, the required advance is CNY 100,000. That ceiling does not apply to the general contractor's first-payment duty when a subcontractor owes overdue wages. [Provisions, proofs and scope](legal-mapping.md#wage-advances-and-first-payment-in-construction-projects)
 
+## Which standard applies to a work injury device fitted outside Shanghai?
+
+A worker whose injury and need for an ordinary device have been confirmed in Shanghai is stationed in another province. With the Shanghai social insurance agency’s consent, the worker obtains the device in compliance with the rules from a contracted provider there. A hypothetical Shanghai catalogue standard of CNY 3,000 yields a standard of 300,000 fen. The actual payment requires separate assessment. Switching to a non-contracted provider puts the cost on the worker. Lack of consent alone does not establish personal liability.
+
+[Shanghai measures on assistive devices under work injury insurance](https://rsj.sh.gov.cn/tshbx_17729/20241220/t0035_1429542.html), Arts. 15 and 20 (沪人社规〔2024〕23号, 2024-11-30 through 2029-11-29). Dentures require separate review under Art. 14.
+
+[Lean](../../CnLaw/Semantics/ShanghaiAwayDevice.lean)
+
 ## Shanghai enterprise employee transitional pensions
 
 This verifies the current local rule in Parts III–V of Hu Ren She Gui [2026] No. 16. In the fixture, the two monthly amounts of RMB 720 and RMB 200.05 sum to RMB 920.05 and then round up to RMB 920.10 per month. Unconfirmed facts are not treated as zero. The personal account pension is not calculated. [Provisions, proofs and scope](legal-mapping.md#calculation-and-rounding-of-shanghai-enterprise-employee-transitional-pensions)
