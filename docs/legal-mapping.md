@@ -5271,3 +5271,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 39 条第 1 款第（一）（三）项：具体金额算例与负例见证 | `evalDeathLumpSum`, `evalFuneralGrantOnly`, `evalOneTimeDeathGrantOnly` | `art39_concrete_lump_sum_example`, `art39_concrete_negative_none_and_increment` |
 
 **建模边界：**年度统计参数全部外置输入，金额单位为分；本模块不建模第（二）项供养亲属抚恤金、第 39 条第 2 款与第 3 款伤残职工死亡转待遇、第 41 条下落不明预支及因工死亡认定事实。与既有 `SurvivorPension.lean` 条文分项不重叠、分工互补。
+
+---
+
+## 《社会保险法》第 60 条缴费义务与外置上下限参数化基数核定（`CnLaw/Semantics/Social/SocialInsurance/BaseBounds.lean`）
+
+语料依据：`corpus/social_insurance_law.md`（第 60 条，第 291、293 行，逐字引用）；缴费基数 60%/300% 上下限明确标注为经办核定参数外置输入，非第 60 条字面文本。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 60 条第 1–2 款：不可抗力缓缴限制、灵活就业直接缴费路径与用人单位四项义务核定 | `ContributorCategory`, `PaymentChannel`, `statutoryPaymentChannel`, `evalDeferralPermission`, `Art60EmployerDutyInput`, `evalEmployerDuties` | `art60_deferral_prohibited_without_statutory_ground`, `art60_deferral_permitted_with_statutory_ground`, `art60_deferral_none_returns_none`, `art60_flexible_workers_direct_channel`, `art60_missing_any_duty_fact_returns_none`, `art60_full_performance_compliant`, `art60_unpaid_without_ground_noncompliant`, `art60_missing_withholding_or_disclosure_noncompliant` |
+| 外置经办参数（60%/300% 一般化）：精确整数交叉相乘基数上下限闭区间守恒、分段精确性与单调性 | `BaseBoundsParams`, `BaseZone`, `floorScaled100`, `ceilingScaled100`, `wageScaled100`, `classifyBaseZone`, `effectiveBaseScaled100`, `evalContributionBase` | `base_invalid_bounds_returns_none`, `base_missing_wage_returns_none`, `base_clamped_within_floor_and_ceiling`, `base_below_floor_lifts_to_floor`, `base_within_bounds_preserves_wage`, `base_above_ceiling_caps_at_ceiling`, `base_monotone_in_wage` |
+| 第 60 条与外置 60%/300% 参数具体算例 | `evalContributionBase`, `evalEmployerDuties` | `base_concrete_60_300_boundaries`, `art60_concrete_compliance_and_deferral` |
+
+**建模边界：**本模块明确将 60%/300% 标注为经办核定外置参数输入，不伪造为第 60 条字面；不建模各险种具体费率、省级社平工资取值及不可抗力个案认定。与既有 `Arrears.lean`（第 86 条）及 `Assessment.lean`（第 62 条）条文不重叠、分工互补。
