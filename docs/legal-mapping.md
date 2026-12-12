@@ -1761,3 +1761,14 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 549 条：债务人向受让人的抵销依据（先于/同时到期或同一合同）、到期比较悬崖、抵销金额守恒 | `SetoffWindow`, `canAssertSetoffAgainstAssignee`, `setoffExtinguishedAmount`, `remainingDebtorClaim`, `remainingAssignedDebt` | `art549_earlier_or_same_due_allows_setoff`, `art549_same_contract_allows_later_due_setoff`, `art549_later_due_without_same_contract_bars_setoff`, `art549_setoff_gate_iff`, `art549_setoff_concrete_threestate`, `art549_setoff_amount_conserved`, `art549_no_setoff_without_eligibility`, `art549_setoff_amount_concrete` |
 
 **建模边界：**期间按自然整日序数近似（与 `CivilTimeLimits.lean`、`DivorceCoolingOff.lean` 口径一致），"通知到达日当日即发生清偿对象切换"为本模块口径；转让通知的形式与到达认定（第 137 条）、债权转让合同自身效力、部分/多重转让顺位、第 550 条履行费用负担及抵销权行使方式（第 568 条第 2 款）属外部核定。与同批 `StatutoryOffset.lean`（第 568–569 条一般抵销）分工：第 549 条为转让场景特别抵销权，两模块条文不重叠；与既有 `AssignedClaimSetoff.lean`（第 549 条证据待核式依据判断）接口不同、结论一致、互为补充；`MortgagePriority.lean`/`SuretyshipContract.lean` 中"债权转让"为负面范围声明。
+
+## 未就业配偶的生育医疗费用与生育津贴 (`CnLaw/Semantics/MaternityBenefits.lean`)
+
+[《社会保险法》（2018 年修正）](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html)第 54–56 条，复用 `corpus/social_insurance_law.md`。身份与法定类别由外部核定。`none` 表示必要事实待核，`some true` 表示进入国家规定的待遇核验，`some false` 仅排除本次主张的依据。其他独立依据及第 56 条第 2 款的工资计发规则不在本模型范围内。
+
+| 条款与边界 | 模型 | 定理 |
+|---|---|---|
+| 第 54 条第 1 款，缴费或身份不明时两项均待核，确认未缴费或两种身份均不符时排除本路径 | `Claim`, `Basis` | `missing_common_facts`, `unpaid`, `neither_basis` |
+| 第 54 条第 1、2 款及第 55 条，职工和未就业配偶均核验生育、计划生育及法律法规规定的其他项目 | `medical`, `Expense` | `same_medical_scope`, `medical_scope`, `missing_expense`, `outside_expense` |
+| 第 56 条第 1 款，女职工生育享受产假、计划生育手术休假或法律法规规定的其他情形 | `allowance`, `Circumstance` | `employee_allowance_scope`, `missing_employee_event`, `outside_event` |
+| 第 54–56 条，配偶单凭该身份不能取得津贴，职工休假事实不影响这一结果 | `medical`, `allowance` | `spouse_no_allowance`, `spouse_joint_claim` |

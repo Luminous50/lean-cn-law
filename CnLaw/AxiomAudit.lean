@@ -2781,3 +2781,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+-- Social Insurance Law, Arts. 54–56 (2018).
+#print axioms CnLaw.Semantics.MaternityBenefits.missing_common_facts
+#print axioms CnLaw.Semantics.MaternityBenefits.unpaid
+#print axioms CnLaw.Semantics.MaternityBenefits.neither_basis
+#print axioms CnLaw.Semantics.MaternityBenefits.medical_scope
+#print axioms CnLaw.Semantics.MaternityBenefits.employee_allowance_scope
+#print axioms CnLaw.Semantics.MaternityBenefits.missing_expense
+#print axioms CnLaw.Semantics.MaternityBenefits.outside_expense
+#print axioms CnLaw.Semantics.MaternityBenefits.outside_event
+#print axioms CnLaw.Semantics.MaternityBenefits.missing_employee_event
+#print axioms CnLaw.Semantics.MaternityBenefits.same_medical_scope
+#print axioms CnLaw.Semantics.MaternityBenefits.spouse_no_allowance
+#print axioms CnLaw.Semantics.MaternityBenefits.spouse_joint_claim

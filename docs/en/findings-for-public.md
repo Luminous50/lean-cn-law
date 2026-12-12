@@ -1103,3 +1103,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Maternity benefits for a non-employed spouse
+
+A male employee’s employer has paid maternity insurance premiums. After childbirth, his non-employed spouse claims medical expenses and 98 days of maternity allowance. Under Articles 54–56 of the Social Insurance Law (2018 amendment), the medical expenses proceed to review under national rules. Spousal status alone gives no entitlement to the allowance. The 98 days describe the request only. This check determines neither payment nor the duration of benefits.
