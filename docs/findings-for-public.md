@@ -854,6 +854,19 @@
 - **`Option Nat` 缺失口径与分类**：任一到达日缺省为 `none` 时，撤回效力、要约失效、要约不失效均返回 `none` 而不静默归零，优先顺序归入“不能认定”；两到达日均已知时分别返回 `some (W ≤ D)` 与 `some (D < W)`（[`art141_option_branches_concrete`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_option_known_some_iff`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_option_unknown_none`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_class_decide_concrete`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)）。
 - **一致性与不变量**：全称证明到达日整体平移同一日数不改变撤回效力与要约存活结论（[`art141_translation_invariant`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)），并给出先于、同时、后于三分类的充要刻画（[`art141_class_before_iff`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_class_simultaneous_iff`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)、[`art141_class_after_iff`](../CnLaw/Semantics/OfferWithdrawalPriority.lean)）。
 
+
+---
+
+### 《民法典》总则编增补核验：通谋虚伪表示表面行为无效与隐藏行为效力双分支（第 146 条）
+
+本专题在 `CnLaw/Semantics/ShamContractHiddenAct.lean` 中对《民法典》第 146 条进行 Lean 4 正面核验（22 条公开定理，不新增立法缺陷记录；与 `ContractTermination.lean`（第 563–566 条解除规则）、`contract-formation-timing`（第 137 条意思表示生效时点）、`conditions-fabricated`（第 159 条条件拟制）分工边界已在模块头声明；与 `CompanyLaw.lean`、`CompanyTransactions.lean` 中《公司法》第 146 条标识不同法不同条，不重叠）。
+
+- **第 146 条第 1 款表面行为无效**：行为人与相对人以虚假的意思表示实施的民事法律行为无效。以 `falseDeclaration` 承载通谋虚伪要件，核验表面行为在通谋虚伪时恒无效、非虚假意思表示时不因本条无效的双向边界，算例为表面合同 1,000,000 元、隐藏合同 1,500,000 元（[`art146_surface_void_iff_false_declaration`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_surface_void_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)）。
+- **第 146 条第 2 款隐藏行为效力单独判定**：以第 143 条有效要件、第 153 条无效情形与第 502 条批准生效建模隐藏行为效力，核验隐藏行为有效（算例一）、因违反强制性规定且但书不适用而无效（算例二）、因但书适用而有效（算例三）、因违背公序良俗而无效（算例四）、因未办理批准而不生效（算例五）、因已办理批准而生效（算例六）六类分支（[`art146_hidden_act_valid_iff`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_hidden_branches_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)）。
+- **第 153 条强制性规定但书与第 502 条批准生效**：全称证明强制性规定要件的充要刻画与但书三向算例（违反且但书不适用无效、违反但但书适用有效、不违反有效），并核验未批准（`approvalDay = none`）不生效与已批准（`some d`）生效的双向悬崖（[`art146_mandatory_proviso_iff`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_mandatory_proviso_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_public_order_void`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_approval_none_not_effective`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_approval_some_effective`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_approval_cliff_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)）。
+- **隐藏价款 Option Nat 与双分支结构化判定**：隐藏价款以 `Option Nat` 承载，`none` 分支显式返回 `none`，不静默归零；以 `shamValidityBranch` 将交易判定为隐藏行为有效/不生效两分支（[`art146_hidden_price_divergence_iff`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_hidden_price_none_branch`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_hidden_price_divergence_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_branch_iff`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_branch_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)）。
+- **单一评价守恒与合同编通则解释第 14 条规避分支**：证明通谋虚伪场景下有效评价计数恒等于隐藏行为分支计数且至多为一（同一事实不被表面行为与隐藏行为双重评价），并核验表面无效而隐藏可有效可无效的独立性；参照合同编通则解释第 14 条，核验规避强制性规定时隐藏行为效力取决于但书、规避批准手续时取决于是否已批准（[`art146_single_evaluation_invariant`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_effective_act_iff`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_hidden_independent_of_surface`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_evasion_mandatory_branch`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_evasion_approval_branch`](../CnLaw/Semantics/ShamContractHiddenAct.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
