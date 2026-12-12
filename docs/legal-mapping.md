@@ -1870,3 +1870,19 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 合同编通则解释第 14 条：规避强制性规定/批准手续的隐藏行为效力认定 | `hiddenActValid`, `mandatoryClauseOk`, `approvalClauseOk` | `art146_evasion_mandatory_branch`, `art146_evasion_approval_branch` |
 
 **建模边界：**金额以分（fen）计量；日期以日序号自然数表示，本模块仅以批准日作时点标记，不计算期间，期间起算（第 201 条）与末日顺延（第 203 条）属外部核定，口径与 `CivilTimeLimits.lean` 一致。通谋虚伪的认定、隐藏行为与表面行为的同一性识别、隐藏行为真实内容的事实查明、规避目的的动机认定均属事实认定与裁量范围，不在本模块建模。本模块不建模合同解除规则（第 563–566 条，`ContractTermination.lean`）、意思表示生效时点（第 137 条，`contract-formation-timing`）、附条件法律行为的条件拟制（第 159 条，`conditions-fabricated`）以及欺诈、胁迫、重大误解、显失公平等可撤销事由（第 147–151 条）；`CompanyLaw.lean`、`CompanyTransactions.lean` 的 `art146_*` 系《公司法》第 146 条，不同法不同条。
+
+## 外国人请求确认劳动关系的三条资格路径
+
+[最高人民法院关于审理劳动争议案件适用法律问题的解释（二）](https://www.court.gov.cn/fabu/xiangqing/472691.html)（法释〔2025〕12号，2025年7月31日公布）[第4条](../corpus/labor_dispute_interp2.md#L23)及[第21条](../corpus/labor_dispute_interp2.md#L111)对应 [ForeignWorkerRecognition](../CnLaw/Semantics/ForeignWorkerRecognition.lean)。
+
+规范查询日从2025年9月1日当日起纳入。个案适用该解释须另行确认。外国人已与中华人民共和国境内的用人单位建立用工关系，并请求确认与该单位存在劳动关系，才进入资格判断。用工事实与待确认的劳动关系分开处理。
+
+| 第4条 | 已认定的事实 | 定理 |
+|---|---|---|
+| 第（一）项 | 已取得永久居留资格，独立满足 | `permanent_suffices` |
+| 第（二）项 | 已取得工作许可，且在中国境内合法停留居留。排除另两项后，两个条件缺一不可 | `permit_route_iff`、`permit_alone_insufficient` |
+| 第（三）项 | 按照国家有关规定办理相关手续，独立满足。具体手续是否合规由外部认定 | `formalities_suffice` |
+
+任一项成立即依法支持，多项可并存。`support_iff` 和 `outside_iff` 刻画全部输入，后者仅表示本条未触发支持。`commencement_boundary` 对照施行前一日与施行日，并分别验证三项单独成立。
+
+第21条明示同时废止[解释（一）](https://www.court.gov.cn/zixun/xiangqing/282121.html)（法释〔2020〕26号）第32条第1款。对第33条等此前司法解释规定，与解释（二）不一致的，以解释（二）为准。模型不裁断第33条在具体案件中的适用。

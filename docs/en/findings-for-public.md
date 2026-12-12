@@ -1154,3 +1154,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Is a work permit enough to establish an employment relationship?
+
+Consider a case governed by [Articles 4 and 21 of Labor Dispute Interpretation (II)](https://www.court.gov.cn/fabu/xiangqing/472691.html) from 1 September 2025. A foreign national who has established a factual work relationship with an employer within the PRC seeks recognition of an employment relationship with that employer. If items (1) and (3) are absent, a work permit alone falls short under item (2). With lawful stay or residence in China as well, the court must grant the request. Permanent resident status or completion of the relevant formalities under national provisions each independently satisfies the qualification requirement. If no route applies, the [model](../../CnLaw/Semantics/ForeignWorkerRecognition.lean) draws no inference that the court must dismiss the request.

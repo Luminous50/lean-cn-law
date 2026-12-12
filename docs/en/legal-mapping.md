@@ -1870,3 +1870,19 @@ Corpus source: `corpus/civil_code_general.md` (Arts. 143, 146, 153; Art. 146 is 
 | Contract General Part Interpretation Art. 14: validity of hidden acts concealing mandatory provisions / approval formalities | `hiddenActValid`, `mandatoryClauseOk`, `approvalClauseOk` | `art146_evasion_mandatory_branch`, `art146_evasion_approval_branch` |
 
 **Scope boundaries:** Amounts are in fen; dates are day ordinals and the module uses the approval day only as a time marker without computing periods, so period commencement (Art. 201) and end-day extension (Art. 203) remain externally determined, consistent with `CivilTimeLimits.lean`. The finding of collusive falsity, the identification of the hidden and surface acts, the factual ascertainment of the hidden act's real content, and the finding of an evasion motive are factual and discretionary matters outside this module. The module does not model contract termination (Arts. 563-566, `ContractTermination.lean`), the effectiveness time of a declaration of intent (Art. 137, `contract-formation-timing`), condition fabrication for conditional legal acts (Art. 159, `conditions-fabricated`), or the revocable causes of fraud, duress, material mistake and obvious unfairness (Arts. 147-151); the `art146_*` identifiers in `CompanyLaw.lean`/`CompanyTransactions.lean` belong to Company Law Art. 146, a different law and article.
+
+## Three routes to recognition of an employment relationship for a foreign national
+
+[SPC Interpretation (II) on the Application of Law in Labor Disputes](https://www.court.gov.cn/fabu/xiangqing/472691.html) (Fa Shi [2025] No. 12, promulgated on 31 July 2025), [Article 4](../../corpus/labor_dispute_interp2.md#L23) and [Article 21](../../corpus/labor_dispute_interp2.md#L111), maps to [ForeignWorkerRecognition](../../CnLaw/Semantics/ForeignWorkerRecognition.lean).
+
+The rule is in force from 1 September 2025 inclusive. Its applicability to the particular case is a separate input. The foreign national must have established a factual work relationship with an employer within the PRC and seek recognition of an employment relationship with that employer. The factual engagement is distinct from the legal status sought.
+
+| Article 4 | Established facts | Theorems |
+|---|---|---|
+| Item (1) | Permanent resident status independently suffices. | `permanent_suffices` |
+| Item (2) | A work permit and lawful stay or residence in China. Both are necessary when the other two routes are absent. | `permit_route_iff`, `permit_alone_insufficient` |
+| Item (3) | Completion of the relevant formalities under national provisions independently suffices. Compliance is assessed externally. | `formalities_suffice` |
+
+Any one route requires the court to grant the request. Routes may overlap. `support_iff` and `outside_iff` cover all inputs. The latter means only that Article 4 supplies no affirmative result. `commencement_boundary` compares the day before commencement with the effective date and tests each route in isolation.
+
+Article 21 expressly repeals Article 32 paragraph 1 of [Interpretation (I)](https://www.court.gov.cn/zixun/xiangqing/282121.html) (Fa Shi [2020] No. 26) on commencement. Interpretation (II) prevails to the extent of any inconsistency with earlier judicial interpretations, including Article 33 of Interpretation (I). The model leaves case-specific application of Article 33 open.

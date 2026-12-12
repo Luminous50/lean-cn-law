@@ -2895,3 +2895,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_independent_of_surface
 #print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_evasion_mandatory_branch
 #print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_evasion_approval_branch
+#print axioms CnLaw.Semantics.ForeignWorkerRecognition.support_iff
+#print axioms CnLaw.Semantics.ForeignWorkerRecognition.outside_iff
+#print axioms CnLaw.Semantics.ForeignWorkerRecognition.permanent_suffices
+#print axioms CnLaw.Semantics.ForeignWorkerRecognition.formalities_suffice
+#print axioms CnLaw.Semantics.ForeignWorkerRecognition.permit_route_iff
+#print axioms CnLaw.Semantics.ForeignWorkerRecognition.permit_alone_insufficient
+#print axioms CnLaw.Semantics.ForeignWorkerRecognition.commencement_boundary
