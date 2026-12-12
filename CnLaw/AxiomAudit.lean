@@ -6119,3 +6119,20 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.RentArrearsTermination.art722_post_demand_partition
 #print axioms CnLaw.Semantics.RentArrearsTermination.art722_grace_window_concrete
 #print axioms CnLaw.Semantics.RentArrearsTermination.art722_just_cause_and_no_demand_concrete
+
+-- 《民法典》合同编借款合同成立时点、禁止高利放贷与利息三重结构（第 679、680 条）
+#print axioms CnLaw.Semantics.LoanInterestStructure.art679_natural_unfunded_not_formed
+#print axioms CnLaw.Semantics.LoanInterestStructure.art679_natural_formed_at_disbursement
+#print axioms CnLaw.Semantics.LoanInterestStructure.art679_natural_no_agreement_not_formed
+#print axioms CnLaw.Semantics.LoanInterestStructure.art679_non_natural_formed_at_agreement
+#print axioms CnLaw.Semantics.LoanInterestStructure.art679_formation_concrete
+#print axioms CnLaw.Semantics.LoanInterestStructure.art680_none_agreed_always_zero
+#print axioms CnLaw.Semantics.LoanInterestStructure.art680_unclear_natural_zero
+#print axioms CnLaw.Semantics.LoanInterestStructure.art680_unclear_non_natural_external
+#print axioms CnLaw.Semantics.LoanInterestStructure.art680_supplement_overrides_unclear
+#print axioms CnLaw.Semantics.LoanInterestStructure.art680_cap_none_unknown
+#print axioms CnLaw.Semantics.LoanInterestStructure.art680_rate_compliant_iff
+#print axioms CnLaw.Semantics.LoanInterestStructure.art680_usury_rejected
+#print axioms CnLaw.Semantics.LoanInterestStructure.art680_rate_split_conserved
+#print axioms CnLaw.Semantics.LoanInterestStructure.art680_zero_interest_repayment_conserved
+#print axioms CnLaw.Semantics.LoanInterestStructure.art680_interest_structure_concrete

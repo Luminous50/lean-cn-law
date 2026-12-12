@@ -4765,3 +4765,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 722 条具体算例：15 日合理期限两侧、缺省未付、正当理由与未催告对照 | `art722_grace_window_concrete`, `art722_just_cause_and_no_demand_concrete` | `art722_grace_window_concrete`, `art722_just_cause_and_no_demand_concrete` |
 
 **建模边界：**本模块不建模“无正当理由”之实体抗辩事由认定（如同时履行抗辩、减租事由或不可抗力），亦不建模“合理期限”具体日数之个案裁量标准及第 203 条法定休假日顺延之个案日历调整（个案适用的末日调整须另行核定）；上述裁量参数均显式外置。与既有 `CnLaw/Semantics/CivilCommercial/Contracts/LeaseTerms.lean`（第 705、707、716–718 条）及 `CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean`（第 563–566 条合同解除一般规则）条文不重叠、分工互补。
+
+---
+
+## 《民法典》借款合同成立时点与利息三重结构（`CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 679–680 条，第 791–797 行，全条逐字引用）。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 679 条：自然人之间借款合同自提供借款时成立（含未放款/未合意 `none` 分支与非自然人对照） | `LoanPartyType`, `LoanFormationCase`, `formationDay`, `isFormed` | `art679_natural_unfunded_not_formed`, `art679_natural_formed_at_disbursement`, `art679_natural_no_agreement_not_formed`, `art679_non_natural_formed_at_agreement`, `art679_formation_concrete` |
+| 第 680 条第 1 款：禁止高利放贷、外部上限 `none` 缺省分支与利率拆分守恒 | `rateCompliant`, `cappedRateBps`, `excessRateBps` | `art680_cap_none_unknown`, `art680_rate_compliant_iff`, `art680_usury_rejected`, `art680_rate_split_conserved` |
+| 第 680 条第 2、3 款：无约定一律无息、约定不明主客体分流、补充协议优先及无息本金守恒 | `InterestStipulation`, `InterestOutcome`, `resolveInterest`, `repaymentUnderOutcome` | `art680_none_agreed_always_zero`, `art680_unclear_natural_zero`, `art680_unclear_non_natural_external`, `art680_supplement_overrides_unclear`, `art680_zero_interest_repayment_conserved`, `art680_interest_structure_concrete` |
+
+**建模边界：**本模块不建模金融机构借款利率监管细则及国家有关规定具体上限之确定、交易方式/交易习惯/市场利率之个案估值核算、补充协议效力审查，以及借款交付方式（现金、转账、票据等）之事实认定。与既有 `CnLaw/Semantics/CivilCommercial/Contracts/PrivateLending.lean`（民间借贷司法解释一年期 LPR 四倍上限、砍头息还原与复利双约束）层次互补、条文不重叠。

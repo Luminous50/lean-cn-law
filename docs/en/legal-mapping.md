@@ -4741,3 +4741,17 @@ Corpus source: `corpus/civil_code_contracts.md` (Art. 722, line 935; quoted verb
 | Art. 722 concrete examples: 15-day grace period boundaries, `none` non-payment, just cause, and absent demand | `art722_grace_window_concrete`, `art722_just_cause_and_no_demand_concrete` | `art722_grace_window_concrete`, `art722_just_cause_and_no_demand_concrete` |
 
 **Scope boundaries:** Not modeled: substantive assessment of just cause (such as simultaneous performance defense, rent reduction grounds, or force majeure), discretionary determination of reasonable grace duration, and Art. 203 holiday end-day adjustments (case-specific end-day adjustments must be verified separately). Non-overlapping and complementary to `CnLaw/Semantics/CivilCommercial/Contracts/LeaseTerms.lean` (Arts. 705, 707, 716-718) and `CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean` (Arts. 563-566).
+
+---
+
+## Civil Code Loan Contract Formation and Three-Tier Interest Structure (`CnLaw/Semantics/CivilCommercial/Contracts/LoanInterestStructure.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Arts. 679-680, lines 791-797; quoted verbatim). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 679: natural-person loan formation upon disbursement (`none` unfunded/unagreed branches and non-natural contrast) | `LoanPartyType`, `LoanFormationCase`, `formationDay`, `isFormed` | `art679_natural_unfunded_not_formed`, `art679_natural_formed_at_disbursement`, `art679_natural_no_agreement_not_formed`, `art679_non_natural_formed_at_agreement`, `art679_formation_concrete` |
+| Art. 680(1): anti-usury compliance, `none` cap branch, and universal rate-split conservation | `rateCompliant`, `cappedRateBps`, `excessRateBps` | `art680_cap_none_unknown`, `art680_rate_compliant_iff`, `art680_usury_rejected`, `art680_rate_split_conserved` |
+| Art. 680(2)-(3): zero-interest rule for unstipulated loans, natural vs. non-natural bifurcation for unclear terms, supplemental agreement priority, and principal conservation | `InterestStipulation`, `InterestOutcome`, `resolveInterest`, `repaymentUnderOutcome` | `art680_none_agreed_always_zero`, `art680_unclear_natural_zero`, `art680_unclear_non_natural_external`, `art680_supplement_overrides_unclear`, `art680_zero_interest_repayment_conserved`, `art680_interest_structure_concrete` |
+
+**Scope boundaries:** Not modeled: specific statutory or regulatory interest-rate cap schedules for financial institutions, case-by-case valuation of trading practices, customs, or market interest rates, validity review of supplemental agreements, and factual determination of disbursement methods. Complementary and non-overlapping with `CnLaw/Semantics/CivilCommercial/Contracts/PrivateLending.lean` (SPC Private Lending Interpretation 4x LPR cap, pre-deducted interest, and compound interest rules).
