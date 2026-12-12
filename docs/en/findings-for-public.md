@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can the parties reconcile when seven years is possible?
+
+A negligent offence other than dereliction of duty carrying a possible sentence of exactly seven years falls within Art. 288(1)(2) of the Criminal Procedure Law. Given sincere remorse, forgiveness obtained through compensation or similar means, a willing victim and no prior offences, the court must inform the parties they may reconcile independently if facts are clear and evidence sufficient. An intentional offence four years earlier bars both routes. Reconciliation requires review and even a valid agreement does not automatically end prosecution. [Rule verification](../../CnLaw/Semantics/CriminalReconciliation.lean) (`seven_year_case`, `agreement_insufficient`)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

@@ -878,6 +878,26 @@ import CnLaw
 #print axioms CnLaw.Semantics.CompanyLaw.art146_one_vote_boundary
 #print axioms CnLaw.Semantics.CompanyLaw.art146_pooling_counterexample
 
+-- Criminal Procedure Law, Arts. 288–290 and SPC Interpretation, Arts. 587 and 590
+#print axioms CnLaw.Semantics.CriminalReconciliation.eligibility_iff
+#print axioms CnLaw.Semantics.CriminalReconciliation.intentional_limit
+#print axioms CnLaw.Semantics.CriminalReconciliation.negligent_limit
+#print axioms CnLaw.Semantics.CriminalReconciliation.dereliction_excluded
+#print axioms CnLaw.Semantics.CriminalReconciliation.recent_blocks
+#print axioms CnLaw.Semantics.CriminalReconciliation.prepend_iff
+#print axioms CnLaw.Semantics.CriminalReconciliation.court_duties
+#print axioms CnLaw.Semantics.CriminalReconciliation.review_required
+#print axioms CnLaw.Semantics.CriminalReconciliation.draft_iff
+#print axioms CnLaw.Semantics.CriminalReconciliation.review_before_drafting
+#print axioms CnLaw.Semantics.CriminalReconciliation.refusal_blocks
+#print axioms CnLaw.Semantics.CriminalReconciliation.review_trigger
+#print axioms CnLaw.Semantics.CriminalReconciliation.review_results
+#print axioms CnLaw.Semantics.CriminalReconciliation.no_objection
+#print axioms CnLaw.Semantics.CriminalReconciliation.discretion_iff
+#print axioms CnLaw.Semantics.CriminalReconciliation.agreement_insufficient
+#print axioms CnLaw.Semantics.CriminalReconciliation.private_dispute_boundary
+#print axioms CnLaw.Semantics.CriminalReconciliation.seven_year_case
+
 -- Criminal Law (General Provisions) Art. 69 combined-punishment range
 #print axioms CnLaw.Semantics.CriminalLaw.art69_supported_iff
 #print axioms CnLaw.Semantics.CriminalLaw.art69_range_spec
