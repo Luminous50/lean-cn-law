@@ -720,6 +720,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborArbitrationLimitation.adjustment_example
 #print axioms CnLaw.Semantics.LaborArbitrationLimitation.leap_year_example
 
+#print axioms CnLaw.Semantics.LaborArbitrationPeriod.restart_counted
+#print axioms CnLaw.Semantics.LaborArbitrationPeriod.continuing_counted
+#print axioms CnLaw.Semantics.LaborArbitrationPeriod.counted_none_iff
+#print axioms CnLaw.Semantics.LaborArbitrationPeriod.extended_none_iff
+#print axioms CnLaw.Semantics.LaborArbitrationPeriod.extended_limit
+#print axioms CnLaw.Semantics.LaborArbitrationPeriod.limit_bounds
+#print axioms CnLaw.Semantics.LaborArbitrationPeriod.maximum_extension
+#print axioms CnLaw.Semantics.LaborArbitrationPeriod.assess_none_iff
+#print axioms CnLaw.Semantics.LaborArbitrationPeriod.unknown_term
+#print axioms CnLaw.Semantics.LaborArbitrationPeriod.fresh_ordinary
+#print axioms CnLaw.Semantics.LaborArbitrationPeriod.deadline_boundary
+#print axioms CnLaw.Semantics.LaborArbitrationPeriod.third_party_after_thirty
+
 #print axioms CnLaw.Semantics.LaborArbitrationFinality.item_none_iff
 #print axioms CnLaw.Semantics.LaborArbitrationFinality.item_within_iff
 #print axioms CnLaw.Semantics.LaborArbitrationFinality.item_above_iff

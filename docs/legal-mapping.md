@@ -1527,6 +1527,16 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 **验收。** 假定适用省级基准为40,000元（4,000,000分）。合规目录内自付为4,000,000分时本项未触发，增至4,000,001分才触发。若目录内为3,999,999分，另有2分目录外费用，即使合计超过基准，本项仍未触发。这是明示门槛的规则核验，不新增立法缺陷，不判断失业保险、低保等其他领取事由或申请是否获准。 [Lean 模型和算例](../CnLaw/Semantics/PersonalPensionMedicalExpenses.lean) · [认领 #319](https://github.com/lean-cn-law/lean-cn-law/issues/319)
 
+## 劳动仲裁审限与重新起算
+
+[《劳动争议调解仲裁法》](../corpus/labor_arbitration_law.md)第 43 条第 1 款（2008 年 5 月 1 日起施行）与[《劳动人事争议仲裁办案规则》](../corpus/labor_arbitration_case_rules.md)第 45、46 条（人社部令第 33 号，2017 年 7 月 1 日起施行）。[法律原文](https://chinajob.mohrss.gov.cn/c/2022-07-15/356212.shtml) · [规章原文](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388307.html) · [Lean 模型](../CnLaw/Semantics/LaborArbitrationPeriod.lean) · [认领 #511](https://github.com/lean-cn-law/lean-cn-law/issues/511)
+
+- 第 43 条第 1 款、第 45 条。仲裁委员会受理申请之日起普通审限为 45 日。案情复杂需要延期时，法律规定主任批准，办案规则明确由主任或其委托的仲裁院负责人书面批准，并书面通知当事人。`limit` 仅计本期间手续齐备的实际延长日数（1 至 15 日）。`limit_bounds`、`maximum_extension` 和 `deadline_boundary` 核验单期上限 60 日、届满当日及次日。
+- 第 46 条第（一）（三）至（五）项。`Restart` 分别以仲裁庭决定追加当事人或第三人、受理增加或变更的请求、合并处理时受理反申请、接受移送之日为界。`restart_counted` 只计新期间日数。仅提出请求或反申请、反申请另案处理时，原案按 `continuing_counted` 累计。
+- 第（二）项补正材料影响收到申请的时间，模型从受理开始。第（六）项中止审理、公告送达期间已从输入日数中扣除。第（七）项另行计算的特殊规则须另核。
+
+`assess` 使用已核实的最近一次重算事由或继续计时事实及分段日数。关键事实缺失、延期手续不符或日数越界返回待核（`counted_none_iff`、`extended_none_iff`、`assess_none_iff`）。模型不判定手续瑕疵的效力，不换算日历截止日，不判断申请时效或逾期起诉。
+
 ## 劳动仲裁终局裁决的单项金额门槛
 
 《劳动争议调解仲裁法》由主席令第八十号公布，自 2008 年 5 月 1 日起施行，复用现有语料。《劳动人事争议仲裁办案规则》为人社部令第 33 号，2017 年 5 月 8 日公布，自 7 月 1 日起施行，同时废止第 2 号令。本次收录第 33 号令全部 81 条，以上海市人社局官方转载为底本，与人社部中国就业网转载交叉核对。 [法律语料](../corpus/labor_arbitration_law.md) · [办案规则语料](../corpus/labor_arbitration_case_rules.md) · [上海市人社局](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388307.html) · [人社部中国就业网](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356204.shtml)
