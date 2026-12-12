@@ -108,6 +108,7 @@ import CnLaw.Generated.WorkInjuryRegulationArticle17
 import CnLaw.Generated.WorkInjuryRegulationArticle35
 import CnLaw.Generated.WorkTimeWageConversion2025
 import CnLaw.CivilCode
+import CnLaw.Semantics.AdministrativePenaltyLimitation
 import CnLaw.Semantics.AdvertisingCarryforward
 import CnLaw.Semantics.AnnualLeave
 import CnLaw.Semantics.AnnualLeaveTransfer
@@ -168,6 +169,7 @@ import CnLaw.Semantics.FlexibleRetirement
 import CnLaw.Semantics.IncomeTax
 import CnLaw.Semantics.InsecurityDefense
 import CnLaw.Semantics.InsolvencySetoff
+import CnLaw.Semantics.InstallmentSaleTermination
 import CnLaw.Semantics.LaborArbitrationFinality
 import CnLaw.Semantics.LaborArbitrationLimitation
 import CnLaw.Semantics.LaborContract
@@ -209,6 +211,8 @@ import CnLaw.Semantics.OwnersVoting
 import CnLaw.Semantics.PensionAccountAbroad
 import CnLaw.Semantics.PensionBenefitLocation
 import CnLaw.Semantics.PensionSystemTransition
+import CnLaw.Semantics.PerformanceDeposit
+import CnLaw.Semantics.PersonalInjuryDamages
 import CnLaw.Semantics.PersonalNotice
 import CnLaw.Semantics.PersonalPensionMedicalExpenses
 import CnLaw.Semantics.PortraitLicence
@@ -218,6 +222,7 @@ import CnLaw.Semantics.ProductionMachineDepreciation
 import CnLaw.Semantics.PublicBenefitDonation
 import CnLaw.Semantics.RegistryProtectionBonaFide
 import CnLaw.Semantics.ReorganizationPlan
+import CnLaw.Semantics.RetentionOfTitleSale
 import CnLaw.Semantics.SaleInspectionPeriod
 import CnLaw.Semantics.SecurityLiquidationAndLimits
 import CnLaw.Semantics.SecurityPriority
@@ -229,6 +234,7 @@ import CnLaw.Semantics.SmallLowProfitCIT
 import CnLaw.Semantics.SpousalJointDebt
 import CnLaw.Semantics.StateCompensationDiscretion
 import CnLaw.Semantics.StatutoryDeposit
+import CnLaw.Semantics.StatutoryOffset
 import CnLaw.Semantics.Succession
 import CnLaw.Semantics.SuretyshipContract
 import CnLaw.Semantics.SurvivorPension
@@ -261,6 +267,7 @@ import CnLaw.Semantics.WageAndWelfareAdjustment
 import CnLaw.Semantics.WheelchairRegistration
 import CnLaw.Semantics.WillFormalityRequirements
 import CnLaw.Semantics.WorkInjuryFilingPeriod
+import CnLaw.Semantics.WorkInjuryFortyEightHours
 import CnLaw.Semantics.WorkInjuryFundAdvance
 import CnLaw.Semantics.WorkInjuryRetirementSupplement
 

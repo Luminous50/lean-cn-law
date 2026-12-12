@@ -1631,6 +1631,104 @@ The *Special Provisions on Labor Protection of Female Employees* (State Council 
 | Scope of both paragraphs | A single infant ceases to trigger the rule on the first birthday. Unverified worker status, breastfeeding or age facts, and multiple-birth facts needed to compute additional time, do not establish nonapplicability. | `one_infant_at_or_above_one`, `all_at_or_above_one`, `unknown_worker_needs_review`, `unknown_nursing_facts_need_review`, `unconfirmed_multiple_birth_needs_review`, `mixed_age_bands_need_review` |
 
 `assess` takes verified covered employer and worker status and a complete list with one entry per infant actually breastfed, using verified completed calendar months of age. Month 12 begins on the first birthday, with no fixed day-count approximation. An empty list means confirmed absence of breastfeeding, whereas a missing list requires review. If multiple-birth facts for multiple infants under one are unverified, or the list spans the first-birthday boundary and a multiple-birth addition cannot be ruled out, breastfeeding time requires review, but both scheduling prohibitions in paragraph 1 are retained. Ages and whether infants were born in the same multiple birth are verified externally. Breastfeeding both ten-month-old twins gives two hours, and breastfeeding one ten-month-old infant gives one hour. Both examples prohibit extended hours and night work. The model does not assess an actual schedule and does not cover maternity leave, maternity benefits or protections under other provisions.
+---
+
+## Civil Code Retention-of-Title Retrieval, 75% Cliff & Resale Liquidation (`CnLaw/Semantics/RetentionOfTitleSale.lean`)
+
+Corpus sources: `corpus/civil_code_contracts.md` (Arts. 641–643) and `corpus/sale_contract_interp.md` (Fa Shi [2020] No. 17, Art. 26, effective 2021-01-01). Positive rule verification (10 public theorems, complementary to `SaleInspectionPeriod.lean`, the deposit modules, and the security-interest modules); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 641: retention-of-title agreement and registration opposition — unregistered retention cannot oppose good-faith third parties; registration × good faith → opposability | `canOpposeThirdParty`, `canOpposeGoodFaithThirdParty` | `art641_opposition_truth_table_concrete`, `art641_unregistered_good_faith_requires_registration` |
+| Art. 641(2)→Art. 642(1): three retrieval grounds (unpaid price after cure / unfulfilled special conditions / improper disposal) + damage + other-agreement exclusion; Art. 642(2): negotiate vs. refer-to-security-interest-procedure route split | `RetrievalInput`, `hasRetrievalRight`, `RetrievalChoice`, `retrievalChoice` | `art642_retrieval_right_iff`, `art642_retrieval_grounds_concrete`, `art642_effective_right_and_route_concrete` |
+| Interpretation Art. 26(1): retrieval barred once ≥ 75% (inclusive) of the total price is paid — exact bidirectional integer cliff | `retrievalBarredBy75Percent`, `effectiveRetrievalRight` | `interp26_75_percent_cliff_concrete`, `interp26_75_cliff_iff_quarter_ratio` |
+| Art. 643(1): cure within the redemption period (Art. 201 next-day counting; open window when no period is fixed); Art. 643(2): resale after expiry, successful redemption blocks resale, liquidation surplus/shortfall branches and monetary conservation | `RedemptionInput`, `redemptionPossible`, `mayResellToThirdParty`, `ResaleLiquidation`, `liquidateResale` | `art643_1_redemption_period_discipline`, `art643_2_redemption_blocks_resale`, `art643_2_liquidation_conserved` |
+
+**Scope boundaries:** Cure-notice validity and the reasonable-period determination, the concrete redemption-period agreement (carried as an `Option Nat` parameter), the reasonableness of the resale price, third-party good-faith acquisition barring retrieval under Interpretation Art. 26(2), and the procedural mechanics of referring to security-interest enforcement remain external determinations; amounts are non-negative integer yuan and the redemption period uses whole-day ordinal approximation.
+---
+
+## Personal Injury Compensation: Tiered Disability/Death Compensation, Funeral Expenses and Dependent Life Support (`CnLaw/Semantics/PersonalInjuryDamages.lean`)
+
+Corpus source: `corpus/personal_injury_interp.md` (Arts. 12, 14, 15, 16, 17). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 12(1): disability compensation 20-year tiering, one-year reduction per year above 60, 5 years at 75+, nothing due before determination | `compensationYears`, `disabilityCompensation` | `interp12_15_17_years_age_cliffs_concrete`, `interp12_15_17_years_bounded_5_to_20`, `interp12_disability_compensation_both_branches`, `interp12_15_tiered_amounts_concrete` |
+| Art. 14: funeral expenses = monthly average wage × six months in total | `funeralExpenses` | `interp14_funeral_expenses_six_months_concrete` |
+| Art. 15: death compensation 20-year tiering with the same age reduction and the 20-year cap | `deathCompensation` | `interp12_15_tiered_amounts_concrete`, `interp15_death_compensation_capped_at_20_year_income` |
+| Arts. 16 & 17(1)(2nd sent.): dependent life support counted into disability/death compensation, minors computed to age 18, adult tiered support and the dependent qualification test | `dependentSupportYears`, `dependentLifeSupportAmount` | `interp17_dependent_minor_years_to_eighteen`, `interp17_dependent_adult_qualified_years`, `interp17_dependent_adult_unqualified_none`, `interp17_dependent_amounts_concrete` |
+
+**Scope boundaries:** Income, consumption expenditure and monthly average wage standards are government statistics per Art. 22 and are supplied as explicit parameters; Art. 12(2) discretionary adjustments, Art. 17(2) support shares and annual caps, Art. 18 residence-based standard selection, the fact-finding point for age assessment, and Arts. 19-21 continued payment and periodic payment remain external determinations.
+---
+
+## Administrative Penalty Law Limitation Tiers, One-Violation-One-Fine, and Old-New Leniency (`CnLaw/Semantics/AdministrativePenaltyLimitation.lean`)
+
+Corpus source: `corpus/administrative_penalty_law` (Arts. 29, 36, 37; 2021 revision). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 36(1): two-/five-year limitation tiers, dual requirements of the five-year tier, the "other law" exclusion, and two-way cliffs at days 730/731 and 1825/1826 | `limitationVerdict` | `art36_two_year_discovery_cliff_concrete`, `art36_five_year_tier_discovery_cliff_concrete`, `art36_two_year_in_time_iff`, `art36_out_of_scope_none` |
+| Art. 36(2): continuous or continuing violations counted from the day the conduct ends, the start-day shift cliff, and in-time discovery during ongoing conduct | `limitationVerdictContinuous` | `art36_continuous_start_shift_cliff_concrete`, `art36_continuous_in_time_iff` |
+| Art. 29: no repeated fines for one violation, the higher-amount norm governs, conservation of the single fine | `SingleFine`, `highestFine` | `art29_higher_norm_single_fine_concrete`, `art29_single_fine_conservation` |
+| Art. 37: old rule with new-rule leniency, the new rule applies when lighter or no longer unlawful, the old rule otherwise | `ApplicableRule`, `newRuleLenient`, `applicableRule` | `art37_from_old_plus_lighter_new_concrete`, `art37_apply_new_iff` |
+
+**Scope boundaries:** Periods use flat-year day arithmetic (730 days for two years, 1825 for five), declared in the module header; the next-day-start convention matches `CivilTimeLimits.lean` and `DivorceCoolingOff.lean`; discovery, harmful consequences, and whether the rule was modified or repealed are external factual inputs; competition among more than two norms, severity ordering of non-fine penalty types, and case-filing or investigation procedure remain outside the module.
+---
+
+## Work-Injury Insurance Regulation: 48-Hour Sudden-Illness Deemed Status and Commute Recognition (`CnLaw/Semantics/WorkInjuryFortyEightHours.lean`)
+
+Corpus source: `corpus/work_injury_admin_interp.md` (SPC Interpretation [2014] No. 9, Arts. 1 and 6); the texts of Regulation Arts. 15(1)(i), 14(1)(vi), and 16(1)(i) were checked against the JuFa current-effective database version (not included in `corpus/`). Positive rule verification (10 public theorems, complementary to `ThirdPartyWorkInjury.lean`); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 15(1)(i): sudden illness at work time and post, death on the spot or within 48 hours after failed rescue is deemed work injury; closed 48-hour two-sided cliff and undetermined-death branch | `SuddenIllnessCase`, `withinFortyEightHours`, `deemedSuddenIllness` | `forty_eight_hour_boundary_anchors`, `deemed_within_window_iff`, `sudden_illness_undetermined_death_not_deemed` |
+| Art. 14(1)(vi): commuting on the way (four SPC Art. 6 patterns × reasonable time/route) × traffic accident × not primarily at fault, all three elements indispensable | `CommutePattern`, `CommuteAccidentCase`, `commuteOnWay`, `recognizedCommuteAccident` | `commute_accident_all_branches_concrete`, `commute_pattern_all_four_admissible`, `recognized_commute_iff_three_elements` |
+| Art. 16(1)(i): intentional crime bars recognition and deemed status (exclusion priority); unique and mutually exclusive dual-track conclusions | `WorkInjuryEvent`, `InjuryKind`, `InjuryConclusion`, `concludeWorkInjury` | `conclusion_paths_and_exclusion_anchors`, `intentional_crime_excludes_both_tracks`, `track_predicates_disjoint`, `conclude_mutually_exclusive` |
+
+**Scope boundaries:** The 48-hour window starts at minute 0 (onset/medical presentation) and is modeled as the closed interval [0, 2880] minutes (duration arithmetic, not calendar days; no conflict with the calendar-day conventions of `CivilTimeLimits.lean`/`DivorceCoolingOff.lean`). Reasonable time, reasonable route, non-primary fault, traffic accident, and intentional crime are supplied as external boolean determinations; per SPC Interpretation Art. 1, non-primary fault and intentional crime must be established by legal instruments issued by competent authorities. Benefit amounts and schedules, Arts. 15(1)(ii)(iii) deemed categories, and Arts. 16(1)(ii)(iii) exclusions remain outside this module.
+---
+
+## Civil Code Installment-Sale One-Fifth Termination Cliff & Dual Seller Remedies (`CnLaw/Semantics/InstallmentSaleTermination.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Art. 634, both paragraphs). Positive rule verification (16 public theorems; complementary to the same-batch `RetentionOfTitleSale` (Arts. 641-643 retention cliff) and the existing `ContractTermination` (Arts. 563-566 general termination rules), with no article overlap); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 634(1): one-fifth hard cliff (exact integer cross-multiplication), demand and expired reasonable period (Art. 201(1) next-day counting, end day inclusive) as three cumulative requirements, plus `none` fallbacks | `sellerDualRightEstablished`, `electSellerRemedy` | `art634_one_fifth_cliff_boundary_concrete`, `art634_grace_period_boundary_concrete`, `art634_below_one_fifth_no_remedy`, `art634_grace_period_none_blocks_remedy`, `art634_prerequisites_exhaustive`, `art634_established_election_stands`, `art634_elect_seller_remedy_iff`, `art634_cliff_monotone`, `art634_remedy_available_on_grace_end_day` |
+| Art. 634(1): full-payment (acceleration) claim conservation and mutual exclusivity of the two branch consequences | `fullPaymentClaim`, `accelerationConsequence`, `exerciseDualRemedy` | `art634_full_payment_claim_concrete`, `art634_full_payment_claim_conserved`, `art634_acceleration_and_termination_consequences_concrete`, `art634_acceleration_keeps_contract_alive`, `art634_dual_remedy_mutually_exclusive` |
+| Art. 634(2): use-fee claim on termination requires seller assertion; amount follows the assertion | `terminationConsequence` | `art634_termination_without_use_fee_claim`, `art634_use_fee_claim_passthrough` |
+
+**Scope boundaries:** The reasonable period is an explicit parameter (its length is an external factual determination); the installment character determination (Sale Contract Interpretation Art. 27: at least three installments), use-fee amount determination (Interpretation Art. 28(2), reference to local rent standards), and post-termination Art. 566 restitution and damages settlement remain external; periods use whole-day offsets on a common-year approximation and do not substitute case-specific leap-year or calendar computations.
+---
+
+## Civil Code Deposit Regime (`CnLaw/Semantics/PerformanceDeposit.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Arts. 570-574). Positive rule verification (20 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 570(1): deposit permission under the four statutory grounds plus the hard-to-perform gate | `DepositGrounds`, `mayDeposit` | `art570_five_scenarios_all_branches_concrete`, `art570_may_deposit_iff_ground_and_difficulty` |
+| Art. 570(2): auction/sale and deposit of proceeds when unsuitable for deposit or fees too high, with un-deposited-proceeds `none` fallback | `AuctionSaleDeposit`, `proceedsDeposited` | `art570_proceeds_deposit_branches_concrete`, `art570_proceeds_follows_auction_ground_iff` |
+| Art. 571: establishment upon delivery to the deposit office; deemed delivery effective from establishment | `DeliveryToOffice`, `depositEstablishedDay`, `deemedDeliveryEffective` | `art571_establishment_switch_concrete`, `art571_deemed_delivery_iff_after_establishment` |
+| Art. 572: timely notice duty, announcement branch when notice impossible (declared modeling extension), and neglect detection | `NoticeDuty`, `noticeDutyFulfilled`, `noticeNeglect` | `art572_notice_duty_all_branches_concrete`, `art572_notice_duty_iff` |
+| Art. 573: damage/loss risk, fruits and deposit fees borne by the creditor after establishment | `Bearer`, `riskBearerAt`, `fruitsCreditorSide`, `feesCreditorSide` | `art573_risk_switch_concrete`, `art573_risk_bearer_flips_exactly_at_establishment`, `art573_risk_bearer_switch_at_delivery_day`, `art573_fruits_fees_risk_burden_switch_iff` |
+| Art. 574(1): anytime-claim principle and refusal duty where a due debt is unfulfilled and unsecured | `CreditorClaimInput`, `depositOfficeMustRefuse`, `creditorMayClaim`, `creditorMayWithdraw` | `art574_refusal_rule_iff`, `art574_refusal_cliff_concrete`, `art574_withdraw_window_refusal_concrete` |
+| Art. 574(2): five-year claim cliff (day 1826/1827), state ownership net of fees, and debtor retrieval | `claimRightAlive`, `depositGoesToState`, `DebtorRetrievalInput`, `debtorMayRetrieve` | `art574_five_year_cliff_concrete`, `art574_claim_window_iff`, `art574_state_ownership_iff`, `art574_debtor_retrieval_iff`, `art574_debtor_retrieval_concrete` |
+
+**Scope boundaries:** The five-year period of Art. 574(2) is modeled as a flat-year approximation of 1826 days (consistent with `CompanyForfeitureLifecycle.lean` Art. 47; `CreditorRevocation.lean` uses its own 1825-day approximation for Art. 541), not a substitute for per-case calendar computation; the announcement branch of Art. 572 is a declared modeling extension whose regulatory text (deposit notarization rules) is not in `corpus/`; the debtor-request procedural prerequisite of Art. 574(1), damages for negligent non-notice, fee amounts and deductions, state-transfer procedures, and auction/sale compliance procedures remain external determinations.
+---
+
+## Civil Code Statutory and Consensual Offset (`CnLaw/Semantics/StatutoryOffset.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Arts. 568, 569). Positive rule verification (13 public theorems, complementary to `AssignedClaimSetoff.lean` and `InsolvencySetoff.lean`); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 568(1): mutual debts × identical kind and quality × both debts due (due days no later than notice arrival day; any undue debt bars offset) × proviso for debts not offsettable by nature, agreement, or law | `OffsetElements`, `bothDebtsDue`, `statutoryOffsetAvailable` | `art568_availability_cliffs_concrete`, `art568_availability_iff`, `art568_any_undue_debt_bars`, `art568_proviso_bars` |
+| Art. 568(2): notice effective upon arrival; independence before arrival; equal-amount (smaller-debt) simultaneous extinction with monetary conservation; no condition or time attached | `DebtState`, `setoffEffect` | `art568_equal_extinction_concrete`, `art568_notice_before_arrival_no_effect`, `art568_conditional_notice_invalid`, `art568_notice_effect_at_arrival`, `art568_extinction_conserved`, `art568_surplus_unaffected` |
+| Art. 569: differing kind/quality offsettable upon consensus, unconstrained by the same-kind element; no offset without consensus | `consensualOffsetAvailable` | `art569_consensual_offset_iff`, `art569_no_consensus_no_offset`, `art569_different_kind_consensus_enables` |
+
+**Scope boundaries:** Dates are compared as absolute whole days on a single timeline; period commencement (Arts. 200–201) and holiday extension (Art. 203) remain externally determined. The required form of the offset notice, allocation of proof in notice-effect disputes, offset restrictions for time-barred or natural obligations, case-by-case determination of consensus, and the choice between statutory and consensual offset remain external. The general offset elements left externally determined in `AssignedClaimSetoff.lean` (Art. 549 assignment scenario) are supplied by this module's Arts. 568/569 verification.
 
 ## Ten Newly Proved Findings from the 300-Statute National Semantic Sweep
 

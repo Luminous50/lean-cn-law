@@ -726,6 +726,84 @@
 - **第 1213 条三层赔偿顺位与全称金额守恒**：以 `compulsoryLimit`（因现行监管限额未收录于 `corpus/`，作为显式参数输入，算例以 200,000 元说明）与 `commercialLimit : Option Nat` 核验交强险限额内外、商业险上限内外及未投保商业险（`none`）五组边界，并全称证明凡属机动车一方责任，三层赔付之和恒等于总损害额且均不超限额（[`art1213_three_tier_boundaries_concrete`](../CnLaw/Semantics/TrafficCompensationOrder.lean)、[`art1213_allocation_conserved`](../CnLaw/Semantics/TrafficCompensationOrder.lean)）。
 - **第 1217 条好意同乘减责充要条件**：完整核验非营运机动车 × 无偿搭乘 × 属于本方责任 × 无故意或重大过失四维组合分支，全称证明营运车辆及使用人故意/重大过失恒不适用减责（[`art1217_gratuitous_ride_all_branches_concrete`](../CnLaw/Semantics/TrafficCompensationOrder.lean)、[`art1217_reduction_iff`](../CnLaw/Semantics/TrafficCompensationOrder.lean)）。
 
+
+---
+
+### 《民法典》合同编增补核验：所有权保留买卖取回权、75% 已付价款悬崖与再出卖清算（第 641–643 条及买卖合同解释第 26 条）
+
+本专题在 `CnLaw/Semantics/RetentionOfTitleSale.lean` 中对《民法典》第 641、642、643 条及《最高人民法院关于审理买卖合同纠纷案件适用法律问题的解释》（法释〔2020〕17号，2021-01-01 生效）第 26 条进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；与第 620–623 条检验期间模块 `SaleInspectionPeriod.lean`、定金模块 `ContractDeposit.lean`/`StatutoryDeposit.lean` 及担保物权编模块分工互补、条文不重叠）。
+
+- **第 641 条所有权保留的登记对抗规则**：以登记状态 × 第三人善意的完整真值表核验“未经登记，不得对抗善意第三人”——未登记 × 善意不可对抗、已登记可对抗任意第三人、未登记仍可对抗恶意第三人，并全称证明对抗善意第三人以登记为充要前提（[`art641_opposition_truth_table_concrete`](../CnLaw/Semantics/RetentionOfTitleSale.lean)、[`art641_unregistered_good_faith_requires_registration`](../CnLaw/Semantics/RetentionOfTitleSale.lean)）。
+- **第 642 条取回权三类事由、协商路径与买卖合同解释第 26 条 75% 悬崖**：逐项核验未按约定支付价款经催告后合理期限内仍未支付、未按约定完成特定条件、不当处分三类事由与损害、另有约定要件的充要条件及协商/参照路径分流；以精确整数比较核验“买受人已经支付标的物总价款的百分之七十五以上（包括本数）取回不予支持”的双向悬崖（总价 1,000,000 元时已付 749,999 元取回权仍行使、750,000 元起被阻断），并全称给出 4 倍已付价款对 3 倍总价款的代数等价刻画（[`art642_retrieval_right_iff`](../CnLaw/Semantics/RetentionOfTitleSale.lean)、[`art642_effective_right_and_route_concrete`](../CnLaw/Semantics/RetentionOfTitleSale.lean)、[`interp26_75_percent_cliff_concrete`](../CnLaw/Semantics/RetentionOfTitleSale.lean)、[`interp26_75_cliff_iff_quarter_ratio`](../CnLaw/Semantics/RetentionOfTitleSale.lean)）。
+- **第 643 条回赎期限纪律与再出卖清算守恒**：按第 201 条当日不计入口径核验回赎期限内（含末日当日）消除取回事由可回赎、逾期不能、期限未定回赎机会存续，并全称证明回赎成功后不得再依第 643 条第 2 款再出卖；清算端核验再卖 800,000/未付 300,000/费用 20,000 → 返还 480,000 与不足清偿分支再卖 300,000/未付 400,000/费用 20,000 → 不足 120,000，并全称证明“再出卖价款 + 买受人清偿的不足部分 = 返还买受人 + 未付价款 + 必要费用”的金额守恒（[`art643_1_redemption_period_discipline`](../CnLaw/Semantics/RetentionOfTitleSale.lean)、[`art643_2_redemption_blocks_resale`](../CnLaw/Semantics/RetentionOfTitleSale.lean)、[`art643_2_liquidation_conserved`](../CnLaw/Semantics/RetentionOfTitleSale.lean)）。
+
+
+---
+
+### 《人身损害赔偿解释》增补核验：残疾赔偿金、死亡赔偿金、丧葬费与被扶养人生活费计算（第 12、14、15、17 条）
+
+本专题在 `CnLaw/Semantics/PersonalInjuryDamages.lean` 中对《最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释》（2022 修正）第 12、14、15、17 条进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；全库此前无人身损害赔偿计算模块，查重干净）。
+
+- **赔偿年限二十年分段与年龄递减**：第 12 条第 1 款、第 15 条与第 17 条第 1 款后段共用同一梯度——不足六十周岁按二十年、六十周岁以上每增加一岁减少一年、七十五周岁以上按五年；以统一分段函数核验全部年龄悬崖双向边界（五十九/六十/六十一/七十四/七十五周岁精确取值），并全称证明年限恒介于五年与二十年之间、死亡赔偿金恒不超过收入标准二十倍（[`interp12_15_17_years_age_cliffs_concrete`](../CnLaw/Semantics/PersonalInjuryDamages.lean)、[`interp12_15_17_years_bounded_5_to_20`](../CnLaw/Semantics/PersonalInjuryDamages.lean)、[`interp15_death_compensation_capped_at_20_year_income`](../CnLaw/Semantics/PersonalInjuryDamages.lean)）。
+- **丧葬费六个月总额与未成年人十八周岁截断**：核验丧葬费为职工月平均工资的整六个月总额（含零工资）及被扶养人为未成年人时计算至十八周岁的年限截断（[`interp14_funeral_expenses_six_months_concrete`](../CnLaw/Semantics/PersonalInjuryDamages.lean)、[`interp17_dependent_minor_years_to_eighteen`](../CnLaw/Semantics/PersonalInjuryDamages.lean)）。
+- **被扶养人范围要件与残疾赔偿金分支完备性**：成年近亲属以无劳动能力且无其他生活来源为被扶养人要件，符合者与赔偿金年限同构分段，不符合者显式返回空值不静默计零；残疾赔偿金未定残时本项金额尚不发生（[`interp12_disability_compensation_both_branches`](../CnLaw/Semantics/PersonalInjuryDamages.lean)、[`interp17_dependent_adult_qualified_years`](../CnLaw/Semantics/PersonalInjuryDamages.lean)、[`interp17_dependent_adult_unqualified_none`](../CnLaw/Semantics/PersonalInjuryDamages.lean)、[`interp17_dependent_amounts_concrete`](../CnLaw/Semantics/PersonalInjuryDamages.lean)）。
+
+
+---
+
+### 《行政处罚法》增补核验：追责时效分档、一事不再罚款与从旧兼从轻（第 29、36、37 条）
+
+本专题在 `CnLaw/Semantics/AdministrativePenaltyLimitation.lean` 中对《行政处罚法》（2021 年修订）第 29、36、37 条进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；全库此前无行政处罚法语义模块，查重干净，与自动生成的 `CnLaw/Generated/AdministrativePenaltyLaw.lean` 结构骨架分工互补）。
+
+- **第 36 条追责时效分档与起算位移**：以发现日相对发生日的整日滞后核验二年与五年两档期间的双向断崖（第 730/731 日与第 1825/1826 日，期间末日仍在时效内），五年档以"涉及公民生命健康安全、金融安全"与"有危害后果"两项要件同时具备为前提，"法律另有规定"及同日发现情形显式返回不适用；连续或继续违法自行为终了之日起算的位移以发生日第 50 日、终了日第 100 日为锚——终了后第 730 日仍在时效内、已越过按发生日起算窗口的第 781 日亦在时效内、第 831 日超出——并全称证明时效内充要条件覆盖进行中发现（[`art36_two_year_discovery_cliff_concrete`](../CnLaw/Semantics/AdministrativePenaltyLimitation.lean)、[`art36_continuous_start_shift_cliff_concrete`](../CnLaw/Semantics/AdministrativePenaltyLimitation.lean)、[`art36_continuous_in_time_iff`](../CnLaw/Semantics/AdministrativePenaltyLimitation.lean)）。
+- **第 29 条一事不再罚款孰高规则**：同一违法行为违反两个法律规范均应罚款时，只作一次罚款且数额取两规范中较高者，全称证明罚款次数恒为一与数额孰高守恒（[`art29_higher_norm_single_fine_concrete`](../CnLaw/Semantics/AdministrativePenaltyLimitation.lean)、[`art29_single_fine_conservation`](../CnLaw/Semantics/AdministrativePenaltyLimitation.lean)）。
+- **第 37 条从旧兼从轻**：决定时规定已被修改或废止且新规定处罚较轻或不认为是违法的适用新规定，否则适用行为时规定；新规定不认为是违法以无罚款规定的可选输入承载并全称证明适用新规定的充要条件（[`art37_from_old_plus_lighter_new_concrete`](../CnLaw/Semantics/AdministrativePenaltyLimitation.lean)、[`art37_apply_new_iff`](../CnLaw/Semantics/AdministrativePenaltyLimitation.lean)）。
+
+
+---
+
+### 《工伤保险条例》工伤认定双轨核验：突发疾病48小时视同工伤悬崖与上下班途中三要素（第十五条第一款第（一）项、第十四条第一款第（六）项、第十六条第一款第（一）项）
+
+本专题在 `CnLaw/Semantics/WorkInjuryFortyEightHours.lean` 中对《工伤保险条例》第十五条第一款第（一）项、第十四条第一款第（六）项与第十六条第一款第（一）项进行 Lean 4 正面核验（10 条公开定理，不新增立法缺陷记录；法释〔2014〕9号第一条、第六条配套建模，与聚焦第三人侵权赔偿衔接的既有 `ThirdPartyWorkInjury.lean` 分工互补）。
+
+- **第十五条第一款第（一）项 48 小时闭区间悬崖**：以自发病（送医）时点起算的分钟数承载死亡时点（`Option Nat`，`none` 表示抢救中尚未死亡），核验 47:59（视同）、48:00 整（视同，含端点）、48:01（不视同）双向断崖，并全称证明视同工伤成立当且仅当死亡时点不超过 2880 分钟（[`forty_eight_hour_boundary_anchors`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`deemed_within_window_iff`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`sudden_illness_undetermined_death_not_deemed`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)）。
+- **第十四条第一款第（六）项三要素缺一不可**：上下班途中（法释〔2014〕9号第六条四种情形枚举 × 合理时间/合理路线外部事实）、交通事故、非本人主要责任（交警等有权机构认定的外部布尔）三项同时成立方认定为工伤，任一不成立即不认定；全称证明四种通勤情形在合理时间与合理路线成立时结论无差异（[`commute_accident_all_branches_concrete`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`commute_pattern_all_four_admissible`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`recognized_commute_iff_three_elements`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)）。
+- **第十六条第一款第（一）项排除优先与双轨互斥**：故意犯罪一经认定即不得认定为工伤或者视同工伤（排除优先于第十四条、第十五条实体要件），并全称证明突发疾病轨与通勤事故轨互斥、同一事件不可能既被视同又被认定（[`conclusion_paths_and_exclusion_anchors`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`intentional_crime_excludes_both_tracks`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`track_predicates_disjoint`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)、[`conclude_mutually_exclusive`](../CnLaw/Semantics/WorkInjuryFortyEightHours.lean)）。
+
+
+---
+
+### 《民法典》合同编买卖章增补核验：分期付款买卖五分之一解除悬崖、催告规则与双选择权（第 634 条）
+
+本专题在 `CnLaw/Semantics/InstallmentSaleTermination.lean` 中对《民法典》第 634 条进行 Lean 4 正面核验（16 条公开定理，不新增立法缺陷记录；与同批聚焦第 641–643 条所有权保留取回权悬崖的 `RetentionOfTitleSale` 分工互补、条文不重叠）。
+
+- **第 634 条第 1 款五分之一硬悬崖与催告程序门槛**：以精确整数交叉乘法 `5 × 未付到期价款 ≥ 全部价款`（避免浮点）建模量的门槛，以催告日 + 合理期限（依第 201 条第 1 款自次日起算、届满日含当日）建模程序门槛，核验总价 1,000,000 元下到期未付 199,999 元（悬崖之下，双选择权不成立）与 200,000 元（恰达五分之一，双选择权成立）双向边界，以及合理期限第 129 日（未届满）与第 130 日（届满日当日可行权）单日边界、未催告与合理期限 `none` 的 `none` 兜底分支，并全称证明悬崖量的门槛单调（未付数额增加不减损权利）与届满日当日可行权（[`art634_one_fifth_cliff_boundary_concrete`](../CnLaw/Semantics/InstallmentSaleTermination.lean)、[`art634_grace_period_boundary_concrete`](../CnLaw/Semantics/InstallmentSaleTermination.lean)、[`art634_cliff_monotone`](../CnLaw/Semantics/InstallmentSaleTermination.lean)、[`art634_remedy_available_on_grace_end_day`](../CnLaw/Semantics/InstallmentSaleTermination.lean)）。
+- **第 634 条第 1 款双选择权互斥与加速到期守恒**：全称证明要件齐备时出卖人所选分支有效、要件欠缺时任何抉择均不发生行权效果（`none`），请求支付全部价款的数额与已支付部分之和恒等于全部价款（加速到期不产生超出合同价款的请求；总价 1,000,000 元、已付 600,000 元时请求额恰为 400,000 元），且加速到期与解除两分支后果不得兼得（[`art634_elect_seller_remedy_iff`](../CnLaw/Semantics/InstallmentSaleTermination.lean)、[`art634_full_payment_claim_conserved`](../CnLaw/Semantics/InstallmentSaleTermination.lean)、[`art634_dual_remedy_mutually_exclusive`](../CnLaw/Semantics/InstallmentSaleTermination.lean)）。
+- **第 634 条第 2 款使用费请求以主张为前提**：解除分支下出卖人主张使用费的请求额依其主张确定，未主张使用费（`none`）的仅解除合同而不产生任何使用费请求——使用费请求额不得被默认填补（[`art634_acceleration_and_termination_consequences_concrete`](../CnLaw/Semantics/InstallmentSaleTermination.lean)、[`art634_termination_without_use_fee_claim`](../CnLaw/Semantics/InstallmentSaleTermination.lean)、[`art634_use_fee_claim_passthrough`](../CnLaw/Semantics/InstallmentSaleTermination.lean)）。
+
+
+---
+
+### 《民法典》合同编增补核验：提存成立、通知义务、风险负担与领取权五年悬崖（第 570–574 条）
+
+本专题在 `CnLaw/Semantics/PerformanceDeposit.lean` 中对《民法典》第 570 条至第 574 条进行 Lean 4 正面核验（20 条公开定理，不新增立法缺陷记录；与聚焦履行地点时点语义的既有 `ContractPayment.lean` 条文不重叠、全库查重干净）。
+
+- **第 570 条提存法定情形与适提性例外**：以四项法定情形布尔（债权人无正当理由拒绝受领、下落不明、死亡未确定继承人遗产管理人或丧失民事行为能力未确定监护人、法律规定的其他情形）与难以履行债务门槛核验提存许可的真值组合，并核验标的物不适于提存或者提存费用过高时拍卖、变卖并提存所得价款的例外分支，含未提存价款（`none`）的显式兜底（[`art570_five_scenarios_all_branches_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art570_proceeds_deposit_branches_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art570_may_deposit_iff_ground_and_difficulty`](../CnLaw/Semantics/PerformanceDeposit.lean)）。
+- **第 571 条提存成立时点与视为交付**：核验提存自交付提存部门之日（第 10 日算例）成立、视为交付效果在第 9 日未生效而自第 10 日起生效的时点切换，以及未交付提存部门的恒不成立分支（[`art571_establishment_switch_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art571_deemed_delivery_iff_after_establishment`](../CnLaw/Semantics/PerformanceDeposit.lean)）。
+- **第 572 条通知义务与第 573 条风险、孳息、费用负担**：核验通知义务八种真值组合全分支及怠于通知判定，并全称证明毁损、灭失风险、孳息与提存费用三项负担恰在提存成立时切换至债权人（[`art572_notice_duty_all_branches_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art573_risk_switch_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art573_risk_bearer_flips_exactly_at_establishment`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art573_fruits_fees_risk_burden_switch_iff`](../CnLaw/Semantics/PerformanceDeposit.lean)）。
+- **第 574 条拒绝领取规则、五年悬崖与债务人取回权**：核验到期债务未履行且未提供担保时提存部门的拒绝领取义务四象限，全称刻画领取权自提存日起第 1826 日（含）前存续、自第 1827 日起消灭的五年悬崖（平年整日加一闰日近似已声明），提存物扣除提存费用后归国家所有，以及债权人未履行到期债务或者书面放弃领取权利时债务人负担费用后的取回权四象限（[`art574_refusal_rule_iff`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_refusal_cliff_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_five_year_cliff_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_claim_window_iff`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_state_ownership_iff`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_withdraw_window_refusal_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_debtor_retrieval_iff`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_debtor_retrieval_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)）。
+
+
+---
+
+### 《民法典》合同编通则增补核验：法定抵销四要件、通知到达生效与约定抵销（第 568、569 条）
+
+本专题在 `CnLaw/Semantics/StatutoryOffset.lean` 中对《民法典》第 568、569 条进行 Lean 4 正面核验（13 条公开定理，不新增立法缺陷记录；与既有 `AssignedClaimSetoff.lean`（第 549 条债权转让场景下的抵销依据判断，明示一般抵销要件由外部核定）、`InsolvencySetoff.lean`（《企业破产法》第 40 条破产程序中的抵销特别限制）条文不重叠、功能互补）。
+
+- **第 568 条第 1 款法定抵销四要件**：以双方互负债务、标的物种类品质相同、双方债务届期日均不晚于抵销通知到达日（任一债务未届期即不成立）及不属于依债务性质、按照当事人约定或者依照法律规定不得抵销的债务四项要件建模，核验届期日第 100 日与抵销通知第 99 日/第 100 日到达的成立悬崖、一方债务第 101 日才届期的非对称边界，并全称证明四要件的充要条件（[`art568_availability_cliffs_concrete`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_availability_iff`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_any_undue_debt_bars`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_proviso_bars`](../CnLaw/Semantics/StatutoryOffset.lean)）。
+- **第 568 条第 2 款通知到达生效与等额消灭守恒**：核验通知到达前双方债务独立存在、到达当日（含当日及其后）双方债务在等额范围内（双方债务中的较小者）同时消灭、超出部分的余额归属，以及附条件或者附期限的通知不发生抵销效力；全称证明任一方剩余债务加消灭额恒等于其原债务额，并以 50 万元/30 万元互负债务及其对调的算例核验（[`art568_equal_extinction_concrete`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_notice_before_arrival_no_effect`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_conditional_notice_invalid`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_notice_effect_at_arrival`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_extinction_conserved`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art568_surplus_unaffected`](../CnLaw/Semantics/StatutoryOffset.lean)）。
+- **第 569 条约定抵销**：标的物种类品质不相同时，经协商一致可以抵销且不受第 568 条种类品质相同要件的约束；未经协商一致的不得抵销（[`art569_consensual_offset_iff`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art569_no_consensus_no_offset`](../CnLaw/Semantics/StatutoryOffset.lean)、[`art569_different_kind_consensus_enables`](../CnLaw/Semantics/StatutoryOffset.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

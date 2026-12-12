@@ -2629,6 +2629,109 @@ import CnLaw
 #print axioms CnLaw.Semantics.BreastfeedingProtection.applied_duties
 #print axioms CnLaw.Semantics.BreastfeedingProtection.acceptance
 
+-- 《民法典》合同编买卖章所有权保留买卖取回权、75%边界与再出卖清算（第 641-643 条及买卖合同解释第 26 条）
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.art641_opposition_truth_table_concrete
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.art641_unregistered_good_faith_requires_registration
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.art642_retrieval_right_iff
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.art642_retrieval_grounds_concrete
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.art642_effective_right_and_route_concrete
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.interp26_75_percent_cliff_concrete
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.interp26_75_cliff_iff_quarter_ratio
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.art643_1_redemption_period_discipline
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.art643_2_redemption_blocks_resale
+#print axioms CnLaw.Semantics.RetentionOfTitleSale.art643_2_liquidation_conserved
+
+-- 《人身损害赔偿解释》残疾赔偿金、死亡赔偿金二十年分段、丧葬费六个月与被扶养人生活费计算（第 12、14、15、17 条）
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp12_15_17_years_age_cliffs_concrete
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp12_15_17_years_bounded_5_to_20
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp12_disability_compensation_both_branches
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp12_15_tiered_amounts_concrete
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp15_death_compensation_capped_at_20_year_income
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp14_funeral_expenses_six_months_concrete
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_minor_years_to_eighteen
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_adult_qualified_years
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_adult_unqualified_none
+#print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_amounts_concrete
+
+-- 《行政处罚法》追责时效分档、一事不再罚款与从旧兼从轻（第 29、36、37 条）
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art36_two_year_discovery_cliff_concrete
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art36_five_year_tier_discovery_cliff_concrete
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art36_continuous_start_shift_cliff_concrete
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art29_higher_norm_single_fine_concrete
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art37_from_old_plus_lighter_new_concrete
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art36_two_year_in_time_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art36_continuous_in_time_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art36_out_of_scope_none
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art29_single_fine_conservation
+#print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art37_apply_new_iff
+
+-- 《工伤保险条例》第十五条第一款第（一）项48小时视同工伤悬崖与第十四条第（六）项上下班途中三要素（含第十六条第（一）项故意犯罪排除及法释〔2014〕9号第一条、第六条）
+#print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.forty_eight_hour_boundary_anchors
+#print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.deemed_within_window_iff
+#print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.sudden_illness_undetermined_death_not_deemed
+#print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.commute_accident_all_branches_concrete
+#print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.commute_pattern_all_four_admissible
+#print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.recognized_commute_iff_three_elements
+#print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.conclusion_paths_and_exclusion_anchors
+#print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.intentional_crime_excludes_both_tracks
+#print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.track_predicates_disjoint
+#print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.conclude_mutually_exclusive
+
+-- 《民法典》合同编买卖章分期付款买卖五分之一解除悬崖、催告规则与双选择权（第 634 条）
+#print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_one_fifth_cliff_boundary_concrete
+#print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_grace_period_boundary_concrete
+#print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_below_one_fifth_no_remedy
+#print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_grace_period_none_blocks_remedy
+#print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_prerequisites_exhaustive
+#print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_established_election_stands
+#print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_elect_seller_remedy_iff
+#print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_cliff_monotone
+#print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_remedy_available_on_grace_end_day
+#print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_full_payment_claim_concrete
+#print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_full_payment_claim_conserved
+#print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_acceleration_and_termination_consequences_concrete
+#print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_termination_without_use_fee_claim
+#print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_use_fee_claim_passthrough
+#print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_acceleration_keeps_contract_alive
+#print axioms CnLaw.Semantics.InstallmentSaleTermination.art634_dual_remedy_mutually_exclusive
+
+-- 《民法典》合同编提存成立、通知义务、风险负担与领取权五年悬崖（第 570–574 条）
+#print axioms CnLaw.Semantics.PerformanceDeposit.art570_five_scenarios_all_branches_concrete
+#print axioms CnLaw.Semantics.PerformanceDeposit.art570_may_deposit_iff_ground_and_difficulty
+#print axioms CnLaw.Semantics.PerformanceDeposit.art570_proceeds_deposit_branches_concrete
+#print axioms CnLaw.Semantics.PerformanceDeposit.art570_proceeds_follows_auction_ground_iff
+#print axioms CnLaw.Semantics.PerformanceDeposit.art571_establishment_switch_concrete
+#print axioms CnLaw.Semantics.PerformanceDeposit.art571_deemed_delivery_iff_after_establishment
+#print axioms CnLaw.Semantics.PerformanceDeposit.art572_notice_duty_all_branches_concrete
+#print axioms CnLaw.Semantics.PerformanceDeposit.art572_notice_duty_iff
+#print axioms CnLaw.Semantics.PerformanceDeposit.art573_risk_switch_concrete
+#print axioms CnLaw.Semantics.PerformanceDeposit.art573_risk_bearer_flips_exactly_at_establishment
+#print axioms CnLaw.Semantics.PerformanceDeposit.art573_risk_bearer_switch_at_delivery_day
+#print axioms CnLaw.Semantics.PerformanceDeposit.art573_fruits_fees_risk_burden_switch_iff
+#print axioms CnLaw.Semantics.PerformanceDeposit.art574_refusal_rule_iff
+#print axioms CnLaw.Semantics.PerformanceDeposit.art574_refusal_cliff_concrete
+#print axioms CnLaw.Semantics.PerformanceDeposit.art574_five_year_cliff_concrete
+#print axioms CnLaw.Semantics.PerformanceDeposit.art574_claim_window_iff
+#print axioms CnLaw.Semantics.PerformanceDeposit.art574_state_ownership_iff
+#print axioms CnLaw.Semantics.PerformanceDeposit.art574_withdraw_window_refusal_concrete
+#print axioms CnLaw.Semantics.PerformanceDeposit.art574_debtor_retrieval_iff
+#print axioms CnLaw.Semantics.PerformanceDeposit.art574_debtor_retrieval_concrete
+
+-- 《民法典》合同编通则法定抵销与约定抵销（第 568、569 条）
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_availability_cliffs_concrete
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_availability_iff
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_any_undue_debt_bars
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_proviso_bars
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_equal_extinction_concrete
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_notice_before_arrival_no_effect
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_conditional_notice_invalid
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_notice_effect_at_arrival
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_extinction_conserved
+#print axioms CnLaw.Semantics.StatutoryOffset.art568_surplus_unaffected
+#print axioms CnLaw.Semantics.StatutoryOffset.art569_consensual_offset_iff
+#print axioms CnLaw.Semantics.StatutoryOffset.art569_no_consensus_no_offset
+#print axioms CnLaw.Semantics.StatutoryOffset.art569_different_kind_consensus_enables
+
 -- National 300-Statute Semantic Sweep Verified Discoveries (10 dual-model CONFIRMED_HIGH discoveries, 27 theorems)
 #print axioms CnLaw.Semantics.NationalSweepDiscoveries.stateComp_art19_all_four_refs_shifted
 #print axioms CnLaw.Semantics.NationalSweepDiscoveries.stateComp_art19_ref15_hits_plea_leniency

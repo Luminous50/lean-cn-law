@@ -1631,6 +1631,104 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 两款适用边界 | 单名婴儿恰满周岁即不再触发。身份、实际哺乳对象或年龄未核实，以及需核实的多胞胎事实，不能当作不适用。 | `one_infant_at_or_above_one`、`all_at_or_above_one`、`unknown_worker_needs_review`、`unknown_nursing_facts_need_review`、`unconfirmed_multiple_birth_needs_review`、`mixed_age_bands_need_review` |
 
 `assess` 接收已经核实的用人单位及女职工身份，以及实际哺乳婴儿的完整且不重复的已满月龄清单。12 从第一个周岁生日算起，不用固定天数近似。空清单表示确认没有哺乳，缺失清单则待核。多名未满周岁婴儿的同次多胞胎生育事实未核实，或清单横跨周岁边界且不能排除多胞胎加时时，哺乳时间待核，但保留第 1 款的两项排班禁令。同次生育与年龄是外部核实事实。算例中哺乳两名 10 个月大的双胞胎为 2 小时、哺乳一名 10 个月大的婴儿为 1 小时，两例均禁止延长劳动时间和安排夜班。模型不认定个案排班是否合规，不涉及产假、生育津贴或其他条款的保护。
+---
+
+## 《民法典》所有权保留买卖取回权、75% 悬崖与再出卖清算（`CnLaw/Semantics/RetentionOfTitleSale.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 641、642、643 条）与 `corpus/sale_contract_interp.md`（法释〔2020〕17号第 26 条，2021-01-01 生效）。本专题为现行规则正面实现核验（10 条公开定理，与 `SaleInspectionPeriod.lean`、定金模块及担保物权编模块分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 641 条：所有权保留约定与登记对抗——未经登记不得对抗善意第三人，登记状态 × 第三人善意 → 对抗效力 | `canOpposeThirdParty`, `canOpposeGoodFaithThirdParty` | `art641_opposition_truth_table_concrete`, `art641_unregistered_good_faith_requires_registration` |
+| 第 642 条第 1 款：取回权三类事由（未按约定付款经催告后合理期限内仍未支付／未按约定完成特定条件／不当处分）+ 造成损害 + 另有约定排除；第 2 款：协商取回与参照担保物权实现程序分流 | `RetrievalInput`, `hasRetrievalRight`, `RetrievalChoice`, `retrievalChoice` | `art642_retrieval_right_iff`, `art642_retrieval_grounds_concrete`, `art642_effective_right_and_route_concrete` |
+| 买卖合同解释第 26 条第 1 款：已支付总价款 75% 以上（含本数）取回不予支持——精确整数双向悬崖 | `retrievalBarredBy75Percent`, `effectiveRetrievalRight` | `interp26_75_percent_cliff_concrete`, `interp26_75_cliff_iff_quarter_ratio` |
+| 第 643 条第 1 款：回赎期限内消除取回事由可请求回赎（第 201 条次日起算口径，期限未定回赎存续）；第 2 款：到期未回赎可再出卖、回赎成功阻断再出卖，清算返还剩余与不足清偿分支及金额守恒 | `RedemptionInput`, `redemptionPossible`, `mayResellToThirdParty`, `ResaleLiquidation`, `liquidateResale` | `art643_1_redemption_period_discipline`, `art643_2_redemption_blocks_resale`, `art643_2_liquidation_conserved` |
+
+**建模边界：**催告效力与“合理期限”长短、合理回赎期限的具体约定或指定（以 `Option Nat` 参数承载）、再出卖“合理价格”认定、买卖合同解释第 26 条第 2 款第三人善意取得阻断取回的个案认定以及“参照适用担保物权的实现程序”的具体程序规则均属外部范围；金额以非负整数元计量，回赎期限按自然日序数整日近似。
+---
+
+## 《人身损害赔偿解释》残疾赔偿金、死亡赔偿金、丧葬费与被扶养人生活费（`CnLaw/Semantics/PersonalInjuryDamages.lean`）
+
+语料依据：`corpus/personal_injury_interp.md`（第 12、14、15、16、17 条）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 12 条第 1 款：残疾赔偿金二十年分段、六十周岁以上每增一岁减一年、七十五周岁以上五年、未定残本项金额尚不发生 | `compensationYears`, `disabilityCompensation` | `interp12_15_17_years_age_cliffs_concrete`, `interp12_15_17_years_bounded_5_to_20`, `interp12_disability_compensation_both_branches`, `interp12_15_tiered_amounts_concrete` |
+| 第 14 条：丧葬费 = 上一年度职工月平均工资 × 六个月总额 | `funeralExpenses` | `interp14_funeral_expenses_six_months_concrete` |
+| 第 15 条：死亡赔偿金二十年分段与同构年龄递减、二十年上限 | `deathCompensation` | `interp12_15_tiered_amounts_concrete`, `interp15_death_compensation_capped_at_20_year_income` |
+| 第 16 条、第 17 条第 1 款、第 2 款前句：被扶养人生活费计入残疾/死亡赔偿金、未成年人计算至十八周岁、成年被扶养人二十年同构分段与被扶养人范围要件 | `dependentSupportYears`, `dependentLifeSupportAmount` | `interp17_dependent_minor_years_to_eighteen`, `interp17_dependent_adult_qualified_years`, `interp17_dependent_adult_unqualified_none`, `interp17_dependent_amounts_concrete` |
+
+**建模边界：**收入、消费支出与职工月平均工资依第 22 条属政府统计数据，作为显式参数输入；第 12 条第 2 款酌情调整、第 17 条第 2 款后两句扶养份额与年赔偿总额上限、第 18 条住所地或经常居住地标准选择、年龄评估时点事实认定及第 19-21 条继续给付与定期金由外部处理。
+---
+
+## 《行政处罚法》追责时效分档、一事不再罚款与从旧兼从轻（`CnLaw/Semantics/AdministrativePenaltyLimitation.lean`）
+
+语料依据：`corpus/administrative_penalty_law`（第 29、36、37 条，2021 年修订）。本专题为现行规则正面实现核验（10 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 36 条第 1 款：二年/五年追责时效分档、五年档领域与后果双要件、"法律另有规定的除外"、期间末日双向断崖（第 730/731 与 1825/1826 日） | `limitationVerdict` | `art36_two_year_discovery_cliff_concrete`, `art36_five_year_tier_discovery_cliff_concrete`, `art36_two_year_in_time_iff`, `art36_out_of_scope_none` |
+| 第 36 条第 2 款：连续或继续违法自行为终了之日起算、起算位移断崖、进行中发现的时效内定性 | `limitationVerdictContinuous` | `art36_continuous_start_shift_cliff_concrete`, `art36_continuous_in_time_iff` |
+| 第 29 条：一事不再罚款、按罚款数额高者处罚、罚款次数守恒 | `SingleFine`, `highestFine` | `art29_higher_norm_single_fine_concrete`, `art29_single_fine_conservation` |
+| 第 37 条：从旧兼从轻、新规定较轻或不认为是违法时适用新规定、规定未变动时适用行为时规定 | `ApplicableRule`, `newRuleLenient`, `applicableRule` | `art37_from_old_plus_lighter_new_concrete`, `art37_apply_new_iff` |
+
+**建模边界：**期间按平年整日近似（二年 730 日、五年 1825 日）建模并在模块说明显式声明；次日起算口径与 `CivilTimeLimits.lean`、`DivorceCoolingOff.lean` 一致；"发现"、危害后果、规定是否已被修改或废止均为外部查明事实输入；两个以上法律规范的竞合、罚款以外处罚种类的轻重排序、立案与调查程序不在本模块建模范围。
+---
+
+## 《工伤保险条例》突发疾病48小时视同工伤与上下班途中工伤认定（`CnLaw/Semantics/WorkInjuryFortyEightHours.lean`）
+
+语料依据：`corpus/work_injury_admin_interp.md`（法释〔2014〕9号第一条、第六条）；《工伤保险条例》第十五条第一款第（一）项、第十四条第一款第（六）项、第十六条第一款第（一）项条文文本经聚法数据库现行有效版本核对（未收录于 `corpus/`）。本专题为现行规则正面实现核验（10 条公开定理，与 `ThirdPartyWorkInjury.lean` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第十五条第一款第（一）项：在工作时间和工作岗位突发疾病死亡或者在48小时之内经抢救无效死亡的视同工伤；48小时闭区间双向悬崖与抢救中未死亡分支 | `SuddenIllnessCase`, `withinFortyEightHours`, `deemedSuddenIllness` | `forty_eight_hour_boundary_anchors`, `deemed_within_window_iff`, `sudden_illness_undetermined_death_not_deemed` |
+| 第十四条第一款第（六）项：上下班途中（法释〔2014〕9号第六条四种情形 × 合理时间/合理路线）× 交通事故 × 非本人主要责任，三要素缺一不可 | `CommutePattern`, `CommuteAccidentCase`, `commuteOnWay`, `recognizedCommuteAccident` | `commute_accident_all_branches_concrete`, `commute_pattern_all_four_admissible`, `recognized_commute_iff_three_elements` |
+| 第十六条第一款第（一）项：故意犯罪的不得认定为工伤或者视同工伤（排除优先）；双轨结论唯一且互斥 | `WorkInjuryEvent`, `InjuryKind`, `InjuryConclusion`, `concludeWorkInjury` | `conclusion_paths_and_exclusion_anchors`, `intentional_crime_excludes_both_tracks`, `track_predicates_disjoint`, `conclude_mutually_exclusive` |
+
+**建模边界：**48小时窗口以发病（送医）时点为第 0 分钟、按闭区间 [0, 2880] 分钟建模（时长算术，非自然历日期间，与 `CivilTimeLimits.lean`/`DivorceCoolingOff.lean` 的历日口径互不冲突）；合理时间、合理路线、非本人主要责任、交通事故、故意犯罪均以布尔参数承载为外部认定结果，其中非本人主要责任与故意犯罪依法释〔2014〕9号第一条应以有权机构出具的事故责任认定书、结论性意见和人民法院生效裁判等法律文书为依据；工伤保险待遇给付数额与项目、第十五条第（二）（三）项视同情形、第十六条第（二）（三）项排除情形均不在本模块建模。
+---
+
+## 《民法典》分期付款买卖五分之一解除悬崖与双选择权（`CnLaw/Semantics/InstallmentSaleTermination.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 634 条两款）。本专题为现行规则正面实现核验（16 条公开定理，与同批 `RetentionOfTitleSale`（第 641–643 条取回权悬崖）及既有 `ContractTermination`（第 563–566 条解除一般规则）分工互补、条文不重叠），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 634 条第 1 款：五分之一硬悬崖（精确整数交叉乘法）、催告与合理期限届满（第 201 条第 1 款次日起算、届满日含当日）三重要件判定及 `none` 兜底 | `sellerDualRightEstablished`, `electSellerRemedy` | `art634_one_fifth_cliff_boundary_concrete`, `art634_grace_period_boundary_concrete`, `art634_below_one_fifth_no_remedy`, `art634_grace_period_none_blocks_remedy`, `art634_prerequisites_exhaustive`, `art634_established_election_stands`, `art634_elect_seller_remedy_iff`, `art634_cliff_monotone`, `art634_remedy_available_on_grace_end_day` |
+| 第 634 条第 1 款：请求支付全部价款（加速到期）请求权数额守恒与双分支后果互斥 | `fullPaymentClaim`, `accelerationConsequence`, `exerciseDualRemedy` | `art634_full_payment_claim_concrete`, `art634_full_payment_claim_conserved`, `art634_acceleration_and_termination_consequences_concrete`, `art634_acceleration_keeps_contract_alive`, `art634_dual_remedy_mutually_exclusive` |
+| 第 634 条第 2 款：解除后果中使用费请求以出卖人主张为前提、请求额依主张确定 | `terminationConsequence` | `art634_termination_without_use_fee_claim`, `art634_use_fee_claim_passthrough` |
+
+**建模边界：**合理期限为显式参数（长短裁量属外部事实认定）；分期付款的认定（买卖合同解释第 27 条：至少分三次支付）、使用费数额的确定（同解释第 28 条第 2 款参照租金标准）及解除后第 566 条恢复原状、损害赔偿清算均属外部范围，不在本模块建模；期间按平年整日偏移近似，不替代个案的闰年或自然年日历核算。
+---
+
+## 《民法典》合同编提存制度（`CnLaw/Semantics/PerformanceDeposit.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 570–574 条）。本专题为现行规则正面实现核验（20 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 570 条第 1 款：情形（一）至（四）法定情形与难以履行债务门槛下的提存许可 | `DepositGrounds`, `mayDeposit` | `art570_five_scenarios_all_branches_concrete`, `art570_may_deposit_iff_ground_and_difficulty` |
+| 第 570 条第 2 款：不适于提存或费用过高时拍卖、变卖并提存所得价款，未提存价款 `none` 兜底 | `AuctionSaleDeposit`, `proceedsDeposited` | `art570_proceeds_deposit_branches_concrete`, `art570_proceeds_follows_auction_ground_iff` |
+| 第 571 条：交付提存部门时提存成立，提存范围内视为交付自成立时点生效 | `DeliveryToOffice`, `depositEstablishedDay`, `deemedDeliveryEffective` | `art571_establishment_switch_concrete`, `art571_deemed_delivery_iff_after_establishment` |
+| 第 572 条：及时通知义务、无法通知公告分支（建模扩展）与怠于通知判定 | `NoticeDuty`, `noticeDutyFulfilled`, `noticeNeglect` | `art572_notice_duty_all_branches_concrete`, `art572_notice_duty_iff` |
+| 第 573 条：毁损灭失风险、孳息、提存费用在提存成立后转由债权人承担 | `Bearer`, `riskBearerAt`, `fruitsCreditorSide`, `feesCreditorSide` | `art573_risk_switch_concrete`, `art573_risk_bearer_flips_exactly_at_establishment`, `art573_risk_bearer_switch_at_delivery_day`, `art573_fruits_fees_risk_burden_switch_iff` |
+| 第 574 条第 1 款：随时领取原则与到期债务未履行未担保时的拒绝领取义务 | `CreditorClaimInput`, `depositOfficeMustRefuse`, `creditorMayClaim`, `creditorMayWithdraw` | `art574_refusal_rule_iff`, `art574_refusal_cliff_concrete`, `art574_withdraw_window_refusal_concrete` |
+| 第 574 条第 2 款：领取权五年悬崖（1826/1827 日）、提存物扣除费用后归国家所有与债务人取回权 | `claimRightAlive`, `depositGoesToState`, `DebtorRetrievalInput`, `debtorMayRetrieve` | `art574_five_year_cliff_concrete`, `art574_claim_window_iff`, `art574_state_ownership_iff`, `art574_debtor_retrieval_iff`, `art574_debtor_retrieval_concrete` |
+
+**建模边界：**第 574 条第 2 款五年按 `1826` 日平年整日加一闰日近似建模（与 `CompanyForfeitureLifecycle.lean` 第 47 条口径一致，`CreditorRevocation.lean` 第 541 条的 `1825` 日近似系其自身条文独立口径），不替代具体个案的闰年与自然年日历核算；第 572 条无法通知时的公告分支其规范文本（提存公证规则等）未收录于 `corpus/`，如实声明为建模扩展；第 574 条第 1 款拒绝领取的债务人要求程序前提、怠于通知的损害赔偿数额、提存费用数额与扣缴、归国家所有后的移交程序及拍卖变卖的依法程序均属外部范围。
+---
+
+## 《民法典》法定抵销与约定抵销（`CnLaw/Semantics/StatutoryOffset.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 568、569 条）。本专题为现行规则正面实现核验（13 条公开定理，与 `AssignedClaimSetoff.lean`、`InsolvencySetoff.lean` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 568 条第 1 款：互负债务 × 标的物种类品质相同 × 双方债务均届期（届期日均不晚于抵销通知到达日，任一未届期即不成立）× 不属于依债务性质、按照当事人约定或者依照法律规定不得抵销的债务 | `OffsetElements`, `bothDebtsDue`, `statutoryOffsetAvailable` | `art568_availability_cliffs_concrete`, `art568_availability_iff`, `art568_any_undue_debt_bars`, `art568_proviso_bars` |
+| 第 568 条第 2 款：抵销通知自到达对方时生效；到达前双方债务独立存在；到达当日等额（较小者）同时消灭与金额守恒；抵销不得附条件或者附期限 | `DebtState`, `setoffEffect` | `art568_equal_extinction_concrete`, `art568_notice_before_arrival_no_effect`, `art568_conditional_notice_invalid`, `art568_notice_effect_at_arrival`, `art568_extinction_conserved`, `art568_surplus_unaffected` |
+| 第 569 条：标的物种类品质不相同的，经协商一致也可以抵销，不受种类品质相同要件约束；未经协商一致不得抵销 | `consensualOffsetAvailable` | `art569_consensual_offset_iff`, `art569_no_consensus_no_offset`, `art569_different_kind_consensus_enables` |
+
+**建模边界：**日期以绝对整日在同一时间轴上比较，期间的起算（第 200–201 条）与节假日顺延（第 203 条）属外部核定；抵销通知应采取的形式、通知效力争议的举证、超过诉讼时效债务或自然债务的抵销限制、约定抵销中协商一致的个案认定及法定与约定抵销竞合的选择属外部范围；`AssignedClaimSetoff.lean` 第 549 条转让场景中由外部核定的一般抵销要件由本模块第 568、569 条的核验补足。
 
 ## 全国 300 部现行法律语义扫雷的 10 项新发现
 
