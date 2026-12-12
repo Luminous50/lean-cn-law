@@ -5145,3 +5145,19 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 16 条：179 个月与 180 个月、未达法定退休年龄、未参保及 `none` 分支具体算例 | `assessArt16Entitlement`, `totalMonthsAfterMakeup`, `resolvesToMonthlyBasicPension`, `shortfallMonthsTo15Years` | `art16_179_vs_180_months_concrete`, `art16_age_enrollment_and_none_concrete` |
 
 **建模边界：**本模块严格依据《社会保险法》（2018 年修正版）第 16 条原文建模；2024 年全国人大常委会关于实施渐进式延迟法定退休年龄的决定（自 2030 年 1 月 1 日起逐步提高最低缴费年限至二十年）属第 16 条原文之外的新增改革规则，本模块不予建模。本模块亦不建模法定退休年龄的具体核定、视同缴费年限认定、基本养老金计发公式及城乡居民养老保险衔接细则。与既有 `CnLaw/Semantics/Social/Pension/` 下 `BenefitLocation.lean`、`EmployeePensionPaymentMonths.lean`、`FlexibleRetirement.lean`、`SystemTransition.lean` 及年金/个人养老金模块条文不重叠、分工互补。
+
+---
+
+## 《民法典》遗产管理人顺位、职责、过错责任与报酬（`CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean`）
+
+语料依据：`corpus/civil_code_succession.md`（第一千一百四十五条至第一千一百四十九条，第 137–157 行，全条逐字引用）。本专题为现行规则正面实现核验（18 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1145–1146 条：遗产管理人四级法定顺位（遗嘱执行人、继承人推选、继承人共同担任、民政部门或村民委员会）及争议时申请法院指定 | `AdministratorRole`, `rolePriorityRank`, `AdministratorSelectionInput`, `determineStatutoryAdministrator`, `canApplyCourtDesignation` | `art1145_executor_first`, `art1145_heirs_elected_second`, `art1145_joint_heirs_third`, `art1145_public_agency_fourth`, `art1145_roles_exhaustive`, `art1146_dispute_enables_court_application` |
+| 第 1147 条：遗产管理人六项法定职责清单编号覆盖与互斥性 | `AdministratorDuty`, `dutyItemNumber`, `allAdministratorDuties` | `art1147_six_duties_conserved`, `art1147_duty_item_injective` |
+| 第 1148 条：故意或者重大过失致损承担民事责任，排除一般过失与未致损情形 | `FaultDegree`, `isQualifyingFault`, `AdministratorLiabilityCase`, `isAdministratorLiable` | `art1148_intent_with_harm_liable`, `art1148_gross_negligence_with_harm_liable`, `art1148_ordinary_negligence_not_liable`, `art1148_no_harm_not_liable`, `art1148_liability_iff` |
+| 第 1149 条：依法或依约定获得报酬（`Option Nat` 单位：分）、未确定保持 `none` 及遗产总额守恒 | `AdministratorRemunerationCase`, `payableRemunerationOptFen`, `payableRemunerationFen`, `estateAfterRemunerationFen` | `art1149_unspecified_fee_preserved_none`, `art1149_fee_within_estate_preserved`, `art1149_remuneration_fen_conserved` |
+| 第 1145–1149 条：四级顺位、争议指定、过错责任与报酬核算具体算例 | `determineStatutoryAdministrator`, `canApplyCourtDesignation`, `isAdministratorLiable`, `payableRemunerationOptFen`, `estateAfterRemunerationFen` | `art1145_art1146_cascade_concrete`, `art1148_art1149_liability_and_fee_concrete` |
+
+**建模边界：**本模块不建模民政部门与村民委员会之间的城乡管辖分工、人民法院指定遗产管理人的裁量标准、故意与重大过失的个案事实认定及报酬费率裁量。与既有 `Succession/Basic.lean`、`EstateDebts.lean`、`LegacyAcceptance.lean`、`WillFormalityRequirements.lean` 及同批 `EstatePartitionFirst`、`ReservedShareHeirs`、`TestamentaryBequestDiscretion` 条文不重叠、分工互补；与既有 `PerformanceDeposit.lean` 亦无重叠（该模块仅在提存通知对象中提及遗产管理人称谓）。

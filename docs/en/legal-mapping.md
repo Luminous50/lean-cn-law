@@ -5121,3 +5121,19 @@ Corpus source: `corpus/social_insurance_law.md` (Art. 16, lines 69-71, quoted ve
 | Art. 16: concrete `decide` examples for 179 vs 180 months, under-retirement-age deferral, non-enrollment, and `none` months | `assessArt16Entitlement`, `totalMonthsAfterMakeup`, `resolvesToMonthlyBasicPension`, `shortfallMonthsTo15Years` | `art16_179_vs_180_months_concrete`, `art16_age_enrollment_and_none_concrete` |
 
 **Scope boundaries:** Modeled strictly against the verbatim text of Social Insurance Law Art. 16 (2018 amended version). The 2024 NPC Standing Committee Decision on progressive statutory retirement age and gradually raising the minimum basic pension contribution period from 15 to 20 years starting in 2030 lies outside Art. 16 verbatim text and is left unmodeled. Also not modeled: individual statutory retirement age determination, deemed contribution periods, monthly benefit formulas, and resident-pension transfer implementation rules. Non-overlapping and complementary to `BenefitLocation.lean`, `EmployeePensionPaymentMonths.lean`, `FlexibleRetirement.lean`, `SystemTransition.lean`, and annuity/personal-pension modules in `CnLaw/Semantics/Social/Pension/`.
+
+---
+
+## Civil Code Estate Administrator Priority, Duties, Fault Liability, and Remuneration (`CnLaw/Semantics/CivilCommercial/Succession/EstateAdministrator.lean`)
+
+Corpus source: `corpus/civil_code_succession.md` (Arts. 1145-1149, lines 137-157, quoted verbatim). Positive rule verification (18 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 1145-1146: four-tier statutory priority cascade and court designation on selection dispute | `AdministratorRole`, `rolePriorityRank`, `AdministratorSelectionInput`, `determineStatutoryAdministrator`, `canApplyCourtDesignation` | `art1145_executor_first`, `art1145_heirs_elected_second`, `art1145_joint_heirs_third`, `art1145_public_agency_fourth`, `art1145_roles_exhaustive`, `art1146_dispute_enables_court_application` |
+| Art. 1147: six enumerated statutory duties bijection and mutual exclusivity | `AdministratorDuty`, `dutyItemNumber`, `allAdministratorDuties` | `art1147_six_duties_conserved`, `art1147_duty_item_injective` |
+| Art. 1148: intent or gross negligence liability standard excluding ordinary negligence and harmless conduct | `FaultDegree`, `isQualifyingFault`, `AdministratorLiabilityCase`, `isAdministratorLiable` | `art1148_intent_with_harm_liable`, `art1148_gross_negligence_with_harm_liable`, `art1148_ordinary_negligence_not_liable`, `art1148_no_harm_not_liable`, `art1148_liability_iff` |
+| Art. 1149: statutory/agreed remuneration (`Option Nat` in fen), `none` preservation, and estate fen conservation | `AdministratorRemunerationCase`, `payableRemunerationOptFen`, `payableRemunerationFen`, `estateAfterRemunerationFen` | `art1149_unspecified_fee_preserved_none`, `art1149_fee_within_estate_preserved`, `art1149_remuneration_fen_conserved` |
+| Arts. 1145-1149: concrete `decide` examples for cascade, dispute petition, liability standard, and remuneration | `determineStatutoryAdministrator`, `canApplyCourtDesignation`, `isAdministratorLiable`, `payableRemunerationOptFen`, `estateAfterRemunerationFen` | `art1145_art1146_cascade_concrete`, `art1148_art1149_liability_and_fee_concrete` |
+
+**Scope boundaries:** Not modeled: urban/rural jurisdiction split between civil affairs departments and village committees, judicial discretion in court designation, case-by-case fault fact-finding, and remuneration rate valuation. Non-overlapping and complementary to `Succession/Basic.lean`, `EstateDebts.lean`, `LegacyAcceptance.lean`, `WillFormalityRequirements.lean`, sibling `EstatePartitionFirst`, `ReservedShareHeirs`, `TestamentaryBequestDiscretion`, and `PerformanceDeposit.lean` (which only mentions estate administrator as a deposit notice recipient).
