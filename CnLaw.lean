@@ -136,6 +136,7 @@ import CnLaw.Generated.WagePayment
 import CnLaw.Generated.WomenWorkersProtection
 import CnLaw.Generated.WorkInjuryAdminInterp
 import CnLaw.Generated.WorkInjuryRegulationArticle17
+import CnLaw.Generated.WorkInjuryRegulationArticle25
 import CnLaw.Generated.WorkInjuryRegulationArticle34
 import CnLaw.Generated.WorkInjuryRegulationArticle35
 import CnLaw.Generated.WorkInjuryRegulationArticle37
