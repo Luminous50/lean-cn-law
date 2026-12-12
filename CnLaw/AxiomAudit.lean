@@ -2895,3 +2895,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_independent_of_surface
 #print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_evasion_mandatory_branch
 #print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_evasion_approval_branch
+
+-- 个人养老金产品交易资金路径（第25、36、37条）
+#print axioms CnLaw.Semantics.PersonalPensionRedemption.listed_iff
+#print axioms CnLaw.Semantics.PersonalPensionRedemption.unlisted_open
+#print axioms CnLaw.Semantics.PersonalPensionRedemption.special_iff
+#print axioms CnLaw.Semantics.PersonalPensionRedemption.review_iff
+#print axioms CnLaw.Semantics.PersonalPensionRedemption.positive_route
+#print axioms CnLaw.Semantics.PersonalPensionRedemption.ordinary_return
+#print axioms CnLaw.Semantics.PersonalPensionRedemption.ordinary_debit
+#print axioms CnLaw.Semantics.PersonalPensionRedemption.conversion_iff
+#print axioms CnLaw.Semantics.PersonalPensionRedemption.redemption_5200
