@@ -1233,6 +1233,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art588_art65_optimal_remedy_flip_concrete
 #print axioms CnLaw.Semantics.LiquidatedDamagesAdjustment.art586_art588_deposit_cap_and_topup_concrete
 
+-- Criminal Law, Articles 41, 44 and 47.
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.eligible_iff
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.eligible_nodup
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.conservation
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.remaining_antitone
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.additional_dates
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.same_dates
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.thresholds
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.zero_custody
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.zero_term
+#print axioms CnLaw.Semantics.CriminalCustodyCredit.worked_examples
+
 #print axioms CnLaw.Semantics.CivilTimeLimits.deadline_limited_by_both
 #print axioms CnLaw.Semantics.CivilTimeLimits.five_year_cap_even_if_ground_learned_late
 #print axioms CnLaw.Semantics.CivilTimeLimits.missing_relative_calendar

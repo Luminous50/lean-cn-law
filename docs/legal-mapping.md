@@ -762,6 +762,14 @@
 
 [最高法再审案例第五案](https://www.mee.gov.cn/home/ztbd/2022/sthjpf/sthjshpcdxal/202311/t20231106_1055113.shtml) · [梁某尧案案例库材料转载](https://www.055110.com/xs/1/24768.html) · [《刑法》](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_976.html) · [孟案送达时的实施细则（2002 年版）](https://xzfg.moj.gov.cn/front/law/detail?LawID=1385) · [梁案送达时的实施细则（2016 年版）](https://xzfg.moj.gov.cn/front/law/detail?LawID=602) · [两高司法解释](https://www.court.gov.cn/fabu/xiangqing/428482.html) · [Lean 回放](../scripts/judgments/tax_notice_opportunity.lean) · [法学复核 #234](https://github.com/lean-cn-law/lean-cn-law/issues/234)
 
+## 判决执行前先行羁押如何折抵刑期
+
+按[《刑法》第四十一、四十四、四十七条](https://czt.ln.gov.cn/czt/attachDir/2026/05/2026050715041524122.pdf#page=7)（2023 年修正，2024 年 3 月 1 日起施行），三种刑期均从判决执行之日起计算。先行羁押一日，管制折抵二日，拘役、有期徒刑折抵一日。
+
+[CriminalCustodyCredit](../CnLaw/Semantics/CriminalCustodyCredit.lean) 输入单一刑种和本次折抵前已核定的刑期日数。日期、归属和记录完整性由外部核实，不换算月数，不处理并罚。`assess` 仅计判决执行日之前的羁押日期，按日去重，排除标为监视居住或已经折抵的日期。冲突记录须另核。指定居所监视居住另按[《刑事诉讼法》（2018 年修正）第七十六条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html)折抵。
+
+任意日数下，有效折抵加剩余等于输入刑期，有效折抵加超额等于换算日数。排除清单不变时，补录羁押日期不会增加余刑。管制刑期为 t 日时，羁押满 ⌈t/2⌉ 日余刑归零，满 ⌊t/2⌋ + 1 日开始超额。零值仅作算术边界，超额只提示核验，不推断法律后果。
+
 ## 《刑法》第 69 条同种并罚与异种吸收的月数边界
 
 两个判决宣告前的罪行分别判拘役 5 个月与 6 个月时，第 69 条第 1 款允许在 6–11 个月内酌定，10 个月是其中一种结果。仅将第一罪的主刑换为有期徒刑 6 个月时，第 2 款规定执行有期徒刑 6 个月。Lean 复用 `principalPlan` 验证两组输入。对第二罪为合法的 1–6 个月拘役的所有情况，第二罪超过 1 个月时，这一转换会使可决定执行的主刑月数上限下降。

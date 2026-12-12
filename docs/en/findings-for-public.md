@@ -908,6 +908,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## What does 61 days in custody count for?
+
+Suppose the confirmed term is 120 days and 61 distinct days qualify for credit before execution. For public surveillance, 60 days already cover the term. The extra day brings the converted total to 122 days, leaving zero to serve and two sentence days to check. For criminal detention, 61 days count and 59 remain. This checks the arithmetic under [Criminal Law Articles 41, 44 and 47](https://czt.ln.gov.cn/czt/attachDir/2026/05/2026050715041524122.pdf#page=7). The excess alone establishes no defect or unlawful custody. [Lean model](../../CnLaw/Semantics/CriminalCustodyCredit.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
