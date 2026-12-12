@@ -608,6 +608,10 @@ def main : IO Unit := do
   IO.println s!"    - 经书面告知并由本人书面确认：{describeAccount (assessAccount confirmed)}。"
 
   showEmployeePensionPaymentMonths
+  let review := fun purpose exchange shortFen =>
+    Semantics.PensionFutures.assess ⟨.stockIndex, purpose, exchange, some ⟨shortFen, 100000000⟩⟩
+  IO.println "《基本养老保险基金投资管理办法》第38条 股指期货，对冲标的账面价值100万元"
+  IO.println s!"    - 日终等额 / 超1元 / 90万元纯投机: {repr (review .established .established 100000000)} / {repr (review .established .established 100000100)} / {repr (review .negated .undetermined 90000000)}"
   showDispatchRatio
   IO.println "《民法典》第301/305-306条按份共有处分门槛与优先购买权分层期限"
   IO.println s!"    - 100份中66份 vs 67份处分: {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 66, 100, 0, 0⟩} vs {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 67, 100, 0, 0⟩}"

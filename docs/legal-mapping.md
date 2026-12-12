@@ -1620,6 +1620,16 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 同为 139,000 元储存额，60 周岁对应 139 个月、1,000 元/月，62 周岁对应 125 个月、1,112 元/月。由 `same_balance_examples` 复核。适用该表与退休年龄由调用方先核实，2025 年 1 月 1 日起施行的渐进式延迟退休及其弹性安排不由本模型推算。不计算基础养老金、过渡性养老金或发放期限，也不将待核归为漏洞。 [渐进式延迟退休决定](../corpus/gradual_retirement_decision.md) · [计发月数不等于领取期限](https://www.cqspb.gov.cn/bm/qrlsbj_63800/bmzn_63827/sbfw_63828/202112/t20211201_10058898.html) · [Lean 模型](../CnLaw/Semantics/EmployeePensionPaymentMonths.lean)
 
+## 基本养老保险基金期货套保的用途和日终限额
+
+《基本养老保险基金投资管理办法》（国发〔2015〕48号）于 2015 年 8 月 17 日印发，依第 72 条当日施行。调用方先核实该版本适用，包括核对第 39 条所涉调整，并确认属于第 2、34 条范围内的境内交易。[财政部原文](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201508/t20150824_1431696.htm) · [全国社保基金理事会转载](https://www.ssf.gov.cn/portal/zcfg/nbgzzd/webinfo/2021/12/1640743468474484.htm) · [第 38 条语料](../corpus/basic_pension_investment.md#L245) · [Lean 模型](../CnLaw/Semantics/PensionFutures.lean)
+
+股指期货和国债期货交易均须独立查明是否仅以套期保值为目的、是否执行中国金融期货交易所套保管理有关规定。即使日终卖出持仓为零，仍核查这两项外部事实。每个交易日日终，以整数分输入仍持有的卖出合约价值与对应对冲标的账面价值。匹配、汇总及估值由外部核定。模型不跨日或跨无关标的轧差，也不引入第 37 条的被动超标调整期。
+
+两类期货的 `cap` 均允许等额，多 1 分即超限（`equality_and_one_fen`）。账面价值为零时仅允许卖出合约价值为零。金额缺失或对应关系未核实时，限额待核。`assess` 仅在三项均满足时通过，任一项确定违反即不通过，其余待核（`assess_pass_iff`、`assess_fail_iff`、`assess_pending_iff`）。
+
+对冲标的账面价值为 100 万元时，日终持有的卖出股指期货合约价值正好 100 万元，符合上限。再多 1 元就超限。纯投机交易即使只有 90 万元，金额虽在限内，用途仍不符合《基本养老保险基金投资管理办法》第 38 条。 (`stock_index_examples`)
+
 ## 哺乳期排班限制和多胞胎哺乳时间
 
 《女职工劳动保护特别规定》（国务院令第 619 号）于 2012 年 4 月 28 日公布并施行。语料收录 16 条及附录，语义限第 9 条两款。[司法部国家行政法规库](https://xzfg.moj.gov.cn/front/law/detail?LawID=343) · [锁定语料](../corpus/women_workers_protection.md) · [Lean 模型](../CnLaw/Semantics/BreastfeedingProtection.lean)

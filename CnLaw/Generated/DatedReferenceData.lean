@@ -18,6 +18,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "annual_leave_regulation", 20080101, none⟩,
   ⟨.corpus "bankruptcy_interp2", 20210101, none⟩,
   ⟨.corpus "bankruptcy_pending_cases", 20070601, none⟩,
+  ⟨.corpus "basic_pension_investment", 20150817, none⟩,
   ⟨.corpus "beneficial_ownership_measures", 20241101, none⟩,
   ⟨.corpus "bride_price_rules", 20240201, none⟩,
   ⟨.corpus "civil_code_contract_general_interp", 20231205, none⟩,

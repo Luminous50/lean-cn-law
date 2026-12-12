@@ -14,6 +14,7 @@ import CnLaw.Generated.AnnualLeaveMeasures
 import CnLaw.Generated.AnnualLeaveRegulation
 import CnLaw.Generated.BankruptcyInterp2
 import CnLaw.Generated.BankruptcyPendingCases
+import CnLaw.Generated.BasicPensionInvestment
 import CnLaw.Generated.BeneficialOwnershipMeasures
 import CnLaw.Generated.BoundaryWitnesses
 import CnLaw.Generated.BridePriceRules
@@ -214,6 +215,7 @@ import CnLaw.Semantics.OwnersBallots
 import CnLaw.Semantics.OwnersVoting
 import CnLaw.Semantics.PensionAccountAbroad
 import CnLaw.Semantics.PensionBenefitLocation
+import CnLaw.Semantics.PensionFutures
 import CnLaw.Semantics.PensionSystemTransition
 import CnLaw.Semantics.PerformanceDeposit
 import CnLaw.Semantics.PersonalInjuryDamages

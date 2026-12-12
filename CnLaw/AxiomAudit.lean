@@ -2581,6 +2581,21 @@ import CnLaw
 #print axioms CnLaw.Semantics.MedicalLeave.assess_confirmed_no_credit
 #print axioms CnLaw.Semantics.MedicalLeave.example_eight_and_two
 
+-- 国发〔2015〕48号，第38条
+#print axioms CnLaw.Generated.basic_pension_investment_numbering_ok
+#print axioms CnLaw.Generated.basic_pension_investment_increasing_ok
+#print axioms CnLaw.Semantics.PensionFutures.source_valid
+#print axioms CnLaw.Semantics.PensionFutures.cap_pending_iff
+#print axioms CnLaw.Semantics.PensionFutures.cap_pass_iff
+#print axioms CnLaw.Semantics.PensionFutures.cap_fail_iff
+#print axioms CnLaw.Semantics.PensionFutures.zero_boundaries
+#print axioms CnLaw.Semantics.PensionFutures.assess_pass_iff
+#print axioms CnLaw.Semantics.PensionFutures.assess_fail_iff
+#print axioms CnLaw.Semantics.PensionFutures.assess_pending_iff
+#print axioms CnLaw.Semantics.PensionFutures.equality_and_one_fen
+#print axioms CnLaw.Semantics.PensionFutures.nonhedging_fails
+#print axioms CnLaw.Semantics.PensionFutures.stock_index_examples
+
 -- Integrated from PR #373
 #print axioms CnLaw.Generated.employee_pension_decision_numbering_ok
 #print axioms CnLaw.Generated.employee_pension_decision_increasing_ok
