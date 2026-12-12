@@ -1128,3 +1128,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Must a Shanghai worker replace an assistive device when the minimum period ends?
+
+[Articles 11–13 of 沪人社规〔2024〕23号](https://rsj.sh.gov.cn/tshbx_17729/20241220/t0035_1429542.html) (2024-11-30 through 2029-11-29) require both elapsed time and a need for replacement. Assume a minimum of 36 months for an ordinary compliant local fitting. After 35 months, the contracted provider must repair a quality defect and bear the CNY 600 cost (60,000 fen). If the worker’s own misuse caused the problem, the worker pays the same amount.
+
+After 36 months, if replacement is needed, the worker first completes formalities with the municipal social insurance agency and then chooses a contracted provider with the confirmation document. If the device is unusable and refitting is necessary, confirmation under Articles 7 and 8 also applies. Elapsed time alone cannot determine who pays for repairs.

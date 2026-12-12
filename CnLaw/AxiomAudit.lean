@@ -2853,3 +2853,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+
+-- 沪人社规〔2024〕23号第十一至十三条
+#print axioms CnLaw.Semantics.ShanghaiAssistiveDevice.agency_iff
+#print axioms CnLaw.Semantics.ShanghaiAssistiveDevice.confirmation_iff
+#print axioms CnLaw.Semantics.ShanghaiAssistiveDevice.no_replacement
+#print axioms CnLaw.Semantics.ShanghaiAssistiveDevice.concurrent_at_minimum
+#print axioms CnLaw.Semantics.ShanghaiAssistiveDevice.provider_iff
+#print axioms CnLaw.Semantics.ShanghaiAssistiveDevice.worker_iff
+#print axioms CnLaw.Semantics.ShanghaiAssistiveDevice.pending_iff
+#print axioms CnLaw.Semantics.ShanghaiAssistiveDevice.outside_iff
+#print axioms CnLaw.Semantics.ShanghaiAssistiveDevice.at_minimum
+#print axioms CnLaw.Semantics.ShanghaiAssistiveDevice.last_month_before_minimum
+#print axioms CnLaw.Semantics.ShanghaiAssistiveDevice.initial_zero_and_one_fen
