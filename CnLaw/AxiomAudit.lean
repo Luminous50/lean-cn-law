@@ -2938,3 +2938,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_none_not_zero
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective
+
+-- Housing Provident Fund Regulations, Articles 19, 20 and 40.
+#print axioms CnLaw.Semantics.HousingProvidentRelief.approved_iff
+#print axioms CnLaw.Semantics.HousingProvidentRelief.review_alone
+#print axioms CnLaw.Semantics.HousingProvidentRelief.delegated_deferral
+#print axioms CnLaw.Semantics.HousingProvidentRelief.unauthorized_centre
+#print axioms CnLaw.Semantics.HousingProvidentRelief.reduction_bounds
+#print axioms CnLaw.Semantics.HousingProvidentRelief.deferral_iff
+#print axioms CnLaw.Semantics.HousingProvidentRelief.order_iff
+#print axioms CnLaw.Semantics.HousingProvidentRelief.no_application_without_order
+#print axioms CnLaw.Semantics.HousingProvidentRelief.fifth_day
+#print axioms CnLaw.Semantics.HousingProvidentRelief.sixth_day_review_only
+#print axioms CnLaw.Semantics.HousingProvidentRelief.last_order_day
+#print axioms CnLaw.Semantics.HousingProvidentRelief.application_iff
+#print axioms CnLaw.Semantics.HousingProvidentRelief.cured

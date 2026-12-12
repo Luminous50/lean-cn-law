@@ -1165,6 +1165,12 @@ Rule verification. With the schedule confirmed to apply and the same RMB 139,000
 
 This verifies the existing rule. An employer must provide two hours within working time each day for a worker breastfeeding both ten-month-old twins and must not extend her working hours or schedule night work. Breastfeeding one infant under one gives one hour. The model no longer triggers Article 9 protection once the infant turns one and no other infant qualifies. [Provisions, proofs and scope](legal-mapping.md#breastfeeding-work-schedules-and-time-for-multiple-births)
 
+## Can an enterprise defer housing provident fund payments after union endorsement alone?
+
+Under [Articles 19, 20 and 40 of the Housing Provident Fund Management Regulations](https://xzfg.moj.gov.cn/front/law/detail?LawID=1822) as revised effective 20 September 2026, an enterprise in genuine difficulty still needs approval after union endorsement and centre review. Check whether the centre itself approved deferral within the scope of authority delegated pursuant to [item 4 of Jian Jin (2018) No. 45](https://www.beijing.gov.cn/zhengce/zhengcefagui/201905/t20190522_61163.html). Approval of a lower rate alone leaves the adjusted amount payable in full on time.
+
+For example, without approval or any payment, day 5 from payroll is still within time. On day 6 the centre must order payment within a specified period. Only a balance outstanding after that period meets the threshold in Article 40 for applying to a court for enforcement. The court decides separately whether to grant the application.
+
 ## Ten Newly Proved Findings from the 300-Statute National Semantic Sweep
 
 During Stage III's multi-model semantic sweep across all 300 live PRC national laws (23,257 articles), followed by deterministic verbatim quotation checks and cross-model adversarial screening, ten representative statutory issues—every one independently surfaced by both reasoning models and confirmed as high-priority in blind adversarial screening—have been formally verified with Lean 4.36.0 counterexample and amendment-patch proofs (27 public theorems, zero `sorry`, standard axioms only):
