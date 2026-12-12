@@ -4962,3 +4962,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 1153 条：夫妻共同财产约定两侧与三池合并析产具体算例 | `partitionMaritalJoint`, `partitionFamilyCoOwned`, `computePrePartitionSummary` | `art1153_marital_default_vs_agreed_concrete`, `art1153_family_and_combined_concrete` |
 
 **建模边界：**本模块不建模特定财产属于个人财产、夫妻共同财产还是家庭共有财产的权属争议认定，不建模夫妻财产约定（第 1065 条）的书面形式与效力审查，不建模奇数分财产对半分割时 1 分余数的个案归属裁量，亦不建模析产完成后的遗产清偿与继承分配。与既有 `Succession/Basic.lean`（建模析产确定后的被继承人遗产分配）及 `EstateDebts.lean`（以半分为单位侧重第 1153、1159、1161–1163 条税款债务清偿池核算）分工互补。
+
+---
+
+## 《民法典》监护人责任、被监护人财产先行支付与委托监护（`CnLaw/Semantics/CivilCommercial/Tort/GuardianLiabilityStructure.lean`）
+
+语料依据：`corpus/civil_code_tort.md`（第一千一百八十八条、第一千一百八十九条，第 77–81 行，全条逐字引用）。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1188 条第 1 款：无/限制民事行为能力人致害由监护人担责、尽到监护职责仅得减轻非免责及 `none` 减轻上限保留 | `WardCapacity`, `GuardianTortCase`, `guardianLiable`, `canMitigateGuardianLiability`, `mitigatedLiabilityCapFen` | `art1188_no_harm_no_liability`, `art1188_guardian_liable_iff_harm`, `art1188_guardian_liable_even_if_duty_fulfilled`, `art1188_mitigation_iff_harm_and_duty`, `art1188_mitigated_cap_none_preserved` |
+| 第 1188 条第 2 款：本人财产先行支付与不足部分监护人赔偿金额守恒及 `none` 无财产分支 | `wardPaidFen`, `guardianGapFen` | `art1188_payment_conservation`, `art1188_ward_paid_le_damage`, `art1188_ward_none_property_guardian_pays_all`, `art1188_ward_sufficient_property_zero_gap`, `art1188_ward_insufficient_property_guardian_gap` |
+| 第 1189 条：委托监护不免除监护人责任及受托人过错担责要件 | `entrusteeLiable` | `art1189_delegation_does_not_exempt_guardian`, `art1189_entrustee_liable_iff`, `art1189_entrustee_no_fault_not_liable` |
+| 第 1188、1189 条：100,000 元损害支付顺位、尽职减轻与委托监护两态具体算例 | `wardPaidFen`, `guardianGapFen`, `entrusteeLiable` | `art1188_payment_and_mitigation_concrete`, `art1189_delegation_fault_concrete` |
+
+**建模边界：**本模块不建模监护人是否尽到监护职责或受托人过错程度的个案事实认定，不建模减轻责任的具体比例裁量，亦不建模《民法典侵权责任编解释（一）》第 4–10 条涉及的共同被告列明、被监护人必需生活费与义务教育费用保留及监护人与受托人内部追偿比例。与既有 `LiabilityBoundaries.lean`、`MultipleTortfeasors.lean`、`PersonalInjuryDamages.lean` 及 `TrafficCompensationOrder.lean` 条文不重叠、分工互补。

@@ -4938,3 +4938,18 @@ Corpus source: `corpus/civil_code_succession.md` (Art. 1153, lines 165-167, quot
 | Art. 1153: concrete `decide` examples for marital splits, family splits, and combined pre-partition | `partitionMaritalJoint`, `partitionFamilyCoOwned`, `computePrePartitionSummary` | `art1153_marital_default_vs_agreed_concrete`, `art1153_family_and_combined_concrete` |
 
 **Scope boundaries:** Not modeled: ownership classification disputes between separate, marital joint, and family co-owned property; validity or written-form review of spousal property agreements (Art. 1065); discretionary allocation of a 1-fen remainder when halving an odd fen amount; and post-partition debt settlement or succession distribution. Complementary to `Succession/Basic.lean` (post-partition estate distribution) and `EstateDebts.lean` (half-fen debt-settlement pool calculations across Arts. 1153, 1159, 1161-1163).
+
+---
+
+## Civil Code Guardian Liability, Ward Property Payment Conservation, and Delegated Guardianship (`CnLaw/Semantics/CivilCommercial/Tort/GuardianLiabilityStructure.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Arts. 1188-1189, lines 77-81, quoted verbatim). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1188(1): guardian tort liability, duty-fulfilled mitigation eligibility, and `none` mitigation cap preservation | `WardCapacity`, `GuardianTortCase`, `guardianLiable`, `canMitigateGuardianLiability`, `mitigatedLiabilityCapFen` | `art1188_no_harm_no_liability`, `art1188_guardian_liable_iff_harm`, `art1188_guardian_liable_even_if_duty_fulfilled`, `art1188_mitigation_iff_harm_and_duty`, `art1188_mitigated_cap_none_preserved` |
+| Art. 1188(2): ward property priority payment, guardian shortfall fen conservation, and `none` ward property branch | `wardPaidFen`, `guardianGapFen` | `art1188_payment_conservation`, `art1188_ward_paid_le_damage`, `art1188_ward_none_property_guardian_pays_all`, `art1188_ward_sufficient_property_zero_gap`, `art1188_ward_insufficient_property_guardian_gap` |
+| Art. 1189: delegated guardianship non-exemption of guardian and entrustee fault requirement | `entrusteeLiable` | `art1189_delegation_does_not_exempt_guardian`, `art1189_entrustee_liable_iff`, `art1189_entrustee_no_fault_not_liable` |
+| Arts. 1188-1189: concrete `decide` examples for 100,000 yuan payment split, mitigation, and delegation fault | `wardPaidFen`, `guardianGapFen`, `entrusteeLiable` | `art1188_payment_and_mitigation_concrete`, `art1189_delegation_fault_concrete` |
+
+**Scope boundaries:** Not modeled: case-by-case factual determination of guardianship duty fulfillment or entrustee fault; discretionary mitigation percentages; and co-defendant joinder, ward living/education expense reservation, or internal contribution under SPC Tort Interpretation I Arts. 4-10. Non-overlapping and complementary to `LiabilityBoundaries.lean`, `MultipleTortfeasors.lean`, `PersonalInjuryDamages.lean`, and `TrafficCompensationOrder.lean`.
