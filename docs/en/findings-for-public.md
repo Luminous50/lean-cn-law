@@ -1151,6 +1151,10 @@ Rule verification. With the schedule confirmed to apply and the same RMB 139,000
 
 This verifies the existing rule. An employer must provide two hours within working time each day for a worker breastfeeding both ten-month-old twins and must not extend her working hours or schedule night work. Breastfeeding one infant under one gives one hour. The model no longer triggers Article 9 protection once the infant turns one and no other infant qualifies. [Provisions, proofs and scope](legal-mapping.md#breastfeeding-work-schedules-and-time-for-multiple-births)
 
+## Are three years from posting enough?
+
+A platform published a job listing in January 2022 and completed the service on 1 July 2022. Deleting the listing in January 2025 is premature even if the service information remains intact. Article 26 of the [Provisions on Online Recruitment Services](https://rsj.pds.gov.cn/contents/44485/690203.html) (Order No. 44, effective 1 March 2021) starts the clock at completion. Under the anniversary convention in this example, both classes must be preserved continuously through 1 July 2025. Meeting the minimum duration gives no permission to delete immediately.
+
 ## Ten Newly Proved Findings from the 300-Statute National Semantic Sweep
 
 During Stage III's multi-model semantic sweep across all 300 live PRC national laws (23,257 articles), followed by deterministic verbatim quotation checks and cross-model adversarial screening, ten representative statutory issues—every one independently surfaced by both reasoning models and confirmed as high-priority in blind adversarial screening—have been formally verified with Lean 4.36.0 counterexample and amendment-patch proofs (27 public theorems, zero `sorry`, standard axioms only):

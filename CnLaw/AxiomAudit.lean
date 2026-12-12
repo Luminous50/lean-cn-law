@@ -2912,3 +2912,20 @@ import CnLaw
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_window_length_conserved
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_alive_iff
 #print axioms CnLaw.Semantics.DuressRevocableWindow.art150_unterminated_not_extinguished
+
+-- Online recruitment platform records (Order 44, arts. 25–26 and 37).
+#print axioms CnLaw.Semantics.OnlineRecruitment.refused_iff
+#print axioms CnLaw.Semantics.OnlineRecruitment.before_publication
+#print axioms CnLaw.Semantics.OnlineRecruitment.completion_controls
+#print axioms CnLaw.Semantics.OnlineRecruitment.ended_short_iff
+#print axioms CnLaw.Semantics.OnlineRecruitment.observation_pending_iff
+#print axioms CnLaw.Semantics.OnlineRecruitment.unknown_and_absent
+#print axioms CnLaw.Semantics.OnlineRecruitment.both_iff
+#print axioms CnLaw.Semantics.OnlineRecruitment.either_short
+#print axioms CnLaw.Semantics.OnlineRecruitment.exact_boundary
+#print axioms CnLaw.Semantics.OnlineRecruitment.default_iff
+#print axioms CnLaw.Semantics.OnlineRecruitment.override_iff
+#print axioms CnLaw.Semantics.OnlineRecruitment.no_referral_iff
+#print axioms CnLaw.Semantics.OnlineRecruitment.admission_requires_updates
+#print axioms CnLaw.Semantics.OnlineRecruitment.january_loss
+#print axioms CnLaw.Semantics.OnlineRecruitment.july_boundary
