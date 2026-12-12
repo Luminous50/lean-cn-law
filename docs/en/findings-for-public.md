@@ -990,6 +990,12 @@ When a court dismisses the administrator’s action challenging a creditor-initi
 
 ## Stage III (v0.3) rule checks
 
+### Whose argument fails when circumstances change before filing?
+
+Suppose a bigamous marriage was registered on 1 March 2025. The defendant divorced the prior spouse the next day and was sued on 1 September. Under Article 1 of Marriage and Family Interpretation II, the court rejects the defense that the later marriage became valid on 2 March. The same applies if the prior spouse died instead.
+
+Now suppose age was the sole ground at registration. One party reached marriageable age on 1 April and the other on 1 September. The ground remains for a filing on 31 August. For a filing on 1 September, the court rejects the invalidity claim under Article 10 of Interpretation I. The [rule check](../../CnLaw/Semantics/MarriageInvalidity.lean) leaves the overall judgment open.
+
 ### Economic layoff headcount threshold
 
 This checks Article 41(1) of the Labor Contract Law. With a confirmed statutory ground, 17 proposed layoffs in a workforce of 180 fall below the threshold, while 18 equal 10% and trigger the procedural check. Twenty proposed layoffs in a workforce of 201 meet the absolute threshold on their own. Falling below the threshold does not authorize direct unilateral termination. [Provision and scope](legal-mapping.md#economic-layoff-headcount-and-procedure) · [#326](https://github.com/lean-cn-law/lean-cn-law/issues/326)

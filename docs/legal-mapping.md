@@ -1277,6 +1277,14 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 **建模边界：**一年按 365 日平年整日算术近似（不替代闰年/节假日顺延核算）；法定解除事由的实体认定、“合理期限”长短、解除异议确认程序与恢复原状/损失具体数额由外部裁量。
 ---
 
+## 确认婚姻无效时的登记日与起诉日
+
+[民法典](https://www.court.gov.cn/zixun/xiangqing/233181.html)第1047条、第1051条第1、2、3项与[婚姻家庭编解释（一）](https://www.court.gov.cn/zixun/xiangqing/282071.html)第9、10条自2021年1月1日起施行。[解释（二）](https://www.court.gov.cn/zixun/xiangqing/452771.html)第1、23条自2025年2月1日起施行。[Lean 模型](../CnLaw/Semantics/MarriageInvalidity.lean)限前一日期起登记、后一日期起由婚姻当事人起诉的案件，不推断此前案件如何适用法律。
+
+- 登记时构成重婚且双方已达龄。起诉时合法前婚已经离婚或配偶已经死亡，若被告据此抗辩后婚自该事件发生时转为有效，法院不支持该抗辩（`defense_iff`、`either_cause`）。前婚仍存续时只标记重婚持续（`continuing_iff`）。
+- 仅未达婚龄。以男满22周岁、女满20周岁各自经核实的达龄日中较晚者为界。该日迟于登记日且不晚于起诉日，法院不支持确认无效请求（`claim_iff`）。起诉时仍有一人未达龄，只标记事由尚存（`age_remains_iff`）。
+- `none_iff` 覆盖日期门槛、零值、时序矛盾、禁止结婚的亲属关系、多事由及无目标事由。使用已校验的日历日期，同日须另核实登记、前婚终止、起诉的先后。事实不明时不输入，前婚不存在须经确认。不处理补办登记、婚龄变通、利害关系人起诉或其他抗辩。
+
 ## 《民法典》诉讼离婚分居期间、再次起诉与离婚请求权限制（`CnLaw/Semantics/DivorceLitigation.lean`）
 
 语料依据：`corpus/civil_code_family.md`（第 1079–1082 条）。本专题为现行规则正面实现核验（10 条公开定理，与建模协议登记离婚的 `DivorceRegistration.lean`、`DivorceCoolingOff.lean` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。

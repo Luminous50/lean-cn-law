@@ -3000,3 +3000,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Civil Code Art. 1051 and Marriage and Family Interpretations I and II.
+#print axioms CnLaw.Semantics.MarriageInvalidity.code_paths
+#print axioms CnLaw.Semantics.MarriageInvalidity.none_iff
+#print axioms CnLaw.Semantics.MarriageInvalidity.defense_iff
+#print axioms CnLaw.Semantics.MarriageInvalidity.continuing_iff
+#print axioms CnLaw.Semantics.MarriageInvalidity.claim_iff
+#print axioms CnLaw.Semantics.MarriageInvalidity.age_remains_iff
+#print axioms CnLaw.Semantics.MarriageInvalidity.either_cause
+#print axioms CnLaw.Semantics.MarriageInvalidity.examples

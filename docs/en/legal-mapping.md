@@ -1277,6 +1277,14 @@ Corpus source: `corpus/civil_code_contracts.md` (Arts. 563–566). Positive rule
 **Scope boundaries:** One year is modeled as 365 days (common-year arithmetic approximation, without leap-year/holiday adjustments); substantive breach findings, reasonableness of grace/advance periods, objection proceedings, and damage quantification remain external determinations.
 ---
 
+## Registration and filing dates in marriage invalidity proceedings
+
+[Civil Code](https://www.court.gov.cn/zixun/xiangqing/233181.html) Arts. 1047 and 1051(1)–(3) and [Marriage and Family Interpretation I](https://www.court.gov.cn/zixun/xiangqing/282071.html) Arts. 9–10 took effect on 1 January 2021. [Interpretation II](https://www.court.gov.cn/zixun/xiangqing/452771.html) Arts. 1 and 23 took effect on 1 February 2025. The [Lean model](../../CnLaw/Semantics/MarriageInvalidity.lean) covers registration on or after the first date and filing by a party to the marriage on or after the second. It draws no inference about earlier cases.
+
+- Both parties were of age and bigamy was established at registration. If the lawful prior marriage ended by divorce or a spouse’s death by filing, the court rejects a defense that the later marriage became valid at that event (`defense_iff`, `either_cause`). A subsisting prior marriage yields only a finding of continuing bigamy (`continuing_iff`).
+- Age alone was at issue. Take the later of the verified dates when the man reached 22 and the woman reached 20. If that date falls after registration and on or before filing, the court rejects the claim for a declaration of invalidity (`claim_iff`). If either party is still underage at filing, the model only records that the ground remains (`age_remains_iff`).
+- `none_iff` covers date limits, zero dates, inconsistent chronology, prohibited kinship, concurrent grounds and absence of either target ground. Supply validated calendar dates and verify the order of registration, termination and filing for same-day events. Withhold uncertain facts, including uncertain absence of a prior marriage. The model excludes supplementary registration, local age variations, claims by other interested persons and other defenses.
+
 ## Civil Code Litigation Divorce Separation Periods, Refiling & Filing Bars (`CnLaw/Semantics/DivorceLitigation.lean`)
 
 Corpus source: `corpus/civil_code_family.md` (Arts. 1079–1082). Positive rule verification (10 public theorems, complementary to `DivorceRegistration.lean` and `DivorceCoolingOff.lean`, which cover consensual registration divorce); adds no `SEMANTIC_FAULTS` or amendment proposals.
