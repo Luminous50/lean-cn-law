@@ -332,8 +332,214 @@ private def showCivilDemos : IO Unit := do
   CnLaw.Semantics.SelfDealingAgency.demoOutput
   CnLaw.Semantics.DamageMitigationSplit.demoOutput
 
+private def showMaternityLeave : IO Unit := do
+  let some total := CnLaw.Semantics.MaternityLeave.totalDays 2 true
+    | throw (IO.userError "难产双胞胎应能计算产假总天数")
+  let some remaining := CnLaw.Semantics.MaternityLeave.remainingDays 2 true 15
+    | throw (IO.userError "产前休满15天应能计算剩余天数")
+  IO.println s!"    - 《女职工劳动保护特别规定》第7条第1款：难产双胞胎共{total}天，产前已休15天后剩余{remaining}天。"
+
+private def showNoncompete : IO Unit := do
+  let result := CnLaw.Semantics.LaborNoncompete.support ⟨12, ⟨false, false⟩, ⟨false, false⟩⟩ ⟨true, false⟩ false
+  unless result == .nonEffect do
+    throw (IO.userError "劳动争议解释（二）第十三条第一款算例未通过")
+  IO.println "劳动争议解释（二）第十三条：约定竞业限制 12 个月，两类保密事项均未知悉、未接触，支持劳动者确认条款不生效的请求。"
+  -- 另案演示已履行竞业限制的补偿差额。
+
+private def showPersonalPensionRecontribution : IO Unit := do
+  IO.println "个人养老金再缴费（人社部发〔2025〕39号第四条）"
+  let pensionStep := CnLaw.Semantics.PersonalPensionRecontribution.step
+  let afterPayment := pensionStep (.receiving (.other .minimumLivingAllowance)) (.contribution 100_000)
+  let .saving := afterPayment | throw (IO.userError "低保领取后再缴费应恢复缴存")
+  let .saving := pensionStep afterPayment (.review .noGround)
+    | throw (IO.userError "无当前事由不得恢复领取")
+  IO.println "    - 低保领取后退出低保，再缴1,000元，恢复缴存。无其他事由，不能沿用原资格。"
+
+open CnLaw.Semantics.SocialRegistration in
+private def showSocialRegistration : IO Unit := do
+  let r := Request.employerCancellation ⟨0, 0, 10000⟩
+  IO.println s!"    - 社会保险经办条例第10条，仅余罚款100元，第10/11个工作日办结 {repr (check r (.completed 10))} / {repr (check r (.completed 11))}"
+
+open CnLaw.Semantics.MigrantWageSuccession in
+private def showWageSuccession : IO Unit := do
+  let wages := some 3_000_000
+  let .clearBefore due := assess wages (some false) (some true)
+    | throw (IO.userError "仅口头约定不能适用第21条例外")
+  let .successorMayClear permitted := assess wages (some true) (some true)
+    | throw (IO.userError "书面协商一致且承继权利义务时应允许承继单位清偿")
+  IO.println "《保障农民工工资支付条例》第21条（已核实新公司承继权利和义务）"
+  IO.println s!"    - 仅口头约定，应在合并或分立前清偿 {formatFen due}。与农民工书面协商一致时，可由承继单位清偿 {formatFen permitted}。"
+
+private def showOccupationalAnnuityTransfer : IO Unit := do
+  IO.println "《机关事业单位职业年金办法》第8条：事业单位工作人员调入企业"
+  let route := CnLaw.Semantics.OccupationalAnnuityTransfer.route
+  let some (.transfer .enterprise moved) := route (some (.newEmployerWithPlan .enterprise)) 8_000_000
+    | throw (IO.userError "已建企业年金算例应随同转移")
+  let some (.retainWithOriginal kept) := route (some .newEmployerWithoutPlan) 8_000_000
+    | throw (IO.userError "两种年金均未实行算例应由原管理机构继续管理运营")
+  IO.println s!"    - 已建企业年金：{formatFen moved}随同转移。两种年金均未实行：{formatFen kept}由原管理机构继续管理运营。"
+
+private def showWageAccountClosure : IO Unit := do
+  let applyAfter := fun days => CnLaw.Semantics.WageAccountClosure.mayApply ⟨true, 0, days⟩
+  IO.println s!"《保障农民工工资支付条例》第27条第2款 完工无欠薪，公示29日/30日达到申请门槛 {applyAfter 29} / {applyAfter 30}"
+  IO.println s!"    撤销办结时余额1分的归属 {repr (CnLaw.Semantics.WageAccountClosure.balanceOnClosure true 1)}"
+
+private def showShanghaiResidentPensionIncrease : IO Unit := do
+  IO.println "上海城乡居民基础养老金月增额（沪府规〔2023〕18号第十三条）"
+  for age in [79, 80] do
+    let facts := CnLaw.Semantics.ShanghaiResidentPensionIncrease.sample age
+    let some amount := CnLaw.Semantics.ShanghaiResidentPensionIncrease.monthlyFen facts
+      | throw (IO.userError "领取人算例应在办法适用范围内")
+    IO.println s!"    - 缴费 {facts.years} 整年，{age} 周岁，月增 {formatFen amount}。"
+
+private def showWageBankGuarantee : IO Unit := do
+  let gap := CnLaw.Semantics.WageBankGuarantee.assess .applicable 20000000 20000000 18 12
+  IO.println s!"工资保证金银行保函（应存及担保各20万元，合同18个月，保函12个月）缺口：{repr gap}"
+
+private def showShenzhenStoppage : IO Unit := do
+  let stoppage := CnLaw.Semantics.ShenzhenStoppage.rule true true false false 31
+  let some allowance := CnLaw.Semantics.ShenzhenStoppage.monthlyFloor 250000
+    | throw (IO.userError "月最低工资为正，应有生活费下限")
+  unless stoppage 30 .unassigned == some .normalHours &&
+      stoppage 31 .unassigned == some .livingAllowance do
+    throw (IO.userError "深圳停工第30日与第31日的支付规则不符")
+  IO.println s!"《深圳市员工工资支付条例》第28条：31日周期未安排工作，第30日按正常工作时间付薪，第31日起适用生活费。假设月最低工资2500元，完整适用月下限为{formatFen allowance}。"
+
+private def showEnterpriseAnnuityTermination : IO Unit := do
+  let stillPossible := CnLaw.Semantics.EnterpriseAnnuity.Termination.terminates
+    ⟨false, .occurredWithoutCausingImpossibility, false, false⟩
+  let floodReport := CnLaw.Semantics.EnterpriseAnnuity.Termination.flood .causedImpossibility
+  IO.println s!"    - 企业年金第12–13条：洪灾后仍能履行且无其他事由，是否终止？{stillPossible}。若因此终止且已通知受托人，第10日、11日首次报告是否逾期？{(floodReport 10).reporting == .late}、{(floodReport 11).reporting == .late}。"
+
+private def showShanghaiCollectiveCredit : IO Unit := do
+  let sample := CnLaw.Semantics.ShanghaiCollectiveCredit.hypothetical
+  let credit := CnLaw.Semantics.ShanghaiCollectiveCredit.credit sample
+  let .credited increase := credit 500_000 true | throw (IO.userError "等额补助应全额入账")
+  let .overLimit := credit 500_100 true | throw (IO.userError "超过最高档应提示超限")
+  IO.println s!"    - 沪府规〔2023〕18号第七、十条：假设最高档5000元、个人缴费800元、区政府补贴200元，集体补助5000元时计息前新增{formatFen increase}，5001元超限。"
+
+private def showShenzhenRestPay : IO Unit := do
+  for hours in [159, 160] do
+    let result := CnLaw.Semantics.ShenzhenRestPay.assess ⟨true, true, 672, 160, hours, 648, 672⟩
+    IO.println s!"《深圳市员工工资支付条例》第26条：已工作 {hours}/160 小时，随后休息一天 → {repr result}"
+
+private def showShenzhenWageRecipient : IO Unit := do
+  let wage := CnLaw.Semantics.ShenzhenWageRecipient.spouseCase
+  let checkRecipient := CnLaw.Semantics.ShenzhenWageRecipient.meetsRequirement wage
+  IO.println s!"深圳工资支付第16条：配偶现金代领授权 {checkRecipient (.cash 2 false)}，配偶账户 {checkRecipient (.bank 2)}，本人账户 {checkRecipient (.bank 1)}"
+
+private def showTradeUnionFunds : IO Unit := do
+  if let some a := CnLaw.Semantics.TradeUnionFunds.assess (CnLaw.Semantics.TradeUnionFunds.sample 0) then
+    IO.println s!"    - 工会法第43条：会员工资30万元、非会员20万元，应拨 {formatExactFen a.dueHundredths 100}，实拨6000元，少拨 {formatExactFen a.shortfallHundredths 100}。"
+
+open CnLaw.Semantics.DependentChild in
+private def dependentChildDemo : IO Unit := do
+  IO.println "工亡职工子女已领取抚恤金，无其他停享事由。第4条是否触发停享？"
+  IO.println s!"    - 未完全丧失劳动能力，17周岁 {stopsArt4 true 17 false {}}，18周岁 {stopsArt4 true 18 false {}}"
+  IO.println s!"    - 完全丧失劳动能力，18周岁 {stopsArt4 true 18 true {}}"
+
+open CnLaw.Semantics.LaborArbitrationPanel in
+private def showArbitrationPanel : IO Unit := do
+  IO.println "《劳动争议调解仲裁法》第31、45、46条：三人庭裁决（首席列首）"
+  for third in [2_000_000, 3_000_000] do
+    let p : Panel := ⟨1_000_000, 2_000_000, third⟩
+    let basis := if p.award.1 == .majority then "多数意见" else "无多数，按首席意见"
+    IO.println s!"    - {formatFen p.chair}、{formatFen p.first}、{formatFen p.second}：{basis}裁决 {formatFen p.award.2}"
+    if let .mustRecord amount := p.minutes .chair then
+      let choice := if p.signatureAllowed .chair false then "可不签名" else "应签名"
+      IO.println s!"      首席的 {formatFen amount} 意见应记入笔录，首席在裁决书上{choice}"
+
+private def showShanghaiCareFunding : IO Unit := do
+  let some ⟨units, some resident⟩ := CnLaw.Semantics.ShanghaiLongTermCare.illustration
+    | throw (IO.userError "上海长护险筹资算例缺少分账金额")
+  IO.println s!"    - 上海长护险（2026 年第一季度，假设居民人均标准获批为 80 元）：职工医保统筹基金调剂 {formatExactFen units 200}，居民医保统筹基金调剂 {formatFen resident}。"
+
+private def showFirstStartupSubsidy : IO Unit := do
+  let startup := CnLaw.Semantics.FirstStartupSubsidy.assess
+    CnLaw.Semantics.FirstStartupSubsidy.returningFounder
+  unless startup (some ⟨12, 11⟩) == some false && startup (some ⟨12, 12⟩) == some true do
+    throw (IO.userError "首次创业补贴运营满一年边界核验失败")
+  IO.println "返乡农民工首次开办个体工商户，无排除情形，登记满一年：正常运营11个月未达标，满12个月可考虑补贴。"
+
+private def showShanghaiCarePayment : IO Unit := do
+  IO.println "上海长护险（沪府办规〔2025〕19号第14至19、26条，2026年原定标准）"
+  let careClaim := CnLaw.Semantics.ShanghaiCarePayment.standard
+  let careShare := fun c => match CnLaw.Semantics.ShanghaiCarePayment.fund c with
+    | some n => formatExactFen n 100
+    | none => "超出模型范围"
+  let home := careClaim .home 4 100000
+  IO.println s!"    - 分别假设基数1000元，四级居家上门、社区日间、养老机构的基金份额依次为 {careShare home}、{careShare (careClaim .day 4 100000)}、{careShare (careClaim .residential 4 100000)}。"
+  IO.println s!"    - 五级社区日间 {careShare (careClaim .day 5 100000)}，四级居家应由工伤保险基金支付时长护险 {careShare { home with workInjuryFund := true }}。"
+
+private def showShanghaiCareEligibility : IO Unit := do
+  let care := CnLaw.Semantics.ShanghaiLongTermCare.evaluate 2026
+  let some ⟨true, false, false⟩ := care ⟨.employee, 60, true, false, .current 2⟩
+    | throw (IO.userError "职工医保人员仍须办理申领基本养老金手续")
+  let some ⟨true, true, true⟩ := care ⟨.resident, 60, true, false, .current 2⟩
+    | throw (IO.userError "居民医保人员无该手续要求")
+  IO.println "上海长护险试点（2026年）：假设均已参保、60周岁、有效二级、未办养老金申领手续，两人均应参保，仅居民医保人员符合一般待遇条件。"
+
+private def showPersonalPensionOpening : IO Unit := do
+  let checkOpening := CnLaw.Semantics.PersonalPensionOpening.conforms
+    CnLaw.Semantics.PersonalPensionOpening.resident
+  let fresh := checkOpening .absent 0 (CnLaw.Semantics.PersonalPensionOpening.residentEvents 7)
+  let parallel := checkOpening (.unique 7) 1 [.verifiedViaPlatform 7, .openedFunds, .boundTo 7]
+  IO.println s!"个人养老金首次开户（城乡居民基本养老保险）：核对证明、平台开户后开立并绑定资金账户符合路径={fresh}，并开第二户符合路径={parallel}"
+
+private def showGuangdongInjuryExit : IO Unit := do
+  let some gd := CnLaw.Semantics.GuangdongInjuryExit.gradeEight false
+    | throw (IO.userError "广东八级工伤离职算例应适用两项补助")
+  IO.println s!"    - 广东八级工伤离职：基金医疗补助 {gd.fundMedicalFen} 分，单位就业补助 {gd.employerEmploymentFen} 分"
+
+private def showFundReportClock : IO Unit := do
+  let remaining := CnLaw.Semantics.FundReportClock.exampleBalance 20
+  IO.println s!"社保基金举报合并后已计45个工作日，中止10个工作日，未延期，恢复时余额（工作日）为 {repr remaining}"
+
+private def showCriminalRecidivism : IO Unit := do
+  let pair := CnLaw.Semantics.CriminalRecidivism.ordinaryExample
+  let checkYears := fun t => CnLaw.Semantics.CriminalRecidivism.recidivist pair
+    (CnLaw.Semantics.CriminalRecidivism.fromParole 1 t) 0
+  IO.println s!"    - 普通罪、假释考验期2年，期满后4年再犯={repr (checkYears 6)}，期满后6年再犯={repr (checkYears 8)}"
+
+private def showCompanyAssistance : IO Unit := do
+  let aid := fun yes amount => Assistance.check 1_000_000_000 90_000_000
+    [⟨amount, true, .board true false ⟨7, 7, yes⟩⟩]
+  IO.println s!"    - 第163条股本 1000 万元、已资助 90 万元，章程授权董事会 7 人：5 票再资助 10 万元={aid 5 10_000_000}，多 1 元={aid 5 10_000_100}，4 票资助 10 万元={aid 4 10_000_000}"
+
+private def showPaymentOrderClaims : IO Unit := do
+  let claims := CnLaw.Semantics.PaymentOrderClaims.exampleClaims
+  IO.println s!"支付令（第 16 日）失效项 {claims .lapsed}，可申请执行项 {claims .mayApply}"
+
+private def showSpousalProperty : IO Unit := do
+  IO.println ""
+  IO.println "《民法典》第1062、1063、1065条：婚内工资8万元、人身损害赔偿3万元、遗嘱指定只归本人5万元"
+  let showProperty := fun (label : String) (t : Semantics.SpousalProperty.Agreement) => do
+    let s := Semantics.SpousalProperty.totals t Semantics.SpousalProperty.sample
+    IO.println s!"    - {label}：共同 {formatFen s.joint}，个人合计 {formatFen (s.first + s.second)}"
+  showProperty "无约定" Semantics.SpousalProperty.noAgreement
+  showProperty "仅工资约定各自所有" Semantics.SpousalProperty.wagesOnly
+  IO.println ""
+
+private def showSupplementaryFiling : IO Unit := do
+  let some a := CnLaw.Semantics.SupplementaryFiling.exampleAccount true
+    | throw (IO.userError "最后分配前的补报算例应可结算")
+  let paid := sumFen (a.rounds.map CnLaw.Semantics.SupplementaryFiling.Round.late)
+  IO.println s!"    - 第56条：10万元补报债权首轮不补发，后续实得 {formatFen paid}，补报人承担费用 {formatFen a.filerCostFen}"
+
+private def showCriminalDiscontinuation : IO Unit := do
+  IO.println ""
+  IO.println "《刑法》第24条：着手后自动有效防止结果发生"
+  for harm in [false, true] do
+    let result := CnLaw.Semantics.CriminalInchoate.rule .executing .voluntaryEffectivePrevention (some harm)
+    IO.println s!"    - 造成损害={harm}，处罚约束={repr result}"
+  IO.println ""
+
+private def showBankruptcyCompromise : IO Unit := do
+  IO.println ""
+  IO.println s!"破产和解（有票者 3 人出席，2 人同意，金额 40 万/60 万元）通过={Compromise.passes Compromise.boundary}，法院不认可时应终止和解并宣告破产={decide (Compromise.outcome Compromise.boundary .refused = .terminateAndDeclareBankruptcy)}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
-def main : IO Unit := do
+private def showCoreReport : IO Unit := do
   CnLaw.Semantics.MedicalAdvance.demoOutput
   IO.println ""
   IO.println "======================================================================"
@@ -360,6 +566,7 @@ def main : IO Unit := do
 
   IO.println ""
   IO.println "[2] 专题一：《劳动合同法》现行计算与修法补丁对比"
+  showNoncompete
   let arrears := CnLaw.Semantics.NoncompeteCompensation.periodShortfall (1350000 * 120) (List.replicate 11 259000)
   IO.println s!"    - 离职竞业补偿：11个已付月份的差额 = {arrears / 120 / 100} 元"
   let renewal : Art14RenewalCase :=
@@ -467,7 +674,8 @@ def main : IO Unit := do
   IO.println s!"      * 法定继承先清偿 {formatFen charges.intestatePaid}，遗嘱继承和遗赠分别负担 {formatExactFen willShare charges.denominator}、{formatExactFen legacyShare charges.denominator}。"
 
   IO.println ""
-  IO.println "[5] 专题四：《企业破产法》清偿顺位守恒与表决门槛核验"
+  IO.println "[5] 专题四：《企业破产法》补充申报、清偿顺位守恒与表决门槛核验"
+  showSupplementaryFiling
   let classes : ClaimClasses :=
     { feesFen := 50_000_000, commonBenefitFen := 30_000_000, employeeFen := 120_000_000
       taxSocialFen := 80_000_000, ordinaryFen := 1_000_000_000 }
@@ -694,7 +902,8 @@ def main : IO Unit := do
   IO.println s!"      * 第111日(晚1日)登记:   {repr ord11}, 分配={repr (CnLaw.Semantics.SecurityPriority.distributeStrictPriority 100_000_000 60_000_000 80_000_000 ord11)}"
   IO.println s!"    - 留置权 vs 第110日超级优先权: {repr (CnLaw.Semantics.SecurityPriority.pairwisePriority .lien spDay10)}"
   IO.println ""
-  IO.println "《刑法》第78、81条减刑与假释最低实际执行刑期及禁止假释边界"
+  IO.println "《刑法》第65、66、78、81、99条减刑、累犯与假释边界"
+  showCriminalRecidivism
   IO.println s!"    - 原判15个月，二分之一为7.5个月；达到底线的第一个整月采样值={CnLaw.Semantics.CriminalCommutationParole.ceilHalfMonths 15}个月, 连减[4,5,6]后锁定={CnLaw.Semantics.CriminalCommutationParole.applyCommutationRounds 15 [4, 5, 6]}个月"
   IO.println s!"    - 暴力重罪假释10年红线: 119个月(已服60月)={repr (CnLaw.Semantics.CriminalCommutationParole.paroleStatutoryEligible ⟨.fixedTerm 119, some 60, false, true, false⟩)} vs 120个月(已服119月+最高法核准)={repr (CnLaw.Semantics.CriminalCommutationParole.paroleStatutoryEligible ⟨.fixedTerm 120, some 119, false, true, true⟩)}"
   IO.println ""
@@ -925,4 +1134,79 @@ def main : IO Unit := do
   IO.println s!"    - 第574条书面放弃+负担费用取回 vs 未负担费用: {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, true⟩)} / {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, false⟩)}"
   CnLaw.Semantics.ShenzhenWagePayment.demoOutput
   showCivilDemos
+
+def main : IO Unit := do
+  showCoreReport
+  showMaternityLeave
+  showPersonalPensionRecontribution
+  showSocialRegistration
+  showWageSuccession
+  showOccupationalAnnuityTransfer
+  showWageAccountClosure
+  showShanghaiResidentPensionIncrease
+  IO.println s!"医保基金监管条例第30条第2款，排除骗保后的垫付额与手工报销额（分） {repr CnLaw.Semantics.MedicalFundInvestigation.exampleResult}"
+  showWageBankGuarantee
+  showShenzhenStoppage
+  showEnterpriseAnnuityTermination
+  showShanghaiCollectiveCredit
+  showShenzhenRestPay
+  showShenzhenWageRecipient
+  CnLaw.Semantics.ShenzhenWitnessPay.demoOutput
+  CnLaw.Semantics.BasicPensionFees.demoOutput
+  CnLaw.Semantics.UnionPaymentOrder.demoOutput
+  IO.println s!"工会法第十一条（100 名职工）：24 名会员可选举 1 名组织员 {Semantics.TradeUnionCommittee.listedOption 100 24 (.elect 1)}，25 名会员应建委 {Semantics.TradeUnionCommittee.regime 100 25 == some .committeeRequired}"
+  showTradeUnionFunds
+  CnLaw.Semantics.HumanResourceServices.demoOutput
+  dependentChildDemo
+  CnLaw.Semantics.UnionTransfer.demoOutput
+  IO.println s!"工会法第53条第（一）项，年收入12万元、期间应得报酬3万元，备选责令（分）{repr CnLaw.Semantics.TradeUnionRemedies.participationExample}"
+  showArbitrationPanel
+  CnLaw.Semantics.PublicPost.demoOutput
+  showShanghaiCareFunding
+  showFirstStartupSubsidy
+  CnLaw.Semantics.EmploymentTraining.demoOutput
+  CnLaw.Semantics.EmploymentSubsidy.demoOutput
+  CnLaw.Semantics.MigrantWageListing.demoOutput
+  showShanghaiCarePayment
+  showShanghaiCareEligibility
+  showPersonalPensionOpening
+  CnLaw.Semantics.SocialRecordTransfer.demoOutput
+  CnLaw.Semantics.MedicalDesignation.demoOutput
+  CnLaw.Semantics.MedicalDesignationIntake.demoOutput
+  CnLaw.Semantics.HousingFundWithdrawal.demoOutput
+  CnLaw.Semantics.MedicalAgreement.demoOutput
+  CnLaw.Semantics.HousingProvidentRelief.demoOutput
+  CnLaw.Semantics.RetirementEngagement.demoOutput
+  CnLaw.Semantics.InstitutionRetirement.demoOutput
+  CnLaw.Semantics.InstitutionDiscipline.demoOutput
+  showGuangdongInjuryExit
+  showFundReportClock
+  CnLaw.Semantics.SmallClaims.demoOutput
+  CnLaw.Semantics.BeijingFundReward.demoOutput
+  CnLaw.Semantics.InstitutionDisciplinePay.demoOutput
+  CnLaw.Semantics.CriminalEvidence.demoOutput
+  CnLaw.Semantics.HousingConsumer.demoOutput
+  showCompanyAssistance
+  CnLaw.Semantics.DirectAdminFiling.demoOutput
+  CnLaw.Semantics.CompanyLaw.Absorption.demoOutput
+  CnLaw.Semantics.AdminLitigationEvidence.demoOutput
+  showPaymentOrderClaims
+  showSpousalProperty
+  showCriminalDiscontinuation
+  CnLaw.Semantics.SubstitutePerformance.demoOutput
+  CnLaw.Semantics.NssfAdmission.demoOutput
+  CnLaw.Semantics.MortgageTransfer.demoOutput
+  CnLaw.Semantics.CoOwnershipPartition.demoOutput
+  CnLaw.Semantics.LostBillNotice.demoOutput
+  showBankruptcyCompromise
+  CnLaw.Semantics.EnforcementObjection.demoOutput
+  CnLaw.Semantics.InsuranceDisclosure.demoOutput
+  CnLaw.Semantics.InsuranceSubrogation.demoOutput
+  CnLaw.Semantics.MarketDominance.demoOutput
+  CnLaw.Semantics.CivilAdvanceExecution.demoOutput
+  CnLaw.Semantics.CriminalProbation.demoOutput
+  CnLaw.Semantics.ReconsiderationHearing.demoOutput
+  CnLaw.Semantics.ECommercePlatform.demoOutput
+  CnLaw.Semantics.EmploymentWork.demoOutput
+  CnLaw.Semantics.AutomatedDecision.demoOutput
   IO.println "======================================================================"
