@@ -7,6 +7,19 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Labor disputes Interpretation II, Articles 17 and 21.
+#print axioms CnLaw.Semantics.ExitHealthCheck.effective_date
+#print axioms CnLaw.Semantics.ExitHealthCheck.outside_iff
+#print axioms CnLaw.Semantics.ExitHealthCheck.exception_iff
+#print axioms CnLaw.Semantics.ExitHealthCheck.support_iff
+#print axioms CnLaw.Semantics.ExitHealthCheck.no_attempts
+#print axioms CnLaw.Semantics.ExitHealthCheck.late_irrelevant
+#print axioms CnLaw.Semantics.ExitHealthCheck.timely_clear
+#print axioms CnLaw.Semantics.ExitHealthCheck.timely_refusal
+#print axioms CnLaw.Semantics.ExitHealthCheck.other_outcomes
+#print axioms CnLaw.Semantics.ExitHealthCheck.crossing_close
+#print axioms CnLaw.Semantics.ExitHealthCheck.refusal_then_late_check
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff

@@ -1154,3 +1154,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Is scheduling a check before the close of first-instance oral argument enough?
+
+A worker exposed to occupational hazards seeks continued performance after rescission of the employment contract. The employer failed to arrange the required pre-departure occupational health check. Where [Art. 17 of Labor Disputes Interpretation (II)](https://www.court.gov.cn/fabu/xiangqing/472691.html) applies and no other exception intervenes, an employer-organized check establishing no occupational disease before the close falls under the first exception. If only the booking preceded the close and the examination took place afterwards, the court should support the request even with the same result.
+
+If the worker had already refused an employer-organized check without justification before the close, the second exception still applies. An exception removes this article’s direction to support the request. It does not by itself require dismissal. [Boundary proofs](../../CnLaw/Semantics/ExitHealthCheck.lean)

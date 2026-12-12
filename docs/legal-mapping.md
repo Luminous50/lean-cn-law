@@ -1870,3 +1870,11 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 合同编通则解释第 14 条：规避强制性规定/批准手续的隐藏行为效力认定 | `hiddenActValid`, `mandatoryClauseOk`, `approvalClauseOk` | `art146_evasion_mandatory_branch`, `art146_evasion_approval_branch` |
 
 **建模边界：**金额以分（fen）计量；日期以日序号自然数表示，本模块仅以批准日作时点标记，不计算期间，期间起算（第 201 条）与末日顺延（第 203 条）属外部核定，口径与 `CivilTimeLimits.lean` 一致。通谋虚伪的认定、隐藏行为与表面行为的同一性识别、隐藏行为真实内容的事实查明、规避目的的动机认定均属事实认定与裁量范围，不在本模块建模。本模块不建模合同解除规则（第 563–566 条，`ContractTermination.lean`）、意思表示生效时点（第 137 条，`contract-formation-timing`）、附条件法律行为的条件拟制（第 159 条，`conditions-fabricated`）以及欺诈、胁迫、重大误解、显失公平等可撤销事由（第 147–151 条）；`CompanyLaw.lean`、`CompanyTransactions.lean` 的 `art146_*` 系《公司法》第 146 条，不同法不同条。
+
+## 离岗前职业健康检查与继续履行请求
+
+[最高人民法院《关于审理劳动争议案件适用法律问题的解释（二）》](https://www.court.gov.cn/fabu/xiangqing/472691.html)（法释〔2025〕12号，2025年7月31日公布）[第17条](../corpus/labor_dispute_interp2.md#L93-L97)、[第21条](../corpus/labor_dispute_interp2.md#L111)对应 [ExitHealthCheck](../CnLaw/Semantics/ExitHealthCheck.lean)。文本核验日相对施行日 2025-09-01 的天数从零起计，负数排除。最高人民法院此前发布的司法解释与本解释不一致时以本解释为准。个案时际适用另行确认。
+
+- `outside_iff` 核对版本和个案适用、接触职业病危害作业、单位未按规定组织离岗前职业健康检查、双方解除劳动合同后劳动者请求继续履行。任一前提不满足即退出。
+- `exception_iff` 与 `support_iff` 遍历同一案件中单位组织的全部相关检查。按已查明的事件顺序，以安排位置加非负间隔表示检查确认未患职业病或无正当理由拒检的位置。模型要求相应事实整体早于一审法庭辩论终结，不另设报告送达期限。仅安排、查出职业病或有正当理由拒检均不能单独触发例外。
+- `late_irrelevant` 覆盖恰在终结时及此后，`refusal_then_late_check` 对照此前拒检有无正当理由。空表表示确认无相关安排。事实不全、先后不明或正当理由待认定时暂不输入。
