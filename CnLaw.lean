@@ -317,6 +317,7 @@ import CnLaw.Semantics.Economic.Taxation.FiveYearLossCarryforward
 import CnLaw.Semantics.Economic.Taxation.IncomeTax
 import CnLaw.Semantics.Economic.Taxation.LandAppreciationTail
 import CnLaw.Semantics.Economic.Taxation.NonresidentEquityInstallments
+import CnLaw.Semantics.Economic.Taxation.PersonalNotice
 import CnLaw.Semantics.Economic.Taxation.PersonalPensionTax
 import CnLaw.Semantics.Economic.Taxation.ProductionMachineDepreciation
 import CnLaw.Semantics.Economic.Taxation.PublicBenefitDonation
@@ -373,9 +374,7 @@ import CnLaw.Semantics.Procedural.LaborArbitration.Mediation
 import CnLaw.Semantics.Procedural.LaborArbitration.Panel
 import CnLaw.Semantics.Procedural.LaborArbitration.Period
 import CnLaw.Semantics.Procedural.LaborArbitration.Reply
-import CnLaw.Semantics.Shared.CorpusPosition
-import CnLaw.Semantics.Shared.ExceptionCases
-import CnLaw.Semantics.Shared.PersonalNotice
+import CnLaw.Semantics.Shared.LookupProvisionGenerated
 import CnLaw.Semantics.Social.Employment.DisabilityEmployment
 import CnLaw.Semantics.Social.Employment.DisabilityFundRelief
 import CnLaw.Semantics.Social.Employment.EntrustedRecruitment
@@ -564,6 +563,7 @@ import CnLaw.Semantics.Social.WorkInjury.WorkInjuryMultipleEmployers
 import CnLaw.Semantics.Social.WorkInjury.WorkInjuryOverseas
 import CnLaw.Semantics.Social.WorkInjury.WorkInjuryRetirementSupplement
 import CnLaw.Semantics.Social.WorkInjury.WorkInjurySecondment
+import CnLaw.Examples.ExceptionCases
 import CnLaw.Findings.NationalSweepDiscoveries
 
 /-!
