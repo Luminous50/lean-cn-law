@@ -1408,4 +1408,5 @@ def main : IO Unit := do
   showEnterpriseAnnuityCouncil
   showSocialInsuranceArrears
   CnLaw.Semantics.UnforeseeableDamagesCap.demoOutput
+  CnLaw.Semantics.VictimChoiceElection.demoOutput
   IO.println "======================================================================"

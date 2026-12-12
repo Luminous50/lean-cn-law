@@ -552,6 +552,7 @@ import CnLaw.Semantics.VatMixedUseEquipment
 import CnLaw.Semantics.VatMonthlySmallPolicy
 import CnLaw.Semantics.VatRateEdges
 import CnLaw.Semantics.VatSimplifiedBaseline
+import CnLaw.Semantics.VictimChoiceElection
 import CnLaw.Semantics.WageAccountClosure
 import CnLaw.Semantics.WageAndWelfareAdjustment
 import CnLaw.Semantics.WageBankGuarantee
