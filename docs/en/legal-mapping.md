@@ -5078,3 +5078,18 @@ Corpus source: `corpus/labor_law.md` (Art. 41, line 213, quoted verbatim). Posit
 | Art. 41: concrete `decide` examples on both sides of 1h, 3h, and 36h caps plus `none` branches | `assessOvertimeLegality`, `excessDailyMinutes`, `remainingMonthlyAllowanceMinutes`, `excessMonthlyMinutes` | `art41_general_daily_boundary_concrete`, `art41_special_daily_boundary_concrete`, `art41_monthly_and_none_concrete` |
 
 **Scope boundaries:** Not modeled: emergency exemptions under Labor Law Art. 42, approved comprehensive or irregular working-hour systems (Art. 39), administrative penalties (Art. 90), and case-by-case factual findings of business need, special reasons, or worker health safeguards. Non-overlapping and complementary to `CnLaw/Semantics/Social/LaborContract/Overtime.lean` (Art. 44 overtime pay multipliers).
+
+---
+
+## Civil Code Divorce Economic Aid Prerequisites, Agreement Priority, and Fen Conservation (`CnLaw/Semantics/CivilCommercial/Family/DivorceEconomicAid.lean`)
+
+Corpus source: `corpus/civil_code_family.md` (Art. 1090, line 235, quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1090: dual prerequisites (financial hardship and obligor capacity at divorce), biconditional, and dichotomy | `DivorceEconomicAidCase`, `aidDutyArises` | `art1090_duty_iff`, `art1090_not_divorcing_no_duty`, `art1090_no_hardship_no_duty`, `art1090_no_capacity_no_duty`, `art1090_dual_prerequisites_sufficient`, `art1090_duty_exhaustive` |
+| Art. 1090: agreement priority over court judgment fallback and `Option Nat` preservation of unfixed amounts | `AidDeterminationPath`, `determinationPath`, `effectiveAidFen` | `art1090_no_duty_path`, `art1090_agreement_precedence_path`, `art1090_court_fallback_path`, `art1090_no_duty_yields_none`, `art1090_unfixed_judgment_preserved_none`, `art1090_agreement_fixes_amount`, `art1090_court_fixes_amount` |
+| Art. 1090: aid ceiling and `aidFen + remainingDisposableFen = obligorDisposableFen` fen conservation | `aidFen`, `remainingDisposableFen` | `art1090_aid_le_disposable`, `art1090_fen_conserved` |
+| Art. 1090: concrete `decide` examples for prerequisites, agreement priority, court fallback, and `none` branch | `aidDutyArises`, `determinationPath`, `effectiveAidFen`, `remainingDisposableFen` | `art1090_prerequisites_concrete`, `art1090_agreement_vs_court_concrete` |
+
+**Scope boundaries:** Not modeled: case-by-case hardship standards, asset/income capacity valuation, discretionary quantification of appropriate aid, and non-monetary housing aid. Distinct from sibling `DivorceDamagesList` (Art. 1091 fault-based divorce damages), Art. 1090 models no-fault divorce economic aid; non-overlapping and complementary to `DivorceRegistration.lean`, `DivorceCoolingOff.lean`, `DivorceLitigation.lean`, `SpousalProperty.lean`, `SpousalJointDebt.lean`, and `HiddenCommonPropertyPenalty` (Art. 1092).
