@@ -1103,3 +1103,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## How much is the fine on top of returning CNY 20,000?
+
+Under the ordinary rule in [Article 55](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) of the Regulations on Social Insurance Administration (effective 1 December 2023), a social insurance service provider outside the designated medical and pharmacy category that fraudulently obtains CNY 20,000 must return it and faces a fine of CNY 40,000 to 100,000. The handling agency terminates its agreement. Designated medical institutions and pharmacies face the same fine range and suspension of the responsible departments’ fund-related social insurance services for six months to one year, up to termination by the agency. This implies no exemption from termination. Individual reductions or waivers require separate assessment. [Lean example](../../CnLaw/Semantics/SocialInsuranceFundFraud.lean)

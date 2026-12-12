@@ -2615,6 +2615,8 @@ import CnLaw
 -- Integrated from PR #381
 #print axioms CnLaw.Generated.women_workers_protection_numbering_ok
 #print axioms CnLaw.Generated.women_workers_protection_increasing_ok
+#print axioms CnLaw.Generated.social_insurance_handling_article_55_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_handling_article_55_increasing_ok
 #print axioms CnLaw.Semantics.BreastfeedingProtection.unknown_worker_needs_review
 #print axioms CnLaw.Semantics.BreastfeedingProtection.unknown_nursing_facts_need_review
 #print axioms CnLaw.Semantics.BreastfeedingProtection.outside_scope
@@ -2820,3 +2822,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+-- Social Insurance Administration, Article 55.
+#print axioms CnLaw.Semantics.SocialInsuranceFundFraud.source_exists
+#print axioms CnLaw.Semantics.SocialInsuranceFundFraud.no_result_iff
+#print axioms CnLaw.Semantics.SocialInsuranceFundFraud.established_result
+#print axioms CnLaw.Semantics.SocialInsuranceFundFraud.fine_iff
+#print axioms CnLaw.Semantics.SocialInsuranceFundFraud.fine_boundaries
+#print axioms CnLaw.Semantics.SocialInsuranceFundFraud.service_routes
+#print axioms CnLaw.Semantics.SocialInsuranceFundFraud.suspension_iff
+#print axioms CnLaw.Semantics.SocialInsuranceFundFraud.revocation_iff
+#print axioms CnLaw.Semantics.SocialInsuranceFundFraud.other_provider_example

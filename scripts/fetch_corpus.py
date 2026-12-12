@@ -302,6 +302,23 @@ SPECS: List[CorpusSpec] = [
         ),
     ),
     CorpusSpec(
+        id="social_insurance_handling_article_55",
+        local_file="social_insurance_handling_article_55.md",
+        lawrefbook_path="", china_law_path="",
+        title_zh="社会保险经办条例（第五十五条节录）",
+        title_en="Regulations on Social Insurance Administration (Article 55 excerpt)",
+        norm_level="adminRegulation", enacted_date="2023-07-21", amended_date="2023-08-16",
+        effective_date="2023-12-01", expected_start_article=55,
+        document_number="国务院令第765号",
+        parent_law_id="social_insurance_law",
+        official_source=OfficialSource(
+            url="https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693",
+            body_selector="class:conter-bottom",
+            start_marker="第五十五条", end_marker="第五十五条",
+            expected_text_sha256="850a75e373eb08e65ea96f6a5a6107965ee11c3f527d485825446b2da950f340",
+        ),
+    ),
+    CorpusSpec(
         id="social_insurance_law_implementation",
         local_file="social_insurance_law_implementation.md",
         lawrefbook_path="",
