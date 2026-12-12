@@ -2853,3 +2853,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+
+-- 工会法第 53 条
+#print axioms CnLaw.Semantics.TradeUnionRemedies.empty_iff
+#print axioms CnLaw.Semantics.TradeUnionRemedies.two_iff
+#print axioms CnLaw.Semantics.TradeUnionRemedies.order_iff
+#print axioms CnLaw.Semantics.TradeUnionRemedies.no_joint_order
+#print axioms CnLaw.Semantics.TradeUnionRemedies.no_sum
+#print axioms CnLaw.Semantics.TradeUnionRemedies.participation_example

@@ -1837,3 +1837,18 @@ Corpus source: `corpus/civil_code_general.md` (Art. 137, lines 511 and 513; Art.
 | Art. 137 as a whole: mutually exclusive rules across four forms, no dual effective point, fact-anchored effective days, `none` never effective | `effectiveDay`, `effectiveOn` | `art137_rule_isolation_concrete`, `art137_missing_fact_never_effective`, `art137_no_dual_effective_point`, `art137_effective_day_among_fact_days`, `art137_effective_on_iff` |
 
 **Scope boundaries:** case-by-case determination of actual or constructive knowledge, concrete arrival standards (mailbox deposit, collection by an agent, etc.) and sub-day sequencing granularity are factual determinations reserved to the adjudicator, approximated here at whole-day granularity with an explicit declaration; Art. 138 (declarations without an addressee, effective upon completion of expression) and Art. 139 (public announcement, effective upon publication) are adjacent provisions outside this module; Art. 141 withdrawal sequencing belongs to the sibling offer-withdrawal-priority topic; Arts. 490-492 formation modes belong to the formation-modes candidate topic. This module determines only the effectiveness event and computes no periods; the knowing day feeds period computation (e.g., Art. 152) handled by `CivilTimeLimits.lean`. `DebtAssignmentNotice.lean` explicitly leaves Art. 137 arrival-time determination unmodeled, and this module fills that hole.
+
+## Two remedies for dismissal for trade union participation (`CnLaw/Semantics/TradeUnionRemedies.lean`)
+
+[Article 53 of the PRC Trade Union Law and the amending decision](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673) (2021 amendment, effective 1 January 2022). The inputs record findings of a violation of the Law, termination of the employment contract and causation. Item (1) covers a worker dismissed for taking part in union activities. Item (2) covers union staff dismissed for performing duties under the Law. Timing alone does not establish causation.
+
+`empty_iff` and `two_iff` check the common requirements and the two grounds. When both requirements and at least one ground hold, the labour administrative department has two alternative orders. Establishing both grounds does not duplicate them. An empty list means only that Article 53 is not triggered.
+
+| Order | Established annual income of CNY 120,000 and remuneration due for the dismissal period of CNY 30,000 |
+| --- | --- |
+| Reinstate and pay remuneration due for the dismissal period | Reinstate and pay CNY 30,000 in back pay |
+| Pay damages of twice the individual's annual income | Pay CNY 240,000 in damages |
+
+`order_iff` checks the exact combinations and `participation_example` replays item (1). Amounts are in fen. `no_joint_order` excludes an order combining back pay and damages even for zero or equal amounts. When both amounts are positive, `no_sum` excludes their sum (here CNY 270,000) as a substitute for either amount.
+
+The model leaves open who chooses and does not compute a total judicial award. Article 6 of the [Supreme People's Court interpretation on applying the Trade Union Law in civil trials](https://www.court.gov.cn/zixun/xiangqing/282621.html) (2020 revision, effective 1 January 2021) cites former Article 52. It addresses rulings at a party's request and also provides for economic compensation under Articles 46 and 47 of the Labour Contract Law on the damages route. This compensation is distinct from back pay.
