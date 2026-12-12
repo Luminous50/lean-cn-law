@@ -2938,3 +2938,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_none_not_zero
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective
+
+-- 广东省工伤保险条例（2019 年修正）第 29 条、第 64 条第 2 款
+#print axioms CnLaw.Semantics.GuangdongInjuryReturn.invalid_grade_iff
+#print axioms CnLaw.Semantics.GuangdongInjuryReturn.applies_iff
+#print axioms CnLaw.Semantics.GuangdongInjuryReturn.outside_iff
+#print axioms CnLaw.Semantics.GuangdongInjuryReturn.address_only
+#print axioms CnLaw.Semantics.GuangdongInjuryReturn.schedule_choice
+#print axioms CnLaw.Semantics.GuangdongInjuryReturn.pending_iff
+#print axioms CnLaw.Semantics.GuangdongInjuryReturn.provincial_rate
+#print axioms CnLaw.Semantics.GuangdongInjuryReturn.higher_city_rate
+#print axioms CnLaw.Semantics.GuangdongInjuryReturn.city_one_fen_above
+#print axioms CnLaw.Semantics.GuangdongInjuryReturn.no_amount_iff
+#print axioms CnLaw.Semantics.GuangdongInjuryReturn.grade_four_return

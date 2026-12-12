@@ -1181,3 +1181,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## How does a change of address affect work injury benefits in Guangdong?
+
+A worker with a grade 4 disability moves home but keeps household registration in the employer’s locality. That move alone does not qualify the worker for a resettlement grant under Article 29 of the [Guangdong Work Injury Insurance Regulations as amended in 2019](https://rsj.gz.gov.cn/zcfg/flfg/content/post_9333933.html). Assume that this version applies and the agency has confirmed continued eligibility for the disability allowance. Workers with grades 1–4 qualify when they transfer household registration from the employer’s locality back to their place of origin.
+
+Suppose the previous year’s provincial average monthly employee wage was 9,000 yuan and the corresponding average in the employer’s city at or above prefecture level was no higher. The employer owes six months’ wages at that rate, or 54,000 yuan. Article 64(2) substitutes the city average if higher. The employer must separately reimburse necessary expenses such as transport, lodging, baggage handling and meal subsidies at official business travel rates. The agency may pay the disability allowance at the prescribed rate once every six months. Keeping the ordinary schedule leaves both employer duties intact.
