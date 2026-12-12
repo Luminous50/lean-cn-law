@@ -1194,3 +1194,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Who receives a Beijing social insurance fund reporting reward?
+
+A and B separately report the same matter. Both qualify and the case has been substantiated and closed. A mails first, but the human resources and social security authority accepts B’s report first. Under Article 10 of the [Beijing measures](https://rsj.beijing.gov.cn/xxgk/2024zcwj/202406/t20240617_3717271.html), B receives the reward. If they report jointly and the approved amount for one reporter is CNY 500, they receive CNY 500 in total. This provision does not specify their internal split.
+
+Article 14 starts the claim period upon receipt of the reward notice. Working day 30 is within the window. By working day 31, failure to complete the formalities on time without good reason counts as waiver. Express refusal also counts as waiver, even before expiry. This checks the rule and makes no defect finding.

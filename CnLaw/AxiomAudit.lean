@@ -2962,3 +2962,23 @@ import CnLaw
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_shares_conserved
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_bad_faith_bars_good_faith_relief
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_liability_iff
+
+-- 北京市社会保险基金监督举报奖励暂行办法
+#print axioms CnLaw.Semantics.BeijingFundReward.scope_iff
+#print axioms CnLaw.Semantics.BeijingFundReward.anonymous_waiver_iff
+#print axioms CnLaw.Semantics.BeijingFundReward.anonymous_iff
+#print axioms CnLaw.Semantics.BeijingFundReward.eligible_iff
+#print axioms CnLaw.Semantics.BeijingFundReward.ready_iff
+#print axioms CnLaw.Semantics.BeijingFundReward.duty_blocks
+#print axioms CnLaw.Semantics.BeijingFundReward.winner_iff
+#print axioms CnLaw.Semantics.BeijingFundReward.unique_recipient
+#print axioms CnLaw.Semantics.BeijingFundReward.second_accepted_first
+#print axioms CnLaw.Semantics.BeijingFundReward.tied_pair
+#print axioms CnLaw.Semantics.BeijingFundReward.joint_iff
+#print axioms CnLaw.Semantics.BeijingFundReward.joint_none
+#print axioms CnLaw.Semantics.BeijingFundReward.agency_remaining
+#print axioms CnLaw.Semantics.BeijingFundReward.waiver_iff
+#print axioms CnLaw.Semantics.BeijingFundReward.no_receipt
+#print axioms CnLaw.Semantics.BeijingFundReward.within_window
+#print axioms CnLaw.Semantics.BeijingFundReward.justified_delay
+#print axioms CnLaw.Semantics.BeijingFundReward.acceptance_example
