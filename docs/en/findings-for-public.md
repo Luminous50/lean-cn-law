@@ -1192,6 +1192,12 @@ Rule verification. With the schedule confirmed to apply and the same RMB 139,000
 
 This verifies the existing rule. An employer must provide two hours within working time each day for a worker breastfeeding both ten-month-old twins and must not extend her working hours or schedule night work. Breastfeeding one infant under one gives one hour. The model no longer triggers Article 9 protection once the infant turns one and no other infant qualifies. [Provisions, proofs and scope](legal-mapping.md#breastfeeding-work-schedules-and-time-for-multiple-births)
 
+## Two uncollected bankruptcy distributions
+
+Three months have passed since the final distribution announcement and one month since proceedings ended. The administrator holds two deposits of RMB 10,000 each. The first was available for collection and remains uncollected. The two months from the announcement have elapsed, so the administrator or the people's court must distribute it to other creditors. Litigation was pending at distribution for the second claim and the creditor still cannot receive payment. The two years from the end of proceedings have yet to elapse, so this RMB 10,000 stays on deposit.
+
+This illustrates the distinct rules in Articles 118 and 119 of the Enterprise Bankruptcy Law. It makes no finding of a defect. [Statutory mapping and proofs](legal-mapping.md#redistribution-of-bankruptcy-distributions-held-on-deposit)
+
 ## Ten Newly Proved Findings from the 300-Statute National Semantic Sweep
 
 During Stage III's multi-model semantic sweep across all 300 live PRC national laws (23,257 articles), followed by deterministic verbatim quotation checks and cross-model adversarial screening, ten representative statutory issues—every one independently surfaced by both reasoning models and confirmed as high-priority in blind adversarial screening—have been formally verified with Lean 4.36.0 counterexample and amendment-patch proofs (27 public theorems, zero `sorry`, standard axioms only):

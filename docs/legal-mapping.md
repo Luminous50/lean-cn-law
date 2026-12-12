@@ -1934,3 +1934,16 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 两维四象限悬崖锚与追认锚（同意/未同意 × 自己/双方；第 30 日追认） | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
 
 **建模边界：**本模块不建模被代理人同意或追认的意思表示形式与到达时点、双方代理中各方被代理人的认定、交易对价与合同履行的事实核算，以及经同意或追认后行为的撤销事由（第 147–151 条撤销权簇另行核验）。本条不涉期间计算，无起算与末日规则；期间的日历调整（第 200–204 条）由 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，与本模块无重叠。与同批 `unauthorized-agency-triple`（第 171 条无权代理）分工互补——本模块处理第 168 条禁止及例外，不处理无权代理；与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠。
+
+## 破产分配额提存后的再分配
+
+[《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日起施行）第 118、119 条。[Lean 模型](../CnLaw/Semantics/BankruptcyDeposit.lean)从管理人已提存的一笔货币分配额开始。排除第 117 条附生效条件或解除条件的债权。
+
+| 分配时的分类 | 再分配条件 | 法律效果与执行主体 |
+|---|---|---|
+| 第 118 条，限已确定可领取而未领取 | 自最后分配公告之日起满二个月仍不领取 | 视为放弃受领分配的权利，管理人或者人民法院应分给其他债权人 |
+| 第 119 条，诉讼或者仲裁未决 | 自破产程序终结之日起满二年仍不能受领分配 | 人民法院应分给其他债权人，本条未规定视为放弃 |
+
+`collectible_iff` 和 `pending_iff` 包含恰好届满的时点。输入为外部核定的整月数（二年按 24 个月表示），不按固定天数折算。起点未发生记为 `none`。相应受领状态持续时，起点未发生或期限未满均继续提存（`hold_iff`）。固定受领事实，改变另一类起点不影响判断（`closure_irrelevant`、`notice_irrelevant`）。未决款已能受领但未领取，不触发第 119 条。状态变化后的给付或改类另核。
+
+`process` 仅记录向其他债权人的转出。每笔固定类别，每次沿用上次余额（分）。`transfer_iff` 核对主体与正余额，`release_then_stop`、`single_transfer` 和 `conservation` 证明任意次处理至多全额转出一次，转出总额加余额等于初始金额。外部须核实事实、时间顺序及同笔身份，不模拟重新入账或其他债权人之间的分摊。

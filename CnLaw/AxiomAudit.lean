@@ -7,6 +7,21 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Enterprise Bankruptcy Law, Articles 118 and 119.
+#print axioms CnLaw.Semantics.Bankruptcy.Deposit.collectible_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Deposit.pending_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Deposit.hold_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Deposit.changed_status
+#print axioms CnLaw.Semantics.Bankruptcy.Deposit.closure_irrelevant
+#print axioms CnLaw.Semantics.Bankruptcy.Deposit.notice_irrelevant
+#print axioms CnLaw.Semantics.Bankruptcy.Deposit.transfer_iff
+#print axioms CnLaw.Semantics.Bankruptcy.Deposit.exhausted
+#print axioms CnLaw.Semantics.Bankruptcy.Deposit.release_then_stop
+#print axioms CnLaw.Semantics.Bankruptcy.Deposit.single_transfer
+#print axioms CnLaw.Semantics.Bankruptcy.Deposit.conservation
+#print axioms CnLaw.Semantics.Bankruptcy.Deposit.able_but_uncollected
+#print axioms CnLaw.Semantics.Bankruptcy.Deposit.two_deposits
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff
