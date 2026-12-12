@@ -2981,3 +2981,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
+-- Civil Procedure Law, Article 104(1), (3).
+#print axioms CnLaw.Semantics.PreActionPreservation.security_iff
+#print axioms CnLaw.Semantics.PreActionPreservation.lag_invariant
+#print axioms CnLaw.Semantics.PreActionPreservation.invalid_iff
+#print axioms CnLaw.Semantics.PreActionPreservation.absent_iff
+#print axioms CnLaw.Semantics.PreActionPreservation.timely_either
+#print axioms CnLaw.Semantics.PreActionPreservation.lift_iff
+#print axioms CnLaw.Semantics.PreActionPreservation.next_day_boundary

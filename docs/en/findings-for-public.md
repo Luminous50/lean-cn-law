@@ -1208,3 +1208,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Rule check: Which day is day 30 after pre-action property preservation?
+
+Under [Articles 85 and 104 of the Civil Procedure Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5220330/content.html) (2023 amendment, effective 1 January 2024), the court must reject an ordinary urgent pre-action property preservation application by ruling if the applicant provides no security. Suppose a competent court accepts the application on day 0 and takes measures on day 1, with no deadline extension. Counting begins on day 2. A lawful arbitration application on day 31 is timely. If neither a lawful suit nor an arbitration application has been made by the close of that day, the court must lift preservation. This check covers only that ground and excludes special maritime proceedings. See `PreActionPreservation.next_day_boundary`.
