@@ -720,6 +720,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborArbitrationLimitation.adjustment_example
 #print axioms CnLaw.Semantics.LaborArbitrationLimitation.leap_year_example
 
+#print axioms CnLaw.Semantics.LaborArbitrationAttendance.withdrawal_iff
+#print axioms CnLaw.Semantics.LaborArbitrationAttendance.default_iff
+#print axioms CnLaw.Semantics.LaborArbitrationAttendance.notice_bar
+#print axioms CnLaw.Semantics.LaborArbitrationAttendance.attendance_bar
+#print axioms CnLaw.Semantics.LaborArbitrationAttendance.one_party_only
+
 #print axioms CnLaw.Semantics.LaborArbitrationFinality.item_none_iff
 #print axioms CnLaw.Semantics.LaborArbitrationFinality.item_within_iff
 #print axioms CnLaw.Semantics.LaborArbitrationFinality.item_above_iff

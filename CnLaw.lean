@@ -174,6 +174,7 @@ import CnLaw.Semantics.IncomeTax
 import CnLaw.Semantics.InsecurityDefense
 import CnLaw.Semantics.InsolvencySetoff
 import CnLaw.Semantics.InstallmentSaleTermination
+import CnLaw.Semantics.LaborArbitrationAttendance
 import CnLaw.Semantics.LaborArbitrationFinality
 import CnLaw.Semantics.LaborArbitrationLimitation
 import CnLaw.Semantics.LaborContract

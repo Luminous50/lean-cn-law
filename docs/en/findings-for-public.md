@@ -1092,6 +1092,10 @@ For the same approved award in continuous payment, the foundation pension method
 
 With a provincial benchmark of RMB 40,000, exactly 4,000,000 fen of qualifying catalogue payments in the 12 months before application does not meet this ground. A total of 4,000,001 fen does. A total of 3,999,999 eligible fen plus 2 fen outside the catalogue still does not meet it. Missing material facts require review. This verifies the rule without finding a legislative defect or deciding other grounds. [Provision, model and checked examples](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#personal-pension-withdrawals-on-the-medical-expense-ground)
 
+## Who missed the labor arbitration hearing?
+
+Both parties received written hearing notices by ordinary means and one stays for the hearing. If only the applicant refuses to appear without good cause, the tribunal may treat the application as withdrawn. If only the respondent does so, the tribunal may issue a default award. The same distinction applies to leaving mid-hearing without consent. Leaving with the tribunal’s consent triggers neither provision. The tribunal retains discretion. [Limits on simplified service and proofs](legal-mapping.md#nonappearance-and-early-departure-in-labor-arbitration)
+
 ## Labor Arbitration Finality Uses a Per-Item Cap
 
 This verifies the existing rule. At a local monthly minimum wage of CNY 2,000, awards of CNY 24,000 in wages and CNY 18,000 in economic compensation both meet the finality amount condition, despite totaling CNY 42,000. An individual item one fen above CNY 24,000 fails the amount condition. [Provisions, proofs and scope](legal-mapping.md#per-item-amount-cap-for-final-labor-arbitration-awards)
