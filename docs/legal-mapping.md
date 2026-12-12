@@ -4617,3 +4617,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 584 条：综合赔偿额恒不越损失基数与可预见额度 | `damagesAwardFen` | `art584_total_award_some_iff`, `art584_total_award_le_base`, `art584_total_award_le_cap`, `art584_total_award_concrete` |
 
 **建模边界：**本模块不建模第 585 条违约金调整（`LiquidatedDamagesAdjustment.lean` 已建模违约金的增加与适当减少，并把经认定的实际损失作为参数输入，其注释仅引用第 584 条为实际损失基础；本模块不重复 585）；不建模第 563–566 条合同解除与解除后果（`ContractTermination.lean` 核验，本模块仅处理违约损失赔偿额度的上限，与解除制度不同）；不建模第 591 条减损义务、第 590 条不可抗力免责（同批其他专题）；不建模可预见性标准的个案裁量认定、可得利益的具体计算、违约与损失间因果关系的认定，以及惩罚性赔偿（本条为补偿性赔偿）。金额以分（fen）计量；本模块不计算期间，期间口径与 `CivilTimeLimits.lean` 一致。
+---
+
+## 《民法典》责任竞合与受损害方择一请求权（`CnLaw/Semantics/VictimChoiceElection.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第一百八十六条，第 735 行；该条位于**总则编**第八章民事责任，紧接第 185 条、第 187 条）。本专题为现行规则正面实现核验（19 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 186 条构成要件：合同关系、违约行为、人身或财产权益受损害、请求权人为受损害方，四项齐备竞合成立 | `ConcurrencyElements`, `concurrencyEstablished` | `art186_concurrency_cliffs_concrete`, `art186_concurrency_iff`, `art186_any_element_missing_bars` |
+| 第 186 条法律效果：受损害方择一请求违约责任或侵权责任，两路径必居其一且仅居其一 | `LiabilityPath`, `ElectionOutcome`, `electLiability` | `art186_elected_state_cliffs_concrete`, `art186_election_partition`, `art186_election_mutually_exclusive`, `art186_undecided_open`, `art186_none_not_false`, `art186_no_concurrency_no_path` |
+| 第 186 条一择即定：选择通知到达后路径固定，不得二次选择 | `ElectionStatus`, `electionFixedOn`, `finalElectionPath` | `art186_election_effect_on_iff`, `art186_pending_election_open`, `art186_election_arrival_cliffs_concrete`, `art186_no_second_election`, `art186_first_invalid_second_governs`, `art186_post_election_change_blocked_concrete` |
+| 第 186 条择一救济：仅所选路径金额成立、两路径不相加，已选路径数守恒 | `RemedyPathAmount`, `remedyAmount` | `art186_remedy_single_path_concrete`, `art186_no_double_recovery`, `art186_total_chosen_le_one`, `art186_chosen_sum_invariant` |
+
+**建模边界：**本模块不建模“违约行为”的事实认定与合同效力审查、“人身权益、财产权益受损害”的因果关系与举证、违约责任与侵权责任各自构成要件的逐一审查（过错、违法性、因果关系等）、选择权行使的除斥期间与选择意思表示的形式要求、选择后以另一责任重复主张时判决既判力与一事不再理的处理，以及个案中人身损害与财产损害项目的具体数额裁量——该等事实与裁量由审理者认定，本模块仅以布尔与 `Option` 参数承载既定结论。侵权路径的赔偿项目与数额由 `PersonalInjuryDamages.lean`（《人身损害赔偿解释》第 12、14、15、17 条）核验；违约路径的违约金与可预见性上限由 `LiquidatedDamagesAdjustment.lean`（第 585 条）与 `ContractDeposit.lean`（第 588 条）核验；合同解除后的违约责任由 `ContractTermination.lean`（第 563–566 条）核验；本模块不核算任何路径的具体金额，亦不重复上述模块条文。本模块不计算期间，与 `CivilTimeLimits.lean`（第 200–204 条）互补、不重叠。
