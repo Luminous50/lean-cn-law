@@ -1078,6 +1078,17 @@ Counting begins on the following day. A final statutory holiday shifts the closi
 
 Scope boundary: non-overlapping with the Article 214(3) 25% reserve-capitalization retention floor in `CompanyLaw.lean`; presupposes positive registered capital, audited financial statements, and external verification of the eligible capital-reserve pool under MOF Notice *Cai Zi* [2025] No. 101; corporate resolution procedures, creditor notice/footnote disclosures, Article 210(4) profit-sharing ratios, and Article 211/226 remedies are evaluated separately; adds no new entries to `SEMANTIC_FAULTS`.
 
+## Measures for the Investment Management of Basic Pension Insurance Funds, Articles 29 and 44
+
+[State Council document Guofa No. 48 of 2015](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201508/t20150824_1431696.htm) took effect on issuance, 17 August 2015, under Article 72. The [corpus](../../corpus/pension_fund_investment.md) contains the full Measures. The [model](../../CnLaw/Semantics/PensionFundReserves.lean) covers entrusted investment of the funds defined in Article 2.
+
+| Provision | Rule | Lean checks |
+|---|---|---|
+| Article 29 | The investment manager sets aside 20% of management fees collected in the current period to cover losses on entrusted assets. Actual fees are inputs. The model does not derive fee rates under Articles 42–43. | `manager_rate`, `manager_zero_iff` |
+| Article 44(1) | The trustee sets aside 1% of annual net income to cover pension fund investment losses. It may stop when 20 times its current reserve balance equals or exceeds net asset value. Continued accrual remains available. | `accrue_always`, `stop_iff`, `denied_iff`, `first_eligible_fen`, `independent_at_threshold` |
+
+Inputs are in fen, with positive net asset value and nonnegative annual net income. Outputs are in hundredths of a fen. An unavailable stop returns `none`, distinct from `some 0` for accrual on zero income. This rule check excludes loss years, rounding, partial accrual when crossing the threshold within a period, and investment, accounting and ownership under Article 44(2).
+
 ## Occupational annuities for government agencies and public institutions, Articles 4, 6 and 7
 
 The General Office of the State Council issued the Measures as Guobanfa [2015] No. 18 on 27 March 2015. The Ministry of Finance published them on 6 April 2015. Article 16 specifies 1 October 2014 as the effective date. The pinned corpus contains all 17 articles, and the generated skeleton is `CnLaw.Generated.OccupationalAnnuityMeasures`. [Ministry of Finance text](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201504/t20150406_1213145.htm) · [Pinned corpus](../../corpus/occupational_annuity_measures.md) · [Lean model](../../CnLaw/Semantics/OccupationalAnnuity.lean) · [Issue #322](https://github.com/lean-cn-law/lean-cn-law/issues/322)

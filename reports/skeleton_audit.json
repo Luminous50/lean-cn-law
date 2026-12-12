@@ -1431,18 +1431,37 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "pension_fund_investment",
+      "title_zh": "基本养老保险基金投资管理办法",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 72,
+      "paragraphs": 85,
+      "items": 79,
+      "open_texture_articles": 17,
+      "open_texture_breakdown": {
+        "indeterminateStandard": 3,
+        "reasonableScope": 8,
+        "severityThreshold": 4,
+        "fairnessOrGoodFaith": 2,
+        "discretionaryMay": 2,
+        "publicOrderGoodMorals": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 90,
-    "articles": 4294,
+    "corpora_count": 91,
+    "articles": 4366,
     "unnumbered_sections": 7,
-    "paragraphs": 6552,
-    "items": 2103,
-    "open_texture_articles": 1498,
+    "paragraphs": 6637,
+    "items": 2182,
+    "open_texture_articles": 1515,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1163,
-    "in_scope_resolved_refs": 1163,
+    "resolved_refs": 1168,
+    "in_scope_resolved_refs": 1168,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

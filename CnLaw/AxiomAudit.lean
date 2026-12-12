@@ -2469,6 +2469,8 @@ import CnLaw
 -- Integrated from PR #327
 #print axioms CnLaw.Generated.occupational_annuity_measures_numbering_ok
 #print axioms CnLaw.Generated.occupational_annuity_measures_increasing_ok
+#print axioms CnLaw.Generated.pension_fund_investment_numbering_ok
+#print axioms CnLaw.Generated.pension_fund_investment_increasing_ok
 #print axioms CnLaw.Semantics.OccupationalAnnuity.contribution_rates_exact
 #print axioms CnLaw.Semantics.OccupationalAnnuity.post_fully_fiscal
 #print axioms CnLaw.Semantics.OccupationalAnnuity.post_not_fully_fiscal
@@ -2853,3 +2855,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+
+-- 基本养老保险基金投资管理办法第 29、44 条
+#print axioms CnLaw.Semantics.PensionFundReserves.sources_valid
+#print axioms CnLaw.Semantics.PensionFundReserves.manager_rate
+#print axioms CnLaw.Semantics.PensionFundReserves.manager_zero_iff
+#print axioms CnLaw.Semantics.PensionFundReserves.accrue_always
+#print axioms CnLaw.Semantics.PensionFundReserves.accrue_zero_iff
+#print axioms CnLaw.Semantics.PensionFundReserves.stop_iff
+#print axioms CnLaw.Semantics.PensionFundReserves.denied_iff
+#print axioms CnLaw.Semantics.PensionFundReserves.empty_balance
+#print axioms CnLaw.Semantics.PensionFundReserves.first_eligible_fen
+#print axioms CnLaw.Semantics.PensionFundReserves.independent_at_threshold
+#print axioms CnLaw.Semantics.PensionFundReserves.one_fen
+#print axioms CnLaw.Semantics.PensionFundReserves.acceptance

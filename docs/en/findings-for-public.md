@@ -1018,6 +1018,12 @@ The Shanghai case yields an eleven-month shortfall of 120,010 yuan. The model se
 
 With output tax of RMB 100 and row 0B05 of −RMB 15, row 0B06 is −RMB 15, row 0B07 is RMB 115 and row 0B08 is zero. The next period therefore opens with zero credit. Row 0B07 is not the final amount payable. [Lean](../../CnLaw/Semantics/VatCreditCarryforward.lean) · [模型边界 / Model scope](../vat-credit-carryforward.md)
 
+## Can the investment manager stop setting aside reserves when the trustee reaches 5%?
+
+That threshold applies only to the trustee. Under Articles 29 and 44 of the Measures for the Investment Management of Basic Pension Insurance Funds, suppose net assets are RMB 100 million and annual net income is RMB 2 million. A trustee reserve of RMB 5 million is exactly 5% of net assets. The trustee may stop or continue to set aside 1% of annual net income, or RMB 20,000. One fen less in the reserve would leave the trustee below the threshold.
+
+The investment manager must still set aside 20% of the RMB 100,000 in management fees collected this period. The two amounts happen to equal RMB 20,000 each, but the parties and calculation bases differ.
+
 ## Book credits and cash funding in public-sector occupational annuities
 
 On an individual contribution base of CNY 10,000, the CNY 400 employee contribution is cash-backed in both kinds of unit. The CNY 800 unit credit is initially booked and funded before retirement as prescribed for a fully fiscally funded unit. It is cash-backed directly for other units. These are two posting paths, not a defect. [Provisions and scope](legal-mapping.md)

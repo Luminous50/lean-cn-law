@@ -111,6 +111,7 @@ class LaborSnapshotTests(unittest.TestCase):
         "trade_union_law_interp": 8,
         "work_injury_admin_interp": 10,
         "occupational_annuity_measures": 17,
+        "pension_fund_investment": 72,
         "public_institution_personnel_interp": 3,
         "enterprise_annuity_measures": 32,
         "women_workers_protection": 16,

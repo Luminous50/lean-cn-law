@@ -78,6 +78,7 @@ import CnLaw.Generated.MineralResourcesInterp
 import CnLaw.Generated.NationalAudit310
 import CnLaw.Generated.OccupationalAnnuityMeasures
 import CnLaw.Generated.OnlineConsumerInterp1
+import CnLaw.Generated.PensionFundInvestment
 import CnLaw.Generated.PensionSystemTransition
 import CnLaw.Generated.PensionTransferMeasures
 import CnLaw.Generated.PensionTransferOpinions
@@ -214,6 +215,7 @@ import CnLaw.Semantics.OwnersBallots
 import CnLaw.Semantics.OwnersVoting
 import CnLaw.Semantics.PensionAccountAbroad
 import CnLaw.Semantics.PensionBenefitLocation
+import CnLaw.Semantics.PensionFundReserves
 import CnLaw.Semantics.PensionSystemTransition
 import CnLaw.Semantics.PerformanceDeposit
 import CnLaw.Semantics.PersonalInjuryDamages

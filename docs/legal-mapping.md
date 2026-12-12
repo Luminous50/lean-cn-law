@@ -1078,6 +1078,17 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 适用边界：与既有 `CompanyLaw.lean` 第 214 条第 3 款转增资本 25% 留存底线互不重叠；以注册资本为正、经审计财务数据及财资〔2025〕101 号可补亏资本公积金净额范围经外部核实为前提；决议程序、债权人公告/附注披露、第 210 条第 4 款分红比例约定及第 211、226 条违规责任另行核定，不新增 `SEMANTIC_FAULTS`。
 
+## 基本养老保险基金投资管理办法第 29、44 条
+
+[国务院国发〔2015〕48号（财政部刊载）](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201508/t20150824_1431696.htm)依第 72 条自 2015 年 8 月 17 日印发之日起施行。[语料](../corpus/pension_fund_investment.md)覆盖全文。[规则模型](../CnLaw/Semantics/PensionFundReserves.lean)适用于第 2 条范围内的基本养老保险基金委托投资。
+
+| 条款 | 计提规则 | Lean 核验 |
+|---|---|---|
+| 第 29 条 | 投资管理机构按当期收取管理费的 20% 提取，用于弥补委托投资资产的投资损失。只输入实收管理费，不推算第 42、43 条的费率。 | `manager_rate`、`manager_zero_iff` |
+| 第 44 条第 1 款 | 受托机构按年度净收益的 1% 提取，用于弥补养老基金投资亏损。判断时的准备金余额乘 20 达到或超过资产净值即可停提，继续计提仍可选。 | `accrue_always`、`stop_iff`、`denied_iff`、`first_eligible_fen`、`independent_at_threshold` |
+
+输入以分计，限正资产净值和非负年度净收益。输出以百分之一分计，停提申请不符合条件返回 `none`，与零收益按比例计提的 `some 0` 区分。模型不处理亏损年度、入账舍入、期内跨越门槛的分段处理或第 44 条第 2 款的投资运营、记账与归属。此处仅核验规则。
+
 ## 机关事业单位职业年金办法第 4、6、7 条
 
 国办发〔2015〕18 号于 2015 年 3 月 27 日印发，财政部于 2015 年 4 月 6 日公布。依第 16 条，自 2014 年 10 月 1 日起实施。锁定语料收录 17 条正文，生成骨架为 `CnLaw.Generated.OccupationalAnnuityMeasures`。[财政部原文](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201504/t20150406_1213145.htm) · [锁定语料](../corpus/occupational_annuity_measures.md) · [Lean 模型](../CnLaw/Semantics/OccupationalAnnuity.lean) · [认领 #322](https://github.com/lean-cn-law/lean-cn-law/issues/322)
