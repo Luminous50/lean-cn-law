@@ -3000,3 +3000,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Criminal Law, Arts. 76–77
+#print axioms CnLaw.Semantics.CriminalProbation.new_iff
+#print axioms CnLaw.Semantics.CriminalProbation.omitted_iff
+#print axioms CnLaw.Semantics.CriminalProbation.crime_consequence
+#print axioms CnLaw.Semantics.CriminalProbation.last_discovery
+#print axioms CnLaw.Semantics.CriminalProbation.late_discovery
+#print axioms CnLaw.Semantics.CriminalProbation.original_iff
+#print axioms CnLaw.Semantics.CriminalProbation.breach_outside_iff
+#print axioms CnLaw.Semantics.CriminalProbation.last_prohibition
+#print axioms CnLaw.Semantics.CriminalProbation.minor_like_clear
+#print axioms CnLaw.Semantics.CriminalProbation.plan_available_iff
