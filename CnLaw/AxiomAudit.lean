@@ -7,6 +7,19 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Company Law, Article 227: capital increases.
+#print axioms CnLaw.Semantics.CompanyCapitalIncrease.source_locations_exist
+#print axioms CnLaw.Semantics.CompanyCapitalIncrease.outside_iff
+#print axioms CnLaw.Semantics.CompanyCapitalIncrease.empty_roster
+#print axioms CnLaw.Semantics.CompanyCapitalIncrease.limited_iff
+#print axioms CnLaw.Semantics.CompanyCapitalIncrease.agreement_iff
+#print axioms CnLaw.Semantics.CompanyCapitalIncrease.new_share_sources
+#print axioms CnLaw.Semantics.CompanyCapitalIncrease.unpaid_invariant
+#print axioms CnLaw.Semantics.CompanyCapitalIncrease.quotas_conserved
+#print axioms CnLaw.Semantics.CompanyCapitalIncrease.individual_quota
+#print axioms CnLaw.Semantics.CompanyCapitalIncrease.equal_subscriptions
+#print axioms CnLaw.Semantics.CompanyCapitalIncrease.fractional_fen
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff

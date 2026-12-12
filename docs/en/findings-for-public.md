@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Do equal subscriptions give equal priority amounts in a capital increase?
+
+A and B each subscribed RMB 1 million but paid RMB 300,000 and RMB 700,000 respectively. Their limited liability company increases registered capital by RMB 200,000. On equal terms, absent special issuance restrictions or a unanimous agreement departing from proportional priority, A has priority for RMB 60,000 and B for RMB 140,000. Changing only unpaid amounts leaves both figures unchanged. If a company limited by shares issues new shares to increase capital, the same figures give neither shareholder automatic priority. Check the articles of association and shareholders’ meeting resolutions for a grant. [Company Law Article 227 rule check](../../CnLaw/Semantics/CompanyCapitalIncrease.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
