@@ -6206,3 +6206,20 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_status_expired_iff
 #print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_start_and_end_concrete
 #print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_ground_and_none_concrete
+
+-- 《民法典》婚姻家庭编离婚后子女抚养年龄分期原则与父母子女关系不变量（第 1084 条）
+#print axioms CnLaw.Semantics.CustodyAgePrinciples.art1084_relation_invariant_under_divorce_and_custodian
+#print axioms CnLaw.Semantics.CustodyAgePrinciples.art1084_age_tier_partition_conserved
+#print axioms CnLaw.Semantics.CustodyAgePrinciples.art1084_under_two_iff
+#print axioms CnLaw.Semantics.CustodyAgePrinciples.art1084_two_to_seven_iff
+#print axioms CnLaw.Semantics.CustodyAgePrinciples.art1084_eight_or_older_iff
+#print axioms CnLaw.Semantics.CustodyAgePrinciples.art1084_age_none_unknown
+#print axioms CnLaw.Semantics.CustodyAgePrinciples.art1084_mother_principle_iff
+#print axioms CnLaw.Semantics.CustodyAgePrinciples.art1084_court_best_interest_iff
+#print axioms CnLaw.Semantics.CustodyAgePrinciples.art1084_respect_wish_iff
+#print axioms CnLaw.Semantics.CustodyAgePrinciples.art1084_mother_principle_and_wish_disjoint
+#print axioms CnLaw.Semantics.CustodyAgePrinciples.art1084_resolve_under_two
+#print axioms CnLaw.Semantics.CustodyAgePrinciples.art1084_resolve_two_to_seven_no_agreement
+#print axioms CnLaw.Semantics.CustodyAgePrinciples.art1084_resolve_eight_or_older_no_agreement
+#print axioms CnLaw.Semantics.CustodyAgePrinciples.art1084_age_one_vs_two_concrete
+#print axioms CnLaw.Semantics.CustodyAgePrinciples.art1084_age_seven_vs_eight_and_none_concrete
