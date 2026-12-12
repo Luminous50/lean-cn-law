@@ -1490,6 +1490,14 @@ In [`CrossLocalMinimumWage`](../../CnLaw/Semantics/CrossLocalMinimumWage.lean), 
 
 For hypothetical monthly rates of CNY 2,500 at the place of performance and CNY 2,800 at the registered place, select CNY 2,500 if the absence of such an agreement is established and CNY 2,800 if the agreement is established. If the registered-place rate is CNY 2,400, select CNY 2,500 even with an agreement. This section verifies the existing rule and reports no new defect or amendment proposal.
 
+## Work injury insurance liability with concurrent employers
+
+[SPC Provisions on Administrative Cases Concerning Work Injury Insurance](https://www.court.gov.cn/fabu/xiangqing/6775.html), Fa Shi [2014] No. 9, effective 1 September 2014, Article 3(1), item (1). In the [Lean module](../../CnLaw/Semantics/WorkInjuryMultipleEmployers.lean), `source_exists` checks path `[1, 1]` in Article 3 of the [existing corpus](../../corpus/work_injury_admin_interp.md).
+
+- `responsible_iff` identifies the employer whose designation by the social insurance administration the court must uphold. The model returns B exactly when a work injury accident is confirmed, the worker was working for B at that moment and concurrent employment with B and at least one other employer is confirmed. Numbers identify employers only.
+- `only_assigned_employer` proves that even with additional employers the result is B alone, excluding A and joint allocation.
+- `pending_iff` covers all unresolved cases. Duplicate records cannot establish a second employer. An unconfirmed work injury, insufficient employment evidence, no employer task, an ambiguous assignment or a task for an unlisted employer yields `none`. This leaves liability open under other rules. Fact-finding is external. Items (2)–(5), recourse and benefit payments are outside scope.
+
 ## Work injury recognition filing periods and overlapping delays
 
 The 2010 revision of the Regulation on Work Injury Insurance took effect on 1 January 2011. The corpus contains all of Article 17, and the model checks only its first two paragraphs. The SPC Provisions on Administrative Cases Concerning Work Injury Insurance (SPC Interpretation [2014] No. 9) took effect on 1 September 2014. The model reuses the existing corpus for Article 7. It does not decide which version applies to a historical case. [Regulation, Article 17](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610) · [State Council Order No. 586](https://www.moj.gov.cn/pub/sfbgw/zcjd/201012/t20101224_389943.html) · [SPC Provisions, Article 7](https://www.court.gov.cn/fabu/xiangqing/6775.html) · [Regulation excerpt](../../corpus/work_injury_regulation_article_17.md) · [SPC corpus](../../corpus/work_injury_admin_interp.md)

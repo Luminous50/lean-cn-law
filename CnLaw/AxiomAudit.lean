@@ -7,6 +7,12 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Work injury administrative cases, Article 3(1)(1).
+#print axioms CnLaw.Semantics.WorkInjuryMultipleEmployers.source_exists
+#print axioms CnLaw.Semantics.WorkInjuryMultipleEmployers.responsible_iff
+#print axioms CnLaw.Semantics.WorkInjuryMultipleEmployers.pending_iff
+#print axioms CnLaw.Semantics.WorkInjuryMultipleEmployers.only_assigned_employer
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff

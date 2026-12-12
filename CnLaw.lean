@@ -270,6 +270,7 @@ import CnLaw.Semantics.WillFormalityRequirements
 import CnLaw.Semantics.WorkInjuryFilingPeriod
 import CnLaw.Semantics.WorkInjuryFortyEightHours
 import CnLaw.Semantics.WorkInjuryFundAdvance
+import CnLaw.Semantics.WorkInjuryMultipleEmployers
 import CnLaw.Semantics.WorkInjuryRetirementSupplement
 
 /-!
