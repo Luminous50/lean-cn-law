@@ -2489,6 +2489,15 @@ import CnLaw
 #print axioms CnLaw.Generated.shanghai_resident_pension_implementation_increasing_ok
 #print axioms CnLaw.Generated.shanghai_resident_pension_subsidy_numbering_ok
 #print axioms CnLaw.Generated.shanghai_resident_pension_subsidy_increasing_ok
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionInterest.pending_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionInterest.next_month
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionInterest.december
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionInterest.zero_rate
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionInterest.version_window
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionInterest.full_year
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionInterest.rounding_least
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionInterest.rounding_edges
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionInterest.september_example
 #print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.subsidy_none_iff
 #print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.annual_tier_positive
 #print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.same_tier_boundary
