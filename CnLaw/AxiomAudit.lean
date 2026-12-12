@@ -2938,3 +2938,20 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_none_not_zero
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective
+
+-- Guangdong maternity allowance, Articles 6, 9, 21 and 33.
+#print axioms CnLaw.Semantics.GuangdongMaternity.active_iff
+#print axioms CnLaw.Semantics.GuangdongMaternity.start_excluded
+#print axioms CnLaw.Semantics.GuangdongMaternity.stop_included
+#print axioms CnLaw.Semantics.GuangdongMaternity.after_stop
+#print axioms CnLaw.Semantics.GuangdongMaternity.allowance_some_iff
+#print axioms CnLaw.Semantics.GuangdongMaternity.allowance_none_iff
+#print axioms CnLaw.Semantics.GuangdongMaternity.average_none_iff
+#print axioms CnLaw.Semantics.GuangdongMaternity.recipient_missing
+#print axioms CnLaw.Semantics.GuangdongMaternity.recipient_independent
+#print axioms CnLaw.Semantics.GuangdongMaternity.recipient_amount
+#print axioms CnLaw.Semantics.GuangdongMaternity.thirty_days
+#print axioms CnLaw.Semantics.GuangdongMaternity.employee_base
+#print axioms CnLaw.Semantics.GuangdongMaternity.new_employer_base
+#print axioms CnLaw.Semantics.GuangdongMaternity.medical_only
+#print axioms CnLaw.Semantics.GuangdongMaternity.examples_2026

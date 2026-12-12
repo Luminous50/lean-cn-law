@@ -1165,6 +1165,10 @@ Rule verification. With the schedule confirmed to apply and the same RMB 139,000
 
 This verifies the existing rule. An employer must provide two hours within working time each day for a worker breastfeeding both ten-month-old twins and must not extend her working hours or schedule night work. Breastfeeding one infant under one gives one hour. The model no longer triggers Article 9 protection once the infant turns one and no other infant qualifies. [Provisions, proofs and scope](legal-mapping.md#breastfeeding-work-schedules-and-time-for-multiple-births)
 
+## Guangdong maternity allowance during receipt of unemployment benefits
+
+Suppose the unemployment insurance fund first contributed in December 2025. At childbirth in January 2026 the claimant still receives unemployment benefits and coverage has taken effect. Assume the enrollment area's average monthly wage for employees of urban units across all sectors was CNY 9,000 in 2024 and CNY 9,600 in 2025. For 30 approved days the calculation uses 2024 and gives 9,000 ÷ 30 × 30 = CNY 9,000. Changes to the 2025 figure or former employer records have no effect. The 30 days are a test input only. The model does not set statutory leave.
+
 ## Ten Newly Proved Findings from the 300-Statute National Semantic Sweep
 
 During Stage III's multi-model semantic sweep across all 300 live PRC national laws (23,257 articles), followed by deterministic verbatim quotation checks and cross-model adversarial screening, ten representative statutory issues—every one independently surfaced by both reasoning models and confirmed as high-priority in blind adversarial screening—have been formally verified with Lean 4.36.0 counterexample and amendment-patch proofs (27 public theorems, zero `sorry`, standard axioms only):
