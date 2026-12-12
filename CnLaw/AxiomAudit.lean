@@ -3000,3 +3000,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Civil Code, Articles 303–304: partition of co-owned property.
+#print axioms CnLaw.Semantics.CoOwnershipPartition.request_iff
+#print axioms CnLaw.Semantics.CoOwnershipPartition.binding_iff
+#print axioms CnLaw.Semantics.CoOwnershipPartition.unclear_eq_absent
+#print axioms CnLaw.Semantics.CoOwnershipPartition.fixedTerm_request_iff
+#print axioms CnLaw.Semantics.CoOwnershipPartition.blocked_iff
+#print axioms CnLaw.Semantics.CoOwnershipPartition.pending_iff
+#print axioms CnLaw.Semantics.CoOwnershipPartition.agreed_iff
+#print axioms CnLaw.Semantics.CoOwnershipPartition.inKind_iff
+#print axioms CnLaw.Semantics.CoOwnershipPartition.proceeds_iff
+#print axioms CnLaw.Semantics.CoOwnershipPartition.fallback_iff
+#print axioms CnLaw.Semantics.CoOwnershipPartition.fixedTerm_inKind_iff
+#print axioms CnLaw.Semantics.CoOwnershipPartition.duringTerm_diminution

@@ -1220,3 +1220,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Does the right to request partition require division in kind? (Civil Code Arts. 303–304)
+
+Two co-owners by shares agree to keep the property undivided for five years to preserve co-ownership. In year two, either may request partition if a serious reason makes it necessary. Even if the property is divisible, when division would reduce its value and the parties cannot agree on a method, they must divide the monetary equivalent or the proceeds of auction or sale. Without a serious reason, the restriction still binds the requesting party.
+
+`CoOwnershipPartition` verifies eligibility and the conditions for the statutory methods. The model imposes no fallback method while negotiations continue or once a method has been agreed. This example verifies existing rules and adds no defect entry.

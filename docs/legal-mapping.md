@@ -1947,3 +1947,16 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 591 条第 2 款：防止损失扩大支出的合理费用由违约方负担、`Option Nat` 兜底与违约方负担守恒 | `breacherMitigationCostFen`, `breacherTotalBurdenFen` | `art591_cost_some_passthrough`, `art591_cost_none_zero`, `art591_total_burden_conserved` |
 
 **建模边界：**何者为「适当措施」的裁量认定、未采取适当措施与损失扩大之间因果关系的举证与认定、损失数额与扩大数额的事实核定、减损费用的合理性认定与数额核定，均属外部事实认定，不在本模块建模。与同批 `UnforeseeableDamagesCap`（第 584 条可预见性上限）分工：第 584 条划定违约方赔偿责任的上限，本模块在该上限之内再行减损切割，两模块先后衔接、条文不重叠。与既有 `ContractTermination`（第 563–566 条）分工：解除权成立与解除后果由他模块建模，本模块仅以违约已发生为前提，不处理解除。第 592 条双方违约与有过失的酌减亦不在本模块建模。金额以分（fen）计量；日期以日序号自然数表示；第 591 条不含期间规则，期间口径与 `CivilTimeLimits.lean` 一致（第 201 条次日起算、闭区间），第 200–204 条末日规则已被该模块参数化为 `Calendar` 输入，与本模块无交叉。
+
+## 共有物分割请求与分割方式（民法典第 303、304 条）
+
+[《中华人民共和国民法典》官方全文](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html)（2020 年 5 月 28 日通过，2021 年 1 月 1 日施行），对照 `corpus/civil_code_property.md`。下表对应 `CnLaw/Semantics/CoOwnershipPartition.lean`，复用 `CoOwnershipPreemption.CoOwnershipKind`。
+
+| 条款 | 单方请求路径上的判断 | 定理 |
+|---|---|---|
+| 第 303 条 | 为维持共有关系订立的不得分割约定仍有约束力时，须有重大理由需要分割。没有约定或约定不明确时，按份共有人可随时请求，共同共有人须共有基础丧失或有重大理由需要分割。 | `request_iff`、`binding_iff`、`unclear_eq_absent` |
+| 第 303 条的定期约定示例 | `fixedTerm` 自约定起算，以已满的完整约定年度计。零期限或期限届满且无后续约定时回到一般规则。 | `fixedTerm_request_iff` |
+| 第 303 条与第 304 条第 1 款 | 请求受限时停止这条路径。可请求时区分方式协商未决、已达成协议和协商不成，只有最后一种进入法定方式判断。 | `blocked_iff`、`pending_iff`、`agreed_iff`、`fallback_iff` |
+| 第 304 条第 1 款 | 进入法定方式判断后，可以分割且不会减损价值时应实物分割。难以分割或会减损价值时应分割折价或者拍卖、变卖取得的价款。 | `inKind_iff`、`proceeds_iff`、`fixedTerm_inKind_iff`、`duringTerm_diminution` |
+
+约定效力、重大理由、共有基础、可分性及减值均由外部认定。可分性按可以分割与难以分割两类已认定事实输入。模型不处理特别规定、另行合意分割、具体变价方式或分配比例。第 303 条末句规定分割造成其他共有人损害时应赔偿，第 304 条第 2 款规定分得物有瑕疵时其他共有人应分担损失。两项后果均未建模，也不作为请求或方式的前提。
