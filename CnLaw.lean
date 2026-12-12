@@ -198,6 +198,7 @@ import CnLaw.Semantics.Legislation.Supervision
 import CnLaw.Semantics.LiquidatedDamagesAdjustment
 import CnLaw.Semantics.LostPropertyAcquisition
 import CnLaw.Semantics.MedicalLeave
+import CnLaw.Semantics.MigrantWageSuccession
 import CnLaw.Semantics.MixedJointGuarantee
 import CnLaw.Semantics.MortgagePriority
 import CnLaw.Semantics.MultipleTortfeasors

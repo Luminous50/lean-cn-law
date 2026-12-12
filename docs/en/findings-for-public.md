@@ -1103,3 +1103,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Can an oral agreement let the new company settle wage arrears after a merger?
+
+No. Under Article 21 of the Regulations on Ensuring Wage Payments to Migrant Workers, the employer must settle arrears before a merger or division. For example, even if the new company succeeds to the original employer’s rights and obligations, it may settle CNY 30,000 in arrears under this exception only with the migrant worker’s written agreement to that arrangement. [Article 21](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=449)

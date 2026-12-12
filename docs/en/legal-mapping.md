@@ -1807,3 +1807,15 @@ Executable regression script wired into `scripts/verify.py`:
 - **SPC Guiding Case No. 18** (*ZTE Hangzhou v. Wang Peng*, `(2011) Hang Bin Min Chu Zi No. 885`): official holding establishes that bottom-tier performance ranking (Grade C combining C1+C2 at 10%) does not equal incompetence under Art. 40(2); under explicit reconstruction assumptions (6 counted years, prior severance = `1N`, implied sales-inclusive average wage RMB `6,099.38` below 3× Hangzhou average, noting published text gives basic wage RMB `3,840` without commission breakdown), verifies `2N` conservation and consistency with the adjudicated remaining balance of RMB `36,596.28`;
 - **SPC Guiding Case No. 183** (*Fang Yue v. MetLife*, `(2018) Hu 02 Min Zhong No. 11292`, decided `2019-03-04`): official holding covers year-end bonus entitlement upon non-fault dismissal; replays the judgment's 5-month post-expiry non-renewal double-wage difference RMB `192,500` (noting numerical agreement with `doubleWagePenaltyMonths 6 = 5` while distinguishing Art. 82(1) onboarding from post-expiry renewal practice), and adds a supplementary post-2019 separate-tax analysis (`Caishui [2018] No. 164`) of the awarded pre-tax RMB `138,600` bonus (net RMB `124,950` vs. the `144,000 → 144,001` RMB cliff, clearly marked as supplementary analysis rather than adjudicated net pay);
 - **SPC interpretation replays**: exercises key boundaries in `CivilCodeTimeEffect` (Arts. 5, 23, 25, 27) and `BridePriceRules` (Arts. 4, 5 and Family Interp. I Art. 5).
+
+## Migrant workers’ wage arrears before a merger or division
+
+Article 21 of the Regulations on Ensuring Wage Payments to Migrant Workers, promulgated by State Council Order No. 724 on December 30, 2019, effective May 1, 2020. [Official text](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=449) · [Corpus](../../corpus/migrant_worker_wage_payment_regulation.md#L85) · [Lean model](../../CnLaw/Semantics/MigrantWageSuccession.lean)
+
+For a merger or division known to fall under Article 21, `assess` checks one proposal for one worker and one debt. Amounts are in integer fen. An unknown amount requires review. Zero means no arrears. For any positive amount, including one fen, the following rules apply.
+
+- The proposed employer may pay the full amount only if the worker has agreed in writing to this arrangement and that employer succeeds to the original employer’s rights and obligations after the merger or division (`successor_may_clear_iff`).
+- If either condition is known to fail, the original employer must settle the arrears in full in accordance with law before the merger or division takes effect (`clear_before_iff`). An oral agreement alone or unilateral written notice is insufficient.
+- If neither condition has been ruled out and at least one remains unknown, the proposal requires review (`needs_review_iff`).
+
+For CNY 30,000 (3,000,000 fen) in arrears, an oral agreement alone fails even if the new company is a confirmed successor. With the worker’s written agreement, that successor may pay. The model determines neither actual payment nor ultimate liability for unpaid debt after the transaction.

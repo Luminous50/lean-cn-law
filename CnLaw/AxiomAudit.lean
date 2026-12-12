@@ -2820,3 +2820,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+
+-- Migrant worker wage arrears on merger or division, Article 21
+#print axioms CnLaw.Semantics.MigrantWageSuccession.no_arrears_iff
+#print axioms CnLaw.Semantics.MigrantWageSuccession.clear_before_iff
+#print axioms CnLaw.Semantics.MigrantWageSuccession.successor_may_clear_iff
+#print axioms CnLaw.Semantics.MigrantWageSuccession.needs_review_iff
+#print axioms CnLaw.Semantics.MigrantWageSuccession.oral_only
+#print axioms CnLaw.Semantics.MigrantWageSuccession.one_fen

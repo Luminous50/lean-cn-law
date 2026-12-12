@@ -92,6 +92,16 @@ private def showArbitrationFinality : IO Unit := do
     let above := { wages with awardedFen := wages.awardedFen + extra }
     IO.println s!"      工资增至 {formatFen above.awardedFen}，该项金额条件：{showCheck (itemWithinCap minimum above)}；经济补偿项仍{showCheck (itemWithinCap minimum compensation)}"
 
+open CnLaw.Semantics.MigrantWageSuccession in
+private def showWageSuccession : IO Unit := do
+  let wages := some 3_000_000
+  let .clearBefore due := assess wages (some false) (some true)
+    | throw (IO.userError "仅口头约定不能适用第21条例外")
+  let .successorMayClear permitted := assess wages (some true) (some true)
+    | throw (IO.userError "书面协商一致且承继权利义务时应允许承继单位清偿")
+  IO.println "《保障农民工工资支付条例》第21条（已核实新公司承继权利和义务）"
+  IO.println s!"    - 仅口头约定，应在合并或分立前清偿 {formatFen due}。与农民工书面协商一致时，可由承继单位清偿 {formatFen permitted}。"
+
 open CnLaw.Semantics.ConstructionWageAdvance in
 private def showConstructionWageAdvance : IO Unit := do
   let wages := some 10_000_000
@@ -702,6 +712,7 @@ def main : IO Unit := do
   IO.println s!"    - 省级收入基准缺失：{describeMedical (assessMedical { pensionCase 4_000_001 0 with income := none })}"
   IO.println ""
   showArbitrationFinality
+  showWageSuccession
   showConstructionWageAdvance
   let allowance := 500_000
   for pension in [420_000, 500_000, 550_000] do
