@@ -73,6 +73,7 @@ import CnLaw.Generated.LegalAidLaw
 import CnLaw.Generated.LegislationLaw
 import CnLaw.Generated.LegislationLaw2015
 import CnLaw.Generated.MedicalLeaveRegulation
+import CnLaw.Generated.MedicalSecurityFundRegulation
 import CnLaw.Generated.MigrantWorkerWagePaymentRegulation
 import CnLaw.Generated.MineralResourcesInterp
 import CnLaw.Generated.NationalAudit310
@@ -198,6 +199,7 @@ import CnLaw.Semantics.Legislation.Supervision
 import CnLaw.Semantics.LiquidatedDamagesAdjustment
 import CnLaw.Semantics.LostPropertyAcquisition
 import CnLaw.Semantics.MedicalLeave
+import CnLaw.Semantics.MedicalProxyPurchase
 import CnLaw.Semantics.MixedJointGuarantee
 import CnLaw.Semantics.MortgagePriority
 import CnLaw.Semantics.MultipleTortfeasors

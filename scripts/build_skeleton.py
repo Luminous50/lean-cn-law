@@ -49,6 +49,7 @@ MODULE_NAMES: Dict[str, str] = {
     "shanghai_resident_pension_implementation": "ShanghaiResidentPensionImplementation",
     "shanghai_resident_pension_subsidy": "ShanghaiResidentPensionSubsidy",
     "social_insurance_law": "SocialInsuranceLaw",
+    "medical_security_fund_regulation": "MedicalSecurityFundRegulation",
     "enterprise_pension_survivor_measures": "EnterprisePensionSurvivorMeasures",
     "occupational_annuity_measures": "OccupationalAnnuityMeasures",
     "social_insurance_law_implementation": "SocialInsuranceLawImplementation",

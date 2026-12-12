@@ -1103,3 +1103,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Whose proof of identity does a daughter need to buy medicine for a parent?
+
+When special circumstances make it necessary for an insured parent to entrust a daughter with buying medicine, the parent’s proof of identity alone leaves the daughter’s proof missing. Supplying hers completes the pair required by Article 17(2). Kinship cannot replace either document. At a designated retail pharmacy, [Article 21 of the pharmacy measures](https://www.nhsa.gov.cn/art/2021/1/8/art_173_10988.html) specifically requires showing both identity cards.
+
+Missing proof alone does not establish impersonation, and a complete pair cannot override established impersonation. This check covers purchase identification under [Article 17 of the regulation](https://jdjc.mof.gov.cn/fgzd/202206/t20220614_3817705.htm). It does not decide reimbursement.

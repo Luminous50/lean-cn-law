@@ -139,11 +139,13 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
 open CnLaw.Semantics.MixedJointGuarantee in
+open CnLaw.Semantics.MedicalProxyPurchase in
 def main : IO Unit := do
   IO.println ""
   IO.println "======================================================================"
   IO.println "  lean-cn-law 中国法律 Lean 4 形式化核验与立法漏洞审计报告"
   IO.println "======================================================================"
+  IO.println s!"医保代购（条例第17条）：仅参保人证明 {repr (check (.entrusted true) ⟨true, false⟩)}，补交受托女儿证明 {repr (check (.entrusted true) ⟨true, true⟩)}"
 
   let allSections := allStatutes.flatMap (·.sections)
   let numbered := allSections.filter (·.articleNo > 0)

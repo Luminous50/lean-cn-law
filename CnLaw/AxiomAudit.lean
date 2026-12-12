@@ -2820,3 +2820,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+-- Medical security fund regulation, Article 17(1)–(2)
+#print axioms CnLaw.Generated.medical_security_fund_regulation_numbering_ok
+#print axioms CnLaw.Generated.medical_security_fund_regulation_increasing_ok
+#print axioms CnLaw.Semantics.MedicalProxyPurchase.credentialDuties_iff
+#print axioms CnLaw.Semantics.MedicalProxyPurchase.complete_iff
+#print axioms CnLaw.Semantics.MedicalProxyPurchase.missing_iff
+#print axioms CnLaw.Semantics.MedicalProxyPurchase.scope_iff
+#print axioms CnLaw.Semantics.MedicalProxyPurchase.supply_agent
