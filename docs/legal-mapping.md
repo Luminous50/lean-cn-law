@@ -5177,3 +5177,19 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 1183 条：第一款人身权益与第二款特定物两则具体算例 | `classifyMoralDamages`, `canClaimMoralDamages`, `awardedMoralDamagesFen`, `unrecoveredClaimFen` | `art1183_track1_and_legal_person_concrete`, `art1183_track2_fault_boundary_concrete` |
 
 **建模边界：**本模块不建模“严重精神损害”的个案事实认定标准、“具有人身意义的特定物”的司法识别、故意与重大过失及一般过失的证据评价，亦不建模精神损害赔偿具体数额的自由裁量及违约责任项下精神损害赔偿竞合（第 996 条）。与既有 `LiabilityBoundaries.lean`（第 1176、1198、1217 条）及 `PersonalInjuryDamages.lean`（人身损害财产性赔偿计算）条文不重叠、分工互补。
+
+---
+
+## 《民法典》新闻报道与舆论监督名誉权免责抗辩及合理核实义务六项因素（`CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean`）
+
+语料依据：`corpus/civil_code_personality.md`（第一千零二十五条、第一千零二十六条，第 137–157 行，全条逐字引用）。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1025 条第（一）至（三）项：三项法定除外情形编号、互斥性与触发/未触发计数守恒 | `DisqualifyingException`, `exceptionItemNumber`, `allDisqualifyingExceptions`, `ExceptionProfile`, `item2Triggered`, `triggeredExceptionCount`, `untriggeredExceptionCount` | `art1025_three_exceptions_conserved`, `art1025_exception_item_injective`, `art1025_exception_partition_conserved` |
+| 第 1026 条第（一）至（六）项：合理核实义务六项考量因素编号、互斥性、计数守恒与全六项审查充要条件 | `VerificationFactor`, `factorItemNumber`, `allVerificationFactors`, `VerificationFactorsConsidered`, `consideredFactorCount`, `unconsideredFactorCount`, `allSixFactorsConsidered` | `art1026_six_factors_conserved`, `art1026_factor_item_injective`, `art1026_factor_partition_conserved`, `art1026_all_factors_iff_count_six` |
+| 第 1025 条：公共利益与新闻报道/舆论监督前提、三项除外逐项排除免责及全称充要条件 | `NewsDefenseCase`, `qualifiesForDefensePremise`, `hasAnyDisqualifyingException`, `isExemptFromCivilLiability` | `art1025_public_interest_required`, `art1025_news_or_supervision_required`, `art1025_item1_fabrication_strips_immunity`, `art1025_item2_unverified_untrue_strips_immunity`, `art1025_item3_insult_strips_immunity`, `art1025_immunity_iff` |
+| 第 1025 条：损害赔偿敞口（`Option Nat` 单位：分）、未主张数额保留 `none` 与免责清零敞口 | `exposedClaimCeilingFen` | `art1025_unspecified_damages_preserved_none`, `art1025_immune_bars_damages_exposure` |
+| 第 1025、1026 条：免责与三项除外算例、六项因素完整与缺项算例 | `isExemptFromCivilLiability`, `exposedClaimCeilingFen`, `allSixFactorsConsidered`, `consideredFactorCount` | `art1025_art1026_immunity_and_exceptions_concrete`, `art1026_six_factors_concrete` |
+
+**建模边界：**本模块不建模“公共利益”的实体边界、“严重失实”的事实认定、“侮辱性言辞”的语义评价，亦不建模第 1026 条六项考量因素在个案中的综合权衡与举证责任分配，不建模文学艺术作品名誉侵权（第 1027 条）、媒体更正删除义务（第 1028 条）及信用评价异议（第 1029 条）。与既有 `PortraitLicence.lean`（第 1022–1023 条）及 `PersonalNotice.lean` 条文不重叠、分工互补。

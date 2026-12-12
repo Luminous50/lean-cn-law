@@ -6600,3 +6600,22 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.MoralDamages.art1183_fen_conservation
 #print axioms CnLaw.Semantics.MoralDamages.art1183_track1_and_legal_person_concrete
 #print axioms CnLaw.Semantics.MoralDamages.art1183_track2_fault_boundary_concrete
+
+-- 《民法典》人格权编新闻报道与舆论监督名誉权免责抗辩及合理核实义务六项因素（第 1025、1026 条）
+#print axioms CnLaw.Semantics.ReputationNewsDefense.art1025_three_exceptions_conserved
+#print axioms CnLaw.Semantics.ReputationNewsDefense.art1025_exception_item_injective
+#print axioms CnLaw.Semantics.ReputationNewsDefense.art1026_six_factors_conserved
+#print axioms CnLaw.Semantics.ReputationNewsDefense.art1026_factor_item_injective
+#print axioms CnLaw.Semantics.ReputationNewsDefense.art1025_exception_partition_conserved
+#print axioms CnLaw.Semantics.ReputationNewsDefense.art1026_factor_partition_conserved
+#print axioms CnLaw.Semantics.ReputationNewsDefense.art1026_all_factors_iff_count_six
+#print axioms CnLaw.Semantics.ReputationNewsDefense.art1025_public_interest_required
+#print axioms CnLaw.Semantics.ReputationNewsDefense.art1025_news_or_supervision_required
+#print axioms CnLaw.Semantics.ReputationNewsDefense.art1025_item1_fabrication_strips_immunity
+#print axioms CnLaw.Semantics.ReputationNewsDefense.art1025_item2_unverified_untrue_strips_immunity
+#print axioms CnLaw.Semantics.ReputationNewsDefense.art1025_item3_insult_strips_immunity
+#print axioms CnLaw.Semantics.ReputationNewsDefense.art1025_immunity_iff
+#print axioms CnLaw.Semantics.ReputationNewsDefense.art1025_unspecified_damages_preserved_none
+#print axioms CnLaw.Semantics.ReputationNewsDefense.art1025_immune_bars_damages_exposure
+#print axioms CnLaw.Semantics.ReputationNewsDefense.art1025_art1026_immunity_and_exceptions_concrete
+#print axioms CnLaw.Semantics.ReputationNewsDefense.art1026_six_factors_concrete

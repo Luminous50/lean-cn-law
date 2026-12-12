@@ -5153,3 +5153,19 @@ Corpus source: `corpus/civil_code_tort.md` (Art. 1183, lines 63-65, quoted verba
 | Art. 1183: concrete `decide` examples for Track 1 and Track 2 boundaries | `classifyMoralDamages`, `canClaimMoralDamages`, `awardedMoralDamagesFen`, `unrecoveredClaimFen` | `art1183_track1_and_legal_person_concrete`, `art1183_track2_fault_boundary_concrete` |
 
 **Scope boundaries:** Not modeled: case-by-case factual standards for serious mental distress, judicial identification of specific objects with personal significance, evidentiary grading of fault degrees, discretionary quantification of moral damages, or contractual concurrence under Art. 996. Non-overlapping and complementary to `LiabilityBoundaries.lean` (Arts. 1176, 1198, 1217) and `PersonalInjuryDamages.lean` (pecuniary bodily-injury compensation).
+
+---
+
+## Civil Code News Reporting Reputation Defense and Six Verification Factors (`CnLaw/Semantics/CivilCommercial/PersonalityRights/ReputationNewsDefense.lean`)
+
+Corpus source: `corpus/civil_code_personality.md` (Arts. 1025-1026, lines 137-157, quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1025(1)-(3): three disqualifying exceptions, mutual exclusivity, and triggered/untriggered count conservation | `DisqualifyingException`, `exceptionItemNumber`, `allDisqualifyingExceptions`, `ExceptionProfile`, `item2Triggered`, `triggeredExceptionCount`, `untriggeredExceptionCount` | `art1025_three_exceptions_conserved`, `art1025_exception_item_injective`, `art1025_exception_partition_conserved` |
+| Art. 1026(1)-(6): six reasonable-verification factors, mutual exclusivity, count conservation, and full-review biconditional | `VerificationFactor`, `factorItemNumber`, `allVerificationFactors`, `VerificationFactorsConsidered`, `consideredFactorCount`, `unconsideredFactorCount`, `allSixFactorsConsidered` | `art1026_six_factors_conserved`, `art1026_factor_item_injective`, `art1026_factor_partition_conserved`, `art1026_all_factors_iff_count_six` |
+| Art. 1025: public-interest and news/supervision premises, three immunity-stripping exceptions, and universal biconditional | `NewsDefenseCase`, `qualifiesForDefensePremise`, `hasAnyDisqualifyingException`, `isExemptFromCivilLiability` | `art1025_public_interest_required`, `art1025_news_or_supervision_required`, `art1025_item1_fabrication_strips_immunity`, `art1025_item2_unverified_untrue_strips_immunity`, `art1025_item3_insult_strips_immunity`, `art1025_immunity_iff` |
+| Art. 1025: exposed claim ceiling (`Option Nat` in fen), explicit `none` preservation, and immunity clearing exposure | `exposedClaimCeilingFen` | `art1025_unspecified_damages_preserved_none`, `art1025_immune_bars_damages_exposure` |
+| Arts. 1025-1026: concrete `decide` examples for immunity, exceptions, and six verification factors | `isExemptFromCivilLiability`, `exposedClaimCeilingFen`, `allSixFactorsConsidered`, `consideredFactorCount` | `art1025_art1026_immunity_and_exceptions_concrete`, `art1026_six_factors_concrete` |
+
+**Scope boundaries:** Not modeled: substantive boundaries of public interest, factual determination of serious untruth, semantic assessment of insulting language, case-by-case weighing of the six Art. 1026 factors and burden of proof, literary/artistic works (Art. 1027), media correction/deletion duties (Art. 1028), or credit evaluation objections (Art. 1029). Non-overlapping and complementary to `PortraitLicence.lean` (Arts. 1022-1023) and `PersonalNotice.lean`.
