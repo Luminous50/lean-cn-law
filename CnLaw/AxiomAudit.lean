@@ -1905,9 +1905,21 @@ import CnLaw
 #print axioms CnLaw.Generated.pension_system_transition_numbering_ok
 #print axioms CnLaw.Generated.pension_system_transition_increasing_ok
 
--- Shanghai enterprise employee transitional pension (2026 notice, Parts III–V).
+-- Shanghai special occupations and transitional pension (2026 notice, Parts I, III–V).
 #print axioms CnLaw.Generated.shanghai_enterprise_pension_notice_numbering_ok
 #print axioms CnLaw.Generated.shanghai_enterprise_pension_notice_increasing_ok
+#print axioms CnLaw.Semantics.ShanghaiSpecialWorkDuration.edition_and_path
+#print axioms CnLaw.Semantics.ShanghaiSpecialWorkDuration.longest_standard
+#print axioms CnLaw.Semantics.ShanghaiSpecialWorkDuration.last_month
+#print axioms CnLaw.Semantics.ShanghaiSpecialWorkDuration.missing_scope
+#print axioms CnLaw.Semantics.ShanghaiSpecialWorkDuration.invalid_day
+#print axioms CnLaw.Semantics.ShanghaiSpecialWorkDuration.excluded
+#print axioms CnLaw.Semantics.ShanghaiSpecialWorkDuration.missing_service
+#print axioms CnLaw.Semantics.ShanghaiSpecialWorkDuration.confirmed
+#print axioms CnLaw.Semantics.ShanghaiSpecialWorkDuration.no_service
+#print axioms CnLaw.Semantics.ShanghaiSpecialWorkDuration.height_and_underground
+#print axioms CnLaw.Semantics.ShanghaiSpecialWorkDuration.date_boundaries
+
 #print axioms CnLaw.Semantics.ShanghaiTransitionalPension.edition_window_matches
 #print axioms CnLaw.Semantics.ShanghaiTransitionalPension.components_exact
 #print axioms CnLaw.Semantics.ShanghaiTransitionalPension.rounding_least
