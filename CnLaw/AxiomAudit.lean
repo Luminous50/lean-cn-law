@@ -2665,6 +2665,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art29_single_fine_conservation
 #print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art37_apply_new_iff
 
+-- 广东省工伤保险条例第十条第一款第（三）项、第二款及第十一条
+#print axioms CnLaw.Semantics.GuangdongAcutePoisoning.statutoryBar_iff
+#print axioms CnLaw.Semantics.GuangdongAcutePoisoning.deemed_iff
+#print axioms CnLaw.Semantics.GuangdongAcutePoisoning.checkOtherRoutes_iff
+#print axioms CnLaw.Semantics.GuangdongAcutePoisoning.countyCanteen
+#print axioms CnLaw.Semantics.GuangdongAcutePoisoning.outpatientOnly
+
 -- 《工伤保险条例》第十五条第一款第（一）项48小时视同工伤悬崖与第十四条第（六）项上下班途中三要素（含第十六条第（一）项故意犯罪排除及法释〔2014〕9号第一条、第六条）
 #print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.forty_eight_hour_boundary_anchors
 #print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.deemed_within_window_iff
