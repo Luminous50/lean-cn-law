@@ -528,6 +528,12 @@
 
 <!-- phase:v0.3 -->
 
+## 劳动保障监察立案后的调查期限
+
+[《劳动保障监察条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=128)第十七条（国务院令第423号，2004年11月1日公布，12月1日起施行）与[实施规定](https://www.huining.gov.cn/xxgk/bmxxgk/rlzyhshbzj/ysqgk/sqzn/lzyj/zcfg/art/2024/art_456fdb148d8a487fa17bc5fdaaaf2e6f.html)（2022年修订）第三十条。以自立案之日起至调查完成时已核定的计入工作日数为输入。日历换算、个案扣除和延期事实须另行核实。实施规定第三十七条另计调查完成后的决定期限。
+
+[Lean](../CnLaw/Semantics/LaborInspectionInvestigation.lean) 的 `within_sixty` 覆盖 0 至 60 日。零表示尚未经过一个计入的工作日。`extension_window` 证明第 61 至 90 个工作日完成须同时满足情况复杂、劳动保障行政部门负责人批准、实际延长 30 个工作日，才在期限内。`beyond_ninety` 覆盖此后所有工作日。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

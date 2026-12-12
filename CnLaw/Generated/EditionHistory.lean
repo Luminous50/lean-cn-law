@@ -62,6 +62,7 @@ def versions : List Version := [
   ⟨"labor_dispatch_interim_rules", "labor_dispatch_interim_rules", "43274183740f705652605473c741b0d3f00d252931e4a5a9461f8052cec6b4ee", 20140301, none⟩,
   ⟨"labor_dispute_interp1", "labor_dispute_interp1", "db612c418a0359ef1b28521be10a03a2569c999e89940246b1a89cd69b4d21d9", 20210101, none⟩,
   ⟨"labor_dispute_interp2", "labor_dispute_interp2", "4ccd4c85abdb96c41183004340b8fae6e4ccf683e21a5b96d09c7263df6b2540", 20250901, none⟩,
+  ⟨"labor_inspection_regulation_article_17", "labor_inspection_regulation_article_17", "e4d64153ffadb22d0fe054da35a6a40a0600b534626d03d9037c8f00e969c480", 20041201, none⟩,
   ⟨"labor_law", "labor_law", "f2c2cc4726d184f41ca1568102969fe1713d20e916048acc4795fba6ac3848c0", 20181229, none⟩,
   ⟨"legal_aid_law", "legal_aid_law", "6cbd9fe995b5060e06d3d867d180efb5578600af03072cb8227d6cd94721ea6d", 20220101, none⟩,
   ⟨"legislation_law", "legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", 20230315, none⟩,

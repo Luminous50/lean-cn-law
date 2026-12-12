@@ -2820,3 +2820,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+
+-- 《劳动保障监察条例》第十七条
+#print axioms CnLaw.Generated.labor_inspection_regulation_article_17_numbering_ok
+#print axioms CnLaw.Generated.labor_inspection_regulation_article_17_increasing_ok
+#print axioms CnLaw.Semantics.LaborInspectionInvestigation.limit_bounds
+#print axioms CnLaw.Semantics.LaborInspectionInvestigation.within_sixty
+#print axioms CnLaw.Semantics.LaborInspectionInvestigation.extension_window
+#print axioms CnLaw.Semantics.LaborInspectionInvestigation.beyond_ninety
+#print axioms CnLaw.Semantics.LaborInspectionInvestigation.endpoints

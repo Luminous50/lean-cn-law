@@ -1201,6 +1201,21 @@ SPECS.append(CorpusSpec(
     ),
 ))
 
+SPECS.append(CorpusSpec(
+    id="labor_inspection_regulation_article_17", local_file="labor_inspection_regulation_article_17.md",
+    lawrefbook_path="", china_law_path="",
+    title_zh="劳动保障监察条例（第十七条节录）",
+    title_en="Regulation on Labor and Social Security Inspection (Article 17 excerpt)",
+    norm_level="adminRegulation", enacted_date="2004-10-26", amended_date="2004-11-01",
+    effective_date="2004-12-01", expected_start_article=17,
+    document_number="国务院令第423号",
+    official_source=OfficialSource(
+        url="https://xzfg.moj.gov.cn/mobile/law/detail?LawID=128",
+        body_selector="class:conter-bottom", start_marker="第十七条", end_marker="第十七条",
+        expected_text_sha256="f6cc1ae394830adec71fa691ac9d5a578fd4603ddeefceba4a44f62c0eb011e7",
+    ),
+))
+
 # Consumer fraud: official full-text editions, issue #189.
 SPECS.extend([
     CorpusSpec(

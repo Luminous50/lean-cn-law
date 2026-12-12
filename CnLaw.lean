@@ -68,6 +68,7 @@ import CnLaw.Generated.LaborContractLawImpl
 import CnLaw.Generated.LaborDispatchInterimRules
 import CnLaw.Generated.LaborDisputeInterp1
 import CnLaw.Generated.LaborDisputeInterp2
+import CnLaw.Generated.LaborInspectionRegulationArticle17
 import CnLaw.Generated.LaborLaw
 import CnLaw.Generated.LegalAidLaw
 import CnLaw.Generated.LegislationLaw
@@ -178,6 +179,7 @@ import CnLaw.Semantics.LaborArbitrationLimitation
 import CnLaw.Semantics.LaborContract
 import CnLaw.Semantics.LaborDispatchRatio
 import CnLaw.Semantics.LaborDispute
+import CnLaw.Semantics.LaborInspectionInvestigation
 import CnLaw.Semantics.LaborOvertime
 import CnLaw.Semantics.LandAppreciationTail
 import CnLaw.Semantics.LeaseTerms

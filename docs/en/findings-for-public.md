@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Is a labor inspection investigation completed on working day 75 late?
+
+This example applies the national rule to a verified count of working days. Article 17 of the Regulation on Labor and Social Security Inspection generally allows 60 working days from filing to complete the investigation. Even in a complex case, an extension without approval from the head of the labor and social security administrative department leaves completion on working day 75 late. If the department obtains that approval and extends the period by 30 working days in the same complex case, day 75 is timely. Working day 90 is the last day of the extended period. The subsequent decision has a separate deadline.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
