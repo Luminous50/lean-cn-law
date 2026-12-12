@@ -528,6 +528,13 @@
 
 <!-- phase:v0.3 -->
 
+## 企业破产法第十八条的两项期限与担保请求
+
+[《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年通过，2007 年 6 月 1 日起施行）第十八条两款。[Lean](../CnLaw/Semantics/BankruptcyContracts.lean) 的 `outside_iff` 排除未受理、受理前尚未成立、任一方已履行完毕或须特别处理的情形。[施行时未审结案件规定](https://www.court.gov.cn/zixun/xiangqing/1171.html)第二条另定起算点。[破产法规定（二）](https://www.court.gov.cn/zixun/xiangqing/5681.html)第 34 条（2020 年修正本该条未变）将约定所有权保留、所有权尚未依法转移时一方破产的买卖合同纳入双方均未履行完毕的范围。合同归类、第 26、69 条许可与报告事项另核。
+
+- 第一款。以受理日为第 0 日，输入核定的二个月期末日序，零值报错。答复期从收到有效催告起算 30 日，另加已核定的顺延天数。按每日截止后观察，截止前及截止时的行为均计入。分别记录首次有效决定通知与首次有效答复，同一行为兼具两种效力时两处均记。空值表示确认没有该行为，事实不明时不运行。`lapse_iff` 和 `lapse_persists` 刻画任一期满未及时行动及其持续效力。`first_expiry` 证明持续沉默取两期较早者，无催告只看通知期。`express_termination_iff` 单列明示解除。
+- 第二款。`timely_performance` 和 `security_iff` 区分继续履行及经要求不提供担保的拟制解除。担保状态按观察时点核定，尚待处理不推定为不提供，不另设担保期限。只核验本条效果，不评价损害赔偿或认定立法缺陷。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

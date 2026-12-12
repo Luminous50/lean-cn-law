@@ -908,6 +908,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can an administrator wait out the two months after the reply period expires?
+
+Consider an ordinary contract formed before acceptance of the bankruptcy petition, with performance outstanding on both sides. The administrator remains silent and no extension applies. At the close of day 30 after receipt of a demand, 20 days remain on the two-month notice period. Neither period has expired at the close of day 29. At the day 30 cutoff, failure to reply results in deemed termination. A later demand likewise cannot extend the notice period. After timely notice of an election to continue, the counterparty must perform and may demand security. Established failure to furnish requested security also entails deemed termination. [Enterprise Bankruptcy Law, Art. 18](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) · [Lean](../../CnLaw/Semantics/BankruptcyContracts.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

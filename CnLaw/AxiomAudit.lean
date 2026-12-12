@@ -105,6 +105,20 @@ import CnLaw
 #print axioms CnLaw.Semantics.InsolvencySetoff.filing_boundary
 #print axioms CnLaw.Semantics.InsolvencySetoff.month_end_example
 
+#print axioms CnLaw.Semantics.BankruptcyContracts.both_paragraphs
+#print axioms CnLaw.Semantics.BankruptcyContracts.outside_iff
+#print axioms CnLaw.Semantics.BankruptcyContracts.invalid_cutoff
+#print axioms CnLaw.Semantics.BankruptcyContracts.missed_iff
+#print axioms CnLaw.Semantics.BankruptcyContracts.lapse_iff
+#print axioms CnLaw.Semantics.BankruptcyContracts.lapse_persists
+#print axioms CnLaw.Semantics.BankruptcyContracts.no_demand
+#print axioms CnLaw.Semantics.BankruptcyContracts.first_expiry
+#print axioms CnLaw.Semantics.BankruptcyContracts.day_29_to_30
+#print axioms CnLaw.Semantics.BankruptcyContracts.express_termination_iff
+#print axioms CnLaw.Semantics.BankruptcyContracts.security_iff
+#print axioms CnLaw.Semantics.BankruptcyContracts.late_act
+#print axioms CnLaw.Semantics.BankruptcyContracts.timely_performance
+
 #print axioms CnLaw.Semantics.Bankruptcy.investor_alternatives
 #print axioms CnLaw.Semantics.Bankruptcy.substantive_conditions_iff
 #print axioms CnLaw.Semantics.Bankruptcy.failed_condition_decisive
