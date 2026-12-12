@@ -1915,3 +1915,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 159 条：已实现利益数额的 `none` 分支不静默归零 | `realizedBenefitFen` | `art159_benefit_none_not_zero`, `art159_realized_benefit_some_iff`, `art159_benefit_preserved_when_effective` |
 
 **建模边界：**本模块不建模第 137 条意思表示生效时点本身（同批 `ContractFormationTiming` 模块核验对话/非对话/数据电文的到达与生效，本模块仅以条件成就状态为输入，两者互补不重叠）；不建模第 146 条通谋虚伪表示与隐藏行为（同批 `ShamContractHiddenAct` 模块核验，条件拟制与双行为效力结构不同制度）；不建模第 563–566 条合同解除规则（`ContractTermination.lean` 核验，本模块的“解除条件”仅指条件成就时法律行为失效，与合同解除权不同）；不建模第 158 条附条件/附期限分类及生效失效一般规则本身，仅衔接其效果方向；不建模“为自己的利益”与“不正当”的动机与裁量认定、条件成就与否的事实查明、拟制适用时点的具体核定，以及条件成就后当事人之间的返还与损害赔偿。日期以日序号表示，金额以分（fen）计量；本模块不计算期间，期间口径与 `CivilTimeLimits.lean` 一致。
+---
+
+## 《民法典》无权代理三段悬崖（`CnLaw/Semantics/UnauthorizedAgencyTriple.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第 171 条，第 629–635 行，全条四款逐字引用）。本专题为现行规则正面实现核验（21 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 171 条第 1 款：没有代理权、超越代理权、代理权终止后三种形态同一规则；未经追认对被代理人不发生效力 | `AuthorityDefect`, `unauthorizedAgency`, `effectiveAgainstPrincipal` | `art171_three_defects_all_unauthorized_concrete`, `art171_three_defects_same_outcome` |
+| 第 171 条第 2 款：自收到通知之日起三十日内追认（第 129/130 日有效、第 131 日无效）；未作表示视为拒绝追认 | `lastRatificationDay`, `withinRatificationWindow`, `classifyRatification`, `silenceDeemedRefusalAt` | `art171_ratification_window_cliffs_concrete`, `art171_within_window_iff`, `art171_effective_iff_timely_ratification`, `art171_silence_deemed_refusal_cliffs_concrete`, `art171_explicit_refusal_never_effective`, `art171_late_ratification_is_refusal` |
+| 第 171 条第 2 款后段：追认前善意相对人的撤销权与追认/撤销竞合（先到先得、三态互斥穷尽） | `timelyRatificationDay`, `validRevocationDay`, `resolveEffect`, `AgencyEffect` | `art171_revocation_before_ratification_wins_concrete`, `art171_ratification_before_revocation_wins_concrete`, `art171_no_revocation_means_effective_concrete`, `art171_ratification_revocation_mutually_exclusive`, `art171_effect_trichotomy`, `art171_bad_faith_no_revocation` |
+| 第 171 条第 3 款：未被追认时善意相对人的履行/赔偿选择权及履行利益上限 | `recoverableDamages`, `goodFaithReliefAvailable` | `art171_damages_cap_concrete`, `art171_recoverable_damages_capped`, `art171_recoverable_none_when_expected_none`, `art171_recoverable_none_when_claimed_none`, `art171_bad_faith_bars_good_faith_relief` |
+| 第 171 条第 4 款：相对人知道或应当知道时无权代理的过错分担（份额和恒等于 100%） | `actorFaultShare` | `art171_fault_shares_conserved`, `art171_fault_liability_iff` |
+
+**建模边界：**本模块不建模相对人善意的事实认定、催告与撤销通知的形式及到达时点、三十日窗口的闰年与休假日日历调整、履行利益与赔偿额的事实核算及过错比例裁量。日期按绝对整日在同一时间轴上比较，三十日窗口以“收到日加 30 日为最后可追认日”建模，期间的起算（第 200–201 条）与节假日顺延（第 203 条）已被 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，由该模块另行核定，个案末日调整须另行核定。与同批 `self-dealing-agency`（第 168 条自我交易）分工互补；与 `ContractTermination.lean`（第 563–566 条合同解除）条文不重叠。
