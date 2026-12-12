@@ -10,7 +10,7 @@ from build_skeleton import historical_ref_details
 from court_sources import (
     OfficialSource, _OfficialRedirectHandler, _validate_url, extract_official_pdf_text, extract_official_text,
 )
-from fetch_corpus import SPECS
+from fetch_corpus import SPECS, fetch_markdown
 from norm_sources import CorpusIndex
 from parsers import (
     Article, Paragraph, UNNUMBERED_PARSERS, child_paths,
@@ -104,6 +104,7 @@ class LaborSnapshotTests(unittest.TestCase):
         "labor_law": 107,
         "work_time_wage_conversion_2025": 0,
         "medical_leave_regulation": 9,
+        "wage_payment": 20,
         "labor_dispatch_interim_rules": 29,
         "labor_dispute_interp1": 54,
         "labor_dispute_interp2": 21,
@@ -214,6 +215,21 @@ class LaborSnapshotTests(unittest.TestCase):
         self.assertIn((4, 2, dispatch, 4, 1), resolved)
         self.assertIn((13, 1, dispatch, 12, 1), resolved)
         self.assertIn((24, 1, labor, 92, 2), resolved)
+
+    def test_wage_payment_pdf_paragraphs_and_cap(self):
+        law = "wage_payment"
+        spec = next(s for s in SPECS if s.id == law)
+        relative = f"corpus/{law}.md"
+        text = (ROOT / relative).read_text(encoding="utf-8")
+        raw = text.split("<!-- INFO END -->", 1)[1].replace("20％", "20％\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = pathlib.Path(tmp)
+            (directory / f"{law}.txt").write_text(raw, encoding="utf-8")
+            self.assertEqual(fetch_markdown(spec, None, directory)[0], text)
+        articles = {a.article_no: a for a in parse_single_markdown(law, ROOT / relative, relative)}
+        self.assertEqual([len(articles[n].paragraphs) for n in (2, 6, 13, 16, 18)], [2, 3, 4, 1, 2])
+        self.assertEqual(child_paths(articles[13]), [[1, n] for n in range(1, 4)])
+        self.assertIn("20％。若扣除后的剩余工资部分低于当地月最低工资标准", articles[16].paragraphs[0].text)
 
     def test_medical_leave_clause_paths(self):
         law = "medical_leave_regulation"

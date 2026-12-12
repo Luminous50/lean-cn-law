@@ -2781,3 +2781,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+-- Interim Provisions on Wage Payment, Article 16.
+#print axioms CnLaw.Generated.wage_payment_numbering_ok
+#print axioms CnLaw.Generated.wage_payment_increasing_ok
+#print axioms CnLaw.Semantics.WageLossDeduction.pending_iff
+#print axioms CnLaw.Semantics.WageLossDeduction.assessed
+#print axioms CnLaw.Semantics.WageLossDeduction.within_cap_iff
+#print axioms CnLaw.Semantics.WageLossDeduction.one_fen_over
+#print axioms CnLaw.Semantics.WageLossDeduction.zero_iff
+#print axioms CnLaw.Semantics.WageLossDeduction.one_fen_room
+#print axioms CnLaw.Semantics.WageLossDeduction.payment_spec
+#print axioms CnLaw.Semantics.WageLossDeduction.wage_3000

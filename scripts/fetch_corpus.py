@@ -149,6 +149,32 @@ SPECS: List[CorpusSpec] = [
         ),
     ),
     CorpusSpec(
+        id="wage_payment",
+        local_file="wage_payment.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="工资支付暂行规定",
+        title_en="Interim Provisions on Wage Payment",
+        norm_level="departmentalRule",
+        enacted_date="1994-12-06",
+        amended_date="1994-12-06",
+        effective_date="1995-01-01",
+        expected_start_article=1,
+        parent_law_id="labor_law",
+        document_number="劳部发〔1994〕489号",
+        official_source=OfficialSource(
+            url="https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf",
+            start_marker="第一条",
+            end_marker="第二十条",
+            expected_text_sha256="2c539b243c6a8e1ba24103554ca238d48cd3cb2bb6a24a7406a14c806d68d1b7",
+            pdf_running_lines=("人力资源社会保障部规章", "人力资源社会保障部发布"),
+            pdf_paragraph_starts=(
+                "国家机关、事业组织", "用人单位可委托银行", "用人单位必须书面记录",
+                "实行计件工资", "经劳动行政部门批准", "实行不定时工时制度", "经济补偿和赔偿金",
+            ),
+        ),
+    ),
+    CorpusSpec(
         id="medical_leave_regulation",
         local_file="medical_leave_regulation.md",
         lawrefbook_path="",
@@ -1525,9 +1551,13 @@ def verify_pinned_entry(spec: CorpusSpec, entry: dict, verified: dict[str, bytes
     verify_mirror_files(spec, entry["files_sha256"], validate_candidate(spec, matches))
 
 
-def fetch_markdown(spec: CorpusSpec, html_dir: pathlib.Path | None) -> tuple[str, str]:
+def fetch_markdown(spec: CorpusSpec, html_dir: pathlib.Path | None,
+                   pdf_text_dir: pathlib.Path | None = None) -> tuple[str, str]:
     if spec.official_source:
-        if html_dir:
+        if pdf_text_dir and spec.official_source.pdf_running_lines:
+            snapshot = pdf_text_dir / f"{spec.id}.txt"
+            body = extract_official_pdf_text(spec.official_source, snapshot.read_text(encoding="utf-8-sig"))
+        elif html_dir and not spec.official_source.pdf_running_lines:
             snapshot = html_dir / f"{spec.id}.html"
             if not spec.official_source.expected_text_sha256:
                 raise ValueError(f"Offline source must be pinned: {spec.id}")
@@ -1563,7 +1593,8 @@ def fetch_markdown(spec: CorpusSpec, html_dir: pathlib.Path | None) -> tuple[str
     return normalized, source_url
 
 
-def refresh_corpus(selected: set[str], mirror: pathlib.Path | None, html_dir: pathlib.Path | None) -> None:
+def refresh_corpus(selected: set[str], mirror: pathlib.Path | None, html_dir: pathlib.Path | None,
+                   pdf_text_dir: pathlib.Path | None = None) -> None:
     manifest_path = CORPUS_DIR / "manifest.json"
     old_manifest = manifest_path.read_bytes() if manifest_path.exists() else None
     prior = json.loads(old_manifest) if old_manifest is not None else {}
@@ -1581,6 +1612,8 @@ def refresh_corpus(selected: set[str], mirror: pathlib.Path | None, html_dir: pa
     entries = []
     pending: dict[pathlib.Path, bytes | dict[str, bytes]] = {}
     matches = catalog_matches() if any(spec.pinned_source for spec in SPECS) else {}
+    # A targeted refresh keeps existing entries in manifest order and appends new ones.
+    order = {key: i for i, key in enumerate(previous)}
     for spec in SPECS:
         previous_entry = previous.pop(spec.id, None)
         target = CORPUS_DIR / spec.local_file
@@ -1613,7 +1646,7 @@ def refresh_corpus(selected: set[str], mirror: pathlib.Path | None, html_dir: pa
         else:
             if target.is_symlink() or (target.exists() and not target.is_file()):
                 raise ValueError(f"{spec.id}: expected a regular corpus file: {target}")
-            text, source_url = fetch_markdown(spec, html_dir)
+            text, source_url = fetch_markdown(spec, html_dir, pdf_text_dir)
             data = text.encode("utf-8")
             entry = entry_metadata(
                 spec, source_url, sha256=hashlib.sha256(data).hexdigest(),
@@ -1627,6 +1660,8 @@ def refresh_corpus(selected: set[str], mirror: pathlib.Path | None, html_dir: pa
     for entry in previous.values():
         read_verified_corpus(ROOT, entry)
         entries.append(entry)
+    if selected:
+        entries.sort(key=lambda entry: order.get(entry["id"], len(order)))
     manifest = {
         **prior,
         "schema_version": "0.1.0",
@@ -1649,6 +1684,8 @@ def main() -> None:
     parser.add_argument("--official-html-dir", type=pathlib.Path,
                         help="Read <corpus-id>.html snapshots (plus income_tax_schedules.html or "
                              "retirement_appendices.html for the respective appendices).")
+    parser.add_argument("--official-pdf-text-dir", type=pathlib.Path,
+                        help="Read <corpus-id>.txt from official PDFs instead of downloading and extracting them.")
     args = parser.parse_args()
     CORPUS_DIR.mkdir(parents=True, exist_ok=True)
     lock = CORPUS_DIR / ".fetch-lock"
@@ -1657,7 +1694,7 @@ def main() -> None:
     except FileExistsError as error:
         raise ValueError(f"Corpus refresh already in progress: {lock}") from error
     try:
-        refresh_corpus(set(args.only or []), args.mirror, args.official_html_dir)
+        refresh_corpus(set(args.only or []), args.mirror, args.official_html_dir, args.official_pdf_text_dir)
     finally:
         lock.rmdir()
 

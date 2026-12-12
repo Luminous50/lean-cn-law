@@ -528,6 +528,14 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Monthly deductions for economic loss under Article 16 of the Interim Provisions on Wage Payment
+
+[Ministry text](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=5) (劳部发〔1994〕489号, issued 6 December 1994, effective 1 January 1995) · [Corpus](../../corpus/wage_payment.md) · [Lean](../../CnLaw/Semantics/WageLossDeduction.lean)
+
+- `assess` uses integer fen. Missing evidence of loss to the employer caused by the worker, the employment contract basis, monthly wages, the applicable local monthly minimum or the confirmed outstanding balance leaves the result pending. A zero minimum also requires review (`pending_iff`). With complete valid inputs, failure of either factual prerequisite means zero deductible under this article (`assessed`).
+- `cap` takes the least of the balance, one fifth of wages rounded down to whole fen by model convention, and the positive excess over the minimum. For wages at or above the minimum, `within_cap_iff` characterizes all permissible amounts. One extra fen breaches a limit (`one_fen_over`). See `zero_iff` and `one_fen_room` for the lower boundaries.
+- `payment_spec` proves the payment floor at the cap. If wages already fall short, the deduction is zero and the top-up does not reduce the debt. Only this monthly aggregate is modeled. Liability, wage base, local rate selection, other withholding and later months require separate assessment.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

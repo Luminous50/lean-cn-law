@@ -528,6 +528,14 @@
 
 <!-- phase:v0.3 -->
 
+## 《工资支付暂行规定》第十六条，应赔损失每月最多扣多少
+
+[人社部原文](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020220105606656151693.pdf#page=5)（劳部发〔1994〕489号，1994 年 12 月 6 日公布，1995 年 1 月 1 日起施行） · [语料](../corpus/wage_payment.md) · [Lean](../CnLaw/Semantics/WageLossDeduction.lean)
+
+- `assess` 以分为单位。本人原因造成单位经济损失、劳动合同约定、当月工资、适用的当地月最低工资或已确认应赔余额任一待核，或最低工资填零，均返回待核（`pending_iff`）。资料齐全但本人原因或合同依据不成立，本条可扣额为零（`assessed`）。
+- `cap` 取余额、当月工资的五分之一向下取整、工资超过最低标准的部分三者最小值。整分取整是模型口径。工资达标时，`within_cap_iff` 刻画全部可扣金额，`one_fen_over` 证明多扣一分必越界。`zero_iff`、`one_fen_room` 覆盖零额和一分空间。
+- `payment_spec` 证明按上限扣除仍保底。工资本已不足时扣零，补足差额不抵赔偿。仅核本月此项合计上限，责任认定、工资口径、当地标准选择、其他代扣及跨月清偿另核。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

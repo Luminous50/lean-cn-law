@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can an employer deduct RMB 600 from monthly wages of RMB 3,000 for economic loss?
+
+Suppose the worker caused the employer a loss, the employment contract provides for compensation, RMB 2,000 remains due and the local monthly minimum is RMB 2,600. Under Article 16 of the Interim Provisions on Wage Payment, 20% of wages is RMB 600, but at least RMB 2,600 must remain. The most deductible this month is RMB 400. A smaller deduction or zero also respects both limits. [Lean example](../../CnLaw/Semantics/WageLossDeduction.lean) · `wage_3000`
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
