@@ -4893,3 +4893,18 @@ Corpus source: `corpus/civil_code_family.md` (Art. 1091, lines 237-247, quoted v
 | Art. 1091: concrete `decide` examples covering all five grounds, causation, mutual fault, and `none` amount | `canClaimDivorceDamages`, `recoverableClaimCeilingFen` | `art1091_five_grounds_and_none_concrete`, `art1091_causation_and_nofault_concrete` |
 
 **Scope boundaries:** Not modeled: case-by-case factual determination and evidentiary standards for bigamy, cohabitation, domestic violence, maltreatment/abandonment, or other major fault; discretionary quantification of material and moral damages; post-registration filing deadlines; and interaction with housework compensation (Art. 1088) or divorce economic aid (Art. 1090). Non-overlapping and complementary to `DivorceRegistration.lean`, `DivorceCoolingOff.lean`, `DivorceLitigation.lean`, `SpousalProperty.lean`, `SpousalJointDebt.lean`, and sibling topic `HiddenCommonPropertyPenalty` (Art. 1092).
+
+---
+
+## Civil Code Common Property Misconduct Division Penalty and Post-Divorce Re-Division Right (`CnLaw/Semantics/CivilCommercial/Family/HiddenCommonPropertyPenalty.lean`)
+
+Corpus source: `corpus/civil_code_family.md` (Art. 1092, line 249, quoted verbatim). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1092 (sentence 1): six enumerated common-property misconduct acts, mutual exclusivity, and count conservation | `PropertyMisconduct`, `misconductIndex`, `allPropertyMisconducts`, `MisconductProfile`, `hasPropertyMisconduct`, `misconductCount`, `nonMisconductCount` | `art1092_six_misconducts_conserved`, `art1092_misconduct_index_injective`, `art1092_misconduct_partition_conserved`, `art1092_has_misconduct_iff_count_pos` |
+| Art. 1092 (sentence 1): reduced/zero share division penalty, equal baseline without misconduct, and exact fen conservation | `PenaltyChoice`, `DivisionAllocation`, `equalBaselineAllocation`, `computeDivision` | `art1092_division_fen_conserved`, `art1092_fault_share_le_half`, `art1092_no_misconduct_equal_baseline`, `art1092_zero_share_gives_all_to_innocent`, `art1092_reduced_share_strictly_less_than_half` |
+| Art. 1092 (sentence 2): post-divorce discovery right to sue for re-division and explicit `Option Nat` `none` branch | `PostDivorceCase`, `canSueForRedivision`, `redivisionTargetFen` | `art1092_redivision_none_discovery_bars_suit`, `art1092_redivision_not_after_divorce_bars_suit`, `art1092_redivision_no_misconduct_bars_suit`, `art1092_redivision_iff` |
+| Art. 1092: concrete `decide` examples for 1,000,000 yuan division penalty and day-100/day-101 post-divorce discovery | `computeDivision`, `canSueForRedivision`, `redivisionTargetFen` | `art1092_division_penalty_concrete`, `art1092_post_divorce_redivision_concrete` |
+
+**Scope boundaries:** Not modeled: case-by-case factual determination of the six misconduct acts or proof of intent to encroach; discretionary determination of the exact reduced-share proportion; the three-year limitation period for post-divorce re-division suits (Family Book Interpretation I Art. 84 and Civil Code Art. 188); and general divorce property division discretion under Art. 1087. Non-overlapping and complementary to `SpousalProperty.lean`, `SpousalJointDebt.lean`, `DivorceRegistration.lean`, `DivorceCoolingOff.lean`, `DivorceLitigation.lean`, and sibling topic `DivorceDamagesList` (Art. 1091).
