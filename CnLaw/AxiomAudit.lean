@@ -1187,6 +1187,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.MortgagePriority.unregistered_distribution_example
 #print axioms CnLaw.Semantics.MortgagePriority.fractional_fen_preserved
 
+-- 民法典第406条与担保制度解释第43条
+#print axioms CnLaw.Semantics.MortgageTransfer.source_paragraphs_live
+#print axioms CnLaw.Semantics.MortgageTransfer.outside_iff
+#print axioms CnLaw.Semantics.MortgageTransfer.contract_iff
+#print axioms CnLaw.Semantics.MortgageTransfer.unregistered_iff
+#print axioms CnLaw.Semantics.MortgageTransfer.knowledge_exception_iff
+#print axioms CnLaw.Semantics.MortgageTransfer.support_iff
+#print axioms CnLaw.Semantics.MortgageTransfer.payment_exception_iff
+#print axioms CnLaw.Semantics.MortgageTransfer.registration_switch_iff
+#print axioms CnLaw.Semantics.MortgageTransfer.scope_witness
+
 -- Beneficial Ownership Measures, Article 3
 #print axioms CnLaw.Semantics.BeneficialOwnership.exemption_iff
 #print axioms CnLaw.Semantics.BeneficialOwnership.exemption_none_iff

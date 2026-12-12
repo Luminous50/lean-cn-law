@@ -528,6 +528,18 @@
 
 <!-- phase:v0.3 -->
 
+## 禁限转抵押财产的两项请求
+
+[《中华人民共和国民法典》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html)（2020年5月28日通过）第406条第1款允许当事人另作约定，转让本身不影响抵押权。[最高人民法院关于适用《中华人民共和国民法典》有关担保制度的解释](https://www.court.gov.cn/zixun/xiangqing/282721.html)（法释〔2020〕28号）第43条第1、2款分别处理禁限转约定未登记、已登记的情形。两者均自2021年1月1日起施行。`source_paragraphs_live` 核对上述三款在语料骨架中的状态。
+
+[模型](../CnLaw/Semantics/MortgageTransfer.lean)限抵押人于抵押期间违反禁限转约定、已按适用规则交付或办妥转让登记，且无其他无效事由。约定登记与转让登记分开认定。`outside_iff` 刻画任一前提缺失时的 `none`，`scope_witness` 给出各组登记、举证和代偿输入的域内实例。
+
+- `contract_iff` 证明抵押权人仅据违约请求确认转让合同无效，均不获支持。
+- 对否定转让物权效力的请求，约定未登记时，不能证明受让人知道约定则不支持（`unregistered_iff`）。抵押权人有证据证明其知道时，仅标记第1款除外（`knowledge_exception_iff`），不推定胜诉。
+- 约定已登记时，未代偿或代偿后抵押权仍存则支持（`support_iff`）。因受让人代替债务人清偿而使抵押权消灭时，第2款的支持规则不再适用（`payment_exception_iff`）。`registration_switch_iff` 给出仅改变约定登记状态使物权请求由不支持转为支持且合同结论不变的充要条件。
+
+个案适用版本、举证及清偿因果关系由外部核定。第406条第2款的通知与价款处理、第43条第1款另行支持的违约责任请求均不在这两项判断内。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

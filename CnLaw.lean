@@ -204,6 +204,7 @@ import CnLaw.Semantics.LostPropertyAcquisition
 import CnLaw.Semantics.MedicalLeave
 import CnLaw.Semantics.MixedJointGuarantee
 import CnLaw.Semantics.MortgagePriority
+import CnLaw.Semantics.MortgageTransfer
 import CnLaw.Semantics.MultipleTortfeasors
 import CnLaw.Semantics.NationalSweepDiscoveries
 import CnLaw.Semantics.NonFullTimeWork

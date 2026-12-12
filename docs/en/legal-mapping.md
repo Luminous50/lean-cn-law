@@ -528,6 +528,18 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Two claims concerning a restriction on transfer of mortgaged property
+
+[PRC Civil Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html) (adopted 28 May 2020), Article 406(1), allows the parties to agree otherwise. Transfer alone leaves the mortgage intact. Article 43(1) and (2) of the [Supreme People's Court Interpretation on the Application of the Civil Code's Security System](https://www.court.gov.cn/zixun/xiangqing/282721.html) (Fa Shi [2020] No. 28) address unregistered and registered restrictions respectively. Both instruments took effect on 1 January 2021. `source_paragraphs_live` checks the status of these three paragraphs in the corpus.
+
+The [model](../../CnLaw/Semantics/MortgageTransfer.lean) assumes that the mortgagor breached a prohibition or restriction during the mortgage term, delivery or transfer registration was completed as applicable, and no other ground of invalidity exists. Registration of the restriction is a separate fact. `outside_iff` characterizes when a missing prerequisite yields `none`. `scope_witness` supplies in-scope inputs for every combination of registration, proof and payment.
+
+- `contract_iff` shows that breach alone never supports the mortgagee's request to invalidate the transfer contract.
+- For an unregistered restriction, the mortgagee's claim that the transfer has no effect on title fails absent proof that the transferee knew of the restriction (`unregistered_iff`). Proof of knowledge triggers the paragraph 1 exception without establishing success (`knowledge_exception_iff`).
+- For a registered restriction, the claim succeeds if the transferee made no payment for the debtor or the mortgage survived payment (`support_iff`). If that payment extinguished the mortgage, paragraph 2 no longer supports the claim (`payment_exception_iff`). `registration_switch_iff` identifies exactly when registering the restriction alone changes denial to support while leaving the contract outcome unchanged.
+
+The applicable edition, evidence and causal effect of payment require external assessment. The model omits notice and proceeds under Article 406(2) and the separate contractual liability remedy supported by Article 43(1).
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does a transfer restriction affect the contract and title in the same way?
+
+Suppose a mortgagor sells a home in breach of a transfer prohibition. The transfer has been registered and no other ground of invalidity exists. Whether or not the prohibition was registered, breach alone cannot sustain the mortgagee's request to invalidate the sale contract.
+
+Now consider the mortgagee's claim that title did not pass. Assume the mortgagee cannot prove the buyer knew of the prohibition and the buyer made no payment for the debtor. The court denies this claim if the prohibition was unregistered and supports it if registered. Even a registered prohibition ceases to support the claim if the buyer pays for the debtor and thereby extinguishes the mortgage. [Model of Articles 43 and 406](../../CnLaw/Semantics/MortgageTransfer.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
