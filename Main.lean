@@ -115,6 +115,14 @@ private def showMedicalLeave : IO Unit := do
   IO.println s!"    - 医疗期{after.band.quotaMonths}个月，观察窗口{after.band.windowMonths}个月。"
   IO.println s!"    - 首次病休{before.creditedUnits}个月，返岗后再休{after.creditedUnits - before.creditedUnits}个月，累计{after.creditedUnits}个月，医疗期额度已用满：{after.exhausted}"
 
+private def showShanghaiLongTermCare : IO Unit := do
+  let care := CnLaw.Semantics.ShanghaiLongTermCare.evaluate 2026
+  let some ⟨true, false, false⟩ := care ⟨.employee, 60, true, false, .current 2⟩
+    | throw (IO.userError "职工医保人员仍须办理申领基本养老金手续")
+  let some ⟨true, true, true⟩ := care ⟨.resident, 60, true, false, .current 2⟩
+    | throw (IO.userError "居民医保人员无该手续要求")
+  IO.println "上海长护险试点（2026年）：假设均已参保、60周岁、有效二级、未办养老金申领手续，两人均应参保，仅居民医保人员符合一般待遇条件。"
+
 open CnLaw.Semantics.ShanghaiTransitionalPension in
 private def showShanghaiTransitionalPension : IO Unit := do
   let .assessed pension := assess exampleClaim
@@ -746,5 +754,6 @@ def main : IO Unit := do
   CnLaw.Semantics.ThirdPartyFraudVoidable.demoOutput
   CnLaw.Semantics.ContractFormationTiming.demoOutput
   CnLaw.Semantics.OfferWithdrawalPriority.demoOutput
+  showShanghaiLongTermCare
   CnLaw.Semantics.ShamContractHiddenAct.demoOutput
   IO.println "======================================================================"

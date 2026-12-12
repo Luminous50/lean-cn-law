@@ -2484,6 +2484,20 @@ import CnLaw
 #print axioms CnLaw.Semantics.OccupationalAnnuity.fund_cannot_repeat
 #print axioms CnLaw.Semantics.OccupationalAnnuity.ten_thousand_yuan_postings
 
+-- Shanghai long-term care insurance pilot, Articles 3, 8, 13 and 26.
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.outside_version_iff
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.in_version
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.participation_iff
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.application_iff
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.assessment_iff
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.eligibility_iff
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.under_sixty
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.not_enrolled
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.expired
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.grade_bounds
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.scheme_comparison
+#print axioms CnLaw.Semantics.ShanghaiLongTermCare.boundary_pair
+
 -- Integrated from PR #328
 #print axioms CnLaw.Generated.shanghai_resident_pension_implementation_numbering_ok
 #print axioms CnLaw.Generated.shanghai_resident_pension_implementation_increasing_ok

@@ -940,6 +940,12 @@ Once the worker reaches the applicable retirement age, lawfully completes the re
 
 A continuously employed worker in the five-day band spends 151 calendar days with one employer and 214 with another. Each period rounds down to two days. If the worker already took two days with the former employer, zero days are payable as untaken leave when leaving. If the new employer schedules its two days and the worker takes them, actual leave totals four days. A split of 146 and 219 days yields five days of actual leave if the worker takes the full allocations of two and three. Lean checks every split. Any claim for additional leave or payment in an individual case remains for legal review. [Provisions and assumptions](legal-mapping.md#annual-leave-proration-when-an-employee-changes-employers-within-a-year) · [Issue #170](https://github.com/lean-cn-law/lean-cn-law/issues/170)
 
+### Does enrollment alone qualify someone for Shanghai long-term care benefits?
+
+Under Articles 3, 8, 13 and 26 of the [Shanghai pilot measures](https://www.shanghai.gov.cn/202602bgtwj/20260122/83a46aaeed2448e4a54666ceb3d663df.html), consider two people in 2026, both enrolled in long-term care insurance, aged 60, with valid level 2 assessments. Neither has completed the prescribed basic pension claim formalities. Both must participate. The employee medical insurance participant still needs those formalities. The resident medical insurance participant meets the general benefit conditions. Assuming an assessment isolates the effect of the formalities without implying that an employee can bypass the application requirements.
+
+Even with all formalities complete, neither can rely on an expired assessment. A legally extended assessment remains usable. [Assessment rules, sections VII and VIII](https://ybj.sh.gov.cn/cmsres/82/82d2d4801aff4efaa053be8d042fd039/02dff682c07d24e95f0cd0fd438075bc.pdf) · [Lean verification](../../CnLaw/Semantics/ShanghaiLongTermCare.lean)
+
 ### Pension benefit location after cross-province employment
 
 Rule check: once the person qualifies for benefits, with the current basic pension relationship in non-household province C and 180, 120 and 119 credited months in A, B and C respectively, B is selected. At 120 months in C, C is selected. This follows the statutory order and threshold and is not classified as a defect. [Lean theorems and example](../../CnLaw/Semantics/PensionBenefitLocation.lean)
