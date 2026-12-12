@@ -2781,3 +2781,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+-- Foreign worker registration, Articles 3–4 and 9.
+#print axioms CnLaw.Generated.foreign_worker_insurance_numbering_ok
+#print axioms CnLaw.Generated.foreign_worker_insurance_increasing_ok
+#print axioms CnLaw.Semantics.ForeignWorkerRegistration.domestic_hire
+#print axioms CnLaw.Semantics.ForeignWorkerRegistration.dispatch
+#print axioms CnLaw.Semantics.ForeignWorkerRegistration.pending_iff
+#print axioms CnLaw.Semantics.ForeignWorkerRegistration.exemption
+#print axioms CnLaw.Semantics.ForeignWorkerRegistration.timely_iff
+#print axioms CnLaw.Semantics.ForeignWorkerRegistration.late_iff
+#print axioms CnLaw.Semantics.ForeignWorkerRegistration.same_day
+#print axioms CnLaw.Semantics.ForeignWorkerRegistration.deadline
+#print axioms CnLaw.Semantics.ForeignWorkerRegistration.representative_office_boundary

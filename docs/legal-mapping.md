@@ -1761,3 +1761,16 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 549 条：债务人向受让人的抵销依据（先于/同时到期或同一合同）、到期比较悬崖、抵销金额守恒 | `SetoffWindow`, `canAssertSetoffAgainstAssignee`, `setoffExtinguishedAmount`, `remainingDebtorClaim`, `remainingAssignedDebt` | `art549_earlier_or_same_due_allows_setoff`, `art549_same_contract_allows_later_due_setoff`, `art549_later_due_without_same_contract_bars_setoff`, `art549_setoff_gate_iff`, `art549_setoff_concrete_threestate`, `art549_setoff_amount_conserved`, `art549_no_setoff_without_eligibility`, `art549_setoff_amount_concrete` |
 
 **建模边界：**期间按自然整日序数近似（与 `CivilTimeLimits.lean`、`DivorceCoolingOff.lean` 口径一致），"通知到达日当日即发生清偿对象切换"为本模块口径；转让通知的形式与到达认定（第 137 条）、债权转让合同自身效力、部分/多重转让顺位、第 550 条履行费用负担及抵销权行使方式（第 568 条第 2 款）属外部核定。与同批 `StatutoryOffset.lean`（第 568–569 条一般抵销）分工：第 549 条为转让场景特别抵销权，两模块条文不重叠；与既有 `AssignedClaimSetoff.lean`（第 549 条证据待核式依据判断）接口不同、结论一致、互为补充；`MortgagePriority.lean`/`SuretyshipContract.lean` 中"债权转让"为负面范围声明。
+
+## 在华就业外国人的社会保险登记（`CnLaw/Semantics/ForeignWorkerRegistration.lean`）
+
+[《在中国境内就业的外国人参加社会保险暂行办法》正文](../corpus/foreign_worker_insurance.md)（第 54 号令修订，2024 年 12 月 23 日起施行）。收录第 1 至 12 条，不含号码编制附件。[人社部原文](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020241230654943443262.pdf)
+
+| 条款与核定事实 | 登记规则 | Lean 定理 |
+|---|---|---|
+| 第 3 条第 1 款、第 4 条第 1 款，境内依法注册或登记的组织依法招用 | 由用人单位办理 | `domestic_hire` |
+| 第 3 条第 2 款、第 4 条第 2 款，与境外雇主订立雇用合同后派遣至境内注册或登记的分支机构、代表机构工作 | 由该境内工作单位办理，适用同一期限 | `dispatch`、`representative_office_boundary` |
+| 第 4 条第 1、2 款，自办理就业证件之日起 30 日内 | 同日记 0，核定第 30 日仍及时，第 31 日起超期 | `same_day`、`timely_iff`、`late_iff`、`deadline` |
+| 第 2、9 条，人员范围及双边、多边协议 | 用工事实或协议效果未核定则待核。核实本项登记豁免后无须比较日期 | `pending_iff`、`exemption` |
+
+`assess` 按第 3 条所列职工基本养老、职工基本医疗、工伤、失业、生育保险中所审的一项登记义务判断。仅对符合第 2 条者填写已核实的用工模式。缔约国国籍或部分险种免缴不足以推定登记豁免。普通规则下，办理就业证件或实际登记日序未核定时待核。日序由外部核定，不推算起算日、节假日顺延或永久居留情形的替代起点。未覆盖第 4 条第 3 款机构通报与查询、缴费分担及法律责任。

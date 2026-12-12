@@ -129,6 +129,16 @@ class CourtSourcesTest(unittest.TestCase):
         self.assertEqual(hashlib.sha256(body.encode()).hexdigest(),
                          spec.official_source.expected_text_sha256)
 
+    def test_foreign_worker_registration_paragraphs(self):
+        from parsers import parse_single_markdown
+
+        spec = next(s for s in SPECS if s.id == "foreign_worker_insurance")
+        path = Path(__file__).resolve().parents[2] / "corpus" / spec.local_file
+        articles = parse_single_markdown(spec.id, path, spec.local_file)
+        self.assertEqual([a.article_no for a in articles], list(range(1, 13)))
+        self.assertEqual([len(a.paragraphs) for a in articles[2:4]], [2, 3])
+        self.assertEqual(len(articles[-1].paragraphs), 1)
+
     def test_fund_advance_measures_are_complete_and_keep_article_6_items(self):
         from parsers import child_paths, parse_single_markdown
 

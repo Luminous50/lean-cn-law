@@ -55,6 +55,7 @@ import CnLaw.Generated.EnterpriseBankruptcyLaw
 import CnLaw.Generated.EnterprisePensionSurvivorMeasures
 import CnLaw.Generated.FacialRecognitionRules
 import CnLaw.Generated.FlexibleRetirementInterimMeasures
+import CnLaw.Generated.ForeignWorkerInsurance
 import CnLaw.Generated.GradualRetirementDecision
 import CnLaw.Generated.IncomeTaxImpl
 import CnLaw.Generated.IncomeTaxLaw
@@ -167,6 +168,7 @@ import CnLaw.Semantics.ExceptionCases
 import CnLaw.Semantics.FirstHireDoubleWage
 import CnLaw.Semantics.FiveYearLossCarryforward
 import CnLaw.Semantics.FlexibleRetirement
+import CnLaw.Semantics.ForeignWorkerRegistration
 import CnLaw.Semantics.IncomeTax
 import CnLaw.Semantics.InsecurityDefense
 import CnLaw.Semantics.InsolvencySetoff

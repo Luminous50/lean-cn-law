@@ -1103,3 +1103,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Who registers a foreign worker for social insurance?
+
+An overseas employer signs an employment contract with a foreign worker and assigns the worker to its representative office registered in China. Under the ordinary rule, the office must register the worker. Counting from the processing of employment documents, registration on verified day 30 is timely and on day 31 is late. For a lawful direct hire in China, the employer registers the worker. If the effect of an agreement on this registration remains unclear, the case requires review. [2024 Interim Measures for Participation in Social Insurance by Foreigners Employed in China, Articles 3, 4 and 9](../../corpus/foreign_worker_insurance.md)
