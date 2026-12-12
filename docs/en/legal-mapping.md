@@ -4801,3 +4801,19 @@ Corpus sources: `corpus/civil_code_contracts.md` (Art. 965, line 1677; Art. 963(
 | Art. 965 & Art. 963(1): agreed fee priority, reasonable fee fallback, both-`none` preservation, and conservation | `baseRemunerationFen`, `unpaidClaimedFeeFen` | `art965_agreed_fee_takes_precedence`, `art965_fallback_to_reasonable_fee_when_agreed_none`, `art965_both_fees_none_returns_none`, `art965_remuneration_allocation_conserved`, `art965_fee_resolution_concrete` |
 
 **Scope boundaries:** Not modeled: factual exclusivity or public availability of trading opportunities, causation across multiple competing brokers offering the same listing, disguised contracting through relatives or affiliates, labor-based valuation of reasonable remuneration under Art. 963(1), liquidated damages adjustment, or Art. 964 necessary-expense claims.
+
+---
+
+## Civil Code Concealed Major Illness Marriage Annulment and One-Year Period (`CnLaw/Semantics/CivilCommercial/Family/ConcealedIllnessMarriage.lean`)
+
+Corpus sources: `corpus/civil_code_family.md` (Art. 1053, lines 67-69) and `corpus/civil_code_general.md` (Art. 201(1), line 803), quoted verbatim. Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1053(1): biconditional and exclusions for annulment ground (major illness + non-disclosure before registration) | `ConcealedIllnessCase`, `hasAnnulmentGround`, `canAnnulMarriage` | `art1053_ground_iff`, `art1053_no_illness_no_ground`, `art1053_disclosed_no_ground` |
+| Art. 1053(2): explicit `none` branches for absent knowledge day or request day (`Option Nat`) | `isTimelyRequest`, `evaluateAnnulment`, `AnnulmentStatus` | `art1053_knowDay_none_not_started`, `art1053_requestDay_none_not_requested` |
+| Art. 1053(2) & Art. 201(1): day of knowledge excluded, next-day start, day 365 included, day 366 expired (365-day flat-year arithmetic approximation) | `oneYearDays`, `withinOneYearWindow` | `art1053_art201_know_day_excluded`, `art1053_art201_next_day_included`, `art1053_last_day_included`, `art1053_after_expiry_excluded` |
+| Span conservation, exhaustive temporal trichotomy, and state-machine consistency invariants | `withinOneYearWindow`, `evaluateAnnulment`, `canAnnulMarriage` | `art1053_window_span_conserved`, `art1053_temporal_partition_conserved`, `art1053_status_valid_iff_can_annul`, `art1053_status_expired_iff` |
+| Concrete `decide` examples across start/expiry boundaries and `none`/ground cases | `ConcealedIllnessCase`, `evaluateAnnulment`, `canAnnulMarriage` | `art1053_start_and_end_concrete`, `art1053_ground_and_none_concrete` |
+
+**Scope boundaries:** Not modeled: medical classification of major illness, factual determination of constructive knowledge, burden of proof for pre-registration disclosure, holiday end-day extension (Art. 203) or leap-year calendar adjustments, Art. 1052 coercion annulment, or Art. 1054 property, damages, and child-custody consequences of annulment. Complementary to `CivilTimeLimits.lean` (general Arts. 152, 199), `MarriageInvalidity.lean` (Arts. 1047, 1051), and `DivorceCoolingOff.lean` / `DivorceRegistration.lean` / `DivorceLitigation.lean` (Arts. 1076-1082).

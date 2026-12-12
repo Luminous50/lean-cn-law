@@ -6189,3 +6189,20 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.BrokerJumpClause.art965_trigger_exhaustive
 #print axioms CnLaw.Semantics.BrokerJumpClause.art965_elements_concrete
 #print axioms CnLaw.Semantics.BrokerJumpClause.art965_fee_resolution_concrete
+
+-- 《民法典》婚姻家庭编隐瞒重大疾病可撤销婚姻与一年除斥期间（第 1053 条、第 201 条第 1 款）
+#print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_ground_iff
+#print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_no_illness_no_ground
+#print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_disclosed_no_ground
+#print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_knowDay_none_not_started
+#print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_requestDay_none_not_requested
+#print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_art201_know_day_excluded
+#print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_art201_next_day_included
+#print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_last_day_included
+#print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_after_expiry_excluded
+#print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_window_span_conserved
+#print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_temporal_partition_conserved
+#print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_status_valid_iff_can_annul
+#print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_status_expired_iff
+#print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_start_and_end_concrete
+#print axioms CnLaw.Semantics.ConcealedIllnessMarriage.art1053_ground_and_none_concrete
