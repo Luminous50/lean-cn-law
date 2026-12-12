@@ -2555,6 +2555,8 @@ import CnLaw
 -- Integrated from PR #358
 #print axioms CnLaw.Generated.medical_leave_regulation_numbering_ok
 #print axioms CnLaw.Generated.medical_leave_regulation_increasing_ok
+#print axioms CnLaw.Generated.shenzhen_wage_payment_numbering_ok
+#print axioms CnLaw.Generated.shenzhen_wage_payment_increasing_ok
 #print axioms CnLaw.Semantics.MedicalLeave.quota_lt_window
 #print axioms CnLaw.Semantics.MedicalLeave.all_quota_window_pairs
 #print axioms CnLaw.Semantics.MedicalLeave.art3_rejects_bad_service
@@ -2820,3 +2822,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+
+-- 深圳市员工工资支付条例第 23 条
+#print axioms CnLaw.Semantics.ShenzhenSickPay.none_iff
+#print axioms CnLaw.Semantics.ShenzhenSickPay.some_iff
+#print axioms CnLaw.Semantics.ShenzhenSickPay.meets_iff
+#print axioms CnLaw.Semantics.ShenzhenSickPay.one_fen_short
+#print axioms CnLaw.Semantics.ShenzhenSickPay.minimum_controls
+#print axioms CnLaw.Semantics.ShenzhenSickPay.normal_controls
+#print axioms CnLaw.Semantics.ShenzhenSickPay.equal_bases
+#print axioms CnLaw.Semantics.ShenzhenSickPay.tie

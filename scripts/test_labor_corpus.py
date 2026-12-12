@@ -103,6 +103,7 @@ class LaborSnapshotTests(unittest.TestCase):
     counts = {
         "labor_law": 107,
         "work_time_wage_conversion_2025": 0,
+        "shenzhen_wage_payment": 60,
         "medical_leave_regulation": 9,
         "labor_dispatch_interim_rules": 29,
         "labor_dispute_interp1": 54,

@@ -1431,18 +1431,35 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "shenzhen_wage_payment",
+      "title_zh": "深圳市员工工资支付条例",
+      "norm_level": "localRegulation",
+      "china_law_path": "",
+      "articles": 60,
+      "paragraphs": 81,
+      "items": 41,
+      "open_texture_articles": 18,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 1,
+        "reasonableScope": 1,
+        "discretionaryMay": 16,
+        "indeterminateStandard": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 90,
-    "articles": 4294,
+    "corpora_count": 91,
+    "articles": 4354,
     "unnumbered_sections": 7,
-    "paragraphs": 6552,
-    "items": 2103,
-    "open_texture_articles": 1498,
+    "paragraphs": 6633,
+    "items": 2144,
+    "open_texture_articles": 1516,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1163,
-    "in_scope_resolved_refs": 1163,
+    "resolved_refs": 1165,
+    "in_scope_resolved_refs": 1165,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

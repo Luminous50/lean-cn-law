@@ -93,6 +93,7 @@ import CnLaw.Generated.SaleContractInterp
 import CnLaw.Generated.ShanghaiEnterprisePensionNotice
 import CnLaw.Generated.ShanghaiResidentPensionImplementation
 import CnLaw.Generated.ShanghaiResidentPensionSubsidy
+import CnLaw.Generated.ShenzhenWagePayment
 import CnLaw.Generated.SkeletonProofs
 import CnLaw.Generated.SocialInsuranceFundAdvanceMeasures
 import CnLaw.Generated.SocialInsuranceLaw
@@ -233,6 +234,7 @@ import CnLaw.Semantics.ShanghaiDisabilityFund
 import CnLaw.Semantics.ShanghaiMaternityBenefit
 import CnLaw.Semantics.ShanghaiResidentPensionSubsidy
 import CnLaw.Semantics.ShanghaiTransitionalPension
+import CnLaw.Semantics.ShenzhenSickPay
 import CnLaw.Semantics.SmallLowProfitCIT
 import CnLaw.Semantics.SpousalJointDebt
 import CnLaw.Semantics.StateCompensationDiscretion

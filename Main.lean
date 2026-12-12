@@ -114,6 +114,10 @@ private def showMedicalLeave : IO Unit := do
   IO.println "《企业职工患病或非因工负伤医疗期规定》第3、4条：实际工龄8年，本单位工龄2年"
   IO.println s!"    - 医疗期{after.band.quotaMonths}个月，观察窗口{after.band.windowMonths}个月。"
   IO.println s!"    - 首次病休{before.creditedUnits}个月，返岗后再休{after.creditedUnits - before.creditedUnits}个月，累计{after.creditedUnits}个月，医疗期额度已用满：{after.exhausted}"
+  let some floorFen := CnLaw.Semantics.ShenzhenSickPay.assess
+      ⟨true, .illness, true, true⟩ 300000 250000
+    | throw (IO.userError "深圳病伤假期工资算例未通过适用条件")
+  IO.println s!"《深圳市员工工资支付条例》第23条：假设正常工作时间工资3000元、最低工资2500元，病伤假期工资下限{formatFen floorFen}。"
 
 open CnLaw.Semantics.ShanghaiTransitionalPension in
 private def showShanghaiTransitionalPension : IO Unit := do

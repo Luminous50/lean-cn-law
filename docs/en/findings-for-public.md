@@ -1103,3 +1103,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## When the minimum wage determines sick pay in Shenzhen
+
+Under Article 23 of the Shenzhen Regulations on Payment of Employee Wages (fourth amendment, 2025), consider a covered employee who stops work for treatment of an illness or non-work injury within the national statutory medical period. Assume a normal working hours wage of 3,000 yuan and a municipal minimum wage of 2,500 yuan for the same period. At 1,800 yuan, 60% of the former falls 200 yuan short of 80% of the latter. The floor is therefore 2,000 yuan. The first amount becomes higher when the normal working hours wage exceeds 4/3 of the minimum wage.
+
+`ShenzhenSickPay` compares the exact amounts before finding the smallest whole number of fen satisfying both. This follows mathematically for payment in whole fen. Article 23 specifies no separate rounding rule. The example neither states the current minimum wage nor caps higher entitlements.

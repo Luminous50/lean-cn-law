@@ -149,6 +149,28 @@ SPECS: List[CorpusSpec] = [
         ),
     ),
     CorpusSpec(
+        id="shenzhen_wage_payment",
+        local_file="shenzhen_wage_payment.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="深圳市员工工资支付条例",
+        title_en="Shenzhen Regulations on Payment of Employee Wages",
+        norm_level="localRegulation",
+        enacted_date="2004-08-27",
+        amended_date="2025-10-30",
+        effective_date="2025-12-05",
+        expected_start_article=1,
+        document_number="深圳市第七届人民代表大会常务委员会公告第二〇五号",
+        official_source=OfficialSource(
+            url="https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html",
+            body_selector="class:news_cont_d_wrap",
+            start_marker="第一章",
+            start_occurrence=2,  # Skip the table of contents.
+            end_marker="第六十条",
+            expected_text_sha256="bdea639a757cd69f1c719a031aa1881cfdc04a84fad5e8e0a8deea2ba9f02df8",
+        ),
+    ),
+    CorpusSpec(
         id="medical_leave_regulation",
         local_file="medical_leave_regulation.md",
         lawrefbook_path="",
