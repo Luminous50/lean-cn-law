@@ -2871,3 +2871,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_before_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_simultaneous_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_after_iff
+
+-- 财社〔2026〕1号 第五条第（二）项、第九、十条
+#print axioms CnLaw.Semantics.FirstStartupSubsidy.nonTime_iff
+#print axioms CnLaw.Semantics.FirstStartupSubsidy.review_iff
+#print axioms CnLaw.Semantics.FirstStartupSubsidy.mayConsider_iff
+#print axioms CnLaw.Semantics.FirstStartupSubsidy.shortOperation
+#print axioms CnLaw.Semantics.FirstStartupSubsidy.firstAnniversary
+#print axioms CnLaw.Semantics.FirstStartupSubsidy.returningFounder_boundary
