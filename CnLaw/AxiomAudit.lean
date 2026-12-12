@@ -735,6 +735,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborDispute.work_injury_recovery_membership
 #print axioms CnLaw.Semantics.LaborDispute.work_injury_liability_does_not_imply_automatic_recovery
 
+#print axioms CnLaw.Semantics.LaborDisputeParties.merger_before
+#print axioms CnLaw.Semantics.LaborDisputeParties.actual_only
+#print axioms CnLaw.Semantics.LaborDisputeParties.unclear_all
+#print axioms CnLaw.Semantics.LaborDisputeParties.none_iff
+#print axioms CnLaw.Semantics.LaborDisputeParties.division_membership
+#print axioms CnLaw.Semantics.LaborDisputeParties.result_shape
+
 -- Third-party work injuries: distinct administrative decisions and payments under Article 8.
 #print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_returns_only_challenged
 #print axioms CnLaw.Semantics.ThirdPartyWorkInjury.recognition_evidence_examples

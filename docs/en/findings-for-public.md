@@ -868,6 +868,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Who participates in litigation if a labour dispute arose before a division?
+
+An employer splits into A and B. If succession is clear and A is the actual employer after the division, [Article 26 of Labour Dispute Interpretation (I)](https://www.court.gov.cn/zixun/xiangqing/282121.html) designates A. If the finding is that it is unclear which entity assumed the labour rights and obligations, both A and B are parties. Incomplete information alone does not trigger that result in the model. If the employer instead merges with another entity to form C, C is the party for a pre-merger dispute.
+
+[This check](../../CnLaw/Semantics/LaborDisputeParties.lean) identifies only the employer-side parties designated by Article 26. The participation of both A and B does not establish how they share wage arrears or whether they bear joint and several liability.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
