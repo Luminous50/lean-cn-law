@@ -931,6 +931,10 @@ A continuously employed worker in the five-day band spends 151 calendar days wit
 
 Rule check: once the person qualifies for benefits, with the current basic pension relationship in non-household province C and 180, 120 and 119 credited months in A, B and C respectively, B is selected. At 120 months in C, C is selected. This follows the statutory order and threshold and is not classified as a defect. [Lean theorems and example](../../CnLaw/Semantics/PensionBenefitLocation.lean)
 
+### Who pays after eight, eight and three years in three provinces?
+
+A covered Hong Kong, Macao or Taiwan resident works successively in A, B and C under employees’ basic pension insurance. The current relationship is in C. With no applicable specific arrangement, at first eligibility A and B tie at 96 months each. B comes later, so B consolidates the relationship and corresponding funds, processes the claim and pays benefits. C is most recent but has only 36 months. No further transfer or continuation follows receipt of pension benefits. [Rule check under Arts. 8 and 12](https://www.nhsa.gov.cn/art/2019/11/30/art_104_6466.html) · [Lean proof](../../CnLaw/Semantics/HmtPensionLocation.lean)
+
 ## How successive receipts discharge both debts
 
 After a court upholds subrogation, the debtor’s counterparty pays the creditor. If the two claims are CNY 80,000 and 50,000, receiving 30,000 leaves 50,000 and 20,000. Subsequent receipts count toward the same award. [Legal source](https://www.court.gov.cn/zixun/xiangqing/233181.html) · [#227](https://github.com/lean-cn-law/lean-cn-law/issues/227)

@@ -2871,3 +2871,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_before_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_simultaneous_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_after_iff
+
+-- HMT residents, Order No. 41, Articles 8 and 12.
+#print axioms CnLaw.Semantics.HmtPensionLocation.arrangement_priority
+#print axioms CnLaw.Semantics.HmtPensionLocation.after_receipt
+#print axioms CnLaw.Semantics.HmtPensionLocation.pending_or_missing
+#print axioms CnLaw.Semantics.HmtPensionLocation.invalid_history
+#print axioms CnLaw.Semantics.HmtPensionLocation.current_priority
+#print axioms CnLaw.Semantics.HmtPensionLocation.latest_previous
+#print axioms CnLaw.Semantics.HmtPensionLocation.all_short
+#print axioms CnLaw.Semantics.HmtPensionLocation.unique_last_longest
+#print axioms CnLaw.Semantics.HmtPensionLocation.ten_year_boundary
+#print axioms CnLaw.Semantics.HmtPensionLocation.tied_eight_years
