@@ -5007,3 +5007,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 1195–1197 条、第 201 条第 1 款：30,000 元 + 20,000 元损害分层与第 100–116 日反通知期间具体算例 | `platformJointLiabilityAmountFen`, `isWithinCounterNoticeWindow`, `mustTerminateMeasures` | `art1195_1197_damage_and_notice_concrete`, `art1196_fifteen_day_window_concrete` |
 
 **建模边界：**本模块不建模“初步证据”“及时”“必要措施”“知道或者应当知道”的个案事实认定，不建模第 203 条末日遇法定休假日顺延（由 `CivilTimeLimits.lean` 参数化 `Calendar` 另行核验，个案适用的末日调整须另行核定），亦不建模第 1195 条第 3 款“法律另有规定的，依照其规定”所涉《电子商务法》恶意错误通知加倍赔偿。第 1196 条第 2 款原文为“合理期限内”，本模块将期限日数参数化并提供实务通行的 15 日默认口径。与既有 `LiabilityBoundaries.lean`、`MultipleTortfeasors.lean`、`PersonalInjuryDamages.lean` 及 `TrafficCompensationOrder.lean` 条文不重叠、分工互补。
+
+---
+
+## 《民法典》教育机构双轨归责、第三人侵权补充责任与追偿权（`CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean`）
+
+语料依据：`corpus/civil_code_tort.md`（第一千一百九十九条至第一千二百零一条，第 115–119 行，全条逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1199 条与第 1200 条：无民事行为能力人过错推定与限制民事行为能力人过错责任双轨分歧及学习、生活期间要件 | `StudentCapacity`, `DutyProofState`, `SchoolInjuryCase`, `evaluateSchoolLiability` | `art1199_no_capacity_proved_fulfilled_exempt`, `art1199_no_capacity_unproved_liable`, `art1199_no_capacity_breached_liable`, `art1200_limited_capacity_breached_liable`, `art1200_limited_capacity_unproved_exempt`, `art1199_art1200_unproved_dual_track_divergence`, `art1199_art1200_outside_period_not_governed` |
+| 第 1201 条：机构以外第三人直接侵权责任、教育机构相应补充责任充要条件与追偿权成立条件 | `HarmSource`, `thirdPartyDirectLiable`, `canSchoolRecourseThirdParty`, `schoolRecourseCeilingFen` | `art1201_third_party_always_direct_liable`, `art1201_school_supplementary_iff_breach`, `art1201_recourse_iff_paid_supplementary` |
+| 第 1201 条：第三人赔付与机构补充赔付守恒、双重界限、等额追偿与 `Option Nat` 未核定分支 | `ThirdPartySettlement`, `effectiveThirdPartyPaidFen`, `computeSchoolSupplementaryFen`, `computeRemainingLossFen` | `art1201_payment_waterfall_conserved`, `art1201_supplementary_bounded_by_gap_and_cap`, `art1201_recourse_equals_supplementary_paid`, `art1201_unspecified_total_or_cap_none` |
+| 第 1199–1201 条：双轨归责与 100,000 元第三人致损补充赔付及追偿具体算例 | `evaluateSchoolLiability`, `computeSchoolSupplementaryFen`, `canSchoolRecourseThirdParty` | `art1199_art1200_dual_track_concrete`, `art1201_third_party_supplementary_recourse_concrete` |
+
+**建模边界：**本模块不建模“学习、生活期间”的具体时空边界、是否“尽到教育、管理职责”的个案事实认定、“相应补充责任”的具体比例裁量以及人身损害各项赔偿费用的核算标准。与既有 `LiabilityBoundaries.lean`（第 1176、1198、1217 条）、`MultipleTortfeasors.lean`（第 1168、1170–1172 条）及 `PersonalInjuryDamages.lean` 条文不重叠、分工互补。

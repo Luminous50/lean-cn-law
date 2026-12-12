@@ -4983,3 +4983,18 @@ Corpus sources: `corpus/civil_code_tort.md` (Arts. 1195-1197, lines 99-109) and 
 | Arts. 1195-1197 & Art. 201(1): concrete `decide` examples for 30,000 + 20,000 yuan damage tiers and day 100-116 counter-notice window | `platformJointLiabilityAmountFen`, `isWithinCounterNoticeWindow`, `mustTerminateMeasures` | `art1195_1197_damage_and_notice_concrete`, `art1196_fifteen_day_window_concrete` |
 
 **Scope boundaries:** Not modeled: case-by-case factual determination of preliminary evidence, timeliness, necessary measures, or actual/constructive knowledge; Art. 203 holiday end-day extension (parameterized separately via `Calendar` in `CivilTimeLimits.lean`); and doubled damages for malicious wrongful notices under E-Commerce Law. Art. 1196(2) specifies a reasonable period, parameterized as `windowDays` with a 15-day default matching E-Commerce Law Art. 43. Non-overlapping and complementary to `LiabilityBoundaries.lean`, `MultipleTortfeasors.lean`, `PersonalInjuryDamages.lean`, and `TrafficCompensationOrder.lean`.
+
+---
+
+## Civil Code School Dual-Track Liability and Third-Party Supplementary Recourse (`CnLaw/Semantics/CivilCommercial/Tort/SchoolLiabilityDualTrack.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Arts. 1199-1201, lines 115-119, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 1199-1200: dual-track allocation between presumed fault (no capacity) and fault liability (limited capacity), plus study/living scope | `StudentCapacity`, `DutyProofState`, `SchoolInjuryCase`, `evaluateSchoolLiability` | `art1199_no_capacity_proved_fulfilled_exempt`, `art1199_no_capacity_unproved_liable`, `art1199_no_capacity_breached_liable`, `art1200_limited_capacity_breached_liable`, `art1200_limited_capacity_unproved_exempt`, `art1199_art1200_unproved_dual_track_divergence`, `art1199_art1200_outside_period_not_governed` |
+| Art. 1201: external third-party direct liability, institutional supplementary liability iff management breach, and recourse right | `HarmSource`, `thirdPartyDirectLiable`, `canSchoolRecourseThirdParty`, `schoolRecourseCeilingFen` | `art1201_third_party_always_direct_liable`, `art1201_school_supplementary_iff_breach`, `art1201_recourse_iff_paid_supplementary` |
+| Art. 1201: payment waterfall conservation, gap/cap bounds, recourse equality, and `Option Nat` unspecified-amount preservation | `ThirdPartySettlement`, `effectiveThirdPartyPaidFen`, `computeSchoolSupplementaryFen`, `computeRemainingLossFen` | `art1201_payment_waterfall_conserved`, `art1201_supplementary_bounded_by_gap_and_cap`, `art1201_recourse_equals_supplementary_paid`, `art1201_unspecified_total_or_cap_none` |
+| Arts. 1199-1201: concrete `decide` examples covering dual-track divergence and a 100,000 yuan third-party supplementary settlement | `evaluateSchoolLiability`, `computeSchoolSupplementaryFen`, `canSchoolRecourseThirdParty` | `art1199_art1200_dual_track_concrete`, `art1201_third_party_supplementary_recourse_concrete` |
+
+**Scope boundaries:** Not modeled: spatial-temporal boundaries of study/living periods, factual adjudication of educational/management duty fulfillment, discretionary proportioning of supplementary liability, or itemized personal injury calculations. Non-overlapping and complementary to `LiabilityBoundaries.lean` (Arts. 1176, 1198, 1217), `MultipleTortfeasors.lean` (Arts. 1168, 1170-1172), and `PersonalInjuryDamages.lean`.
