@@ -1934,3 +1934,16 @@ Corpus source: `corpus/civil_code_general.md` (Art. 168, lines 615-617; both par
 | Two-dimensional four-quadrant cliff anchors and ratification anchor (consent/no-consent x self/dual; day-30 ratification) | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
 
 **Scope boundaries:** Not modeled: the form and arrival of the principal's consent or ratification, identification of the principals in dual agency, factual accounting of consideration and performance, and grounds for revoking an act after consent or ratification (the Arts. 147-151 revocation cluster is verified separately). Art. 168 involves no period computation and no commencement/end-day rules; calendar adjustments for periods (Arts. 200-204) are parameterized by `CivilTimeLimits.lean` as a `Calendar` input and do not overlap with this module. Complementary to the same-batch `unauthorized-agency-triple` (Art. 171) — this module handles the Art. 168 prohibition and its exception, not want of authority; non-overlapping with `ContractTermination.lean` (Arts. 563-566).
+
+## Separate shareholder resolution exemptions in a parent–subsidiary absorption
+
+[Company Law of the PRC](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (revised 29 December 2023, effective 1 July 2024), `corpus/company_law.md` lines 1183–1193. See `CnLaw/Semantics/CompanyAbsorption.lean`.
+
+| Provision | Inputs and result | Proofs |
+|---|---|---|
+| Art. 218 and Art. 219(1)–(2) | The parent survives and the partially owned subsidiary dissolves. Holdings and totals use the same units. Price and parent net assets are in fen. All four exemption combinations are possible | `recombine`, `all_combinations` |
+| Art. 219(1) | Ownership of at least 90% triggers subsidiary eligibility, notice to other shareholders and their right to request a purchase at a reasonable price | `stake_step`, `minority_iff` |
+| Art. 219(2) | Price at most 10% of parent net assets, subject to the articles of association. With 90% ownership, CNY 10 million in net assets and no override, both qualify at CNY 1 million. One yuan more leaves only the subsidiary eligible | `charter_exception`, `last_fen`, `one_fen_step`, `both_limits`, `add_price`, `example_yuan` |
+| Art. 219(3) and Art. 220 | Check board approval for each party omitting a shareholder resolution, and creditor notification and publication for both | `omission_iff`, `resolution_taken`, `both_skipped`, `creditors_both` |
+
+The parent relationship is established. Both companies have positive net assets, a shareholders' meeting and a board. No special rules intervene. Types exclude zero, full or excess holdings, zero price and nonpositive parent net assets. The charter override is externally established. `protection` lists Art. 219(1) safeguards without assessing price fairness or other claims. `procedures` takes verified timely notice (within ten days) and publication (within thirty days) from each party's resolution as inputs. Calendar calculations, the merger agreement, balance sheets, asset inventories and the period for creditors to demand repayment or security remain outside the check.

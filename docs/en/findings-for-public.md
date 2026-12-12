@@ -1208,3 +1208,11 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## If the parent pays one more yuan, who can still omit a shareholder resolution?
+
+A parent owns 90% of a subsidiary and has net assets of CNY 10 million. Its articles of association allow the statutory shortcut. At a price of CNY 1 million for the absorption, both companies qualify. At CNY 1,000,001, only the subsidiary qualifies. Conversely, if the stake falls to 89% while the parent relationship and the CNY 1 million price remain unchanged, only the parent qualifies.
+
+[Company Law, Arts. 218–220](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html) (2023 revision, effective 1 July 2024) test the ownership stake and the price relative to the parent's own net assets separately. At or above 90%, the subsidiary must notify its other shareholders, who may request that the company buy their equity interests or shares at a reasonable price. Each company that omits its shareholder resolution must obtain a board resolution. Each must still notify creditors within ten days of its merger resolution and publish an announcement in a newspaper or on the National Enterprise Credit Information Publicity System within thirty days of that resolution.
+
+The parent pays to absorb a partially owned subsidiary. Both have positive net assets, a shareholders' meeting and a board, and no special rules intervene. This verifies procedural rules and makes no claim of a legislative defect.

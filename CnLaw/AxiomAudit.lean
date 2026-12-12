@@ -2981,3 +2981,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
+-- 公司法第218–220条 母子公司吸收合并
+#print axioms CnLaw.Semantics.CompanyLaw.Absorption.recombine
+#print axioms CnLaw.Semantics.CompanyLaw.Absorption.all_combinations
+#print axioms CnLaw.Semantics.CompanyLaw.Absorption.stake_step
+#print axioms CnLaw.Semantics.CompanyLaw.Absorption.charter_exception
+#print axioms CnLaw.Semantics.CompanyLaw.Absorption.last_fen
+#print axioms CnLaw.Semantics.CompanyLaw.Absorption.one_fen_step
+#print axioms CnLaw.Semantics.CompanyLaw.Absorption.both_limits
+#print axioms CnLaw.Semantics.CompanyLaw.Absorption.add_price
+#print axioms CnLaw.Semantics.CompanyLaw.Absorption.minority_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Absorption.omission_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Absorption.resolution_taken
+#print axioms CnLaw.Semantics.CompanyLaw.Absorption.creditors_both
+#print axioms CnLaw.Semantics.CompanyLaw.Absorption.both_skipped
+#print axioms CnLaw.Semantics.CompanyLaw.Absorption.example_yuan

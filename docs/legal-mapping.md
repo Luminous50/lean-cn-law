@@ -1934,3 +1934,16 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 两维四象限悬崖锚与追认锚（同意/未同意 × 自己/双方；第 30 日追认） | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
 
 **建模边界：**本模块不建模被代理人同意或追认的意思表示形式与到达时点、双方代理中各方被代理人的认定、交易对价与合同履行的事实核算，以及经同意或追认后行为的撤销事由（第 147–151 条撤销权簇另行核验）。本条不涉期间计算，无起算与末日规则；期间的日历调整（第 200–204 条）由 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，与本模块无重叠。与同批 `unauthorized-agency-triple`（第 171 条无权代理）分工互补——本模块处理第 168 条禁止及例外，不处理无权代理；与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠。
+
+## 母子公司吸收合并中的两项股东会决议豁免
+
+[《中华人民共和国公司法》](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)（2023 年 12 月 29 日修订，2024 年 7 月 1 日起施行），`corpus/company_law.md` 第 1183–1193 行。模型见 `CnLaw/Semantics/CompanyAbsorption.lean`。
+
+| 条款 | 输入与结论 | 证明 |
+|---|---|---|
+| 第218条、第219条第1、2款 | 母公司存续，非全资子公司解散。持股份额与总份额同单位，价款与母公司净资产以分计。四种豁免组合均可实现 | `recombine`, `all_combinations` |
+| 第219条第1款 | 持股至少 90% 触发子公司豁免、通知其他股东及其合理价格收购请求权 | `stake_step`, `minority_iff` |
+| 第219条第2款 | 价款不超过母公司净资产的 10%，且章程未排除简化。持股 90%、净资产 1000 万元时，无章程例外，支付 100 万元可双免，多付 1 元仅子公司免 | `charter_exception`, `last_fen`, `one_fen_step`, `both_limits`, `add_price`, `example_yuan` |
+| 第219条第3款、第220条 | 分别检查实际省去股东会决议一方的董事会决议，以及双方债权人通知和公告 | `omission_iff`, `resolution_taken`, `both_skipped`, `creditors_both` |
+
+假定母子关系已核实，双方净资产为正且均设股东会和董事会，无特别规则介入。类型排除零持股、全资或超额持股、零价款和非正的母公司净资产。章程例外由外部核定。`protection` 列出第219条第1款的保护，不判断合理价格或其他请求权。`procedures` 以各方决议后依法按期通知（十日内）和公告（三十日内）的核实结果为输入，不计算日历。合并协议、资产负债表、财产清单及债权人要求清偿或担保的期间另行审查。
