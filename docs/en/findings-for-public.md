@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Which remedy remains on day 12 after service of an enforcement ruling?
+
+Both written objections require review within 15 days of receipt. Service of the ruling starts a separate clock. Without holiday adjustments or extensions, by day 12 a party or interested person has missed the ten-day window for reconsideration of a conduct ruling by the next higher court. An outsider whose objection to enforcement against an asset was rejected can still sue in the enforcement court that issued the ruling, provided the claim clearly seeks exclusion, is unrelated to the original judgment or ruling and meets the other filing conditions. Alleged error in the original decision leads to trial supervision.
+
+The [proof](../../CnLaw/Semantics/EnforcementObjection.lean) covers days 11 through 15. The remedies cannot be exchanged. This verifies procedural rules and makes no finding of legislative defect.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

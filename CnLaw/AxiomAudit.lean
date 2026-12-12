@@ -3000,3 +3000,20 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Civil Procedure Law, Arts. 236 and 238.
+#print axioms CnLaw.Semantics.EnforcementObjection.review_window
+#print axioms CnLaw.Semantics.EnforcementObjection.review_late
+#print axioms CnLaw.Semantics.EnforcementObjection.conduct_rulings
+#print axioms CnLaw.Semantics.EnforcementObjection.suspension_iff
+#print axioms CnLaw.Semantics.EnforcementObjection.asset_rejected_iff
+#print axioms CnLaw.Semantics.EnforcementObjection.reconsideration_iff
+#print axioms CnLaw.Semantics.EnforcementObjection.suit_iff
+#print axioms CnLaw.Semantics.EnforcementObjection.no_exchange
+#print axioms CnLaw.Semantics.EnforcementObjection.supervision_iff
+#print axioms CnLaw.Semantics.EnforcementObjection.undecided_or_accepted
+#print axioms CnLaw.Semantics.EnforcementObjection.late_refusal
+#print axioms CnLaw.Semantics.EnforcementObjection.gap_iff
+#print axioms CnLaw.Semantics.EnforcementObjection.day_twelve
+#print axioms CnLaw.Semantics.EnforcementObjection.asset_forum
+#print axioms CnLaw.Semantics.EnforcementObjection.conduct_forum

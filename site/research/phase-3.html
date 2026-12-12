@@ -60,7 +60,10 @@
         <h1>第三期研究报告（进行中）</h1>
         <p class="article-lead">记录第三阶段的研究发现、法学复核、修法建议和 Lean 证明。 <a href="phase-2.html">第二期研究报告（v0.2.0 归档）</a></p>
       </header>
-      <section id="findings"><h2>研究发现与复核</h2><h3>已经抵扣的进项，什么时候要转出？</h3>
+      <section id="findings"><h2>研究发现与复核</h2><h3>执行异议裁定送达后第 12 日，还能走哪条路？</h3>
+<p>法院收到书面异议后，两类异议都应在十五日内审查。救济期限另从裁定送达起算。假设没有假日调整或获准顺延，第 12 日，当事人、利害关系人对执行行为异议裁定申请上一级法院复议的十日期间已过。若案外人对标的的异议被驳回，明确请求排除执行、与原判决或裁定无关且具备其他起诉条件，此时仍可向作出裁定的执行法院起诉。若争的是原判决、裁定错误，则按审判监督程序办理。</p>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/EnforcementObjection.lean" target="_blank" rel="noopener">形式化证明</a>覆盖第 11 至 15 日的整个区间。两种程序不能互换。这是救济路径核验，不涉及立法缺陷认定。</p>
+<h3>已经抵扣的进项，什么时候要转出？</h3>
 <p>若两批购进存货的进项税已经抵扣，后来当期分别因已核实的非正常损失、全批改用于集体福利而按规定转出 0.80 元和 0.50 元，且没有其他转出或即征即退项目转出，本期一般项目 0B04 为 1.30 元。这可以超过本期新申报抵扣的金额，模型不把两者强行封顶或提前净额化。未核实用途、对应税额或资料完整时不给出金额。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/VatInputTransfer.lean" target="_blank" rel="noopener">Lean</a></p>
 <h4>增值税两期一般计税校验</h4>
 <p>附一各税率 1A「全部业务」第 12 列可核对到 0B01；普通留抵与加计抵减余额分别保留。合成算例第二期应补 40 分；不是对优惠资格、舍入或申报的核定。</p>
@@ -203,7 +206,11 @@
 <p>假设原单位出具一份同一年度的余数记录，以1/365天为单位。后段覆盖前段之后的全部日历日。前段整天仍留在原单位，后段仅计入该记录一次。<code>carry_conserves</code> 证明三个法定档位的整天合计均能恢复全年份额。以10天档151/214日为例，余数为50/365天，后段由5天变为6天。在15天档中，原单位折算6天、新单位假设承接后9天，6+9=15。原单位若已安排8天，依法保留8天，两段为8+9=17。守恒等式只约束法定折算份额。这是议题所提制度方案的算术检验。现行责任、记录载体、跨单位成本及重复申领的管理机制均须另行研究。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/170" target="_blank" rel="noopener">议题 #170</a></p>
 <h3>破产普通欠薪的法学复核</h3>
 <p>第 113 条第 3 款低薪算例暂列待复核。原稿保留改用平均工资封顶的方案供比较。正式修订建议还需核对普通欠薪在实务中如何计算及其是否与返还工资形成的债权适用同一处理。二审稿第 156 条现有措辞的比较随案保留。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/239" target="_blank" rel="noopener">复核 #239</a></p></section>
-<section id="mapping"><h2>法条与证明映射</h2><h3>已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04</h3>
+<section id="mapping"><h2>法条与证明映射</h2><h3>执行行为异议与案外人排除执行</h3>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/EnforcementObjection.lean" target="_blank" rel="noopener">Lean 模型</a>适用于 2025 年 7 月 24 日起的执行中单一书面异议。限适格主体、通常管辖、无移送或混合请求的场景。</p>
+<ul><li><a href="https://ipc.court.gov.cn/zh-cn/news/view-6231.html" target="_blank" rel="noopener">《中华人民共和国民事诉讼法》</a>（2023 年修正，2024 年 1 月 1 日起施行）第 236、238 条。行为异议由当事人或利害关系人向负责执行的法院提出，标的异议由案外人提出。收件后十五日审查与裁定送达后十日复议、十五日起诉分别计时。依第 85、86 条，模型用已过日数，起算日为 0、末日计入，限无需假日调整、交邮在途处理或顺延的情形。</li><li><a href="https://www.court.gov.cn/fabu/xiangqing/282661.html" target="_blank" rel="noopener">《最高人民法院关于人民法院办理执行异议和复议案件若干问题的规定》</a>（2020 年修正，2021 年 1 月 1 日起施行）第 17、24 条。行为异议成立撤销、部分成立变更，无可撤销或变更内容则裁定相应程度成立。标的异议按外部核实的权利人身份、权利合法真实及足以排除执行三项判断，仅中止对该标的的执行。两类理由不成立均驳回。</li><li><a href="https://www.court.gov.cn/zixun/xiangqing/471731.html" target="_blank" rel="noopener">《最高人民法院关于审理执行异议之诉案件适用法律问题的解释》</a>（法释〔2025〕10 号，2025 年 7 月 24 日起施行）第一条。由提出异议时负责执行该标的的法院审查，符合条件的执行异议之诉由作出裁定的执行法院受理。前述规定第 6 条要求案外人在该标的执行终结前提出异议，当事人受让时改看执行程序终结。因逾期被裁定不予受理时可依法另行主张权利，模型单列该情形，不推断对不予受理本身的救济。</li><li><a href="https://ipc.court.gov.cn/zh-cn/news/view-6228.html" target="_blank" rel="noopener">《最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释》</a>（2022 年修正，2022 年 4 月 10 日起施行）第 302 至 304、307 条。限一般起诉条件具备、诉请明确且与原裁判无关，案外人被驳回后请求排除执行，申请执行人在中止后请求继续执行。第 307 条规定的告知被执行人另行起诉及第三人撤销之诉竞合均不在模型范围内。旧解释条号按规则内容对应现法。</li></ul>
+<p><code>suit_iff</code> 核对诉请、裁定及期限，<code>no_exchange</code> 排除路径互换，<code>gap_iff</code> 刻画第 11 至 15 日。认为原判决、裁定错误时只标示审判监督方向，不判断再审条件或期限。接受裁定、关系未明或请求不匹配均不输出救济路径。</p>
+<h3>已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04</h3>
 <p><a href="https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html" target="_blank" rel="noopener">增值税法</a>第22条第3、4项及<a href="https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html" target="_blank" rel="noopener">实施条例</a>第19、24条；<a href="https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html" target="_blank" rel="noopener">税务总局公告2026年第24号</a>附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/VatInputTransfer.lean" target="_blank" rel="noopener">Lean</a> · <code>accepted_matches_form</code>、<code>accepted_no_duplicates</code>、<code>mismatch_rejected</code></p>
 <h4>增值税正式新表一般计税主线</h4>
 <p>实现：<code>CnLaw.Semantics.VatGeneralMainline</code>。依据<a href="https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html" target="_blank" rel="noopener">国家税务总局公告 2026 年第 24 号及附件 1、2</a>，限已核定的一般项目、一般计税、0B10 整栏为零的切片；附列资料（一）仅校验完整的 6%、9%、13% 普通内销无差额扣除、整分行。</p>
