@@ -2581,6 +2581,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.MedicalLeave.assess_confirmed_no_credit
 #print axioms CnLaw.Semantics.MedicalLeave.example_eight_and_two
 
+#print axioms CnLaw.Semantics.MedicalInsuranceTransfer.follows_iff
+#print axioms CnLaw.Semantics.MedicalInsuranceTransfer.employee_never_optional
+#print axioms CnLaw.Semantics.MedicalInsuranceTransfer.employee_negative_iff
+#print axioms CnLaw.Semantics.MedicalInsuranceTransfer.employee_pending_iff
+#print axioms CnLaw.Semantics.MedicalInsuranceTransfer.resident_permission_iff
+#print axioms CnLaw.Semantics.MedicalInsuranceTransfer.resident_negative_iff
+#print axioms CnLaw.Semantics.MedicalInsuranceTransfer.resident_pending_iff
+
 -- Integrated from PR #373
 #print axioms CnLaw.Generated.employee_pension_decision_numbering_ok
 #print axioms CnLaw.Generated.employee_pension_decision_increasing_ok

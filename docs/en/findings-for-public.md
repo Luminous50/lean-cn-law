@@ -1095,6 +1095,10 @@ This verifies the current local rule in Parts III–V of Hu Ren She Gui [2026] N
 
 Rule verification. With the schedule confirmed to apply and the same RMB 139,000 balance, approved age 60 yields a divisor of 139 months and RMB 1,000 per month. Approved age 62 yields a divisor of 125 months and RMB 1,112 per month. The number of months is a divisor, not the payment duration. [Provisions, proofs and scope](legal-mapping.md#employee-personal-account-pension-payment-months)
 
+## Can residents transfer medical insurance without moving household registration?
+
+Under [Article 13(1)–(2) of the Regulations on Social Insurance Administration](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) (effective 1 December 2023), residents enrolled in the scheme who move their habitual residence from pooling area A to B while keeping household registration unchanged may transfer their insurance relationship under applicable rules. A short business trip that changes neither fact does not trigger paragraph 2. For employees taking up work across pooling areas, the employee insurance relationship transfers with them. Processing dates are a separate question in both cases. [Rule check](../../CnLaw/Semantics/MedicalInsuranceTransfer.lean)
+
 ## Breastfeeding work schedules and time
 
 This verifies the existing rule. An employer must provide two hours within working time each day for a worker breastfeeding both ten-month-old twins and must not extend her working hours or schedule night work. Breastfeeding one infant under one gives one hour. The model no longer triggers Article 9 protection once the infant turns one and no other infant qualifies. [Provisions, proofs and scope](legal-mapping.md#breastfeeding-work-schedules-and-time-for-multiple-births)

@@ -1576,6 +1576,19 @@ In the acceptance example, 8 years of total service and 2 years with the current
 
 ---
 
+## Transferring basic medical insurance across pooling areas
+
+[Regulations on Social Insurance Administration](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1693) (State Council Order No. 765, promulgated 16 August 2023, effective 1 December 2023), Article 13(1)–(2). The [Lean model](../../CnLaw/Semantics/MedicalInsuranceTransfer.lean) assumes confirmed enrolment and a transfer within one scheme. Paragraph 3 refers transfers between schemes to separate rules.
+
+| Provision | Event crossing pooling areas | Effect on the insurance relationship |
+|---|---|---|
+| Paragraph 1, employees | Taking up employment | The relationship transfers with the employee |
+| Paragraph 2, urban and rural residents | A change of household registration or habitual residence, either suffices | The relationship may transfer under applicable rules |
+
+Each event must itself cross pooling areas. Changing registration locally and travelling elsewhere on business cannot together establish a cross-area registration change. For residents, both events must be ruled out for the provision to be inapplicable. If either is unknown and neither is established, the result remains open. The same applies to unverified cross-area employment for employees. A negative result concerns only the provision tested.
+
+**Processing limits.** Articles 2 and 5 of the [Interim Measures on Transfers and Continuity of Basic Medical Insurance](https://www.nhsa.gov.cn/art/2021/11/26/art_37_7408.html) (医保办发〔2021〕43号, effective 1 December 2021) exclude retirees from the employee category used in the Measures. Employees taking up work across areas must apply once enrolment in the former area is suspended and they have enrolled in the employee scheme under the destination rules. For residents moving across areas due to a change in registration or usual residence, the destination generally defers processing for the current year. They may apply after enrolling there for the following year under local rules. The model uses the Regulations’ habitual residence (经常居住地), leaves its correspondence with usual residence (常住地) in the Measures to case assessment, and does not decide applications, completion or benefits.
+
 ## Retaining or settling an employee basic pension account after settling abroad
 
 The existing [Social Insurance Law, Article 14](../../corpus/social_insurance_law.md) uses the version amended and effective on 29 December 2018. Its wording was checked against the [State Taxation Administration text](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5192937/content.html). The [implementing provisions corpus](../../corpus/social_insurance_law_implementation.md) pins the [Ministry of Culture and Tourism's reproduction of MOHRSS Order No. 13](https://www.mct.gov.cn/preview/whhlyqyzcxxfw/zhgl/202105/t20210513_924442.html), promulgated on 29 June 2011 and effective from 1 July 2011. It includes the opening statement and Articles 1–30, excluding the promulgation notice and webpage extras. The procedure in Article 6(1) was cross-checked against the [Jiayuguan human resources and social security bureau's reproduction](https://www.jyg.gov.cn/rsj/zwxxgk/zc/xzfg/cxjmshbx/art/2022/art_1b39cf5c3a8342d7ad7a3612242a83cd.html). See [PensionAccountAbroad.lean](../../CnLaw/Semantics/PensionAccountAbroad.lean) for the model.
