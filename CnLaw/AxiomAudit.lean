@@ -3000,3 +3000,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Anti-Monopoly Law, Article 24
+#print axioms CnLaw.Semantics.MarketDominance.invalid_iff
+#print axioms CnLaw.Semantics.MarketDominance.single
+#print axioms CnLaw.Semantics.MarketDominance.pair
+#print axioms CnLaw.Semantics.MarketDominance.triple
+#print axioms CnLaw.Semantics.MarketDominance.pair_survivor
+#print axioms CnLaw.Semantics.MarketDominance.triple_only
+#print axioms CnLaw.Semantics.MarketDominance.tenth_included
+#print axioms CnLaw.Semantics.MarketDominance.rebuttal_iff
+#print axioms CnLaw.Semantics.MarketDominance.examples

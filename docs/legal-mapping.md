@@ -1947,3 +1947,13 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 591 条第 2 款：防止损失扩大支出的合理费用由违约方负担、`Option Nat` 兜底与违约方负担守恒 | `breacherMitigationCostFen`, `breacherTotalBurdenFen` | `art591_cost_some_passthrough`, `art591_cost_none_zero`, `art591_total_burden_conserved` |
 
 **建模边界：**何者为「适当措施」的裁量认定、未采取适当措施与损失扩大之间因果关系的举证与认定、损失数额与扩大数额的事实核定、减损费用的合理性认定与数额核定，均属外部事实认定，不在本模块建模。与同批 `UnforeseeableDamagesCap`（第 584 条可预见性上限）分工：第 584 条划定违约方赔偿责任的上限，本模块在该上限之内再行减损切割，两模块先后衔接、条文不重叠。与既有 `ContractTermination`（第 563–566 条）分工：解除权成立与解除后果由他模块建模，本模块仅以违约已发生为前提，不处理解除。第 592 条双方违约与有过失的酌减亦不在本模块建模。金额以分（fen）计量；日期以日序号自然数表示；第 591 条不含期间规则，期间口径与 `CivilTimeLimits.lean` 一致（第 201 条次日起算、闭区间），第 200–204 条末日规则已被该模块参数化为 `Calendar` 输入，与本模块无交叉。
+
+## 《反垄断法》第 24 条市场支配地位推定（`CnLaw/Semantics/MarketDominance.lean`）
+
+[2022 年修正文本](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_f0fae9eb3a684fc39e84d89eabfc2caa.html)依[修改决定](https://wb.flk.npc.gov.cn/flfg/PDF/5098a04f5a264b2cbe3084ac3157a3a4.pdf)自 2022 年 8 月 1 日起适用。对应全国库经济法 S041 的 `s_24`、`i_34` 至 `i_36`。
+
+- `assess` 每次只审查指定组合，按输入顺序返回各人结果。同一相关市场、份额准确且无重复由外部核实，等额可属不同主体。未核实、分母为零、分子之和超过分母或人数不在一至三人内时返回 `none`（`invalid_iff`）。
+- 第 1 款第 1 至 3 项由 `reaches` 按共同分母交叉相乘，单家、两家、三家门槛依次为 1/2、2/3、3/4，均含等号（`single`、`pair`、`triple`）。第 2 款由 `jointMember` 仅排除不足 1/10 者（`tenth_included`）。两家达标且一人不足一成，另一人必达单家门槛（`pair_survivor`）。三家达标后，即便余下两家合计不足 2/3，也无需重新计算三家门槛（`triple_only`、`examples`）。
+- 第 3 款由 `mustNotFind` 表达。对可推定且实际已被推定者，证据证明其不具有支配地位时不得认定。返回假不代表认定成立（`rebuttal_iff`）。
+
+证据评价留给外部。[最高法垄断民事纠纷司法解释](https://www.court.gov.cn/zixun/xiangqing/435721.html)（2024 年 7 月 1 日施行）第 34 条规定，证明经营者间行为不一致且存在实质性竞争，或其整体受到其他经营者有效竞争约束，可反驳共同推定。模型不自动判断上述事实，也不替代本法第 23 条及[《禁止滥用市场支配地位行为规定》](https://ipc.court.gov.cn/zh-cn/news/view-6251.html)第 13 条的多因素认定。
