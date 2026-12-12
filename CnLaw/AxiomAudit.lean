@@ -2871,3 +2871,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_before_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_simultaneous_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_after_iff
+
+-- Migrant wage arrears listing, Articles 5–8 (2026 revision).
+#print axioms CnLaw.Semantics.MigrantWageListing.triggered_iff
+#print axioms CnLaw.Semantics.MigrantWageListing.pending_iff
+#print axioms CnLaw.Semantics.MigrantWageListing.outside_iff
+#print axioms CnLaw.Semantics.MigrantWageListing.mustList_iff
+#print axioms CnLaw.Semantics.MigrantWageListing.mayOmit_iff
+#print axioms CnLaw.Semantics.MigrantWageListing.correction_boundary
+#print axioms CnLaw.Semantics.MigrantWageListing.delay_at_threshold
+#print axioms CnLaw.Semantics.MigrantWageListing.review_iff
+#print axioms CnLaw.Semantics.MigrantWageListing.verification_iff
+#print axioms CnLaw.Semantics.MigrantWageListing.no_review_clock
+#print axioms CnLaw.Semantics.MigrantWageListing.decision_iff
+#print axioms CnLaw.Semantics.MigrantWageListing.timely_objection_requires_response
+#print axioms CnLaw.Semantics.MigrantWageListing.incident_witness

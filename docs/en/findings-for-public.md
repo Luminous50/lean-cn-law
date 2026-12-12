@@ -1141,3 +1141,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Does paying wage arrears after the deadline avert listing?
+
+Suppose an employer unjustifiably delays migrant worker wages, meets the applicable monetary threshold and misses a lawful payment deadline set by the labour authority. The employer then pays in full before the listing decision and the violation is recognized as corrected. Listing remains mandatory without a written credit pledge never to fall behind on those wages again. With that pledge also made before the decision, the authority may omit the parties from the list. The employer has no automatic exemption.
+
+The authority must explain this exception before deciding. Parties may object within five working days of receiving notice. Credit restoration after listing has separate conditions. [Interim Measures on Listing for Migrant Worker Wage Arrears, Articles 5–8, revision effective 27 November 2026](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=107184) · [Proofs](../../CnLaw/Semantics/MigrantWageListing.lean)

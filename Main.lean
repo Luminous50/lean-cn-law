@@ -703,6 +703,7 @@ def main : IO Unit := do
   IO.println ""
   showArbitrationFinality
   showConstructionWageAdvance
+  CnLaw.Semantics.MigrantWageListing.demoOutput
   let allowance := 500_000
   for pension in [420_000, 500_000, 550_000] do
     let .applies payment := CnLaw.Semantics.WorkInjuryRetirementSupplement.assess
