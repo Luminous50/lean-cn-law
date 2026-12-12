@@ -4878,3 +4878,18 @@ Corpus source: `corpus/civil_code_family_interp1.md` (Art. 49, lines 177, 179, 1
 | Zero-child, `Option Nat` isolation, and 1-fen-precision concrete examples | `ChildSupportCase`, `SupportRatioVerdict` | `art49_zero_children_not_applicable`, `art49_income_none_undetermined`, `art49_proposed_none_undetermined`, `art49_single_child_boundaries_concrete`, `art49_multi_child_nonfixed_and_none_concrete` |
 
 **Scope boundaries:** Not modeled: judicial weighting of the child's actual needs, parents' financial capacity, and local living standards under Art. 49(1); factual determination of special circumstances under Art. 49(4); evidentiary calculation of annual or industry-average income; and payment methods, property offset, or payment duration under Arts. 50-53.
+
+---
+
+## Civil Code Divorce Damages Statutory Grounds and No-Fault Prerequisite (`CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean`)
+
+Corpus source: `corpus/civil_code_family.md` (Art. 1091, lines 237-247, quoted verbatim). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1091(1)-(5): five enumerated statutory fault grounds, mutual exclusivity, and established/unestablished count conservation | `FaultGround`, `groundItemNumber`, `allFaultGrounds`, `FaultGroundsProfile`, `establishedGroundCount`, `unestablishedGroundCount`, `hasAnyStatutoryGround` | `art1091_five_grounds_conserved`, `art1091_ground_item_injective`, `art1091_ground_partition_conserved`, `art1091_has_ground_iff_count_pos` |
+| Art. 1091: single-ground sufficiency, no-ground bar, divorce causation requirement, and claimant no-fault prerequisite | `DivorceDamagesCase`, `isNoFaultClaimant`, `canClaimDivorceDamages`, `noFaultProfile`, `singleGroundProfile` | `art1091_no_ground_bars_claim`, `art1091_each_single_ground_sufficient`, `art1091_divorce_causation_required`, `art1091_claimant_fault_bars_claim`, `art1091_claim_right_iff`, `art1091_claim_exhaustive` |
+| Art. 1091: recoverable claim ceiling (`Option Nat` in fen) with explicit `none`-branch preservation | `recoverableClaimCeilingFen` | `art1091_unspecified_amount_preserved_none`, `art1091_barred_claim_yields_none`, `art1091_valid_claim_preserves_amount` |
+| Art. 1091: concrete `decide` examples covering all five grounds, causation, mutual fault, and `none` amount | `canClaimDivorceDamages`, `recoverableClaimCeilingFen` | `art1091_five_grounds_and_none_concrete`, `art1091_causation_and_nofault_concrete` |
+
+**Scope boundaries:** Not modeled: case-by-case factual determination and evidentiary standards for bigamy, cohabitation, domestic violence, maltreatment/abandonment, or other major fault; discretionary quantification of material and moral damages; post-registration filing deadlines; and interaction with housework compensation (Art. 1088) or divorce economic aid (Art. 1090). Non-overlapping and complementary to `DivorceRegistration.lean`, `DivorceCoolingOff.lean`, `DivorceLitigation.lean`, `SpousalProperty.lean`, `SpousalJointDebt.lean`, and sibling topic `HiddenCommonPropertyPenalty` (Art. 1092).

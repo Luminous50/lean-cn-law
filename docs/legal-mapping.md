@@ -4902,3 +4902,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 零子女、`Option Nat` 未查明数额隔离与两侧各差 1 分具体算例 | `ChildSupportCase`, `SupportRatioVerdict` | `art49_zero_children_not_applicable`, `art49_income_none_undetermined`, `art49_proposed_none_undetermined`, `art49_single_child_boundaries_concrete`, `art49_multi_child_nonfixed_and_none_concrete` |
 
 **建模边界：**本模块不建模第 49 条第 1 款“子女的实际需要、父母双方的负担能力和当地的实际生活水平”的综合酌定权重、第 49 条第 4 款“有特殊情况”的个案事实认定、当年总收入或同行业平均收入的证据采集与折算方法，以及第 50–53 条的给付方式、财物折抵与给付期限。
+
+---
+
+## 《民法典》离婚损害赔偿五项法定情形与无过错方要件（`CnLaw/Semantics/CivilCommercial/Family/DivorceDamagesList.lean`）
+
+语料依据：`corpus/civil_code_family.md`（第一千零九十一条，第 237–247 行，全条逐字引用）。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1091 条第（一）至（五）项：五项法定过错情形编号、互斥性与成立/未成立计数守恒 | `FaultGround`, `groundItemNumber`, `allFaultGrounds`, `FaultGroundsProfile`, `establishedGroundCount`, `unestablishedGroundCount`, `hasAnyStatutoryGround` | `art1091_five_grounds_conserved`, `art1091_ground_item_injective`, `art1091_ground_partition_conserved`, `art1091_has_ground_iff_count_pos` |
+| 第 1091 条：单项法定情形充分、无情形不成立、导致离婚要件与无过错方专属要件 | `DivorceDamagesCase`, `isNoFaultClaimant`, `canClaimDivorceDamages`, `noFaultProfile`, `singleGroundProfile` | `art1091_no_ground_bars_claim`, `art1091_each_single_ground_sufficient`, `art1091_divorce_causation_required`, `art1091_claimant_fault_bars_claim`, `art1091_claim_right_iff`, `art1091_claim_exhaustive` |
+| 第 1091 条：请求损害赔偿数额上限（`Option Nat` 单位：分）及未主张数额不静默归零 | `recoverableClaimCeilingFen` | `art1091_unspecified_amount_preserved_none`, `art1091_barred_claim_yields_none`, `art1091_valid_claim_preserves_amount` |
+| 第 1091 条：五项情形、因果关系、无过错方要件与 `none` 数额具体算例 | `canClaimDivorceDamages`, `recoverableClaimCeilingFen` | `art1091_five_grounds_and_none_concrete`, `art1091_causation_and_nofault_concrete` |
+
+**建模边界：**本模块不建模重婚、与他人同居、家庭暴力、虐待或遗弃及“有其他重大过错”的个案事实认定与证据标准，不建模物质损害与精神损害赔偿的具体数额裁量，亦不建模协议离婚后提出损害赔偿的期限及与离婚经济补偿（第 1088 条）、离婚经济帮助（第 1090 条）的竞合关系。与既有 `DivorceRegistration.lean`、`DivorceCoolingOff.lean`、`DivorceLitigation.lean`、`SpousalProperty.lean`、`SpousalJointDebt.lean` 以及同批 `HiddenCommonPropertyPenalty`（第 1092 条）条文不重叠、分工互补。
