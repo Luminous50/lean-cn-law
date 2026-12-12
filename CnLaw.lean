@@ -515,6 +515,7 @@ import CnLaw.Semantics.Social.Pension.OccupationalAnnuityElection
 import CnLaw.Semantics.Social.Pension.OccupationalAnnuityTransfer
 import CnLaw.Semantics.Social.Pension.OlderUnemployedPension
 import CnLaw.Semantics.Social.Pension.OverpaymentRecovery
+import CnLaw.Semantics.Social.Pension.PensionFifteenYearThreshold
 import CnLaw.Semantics.Social.Pension.PersonalPensionInheritance
 import CnLaw.Semantics.Social.Pension.PersonalPensionMedicalExpenses
 import CnLaw.Semantics.Social.Pension.PersonalPensionOpening
