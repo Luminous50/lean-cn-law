@@ -3,13 +3,14 @@ from __future__ import annotations
 
 import hashlib
 import re
+import ssl
 import subprocess
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from html.parser import HTMLParser
 
-OFFICIAL_HOSTS = {"www.court.gov.cn", "court.gov.cn", "cicc.court.gov.cn", "hrss.jl.gov.cn", "jtyst.jl.gov.cn",
+OFFICIAL_HOSTS = {"www.sz.gov.cn", "www.court.gov.cn", "court.gov.cn", "cicc.court.gov.cn", "hrss.jl.gov.cn", "jtyst.jl.gov.cn",
                    "fgk.chinatax.gov.cn", "www.gov.cn", "www.hengqin.gov.cn", "www.sdcourt.gov.cn", "xzfg.moj.gov.cn",
                    "www.ssf.gov.cn", "nync.ln.gov.cn", "www.mee.gov.cn", "chinajob.mohrss.gov.cn",
                    "www.beijing.gov.cn", "www.guide.gov.cn", "jiangsu.chinatax.gov.cn", "rsj.liaoyuan.gov.cn", "www.mof.gov.cn", "rsj.sh.gov.cn", "app.www.gov.cn", "www.shanghai.gov.cn", "www.mohrss.gov.cn", "www.mct.gov.cn", "hrss.zs.gov.cn"}
@@ -185,7 +186,13 @@ class _OfficialRedirectHandler(urllib.request.HTTPRedirectHandler):
 def fetch_official_html(url: str) -> str:
     _validate_url(url)
     req = urllib.request.Request(url, headers={"User-Agent": "lean-cn-law corpus fetch"})
-    with urllib.request.build_opener(_OfficialRedirectHandler).open(req, timeout=30) as response:
+    handlers = [_OfficialRedirectHandler]
+    if urllib.parse.urlsplit(url).hostname == "www.sz.gov.cn":
+        # Shenzhen's gazette can fail the default TLS handshake with BAD_ECPOINT.
+        context = ssl.create_default_context()
+        context.set_ecdh_curve("prime256v1")
+        handlers.append(urllib.request.HTTPSHandler(context=context))
+    with urllib.request.build_opener(*handlers).open(req, timeout=30) as response:
         _validate_url(response.geturl())
         if response.headers.get_content_type() not in ("text/html", "application/xhtml+xml"):
             raise ValueError(f"Expected official HTML at {url}")
