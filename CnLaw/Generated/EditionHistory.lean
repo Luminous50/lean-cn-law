@@ -97,6 +97,7 @@ def versions : List Version := [
   ⟨"women_workers_protection", "women_workers_protection", "7f576b888c1ff7594d547043c0e8a9a37baf5a4884ee60e9aa4333ce1ff07f34", 20120428, none⟩,
   ⟨"work_injury_admin_interp", "work_injury_admin_interp", "5895c4733255e95ea4e446be3c3ec1d8eb16f35c201e1295e144551b6bed5e84", 20140901, none⟩,
   ⟨"work_injury_regulation_article_17", "work_injury_regulation_article_17", "429ea1612e91e36ef1640ccafe7b6c4853ccb7cdda99d01c43abf32590cd87d3", 20110101, none⟩,
+  ⟨"work_injury_regulation_article_25", "work_injury_regulation_article_25", "1c8e830b2ccaf873badfa59ac15562937d9e492337425efd6286a09262de30fc", 20110101, none⟩,
   ⟨"work_injury_regulation_article_35", "work_injury_regulation_article_35", "3c7e8c23e29633d1bac89b48a0173ff1a1c7221e3439a772f3a90ac51b6b4014", 20110101, none⟩,
   ⟨"work_time_wage_conversion_2025", "work_time_wage_conversion_2025", "57330dc59d69d9a3829dc7d749a323770a9c8d73c2df36a1a613c57049970b93", 20250101, none⟩]
 

@@ -881,6 +881,10 @@ This checks Article 41(1) of the Labor Contract Law. With a confirmed statutory 
 
 Suppose an agency refuses work-injury benefits because the worker has sued the third party that caused the injury. The third party has paid the hospital RMB 4,000 towards a verified RMB 10,000 bill. Article 8(3)’s exception covers RMB 4,000. The remaining RMB 6,000 requires a benefits assessment. The hospital’s receipt alone does not establish that the worker or relative received civil compensation. If the agency’s claim that a suit was filed is disproved, its reason contradicts the record. An uncertain suit calls for evidence, and a genuinely different reason needs separate review. None of these findings automatically awards benefits. [Article 8](../../corpus/work_injury_admin_interp.md) · [Model and examples](../../CnLaw/Semantics/ThirdPartyWorkInjury.lean)
 
+### Can a timely assessment still have the wrong panel size?
+
+A municipal work capacity assessment committee in a city divided into districts draws four experts and issues its conclusion on day 55 after receipt. The conclusion falls within 60 days, but four is neither three nor five. Conversely, five experts meet the headcount rule even if the conclusion is late on day 61 with no extension or postponement. These checks under Article 25 of the Work Injury Insurance Regulations do not decide whether the conclusion is valid. [Model and proofs](../../CnLaw/Semantics/WorkInjuryAssessment.lean)
+
 ### Retirement benefit supplement for workers with grade 1–4 work injuries
 
 Once the worker reaches the applicable retirement age, lawfully completes the retirement formalities, and has an assessed monthly basic pension, Article 35(3) discontinues the former disability allowance. For an allowance of RMB 5,000 and a pension of RMB 4,200 a month, the work injury insurance fund pays RMB 800. The total is RMB 5,000, not RMB 9,200. There is no supplement if the pension is RMB 5,000 or 5,500. The model leaves the assessment pending when necessary facts are missing. [Legal basis and scope](legal-mapping.md#retirement-benefit-supplement-for-workers-with-grade-14-work-injuries)

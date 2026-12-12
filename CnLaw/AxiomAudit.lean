@@ -2820,3 +2820,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+-- 《工伤保险条例》第25条
+#print axioms CnLaw.Generated.work_injury_regulation_article_25_numbering_ok
+#print axioms CnLaw.Generated.work_injury_regulation_article_25_increasing_ok
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.source_paragraphs
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.panel_pass_iff
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.panel_fail_iff
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.panel_pending_iff
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.extension_pass_iff
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.extension_fail_iff
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.missing_period
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.ordinary
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.extension_window
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.overdue
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.pending_iff
+#print axioms CnLaw.Semantics.WorkInjuryAssessment.four_on_day_55
