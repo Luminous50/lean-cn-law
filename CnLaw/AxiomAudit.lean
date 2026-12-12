@@ -2835,3 +2835,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_day_none_unavailable
 #print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_available_iff
 #print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_cliffs_concrete
+
+-- 《深圳市员工工资支付条例》第27条第（三）项
+#print axioms CnLaw.Semantics.ShenzhenWitnessPay.positive_iff
+#print axioms CnLaw.Semantics.ShenzhenWitnessPay.excluded
+#print axioms CnLaw.Semantics.ShenzhenWitnessPay.observer_only
+#print axioms CnLaw.Semantics.ShenzhenWitnessPay.empty_or_disjoint
+#print axioms CnLaw.Semantics.ShenzhenWitnessPay.bounded
+#print axioms CnLaw.Semantics.ShenzhenWitnessPay.fully_inside
+#print axioms CnLaw.Semantics.ShenzhenWitnessPay.split_normal

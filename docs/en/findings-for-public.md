@@ -1095,6 +1095,12 @@ This verifies the current local rule in Parts III–V of Hu Ren She Gui [2026] N
 
 Rule verification. With the schedule confirmed to apply and the same RMB 139,000 balance, approved age 60 yields a divisor of 139 months and RMB 1,000 per month. Approved age 62 yields a divisor of 125 months and RMB 1,112 per month. The number of months is a divisor, not the payment duration. [Provisions, proofs and scope](legal-mapping.md#employee-personal-account-pension-payment-months)
 
+## Shenzhen arbitration hearings and paid time for witnesses
+
+Under [Article 27(3) of the Shenzhen Employee Wage Payment Regulations](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html), take a covered employee whose normal working hours run from 09:00 to 12:00. If the employee participates in arbitration as a witness from 10:00 to 12:00, the employer must treat all 120 minutes as normal work and pay wages. Merely observing for the same period counts for 0 minutes under this item. If the employee instead participates in litigation as a witness from 11:00 to 13:00, only the 60 minutes before noon overlap.
+
+The item also covers people’s assessors taking part in trials. A zero result leaves other items and other grounds for payment open.
+
 ## Breastfeeding work schedules and time
 
 This verifies the existing rule. An employer must provide two hours within working time each day for a worker breastfeeding both ten-month-old twins and must not extend her working hours or schedule night work. Breastfeeding one infant under one gives one hour. The model no longer triggers Article 9 protection once the infant turns one and no other infant qualifies. [Provisions, proofs and scope](legal-mapping.md#breastfeeding-work-schedules-and-time-for-multiple-births)

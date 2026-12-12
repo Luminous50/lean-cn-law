@@ -1821,3 +1821,15 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 149 条后段：撤销请求的现实可提性（请求日 `Option Nat`，`none` 分支显式） | `RevocationRequest`, `revocationRequestAvailable` | `art149_request_day_none_unavailable`, `art149_request_available_iff`, `art149_request_cliffs_concrete` |
 
 **建模边界：**本模块只核验撤销权的成立要件，不建模第 152 条除斥期间（一年、九十日、五年最长期间）与第 188/192/195/199 条时效——该部分由 `CnLaw/Semantics/CivilTimeLimits.lean` 以 `Calendar` 参数化建模，本模块与之互补；不建模第 148 条一方欺诈、第 150 条胁迫（同批 `duress-revocable-window` 专题，不同条、不同起算点）、第 151 条显失公平的构成要件；“应当知道”的个案认定标准、欺诈事实的举证责任分配、撤销声明的具体方式以及人民法院或者仲裁机构的程序规则均属外部范围，由审理者认定。
+
+## 深圳员工参加仲裁，作证与旁听如何计薪？（`CnLaw/Semantics/ShenzhenWitnessPay.lean`）
+
+[深圳市人大常委会公告第二〇五号及重新公布的《深圳市员工工资支付条例》](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html)，第四次修正自 2025 年 12 月 5 日起施行。第27条主句及第（三）项分别为
+
+> 员工在正常工作时间内，有下列情形之一的，用人单位应当视为提供正常劳动并支付工资：
+>
+> （三）作为人民陪审员参加审判活动或者作为证人参加诉讼、仲裁活动；
+
+- 第2条的地域、用人单位、劳动关系及公务员、参照公务员管理的人员等排除条件由外部核定（`inScope`）。第58条第（一）项的正常工作时间由用人单位在法定工作时间内确定。
+- `Participation` 表示实际参与情形。按整分钟输入同一时间轴上的起点和非负时长，遇休息或身份变化分段，避免重复计时。分钟是模型精度，不规定取整方式。`deemedPaidMinutes` 仅计算本项视为正常劳动且应付工资的时长，不计算金额。
+- `positive_iff` 刻画适用范围、三种活动与共有分钟的充要条件。`excluded`、`observer_only` 和 `empty_or_disjoint` 覆盖排除、仅旁听、空区间、相接和分离。`bounded`、`fully_inside` 和 `split_normal` 核对双重上界、全程落入和相邻工作时段可加性。

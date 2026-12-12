@@ -191,6 +191,9 @@
 <p>现行地方规则核验。沪人社规〔2026〕16 号第三至第五部分的验收例中，两段月额 720 元和 200.05 元先合计为 920.05 元，再见分进角为 920.10 元/月。未核定的事实不按零处理，不计算个人账户养老金。<a href="#mapping">条文、证明与适用范围</a></p>
 <h3>职工个人账户养老金的计发月数</h3>
 <p>规则复算。若已确认适用附表且储存额同为 139,000 元，已核定 60 周岁按 139 个月计发，月标准为 1,000 元。已核定 62 周岁按 125 个月计发，月标准为 1,112 元。计发月数是除数，不是发放期限。 <a href="#mapping">法条、证明与适用范围</a></p>
+<h3>深圳员工参加仲裁，作证与旁听如何计薪？</h3>
+<p>按<a href="https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html" target="_blank" rel="noopener">《深圳市员工工资支付条例》第27条第（三）项</a>，假设员工适用该条例，正常工作时段为 09:00 至 12:00。10:00 至 12:00 作为证人参加仲裁，用人单位应将这 120 分钟视为提供正常劳动并支付工资。同期仅旁听，本项计入 0 分钟。若改为 11:00 至 13:00 作为证人参加诉讼，只有午前的 60 分钟落在该时段内。</p>
+<p>本项也涵盖人民陪审员参加审判。计入 0 分钟只说明本项未触发，其他项或其他工资支付依据仍需单独核对。</p>
 <h3>哺乳期排班与多胞胎哺乳时间</h3>
 <p>现行规则核验。女职工哺乳两名 10 个月大的双胞胎时，用人单位每天应在劳动时间内安排 2 小时，并且不得延长劳动时间或安排夜班。只哺乳一名未满周岁婴儿时为 1 小时。婴儿满周岁且无其他满足条件的婴儿时，本模型不再触发该条保护。 <a href="#mapping">法条、证明与适用范围</a></p>
 <h3>全国 300 部现行法律语义扫雷：10 项经 Lean 4 证成的新发现</h3>
@@ -690,7 +693,11 @@
 <h3>《民法典》第三人欺诈可撤销要件（<code>CnLaw/Semantics/ThirdPartyFraudVoidable.lean</code>）</h3>
 <p>语料依据：<code>corpus/civil_code_general.md</code>（第 149 条，第 553 行）。本专题为现行规则正面实现核验（14 条公开定理），不新增 <code>SEMANTIC_FAULTS</code> 或修法草案。</p>
 <div class="table-scroll"><table><thead><tr><th>法定条款项 / 核验目的</th><th>建模符号</th><th>证明定理</th></tr></thead><tbody><tr><td>第 149 条：第三人实施欺诈行为、使一方在违背真实意思的情况下实施、民事法律行为已实施、对方知道或者应当知道该欺诈行为四要件齐备</td><td><code>FraudElements</code>, <code>fraudElementsComplete</code>, <code>counterpartyBadFaith</code>, <code>revocable</code></td><td><code>art149_revocation_cliffs_concrete</code>, <code>art149_revocable_iff</code>, <code>art149_third_party_fraud_required</code>, <code>art149_against_true_intent_required</code></td></tr><tr><td>第 149 条但书：“对方知道或者应当知道”择一充分与相对人善意悬崖</td><td><code>counterpartyBadFaith</code>, <code>counterpartyGoodFaith</code>, <code>revocable</code></td><td><code>art149_good_faith_bars</code>, <code>art149_counterparty_bad_faith_iff</code>, <code>art149_knew_suffices</code>, <code>art149_ought_to_know_suffices</code></td></tr><tr><td>善意与非善意互补守恒、要件齐备下的非善意等价</td><td><code>counterpartyGoodFaith</code>, <code>counterpartyBadFaith</code>, <code>revocable</code></td><td><code>art149_good_faith_iff_not_bad_faith</code>, <code>art149_faith_exhaustive</code>, <code>art149_given_elements_revocable_iff_bad_faith</code></td></tr><tr><td>第 149 条后段：撤销请求的现实可提性（请求日 <code>Option Nat</code>，<code>none</code> 分支显式）</td><td><code>RevocationRequest</code>, <code>revocationRequestAvailable</code></td><td><code>art149_request_day_none_unavailable</code>, <code>art149_request_available_iff</code>, <code>art149_request_cliffs_concrete</code></td></tr></tbody></table></div>
-<p><strong>建模边界：</strong>本模块只核验撤销权的成立要件，不建模第 152 条除斥期间（一年、九十日、五年最长期间）与第 188/192/195/199 条时效——该部分由 <code>CnLaw/Semantics/CivilTimeLimits.lean</code> 以 <code>Calendar</code> 参数化建模，本模块与之互补；不建模第 148 条一方欺诈、第 150 条胁迫（同批 <code>duress-revocable-window</code> 专题，不同条、不同起算点）、第 151 条显失公平的构成要件；“应当知道”的个案认定标准、欺诈事实的举证责任分配、撤销声明的具体方式以及人民法院或者仲裁机构的程序规则均属外部范围，由审理者认定。</p></section>
+<p><strong>建模边界：</strong>本模块只核验撤销权的成立要件，不建模第 152 条除斥期间（一年、九十日、五年最长期间）与第 188/192/195/199 条时效——该部分由 <code>CnLaw/Semantics/CivilTimeLimits.lean</code> 以 <code>Calendar</code> 参数化建模，本模块与之互补；不建模第 148 条一方欺诈、第 150 条胁迫（同批 <code>duress-revocable-window</code> 专题，不同条、不同起算点）、第 151 条显失公平的构成要件；“应当知道”的个案认定标准、欺诈事实的举证责任分配、撤销声明的具体方式以及人民法院或者仲裁机构的程序规则均属外部范围，由审理者认定。</p>
+<h3>深圳员工参加仲裁，作证与旁听如何计薪？（<code>CnLaw/Semantics/ShenzhenWitnessPay.lean</code>）</h3>
+<p><a href="https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html" target="_blank" rel="noopener">深圳市人大常委会公告第二〇五号及重新公布的《深圳市员工工资支付条例》</a>，第四次修正自 2025 年 12 月 5 日起施行。第27条主句及第（三）项分别为</p>
+<blockquote><p>员工在正常工作时间内，有下列情形之一的，用人单位应当视为提供正常劳动并支付工资：</p><p>（三）作为人民陪审员参加审判活动或者作为证人参加诉讼、仲裁活动；</p></blockquote>
+<ul><li>第2条的地域、用人单位、劳动关系及公务员、参照公务员管理的人员等排除条件由外部核定（<code>inScope</code>）。第58条第（一）项的正常工作时间由用人单位在法定工作时间内确定。</li><li><code>Participation</code> 表示实际参与情形。按整分钟输入同一时间轴上的起点和非负时长，遇休息或身份变化分段，避免重复计时。分钟是模型精度，不规定取整方式。<code>deemedPaidMinutes</code> 仅计算本项视为正常劳动且应付工资的时长，不计算金额。</li><li><code>positive_iff</code> 刻画适用范围、三种活动与共有分钟的充要条件。<code>excluded</code>、<code>observer_only</code> 和 <code>empty_or_disjoint</code> 覆盖排除、仅旁听、空区间、相接和分离。<code>bounded</code>、<code>fully_inside</code> 和 <code>split_normal</code> 核对双重上界、全程落入和相邻工作时段可加性。</li></ul></section>
     </article>
   </main>
 
