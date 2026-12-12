@@ -1934,3 +1934,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 两维四象限悬崖锚与追认锚（同意/未同意 × 自己/双方；第 30 日追认） | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
 
 **建模边界：**本模块不建模被代理人同意或追认的意思表示形式与到达时点、双方代理中各方被代理人的认定、交易对价与合同履行的事实核算，以及经同意或追认后行为的撤销事由（第 147–151 条撤销权簇另行核验）。本条不涉期间计算，无起算与末日规则；期间的日历调整（第 200–204 条）由 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，与本模块无重叠。与同批 `unauthorized-agency-triple`（第 171 条无权代理）分工互补——本模块处理第 168 条禁止及例外，不处理无权代理；与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠。
+
+## 赠与撤销的主体、期间和返还请求
+
+[《中华人民共和国民法典》](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html)（2020 年 5 月 28 日通过，2021 年 1 月 1 日起施行）。[GiftRevocation](../CnLaw/Semantics/GiftRevocation.lean) 每次核验一个主体就一个事由的行使。多个事由分别核验，各自起算。
+
+| 条款 | 核验规则 | 定理 |
+| --- | --- | --- |
+| 第 658 条两款 | 赠与人可在权利转移前任意撤销。公证或依法不得撤销的救灾、扶贫、助残等公益、道德义务性质赠与除外。交付与权利转移分别认定。 | `atWill_iff`、`excluded_atWill` |
+| 第 663 条第 1 款第 1 至 3 项、第 2 款 | 受赠人严重侵害赠与人或者其近亲属的合法权益，对赠与人有扶养义务而不履行，或不履行赠与合同约定的义务，赠与人适用一年期间。 | `oneYear_iff`、`statutory_iff` |
+| 第 664 条两款 | 按相应身份配对，受赠人违法行为致赠与人死亡时核验继承人，致其丧失民事行为能力时核验法定代理人，均为六个月。 | `sixMonths_iff`、`statutory_survives` |
+| 第 199、200 至 204 条及第 663、664 条第 2 款 | 取该权利人对该事由首次知道或应知的较早日。起日不计入期间，事由已具备时可当日行使。按公历对应日或月末日计算，加入已核实的法定休假日顺延，复用 CivilTimeLimits.afterCutoff。末日截止时刻仍可行使，届满后该项权利消灭，不套用诉讼时效中止、中断和延长。 | `anchor_single_or_known_first`、`earlier_shouldKnow`、`timely_iff`、`last_day`、`expired`、`calendar_examples` |
+| 第 665 条 | 撤销权人实际有效撤销后可向受赠人请求返还赠与的财产。 | `return_iff`、`notarized_heir_example` |
+
+适用通常期间规则。单侧日期缺省须已排除该侧更早起算。法定期间缺起点、行使早于起点、顺延天数未知或末日缺截止时刻比较时保留未决（`missing_anchor`、`reversed_dates`、`missing_extension`、`last_day`）。身份及行使资格、违法因果关系、事由成立、同日先后、撤销表示及其生效要件由外部核实。模型只判断返还请求依据，不判断实际可返还财产、执行或特别规则。

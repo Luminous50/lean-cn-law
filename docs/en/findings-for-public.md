@@ -1208,3 +1208,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Can an heir revoke a notarized gift after delivery?
+
+Suppose the gift was notarized, the property delivered and rights transferred. The donee’s unlawful act caused the donor’s death. The heir first learned of the ground for revocation on 15 January 2025 and had no reason to know earlier. With no holiday adjustment, the six-month period ends on 15 July. The heir can revoke on 15 June (five months later). An attempt on 15 August (seven months later) is too late. Effective revocation in June allows the heir to demand return of the property from the donee. Holding the right alone is insufficient.
+
+Civil Code Art. 658 limits revocation at will. Arts. 663 and 664 specify statutory grounds and periods. Neither notarization, delivery nor transfer of rights bars an otherwise valid statutory revocation. Art. 665 governs the demand for return after revocation. This example checks the rule’s boundaries and makes no finding of legislative defect.

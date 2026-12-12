@@ -2981,3 +2981,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
+-- Civil Code, Arts. 658 and 663–665, revocation of gifts.
+#print axioms CnLaw.Semantics.GiftRevocation.atWill_iff
+#print axioms CnLaw.Semantics.GiftRevocation.oneYear_iff
+#print axioms CnLaw.Semantics.GiftRevocation.sixMonths_iff
+#print axioms CnLaw.Semantics.GiftRevocation.anchor_single_or_known_first
+#print axioms CnLaw.Semantics.GiftRevocation.earlier_shouldKnow
+#print axioms CnLaw.Semantics.GiftRevocation.missing_anchor
+#print axioms CnLaw.Semantics.GiftRevocation.missing_extension
+#print axioms CnLaw.Semantics.GiftRevocation.timely_iff
+#print axioms CnLaw.Semantics.GiftRevocation.reversed_dates
+#print axioms CnLaw.Semantics.GiftRevocation.last_day
+#print axioms CnLaw.Semantics.GiftRevocation.expired
+#print axioms CnLaw.Semantics.GiftRevocation.statutory_survives
+#print axioms CnLaw.Semantics.GiftRevocation.excluded_atWill
+#print axioms CnLaw.Semantics.GiftRevocation.return_iff
+#print axioms CnLaw.Semantics.GiftRevocation.statutory_iff
+#print axioms CnLaw.Semantics.GiftRevocation.calendar_examples
+#print axioms CnLaw.Semantics.GiftRevocation.notarized_heir_example
