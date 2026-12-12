@@ -528,6 +528,12 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Claims added during labor litigation
+
+[SPC Interpretation (I) on Labor Disputes](https://www.court.gov.cn/zixun/xiangqing/282121.html), Article 14 (Fa Shi [2020] No. 26, effective 1 January 2021). `LaborAddedClaim.source` identifies Article 14, paragraph 1 of `labor_dispute_interp1`.
+
+`LaborAddedClaim.assess` checks each claim a party adds after the court accepts a labor dispute case. The court must hear an inseparable claim together with the original dispute (`hear_together_iff`). For an independent labor dispute, the court must inform the party to apply to a labor dispute arbitration body for arbitration (`arbitration_notice_iff`). The model takes the classification as input and defers the decision if it is unknown (`pending_iff`). Article 14 is outside the model’s scope before acceptance or when no claim has been added (`outside_scope_iff`).
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

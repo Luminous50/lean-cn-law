@@ -528,6 +528,12 @@
 
 <!-- phase:v0.3 -->
 
+## 劳动诉讼中新增请求的处理
+
+[《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》](https://www.court.gov.cn/zixun/xiangqing/282121.html)第十四条（法释〔2020〕26号，2021 年 1 月 1 日起施行）。`LaborAddedClaim.source` 定位到 `labor_dispute_interp1` 第 14 条第 1 款。
+
+`LaborAddedClaim.assess` 逐项核验法院受理劳动争议案件后当事人增加的诉讼请求。与讼争的劳动争议具有不可分性时，法院应当合并审理（`hear_together_iff`）。属于独立的劳动争议时，法院应当告知当事人向劳动争议仲裁机构申请仲裁（`arbitration_notice_iff`）。关系由外部认定，未明时保留待判断状态（`pending_iff`）。受理前或没有新增请求时不适用本条（`outside_scope_iff`）。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

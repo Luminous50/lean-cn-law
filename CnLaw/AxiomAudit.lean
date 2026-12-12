@@ -7,6 +7,13 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- SPC Labor Dispute Interpretation (I), Article 14.
+#print axioms CnLaw.Semantics.LaborAddedClaim.source_exists
+#print axioms CnLaw.Semantics.LaborAddedClaim.outside_scope_iff
+#print axioms CnLaw.Semantics.LaborAddedClaim.pending_iff
+#print axioms CnLaw.Semantics.LaborAddedClaim.hear_together_iff
+#print axioms CnLaw.Semantics.LaborAddedClaim.arbitration_notice_iff
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff

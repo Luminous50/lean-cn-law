@@ -817,6 +817,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does adding a claim in a labor case require another arbitration application?
+
+A and B each add a claim after the court accepts their respective labor dispute cases. A’s claim is inseparable from the original dispute, so the court must hear them together. B’s claim constitutes an independent labor dispute, so the court must inform B to apply to a labor dispute arbitration body for arbitration of that claim. Article 14 of the SPC’s Labor Dispute Interpretation (I) does not require B to resubmit the original dispute.
+
+Both examples assume the relationship has been established. Uncertainty about whether a claim is inseparable does not establish that it is independent.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

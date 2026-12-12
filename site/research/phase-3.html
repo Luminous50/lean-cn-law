@@ -60,7 +60,10 @@
         <h1>第三期研究报告（进行中）</h1>
         <p class="article-lead">记录第三阶段的研究发现、法学复核、修法建议和 Lean 证明。 <a href="phase-2.html">第二期研究报告（v0.2.0 归档）</a></p>
       </header>
-      <section id="findings"><h2>研究发现与复核</h2><h3>已经抵扣的进项，什么时候要转出？</h3>
+      <section id="findings"><h2>研究发现与复核</h2><h3>劳动诉讼中加了一项请求，还要再申请仲裁吗？</h3>
+<p>法院受理劳动争议案件后，甲和乙在各自案件中增加了诉讼请求。甲的新请求与原争议不可分，法院应当合并审理。乙的新请求本身构成独立的劳动争议，法院应当告知乙就这一项向劳动争议仲裁机构申请仲裁。劳动争议司法解释（一）第十四条没有要求乙把原争议也重新提交仲裁。</p>
+<p>两例都以请求之间的关系已经查明为前提。仅凭“尚未查明是否不可分”，不能认定新请求独立。</p>
+<h3>已经抵扣的进项，什么时候要转出？</h3>
 <p>若两批购进存货的进项税已经抵扣，后来当期分别因已核实的非正常损失、全批改用于集体福利而按规定转出 0.80 元和 0.50 元，且没有其他转出或即征即退项目转出，本期一般项目 0B04 为 1.30 元。这可以超过本期新申报抵扣的金额，模型不把两者强行封顶或提前净额化。未核实用途、对应税额或资料完整时不给出金额。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/VatInputTransfer.lean" target="_blank" rel="noopener">Lean</a></p>
 <h4>增值税两期一般计税校验</h4>
 <p>附一各税率 1A「全部业务」第 12 列可核对到 0B01；普通留抵与加计抵减余额分别保留。合成算例第二期应补 40 分；不是对优惠资格、舍入或申报的核定。</p>
@@ -203,7 +206,10 @@
 <p>假设原单位出具一份同一年度的余数记录，以1/365天为单位。后段覆盖前段之后的全部日历日。前段整天仍留在原单位，后段仅计入该记录一次。<code>carry_conserves</code> 证明三个法定档位的整天合计均能恢复全年份额。以10天档151/214日为例，余数为50/365天，后段由5天变为6天。在15天档中，原单位折算6天、新单位假设承接后9天，6+9=15。原单位若已安排8天，依法保留8天，两段为8+9=17。守恒等式只约束法定折算份额。这是议题所提制度方案的算术检验。现行责任、记录载体、跨单位成本及重复申领的管理机制均须另行研究。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/170" target="_blank" rel="noopener">议题 #170</a></p>
 <h3>破产普通欠薪的法学复核</h3>
 <p>第 113 条第 3 款低薪算例暂列待复核。原稿保留改用平均工资封顶的方案供比较。正式修订建议还需核对普通欠薪在实务中如何计算及其是否与返还工资形成的债权适用同一处理。二审稿第 156 条现有措辞的比较随案保留。<a href="https://github.com/lean-cn-law/lean-cn-law/issues/239" target="_blank" rel="noopener">复核 #239</a></p></section>
-<section id="mapping"><h2>法条与证明映射</h2><h3>已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04</h3>
+<section id="mapping"><h2>法条与证明映射</h2><h3>劳动诉讼中新增请求的处理</h3>
+<p><a href="https://www.court.gov.cn/zixun/xiangqing/282121.html" target="_blank" rel="noopener">《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》</a>第十四条（法释〔2020〕26号，2021 年 1 月 1 日起施行）。<code>LaborAddedClaim.source</code> 定位到 <code>labor_dispute_interp1</code> 第 14 条第 1 款。</p>
+<p><code>LaborAddedClaim.assess</code> 逐项核验法院受理劳动争议案件后当事人增加的诉讼请求。与讼争的劳动争议具有不可分性时，法院应当合并审理（<code>hear_together_iff</code>）。属于独立的劳动争议时，法院应当告知当事人向劳动争议仲裁机构申请仲裁（<code>arbitration_notice_iff</code>）。关系由外部认定，未明时保留待判断状态（<code>pending_iff</code>）。受理前或没有新增请求时不适用本条（<code>outside_scope_iff</code>）。</p>
+<h3>已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04</h3>
 <p><a href="https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html" target="_blank" rel="noopener">增值税法</a>第22条第3、4项及<a href="https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html" target="_blank" rel="noopener">实施条例</a>第19、24条；<a href="https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html" target="_blank" rel="noopener">税务总局公告2026年第24号</a>附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/VatInputTransfer.lean" target="_blank" rel="noopener">Lean</a> · <code>accepted_matches_form</code>、<code>accepted_no_duplicates</code>、<code>mismatch_rejected</code></p>
 <h4>增值税正式新表一般计税主线</h4>
 <p>实现：<code>CnLaw.Semantics.VatGeneralMainline</code>。依据<a href="https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html" target="_blank" rel="noopener">国家税务总局公告 2026 年第 24 号及附件 1、2</a>，限已核定的一般项目、一般计税、0B10 整栏为零的切片；附列资料（一）仅校验完整的 6%、9%、13% 普通内销无差额扣除、整分行。</p>
