@@ -4642,3 +4642,20 @@ Corpus source: `corpus/civil_code_general.md` (Art. 184, line 731, General Provi
 | Concrete cases: emergency rescue vs non-emergency, gross-negligence two states, amount cliff | `RescueFacts` | `art184_emergency_two_states_concrete`, `art184_gross_negligence_two_states_concrete`, `art184_amount_cliff_concrete` |
 
 **Scope boundaries:** This module does not model the fault element, wrongfulness, causation or factual finding of damage in ordinary tort liability; it does not model the same batch's tort matrix (#36–#40 educational institutions, medical, environmental, animal-caused harm, high-altitude throwing) or the special rules of the existing `LiabilityBoundaries.lean` (Arts. 1176, 1198, 1217); it does not model Art. 182 necessity, Art. 183 compensation where protecting another's rights harms oneself, Art. 186 concurrence election (the same batch's `victim-choice-election` topic), or Art. 185 protection of heroes and martyrs; it does not model the specific determination of the opposite of "voluntary" (statutory or contractual duty), the factual finding of emergency, the factual finding of gross negligence, or the assessment of the rescuee's damage amount — it carries only established conclusions through boolean and `Option Nat` parameters. Dates are represented as day indices; this article involves no period, and the period convention follows `CivilTimeLimits.lean`.
+---
+
+## Civil Code Prescription Suspension Threshold & Six-Month Grace (`CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSuspensionWindow.lean`)
+
+Corpus source: `corpus/civil_code_general.md` (Art. 194, lines 757–769, Chapter IX Limitation of Actions). Positive rule verification (15 public theorems; complementary to `CivilTimeLimits.lean`); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 194(1): the obstacle must occur within the last six months (remaining ≤ 180 days, inclusive) | `Window`, `withinLastSixMonths` | `art194_within_last_six_months_iff`, `art194_threshold_cliffs_concrete` |
+| No obstacle / obstacle before the threshold: no suspension, expiry unchanged | `suspensionTriggered`, `effectiveExpiry` | `art194_no_obstacle_no_suspension`, `art194_obstacle_before_window_no_suspension`, `art194_no_suspension_expiry_unchanged` |
+| Art. 194(2): six months from elimination of the cause (expiry = elimination day + 180) | `SuspensionEvent`, `effectiveExpiry` | `art194_expiry_after_clearing`, `art194_grace_cliff_concrete` |
+| Grace-length conservation (expiry − elimination day ≡ 180) | `sixMonthsDays` | `art194_suspension_window_conserved` |
+| Grace expiry not earlier than the original expiry | `withinLastSixMonths`, `effectiveExpiry` | `art194_extension_not_earlier` |
+| `Option Nat` elimination fallback: expiry is `none` while the cause persists | `SuspensionEvent.causeClearedDay` | `art194_not_cleared_expiry_none` |
+| Expiry-status consistency; three states mutually exclusive and exhaustive | `SuspensionStatus`, `suspensionStatus`, `suspensionActive` | `art194_effective_expiry_consistency`, `art194_suspension_active_iff`, `art194_status_trichotomy`, `art194_status_mutex`, `art194_status_consistency` |
+
+**Scope boundaries:** This module models only the Art. 194 suspension threshold (last six months) and the six-month grace. Not modeled: Art. 188 three-year ordinary and twenty-year maximum periods, Art. 189 instalment commencement, Arts. 190–191 special commencement, Art. 192 defence, Art. 193 court not applying limitation of its own motion, Art. 195 interruption, Arts. 196–197 claims outside limitation and void agreements, Art. 198 arbitration limitation, and Art. 199 extinction periods excluding suspension (`CivilTimeLimits.lean` already models Arts. 188, 192, 195(1), 199; the two are complementary). Not modeled: the Arts. 200–204 end-day (holiday extension) calendar rules (parameterized as `Calendar` input by `CivilTimeLimits.lean`), nor the factual finding of suspension obstacles. Six months is approximated as 180 days (30 days per month).

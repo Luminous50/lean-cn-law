@@ -4666,3 +4666,20 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 具体算例：紧急救助致害 vs 非紧急、重大过失两态、金额悬崖 | `RescueFacts` | `art184_emergency_two_states_concrete`, `art184_gross_negligence_two_states_concrete`, `art184_amount_cliff_concrete` |
 
 **建模边界：**本模块不建模一般侵权责任的过错要件、违法性、因果关系与损害事实认定；不建模同批侵权矩阵（#36–#40 教育机构、医疗、环境、动物致害、高空抛物）与既有 `LiabilityBoundaries.lean`（第 1176、1198、1217 条）的特别规则；不建模第 182 条紧急避险、第 183 条保护他人民事权益致自己受损的补偿、第 186 条责任竞合择一（同批 `victim-choice-election` 专题）与第 185 条英烈保护；不建模“自愿”的反面（法定或约定义务）之具体认定、紧急与否的事实认定、重大过失的事实认定，以及受助人损害金额的核定——本模块仅以布尔与 `Option Nat` 参数承载既定结论。日期以日序号表示；本条不涉及期间，期间口径与 `CivilTimeLimits.lean` 一致。
+---
+
+## 《民法典》诉讼时效中止门槛与满六个月宽限（`CnLaw/Semantics/CivilCommercial/GeneralProvisions/PrescriptionSuspensionWindow.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第 194 条，第 757–769 行，第九章 诉讼时效）。本专题为现行规则正面实现核验（15 条公开定理，与 `CivilTimeLimits.lean` 互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 194 条第 1 句：障碍须发生于最后六个月内（剩余 ≤ 180 日，含边界） | `Window`, `withinLastSixMonths` | `art194_within_last_six_months_iff`, `art194_threshold_cliffs_concrete` |
+| 无障碍 / 障碍先于门槛：中止不成立，届满日不变 | `suspensionTriggered`, `effectiveExpiry` | `art194_no_obstacle_no_suspension`, `art194_obstacle_before_window_no_suspension`, `art194_no_suspension_expiry_unchanged` |
+| 第 194 条第 2 句：自原因消除之日起满六个月届满（届满日 = 消除日 + 180 日） | `SuspensionEvent`, `effectiveExpiry` | `art194_expiry_after_clearing`, `art194_grace_cliff_concrete` |
+| 宽限长度守恒（届满日 − 消除日 ≡ 180 日） | `sixMonthsDays` | `art194_suspension_window_conserved` |
+| 宽限届满日不早于原届满日 | `withinLastSixMonths`, `effectiveExpiry` | `art194_extension_not_earlier` |
+| `Option Nat` 原因消除日兜底：未消除时届满日为 `none` | `SuspensionEvent.causeClearedDay` | `art194_not_cleared_expiry_none` |
+| 届满日与中止状态一致、状态三态互斥且穷尽 | `SuspensionStatus`, `suspensionStatus`, `suspensionActive` | `art194_effective_expiry_consistency`, `art194_suspension_active_iff`, `art194_status_trichotomy`, `art194_status_mutex`, `art194_status_consistency` |
+
+**建模边界：**本模块仅建模第 194 条的中止门槛（最后六个月内）与满六个月宽限；不建模第 188 条三年普通期间与二十年最长期间、第 189 条分期履行起算、第 190–191 条特殊起算、第 192 条抗辩、第 193 条法院不得主动适用、第 195 条中断、第 196–197 条不适用时效与约定无效、第 198 条仲裁时效、第 199 条除斥期间不适用中止（`CivilTimeLimits.lean` 已建模第 188、192、195(1)、199 条，两者互补）；不建模第 200–204 条末日（节假日顺延）日历规则（已被 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入）；不建模中止障碍的事实认定。六个月按 180 日（每月 30 日）近似。
