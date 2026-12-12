@@ -2485,6 +2485,8 @@ import CnLaw
 #print axioms CnLaw.Semantics.OccupationalAnnuity.ten_thousand_yuan_postings
 
 -- Integrated from PR #328
+#print axioms CnLaw.Generated.shanghai_resident_pension_measures_numbering_ok
+#print axioms CnLaw.Generated.shanghai_resident_pension_measures_increasing_ok
 #print axioms CnLaw.Generated.shanghai_resident_pension_implementation_numbering_ok
 #print axioms CnLaw.Generated.shanghai_resident_pension_implementation_increasing_ok
 #print axioms CnLaw.Generated.shanghai_resident_pension_subsidy_numbering_ok
@@ -2820,3 +2822,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+
+-- 沪府规〔2023〕18号第十八条
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.application_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.noTransfer_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.outside_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.effect_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.noEffect_iff
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.receiving_blocks
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.zero_and_one_fen
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.migration_example
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.version_endpoints
+#print axioms CnLaw.Semantics.ShanghaiResidentPensionTransfer.corpus_endpoints

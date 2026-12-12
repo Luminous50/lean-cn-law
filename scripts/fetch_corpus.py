@@ -82,6 +82,27 @@ class CorpusSpec:
 
 SPECS: List[CorpusSpec] = [
     CorpusSpec(
+        id="shanghai_resident_pension_measures",
+        local_file="shanghai_resident_pension_measures.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="上海市城乡居民基本养老保险办法",
+        title_en="Shanghai Measures for Basic Pension Insurance for Urban and Rural Residents",
+        norm_level="normativeDocument",
+        enacted_date="2023-12-30",
+        amended_date="2023-12-30",
+        effective_date="2024-05-01",
+        expected_start_article=1,
+        document_number="沪府规〔2023〕18号",
+        official_source=OfficialSource(
+            url="https://www.shanghai.gov.cn/qtsj/20250610/ef1f63e47f4d4d0697632a54aacc67cc.html",
+            body_selector="id:ivs_content",
+            start_marker="第一章 总则",
+            end_marker="本办法自2024年5月1日起实施",
+            expected_text_sha256="84ed2bfba612b4c0385fe70f266d803e2755a8ec2fde312ebed1712373192b72",
+        ),
+    ),
+    CorpusSpec(
         id="shanghai_resident_pension_implementation",
         local_file="shanghai_resident_pension_implementation.md",
         lawrefbook_path="",

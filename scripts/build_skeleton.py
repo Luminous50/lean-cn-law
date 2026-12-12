@@ -46,6 +46,7 @@ MODULE_NAMES: Dict[str, str] = {
     "shanghai_enterprise_pension_notice": "ShanghaiEnterprisePensionNotice",
     pension_payment_schedule.CORPUS_ID: "EmployeePensionDecision",
     "pension_system_transition": "PensionSystemTransition",
+    "shanghai_resident_pension_measures": "ShanghaiResidentPensionMeasures",
     "shanghai_resident_pension_implementation": "ShanghaiResidentPensionImplementation",
     "shanghai_resident_pension_subsidy": "ShanghaiResidentPensionSubsidy",
     "social_insurance_law": "SocialInsuranceLaw",

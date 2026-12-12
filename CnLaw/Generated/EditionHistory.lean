@@ -85,6 +85,7 @@ def versions : List Version := [
   ⟨"sale_contract_interp", "sale_contract_interp", "7f4d49926b5999ad00a140e751f2c1dedf047555ce658b18e09fb47b57df01d4", 20210101, none⟩,
   ⟨"shanghai_enterprise_pension_notice", "shanghai_enterprise_pension_notice", "a14d6a97857d23a6f05310f3750f25408001aef473387b6537edc40d51eb6ef0", 20260816, some (20310816, .expired)⟩,
   ⟨"shanghai_resident_pension_implementation", "shanghai_resident_pension_implementation", "44cddf39f07f9b5a03f1c639e7737b578262e0ddfebe1c7307e2c1b8d356b791", 20240501, some (20290501, .expired)⟩,
+  ⟨"shanghai_resident_pension_measures", "shanghai_resident_pension_measures", "9c3977e4d50b32d68fc80e85a334028ebd45276149e80980687d413ae0bdc752", 20240501, some (20290501, .expired)⟩,
   ⟨"shanghai_resident_pension_subsidy", "shanghai_resident_pension_subsidy", "527cf7c5fc213f573ab709dff2700518adca6b2ad1759a00d4d9862d5334f65e", 20240501, some (20290501, .expired)⟩,
   ⟨"social_insurance_fund_advance_measures", "social_insurance_fund_advance_measures", "ae6e24bacbdee72f6e56125c519718d2329c1d7cb549e873e29d81d7b81fbe0d", 20181214, none⟩,
   ⟨"social_insurance_law", "social_insurance_law", "c783f211b630497a43254a13369dd9e84867b83adbbd415dee10ef15b9874e26", 20181229, none⟩,
@@ -120,6 +121,10 @@ def events : List Event := [
   { id := "shanghai_enterprise_pension_notice_expiry", kind := .expiry, decided := 20260724, effective := 20310816,
     source := "https://www.shanghai.gov.cn/gwk/search/content/t0035_1443100", authority := some ⟨"shanghai_enterprise_pension_notice", "a14d6a97857d23a6f05310f3750f25408001aef473387b6537edc40d51eb6ef0", ⟨0, 0⟩, [5]⟩,
     oldEditions := ["shanghai_enterprise_pension_notice"], newEditions := [],
+    changes := [] },
+  { id := "shanghai_resident_pension_measures_2029_expiry", kind := .expiry, decided := 20231230, effective := 20290501,
+    source := "https://www.shanghai.gov.cn/qtsj/20250610/ef1f63e47f4d4d0697632a54aacc67cc.html", authority := some ⟨"shanghai_resident_pension_measures", "9c3977e4d50b32d68fc80e85a334028ebd45276149e80980687d413ae0bdc752", ⟨28, 0⟩, [1]⟩,
+    oldEditions := ["shanghai_resident_pension_measures"], newEditions := [],
     changes := [] }]
 
 def archivedStatutes : List Statute :=

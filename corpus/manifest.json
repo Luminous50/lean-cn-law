@@ -1892,6 +1892,25 @@
       "bytes": 7120,
       "lines": 107,
       "document_number": "中华人民共和国国务院令第619号"
+    },
+    {
+      "id": "shanghai_resident_pension_measures",
+      "local_file": "corpus/shanghai_resident_pension_measures.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.shanghai.gov.cn/qtsj/20250610/ef1f63e47f4d4d0697632a54aacc67cc.html",
+      "title_zh": "上海市城乡居民基本养老保险办法",
+      "title_en": "Shanghai Measures for Basic Pension Insurance for Urban and Rural Residents",
+      "norm_level": "normativeDocument",
+      "enacted_date": "2023-12-30",
+      "amended_date": "2023-12-30",
+      "effective_date": "2024-05-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "9c3977e4d50b32d68fc80e85a334028ebd45276149e80980687d413ae0bdc752",
+      "bytes": 11914,
+      "lines": 179,
+      "document_number": "沪府规〔2023〕18号"
     }
   ],
   "historical_editions": [

@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Shanghai resident pensions after a move
+
+Rule check under [沪府规〔2023〕18号, Art. 18](https://www.shanghai.gov.cn/qtsj/20250610/ef1f63e47f4d4d0697632a54aacc67cc.html). A participant moving household registration from Shanghai to another province during the contribution period may apply at the destination if a transfer is needed. On completion, a settled balance of 30,000 yuan transfers in full and the prior 12 years count. Two further credited years bring the total to 14. Once benefits are lawfully being received, the relationship stays with the original location even after a move. [Worked example](../../CnLaw/Semantics/ShanghaiResidentPensionTransfer.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

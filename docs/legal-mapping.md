@@ -528,6 +528,12 @@
 
 <!-- phase:v0.3 -->
 
+## 上海城乡居保跨省市迁户与领取待遇的分界
+
+[《上海市城乡居民基本养老保险办法》](https://www.shanghai.gov.cn/qtsj/20250610/ef1f63e47f4d4d0697632a54aacc67cc.html)（沪府规〔2023〕18号）第十八、二十八条，2024 年 5 月 1 日起实施，有效期至 2029 年 4 月 30 日。[模型](../CnLaw/Semantics/ShanghaiResidentPensionTransfer.lean)限已核实的本制度参保事实。缴费期间迁户且需要跨省市转移，才可依第一款在迁入地申请（`application_iff`）。已按规定领取待遇，无论迁户与否，关系均不转移（`noTransfer_iff`）。版本窗口外或条件不足时，`none` 表示本模型不作判断（`outside_iff`）。仅知尚未领取，不能推定处于缴费期。
+
+[沪人社规〔2024〕4号第七部分（一）、（二）](https://rsj.sh.gov.cn/tshbx_17729/20240424/t0035_1423725.html)另列市内换区和外省市迁入上海的审核程序。[人社部发〔2019〕84号第四十至四十三条](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202509/t20250930_4214790.html)区分申请、审核、结息和到账。转移办结后，`effect_iff` 核对结息后的个人账户全部储存额一次性转移，年限只加上按迁入地规定继续参保缴费后核定的非重叠整年。`noEffect_iff` 覆盖未办结情形。零余额不用于推断参保资格。第十九条跨制度衔接另行处理。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

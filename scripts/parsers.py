@@ -332,6 +332,13 @@ def parse_single_markdown(
                 articles.append(cur_art)
 
             first_body = heading_stripped if enumerated else (m["body"] or "").strip()
+            # The Measures print a parenthesized caption on every article heading.
+            caption = law_id == "shanghai_resident_pension_measures"
+            header = m["label"] + "、" if enumerated else m["label"]
+            if caption:
+                if not re.fullmatch(r"（[^（）]+）", first_body):
+                    raise ValueError(f"{law_id}: missing article caption at line {line_no}")
+                header, first_body = heading_stripped, ""
             paras: List[Paragraph] = []
             cur_para = None
             if first_body:
@@ -340,7 +347,7 @@ def parse_single_markdown(
             cur_art = Article(
                 law_id=law_id,
                 article_no=art_no,
-                header_raw=m["label"] + "、" if enumerated else m["label"],
+                header_raw=header,
                 paragraphs=paras,
                 open_texture=[],
                 source_file=rel_source,
