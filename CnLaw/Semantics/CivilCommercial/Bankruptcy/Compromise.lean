@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Bankruptcy
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.Basic
 
 /-! 《中华人民共和国企业破产法》（2007年6月1日起施行）第59条、第61条第1款第7项、
 第97至99条。限已依法申报、已确定且按债权人合并的完整清册，一人一行。

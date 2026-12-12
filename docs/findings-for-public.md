@@ -175,10 +175,10 @@
 
 **哪些董监高工资已经有解释？** 一名高管在企业普遍欠薪时利用职权取得工资性收入，返还后形成债权，按对应期间职工平均工资计算为 10,000 元、返还金额为 15,000 元时，10,000 元按拖欠职工工资清偿，超出的 5,000 元可以作为普通破产债权清偿。实际拿到多少钱取决于破产分配。返还绩效奖金、其他非正常收入形成的债权另走普通债权路径。本算例不适用于一般欠薪；返还工资低于基准的计算也留待法学复核。2007 年 6 月 1 日前已受理、施行时尚未审结的案件，还须依过渡规定第15条调整董监高工资。[规定（二）第24条](../corpus/bankruptcy_interp2.md) · [过渡规定第15条](../corpus/bankruptcy_pending_cases.md)
 
-**撤销期间从哪一天往回看？** 主法通常以受理破产申请之日为参照。经行政清理转入破产的，取行政监管机构作出撤销决定之日；经强制清算转入破产的，取法院裁定受理强制清算申请之日。模型按各参照日核定的一年或六个月日历窗口检查此前的行为，行为本身是否可撤销仍须审查主法其余要件。[规定（二）第10条](../corpus/bankruptcy_interp2.md) · [联合模型](../CnLaw/Semantics/Bankruptcy.lean)
+**撤销期间从哪一天往回看？** 主法通常以受理破产申请之日为参照。经行政清理转入破产的，取行政监管机构作出撤销决定之日；经强制清算转入破产的，取法院裁定受理强制清算申请之日。模型按各参照日核定的一年或六个月日历窗口检查此前的行为，行为本身是否可撤销仍须审查主法其余要件。[规定（二）第10条](../corpus/bankruptcy_interp2.md) · [联合模型](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)
 
 
-> ✅ **先说没有问题的部分（第 113 条清偿顺位，不含第 132 条历史过渡情形）**：我们把“破产费用 → 共益债务 → 职工债权 → 社保与税款 → 普通破产债权”的顺位写成可计算函数，并证明了对**任意**财产数额与**任意**债权结构：分配总额恒等于“破产财产与债权总额的较小者”，既不超发也不截留（[`liquidate_conserved`](../CnLaw/Semantics/Bankruptcy.lean)）；任何顺位都不会超额受偿（[`liquidate_no_overpayment`](../CnLaw/Semantics/Bankruptcy.lean)）；普通破产债权只要受偿一分钱，其前各顺位必已全额清偿，不存在清偿倒挂（[`liquidate_ordinary_paid_implies_senior_full`](../CnLaw/Semantics/Bankruptcy.lean)）。对第 113 条第 2 款“破产财产不足以清偿同一顺序的清偿要求的，按照比例分配。”，证明了逐户向下取整到分后合计不超过可分配额（[`proRata_total_le_pool`](../CnLaw/Semantics/Bankruptcy.lean)）。对第 109 条、第 110 条，证明了担保债权恰好拆分为“优先受偿额 + 转入普通债权的不足额”（[`secured_claim_split_conserved`](../CnLaw/Semantics/Bankruptcy.lean)）。
+> ✅ **先说没有问题的部分（第 113 条清偿顺位，不含第 132 条历史过渡情形）**：我们把“破产费用 → 共益债务 → 职工债权 → 社保与税款 → 普通破产债权”的顺位写成可计算函数，并证明了对**任意**财产数额与**任意**债权结构：分配总额恒等于“破产财产与债权总额的较小者”，既不超发也不截留（[`liquidate_conserved`](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)）；任何顺位都不会超额受偿（[`liquidate_no_overpayment`](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)）；普通破产债权只要受偿一分钱，其前各顺位必已全额清偿，不存在清偿倒挂（[`liquidate_ordinary_paid_implies_senior_full`](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)）。对第 113 条第 2 款“破产财产不足以清偿同一顺序的清偿要求的，按照比例分配。”，证明了逐户向下取整到分后合计不超过可分配额（[`proRata_total_le_pool`](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)）。对第 109 条、第 110 条，证明了担保债权恰好拆分为“优先受偿额 + 转入普通债权的不足额”（[`secured_claim_split_conserved`](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)）。
 
 #### 12. 【司法解释待填补空白】第64条第1款：担保债权人有表决权，债权额门槛却只以无担保债权为分母
 - **法条原文**（《企业破产法》第六十四条第一款）：
@@ -190,7 +190,7 @@
   - 人数：3/5，过半数；
   - **字面口径**（分子计入全部同意者）：同意方债权额 1,500 万元，对无财产担保债权总额 1,000 万元之比为 **150%**，决议**通过**——无担保债权人无一同意，“所占比例”还超过了 100%；
   - **限缩口径**（分子只计无担保债权）：同意方无担保债权额为 0，决议**不通过**。
-- **Lean 4 证明**：[`art64_secured_voter_amount_divergence`](../CnLaw/Semantics/Bankruptcy.lean)；另证明限缩口径下比例恒不超过 100%（[`art64_unsecured_only_ratio_le_one`](../CnLaw/Semantics/Bankruptcy.lean)）。
+- **Lean 4 证明**：[`art64_secured_voter_amount_divergence`](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)；另证明限缩口径下比例恒不超过 100%（[`art64_unsecured_only_ratio_le_one`](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)）。
 
 #### 13. 【司法解释待填补空白】第43条：“随时清偿”与“先行清偿破产费用”的先后依赖
 - **法条原文**（《企业破产法》第四十三条第一款、第二款）：
@@ -201,7 +201,7 @@
   - 按第 1 款随时清偿：共益债务受偿 60 万元，破产费用只剩 **40 万元**可付；
   - 按第 2 款静态顺位：破产费用受偿 **80 万元**，共益债务受偿 20 万元；
   - 若两笔债务到期顺序对调，随时清偿的结果又与静态顺位一致。
-- **Lean 4 证明**：[`art43_pay_as_you_go_path_dependence`](../CnLaw/Semantics/Bankruptcy.lean)。
+- **Lean 4 证明**：[`art43_pay_as_you_go_path_dependence`](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)。
 
 #### 14. 【待法学复核】第113条第3款：董监高普通欠薪的平均工资对照
 - **法条原文**（《企业破产法》第一百一十三条第三款）：
@@ -211,7 +211,7 @@
   - 企业实际拖欠：6 × 4,000 = **24,000 元**；
   - 字面口径的工资债权：6 × 6,000 = **36,000 元**，差额为 12,000 元。法院在普通欠薪案件中如何核定，尚待实务依据。
 - **司法解释已回应的范围**：《破产法规定（二）》第 24 条第 3 款适用于返还该条第 1 款第（二）项工资性收入后形成的债权，即在普遍拖欠职工工资情况下获取并返还的工资性收入。按企业职工平均工资计算的部分作为拖欠职工工资清偿，高出部分可以作为普通破产债权清偿。另有针对 2006 年破产法施行时尚未审结案件的过渡规定，其第 15 条要求依第 113 条第 3 款调整董监高工资。其他欠薪情形的清偿顺位仍须分别核实依据。[《破产法规定（二）》](https://www.court.gov.cn/fabu/xiangqing/5681.html) · [施行时尚未审结案件的规定](https://zmdzy.hncourt.gov.cn/upload/file/20250710/20250710152928_18122.pdf)
-- **Lean 4 证明**：[`art113_exec_wage_literal_exceeds_actual_debt`](../CnLaw/Semantics/Bankruptcy.lean)（全称定理：对**正数**欠薪月数与**任意**低于平均工资的月工资均成立）及 [`art113_exec_wage_concrete_supervisor`](../CnLaw/Semantics/Bankruptcy.lean)。
+- **Lean 4 证明**：[`art113_exec_wage_literal_exceeds_actual_debt`](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)（全称定理：对**正数**欠薪月数与**任意**低于平均工资的月工资均成立）及 [`art113_exec_wage_concrete_supervisor`](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)。
 
 #### 15. 【制度性阶梯设计】第31条、第32条：撤销权临界期从“受理日”倒推，受理越晚、可撤销的行为越少
 - **法条原文**（《企业破产法》第三十一条、第三十二条）：
@@ -222,17 +222,17 @@
   - 法院在第 360 日裁定受理：行为距受理日 360 日，**可撤销**；
   - 法院在第 370 日裁定受理：行为距受理日 370 日，**不可依第 31 条撤销**。
   同一行为、同一申请日，受理裁定相差 10 日，结论相反。债务人对申请提出异议、补充材料等拖延审查的举动，客观上都会让临近期满的行为脱离撤销范围。
-- **实务现状**：普通破产申请按法院受理破产申请之日倒推。根据已入库的《破产法规定（二）》第 10 条，行政清理转入破产的，按行政监管机构作出撤销决定之日倒推；强制清算转入破产的，按法院裁定受理强制清算申请之日倒推。[司法解释原文](../corpus/bankruptcy_interp2.md) · [三种起算点的证明](../CnLaw/Semantics/Bankruptcy.lean)
-- **Lean 4 证明**：[`avoidance_lost_by_acceptance_delay`](../CnLaw/Semantics/Bankruptcy.lean)（全称定理：对任意临界期长度和任意在申请日仍处于临界期内的行为，都存在使其脱离临界期的受理日）及 [`art31_window_concrete_acceptance_delay`](../CnLaw/Semantics/Bankruptcy.lean)。
+- **实务现状**：普通破产申请按法院受理破产申请之日倒推。根据已入库的《破产法规定（二）》第 10 条，行政清理转入破产的，按行政监管机构作出撤销决定之日倒推；强制清算转入破产的，按法院裁定受理强制清算申请之日倒推。[司法解释原文](../corpus/bankruptcy_interp2.md) · [三种起算点的证明](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)
+- **Lean 4 证明**：[`avoidance_lost_by_acceptance_delay`](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)（全称定理：对任意临界期长度和任意在申请日仍处于临界期内的行为，都存在使其脱离临界期的受理日）及 [`art31_window_concrete_acceptance_delay`](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)。
 
 > 💡 **附注：第84条第2款的“隐含出席门槛”**  
-> 第 84 条第 2 款规定：“出席会议的同一表决组的债权人过半数同意重整计划草案，并且其所代表的债权额占该组债权总额的三分之二以上的，即为该组通过重整计划草案。”人数按“出席”计，债权额却按“该组债权总额”计。我们证明了：只要出席债权人所代表的债权额不足该组债权总额的三分之二，即使出席者全体一致同意，该组也不可能通过（[`art84_fails_when_attendance_below_two_thirds`](../CnLaw/Semantics/Bankruptcy.lean)）。这是条文自带的结构，未列为缺陷，但召集人和债权人需要知道“不出席”在债权额上等同于反对。
+> 第 84 条第 2 款规定：“出席会议的同一表决组的债权人过半数同意重整计划草案，并且其所代表的债权额占该组债权总额的三分之二以上的，即为该组通过重整计划草案。”人数按“出席”计，债权额却按“该组债权总额”计。我们证明了：只要出席债权人所代表的债权额不足该组债权总额的三分之二，即使出席者全体一致同意，该组也不可能通过（[`art84_fails_when_attendance_below_two_thirds`](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)）。这是条文自带的结构，未列为缺陷，但召集人和债权人需要知道“不出席”在债权额上等同于反对。
 
 #### 职工组同意了，税款组少付一分钱会怎样？（第87条第2款第2项）
 
 在重整计划草案的强制批准审查中，职工组和税款组分别判断。假设两组各有一名债权人，各持 100 分债权。职工组同意按 99 分清偿，税款组未通过草案。草案给税款债权安排 100 分时，第（二）项满足。改为 99 分，第（二）项就不满足。互换两组，结论相同。
 
-逐笔核验也会改变结果。若未通过草案的职工组有两人，各应收 100 分，草案分别安排 101 分和 99 分，合计虽有 200 分，第二人的债权仍少一分。模型按名义现金给付核验本项，法院还须审查其余法定条件。第82条第1款第2项列明应划入职工个人账户的基本养老、基本医疗保险费用。第83条所指其他社会保险费用另受禁止减免规则保护，其债权人就该项费用不参加表决。[官方法条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) · [Lean 证明](../CnLaw/Semantics/Bankruptcy.lean)
+逐笔核验也会改变结果。若未通过草案的职工组有两人，各应收 100 分，草案分别安排 101 分和 99 分，合计虽有 200 分，第二人的债权仍少一分。模型按名义现金给付核验本项，法院还须审查其余法定条件。第82条第1款第2项列明应划入职工个人账户的基本养老、基本医疗保险费用。第83条所指其他社会保险费用另受禁止减免规则保护，其债权人就该项费用不参加表决。[官方法条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) · [Lean 证明](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)
 
 #### 普通债权组能否接受比清算少一分钱的方案？（第87条第2款第3项）
 
@@ -247,13 +247,13 @@
 | 未通过 | 1,199,999.99 元 | 不满足，少一分钱 |
 | 已通过（其余表决组未通过而进入第87条强裁审查时） | 1,199,999.99 元 | 满足，该组已通过草案 |
 
-两种方案使用同一个债权总额作分母，直接比较以分计的受偿额即可保留这一分钱的差别；若清算下普通债权可得为 0 分，则任意非负给付（含 0）在字面口径下均满足 `0% ≥ 0%`。若各表决组均已通过草案，则直接适用第86条而无须进入第87条审查；即使本项满足，法院仍须审查同组公平、清偿顺序、经营方案可行性等第87条第2款其余条件。[法条原文](../corpus/enterprise_bankruptcy_law.md) · [Lean 证明](../CnLaw/Semantics/Bankruptcy.lean)
+两种方案使用同一个债权总额作分母，直接比较以分计的受偿额即可保留这一分钱的差别；若清算下普通债权可得为 0 分，则任意非负给付（含 0）在字面口径下均满足 `0% ≥ 0%`。若各表决组均已通过草案，则直接适用第86条而无须进入第87条审查；即使本项满足，法院仍须审查同组公平、清偿顺序、经营方案可行性等第87条第2款其余条件。[法条原文](../corpus/enterprise_bankruptcy_law.md) · [Lean 证明](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)
 
 #### 第87条第2款第（一）（五）项：担保组与清偿顺序
 
 担保债权组未通过草案时，应当就特定财产逐笔核对。某笔担保债权为 10,000 元，草案安排 9,999.99 元，即使同一债权人在另一件担保物上多获 1 分，也无法填平这笔短付。延期损失是否获得公平补偿、担保权是否受到实质性损害由审理者认定。担保组依第84条第2款通过草案也可满足第（一）项；持多笔债权者只占一个人数席位。
 
-第（五）项要求公平对待同组成员，由审理者给出这一判断。模型核验跨顺位清偿：职工债权已付清、普通债权获付 1 分时，破产费用若还欠 1 分，即不满足顺位条件。依第43、113条生成的模型清算分配，均满足该顺位条件。职工、税款组沿用第（二）项的既有核验。担保物估值、同顺位按比例分配和第（四）（六）项另行审查。[法条](../corpus/enterprise_bankruptcy_law.md) · [证明](../CnLaw/Semantics/Bankruptcy.lean)
+第（五）项要求公平对待同组成员，由审理者给出这一判断。模型核验跨顺位清偿：职工债权已付清、普通债权获付 1 分时，破产费用若还欠 1 分，即不满足顺位条件。依第43、113条生成的模型清算分配，均满足该顺位条件。职工、税款组沿用第（二）项的既有核验。担保物估值、同顺位按比例分配和第（四）（六）项另行审查。[法条](../corpus/enterprise_bankruptcy_law.md) · [证明](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean)
 
 ---
 
@@ -1029,7 +1029,7 @@
 
 ## 债权人提议金额达标，能否少留一天通知时间？
 
-债权总额 400 万元，债权人向会议主席提议召开后续会议，合计 100 万元恰好达标。同一群体把这笔金额拆成 40 万和 60 万元，资格不变。普通程序下，管理人即使只对一名已知债权人提前 14 日通知，也未满足提前 15 日的要求。增加提议金额无法补足这一天。快速审理中全体已知债权人同意缩期的情况另计。这里只核验召开与通知条件，不判断决议效力。[Lean](../CnLaw/Semantics/BankruptcyMeeting.lean)
+债权总额 400 万元，债权人向会议主席提议召开后续会议，合计 100 万元恰好达标。同一群体把这笔金额拆成 40 万和 60 万元，资格不变。普通程序下，管理人即使只对一名已知债权人提前 14 日通知，也未满足提前 15 日的要求。增加提议金额无法补足这一天。快速审理中全体已知债权人同意缩期的情况另计。这里只核验召开与通知条件，不判断决议效力。[Lean](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Meeting.lean)
 
 ## 责任保险中，第三者能向保险人要多少？
 
@@ -1139,7 +1139,7 @@
 
 ## 催告答复期满，还能等到受理后二个月吗？
 
-普通合同在破产申请受理前成立，双方均未履行完毕。假设管理人一直沉默，答复期限无顺延，催告送达后第 30 日截止时，受理起算的二个月还剩 20 天。第 29 日结束时两期都未满，到了第 30 日截止仍未答复，就视为解除。反过来，较晚的催告也不能延长通知期。若已及时决定并通知继续履行，对方当事人应当履行，有权要求担保。经要求已确定不提供担保的，也视为解除。[企业破产法第十八条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) · [Lean](../CnLaw/Semantics/BankruptcyContracts.lean)
+普通合同在破产申请受理前成立，双方均未履行完毕。假设管理人一直沉默，答复期限无顺延，催告送达后第 30 日截止时，受理起算的二个月还剩 20 天。第 29 日结束时两期都未满，到了第 30 日截止仍未答复，就视为解除。反过来，较晚的催告也不能延长通知期。若已及时决定并通知继续履行，对方当事人应当履行，有权要求担保。经要求已确定不提供担保的，也视为解除。[企业破产法第十八条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) · [Lean](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Contracts.lean)
 
 ## 先行羁押 61 日，能折抵多少天？
 

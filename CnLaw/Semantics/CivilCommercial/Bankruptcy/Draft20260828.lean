@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Bankruptcy
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.Basic
 
 /-!
 # 企业破产法修订草案二次审议稿 · 第81条第1款一般决议

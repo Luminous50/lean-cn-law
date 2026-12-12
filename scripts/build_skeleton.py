@@ -372,7 +372,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "依第59条第3款，担保债权人仅对和解协议、破产财产分配方案两项不享有表决权，对其余事项照常表决；但第64条第1款债权额门槛的分母只有“无财产担保债权总额”。“其所代表的债权额”若按字面计入担保债权人的债权额，则无担保债权人全体反对的决议仍可通过，且“所占比例”可超过100%；若仅计无担保债权额，则担保债权人的表决权只剩人头意义。两种解读对同一表决结果结论相反。",
         "explanation_en": "Secured creditors may vote on most matters (Art. 59(3)), yet the Art. 64(1) amount threshold is measured only against total unsecured claims. Counting secured yes-votes in the numerator lets a resolution pass with zero unsecured support at a ratio above 100%; excluding them reverses the outcome.",
         "lean_decl": "CnLaw.Semantics.Bankruptcy.art64_secured_voter_amount_divergence",
-        "lean_file": "CnLaw/Semantics/Bankruptcy.lean",
+        "lean_file": "CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean",
         "featured": True,
     },
     {
@@ -389,7 +389,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "第1款要求破产费用和共益债务“随时清偿”，第2款又要求财产不足时“先行清偿破产费用”。若共益债务先到期并已随时清偿，其后才发现财产不足以支付破产费用，则破产费用的受偿额低于第2款的静态顺位结果（算例：少受偿40万元）；条文未规定已随时清偿的共益债务应否追回，清偿结果取决于债务到期的先后。",
         "explanation_en": "Art. 43(1) requires bankruptcy expenses and common-benefit debts to be paid as they fall due, while Art. 43(2) ranks expenses first on shortfall. If a common-benefit debt is paid before the shortfall emerges, expenses recover less than the static priority result; the text is silent on clawback.",
         "lean_decl": "CnLaw.Semantics.Bankruptcy.art43_pay_as_you_go_path_dependence",
-        "lean_file": "CnLaw/Semantics/Bankruptcy.lean",
+        "lean_file": "CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean",
         "featured": False,
     },
     {
@@ -406,7 +406,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "对普通欠薪，按企业职工平均工资替换低于平均的月工资会得到高于实际欠薪的数值；按该数额核定债权的实务依据待复核（#239）。《破产法规定（二）》第24条第3款已明确处理返还指定工资性收入后形成的债权，超出职工平均工资的部分可以作为普通破产债权清偿。",
         "explanation_en": "For ordinary arrears, substituting the enterprise average for a below-average wage yields a modeled value above the actual arrears. Its use in practice is under review (#239). Article 24(3) of Bankruptcy Interpretation II governs claims arising from the specified returned wage income and permits the excess over average employee wages to rank as ordinary debt.",
         "lean_decl": "CnLaw.Semantics.Bankruptcy.art113_exec_wage_literal_exceeds_actual_debt",
-        "lean_file": "CnLaw/Semantics/Bankruptcy.lean",
+        "lean_file": "CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean",
         "featured": False,
     },
     {
@@ -423,7 +423,7 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "explanation_zh": "撤销权临界期自“受理破产申请”之日而非“提出破产申请”之日向前回溯，属立法选定的固定期间阶梯；但其副作用是：同一行为、同一申请日，仅因受理裁定作出的迟早不同，可撤销性即发生翻转（算例：行为后第350日申请，第360日受理可撤销，第370日受理则不可撤销），申请审查阶段的拖延会使临近期满的行为脱离撤销范围。",
         "explanation_en": "The avoidance look-back periods run backward from the court's acceptance of the petition, not from its filing. With the act and filing date fixed, a later acceptance ruling alone flips an act from avoidable to unavoidable, so delay during petition review lets near-expiry transfers escape.",
         "lean_decl": "CnLaw.Semantics.Bankruptcy.avoidance_lost_by_acceptance_delay",
-        "lean_file": "CnLaw/Semantics/Bankruptcy.lean",
+        "lean_file": "CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean",
         "featured": False,
     },
     {

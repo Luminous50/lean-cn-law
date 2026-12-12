@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Bankruptcy
+import CnLaw.Semantics.CivilCommercial.Bankruptcy.Basic
 
 /-!
 《企业破产法》（2007-06-01 施行）第62、63条的一般召开条件与通知排期。
