@@ -2938,3 +2938,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_none_not_zero
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective
+
+-- 事业单位工作人员处分规定第2、42、45条
+#print axioms CnLaw.Semantics.InstitutionDisciplineTransition.managerial_route_iff
+#print axioms CnLaw.Semantics.InstitutionDisciplineTransition.publication_inclusive
+#print axioms CnLaw.Semantics.InstitutionDisciplineTransition.closed_then_iff
+#print axioms CnLaw.Semantics.InstitutionDisciplineTransition.closed_no_request_iff
+#print axioms CnLaw.Semantics.InstitutionDisciplineTransition.pending_new_iff
+#print axioms CnLaw.Semantics.InstitutionDisciplineTransition.pending_old_iff
+#print axioms CnLaw.Semantics.InstitutionDisciplineTransition.lighter_pending_vs_closed_review
