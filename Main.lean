@@ -1416,4 +1416,5 @@ def main : IO Unit := do
   CnLaw.Semantics.PrescriptionSpecialStart.demoOutput
   CnLaw.Semantics.PeriodEndDayAdjust.demoOutput
   CnLaw.Semantics.FirstPurchaseRightLease.demoOutput
+  CnLaw.Semantics.RentArrearsTermination.demoOutput
   IO.println "======================================================================"

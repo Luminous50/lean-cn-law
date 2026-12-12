@@ -4750,3 +4750,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 728 条：未通知或其他妨害之赔偿请求权及第三人买卖合同效力不变性 | `InfringementCase`, `canClaimDamages`, `thirdPartySaleEffective` | `art728_damages_iff`, `art728_third_party_sale_validity_invariant`, `art728_infringement_concrete` |
 
 **建模边界：**本模块不建模“合理期限内通知”之合理性裁量、“同等条件”之价格与履行方式综合认定、近亲属范围之身份核定、其他妨害情形之个案事实认定、损害赔偿具体数额核算，以及第 203 条法定休假日顺延之个案日历调整（个案适用的末日调整须另行核定）。与既有 `CnLaw/Semantics/CivilCommercial/Contracts/LeaseTerms.lean`（第 705、707、716–718 条）及 `CnLaw/Semantics/CivilCommercial/Property/CoOwnershipPreemption.lean`（第 305 条按份共有人优先购买权）条文不重叠、分工互补。
+
+---
+
+## 《民法典》承租人欠租催告、合理期限与解除权（`CnLaw/Semantics/CivilCommercial/Contracts/RentArrearsTermination.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 722 条，第 935 行，全条逐字引用）。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 722 条：租金数额守恒、足额按期支付与未支付（`none`）/迟延支付识别 | `RentArrearsCase`, `arrearsFen`, `hasRentDefault` | `art722_rent_payment_conserved`, `art722_full_timely_payment_no_default`, `art722_unpaid_none_is_default` |
+| 第 722 条前段：“无正当理由”要件对催告请求权与解除权的阻却 | `canDemandPayment`, `RentArrearsCase.hasJustCause` | `art722_just_cause_blocks_demand`, `art722_just_cause_blocks_termination`, `art722_termination_implies_demand` |
+| 第 722 条后段：催告与正数“合理期限”前置、`none` 缺省分支、补付闭区间及逾期解除互斥穷尽 | `withinGracePeriod`, `curedWithinGrace`, `canTerminateLease` | `art722_no_demand_blocks_termination`, `art722_no_grace_blocks_termination`, `art722_zero_grace_blocks_termination`, `art722_grace_window_iff`, `art722_cured_in_grace_blocks_termination`, `art722_unpaid_after_demand_allows_termination`, `art722_post_demand_partition` |
+| 第 722 条具体算例：15 日合理期限两侧、缺省未付、正当理由与未催告对照 | `art722_grace_window_concrete`, `art722_just_cause_and_no_demand_concrete` | `art722_grace_window_concrete`, `art722_just_cause_and_no_demand_concrete` |
+
+**建模边界：**本模块不建模“无正当理由”之实体抗辩事由认定（如同时履行抗辩、减租事由或不可抗力），亦不建模“合理期限”具体日数之个案裁量标准及第 203 条法定休假日顺延之个案日历调整（个案适用的末日调整须另行核定）；上述裁量参数均显式外置。与既有 `CnLaw/Semantics/CivilCommercial/Contracts/LeaseTerms.lean`（第 705、707、716–718 条）及 `CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean`（第 563–566 条合同解除一般规则）条文不重叠、分工互补。
