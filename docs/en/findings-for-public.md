@@ -1103,3 +1103,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Does the fund contribute exactly one year before retirement?
+
+[Joint Notice No. 76 of 2024](https://app.www.gov.cn/govdata/gov/202411/06/521356/article.html), Parts I, II and V and the closing term (2025–2039). With other conditions met and 11 months remaining, a monthly payment of CNY 1,800 against a local minimum of CNY 1,200 leaves CNY 1,200 to the fund and CNY 600 to the individual. Exactly 12 months is too early. Support ends at statutory retirement age or on a statutory ground for stopping benefits. [Legal mapping](legal-mapping.md#pension-contributions-for-older-unemployment-benefit-recipients)

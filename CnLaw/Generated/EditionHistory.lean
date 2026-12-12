@@ -70,6 +70,7 @@ def versions : List Version := [
   ⟨"migrant_worker_wage_payment_regulation", "migrant_worker_wage_payment_regulation", "90a68184ecd110661fad81bbf472e0375eb0f3520f008afd6b16ce46dac734a1", 20200501, none⟩,
   ⟨"mineral_resources_interp", "mineral_resources_interp", "04a399788b506e07d37b96a09001e407d2556050babe70f0f76820b450695de8", 20260201, none⟩,
   ⟨"occupational_annuity_measures", "occupational_annuity_measures", "d2e198a14ea17c5bf74330f0e8a9bff44d4925c252830150dda97144391ae5c8", 20141001, none⟩,
+  ⟨"older_unemployed_pension_notice", "older_unemployed_pension_notice", "8754072328bba21e1529825297a93657293f8716ba383daa428b93fca9e085b5", 20250101, some (20400101, .expired)⟩,
   ⟨"online_consumer_interp1", "online_consumer_interp1", "c960c06803a7f82e87a8dabbaaae222f2d5e7ecbce2eb9ad7163c7008d22b036", 20220315, none⟩,
   ⟨"pension_system_transition", "pension_system_transition", "3fc087ffe19f96cb569289c529b15301c9eadff1506f0ee9c8c81cf23be7bf2c", 20140701, none⟩,
   ⟨"pension_transfer_measures", "pension_transfer_measures", "e57e8fe39126927ec19951506bc14566cf63151857613f46271ff26bfdb3d26c", 20100101, none⟩,
@@ -120,6 +121,10 @@ def events : List Event := [
   { id := "shanghai_enterprise_pension_notice_expiry", kind := .expiry, decided := 20260724, effective := 20310816,
     source := "https://www.shanghai.gov.cn/gwk/search/content/t0035_1443100", authority := some ⟨"shanghai_enterprise_pension_notice", "a14d6a97857d23a6f05310f3750f25408001aef473387b6537edc40d51eb6ef0", ⟨0, 0⟩, [5]⟩,
     oldEditions := ["shanghai_enterprise_pension_notice"], newEditions := [],
+    changes := [] },
+  { id := "older_unemployed_pension_notice_expiry", kind := .expiry, decided := 20241026, effective := 20400101,
+    source := "https://app.www.gov.cn/govdata/gov/202411/06/521356/article.html", authority := some ⟨"older_unemployed_pension_notice", "8754072328bba21e1529825297a93657293f8716ba383daa428b93fca9e085b5", ⟨6, 0⟩, [3]⟩,
+    oldEditions := ["older_unemployed_pension_notice"], newEditions := [],
     changes := [] }]
 
 def archivedStatutes : List Statute :=

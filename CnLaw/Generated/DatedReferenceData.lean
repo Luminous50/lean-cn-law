@@ -77,6 +77,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "migrant_worker_wage_payment_regulation", 20200501, none⟩,
   ⟨.corpus "mineral_resources_interp", 20260201, none⟩,
   ⟨.corpus "occupational_annuity_measures", 20141001, none⟩,
+  ⟨.corpus "older_unemployed_pension_notice", 20250101, some (20400101, .expired)⟩,
   ⟨.corpus "online_consumer_interp1", 20220315, none⟩,
   ⟨.corpus "pension_system_transition", 20140701, none⟩,
   ⟨.corpus "pension_transfer_measures", 20100101, none⟩,

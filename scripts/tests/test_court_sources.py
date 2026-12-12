@@ -65,6 +65,26 @@ class CourtSourcesTest(unittest.TestCase):
             with self.subTest(article_no=article_no):
                 paragraph, = articles[article_no - 1].paragraphs
                 self.assertEqual([item[:3] for item in paragraph.items], markers.split())
+    def test_older_unemployed_pension_notice_window(self):
+        from dated_references import day_key
+        from norm_sources import CorpusIndex, Position, Rejection
+
+        index = CorpusIndex()
+        corpus = "older_unemployed_pension_notice"
+        entry = index.meta[corpus]
+        self.assertEqual(entry["document_number"], "人社部发〔2024〕76号")
+        sections = list(index.parsed[corpus].values())
+        self.assertEqual([s.header_raw for s in sections], [f"{n}、" for n in "一二三四五六"])
+        self.assertTrue(sections[4].paragraphs[0].text.startswith("五、关于停缴情形。"))
+        closing = Position(corpus, entry["sha256"], 6, 0, (3,))
+        for day in ("2025-01-01", "2039-12-31"):
+            index.check_quote(closing, "本通知自2025年1月1日起开始施行，执行至2039年12月31日。", day_key(day))
+            self.assertEqual(index.evidence(closing, day_key(day), "source"), "edition")
+        with self.assertRaisesRegex(Rejection, "not_yet_effective"):
+            index.evidence(closing, day_key("2024-12-31"), "source")
+        with self.assertRaisesRegex(Rejection, "no_longer_effective"):
+            index.evidence(closing, day_key("2040-01-01"), "source")
+
     def test_personal_pension_notice_source_item_and_effective_date(self):
         from dated_references import day_key
         from norm_sources import CorpusIndex, Position, Rejection

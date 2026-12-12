@@ -1761,3 +1761,15 @@ Corpus source: `corpus/civil_code_contracts.md` (Arts. 546-549). Positive rule v
 | Art. 549: debtor setoff against the assignee (earlier-or-same maturity or same contract), maturity cliff, amount conservation | `SetoffWindow`, `canAssertSetoffAgainstAssignee`, `setoffExtinguishedAmount`, `remainingDebtorClaim`, `remainingAssignedDebt` | `art549_earlier_or_same_due_allows_setoff`, `art549_same_contract_allows_later_due_setoff`, `art549_later_due_without_same_contract_bars_setoff`, `art549_setoff_gate_iff`, `art549_setoff_concrete_threestate`, `art549_setoff_amount_conserved`, `art549_no_setoff_without_eligibility`, `art549_setoff_amount_concrete` |
 
 **Scope boundaries:** Periods are modeled as integer day ordinals (consistent with `CivilTimeLimits.lean` and `DivorceCoolingOff.lean`); the switch takes effect on the arrival day itself. Notice form/arrival determination (Art. 137), validity of the assignment contract itself, partial/multiple assignment priority, Art. 550 performance costs, and setoff exercise mechanics (Art. 568(2)) remain external. Boundary with the same-batch `StatutoryOffset.lean` (Arts. 568-569 general setoff): Art. 549 is the transfer-scenario special setoff right, no article overlap; the existing `AssignedClaimSetoff.lean` (evidence-pending Art. 549 basis assessor) uses a different interface with consistent legal conclusions; mentions in `MortgagePriority.lean`/`SuretyshipContract.lean` are negative-scope declarations.
+
+## Pension contributions for older unemployment benefit recipients
+
+[Joint Notice No. 76 of 2024](https://app.www.gov.cn/govdata/gov/202411/06/521356/article.html) (26 October 2024) · [Corpus](../../corpus/older_unemployed_pension_notice.md) · [Lean module](../../CnLaw/Semantics/OlderUnemployedPension.lean)
+
+| Source | Test | Theorems |
+|---|---|---|
+| Parts I and V | Current benefits include lawful extensions for people still unemployed after exhaustion. Fewer than 12 full months must remain before statutory retirement age. Reaching that age or any statutory ground for stopping benefits ends support. | `extension_parity`, `too_early`, `cessation` |
+| Part II | The person enrolls individually in enterprise employee basic pension insurance and pays where benefits are received. The unemployment insurance fund covers the local minimum contribution for flexible workers. The individual covers the nonnegative excess in fen. | `split_iff`, `conserved`, `at_or_above_minimum`, `zero_payment` |
+| Closing paragraph (indexed as 6[3]) | 1 January 2025 through 31 December 2039 inclusive, tested by contribution year. | `outside_window` |
+
+Pass complete `Facts` to `assess`, or `none` if any key fact is missing. Confirmed nonpayment excludes support. For otherwise eligible cases, a zero minimum or a positive payment below the minimum triggers review as an evidence check (`pending_iff`, `excluded_iff`). Less than one full month remaining is distinct from reaching retirement age. Retirement timing, receipt, statutory grounds for cessation and local rates are external inputs. The model does not determine entitlement to extensions or approval of claims.

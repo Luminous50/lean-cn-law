@@ -1761,3 +1761,15 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 549 条：债务人向受让人的抵销依据（先于/同时到期或同一合同）、到期比较悬崖、抵销金额守恒 | `SetoffWindow`, `canAssertSetoffAgainstAssignee`, `setoffExtinguishedAmount`, `remainingDebtorClaim`, `remainingAssignedDebt` | `art549_earlier_or_same_due_allows_setoff`, `art549_same_contract_allows_later_due_setoff`, `art549_later_due_without_same_contract_bars_setoff`, `art549_setoff_gate_iff`, `art549_setoff_concrete_threestate`, `art549_setoff_amount_conserved`, `art549_no_setoff_without_eligibility`, `art549_setoff_amount_concrete` |
 
 **建模边界：**期间按自然整日序数近似（与 `CivilTimeLimits.lean`、`DivorceCoolingOff.lean` 口径一致），"通知到达日当日即发生清偿对象切换"为本模块口径；转让通知的形式与到达认定（第 137 条）、债权转让合同自身效力、部分/多重转让顺位、第 550 条履行费用负担及抵销权行使方式（第 568 条第 2 款）属外部核定。与同批 `StatutoryOffset.lean`（第 568–569 条一般抵销）分工：第 549 条为转让场景特别抵销权，两模块条文不重叠；与既有 `AssignedClaimSetoff.lean`（第 549 条证据待核式依据判断）接口不同、结论一致、互为补充；`MortgagePriority.lean`/`SuretyshipContract.lean` 中"债权转让"为负面范围声明。
+
+## 大龄领金人员的养老保险费分担
+
+[人社部发〔2024〕76号](https://app.www.gov.cn/govdata/gov/202411/06/521356/article.html)（2024 年 10 月 26 日） · [语料](../corpus/older_unemployed_pension_notice.md) · [Lean 模块](../CnLaw/Semantics/OlderUnemployedPension.lean)
+
+| 依据 | 核验口径 | 定理 |
+|---|---|---|
+| 第一、五部分 | 正在领金，含期满仍未就业而依法续发。未到法定退休年龄且剩余完整月数小于 12。到龄或出现法定停领事由即停止享受。 | `extension_parity`、`too_early`、`cessation` |
+| 第二部分 | 在领金地以个人身份参加企业职工基本养老保险并缴费。基金承担当地灵活就业人员最低缴费标准，个人承担实缴减该标准的非负差额，按分计算。 | `split_iff`、`conserved`、`at_or_above_minimum`、`zero_payment` |
+| 文末执行期（骨架定位 6[3]） | 2025 年 1 月 1 日至 2039 年 12 月 31 日，含首尾日。按缴费所属年判断。 | `outside_window` |
+
+`assess` 接收完整的 `Facts`，任何关键事实缺失时传入 `none`。确认未缴费排除。其余条件满足但最低标准为零或正实缴低于最低标准时待核，这是凭证校验假设（`pending_iff`、`excluded_iff`）。未到龄且不足一个整月与已到龄分开。退休时间、领金及停领事实、属地标准由外部核定。模型不推断续发资格或经办审核结果。

@@ -2781,3 +2781,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+-- 人社部发〔2024〕76号第一、二、五部分及执行期
+#print axioms CnLaw.Generated.older_unemployed_pension_notice_increasing_ok
+#print axioms CnLaw.Generated.older_unemployed_pension_notice_numbering_ok
+#print axioms CnLaw.Semantics.OlderUnemployedPension.pending_iff
+#print axioms CnLaw.Semantics.OlderUnemployedPension.excluded_iff
+#print axioms CnLaw.Semantics.OlderUnemployedPension.split_iff
+#print axioms CnLaw.Semantics.OlderUnemployedPension.conserved
+#print axioms CnLaw.Semantics.OlderUnemployedPension.at_or_above_minimum
+#print axioms CnLaw.Semantics.OlderUnemployedPension.zero_payment
+#print axioms CnLaw.Semantics.OlderUnemployedPension.cessation
+#print axioms CnLaw.Semantics.OlderUnemployedPension.outside_window
+#print axioms CnLaw.Semantics.OlderUnemployedPension.too_early
+#print axioms CnLaw.Semantics.OlderUnemployedPension.extension_parity
