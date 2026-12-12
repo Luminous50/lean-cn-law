@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can a late filer collect a share of an earlier distribution?
+
+Suppose the first round paid RMB 100,000 on ordinary claims of RMB 500,000. A creditor files another RMB 100,000 with the administrator after the deadline but before final distribution. Even after full confirmation, the creditor receives no catch-up payment of RMB 20,000 at the earlier 20% rate. If the plan allocates RMB 60,000 across a combined base of RMB 600,000 next round, the filer receives RMB 10,000 and separately bears the assumed RMB 300 examination and confirmation cost.
+
+Article 56 of the Enterprise Bankruptcy Law requires supplementary filing before final distribution. This route closes once final distribution has occurred. The exempt employee claims listed in Article 48(2) follow a separate procedure.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

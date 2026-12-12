@@ -7,6 +7,19 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Enterprise Bankruptcy Law, arts. 45, 48 and 56.
+#print axioms CnLaw.Semantics.SupplementaryFiling.filing_iff
+#print axioms CnLaw.Semantics.SupplementaryFiling.excluded_iff
+#print axioms CnLaw.Semantics.SupplementaryFiling.invalid_confirmation_iff
+#print axioms CnLaw.Semantics.SupplementaryFiling.settlement_blocked_iff
+#print axioms CnLaw.Semantics.SupplementaryFiling.history_isolated
+#print axioms CnLaw.Semantics.SupplementaryFiling.empty_basis
+#print axioms CnLaw.Semantics.SupplementaryFiling.one_fen_iff
+#print axioms CnLaw.Semantics.SupplementaryFiling.next_bounded
+#print axioms CnLaw.Semantics.SupplementaryFiling.settlement_effect
+#print axioms CnLaw.Semantics.SupplementaryFiling.confirmed_only
+#print axioms CnLaw.Semantics.SupplementaryFiling.two_rounds
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff

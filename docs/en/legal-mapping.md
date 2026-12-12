@@ -528,6 +528,20 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Supplementary filing and completed distributions in liquidation
+
+`CnLaw/Semantics/SupplementaryFiling.lean` checks express rules in the [Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (adopted 27 August 2006, effective 1 June 2007). It makes no finding of a legislative defect.
+
+| Provisions | Executable rules and proofs |
+|---|---|
+| Arts. 45, 48(1)–(2), 56 | `filing_iff` and `excluded_iff` characterize entry and exclusion. Only a positive ordinary claim requiring filing with the administrator and never previously filed qualifies. Listed exempt employee claims are outside scope. The court sets a period of 30 days to three months inclusive from the acceptance notice. Filing must follow expiry and precede the final distribution. The filer bears all examination and confirmation costs. |
+| Arts. 56–58 | `history_isolated` and `settlement_effect` preserve every prior payment in order. The filer's cumulative receipt equals the next payment alone. `confirmed_only` bounds positive direct payments by a confirmed amount. `invalid_confirmation_iff` and `settlement_blocked_iff` exclude ineligible filings and invalid confirmation data (zero or more than claimed). |
+| Arts. 113(2), 116–119 | `next_bounded` reuses `Bankruptcy.proRataFen` to cap aggregate payments at the ordinary pool. `two_rounds` checks month end, two distributions and exclusion after final distribution. |
+
+The calendar assumes no holiday extension and uses the corresponding day three months later or the last day of a shorter month. Distribution records determine same-day ordering. The announcement alone does not establish final distribution. Compliant papers, review outcomes and actual costs are external facts. See also [SPC Bankruptcy Interpretation III, Art. 6](https://www.court.gov.cn/zixun/xiangqing/148662.html) on registration and examination. Pending and rejected claims receive zero direct payment here. Neither this calculation nor the procedural restriction in Art. 56(2) establishes extinction of the underlying claim.
+
+The calculation covers the next round only. Other inputs are confirmed ordinary claim bases under the plan for this round. The pool excludes senior payments and required deposits. Settlement rejects zero entries among other claim bases. An empty base yields zero directly (`empty_basis`). Payments round down to fen. `one_fen_iff` characterizes when the filer receives at least one fen. Remainders, deposits for conditional, uncollected or litigated or arbitrated claims, additional distributions and transitional cases are outside scope.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

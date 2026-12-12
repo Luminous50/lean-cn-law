@@ -138,6 +138,14 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已知哺乳两名10个月婴儿，未确认同次多胞胎生育：{describe (assess (some true) (some [10, 10]) none)}"
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
+private def showSupplementaryFiling : IO Unit := do
+  IO.println ""
+  IO.println "[5] 专题四：《企业破产法》补充申报、清偿顺位守恒与表决门槛核验"
+  let some a := CnLaw.Semantics.SupplementaryFiling.exampleAccount true
+    | throw (IO.userError "最后分配前的补报算例应可结算")
+  let paid := sumFen (a.rounds.map CnLaw.Semantics.SupplementaryFiling.Round.late)
+  IO.println s!"    - 第56条：10万元补报债权首轮不补发，后续实得 {formatFen paid}，补报人承担费用 {formatFen a.filerCostFen}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -265,8 +273,7 @@ def main : IO Unit := do
   IO.println "    - 第1163条：法定继承所得60万元，遗嘱继承与遗赠各30万元，应清偿税债90万元。"
   IO.println s!"      * 法定继承先清偿 {formatFen charges.intestatePaid}，遗嘱继承和遗赠分别负担 {formatExactFen willShare charges.denominator}、{formatExactFen legacyShare charges.denominator}。"
 
-  IO.println ""
-  IO.println "[5] 专题四：《企业破产法》清偿顺位守恒与表决门槛核验"
+  showSupplementaryFiling
   let classes : ClaimClasses :=
     { feesFen := 50_000_000, commonBenefitFen := 30_000_000, employeeFen := 120_000_000
       taxSocialFen := 80_000_000, ordinaryFen := 1_000_000_000 }
