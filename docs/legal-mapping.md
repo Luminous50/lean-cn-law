@@ -4887,3 +4887,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | `Option Nat` 未查明数额隔离与具体算例 | `remainingLoanFen`, `jointRepayFen`, `appreciationFen` | `art78_joint_repay_none_no_comp`, `art78_appreciation_none_no_comp`, `art78_remaining_loan_none_no_debt`, `art78_compensation_and_debt_concrete`, `art78_prerequisites_and_none_concrete` |
 
 **建模边界：**本模块不建模不动产市场评估价与相对应增值率的个案测算方法、银行贷款本息明细对账、婚前首付款资金来源的证据认定，以及《民法典》第 1087 条第 1 款“照顾子女、女方和无过错方权益的原则”在个案中的偏离均等比例裁量。
+
+---
+
+## 《婚姻家庭编解释（一）》子女抚养费比例标准与月收入守恒（`CnLaw/Semantics/CivilCommercial/Family/ChildSupportRatio.lean`）
+
+语料依据：`corpus/civil_code_family_interp1.md`（第 49 条，第 177、179、181、183 行，全条逐字引用）。本专题为现行规则正面核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 49 条第 2 款：单子女 20%–30% 与多子女不超过 50% 比例充要条件、包含关系及整元精确端点 | `withinSingleChildRange`, `withinMultiChildCap` | `art49_single_child_range_iff`, `art49_multi_child_cap_iff`, `art49_single_child_within_multi_cap`, `art49_single_child_exact_endpoints`, `art49_multi_child_exact_cap`, `art49_single_child_above_30_exceeds`, `art49_multi_child_above_50_exceeds` |
+| 50% 上限内月收入分配守恒与给付方自留收入底线 | `retainedIncomeFen` | `art49_income_split_conserved`, `art49_payer_retains_at_least_half` |
+| 第 49 条第 3、4 款：无固定收入参照同等比例、特殊情况允许适当调整 | `IncomeBasis`, `evalChildSupport` | `art49_nonfixed_same_ratio_as_fixed`, `art49_special_circumstance_allows_adjustment` |
+| 零子女、`Option Nat` 未查明数额隔离与两侧各差 1 分具体算例 | `ChildSupportCase`, `SupportRatioVerdict` | `art49_zero_children_not_applicable`, `art49_income_none_undetermined`, `art49_proposed_none_undetermined`, `art49_single_child_boundaries_concrete`, `art49_multi_child_nonfixed_and_none_concrete` |
+
+**建模边界：**本模块不建模第 49 条第 1 款“子女的实际需要、父母双方的负担能力和当地的实际生活水平”的综合酌定权重、第 49 条第 4 款“有特殊情况”的个案事实认定、当年总收入或同行业平均收入的证据采集与折算方法，以及第 50–53 条的给付方式、财物折抵与给付期限。

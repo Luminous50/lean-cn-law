@@ -6259,3 +6259,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_agreement_or_inapplicable_no_court_comp
 #print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_compensation_and_debt_concrete
 #print axioms CnLaw.Semantics.MortgageRepayCompensation.art78_prerequisites_and_none_concrete
+
+-- 《婚姻家庭编解释（一）》第 49 条子女抚养费 20%–30% 及 50% 上限比例标准与月收入守恒
+#print axioms CnLaw.Semantics.ChildSupportRatio.art49_single_child_range_iff
+#print axioms CnLaw.Semantics.ChildSupportRatio.art49_multi_child_cap_iff
+#print axioms CnLaw.Semantics.ChildSupportRatio.art49_single_child_within_multi_cap
+#print axioms CnLaw.Semantics.ChildSupportRatio.art49_income_split_conserved
+#print axioms CnLaw.Semantics.ChildSupportRatio.art49_payer_retains_at_least_half
+#print axioms CnLaw.Semantics.ChildSupportRatio.art49_zero_children_not_applicable
+#print axioms CnLaw.Semantics.ChildSupportRatio.art49_income_none_undetermined
+#print axioms CnLaw.Semantics.ChildSupportRatio.art49_proposed_none_undetermined
+#print axioms CnLaw.Semantics.ChildSupportRatio.art49_special_circumstance_allows_adjustment
+#print axioms CnLaw.Semantics.ChildSupportRatio.art49_nonfixed_same_ratio_as_fixed
+#print axioms CnLaw.Semantics.ChildSupportRatio.art49_single_child_exact_endpoints
+#print axioms CnLaw.Semantics.ChildSupportRatio.art49_multi_child_exact_cap
+#print axioms CnLaw.Semantics.ChildSupportRatio.art49_single_child_above_30_exceeds
+#print axioms CnLaw.Semantics.ChildSupportRatio.art49_multi_child_above_50_exceeds
+#print axioms CnLaw.Semantics.ChildSupportRatio.art49_single_child_boundaries_concrete
+#print axioms CnLaw.Semantics.ChildSupportRatio.art49_multi_child_nonfixed_and_none_concrete
