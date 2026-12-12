@@ -145,6 +145,10 @@ def main : IO Unit := do
   IO.println "  lean-cn-law 中国法律 Lean 4 形式化核验与立法漏洞审计报告"
   IO.println "======================================================================"
 
+  let visit := CnLaw.Semantics.MedicalFundConsent.outpatient 80000
+  let hits := CnLaw.Semantics.MedicalFundConsent.itemSix
+  IO.println s!"医保范围外800元无同意（第39条第六项） 普通门诊 {hits visit}，抢救 {hits { visit with rescue := true }}"
+
   let allSections := allStatutes.flatMap (·.sections)
   let numbered := allSections.filter (·.articleNo > 0)
   let unnumbered := allSections.filter (·.articleNo == 0)

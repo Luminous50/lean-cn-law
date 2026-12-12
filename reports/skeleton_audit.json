@@ -1431,18 +1431,33 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "medical_fund_regulation",
+      "title_zh": "医疗保障基金使用监督管理条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 50,
+      "paragraphs": 74,
+      "items": 31,
+      "open_texture_articles": 14,
+      "open_texture_breakdown": {
+        "reasonableScope": 7,
+        "discretionaryMay": 7
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 90,
-    "articles": 4294,
+    "corpora_count": 91,
+    "articles": 4344,
     "unnumbered_sections": 7,
-    "paragraphs": 6552,
-    "items": 2103,
-    "open_texture_articles": 1498,
+    "paragraphs": 6626,
+    "items": 2134,
+    "open_texture_articles": 1512,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1163,
-    "in_scope_resolved_refs": 1163,
+    "resolved_refs": 1167,
+    "in_scope_resolved_refs": 1167,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

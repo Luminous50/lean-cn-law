@@ -2820,3 +2820,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+
+#print axioms CnLaw.Generated.medical_fund_regulation_numbering_ok
+#print axioms CnLaw.Generated.medical_fund_regulation_increasing_ok
+#print axioms CnLaw.Semantics.MedicalFundConsent.requiresConsent_iff
+#print axioms CnLaw.Semantics.MedicalFundConsent.itemSix_iff
+#print axioms CnLaw.Semantics.MedicalFundConsent.anyConsent_excludes
+#print axioms CnLaw.Semantics.MedicalFundConsent.special_excludes
+#print axioms CnLaw.Semantics.MedicalFundConsent.paymentOutsideScope_iff
+#print axioms CnLaw.Semantics.MedicalFundConsent.fee_irrelevant
+#print axioms CnLaw.Semantics.MedicalFundConsent.outpatient_boundary

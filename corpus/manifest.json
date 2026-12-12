@@ -1892,6 +1892,25 @@
       "bytes": 7120,
       "lines": 107,
       "document_number": "中华人民共和国国务院令第619号"
+    },
+    {
+      "id": "medical_fund_regulation",
+      "local_file": "corpus/medical_fund_regulation.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://jdjc.mof.gov.cn/fgzd/202206/t20220614_3817705.htm",
+      "title_zh": "医疗保障基金使用监督管理条例",
+      "title_en": "Regulation on Supervision and Administration of the Use of Healthcare Security Funds",
+      "norm_level": "adminRegulation",
+      "enacted_date": "2020-12-09",
+      "amended_date": "2021-01-15",
+      "effective_date": "2021-05-01",
+      "expected_start_article": 1,
+      "parent_law_id": "social_insurance_law",
+      "sha256": "ba6b6a94597b3fb5cefd1ecdb13a7ddc8ea9b8e1ff0dae57affd46d3ccec3876",
+      "bytes": 20343,
+      "lines": 227,
+      "document_number": "中华人民共和国国务院令第735号"
     }
   ],
   "historical_editions": [

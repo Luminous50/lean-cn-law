@@ -1335,6 +1335,29 @@ SPECS.extend([
 
 SPECS.extend(pinned_specs(CorpusSpec))
 
+SPECS.append(CorpusSpec(
+    id="medical_fund_regulation",
+    local_file="medical_fund_regulation.md",
+    lawrefbook_path="",
+    china_law_path="",
+    title_zh="医疗保障基金使用监督管理条例",
+    title_en="Regulation on Supervision and Administration of the Use of Healthcare Security Funds",
+    norm_level="adminRegulation",
+    enacted_date="2020-12-09",
+    amended_date="2021-01-15",
+    effective_date="2021-05-01",
+    expected_start_article=1,
+    parent_law_id="social_insurance_law",
+    official_source=OfficialSource(
+        url="https://jdjc.mof.gov.cn/fgzd/202206/t20220614_3817705.htm",
+        body_selector="class:TRS_Editor",
+        start_marker="第一章总则",
+        end_marker="第五十条",
+        expected_text_sha256="a94ba00a1c77e7b67bcfff688f59894dc9964988ef7789895610937b3bd3adff",
+    ),
+    document_number="中华人民共和国国务院令第735号",
+))
+
 
 def fetch_raw_text(lawrefbook_path: str) -> tuple[str, str]:
     encoded = urllib.parse.quote(lawrefbook_path, safe="/")
