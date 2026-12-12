@@ -934,6 +934,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can an insurer still terminate for nondisclosure?
+
+Suppose the applicant knew a fact about the insured person at contracting, the insurer specifically asked about it and the omission was material to acceptance. The insurer did not know at contracting and did not continue collecting premiums after it knew or should have known of the omission. The first anniversary falls on day 30 after actual knowledge of the ground. With no deadline extension and all other conditions met, first exercise before closing is timely. For a prior insured event, intentional nondisclosure permits denial and retention of premiums. Gross negligence that seriously affected occurrence permits denial but requires a refund. Gross negligence alone does not justify denial.
+
+First exercise on day 31 is too late even within two years. Conversely, after two years from formation even newly acquired knowledge cannot reopen this route. Direct denial without termination generally lacks support. A separate agreement on both denial and continuation requires review. This checks Article 16 of the Insurance Law and Articles 5–8 of SPC Interpretation II.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

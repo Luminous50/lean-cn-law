@@ -3000,3 +3000,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- 保险法第十六条及保险法解释（二）第五至八条
+#print axioms CnLaw.Semantics.InsuranceDisclosure.available_iff
+#print axioms CnLaw.Semantics.InsuranceDisclosure.either_expired
+#print axioms CnLaw.Semantics.InsuranceDisclosure.day30_31
+#print axioms CnLaw.Semantics.InsuranceDisclosure.excluded
+#print axioms CnLaw.Semantics.InsuranceDisclosure.keep_iff
+#print axioms CnLaw.Semantics.InsuranceDisclosure.refund_iff
+#print axioms CnLaw.Semantics.InsuranceDisclosure.no_serious_impact
+#print axioms CnLaw.Semantics.InsuranceDisclosure.direct_denial
+#print axioms CnLaw.Semantics.InsuranceDisclosure.payment
+#print axioms CnLaw.Semantics.InsuranceDisclosure.year_one
