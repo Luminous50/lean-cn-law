@@ -922,6 +922,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can an applicant request review after learning which document the authority relied on?
+
+An applicant unaware at filing that an act relied on a county government normative document later considers the document unlawful. The applicant may request incidental review before the reconsideration decision is made. An authority lacking power must refer the matter to a competent administrative authority within seven working days from suspension. An authority with power cannot discharge its duty by referral even on the same day. Departmental rules instead follow the review procedures specified by laws and administrative regulations.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

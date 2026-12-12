@@ -2981,3 +2981,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
+-- Administrative Reconsideration Law and implementing regulations, Art. 53.
+#print axioms CnLaw.Semantics.IncidentalReview.eligible_iff
+#print axioms CnLaw.Semantics.IncidentalReview.supplement_iff
+#print axioms CnLaw.Semantics.IncidentalReview.rules_excluded
+#print axioms CnLaw.Semantics.IncidentalReview.routing_iff
+#print axioms CnLaw.Semantics.IncidentalReview.handling_iff
+#print axioms CnLaw.Semantics.IncidentalReview.referral_iff
+#print axioms CnLaw.Semantics.IncidentalReview.referral_cannot_replace_handling
+#print axioms CnLaw.Semantics.IncidentalReview.notice_and_reply_iff
+#print axioms CnLaw.Semantics.IncidentalReview.outcome_iff
+#print axioms CnLaw.Semantics.IncidentalReview.county_example
+#print axioms CnLaw.Semantics.IncidentalReview.deadline_examples
