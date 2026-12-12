@@ -6655,3 +6655,21 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.RiskTransferDelivery.art607_before_carrier_handover_seller_bears
 #print axioms CnLaw.Semantics.RiskTransferDelivery.art604_art605_delivery_and_breach_concrete
 #print axioms CnLaw.Semantics.RiskTransferDelivery.art606_art607_transit_and_carrier_concrete
+
+-- 《民法典》合同编试用买卖视为购买、使用费与试用期风险（第 638–640 条）
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_four_conducts_conserved
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_conduct_partition_conserved
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_missing_eval_day_returns_none
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_within_trial_express_purchase
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_within_trial_express_refusal
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_within_trial_silence_pending
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_after_expiry_silence_deemed_purchase
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_each_deemed_conduct_triggers_purchase
+#print axioms CnLaw.Semantics.TrialSaleRules.art639_no_agreement_bars_usage_fee
+#print axioms CnLaw.Semantics.TrialSaleRules.art639_unclear_agreement_bars_usage_fee
+#print axioms CnLaw.Semantics.TrialSaleRules.art639_clear_agreement_preserves_usage_fee
+#print axioms CnLaw.Semantics.TrialSaleRules.art640_missing_loss_day_returns_none
+#print axioms CnLaw.Semantics.TrialSaleRules.art640_within_trial_risk_on_seller
+#print axioms CnLaw.Semantics.TrialSaleRules.art640_trial_loss_conservation
+#print axioms CnLaw.Semantics.TrialSaleRules.art638_expiry_and_conduct_concrete
+#print axioms CnLaw.Semantics.TrialSaleRules.art639_art640_usage_fee_and_risk_concrete

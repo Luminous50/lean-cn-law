@@ -5201,3 +5201,19 @@ Corpus source: `corpus/civil_code_contracts.md` (Arts. 604-607, lines 581-589, q
 | Arts. 604-607: concrete `decide` examples with 100,000 yuan goods across all four articles | `riskBearer`, `sellerLossFen`, `buyerLossFen` | `art604_art605_delivery_and_breach_concrete`, `art606_art607_transit_and_carrier_concrete` |
 
 **Scope boundaries:** Not modeled: factual determination of buyer-caused delay or need for carriage, judicial-interpretation bad-faith exceptions for in-transit goods, Arts. 608-610 non-acceptance/rejection risk rules, or intra-day timestamps. Non-overlapping and complementary to `InstallmentSaleTermination.lean` (Art. 634), `RetentionOfTitleSale.lean` (Arts. 641-643), `SaleInspectionPeriod.lean` (Arts. 620-623), and sibling topic `TrialSaleRules` (Arts. 638-640).
+
+---
+
+## Civil Code Trial Sale Deemed Purchase, Usage Fee Bar, and Seller Risk (`CnLaw/Semantics/CivilCommercial/Contracts/TrialSaleRules.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Arts. 638-640, lines 663-669, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 638(2): four enumerated deemed-purchase acts, numbering, and count partition conservation | `DeemedPurchaseAct`, `deemedActNumber`, `allDeemedActs`, `DeemedPurchaseConduct`, `establishedConductCount`, `unestablishedConductCount` | `art638_four_conducts_conserved`, `art638_conduct_partition_conserved`, `art638_each_deemed_conduct_triggers_purchase` |
+| Art. 638(1): trial-period election, silence on expiry deemed purchase, and `Option Nat` missing eval-day branch | `BuyerExpression`, `TrialPurchaseStatus`, `TrialSaleCase`, `trialEndDay`, `isWithinTrialPeriod`, `evalTrialPurchaseStatus` | `art638_missing_eval_day_returns_none`, `art638_within_trial_express_purchase`, `art638_within_trial_express_refusal`, `art638_within_trial_silence_pending`, `art638_after_expiry_silence_deemed_purchase` |
+| Art. 639: usage fee bar when absent or unclear, and amount preservation on clear agreement | `UsageFeeAgreement`, `sellerCanClaimUsageFee`, `claimableUsageFeeFen` | `art639_no_agreement_bars_usage_fee`, `art639_unclear_agreement_bars_usage_fee`, `art639_clear_agreement_preserves_usage_fee` |
+| Art. 640: seller risk during trial period, `none` loss-day branch, and loss conservation | `TrialRiskBearer`, `trialPeriodRiskBearer`, `sellerTrialLossFen`, `buyerTrialLossFen` | `art640_missing_loss_day_returns_none`, `art640_within_trial_risk_on_seller`, `art640_trial_loss_conservation` |
+| Arts. 638-640: concrete `decide` examples for 30-day trial, 2,000 yuan usage fee, and 50,000 yuan risk | `evalTrialPurchaseStatus`, `claimableUsageFeeFen`, `trialPeriodRiskBearer` | `art638_expiry_and_conduct_concrete`, `art639_art640_usage_fee_and_risk_concrete` |
+
+**Scope boundaries:** Not modeled: contract interpretation of unclear terms, catch-all disposal acts, Art. 637 gap-filling for omitted trial periods, or post-purchase title and risk transitions. Non-overlapping and complementary to `RetentionOfTitleSale.lean` (Arts. 641-643), `InstallmentSaleTermination.lean` (Art. 634), and sibling topic `RiskTransferDelivery` (Arts. 604-607).
