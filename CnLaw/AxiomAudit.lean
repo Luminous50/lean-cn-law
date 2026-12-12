@@ -2981,3 +2981,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
+-- Criminal Procedure Law, expedited trials in joint crimes.
+#print axioms CnLaw.Semantics.CriminalExpeditedTrial.eligible_iff
+#print axioms CnLaw.Semantics.CriminalExpeditedTrial.no_window_iff
+#print axioms CnLaw.Semantics.CriminalExpeditedTrial.member_blocks
+#print axioms CnLaw.Semantics.CriminalExpeditedTrial.joint_veto
+#print axioms CnLaw.Semantics.CriminalExpeditedTrial.excluded_person
+#print axioms CnLaw.Semantics.CriminalExpeditedTrial.term_outside
+#print axioms CnLaw.Semantics.CriminalExpeditedTrial.extension_iff
+#print axioms CnLaw.Semantics.CriminalExpeditedTrial.ten_days_iff
+#print axioms CnLaw.Semantics.CriminalExpeditedTrial.term_boundaries
+#print axioms CnLaw.Semantics.CriminalExpeditedTrial.mustRetry_iff
+#print axioms CnLaw.Semantics.CriminalExpeditedTrial.denial_forces_retrial

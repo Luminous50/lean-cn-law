@@ -922,6 +922,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can one objection to a sentencing recommendation block expedited trial?
+
+Two defendants are tried together for a joint crime. All other conditions are met and the potential prison terms are 12 and 36 months. The court may choose expedited trial, with ten days after acceptance to conclude the case and an optional extension to fifteen days. Two 12-month terms do not allow this extension. A 37-month term or either defendant's objection to the sentencing recommendation rules out expedited trial for the entire case. If a defendant denies the alleged facts during an expedited hearing, the court must switch procedures and hear the case anew. This checks a procedural safeguard. [Lean](../../CnLaw/Semantics/CriminalExpeditedTrial.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
