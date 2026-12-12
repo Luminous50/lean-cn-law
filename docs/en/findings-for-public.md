@@ -1208,3 +1208,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## May a defendant independently collect evidence from a witness after obtaining an extension?
+
+No. The court allows later production of evidence already collected when the administrative act was taken. During litigation, the defendant and its litigation agent remain barred from independently collecting evidence from the plaintiff, a third party or a witness. If the plaintiff or a third party raises a reason or evidence that the same party did not raise during the administrative proceedings, the defendant still needs the court’s permission to supplement the corresponding evidence at first instance.
+
+Suppose good cause prevents production and the court grants a written request made on day 15 after receipt of the complaint copy. The second period runs from the cessation of that cause. Production on day 15 is timely. On day 16 without justification, the corresponding evidence is deemed absent, except where the act affects a third party’s lawful rights and interests and that party supplies evidence. The exception alone does not establish legality.

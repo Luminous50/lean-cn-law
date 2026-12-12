@@ -1934,3 +1934,15 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 两维四象限悬崖锚与追认锚（同意/未同意 × 自己/双方；第 30 日追认） | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
 
 **建模边界：**本模块不建模被代理人同意或追认的意思表示形式与到达时点、双方代理中各方被代理人的认定、交易对价与合同履行的事实核算，以及经同意或追认后行为的撤销事由（第 147–151 条撤销权簇另行核验）。本条不涉期间计算，无起算与末日规则；期间的日历调整（第 200–204 条）由 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，与本模块无重叠。与同批 `unauthorized-agency-triple`（第 171 条无权代理）分工互补——本模块处理第 168 条禁止及例外，不处理无权代理；与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠。
+
+## 行政诉讼被告延期举证与补充举证（`CnLaw/Semantics/AdminLitigationEvidence.lean`）
+
+本项核验自 2018 年 2 月 8 日起适用的规则组合。[《中华人民共和国行政诉讼法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_ba3b20d736d14aeeb1ace665f0f51a21.html)（2017 年 6 月 27 日第二次修正）第 34 条第 1 款要求被告举证并提供所依据的规范性文件。模型逐项处理证据。[最高人民法院适用解释](https://www.court.gov.cn/fabu/xiangqing/80342.html)（法释〔2018〕1号）第 34、163 条排除[行政诉讼证据规定](https://ipc.court.gov.cn/zh-cn/news/view-398.html)（法释〔2002〕21号）第 1 条中不一致的十日期限。
+
+| 条款 | 可执行判断与证明 |
+| --- | --- |
+| 法第 36 条第 1 款、解释第 34 条 | `available_iff` 要求作出行为时已收集、因不可抗力等正当事由不能提供、收到起诉状副本起十五日内向法院书面申请并获准。`application_cutoff`、`no_written_request`、`excluded` 界定申请边界和不进入延期路径的情形。 |
+| 法第 34 条第 2 款、解释第 34 条 | `timely_iff`、`day15_day16` 按事由消除后日数判定。`late_like_omitted`、`absent_iff` 证明不提供与无故逾期同效，涉及第三人合法权益且该第三人举证才例外。 |
+| 法第 35 条、第 36 条第 2 款、证据规定第 2 条 | `extension_independent` 覆盖被告及其诉讼代理人与三类取证对象。`supplement_iff`、`separate_grants` 覆盖原告或第三人新提理由或证据、一审相应补证及两项许可的全部组合。 |
+
+日数为已处理期间计算和顺延的自然数，事件当日为零。时序与事实认定由外部给定。解释第 34 条直接规定逾期后果，模型结合上位法保留第三人例外。另主张正当事由时，`further_grounds` 仅标记待审，不自动续期。未进入延期路径不推定逾期。不判断一般举证期限、证据采信或案件胜败，不认定漏洞。

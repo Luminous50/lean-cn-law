@@ -2981,3 +2981,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
+-- Administrative Litigation Law, Arts. 34–36 and SPC Interpretation Art. 34.
+#print axioms CnLaw.Semantics.AdminLitigationEvidence.available_iff
+#print axioms CnLaw.Semantics.AdminLitigationEvidence.no_written_request
+#print axioms CnLaw.Semantics.AdminLitigationEvidence.application_cutoff
+#print axioms CnLaw.Semantics.AdminLitigationEvidence.excluded
+#print axioms CnLaw.Semantics.AdminLitigationEvidence.timely_iff
+#print axioms CnLaw.Semantics.AdminLitigationEvidence.further_grounds
+#print axioms CnLaw.Semantics.AdminLitigationEvidence.late_like_omitted
+#print axioms CnLaw.Semantics.AdminLitigationEvidence.absent_iff
+#print axioms CnLaw.Semantics.AdminLitigationEvidence.day15_day16
+#print axioms CnLaw.Semantics.AdminLitigationEvidence.supplement_iff
+#print axioms CnLaw.Semantics.AdminLitigationEvidence.extension_independent
+#print axioms CnLaw.Semantics.AdminLitigationEvidence.separate_grants
