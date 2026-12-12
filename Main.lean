@@ -139,7 +139,7 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
 open CnLaw.Semantics.MixedJointGuarantee in
-def main : IO Unit := do
+private def runCoreAudit : IO Unit := do
   IO.println ""
   IO.println "======================================================================"
   IO.println "  lean-cn-law 中国法律 Lean 4 形式化核验与立法漏洞审计报告"
@@ -741,6 +741,9 @@ def main : IO Unit := do
   IO.println s!"    - 第573条风险承担: 第9日债务人 vs 第10日债权人 vs 未交付: {repr (CnLaw.Semantics.PerformanceDeposit.riskBearerAt ⟨true, 10⟩ 9)} / {repr (CnLaw.Semantics.PerformanceDeposit.riskBearerAt ⟨true, 10⟩ 10)} / {repr (CnLaw.Semantics.PerformanceDeposit.riskBearerAt ⟨false, 10⟩ 2000)}"
   IO.println s!"    - 第574条拒绝领取(未履行未担保) vs 已担保第1826日领取: {repr (CnLaw.Semantics.PerformanceDeposit.creditorMayWithdraw ⟨true, false, false⟩ 0 1826)} / {repr (CnLaw.Semantics.PerformanceDeposit.creditorMayWithdraw ⟨true, false, true⟩ 0 1826)} | 五年悬崖第1826 vs 第1827日: {CnLaw.Semantics.PerformanceDeposit.claimRightAlive 0 1826} / {CnLaw.Semantics.PerformanceDeposit.claimRightAlive 0 1827}"
   IO.println s!"    - 第574条书面放弃+负担费用取回 vs 未负担费用: {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, true⟩)} / {repr (CnLaw.Semantics.PerformanceDeposit.debtorMayRetrieve ⟨false, true, true, false⟩)}"
+
+def main : IO Unit := do
+  runCoreAudit
   CnLaw.Semantics.StatutoryOffset.demoOutput
   CnLaw.Semantics.DebtAssignmentNotice.demoOutput
   CnLaw.Semantics.ThirdPartyFraudVoidable.demoOutput
@@ -752,4 +755,5 @@ def main : IO Unit := do
   CnLaw.Semantics.UnauthorizedAgencyTriple.demoOutput
   CnLaw.Semantics.SelfDealingAgency.demoOutput
   CnLaw.Semantics.DamageMitigationSplit.demoOutput
+  CnLaw.Semantics.LostBillNotice.demoOutput
   IO.println "======================================================================"

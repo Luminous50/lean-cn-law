@@ -200,6 +200,7 @@ import CnLaw.Semantics.Legislation.Rules
 import CnLaw.Semantics.Legislation.StatutoryInterpretation
 import CnLaw.Semantics.Legislation.Supervision
 import CnLaw.Semantics.LiquidatedDamagesAdjustment
+import CnLaw.Semantics.LostBillNotice
 import CnLaw.Semantics.LostPropertyAcquisition
 import CnLaw.Semantics.MedicalLeave
 import CnLaw.Semantics.MixedJointGuarantee

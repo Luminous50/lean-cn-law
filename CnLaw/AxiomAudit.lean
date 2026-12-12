@@ -3000,3 +3000,18 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+
+-- Lost bills: Civil Procedure Law arts. 229–233 and SPC interpretation arts. 447–450.
+#print axioms CnLaw.Semantics.LostBillNotice.meets_both_iff
+#print axioms CnLaw.Semantics.LostBillNotice.least_expiry
+#print axioms CnLaw.Semantics.LostBillNotice.sixty_days_exact_iff
+#print axioms CnLaw.Semantics.LostBillNotice.payment_controls_iff
+#print axioms CnLaw.Semantics.LostBillNotice.outside_iff
+#print axioms CnLaw.Semantics.LostBillNotice.before_notice
+#print axioms CnLaw.Semantics.LostBillNotice.closed_cases
+#print axioms CnLaw.Semantics.LostBillNotice.inspection_and_mismatch
+#print axioms CnLaw.Semantics.LostBillNotice.valid_claim
+#print axioms CnLaw.Semantics.LostBillNotice.late_claim_preempts_judgment
+#print axioms CnLaw.Semantics.LostBillNotice.no_automatic_judgment
+#print axioms CnLaw.Semantics.LostBillNotice.request_window
+#print axioms CnLaw.Semantics.LostBillNotice.day71
