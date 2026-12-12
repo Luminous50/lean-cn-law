@@ -250,6 +250,7 @@ import CnLaw.Semantics.TrafficCompensationOrder
 import CnLaw.Semantics.TrafficVictimReservation
 import CnLaw.Semantics.TrainingServicePeriod
 import CnLaw.Semantics.UnemploymentBenefitDuration
+import CnLaw.Semantics.UnionTransfer
 import CnLaw.Semantics.UnjustEnrichment
 import CnLaw.Semantics.UnpaidWagesSentencing
 import CnLaw.Semantics.UsufructHabitationPossession

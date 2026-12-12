@@ -2853,3 +2853,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+
+-- Trade Union Law, Articles 18(1) and 52(1).
+#print axioms CnLaw.Semantics.UnionTransfer.outside_iff
+#print axioms CnLaw.Semantics.UnionTransfer.protected_term
+#print axioms CnLaw.Semantics.UnionTransfer.consent_boundaries
+#print axioms CnLaw.Semantics.UnionTransfer.not_triggered_iff
+#print axioms CnLaw.Semantics.UnionTransfer.pending_iff
+#print axioms CnLaw.Semantics.UnionTransfer.restore_iff
+#print axioms CnLaw.Semantics.UnionTransfer.missing_consent_not_enough
+#print axioms CnLaw.Semantics.UnionTransfer.six_month_case

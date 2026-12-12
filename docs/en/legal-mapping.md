@@ -1837,3 +1837,31 @@ Corpus source: `corpus/civil_code_general.md` (Art. 137, lines 511 and 513; Art.
 | Art. 137 as a whole: mutually exclusive rules across four forms, no dual effective point, fact-anchored effective days, `none` never effective | `effectiveDay`, `effectiveOn` | `art137_rule_isolation_concrete`, `art137_missing_fact_never_effective`, `art137_no_dual_effective_point`, `art137_effective_day_among_fact_days`, `art137_effective_on_iff` |
 
 **Scope boundaries:** case-by-case determination of actual or constructive knowledge, concrete arrival standards (mailbox deposit, collection by an agent, etc.) and sub-day sequencing granularity are factual determinations reserved to the adjudicator, approximated here at whole-day granularity with an explicit declaration; Art. 138 (declarations without an addressee, effective upon completion of expression) and Art. 139 (public announcement, effective upon publication) are adjacent provisions outside this module; Art. 141 withdrawal sequencing belongs to the sibling offer-withdrawal-priority topic; Arts. 490-492 formation modes belong to the formation-modes candidate topic. This module determines only the effectiveness event and computes no periods; the knowing day feeds period computation (e.g., Art. 152) handled by `CivilTimeLimits.lean`. `DebtAssignmentNotice.lean` explicitly leaves Art. 137 arrival-time determination unmodeled, and this module fills that hole.
+
+## Union staff transfers, required consent and restoration to the original post
+
+`CnLaw.Semantics.UnionTransfer`
+
+This model covers the [Trade Union Law of the People’s Republic of China](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673) as amended in 2021, effective 1 January 2022. The [Beijing municipal text](https://yjglj.beijing.gov.cn/art/2021/12/24/art_9858_27154.html) also reproduces both paragraphs. The summaries below are unofficial.
+
+#### Article 18(1)
+
+A union chair or vice-chair whose term has yet to expire is protected against arbitrary transfers. A work-related need for transfer requires consent from both the union committee at the same level and the union one level above.
+
+A vice-chair has six months left in office. Only the same-level committee has agreed to a transfer for work needs. **The next higher union’s consent is still missing.** That fact alone cannot establish retaliation. Higher-level consent alone leaves the committee’s consent outstanding. If neither agrees, both consents are missing. Obtaining both settles only the consent question.
+
+`checkTransfer` takes verified facts about office, term status, work needs and both consents. A positive remainder under one whole month is `unexpired 0`. Expiry is `expired`. Protection against arbitrary transfer continues during the term even without a work need. Expired terms and other union staff fall outside this paragraph, leaving overall legality open.
+
+#### Article 52(1)
+
+`remedy` covers union staff regardless of chair or vice-chair status or term. Five findings concern the same incident. They are a violation of this Law, lawful performance of duties, an actual change of post, absence of just cause and retaliation. A confirmed negative defeats this paragraph’s remedy. If no finding is negative and any remains unknown, the outcome is pending. Work needs and lack of just cause are assessed separately. The model neither infers motive nor allocates the burden of proof.
+
+When all five hold, the labour administration orders correction and restoration to the original post. Loss caused by the conduct additionally requires compensation. No such loss means no compensation under this paragraph. Unresolved loss leaves the first two measures intact. The model does not quantify damages.
+
+Excluded are removal from office under Article 18(2), contract extensions and the serious personal fault and statutory retirement age exceptions under Article 19, personal attacks under Article 52(2) and dismissal under Article 53. Articles 2 and 6 of the [Supreme People’s Court interpretation](https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/trade_union_law_interp.md) (amended in 2020, effective 1 January 2021) cite former Articles 18 and 52 on extension and dismissal. Those rules do not govern this transfer analysis.
+
+| Provision | Function | Theorems |
+|---|---|---|
+| 18(1) | `checkTransfer` | `outside_iff`, `protected_term`, `consent_boundaries` |
+| 52(1) | `remedy` | `not_triggered_iff`, `pending_iff`, `restore_iff` |
+| 18(1), 52(1) | `checkTransfer`, `remedy` | `missing_consent_not_enough`, `six_month_case` |
