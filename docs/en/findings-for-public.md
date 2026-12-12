@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can a creditor apply three years after the first instalment fell due?
+
+If the first instalment fell due three years ago and the last one a year ago under the same effective instrument, only one year of the two-year period under Civil Procedure Law Art. 250 has elapsed. Even two years and one day after the final due date, with no suspension, interruption or extension and all other acceptance conditions met, the court must accept the first application. Under Art. 481 of the SPC Interpretation, refusal on limitation grounds requires the court to uphold the debtor’s objection. Acceptance alone does not determine the enforcement outcome.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
