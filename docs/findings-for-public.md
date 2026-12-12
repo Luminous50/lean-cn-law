@@ -1736,6 +1736,10 @@
 
 假设是 2026–2027 年按月计税、普通境内货物销售，资格均已核实，也未放弃优惠。不含税月销售额 99,999.99 元低于起征点，免税；恰为 100,000 元时，按符合减按条件的全额乘 1%，得 1,000 元。资料或放弃情况不明则不判定，不能精确到分则不舍入。[Lean](../CnLaw/Semantics/Economic/Taxation/VatMonthlySmallPolicy.lean)
 
+### 增值税：货物、不动产与自然资源的境内连接点
+
+货物在境外，起运地尚不清楚，不能据此排除境内连接；若查明从境内起运，连接点就成立。若确认没有运输，且货物在境外，则不满足这一项。三种结论都不直接决定是否缴税。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatLocationNexus.lean)
+
 ### 增值税月季归期及申报基准
 
 已核定按季的境内事项，纳税义务发生于 2026 年 3 月 31 日，归入第一季度；未顺延基准为 4 月 15 日，而[当年官方期限](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/swzsgl/202512/t478680.html)是 4 月 20 日。本模型不判断实际申报截止或逾期。 [Lean](../CnLaw/Semantics/Economic/Taxation/VatFilingBaseline.lean)

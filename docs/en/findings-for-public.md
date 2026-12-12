@@ -1731,6 +1731,10 @@ For one confirmed full-price ordinary domestic goods transaction, with a qualify
 
 For confirmed monthly 2026–27 ordinary domestic goods sales with eligibility confirmed and no waiver, tax-exclusive monthly sales of RMB 99,999.99 are below the exemption threshold. At RMB 100,000 the 1% rate applies to the full qualifying base, yielding RMB 1,000. Unresolved evidence gives no decision; fractional fen are not rounded. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatMonthlySmallPolicy.lean)
 
+### VAT territorial nexus for goods, real estate and natural resources
+
+Goods located abroad with an unknown dispatch origin leave the nexus unresolved. A confirmed domestic origin establishes it. Confirmed absence of transport with goods abroad fails this test. None of these results alone determines liability. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatLocationNexus.lean)
+
 ### VAT monthly and quarterly period and filing baseline
 
 For verified domestic quarterly filing, a liability date of 31 March 2026 is in Q1. Its unadjusted baseline is 15 April, while the [official 2026 schedule](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/swzsgl/202512/t478680.html) gives 20 April. The model does not determine the actual deadline or lateness. [Lean](../../CnLaw/Semantics/Economic/Taxation/VatFilingBaseline.lean)

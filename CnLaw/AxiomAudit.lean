@@ -2524,6 +2524,15 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.VatInputCredit.runWithVerifiedInput_eq
 #print axioms CnLaw.Semantics.VatInputCredit.runWithVerifiedInput_rejects
 
+#print axioms CnLaw.Semantics.VatLocationNexus.missing_year
+#print axioms CnLaw.Semantics.VatLocationNexus.prior_year
+#print axioms CnLaw.Semantics.VatLocationNexus.unsupported_refused
+#print axioms CnLaw.Semantics.VatLocationNexus.goods_refused_iff
+#print axioms CnLaw.Semantics.VatLocationNexus.goods_met_iff
+#print axioms CnLaw.Semantics.VatLocationNexus.goods_not_met_iff
+#print axioms CnLaw.Semantics.VatLocationNexus.goods_unresolved_iff
+#print axioms CnLaw.Semantics.VatLocationNexus.situs_only
+
 #print axioms CnLaw.Semantics.VatFilingBaseline.invalid_refused
 #print axioms CnLaw.Semantics.VatFilingBaseline.unknown_refused
 #print axioms CnLaw.Semantics.VatFilingBaseline.unsupported_refused
