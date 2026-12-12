@@ -1868,3 +1868,21 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 一致性/不变量：到达日整体平移同一日数不改变撤回效力与要约存活结论 | `withdrawalSucceedsOn`, `offerSurvivesWithdrawalOn` | `art141_translation_invariant` |
 
 **建模边界：**本模块仅比较既定的到达日，不计算期间（期间起算第 200–201 条与节假日顺延第 203 条属外部核定，口径与 `CivilTimeLimits.lean` 一致）；不建模第 137 条意思表示生效时点本身（同批 `ContractFormationTiming` 模块核验对话/非对话/数据电文的到达与生效规则，本模块仅以其到达日为输入，两者互补不重叠）；不建模第 477 条要约撤销与撤回的区分及撤销规则；不建模撤回通知的形式、到达的举证与事实认定、数据电文进入指定系统的时点核算，以及撤回后当事人之间的返还与损害赔偿（衔接 `ContractTermination.lean` 第 563–566 条合同权利义务终止的一般规则，本模块不重复建模）。
+---
+
+## 《民法典》通谋虚伪表示与隐藏行为效力（`CnLaw/Semantics/ShamContractHiddenAct.lean`）
+
+语料依据：`corpus/civil_code_general.md`（第 143、146、153 条；第 146 条实际载于总则编语料，专题菜单标注的 `corpus/civil_code_contracts.md` 未收录该条）、`corpus/civil_code_contracts.md`（第 502 条）、`corpus/civil_code_contract_general_interp.md`（合同编通则解释第 14 条）。本专题为现行规则正面实现核验（22 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 146 条第 1 款：行为人与相对人以虚假的意思表示实施的民事法律行为无效 | `ShamTransaction`, `surfaceActValid` | `art146_surface_void_iff_false_declaration`, `art146_surface_void_concrete` |
+| 第 146 条第 2 款：隐藏行为效力依照有关法律规定处理（第 143 条有效要件、第 153 条无效情形、第 502 条批准生效） | `hiddenActValid`, `mandatoryClauseOk`, `approvalClauseOk` | `art146_hidden_act_valid_iff`, `art146_capacity_required`, `art146_true_intent_required`, `art146_hidden_branches_concrete` |
+| 第 153 条第 1 款：违反强制性规定无效，但书（该规定不导致无效）除外；第 2 款：违背公序良俗无效 | `mandatoryClauseOk` | `art146_mandatory_proviso_iff`, `art146_mandatory_proviso_concrete`, `art146_public_order_void` |
+| 第 502 条：应当办理批准等手续的，未办理批准等手续影响合同生效 | `approvalClauseOk`（`approvalDay : Option Nat`） | `art146_approval_none_not_effective`, `art146_approval_some_effective`, `art146_approval_cliff_concrete` |
+| 隐藏价款价额关系（`none` 分支不静默归零） | `hiddenPriceDivergence`（`hiddenPrice : Option Nat`） | `art146_hidden_price_divergence_iff`, `art146_hidden_price_none_branch`, `art146_hidden_price_divergence_concrete` |
+| 第 146 条第 1、2 款双分支结构化判定 | `ShamValidityBranch`, `shamValidityBranch` | `art146_branch_iff`, `art146_branch_concrete` |
+| 单一评价守恒（同一事实不被双重评价） | `LegalAct`, `effectiveAct`, `effectiveActCount` | `art146_single_evaluation_invariant`, `art146_effective_act_iff`, `art146_hidden_independent_of_surface` |
+| 合同编通则解释第 14 条：规避强制性规定/批准手续的隐藏行为效力认定 | `hiddenActValid`, `mandatoryClauseOk`, `approvalClauseOk` | `art146_evasion_mandatory_branch`, `art146_evasion_approval_branch` |
+
+**建模边界：**金额以分（fen）计量；日期以日序号自然数表示，本模块仅以批准日作时点标记，不计算期间，期间起算（第 201 条）与末日顺延（第 203 条）属外部核定，口径与 `CivilTimeLimits.lean` 一致。通谋虚伪的认定、隐藏行为与表面行为的同一性识别、隐藏行为真实内容的事实查明、规避目的的动机认定均属事实认定与裁量范围，不在本模块建模。本模块不建模合同解除规则（第 563–566 条，`ContractTermination.lean`）、意思表示生效时点（第 137 条，`contract-formation-timing`）、附条件法律行为的条件拟制（第 159 条，`conditions-fabricated`）以及欺诈、胁迫、重大误解、显失公平等可撤销事由（第 147–151 条）；`CompanyLaw.lean`、`CompanyTransactions.lean` 的 `art146_*` 系《公司法》第 146 条，不同法不同条。

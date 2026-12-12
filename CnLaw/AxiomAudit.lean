@@ -2883,3 +2883,27 @@ import CnLaw
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_before_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_simultaneous_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_after_iff
+
+-- 《民法典》第146条通谋虚伪表示（表面行为无效）与隐藏行为效力双分支（第143、153、502条）
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_surface_void_iff_false_declaration
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_surface_void_concrete
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_act_valid_iff
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_capacity_required
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_true_intent_required
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_branches_concrete
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_mandatory_proviso_iff
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_mandatory_proviso_concrete
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_public_order_void
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_approval_none_not_effective
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_approval_some_effective
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_approval_cliff_concrete
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_price_divergence_iff
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_price_none_branch
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_price_divergence_concrete
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_branch_iff
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_branch_concrete
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_single_evaluation_invariant
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_effective_act_iff
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_independent_of_surface
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_evasion_mandatory_branch
+#print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_evasion_approval_branch
