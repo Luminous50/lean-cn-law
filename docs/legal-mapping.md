@@ -4631,3 +4631,22 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 186 条择一救济：仅所选路径金额成立、两路径不相加，已选路径数守恒 | `RemedyPathAmount`, `remedyAmount` | `art186_remedy_single_path_concrete`, `art186_no_double_recovery`, `art186_total_chosen_le_one`, `art186_chosen_sum_invariant` |
 
 **建模边界：**本模块不建模“违约行为”的事实认定与合同效力审查、“人身权益、财产权益受损害”的因果关系与举证、违约责任与侵权责任各自构成要件的逐一审查（过错、违法性、因果关系等）、选择权行使的除斥期间与选择意思表示的形式要求、选择后以另一责任重复主张时判决既判力与一事不再理的处理，以及个案中人身损害与财产损害项目的具体数额裁量——该等事实与裁量由审理者认定，本模块仅以布尔与 `Option` 参数承载既定结论。侵权路径的赔偿项目与数额由 `PersonalInjuryDamages.lean`（《人身损害赔偿解释》第 12、14、15、17 条）核验；违约路径的违约金与可预见性上限由 `LiquidatedDamagesAdjustment.lean`（第 585 条）与 `ContractDeposit.lean`（第 588 条）核验；合同解除后的违约责任由 `ContractTermination.lean`（第 563–566 条）核验；本模块不核算任何路径的具体金额，亦不重复上述模块条文。本模块不计算期间，与 `CivilTimeLimits.lean`（第 200–204 条）互补、不重叠。
+---
+
+## 《民法典》不可抗力免责（`CnLaw/Semantics/ForceMajeureExemption.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 590 条，第 535 行）。本专题为现行规则正面实现核验（33 条公开定理，与 `ContractTermination.lean`、同批 `damage-mitigation-split` 分工互补），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 590 条第 1 款：根据不可抗力的影响部分或者全部免除责任——全部不能履行全部免除、部分不能履行按影响比例部分免除 | `Impact`, `impactBps`, `validImpact`, `exemptionBps` | `art590_impact_bps_ne_zero`, `art590_exemption_bps_iff`, `art590_exemption_bps_le` |
+| 第 590 条第 2 款：当事人迟延履行后发生不可抗力的，不免除其违约责任——禁止援引悬崖 | `delayBefore`, `gatesOk` | `art590_delay_bars_exemption`, `art590_exemption_pos_no_delay`, `art590_delay_two_states_concrete`, `art590_delay_cliff_concrete` |
+| 第 590 条第 1 款后段：应当及时通知对方并在合理期限内提供证明——通知日与证明日的 `Option Nat` 承载及布尔门控 | `timelyNotice`, `timelyProof`, `noticeDay`, `noticeDeadline`, `proofDay`, `proofDeadline` | `art590_timely_notice_iff`, `art590_timely_proof_iff`, `art590_no_notice_day_not_timely`, `art590_no_proof_deadline_not_timely`, `art590_notice_proof_gate`, `art590_notice_proof_cliff_concrete` |
+| 第 590 条第 1 款但书：法律另有规定的除外 | `specialLawException` | `art590_special_law_bars`, `art590_exemption_bps_zero_iff` |
+| 不可抗力发生日的 `Option Nat` 承载 | `forceMajeureDay`, `hasForceMajeure` | `art590_has_force_majeure_day_some_iff`, `art590_no_force_majeure_day_bars` |
+| 免责分档判定：无免除 / 部分免除 / 全部免除 | `ExemptionTier`, `exemptionTier` | `art590_tier_full_iff_bps`, `art590_tier_none_iff_bps`, `art590_full_exemption_iff`, `art590_partial_tier_iff`, `art590_no_exemption_iff` |
+| 免除比例守恒与金额守恒 | `residualBps`, `exemptAmountFen`, `residualLiabilityFen`, `liabilityFen` | `art590_rate_conserved`, `art590_amount_none_iff`, `art590_residual_none_iff`, `art590_liability_none_not_zero`, `art590_residual_zero_key`, `art590_amount_conserved` |
+| 全部免除与剩余为零的等价 | `exemptionTier`, `exemptAmountFen` | `art590_residual_zero_iff_full`, `art590_full_exemption_amount_iff` |
+| 具体算例：30% / 70% 分档、迟延前/后两态 | `ForceMajeureInput` | `art590_tiers_concrete`, `art590_partial_amount_concrete`, `art590_delay_two_states_concrete`, `art590_delay_cliff_concrete`, `art590_notice_proof_cliff_concrete` |
+
+**建模边界：**日期以绝对整日在同一时间轴上比较，期间的起算（第 200–201 条）与节假日顺延（第 203 条）属外部核定；不可抗力的构成要件（不能预见、不能避免、不能克服）之事实认定、不可抗力的具体类型、影响比例的事实核定、通知与证明义务违反在个案中的法律后果（本模块以布尔门控简化为免除比例归零）、以及迟延履行与不可抗力之间因果关系的事实认定均属外部范围；本模块不建模第 563–566 条合同解除权（`ContractTermination.lean` 核验解除事由、解除权行使期限与解除后果，本模块中不可抗力致不能履行产生的是违约责任免除，与合同解除权不同制度）；不建模第 591 条减损义务（同批 `damage-mitigation-split` 专题核验违约后扩大的损失不得请求赔偿，本模块的通知义务以减轻可能给对方造成的损失为指向，与受害方减损义务不同主体不同制度）。

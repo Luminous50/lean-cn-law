@@ -283,6 +283,7 @@ import CnLaw.Semantics.FirstHireDoubleWage
 import CnLaw.Semantics.FirstStartupSubsidy
 import CnLaw.Semantics.FiveYearLossCarryforward
 import CnLaw.Semantics.FlexibleRetirement
+import CnLaw.Semantics.ForceMajeureExemption
 import CnLaw.Semantics.ForeignWorkerRecognition
 import CnLaw.Semantics.ForeignWorkerRegistration
 import CnLaw.Semantics.FundReportClock
