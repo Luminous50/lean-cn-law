@@ -275,3 +275,7 @@ An independent read-only review compared Arbitration Law Art. 47(1), Order No. 3
 Rule verification for the second paragraph of Section VI and the appendix of State Council Document Guo Fa [2005] No. 38. All 31 pairs in the original schedule were checked against a government reprint. The body and table have separate SHA-256 pins. The model verifies the whole-age range, positive divisors, missing facts, exact amounts and two worked examples. It adds no defect classification or amendment proposal. [Issue #361](https://github.com/lean-cn-law/lean-cn-law/issues/361) · [Phase 3 provision mapping](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#employee-personal-account-pension-payment-months)
 
 The independent reviewer used exact fractions as a separate oracle and checked all 31 divisors, 93 amounts and six boundary cases with the Lean kernel. The initial review found two generated skeleton theorems missing from the audit list. Both are now registered.
+
+## Phase 3 · Vocational training subsidy certificates
+
+The three paragraphs of Article 24 were checked against [the official text](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html). Paragraph 3 governs the certificates. The model separates provision, review and completion, and checks both sides of the ten-working-day limit from receipt. No new defect is registered. [Article 24(3)](../../corpus/social_insurance_administration_article_24.md#L13) · [Lean](../../CnLaw/Semantics/TrainingSubsidy.lean)

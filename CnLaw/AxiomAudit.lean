@@ -2820,3 +2820,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+-- 《社会保险经办条例》第24条及第3款证书与期限
+#print axioms CnLaw.Generated.social_insurance_administration_article_24_numbering_ok
+#print axioms CnLaw.Generated.social_insurance_administration_article_24_increasing_ok
+#print axioms CnLaw.Semantics.TrainingSubsidy.missing_iff
+#print axioms CnLaw.Semantics.TrainingSubsidy.verified_iff
+#print axioms CnLaw.Semantics.TrainingSubsidy.verified_implies_supplied
+#print axioms CnLaw.Semantics.TrainingSubsidy.skill_suffices
+#print axioms CnLaw.Semantics.TrainingSubsidy.qualification_suffices
+#print axioms CnLaw.Semantics.TrainingSubsidy.interchangeable
+#print axioms CnLaw.Semantics.TrainingSubsidy.not_started_iff
+#print axioms CnLaw.Semantics.TrainingSubsidy.completed_iff
+#print axioms CnLaw.Semantics.TrainingSubsidy.pending_iff
+#print axioms CnLaw.Semantics.TrainingSubsidy.verifiedAndTimely_iff
+#print axioms CnLaw.Semantics.TrainingSubsidy.boundary

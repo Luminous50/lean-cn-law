@@ -611,6 +611,14 @@ Before any fund advance on the same batch of items, record the original assessme
 
 In the acceptance example, the injury is recognized, a qualifying application has been received, and the assessed fund items total CNY 6,000. Full employer payment within the notice period means the fund does not pay again. If nothing has been paid by expiry and none is paid by the time of the first advance, the fund must advance CNY 6,000. Only upon actual disbursement must the agency order the employer to repay CNY 6,000 within ten days. If the verified shortfall for those same items is one fen, only one fen is advanced after expiry. See `acceptance_examples` and `one_fen_shortfall`.
 
+## Evidence and processing time for vocational training subsidies
+
+[The Regulations on Social Insurance Administration (State Council Order No. 765)](https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html) were adopted on 21 July 2023, promulgated on 16 August and effective from 1 December 2023. Article 24(2) covers medical insurance contributions. Paragraph 3 applies here to an individual claiming a vocational training or similar subsidy within the social insurance system. Article 31 requires a legal, regulatory or State Council decision basis for requiring evidence beyond identification. Under [Article 7 of the online government services provisions](https://xzfg.moj.gov.cn/front/law/detail?LawID=445), the agency may not require separate submission of information it can obtain through data sharing online.
+
+Each field tracks one certificate relied on for the claim, including evidence lawfully retrieved. `supplied` counts pending, rejected and verified submissions. The agency must review the evidence. `verified` requires at least one positive review of an occupational qualification or vocational skill level certificate. Swapping the two fields preserves both checks. A pending review alone leaves the positive check unsatisfied without deciding the claim.
+
+The agency has ten working days from receipt to complete processing. `timing` takes counts from the applicable calendar independently of review. Before receipt the clock has not started. Completion at count zero or on day ten is timely. An application still pending at the close of day ten is overdue. Completion on day eleven is late. `verifiedAndTimely` combines positive evidence and timely completion. This check does not calculate holidays, determine the effect of supplemental filings, decide eligibility or set a payment date. [Article 24(3)](../../corpus/social_insurance_administration_article_24.md#L13) · [Lean](../../CnLaw/Semantics/TrainingSubsidy.lean)
+
 ## Unemployment benefit duration after reemployment and subsequent job loss
 
 | Provision | Rule checked | Lean definitions and theorems |

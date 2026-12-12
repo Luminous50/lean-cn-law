@@ -1892,6 +1892,25 @@
       "bytes": 7120,
       "lines": 107,
       "document_number": "中华人民共和国国务院令第619号"
+    },
+    {
+      "id": "social_insurance_administration_article_24",
+      "local_file": "corpus/social_insurance_administration_article_24.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://app.www.gov.cn/govdata/gov/202309/01/506777/article.html",
+      "title_zh": "社会保险经办条例（第二十四条节录）",
+      "title_en": "Regulations on Social Insurance Administration (Article 24 excerpt)",
+      "norm_level": "adminRegulation",
+      "enacted_date": "2023-07-21",
+      "amended_date": "2023-08-16",
+      "effective_date": "2023-12-01",
+      "expected_start_article": 24,
+      "parent_law_id": null,
+      "sha256": "ee7d349624ca7fed7e6a8dd08db110a5642605d7f2c160862b2de276d13a2cf8",
+      "bytes": 814,
+      "lines": 13,
+      "document_number": "中华人民共和国国务院令第765号"
     }
   ],
   "historical_editions": [

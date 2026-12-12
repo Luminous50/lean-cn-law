@@ -555,6 +555,9 @@ def main : IO Unit := do
   IO.println "    - 只有B、C两地临时账户：归集到户籍地H。"
   IO.println "    - 资格时户籍在H，办理前迁到C；当前一般关系在C且119个月，原B满120个月，仍选B。"
 
+  let checkTraining := CnLaw.Semantics.TrainingSubsidy.verifiedAndTimely ⟨.absent, .verified⟩
+  IO.println s!"职业培训等补贴仅有审核通过的职业技能等级证书，证书与期限均满足（第10 / 11个工作日办结） {checkTraining (.completed 10)} / {checkTraining (.completed 11)}"
+
   IO.println "重新就业后再次失业的失业保险金期限（单位：月）"
   let assessDuration := CnLaw.Semantics.UnemploymentBenefitDuration.assess
   let describeDuration : CnLaw.Semantics.UnemploymentBenefitDuration.Outcome → String

@@ -94,6 +94,7 @@ import CnLaw.Generated.ShanghaiEnterprisePensionNotice
 import CnLaw.Generated.ShanghaiResidentPensionImplementation
 import CnLaw.Generated.ShanghaiResidentPensionSubsidy
 import CnLaw.Generated.SkeletonProofs
+import CnLaw.Generated.SocialInsuranceAdministrationArticle24
 import CnLaw.Generated.SocialInsuranceFundAdvanceMeasures
 import CnLaw.Generated.SocialInsuranceLaw
 import CnLaw.Generated.SocialInsuranceLawImplementation
@@ -247,6 +248,7 @@ import CnLaw.Semantics.TortLiabilityBoundaries
 import CnLaw.Semantics.TrafficCompensationOrder
 import CnLaw.Semantics.TrafficVictimReservation
 import CnLaw.Semantics.TrainingServicePeriod
+import CnLaw.Semantics.TrainingSubsidy
 import CnLaw.Semantics.UnemploymentBenefitDuration
 import CnLaw.Semantics.UnjustEnrichment
 import CnLaw.Semantics.UnpaidWagesSentencing
