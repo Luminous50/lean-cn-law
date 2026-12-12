@@ -1181,3 +1181,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## How do shopping vouchers affect the two pay gaps for a worker past retirement age?
+
+Under [joint Order No. 56 on the basic rights of workers past statutory retirement age](https://www.cncaprc.gov.cn/xwllxw/771633.jhtml), Arts. 10–12 and 24, assume a covered worker performed normal work throughout August 2026 with no deductions. Monthly pay was agreed at CNY 3,000 and the hypothetical local monthly minimum is CNY 2,500. The worker received CNY 2,400 in cash and CNY 600 in shopping vouchers in lieu of pay. Counting only money leaves a CNY 100 gap against the minimum and CNY 600 against the agreement. Paying another CNY 600 meets both thresholds. Payment only once a quarter still fails the monthly frequency requirement even after full settlement. This rule check makes no finding of legislative defect.

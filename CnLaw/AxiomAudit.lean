@@ -2938,3 +2938,21 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_none_not_zero
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective
+
+-- 超龄劳动者基本权益保障暂行规定 第10–12、24条
+#print axioms CnLaw.Semantics.OveragePay.accepted_iff
+#print axioms CnLaw.Semantics.OveragePay.rejected_iff
+#print axioms CnLaw.Semantics.OveragePay.specified_iff
+#print axioms CnLaw.Semantics.OveragePay.monthly_iff
+#print axioms CnLaw.Semantics.OveragePay.substitution_iff
+#print axioms CnLaw.Semantics.OveragePay.substitute_never_credited
+#print axioms CnLaw.Semantics.OveragePay.minimum_unassessed_iff
+#print axioms CnLaw.Semantics.OveragePay.agreed_unassessed_iff
+#print axioms CnLaw.Semantics.OveragePay.minimum_met_iff
+#print axioms CnLaw.Semantics.OveragePay.agreement_met_iff
+#print axioms CnLaw.Semantics.OveragePay.top_up_iff
+#print axioms CnLaw.Semantics.OveragePay.both_short
+#print axioms CnLaw.Semantics.OveragePay.effective_month
+#print axioms CnLaw.Semantics.OveragePay.crossing_effective_month
+#print axioms CnLaw.Semantics.OveragePay.august_vouchers
+#print axioms CnLaw.Semantics.OveragePay.quarterly_settlement
