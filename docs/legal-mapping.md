@@ -1506,6 +1506,12 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 《工伤认定办法》第 4、5 条重述两条申请路径。《意见（二）》第 8 点补充了申请逾期中延误不计入的行政执行口径。《意见（三）》第 10 点规定了受理阶段劳动关系确认及有争议时告知通过仲裁、诉讼确认的程序，并不规定本例的重叠计日。本专题核验现行规则的算术实现，不登记立法缺陷。[工伤认定办法](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229575169955860.pdf) · [意见（二）](https://www.qingxin.gov.cn/bmxz/bm/qxqshbxjjglj/gzwj/zcwj/content/mpost_690124.html) · [意见（三）解读](https://www.gsjn.gov.cn/zfxxgk/zfbmxxgk/rsj/fdzdgknr/zcjd/art/2026/art_defabad146024df39abb444fc207c06b.html)
 
+## 上海原镇保缴费年限转入城乡居保
+
+[沪人社规〔2024〕4号](https://rsj.sh.gov.cn/tshbx_17729/20240424/t0035_1423725.html)第十部分第（二）项（[固定语料](../corpus/shanghai_resident_pension_implementation.md#L121)，路径 `[10, 2]`）允许到达养老金领取年龄的参保人员申请转入。第十三部分规定的有效期为 2024 年 5 月 1 日至 2029 年 4 月 30 日，含首尾两日。第（一）项涉及转入职保并按原镇保标准计发，另行处理。
+
+[Lean 模型](../CnLaw/Semantics/ShanghaiTownPensionTransfer.lean)以参保、到龄、方向和依申请办妥转入为外部核定事实。`application_alone` 区分可申请与已转入。`none_iff` 和 `overlap` 限定计算范围，原镇保记录为空、同一制度内月份重复或两制月份重叠时均不计算，不据此判断申请能否获准。`credit_iff` 对同一时间轴上的已核定月份证明合并结果和原镇保养老统筹基金转移额。原镇保 96 个月与城乡居保 84 个月互不重叠，合计 180 个月（15 年），该基金转移 0 分。个人账户、领取资格和养老金数额另核。
+
 ## 上海城乡居民养老保险同档缴费的补贴边界
 
 两份上海市行政规范性文件均于 2024 年 3 月 20 日印发，自 2024 年 5 月 1 日起施行，有效期至 2029 年 4 月 30 日（含当日）。沪人社规〔2024〕4 号第四部分第（四）项按**办理补缴时**的年度缴费标准选档，不按中断年度的旧标准选档。第（五）项区分补缴和继续按年缴费，前者不享受政府缴费补贴，后者仍享受。沪人社规〔2024〕5 号第一部分列明正常按年缴费的七档及相应补贴。语料以无条号正文记录，结构路径分别为 `[4, 4]`、`[4, 5]` 和 `[1]`，不改称“第四条”“第一条”。[4 号官方文本](https://rsj.sh.gov.cn/tshbx_17729/20240424/t0035_1423725.html) · [4 号固定语料](../corpus/shanghai_resident_pension_implementation.md#L41) · [5 号官方文本](https://www.shanghai.gov.cn/gwk/search/content/t0035_1423726) · [5 号固定语料](../corpus/shanghai_resident_pension_subsidy.md#L13)

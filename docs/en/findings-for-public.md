@@ -1075,6 +1075,10 @@ This verifies the existing rule. At a local monthly minimum wage of CNY 2,000, a
 
 Verification of existing rules. If the project owner's late disbursement caused CNY 100,000 in arrears and the outstanding contract price is CNY 60,000, the owner must advance CNY 60,000, leaving CNY 40,000 unpaid after the advance. If the outstanding contract price is CNY 120,000, the required advance is CNY 100,000. That ceiling does not apply to the general contractor's first-payment duty when a subcontractor owes overdue wages. [Provisions, proofs and scope](legal-mapping.md#wage-advances-and-first-payment-in-construction-projects)
 
+## What moves when Shanghai credits former small-town pension periods?
+
+Insured people may apply once they reach pension age. Suppose the transfer has been completed on application. Eight years in the former small-town scheme and seven non-overlapping years in the resident scheme count as 15 years in the resident scheme. The former small-town pension pool transfers RMB 0. The total alone does not establish entitlement to benefits. [Shanghai Notice No. 4 of 2024, Part X(2) and model](legal-mapping.md#crediting-former-small-town-pension-periods-in-shanghais-resident-scheme)
+
 ## Shanghai enterprise employee transitional pensions
 
 This verifies the current local rule in Parts III–V of Hu Ren She Gui [2026] No. 16. In the fixture, the two monthly amounts of RMB 720 and RMB 200.05 sum to RMB 920.05 and then round up to RMB 920.10 per month. Unconfirmed facts are not treated as zero. The personal account pension is not calculated. [Provisions, proofs and scope](legal-mapping.md#calculation-and-rounding-of-shanghai-enterprise-employee-transitional-pensions)

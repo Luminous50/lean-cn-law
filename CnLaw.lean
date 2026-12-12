@@ -232,6 +232,7 @@ import CnLaw.Semantics.SecurityPriority
 import CnLaw.Semantics.ShanghaiDisabilityFund
 import CnLaw.Semantics.ShanghaiMaternityBenefit
 import CnLaw.Semantics.ShanghaiResidentPensionSubsidy
+import CnLaw.Semantics.ShanghaiTownPensionTransfer
 import CnLaw.Semantics.ShanghaiTransitionalPension
 import CnLaw.Semantics.SmallLowProfitCIT
 import CnLaw.Semantics.SpousalJointDebt

@@ -2498,6 +2498,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.version_endpoints
 #print axioms CnLaw.Semantics.ShanghaiResidentPensionSubsidy.version_endpoints_match_corpus
 
+-- Shanghai Notice No. 4 (2024), X(2).
+#print axioms CnLaw.Semantics.ShanghaiTownPensionTransfer.none_iff
+#print axioms CnLaw.Semantics.ShanghaiTownPensionTransfer.credit_iff
+#print axioms CnLaw.Semantics.ShanghaiTownPensionTransfer.application_alone
+#print axioms CnLaw.Semantics.ShanghaiTownPensionTransfer.overlap
+#print axioms CnLaw.Semantics.ShanghaiTownPensionTransfer.no_prior_resident_months
+#print axioms CnLaw.Semantics.ShanghaiTownPensionTransfer.no_one_fen_transfer
+#print axioms CnLaw.Semantics.ShanghaiTownPensionTransfer.eight_plus_seven
+#print axioms CnLaw.Semantics.ShanghaiTownPensionTransfer.version_matches_corpus
+
 -- Integrated from PR #331
 #print axioms CnLaw.Generated.personal_pension_withdrawal_notice_numbering_ok
 #print axioms CnLaw.Generated.personal_pension_withdrawal_notice_increasing_ok

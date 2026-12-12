@@ -115,6 +115,20 @@ private def showMedicalLeave : IO Unit := do
   IO.println s!"    - 医疗期{after.band.quotaMonths}个月，观察窗口{after.band.windowMonths}个月。"
   IO.println s!"    - 首次病休{before.creditedUnits}个月，返岗后再休{after.creditedUnits - before.creditedUnits}个月，累计{after.creditedUnits}个月，医疗期额度已用满：{after.exhausted}"
 
+private def showShanghaiResidentPension : IO Unit := do
+  IO.println "上海城乡居民基本养老保险缴费补贴（沪人社规〔2024〕4号第四部分、5号第一部分）"
+  let p := CnLaw.Semantics.ShanghaiResidentPensionSubsidy.examplePayment
+  let subsidy := CnLaw.Semantics.ShanghaiResidentPensionSubsidy.subsidyFen
+  let some annual := subsidy p | throw (IO.userError "正常按年缴费算例应命中有效档次")
+  let some arrears := subsidy { p with kind := .missedYearArrears }
+    | throw (IO.userError "补缴中断年度算例应返回补贴金额")
+  IO.println s!"    - 同为 {formatFen p.contributionFen} 档：正常按年缴费补贴 {formatFen annual}，补缴中断年度补贴 {formatFen arrears}。"
+
+  let some credit := CnLaw.Semantics.ShanghaiTownPensionTransfer.combine
+      CnLaw.Semantics.ShanghaiTownPensionTransfer.exampleRecord
+    | throw (IO.userError "原镇保转入城乡居保算例应合并缴费期")
+  IO.println s!"上海原镇保转入城乡居保（沪人社规〔2024〕4号十（二））：到龄后依申请办妥，8 年与 7 年不重叠，合计 {credit.residentMonths} 个月，原镇保养老统筹基金转移 {formatFen credit.townPoolTransferFen}。"
+
 open CnLaw.Semantics.ShanghaiTransitionalPension in
 private def showShanghaiTransitionalPension : IO Unit := do
   let .assessed pension := assess exampleClaim
@@ -587,13 +601,7 @@ def main : IO Unit := do
   IO.println s!"    - 职保转居保：职保账户全额划转{formatFen toResident.transferredFen}；合计{toResident.credited.length}个月，其中居保来源{l.residentOnly.length}个月。"
   IO.println s!"    - 居保转职保：居保账户全额划转{formatFen toEmployee.transferredFen}；仅计职保{toEmployee.credited.length}个月。"
   IO.println s!"    - 两向均退还居民个人缴费{formatExactFen toResident.personalRefundTwelfths 12}、集体补助{formatExactFen toResident.collectiveRefundTwelfths 12}；清退后转入方账户为{formatExactFen toResident.destinationAfterTwelfths 12}。"
-  IO.println "上海城乡居民基本养老保险缴费补贴（沪人社规〔2024〕4号第四部分、5号第一部分）"
-  let p := CnLaw.Semantics.ShanghaiResidentPensionSubsidy.examplePayment
-  let subsidy := CnLaw.Semantics.ShanghaiResidentPensionSubsidy.subsidyFen
-  let some annual := subsidy p | throw (IO.userError "正常按年缴费算例应命中有效档次")
-  let some arrears := subsidy { p with kind := .missedYearArrears }
-    | throw (IO.userError "补缴中断年度算例应返回补贴金额")
-  IO.println s!"    - 同为 {formatFen p.contributionFen} 档：正常按年缴费补贴 {formatFen annual}，补缴中断年度补贴 {formatFen arrears}。"
+  showShanghaiResidentPension
 
   IO.println "离境定居后职工基本养老保险个人账户（社会保险法第14条、人社部令第13号第6条第1款）"
   let describeAccount : CnLaw.Semantics.PensionAccountAbroad.Outcome → String
