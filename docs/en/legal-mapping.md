@@ -528,6 +528,21 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Scheduling outdoor work in the open air during hot weather
+
+[Administrative Measures for Heatstroke Prevention and Cooling](../../corpus/heat_prevention_measures.md), Art. 8(1) and Arts. 24–25. The model uses the [signature date](https://rsj.wuhan.gov.cn/wechat/zcfg/202012/t20201215_1557988.html) of joint notice 安监总安健〔2012〕89号, 29 June 2012, for commencement on issuance. [Official text](https://www.bjdch.gov.cn/zwgk/tzgg/202208/t20220802_3000518.html) · [2016 implementation notice](https://www.mem.gov.cn/gk/gwgg/201606/t20160608_241540.shtml) · [OutdoorHeat](../../CnLaw/Semantics/OutdoorHeat.lean)
+
+For employers within Art. 2, use the daily maximum forecast issued that day by a meteorological station under a prefecture-level or higher meteorological authority, in integer tenths of a degree Celsius. Urgent action required for personal and property safety and the public interest is a separate exception. An unresolved exception or, in ordinary cases, an unverified source, date or temperature requires review (`exception_iff`, `pending_iff`). Art. 24 includes each lower endpoint and excludes each upper endpoint.
+
+| Art. 8(1) | Daily maximum | Duty per worker per day | Theorems |
+|---|---|---|---|
+| Below threshold | < 35°C | No trigger under this item | `below_iff` |
+| Point 3 | [35, 37)°C | Shorten continuous work through shift rotation or similar measures and assign no overtime | `shorten_iff`, `rotation_requirements` |
+| Point 2 | [37, 40)°C | At most six hours in total, observe national limits on continuous work and avoid the hottest three-hour period | `limited_iff`, `limited_requirements` |
+| Point 1 | ≥ 40°C | Stop open-air work for the day | `stop_iff`, `stop_requires_zero` |
+
+`meetsItem` assumes a verified forecast and no exception. It counts seconds and requires external checks of continuous work and the peak period. Special protections for particular workers, overtime pay and local heat allowances are outside scope.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

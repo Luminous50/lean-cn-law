@@ -1892,6 +1892,25 @@
       "bytes": 7120,
       "lines": 107,
       "document_number": "中华人民共和国国务院令第619号"
+    },
+    {
+      "id": "heat_prevention_measures",
+      "local_file": "corpus/heat_prevention_measures.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.bjdch.gov.cn/zwgk/tzgg/202208/t20220802_3000518.html",
+      "title_zh": "防暑降温措施管理办法",
+      "title_en": "Administrative Measures for Heatstroke Prevention and Cooling",
+      "norm_level": "normativeDocument",
+      "enacted_date": "2012-06-29",
+      "amended_date": "2012-06-29",
+      "effective_date": "2012-06-29",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "31936bc6750db090f456b7654a114ca02148a7fa964ed3a219e54250a03645f9",
+      "bytes": 9182,
+      "lines": 97,
+      "document_number": "安监总安健〔2012〕89号"
     }
   ],
   "historical_editions": [

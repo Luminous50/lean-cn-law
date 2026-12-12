@@ -528,6 +528,21 @@
 
 <!-- phase:v0.3 -->
 
+## 高温天气室外露天作业排班
+
+[《防暑降温措施管理办法》](../corpus/heat_prevention_measures.md)第八条第（一）项、第二十四至二十五条。安监总安健〔2012〕89号，按[印发通知落款](https://rsj.wuhan.gov.cn/wechat/zcfg/202012/t20201215_1557988.html)取 2012 年 6 月 29 日，自发布之日起施行。[东城区政府全文](https://www.bjdch.gov.cn/zwgk/tzgg/202208/t20220802_3000518.html) · [2016 年执行通知](https://www.mem.gov.cn/gk/gwgg/201606/t20160608_241540.shtml) · [OutdoorHeat](../CnLaw/Semantics/OutdoorHeat.lean)
+
+限第二条适用范围。仅用地市级以上气象主管部门所属气象台当日发布的预报日最高气温（整数，单位 0.1℃）。因人身财产安全和公众利益需要紧急处理的，单列例外。例外事实未知，或已排除例外但预报来源、日期、数值未核实，均待核（`exception_iff`、`pending_iff`）。第二十四条规定下限含本数、上限不含本数。
+
+| 第八条第（一）项 | 日最高气温 | 同一劳动者当日的要求 | 定理 |
+|---|---|---|---|
+| 未达起点 | < 35℃ | 本项不触发 | `below_iff` |
+| 第 3 目 | [35, 37)℃ | 换班轮休等方式缩短连续作业时间，不得安排加班 | `shorten_iff`、`rotation_requirements` |
+| 第 2 目 | [37, 40)℃ | 累计至多 6 小时，连续作业不得超过国家规定，最高气温时段 3 小时内禁排 | `limited_iff`、`limited_requirements` |
+| 第 1 目 | ≥ 40℃ | 停止当日室外露天作业 | `stop_iff`、`stop_requires_zero` |
+
+`meetsItem` 仅展开已排除例外且预报已核实的义务。累计按秒计，连续作业是否符合国家规定、是否避开最高气温时段须另核。其他人群保护、加班费和地方高温津贴均不在此判定内。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

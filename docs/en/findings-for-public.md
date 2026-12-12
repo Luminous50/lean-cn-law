@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Open-air work at 39.9°C and 40.0°C (rule verification)
+
+Under Arts. 8(1) and 24 of the Administrative Measures for Heatstroke Prevention and Cooling, absent the emergency exception, a forecast daily high of 39.9°C caps open-air work at six hours. Even a six-hour schedule must avoid the hottest three hours and respect national limits on continuous work. At exactly 40.0°C all open-air work must stop for the day. [Scope](legal-mapping.md#scheduling-outdoor-work-in-the-open-air-during-hot-weather) · [Theorem `boundary_399_400`](../../CnLaw/Semantics/OutdoorHeat.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

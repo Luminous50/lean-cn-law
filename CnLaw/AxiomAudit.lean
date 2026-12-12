@@ -33,6 +33,8 @@ import CnLaw
 #print axioms CnLaw.Semantics.SmallLowProfitCIT.year_endpoints
 #print axioms CnLaw.Semantics.SmallLowProfitCIT.post_threshold_residual_lower_iff
 
+#print axioms CnLaw.Generated.heat_prevention_measures_numbering_ok
+#print axioms CnLaw.Generated.heat_prevention_measures_increasing_ok
 #print axioms CnLaw.Generated.legislation_law_numbering_ok
 #print axioms CnLaw.Generated.legislation_law_increasing_ok
 
@@ -2781,3 +2783,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+-- 防暑降温措施管理办法第八条第（一）项、第二十四条
+#print axioms CnLaw.Semantics.OutdoorHeat.pending_iff
+#print axioms CnLaw.Semantics.OutdoorHeat.exception_iff
+#print axioms CnLaw.Semantics.OutdoorHeat.below_iff
+#print axioms CnLaw.Semantics.OutdoorHeat.shorten_iff
+#print axioms CnLaw.Semantics.OutdoorHeat.limited_iff
+#print axioms CnLaw.Semantics.OutdoorHeat.stop_iff
+#print axioms CnLaw.Semantics.OutdoorHeat.rotation_requirements
+#print axioms CnLaw.Semantics.OutdoorHeat.limited_requirements
+#print axioms CnLaw.Semantics.OutdoorHeat.stop_requires_zero
+#print axioms CnLaw.Semantics.OutdoorHeat.boundary_399_400

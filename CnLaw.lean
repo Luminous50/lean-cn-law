@@ -56,6 +56,7 @@ import CnLaw.Generated.EnterprisePensionSurvivorMeasures
 import CnLaw.Generated.FacialRecognitionRules
 import CnLaw.Generated.FlexibleRetirementInterimMeasures
 import CnLaw.Generated.GradualRetirementDecision
+import CnLaw.Generated.HeatPreventionMeasures
 import CnLaw.Generated.IncomeTaxImpl
 import CnLaw.Generated.IncomeTaxLaw
 import CnLaw.Generated.InsuranceLawArticle56
@@ -207,6 +208,7 @@ import CnLaw.Semantics.NonresidentEquityInstallments
 import CnLaw.Semantics.OccupationalAnnuity
 import CnLaw.Semantics.OnlineReturns
 import CnLaw.Semantics.OrganizationAuthority
+import CnLaw.Semantics.OutdoorHeat
 import CnLaw.Semantics.OwnersBallots
 import CnLaw.Semantics.OwnersVoting
 import CnLaw.Semantics.PensionAccountAbroad

@@ -82,6 +82,27 @@ class CorpusSpec:
 
 SPECS: List[CorpusSpec] = [
     CorpusSpec(
+        id="heat_prevention_measures",
+        local_file="heat_prevention_measures.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="防暑降温措施管理办法",
+        title_en="Administrative Measures for Heatstroke Prevention and Cooling",
+        norm_level="normativeDocument",
+        enacted_date="2012-06-29",
+        amended_date="2012-06-29",
+        effective_date="2012-06-29",
+        expected_start_article=1,
+        document_number="安监总安健〔2012〕89号",
+        official_source=OfficialSource(
+            url="https://www.bjdch.gov.cn/zwgk/tzgg/202208/t20220802_3000518.html",
+            body_selector="id:mainText",
+            start_marker="第一条 为了加强高温作业",
+            end_marker="第二十五条 本办法自发布之日起施行",
+            expected_text_sha256="ccfef5161319ff9dbb2a27d8d713b74558959cf223ec3ab44aec43d853e1ac2e",
+        ),
+    ),
+    CorpusSpec(
         id="shanghai_resident_pension_implementation",
         local_file="shanghai_resident_pension_implementation.md",
         lawrefbook_path="",

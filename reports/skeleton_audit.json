@@ -1431,15 +1431,31 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "heat_prevention_measures",
+      "title_zh": "防暑降温措施管理办法",
+      "norm_level": "normativeDocument",
+      "china_law_path": "",
+      "articles": 25,
+      "paragraphs": 33,
+      "items": 9,
+      "open_texture_articles": 7,
+      "open_texture_breakdown": {
+        "reasonableScope": 5,
+        "severityThreshold": 1,
+        "discretionaryMay": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 90,
-    "articles": 4294,
+    "corpora_count": 91,
+    "articles": 4319,
     "unnumbered_sections": 7,
-    "paragraphs": 6552,
-    "items": 2103,
-    "open_texture_articles": 1498,
+    "paragraphs": 6585,
+    "items": 2112,
+    "open_texture_articles": 1505,
     "open_texture_unnumbered_sections": 4,
     "resolved_refs": 1163,
     "in_scope_resolved_refs": 1163,
