@@ -2981,3 +2981,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
+-- 夫妻财产约定与法定归属
+#print axioms CnLaw.Semantics.SpousalProperty.statutory_paths
+#print axioms CnLaw.Semantics.SpousalProperty.joint_iff
+#print axioms CnLaw.Semantics.SpousalProperty.designation_controls
+#print axioms CnLaw.Semantics.SpousalProperty.fallback
+#print axioms CnLaw.Semantics.SpousalProperty.written_controls
+#print axioms CnLaw.Semantics.SpousalProperty.other_item
+#print axioms CnLaw.Semantics.SpousalProperty.empty
+#print axioms CnLaw.Semantics.SpousalProperty.zero_value
+#print axioms CnLaw.Semantics.SpousalProperty.conservation
+#print axioms CnLaw.Semantics.SpousalProperty.unaffected_totals
+#print axioms CnLaw.Semantics.SpousalProperty.separate_credit
+#print axioms CnLaw.Semantics.SpousalProperty.wages_example

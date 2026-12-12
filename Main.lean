@@ -138,6 +138,16 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已知哺乳两名10个月婴儿，未确认同次多胞胎生育：{describe (assess (some true) (some [10, 10]) none)}"
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
+private def showSpousalProperty : IO Unit := do
+  IO.println ""
+  IO.println "《民法典》第1062、1063、1065条：婚内工资8万元、人身损害赔偿3万元、遗嘱指定只归本人5万元"
+  let showProperty := fun (label : String) (t : Semantics.SpousalProperty.Agreement) => do
+    let s := Semantics.SpousalProperty.totals t Semantics.SpousalProperty.sample
+    IO.println s!"    - {label}：共同 {formatFen s.joint}，个人合计 {formatFen (s.first + s.second)}"
+  showProperty "无约定" Semantics.SpousalProperty.noAgreement
+  showProperty "仅工资约定各自所有" Semantics.SpousalProperty.wagesOnly
+  IO.println ""
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -231,7 +241,7 @@ def main : IO Unit := do
   let taxComb := totalTaxCombinedFen 5_000_000 8_400_000 3_000_000
   IO.println s!"    - 低薪“负税基陷阱”（年薪5万、扣除8.4万、年终奖3万）: 单独计税={formatFen taxSep} vs 合并计税={formatFen taxComb}"
 
-  IO.println ""
+  showSpousalProperty
   IO.println "[4] 专题三：《民法典》继承编（第1119–1163条）漏洞与守恒验证"
   let notice := CnLaw.Semantics.LegacyAcceptance.Knowledge.beforeDeath (some 75)
   let underCase := CnLaw.Semantics.LegacyAcceptance.assess some .caseDeath 0 notice 76

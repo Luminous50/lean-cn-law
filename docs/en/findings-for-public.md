@@ -922,6 +922,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Who owns a gift when only wages are separate by agreement?
+
+Suppose a valid written agreement between spouses covers only wages. An ordinary gift received by one spouse during marriage remains joint property unless the gift contract designates that spouse alone. In that case the gift is separate property. This assumes a known source and no commingling and excludes special cases such as parental contributions to a home purchase. [Rules and proofs](legal-mapping.md#assets-outside-the-scope-of-a-marital-property-agreement)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

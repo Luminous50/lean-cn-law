@@ -241,6 +241,7 @@ import CnLaw.Semantics.ShanghaiResidentPensionSubsidy
 import CnLaw.Semantics.ShanghaiTransitionalPension
 import CnLaw.Semantics.SmallLowProfitCIT
 import CnLaw.Semantics.SpousalJointDebt
+import CnLaw.Semantics.SpousalProperty
 import CnLaw.Semantics.StateCompensationDiscretion
 import CnLaw.Semantics.StatutoryDeposit
 import CnLaw.Semantics.StatutoryOffset
