@@ -2836,6 +2836,24 @@ import CnLaw
 #print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_available_iff
 #print axioms CnLaw.Semantics.ThirdPartyFraudVoidable.art149_request_cliffs_concrete
 
+-- 《民法典》总则编意思表示生效时点：对话、非对话与数据电文（第 137 条）
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_conversational_knowledge_cliff_concrete
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_conversational_effective_iff
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_nonconversational_arrival_cliff_concrete
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_nonconversational_effective_iff
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_designated_entry_cliff_concrete
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_designated_effective_iff
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_knowledge_cliff_concrete
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_iff
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_agreement_override_cliff_concrete
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_agreement_only_binds_data_message
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_rule_isolation_concrete
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_missing_fact_never_effective
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_no_dual_effective_point
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
+#print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+
 -- 工会法第44条
 #print axioms CnLaw.Semantics.UnionPaymentOrder.orderBasis_iff
 #print axioms CnLaw.Semantics.UnionPaymentOrder.justified_excluded

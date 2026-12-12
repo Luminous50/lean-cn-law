@@ -1821,6 +1821,23 @@ Corpus source: `corpus/civil_code_general.md` (Art. 149, line 553). Positive rul
 | Art. 149 latter part: practical availability of the revocation request (request day `Option Nat`, explicit `none` branch) | `RevocationRequest`, `revocationRequestAvailable` | `art149_request_day_none_unavailable`, `art149_request_available_iff`, `art149_request_cliffs_concrete` |
 
 **Scope boundaries:** This module verifies only the establishment elements of the revocation right. It does not model the Art. 152 exclusion periods (one year, ninety days, five-year ceiling) or the limitation rules of Arts. 188/192/195/199, which `CnLaw/Semantics/CivilTimeLimits.lean` parameterizes via `Calendar`; the module is complementary to it. It does not model Art. 148 fraud by a party, Art. 150 duress (the same-batch `duress-revocable-window` topic, a different article with a different starting point), or Art. 151 obvious unfairness. The case-by-case standard for `ought to have known`, allocation of proof on fraud, the required form of the revocation declaration, and the procedural rules of courts or arbitral tribunals remain external determinations for the adjudicator.
+---
+
+## Civil Code Effectiveness Timing of Declarations of Intent (`CnLaw/Semantics/ContractFormationTiming.lean`)
+
+Corpus source: `corpus/civil_code_general.md` (Art. 137, lines 511 and 513; Art. 137 sits in the General Part and is expressly incorporated by Contracts Book Arts. 474 and 484). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 137(1): a conversational declaration is effective when the counterparty knows its content | `ExpressionForm.conversational`, `DeclarationFacts.knowsContentDay`, `conversationalEffectiveDay`, `effectiveDay`, `effectiveOn` | `art137_conversational_knowledge_cliff_concrete`, `art137_conversational_effective_iff` |
+| Art. 137(2) sentence 1: a non-conversational declaration is effective upon arrival | `ExpressionForm.nonConversationalPaper`, `DeclarationFacts.arrivalDay` | `art137_nonconversational_arrival_cliff_concrete`, `art137_nonconversational_effective_iff` |
+| Art. 137(2) sentence 2 first half: where the counterparty designates a specific system, effective upon entry into that system | `ExpressionForm.dataMessageDesignated`, `DeclarationFacts.designatedEntryDay` | `art137_designated_entry_cliff_concrete`, `art137_designated_effective_iff` |
+| Art. 137(2) sentence 2 second half: without a designated system, effective when the counterparty knows or should have known the message entered its system (mere entry is not the trigger) | `ExpressionForm.dataMessageUndesignated`, `DeclarationFacts.undesignatedEnterDay`, `DeclarationFacts.knowsOrShouldKnowEntryDay` | `art137_undesignated_knowledge_cliff_concrete`, `art137_undesignated_effective_iff`, `art137_undesignated_effective_day_is_knowledge_not_entry` |
+| Art. 137(2) sentence 3: where the parties agree otherwise on data-message effectiveness timing, the agreement governs (data-message forms only) | `DeclarationFacts.agreedEffectiveDay` | `art137_agreement_override_cliff_concrete`, `art137_agreement_only_binds_data_message` |
+| Art. 137 as a whole: mutually exclusive rules across four forms, no dual effective point, fact-anchored effective days, `none` never effective | `effectiveDay`, `effectiveOn` | `art137_rule_isolation_concrete`, `art137_missing_fact_never_effective`, `art137_no_dual_effective_point`, `art137_effective_day_among_fact_days`, `art137_effective_on_iff` |
+
+**Scope boundaries:** case-by-case determination of actual or constructive knowledge, concrete arrival standards (mailbox deposit, collection by an agent, etc.) and sub-day sequencing granularity are factual determinations reserved to the adjudicator, approximated here at whole-day granularity with an explicit declaration; Art. 138 (declarations without an addressee, effective upon completion of expression) and Art. 139 (public announcement, effective upon publication) are adjacent provisions outside this module; Art. 141 withdrawal sequencing belongs to the sibling offer-withdrawal-priority topic; Arts. 490-492 formation modes belong to the formation-modes candidate topic. This module determines only the effectiveness event and computes no periods; the knowing day feeds period computation (e.g., Art. 152) handled by `CivilTimeLimits.lean`. `DebtAssignmentNotice.lean` explicitly leaves Art. 137 arrival-time determination unmodeled, and this module fills that hole.
+
 
 ## Trade union funds and enforcement of payment orders
 
