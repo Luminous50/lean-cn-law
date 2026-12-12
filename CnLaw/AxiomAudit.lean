@@ -2820,3 +2820,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+-- 工程完工后的农民工工资专用账户
+#print axioms CnLaw.Semantics.WageAccountClosure.mayApply_iff
+#print axioms CnLaw.Semantics.WageAccountClosure.blocked_iff
+#print axioms CnLaw.Semantics.WageAccountClosure.notice_boundary
+#print axioms CnLaw.Semantics.WageAccountClosure.last_day_step
+#print axioms CnLaw.Semantics.WageAccountClosure.one_fen_blocks
+#print axioms CnLaw.Semantics.WageAccountClosure.barred_iff
+#print axioms CnLaw.Semantics.WageAccountClosure.checksPass_iff
+#print axioms CnLaw.Semantics.WageAccountClosure.pending_case_blocks
+#print axioms CnLaw.Semantics.WageAccountClosure.clear_project
+#print axioms CnLaw.Semantics.WageAccountClosure.allocation_iff
+#print axioms CnLaw.Semantics.WageAccountClosure.undetermined_iff
+#print axioms CnLaw.Semantics.WageAccountClosure.small_balances

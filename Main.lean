@@ -93,7 +93,10 @@ private def showArbitrationFinality : IO Unit := do
     IO.println s!"      工资增至 {formatFen above.awardedFen}，该项金额条件：{showCheck (itemWithinCap minimum above)}；经济补偿项仍{showCheck (itemWithinCap minimum compensation)}"
 
 open CnLaw.Semantics.ConstructionWageAdvance in
-private def showConstructionWageAdvance : IO Unit := do
+private def showConstructionWages : IO Unit := do
+  let applyAfter := fun days => CnLaw.Semantics.WageAccountClosure.mayApply ⟨true, 0, days⟩
+  IO.println s!"《保障农民工工资支付条例》第27条第2款 完工无欠薪，公示29日/30日达到申请门槛 {applyAfter 29} / {applyAfter 30}"
+  IO.println s!"    撤销办结时余额1分的归属 {repr (CnLaw.Semantics.WageAccountClosure.balanceOnClosure true 1)}"
   let wages := some 10_000_000
   IO.println "《保障农民工工资支付条例》第29条第2款、第30条第3款（欠薪100,000元）"
   for balance in [6_000_000, 12_000_000] do
@@ -702,7 +705,7 @@ def main : IO Unit := do
   IO.println s!"    - 省级收入基准缺失：{describeMedical (assessMedical { pensionCase 4_000_001 0 with income := none })}"
   IO.println ""
   showArbitrationFinality
-  showConstructionWageAdvance
+  showConstructionWages
   let allowance := 500_000
   for pension in [420_000, 500_000, 550_000] do
     let .applies payment := CnLaw.Semantics.WorkInjuryRetirementSupplement.assess

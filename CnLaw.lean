@@ -266,6 +266,7 @@ import CnLaw.Semantics.VatMixedUseEquipment
 import CnLaw.Semantics.VatMonthlySmallPolicy
 import CnLaw.Semantics.VatRateEdges
 import CnLaw.Semantics.VatSimplifiedBaseline
+import CnLaw.Semantics.WageAccountClosure
 import CnLaw.Semantics.WageAndWelfareAdjustment
 import CnLaw.Semantics.WheelchairRegistration
 import CnLaw.Semantics.WillFormalityRequirements

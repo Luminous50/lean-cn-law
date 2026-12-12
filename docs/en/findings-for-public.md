@@ -1103,3 +1103,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Does 30 days of notice close the wage account?
+
+Article 27(2) of the Regulation on Ensuring Payment of Wages to Migrant Workers sets the threshold for the general contractor to apply. With work completed and no wages outstanding, 29 full days of public notice of no arrears falls one day short. At 30 days the threshold is met. Where the Interim Measures apply, Article 10 still bars application to the bank if an arrears case is being handled.
+
+Article 9 also requires an undertaking of no arrears. The bank removes the special designation on regulatory notice and follows the closure procedure. The entire balance belongs to the general contractor, even if only one fen remains. See the [sources and scope](legal-mapping.md#applying-to-close-a-dedicated-migrant-worker-wage-account-after-completion).
