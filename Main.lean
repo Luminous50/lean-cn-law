@@ -179,6 +179,9 @@ def main : IO Unit := do
   IO.println s!"    - 调解仲裁法第27条欠薪算例（在职、终止满一年截止前、次日）：{repr wages}"
   IO.println s!"    - 同条普通争议算例（期内中断、中止92天、届满后才主张）：{repr adjustments}"
 
+  let excess := CnLaw.Semantics.EnterpriseAnnuityMakeup.check (some ⟨24, 2400000⟩) ⟨24, 2500000⟩
+  IO.println s!"    - 企业年金办法第16条补缴超限值（月、分）：{repr excess}"
+
   let plan := CnLaw.Semantics.EnterpriseAnnuity.VestingPlan.exampleEightYears
   let annuity := CnLaw.Semantics.EnterpriseAnnuity.exampleBalances
   let resigned := CnLaw.Semantics.EnterpriseAnnuity.settle plan 72 [] annuity

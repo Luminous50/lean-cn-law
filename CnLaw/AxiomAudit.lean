@@ -2052,6 +2052,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_org_bridge_regression
 #print axioms CnLaw.Semantics.OrganizationAuthority.dated_reference_boundary_exception_joint_evaluation
 
+-- Enterprise annuity make-up contributions under Article 16.
+#print axioms CnLaw.Semantics.EnterpriseAnnuityMakeup.pending_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuityMakeup.within_caps_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuityMakeup.exact_caps
+#print axioms CnLaw.Semantics.EnterpriseAnnuityMakeup.zero_caps
+#print axioms CnLaw.Semantics.EnterpriseAnnuityMakeup.duration_only
+#print axioms CnLaw.Semantics.EnterpriseAnnuityMakeup.amount_only
+#print axioms CnLaw.Semantics.EnterpriseAnnuityMakeup.both_exceeded
+
 -- Enterprise annuity vesting and account treatment under Articles 19–22.
 #print axioms CnLaw.Generated.enterprise_annuity_measures_numbering_ok
 #print axioms CnLaw.Generated.enterprise_annuity_measures_increasing_ok

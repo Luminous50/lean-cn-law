@@ -275,3 +275,7 @@ An independent read-only review compared Arbitration Law Art. 47(1), Order No. 3
 Rule verification for the second paragraph of Section VI and the appendix of State Council Document Guo Fa [2005] No. 38. All 31 pairs in the original schedule were checked against a government reprint. The body and table have separate SHA-256 pins. The model verifies the whole-age range, positive divisors, missing facts, exact amounts and two worked examples. It adds no defect classification or amendment proposal. [Issue #361](https://github.com/lean-cn-law/lean-cn-law/issues/361) · [Phase 3 provision mapping](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#employee-personal-account-pension-payment-months)
 
 The independent reviewer used exact fractions as a separate oracle and checked all 31 divisors, 93 amounts and six boundary cases with the Lean kernel. The initial review found two generated skeleton theorems missing from the audit list. Both are now registered.
+
+## Enterprise annuity make-up contributions under Article 16
+
+The independent review of [#592](https://github.com/lean-cn-law/lean-cn-law/issues/592) identified ambiguity about who may make up contributions. The revised mapping names both employer and employees and identifies cumulative totals and counting covered periods once as input conventions. The two caps are checked separately. Item 3 of [MOHRSS et al. Document No. 77 of 2025](https://rbj.jiyuan.gov.cn/14194/14380/20895/20898/t996022.html) refers make-up payments to the applicable rules.

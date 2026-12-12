@@ -164,6 +164,7 @@ import CnLaw.Semantics.DoubleInsurance
 import CnLaw.Semantics.EconomicLayoff
 import CnLaw.Semantics.EmployeePensionPaymentMonths
 import CnLaw.Semantics.EnterpriseAnnuity
+import CnLaw.Semantics.EnterpriseAnnuityMakeup
 import CnLaw.Semantics.EstateDebts
 import CnLaw.Semantics.ExceptionCases
 import CnLaw.Semantics.FirstHireDoubleWage
