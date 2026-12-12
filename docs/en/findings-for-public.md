@@ -842,6 +842,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## When must an employer with 100 workers have a primary trade union committee?
+
+Under [Article 11(1) of the Trade Union Law](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673), 24 members may elect one organizer to coordinate activities, form a separate committee or form a joint committee with members of at least one other unit. With the workforce unchanged at 100, a committee becomes mandatory when membership reaches 25. Lean proves this transition for every such employer with at least 25 workers.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

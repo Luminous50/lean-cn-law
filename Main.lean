@@ -138,6 +138,9 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已知哺乳两名10个月婴儿，未确认同次多胞胎生育：{describe (assess (some true) (some [10, 10]) none)}"
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
+private def showTradeUnionCommittee : IO Unit := do
+  IO.println s!"工会法第十一条（100 名职工）：24 名会员可选举 1 名组织员 {Semantics.TradeUnionCommittee.listedOption 100 24 (.elect 1)}，25 名会员应建委 {Semantics.TradeUnionCommittee.regime 100 25 == some .committeeRequired}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -209,6 +212,7 @@ def main : IO Unit := do
 
   IO.println ""
   showLaborOvertime
+  showTradeUnionCommittee
 
   IO.println ""
   IO.println "[3] 专题二：《个人所得税法》年终奖六大悬崖与补丁对比"

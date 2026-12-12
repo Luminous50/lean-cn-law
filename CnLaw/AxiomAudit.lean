@@ -2853,3 +2853,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+
+-- 工会法第十一条第一款
+#print axioms CnLaw.Semantics.TradeUnionCommittee.none_iff
+#print axioms CnLaw.Semantics.TradeUnionCommittee.zero_members
+#print axioms CnLaw.Semantics.TradeUnionCommittee.zero_workers
+#print axioms CnLaw.Semantics.TradeUnionCommittee.options_iff
+#print axioms CnLaw.Semantics.TradeUnionCommittee.required_iff
+#print axioms CnLaw.Semantics.TradeUnionCommittee.separate_iff
+#print axioms CnLaw.Semantics.TradeUnionCommittee.joint_iff
+#print axioms CnLaw.Semantics.TradeUnionCommittee.elect_iff
+#print axioms CnLaw.Semantics.TradeUnionCommittee.threshold

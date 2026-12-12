@@ -528,6 +528,12 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Membership threshold under Article 11(1) of the Trade Union Law
+
+[PRC Trade Union Law](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=94673) (amended 24 December 2021, effective 1 January 2022), first sentence of Article 11(1) → [TradeUnionCommittee](../../CnLaw/Semantics/TradeUnionCommittee.lean). For an employer under Article 3, `regime` uses that employer’s union membership. At 25 or more members a primary trade union committee is required. Below 25, `listedOption` checks three alternatives. Members may form a separate committee, form a joint committee with members from at least two distinct units in total (including their own), or elect one organizer to coordinate members’ activities. A false result means the proposal falls outside these listed options and implies no prohibition.
+
+The model assumes all members count toward the reported workforce. Zero members or more members than workers yield `none` in `regime` as a scope restriction. Elections and candidate restrictions under Article 10, arrangements for women workers in the second sentence of Article 11(1), and approval by the next higher union under Article 12 require separate checks.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`
