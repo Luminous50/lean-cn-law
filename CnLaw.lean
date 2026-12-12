@@ -339,6 +339,7 @@ import CnLaw.Semantics.Economic.Taxation.VatRateEdges
 import CnLaw.Semantics.Economic.Taxation.VatSimplifiedBaseline
 import CnLaw.Semantics.Economic.Taxation.WageAndWelfareAdjustment
 import CnLaw.Semantics.ExceptionCases
+import CnLaw.Semantics.GoodSamaritanImmunity
 import CnLaw.Semantics.NationalSweepDiscoveries
 import CnLaw.Semantics.OrganizationAuthority
 import CnLaw.Semantics.PersonalNotice
