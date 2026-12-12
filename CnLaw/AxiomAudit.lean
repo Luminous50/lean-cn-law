@@ -6041,3 +6041,26 @@ import CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_advance_waiver_iff
 #print axioms CnLaw.Semantics.PrescriptionEnumLists.art197_advance_waiver_concrete
 #print axioms CnLaw.Semantics.PrescriptionEnumLists.art196_exempt_independent_of_period_agreement
+
+-- 《民法典》第190/191条诉讼时效特殊起算点：法定代理终止之日与年满十八周岁之日（第190条、第191条）
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_start_none_iff
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_start_some_iff
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_start_cliffs_concrete
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_deadline_determined_by_termination
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_correct_anchor_not_earlier_than_harm
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_termination_cliff_concrete
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_harm_anchor_wrong_concrete
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_unstarted_none_iff
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_unstarted_not_extinguished
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_status_consistency
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art190_window_length_conserved
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_start_iff
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_start_none_iff
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_start_cliffs_concrete
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_deadline_determined_by_birthday
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_correct_anchor_not_earlier_than_harm
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_birthday_cliff_concrete
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_harm_anchor_wrong_concrete
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_inapplicable_none_iff
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_status_consistency
+#print axioms CnLaw.Semantics.PrescriptionSpecialStart.art191_window_length_conserved
