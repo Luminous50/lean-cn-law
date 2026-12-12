@@ -2520,6 +2520,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.provision_pinned
 #print axioms CnLaw.Semantics.PersonalPensionMedicalExpenses.acceptance_examples
 
+-- Migrant worker wage funds, Article 33.
+#print axioms CnLaw.Semantics.WageFundProtection.source_exists
+#print axioms CnLaw.Semantics.WageFundProtection.prohibition_iff
+#print axioms CnLaw.Semantics.WageFundProtection.cross_project
+#print axioms CnLaw.Semantics.WageFundProtection.same_project
+#print axioms CnLaw.Semantics.WageFundProtection.other_purpose
+#print axioms CnLaw.Semantics.WageFundProtection.applicable_other_law
+#print axioms CnLaw.Semantics.WageFundProtection.ordinary_fund
+#print axioms CnLaw.Semantics.WageFundProtection.unknown_fund
+#print axioms CnLaw.Semantics.WageFundProtection.pending_iff
+
 -- Integrated from PR #347
 #print axioms CnLaw.Generated.migrant_worker_wage_payment_regulation_numbering_ok
 #print axioms CnLaw.Generated.migrant_worker_wage_payment_regulation_increasing_ok

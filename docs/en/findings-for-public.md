@@ -1071,6 +1071,10 @@ With a provincial benchmark of RMB 40,000, exactly 4,000,000 fen of qualifying c
 
 This verifies the existing rule. At a local monthly minimum wage of CNY 2,000, awards of CNY 24,000 in wages and CNY 18,000 in economic compensation both meet the finality amount condition, despite totaling CNY 42,000. An individual item one fen above CNY 24,000 fails the amount condition. [Provisions, proofs and scope](legal-mapping.md#per-item-amount-cap-for-final-labor-arbitration-awards)
 
+## Can one project pay another project’s wage debt?
+
+Project A has CNY 200,000 in its dedicated wage account. If the proposed CNY 50,000 transfer would take protected funds to pay migrant workers for work on Project B, Article 33 bars the transfer unless another law provides otherwise. The balance alone does not establish which funds are protected. The same restriction covers wage deposits. [Scope and proof](legal-mapping.md#protection-of-project-wage-funds)
+
 ## Wage advances and first payment in construction projects
 
 Verification of existing rules. If the project owner's late disbursement caused CNY 100,000 in arrears and the outstanding contract price is CNY 60,000, the owner must advance CNY 60,000, leaving CNY 40,000 unpaid after the advance. If the outstanding contract price is CNY 120,000, the required advance is CNY 100,000. That ceiling does not apply to the general contractor's first-payment duty when a subcontractor owes overdue wages. [Provisions, proofs and scope](legal-mapping.md#wage-advances-and-first-payment-in-construction-projects)
