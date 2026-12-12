@@ -2853,3 +2853,10 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+#print axioms CnLaw.Semantics.LaborAwardRemedies.suit_windows
+#print axioms CnLaw.Semantics.LaborAwardRemedies.employer_windows
+#print axioms CnLaw.Semantics.LaborAwardRemedies.without_evidence
+#print axioms CnLaw.Semantics.LaborAwardRemedies.concurrent_suit
+#print axioms CnLaw.Semantics.LaborAwardRemedies.asymmetric_interval_iff
+#print axioms CnLaw.Semantics.LaborAwardRemedies.day_twenty
+#print axioms CnLaw.Semantics.LaborAwardRemedies.new_suit_window
