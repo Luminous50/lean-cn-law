@@ -4932,3 +4932,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 1092 条：1,000,000 元共同财产少分/不分算例与第 100 日离婚后再次分割诉权算例 | `computeDivision`, `canSueForRedivision`, `redivisionTargetFen` | `art1092_division_penalty_concrete`, `art1092_post_divorce_redivision_concrete` |
 
 **建模边界：**本模块不建模隐藏、转移、变卖、毁损、挥霍与伪造夫妻共同债务的个案事实认定及“企图侵占”主观要件证明，不建模少分的具体比例裁量，不建模离婚后请求再次分割的三年诉讼时效（见婚姻家庭编解释（一）第 84 条及《民法典》第 188 条），亦不建模第 1087 条一般离婚财产分割综合裁量。与既有 `SpousalProperty.lean`、`SpousalJointDebt.lean`、`DivorceRegistration.lean`、`DivorceCoolingOff.lean`、`DivorceLitigation.lean` 以及同批 `DivorceDamagesList`（第 1091 条）条文不重叠、分工互补。
+
+---
+
+## 《民法典》遗嘱必留份构成要件与份额守恒（`CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean`）
+
+语料依据：`corpus/civil_code_succession.md`（第一千一百四十一条，第 117 行，全条逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1141 条：法定继承人身份、缺乏劳动能力与没有生活来源三项累积要件及两态穷尽性 | `HeirEligibility`, `isReservedShareBeneficiary` | `art1141_beneficiary_iff`, `art1141_non_heir_excluded`, `art1141_work_capacity_excludes`, `art1141_livelihood_source_excludes`, `art1141_beneficiary_exhaustive` |
+| 第 1141 条：法定应保留份额与遗嘱可处分遗产之和恒等于净遗产总额（单位：分） | `WillReserveCase`, `effectiveReservedShareFen`, `disposableEstateFen` | `art1141_estate_fen_conserved`, `art1141_reserved_le_net_estate`, `art1141_non_beneficiary_zero_reserve`, `art1141_beneficiary_within_estate_exact` |
+| 第 1141 条：遗嘱实际保留份额（`Option Nat`）合规判定、`none` 与 `some 0` 严格区分及补足差额守恒 | `WillComplianceStatus`, `assessWillCompliance`, `mandatorySupplementFen` | `art1141_non_beneficiary_not_required`, `art1141_omitted_reservation_none_branch`, `art1141_none_distinct_from_some_zero`, `art1141_sufficient_reservation_compliant`, `art1141_insufficient_reservation_supplement_conserved` |
+| 第 1141 条：四类资格组合及 300,000 元必要份额两侧具体算例 | `effectiveReservedShareFen`, `disposableEstateFen`, `assessWillCompliance`, `mandatorySupplementFen` | `art1141_dual_condition_concrete`, `art1141_reserve_amount_boundary_concrete` |
+
+**建模边界：**本模块不建模“缺乏劳动能力”与“没有生活来源”的个案事实认定（含年龄、伤残等级、最低生活保障核定），不建模“必要的遗产份额”具体数额的个案裁量标准，亦不建模遗嘱生效时点与立遗嘱时点继承人状况变化及多名必留份受益人之间的内部比例分配。与既有 `Succession/Basic.lean`（第 1125–1128、1142、1155 条）及 `EstateDebts.lean`（第 1153、1159、1161–1163 条）分工互补，并填补 `WillFormalityRequirements.lean`（第 1134–1140 条）明确留作未建模范围的第 1141 条遗嘱必留份缺口。

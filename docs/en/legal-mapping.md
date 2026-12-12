@@ -4908,3 +4908,18 @@ Corpus source: `corpus/civil_code_family.md` (Art. 1092, line 249, quoted verbat
 | Art. 1092: concrete `decide` examples for 1,000,000 yuan division penalty and day-100/day-101 post-divorce discovery | `computeDivision`, `canSueForRedivision`, `redivisionTargetFen` | `art1092_division_penalty_concrete`, `art1092_post_divorce_redivision_concrete` |
 
 **Scope boundaries:** Not modeled: case-by-case factual determination of the six misconduct acts or proof of intent to encroach; discretionary determination of the exact reduced-share proportion; the three-year limitation period for post-divorce re-division suits (Family Book Interpretation I Art. 84 and Civil Code Art. 188); and general divorce property division discretion under Art. 1087. Non-overlapping and complementary to `SpousalProperty.lean`, `SpousalJointDebt.lean`, `DivorceRegistration.lean`, `DivorceCoolingOff.lean`, `DivorceLitigation.lean`, and sibling topic `DivorceDamagesList` (Art. 1091).
+
+---
+
+## Civil Code Testamentary Reserved Share Requirements and Conservation (`CnLaw/Semantics/CivilCommercial/Succession/ReservedShareHeirs.lean`)
+
+Corpus source: `corpus/civil_code_succession.md` (Art. 1141, line 117, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1141: cumulative eligibility requirements (`isHeir`, `lacksWorkCapacity`, `lacksLivelihoodSource`) and exhaustive dichotomy | `HeirEligibility`, `isReservedShareBeneficiary` | `art1141_beneficiary_iff`, `art1141_non_heir_excluded`, `art1141_work_capacity_excludes`, `art1141_livelihood_source_excludes`, `art1141_beneficiary_exhaustive` |
+| Art. 1141: exact fen conservation (`reserved + disposable = netEstate`) and upper-bound invariants | `WillReserveCase`, `effectiveReservedShareFen`, `disposableEstateFen` | `art1141_estate_fen_conserved`, `art1141_reserved_le_net_estate`, `art1141_non_beneficiary_zero_reserve`, `art1141_beneficiary_within_estate_exact` |
+| Art. 1141: will compliance check on `Option Nat` actual reservation, `none` vs `some 0` separation, and shortfall supplement conservation | `WillComplianceStatus`, `assessWillCompliance`, `mandatorySupplementFen` | `art1141_non_beneficiary_not_required`, `art1141_omitted_reservation_none_branch`, `art1141_none_distinct_from_some_zero`, `art1141_sufficient_reservation_compliant`, `art1141_insufficient_reservation_supplement_conserved` |
+| Art. 1141: concrete `decide` examples covering eligibility combinations and both sides of the 300,000 yuan necessary share | `effectiveReservedShareFen`, `disposableEstateFen`, `assessWillCompliance`, `mandatorySupplementFen` | `art1141_dual_condition_concrete`, `art1141_reserve_amount_boundary_concrete` |
+
+**Scope boundaries:** Not modeled: case-by-case factual determination of lacking work capacity or lacking livelihood source (including age, disability grade, or minimum subsistence assessment); discretionary quantification of the necessary estate share; changes in an heir's condition between will execution and death; and allocation among multiple reserved-share beneficiaries. Complementary to `Succession/Basic.lean` (Arts. 1125-1128, 1142, 1155) and `EstateDebts.lean` (Arts. 1153, 1159, 1161-1163), and directly fills the Art. 1141 gap left unmodeled by `WillFormalityRequirements.lean` (Arts. 1134-1140).
