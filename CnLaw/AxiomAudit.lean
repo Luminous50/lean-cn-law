@@ -2895,3 +2895,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_hidden_independent_of_surface
 #print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_evasion_mandatory_branch
 #print axioms CnLaw.Semantics.ShamContractHiddenAct.art146_evasion_approval_branch
+
+-- 劳动争议解释（二）第16、21条
+#print axioms CnLaw.Semantics.LaborContinuedPerformance.outside_iff
+#print axioms CnLaw.Semantics.LaborContinuedPerformance.discretionary_iff
+#print axioms CnLaw.Semantics.LaborContinuedPerformance.no_ground_iff
+#print axioms CnLaw.Semantics.LaborContinuedPerformance.expiry_iff
+#print axioms CnLaw.Semantics.LaborContinuedPerformance.dissolution_iff
+#print axioms CnLaw.Semantics.LaborContinuedPerformance.other_employment_iff
+#print axioms CnLaw.Semantics.LaborContinuedPerformance.exceptions_preserve_other_grounds
+#print axioms CnLaw.Semantics.LaborContinuedPerformance.merger_alone_insufficient
+#print axioms CnLaw.Semantics.LaborContinuedPerformance.both_choices_iff
+#print axioms CnLaw.Semantics.LaborContinuedPerformance.pension_preserves_discretion

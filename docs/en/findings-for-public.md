@@ -1154,3 +1154,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Does dissolution for a merger make continued performance impossible?
+
+Suppose a court has found a dismissal unlawful and Article 16 of [Labor Dispute Interpretation (II)](https://www.court.gov.cn/fabu/xiangqing/472691.html), effective 1 September 2025, applies. The employer dissolves as required for a merger. The contract expires during arbitration, but the law requires an extension. These facts alone supply no ground under Article 16. If the worker has also lawfully begun receiving basic pension benefits, the court may rely on that fact to find continued performance impossible. The decision remains discretionary.

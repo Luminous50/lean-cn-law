@@ -1870,3 +1870,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 合同编通则解释第 14 条：规避强制性规定/批准手续的隐藏行为效力认定 | `hiddenActValid`, `mandatoryClauseOk`, `approvalClauseOk` | `art146_evasion_mandatory_branch`, `art146_evasion_approval_branch` |
 
 **建模边界：**金额以分（fen）计量；日期以日序号自然数表示，本模块仅以批准日作时点标记，不计算期间，期间起算（第 201 条）与末日顺延（第 203 条）属外部核定，口径与 `CivilTimeLimits.lean` 一致。通谋虚伪的认定、隐藏行为与表面行为的同一性识别、隐藏行为真实内容的事实查明、规避目的的动机认定均属事实认定与裁量范围，不在本模块建模。本模块不建模合同解除规则（第 563–566 条，`ContractTermination.lean`）、意思表示生效时点（第 137 条，`contract-formation-timing`）、附条件法律行为的条件拟制（第 159 条，`conditions-fabricated`）以及欺诈、胁迫、重大误解、显失公平等可撤销事由（第 147–151 条）；`CompanyLaw.lean`、`CompanyTransactions.lean` 的 `art146_*` 系《公司法》第 146 条，不同法不同条。
+
+## 违法解除或者终止后，法院认定劳动合同不能继续履行的依据
+
+[最高人民法院《关于审理劳动争议案件适用法律问题的解释（二）》](https://www.court.gov.cn/fabu/xiangqing/472691.html)（法释〔2025〕12号，2025年7月31日公布）第16、21条。对照 `corpus/labor_dispute_interp2.md` 与 `CnLaw/Semantics/LaborContinuedPerformance.lean`。
+
+| 条款 | 核验范围 | 定理 |
+|---|---|---|
+| 第21条、第16条首句 | 规范查询日自2025年9月1日起，个案适用该解释，且已认定用人单位违法解除或终止。任一前提不满足即超出模型范围 | `outside_iff`, `discretionary_iff` |
+| 第16条第（一）（四）项 | 仲裁或诉讼中期满，须同时排除依法应续订、续延的情形。单位解散，须排除因合并或分立需要解散的情形 | `expiry_iff`, `dissolution_iff`, `merger_alone_insufficient` |
+| 第（五）项 | 已与其他用人单位建立劳动关系，且严重影响完成原单位工作任务，或在该关系成立的前提下，经原单位提出仍不与其他单位解除劳动合同 | `other_employment_iff` |
+| 第（二）（三）（五）（六）项 | 两处例外并存时，仍须独立检查开始依法享受基本养老保险待遇、单位被宣告破产、第（五）项及其他客观不能履行情形 | `exceptions_preserve_other_grounds`, `no_ground_iff` |
+| 第16条裁量 | 具备依据时，法院可以作出该认定，也可以不据此认定 | `both_choices_iff`, `pension_preserves_discretion` |
+
+`assess` 接受外部核定的有效日期（YYYYMMDD）与完整事实。第（六）项须有独立的客观事实支持。没有本条依据不能推出合同一定可以履行。模型不决定案件时际适用、实际裁判或《劳动合同法》第48条救济。第21条同时废止解释（一）第32条第1款，既有 `LaborDispute` 模块已核验该边界。此前最高法司法解释与本解释不一致时以本解释为准，具体冲突由外部判断。
