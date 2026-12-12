@@ -781,6 +781,18 @@
 - **第 634 条第 1 款双选择权互斥与加速到期守恒**：全称证明要件齐备时出卖人所选分支有效、要件欠缺时任何抉择均不发生行权效果（`none`），请求支付全部价款的数额与已支付部分之和恒等于全部价款（加速到期不产生超出合同价款的请求；总价 1,000,000 元、已付 600,000 元时请求额恰为 400,000 元），且加速到期与解除两分支后果不得兼得（[`art634_elect_seller_remedy_iff`](../CnLaw/Semantics/InstallmentSaleTermination.lean)、[`art634_full_payment_claim_conserved`](../CnLaw/Semantics/InstallmentSaleTermination.lean)、[`art634_dual_remedy_mutually_exclusive`](../CnLaw/Semantics/InstallmentSaleTermination.lean)）。
 - **第 634 条第 2 款使用费请求以主张为前提**：解除分支下出卖人主张使用费的请求额依其主张确定，未主张使用费（`none`）的仅解除合同而不产生任何使用费请求——使用费请求额不得被默认填补（[`art634_acceleration_and_termination_consequences_concrete`](../CnLaw/Semantics/InstallmentSaleTermination.lean)、[`art634_termination_without_use_fee_claim`](../CnLaw/Semantics/InstallmentSaleTermination.lean)、[`art634_use_fee_claim_passthrough`](../CnLaw/Semantics/InstallmentSaleTermination.lean)）。
 
+
+---
+
+### 《民法典》合同编增补核验：提存成立、通知义务、风险负担与领取权五年悬崖（第 570–574 条）
+
+本专题在 `CnLaw/Semantics/PerformanceDeposit.lean` 中对《民法典》第 570 条至第 574 条进行 Lean 4 正面核验（20 条公开定理，不新增立法缺陷记录；与聚焦履行地点时点语义的既有 `ContractPayment.lean` 条文不重叠、全库查重干净）。
+
+- **第 570 条提存法定情形与适提性例外**：以四项法定情形布尔（债权人无正当理由拒绝受领、下落不明、死亡未确定继承人遗产管理人或丧失民事行为能力未确定监护人、法律规定的其他情形）与难以履行债务门槛核验提存许可的真值组合，并核验标的物不适于提存或者提存费用过高时拍卖、变卖并提存所得价款的例外分支，含未提存价款（`none`）的显式兜底（[`art570_five_scenarios_all_branches_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art570_proceeds_deposit_branches_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art570_may_deposit_iff_ground_and_difficulty`](../CnLaw/Semantics/PerformanceDeposit.lean)）。
+- **第 571 条提存成立时点与视为交付**：核验提存自交付提存部门之日（第 10 日算例）成立、视为交付效果在第 9 日未生效而自第 10 日起生效的时点切换，以及未交付提存部门的恒不成立分支（[`art571_establishment_switch_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art571_deemed_delivery_iff_after_establishment`](../CnLaw/Semantics/PerformanceDeposit.lean)）。
+- **第 572 条通知义务与第 573 条风险、孳息、费用负担**：核验通知义务八种真值组合全分支及怠于通知判定，并全称证明毁损、灭失风险、孳息与提存费用三项负担恰在提存成立时切换至债权人（[`art572_notice_duty_all_branches_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art573_risk_switch_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art573_risk_bearer_flips_exactly_at_establishment`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art573_fruits_fees_risk_burden_switch_iff`](../CnLaw/Semantics/PerformanceDeposit.lean)）。
+- **第 574 条拒绝领取规则、五年悬崖与债务人取回权**：核验到期债务未履行且未提供担保时提存部门的拒绝领取义务四象限，全称刻画领取权自提存日起第 1826 日（含）前存续、自第 1827 日起消灭的五年悬崖（平年整日加一闰日近似已声明），提存物扣除提存费用后归国家所有，以及债权人未履行到期债务或者书面放弃领取权利时债务人负担费用后的取回权四象限（[`art574_refusal_rule_iff`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_refusal_cliff_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_five_year_cliff_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_claim_window_iff`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_state_ownership_iff`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_withdraw_window_refusal_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_debtor_retrieval_iff`](../CnLaw/Semantics/PerformanceDeposit.lean)、[`art574_debtor_retrieval_concrete`](../CnLaw/Semantics/PerformanceDeposit.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。

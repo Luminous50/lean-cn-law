@@ -1699,3 +1699,20 @@ Corpus source: `corpus/civil_code_contracts.md` (Art. 634, both paragraphs). Pos
 | Art. 634(2): use-fee claim on termination requires seller assertion; amount follows the assertion | `terminationConsequence` | `art634_termination_without_use_fee_claim`, `art634_use_fee_claim_passthrough` |
 
 **Scope boundaries:** The reasonable period is an explicit parameter (its length is an external factual determination); the installment character determination (Sale Contract Interpretation Art. 27: at least three installments), use-fee amount determination (Interpretation Art. 28(2), reference to local rent standards), and post-termination Art. 566 restitution and damages settlement remain external; periods use whole-day offsets on a common-year approximation and do not substitute case-specific leap-year or calendar computations.
+---
+
+## Civil Code Deposit Regime (`CnLaw/Semantics/PerformanceDeposit.lean`)
+
+Corpus source: `corpus/civil_code_contracts.md` (Arts. 570-574). Positive rule verification (20 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 570(1): deposit permission under the four statutory grounds plus the hard-to-perform gate | `DepositGrounds`, `mayDeposit` | `art570_five_scenarios_all_branches_concrete`, `art570_may_deposit_iff_ground_and_difficulty` |
+| Art. 570(2): auction/sale and deposit of proceeds when unsuitable for deposit or fees too high, with un-deposited-proceeds `none` fallback | `AuctionSaleDeposit`, `proceedsDeposited` | `art570_proceeds_deposit_branches_concrete`, `art570_proceeds_follows_auction_ground_iff` |
+| Art. 571: establishment upon delivery to the deposit office; deemed delivery effective from establishment | `DeliveryToOffice`, `depositEstablishedDay`, `deemedDeliveryEffective` | `art571_establishment_switch_concrete`, `art571_deemed_delivery_iff_after_establishment` |
+| Art. 572: timely notice duty, announcement branch when notice impossible (declared modeling extension), and neglect detection | `NoticeDuty`, `noticeDutyFulfilled`, `noticeNeglect` | `art572_notice_duty_all_branches_concrete`, `art572_notice_duty_iff` |
+| Art. 573: damage/loss risk, fruits and deposit fees borne by the creditor after establishment | `Bearer`, `riskBearerAt`, `fruitsCreditorSide`, `feesCreditorSide` | `art573_risk_switch_concrete`, `art573_risk_bearer_flips_exactly_at_establishment`, `art573_risk_bearer_switch_at_delivery_day`, `art573_fruits_fees_risk_burden_switch_iff` |
+| Art. 574(1): anytime-claim principle and refusal duty where a due debt is unfulfilled and unsecured | `CreditorClaimInput`, `depositOfficeMustRefuse`, `creditorMayClaim`, `creditorMayWithdraw` | `art574_refusal_rule_iff`, `art574_refusal_cliff_concrete`, `art574_withdraw_window_refusal_concrete` |
+| Art. 574(2): five-year claim cliff (day 1826/1827), state ownership net of fees, and debtor retrieval | `claimRightAlive`, `depositGoesToState`, `DebtorRetrievalInput`, `debtorMayRetrieve` | `art574_five_year_cliff_concrete`, `art574_claim_window_iff`, `art574_state_ownership_iff`, `art574_debtor_retrieval_iff`, `art574_debtor_retrieval_concrete` |
+
+**Scope boundaries:** The five-year period of Art. 574(2) is modeled as a flat-year approximation of 1826 days (consistent with `CompanyForfeitureLifecycle.lean` Art. 47; `CreditorRevocation.lean` uses its own 1825-day approximation for Art. 541), not a substitute for per-case calendar computation; the announcement branch of Art. 572 is a declared modeling extension whose regulatory text (deposit notarization rules) is not in `corpus/`; the debtor-request procedural prerequisite of Art. 574(1), damages for negligent non-notice, fee amounts and deductions, state-transfer procedures, and auction/sale compliance procedures remain external determinations.

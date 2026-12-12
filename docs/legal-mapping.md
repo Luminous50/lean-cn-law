@@ -1699,3 +1699,20 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 634 条第 2 款：解除后果中使用费请求以出卖人主张为前提、请求额依主张确定 | `terminationConsequence` | `art634_termination_without_use_fee_claim`, `art634_use_fee_claim_passthrough` |
 
 **建模边界：**合理期限为显式参数（长短裁量属外部事实认定）；分期付款的认定（买卖合同解释第 27 条：至少分三次支付）、使用费数额的确定（同解释第 28 条第 2 款参照租金标准）及解除后第 566 条恢复原状、损害赔偿清算均属外部范围，不在本模块建模；期间按平年整日偏移近似，不替代个案的闰年或自然年日历核算。
+---
+
+## 《民法典》合同编提存制度（`CnLaw/Semantics/PerformanceDeposit.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 570–574 条）。本专题为现行规则正面实现核验（20 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 570 条第 1 款：情形（一）至（四）法定情形与难以履行债务门槛下的提存许可 | `DepositGrounds`, `mayDeposit` | `art570_five_scenarios_all_branches_concrete`, `art570_may_deposit_iff_ground_and_difficulty` |
+| 第 570 条第 2 款：不适于提存或费用过高时拍卖、变卖并提存所得价款，未提存价款 `none` 兜底 | `AuctionSaleDeposit`, `proceedsDeposited` | `art570_proceeds_deposit_branches_concrete`, `art570_proceeds_follows_auction_ground_iff` |
+| 第 571 条：交付提存部门时提存成立，提存范围内视为交付自成立时点生效 | `DeliveryToOffice`, `depositEstablishedDay`, `deemedDeliveryEffective` | `art571_establishment_switch_concrete`, `art571_deemed_delivery_iff_after_establishment` |
+| 第 572 条：及时通知义务、无法通知公告分支（建模扩展）与怠于通知判定 | `NoticeDuty`, `noticeDutyFulfilled`, `noticeNeglect` | `art572_notice_duty_all_branches_concrete`, `art572_notice_duty_iff` |
+| 第 573 条：毁损灭失风险、孳息、提存费用在提存成立后转由债权人承担 | `Bearer`, `riskBearerAt`, `fruitsCreditorSide`, `feesCreditorSide` | `art573_risk_switch_concrete`, `art573_risk_bearer_flips_exactly_at_establishment`, `art573_risk_bearer_switch_at_delivery_day`, `art573_fruits_fees_risk_burden_switch_iff` |
+| 第 574 条第 1 款：随时领取原则与到期债务未履行未担保时的拒绝领取义务 | `CreditorClaimInput`, `depositOfficeMustRefuse`, `creditorMayClaim`, `creditorMayWithdraw` | `art574_refusal_rule_iff`, `art574_refusal_cliff_concrete`, `art574_withdraw_window_refusal_concrete` |
+| 第 574 条第 2 款：领取权五年悬崖（1826/1827 日）、提存物扣除费用后归国家所有与债务人取回权 | `claimRightAlive`, `depositGoesToState`, `DebtorRetrievalInput`, `debtorMayRetrieve` | `art574_five_year_cliff_concrete`, `art574_claim_window_iff`, `art574_state_ownership_iff`, `art574_debtor_retrieval_iff`, `art574_debtor_retrieval_concrete` |
+
+**建模边界：**第 574 条第 2 款五年按 `1826` 日平年整日加一闰日近似建模（与 `CompanyForfeitureLifecycle.lean` 第 47 条口径一致，`CreditorRevocation.lean` 第 541 条的 `1825` 日近似系其自身条文独立口径），不替代具体个案的闰年与自然年日历核算；第 572 条无法通知时的公告分支其规范文本（提存公证规则等）未收录于 `corpus/`，如实声明为建模扩展；第 574 条第 1 款拒绝领取的债务人要求程序前提、怠于通知的损害赔偿数额、提存费用数额与扣缴、归国家所有后的移交程序及拍卖变卖的依法程序均属外部范围。
