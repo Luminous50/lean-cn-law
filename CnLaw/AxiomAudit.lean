@@ -2962,3 +2962,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_shares_conserved
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_bad_faith_bars_good_faith_relief
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_liability_iff
+
+-- 行政诉讼法第70、74、75条
+#print axioms CnLaw.AdministrativeJudgment.invalid_iff
+#print axioms CnLaw.AdministrativeJudgment.failed_request
+#print axioms CnLaw.AdministrativeJudgment.outside_iff
+#print axioms CnLaw.AdministrativeJudgment.major_harm_iff
+#print axioms CnLaw.AdministrativeJudgment.independent_ground
+#print axioms CnLaw.AdministrativeJudgment.procedural_iff
+#print axioms CnLaw.AdministrativeJudgment.annul_iff
+#print axioms CnLaw.AdministrativeJudgment.substantial_damage

@@ -1194,3 +1194,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Does a slight administrative delay always prevent annulment?
+
+Suppose the plaintiff seeks annulment, the original act still has content open to annulment and the only violation is procedural. Exclude major and manifest illegality, serious harm to state or public interests from annulment, and special routes such as variation. A slight processing delay with no actual impact on the plaintiff’s rights leads to a declaration of unlawfulness without annulment. Actual impact defeats that exception even for a slight delay. Denying a legally protected hearing and substantially impairing that right leads to annulment in whole or in part. This [rule check](legal-mapping.md#annulment-declaration-of-unlawfulness-and-declaration-of-invalidity) under Arts. 70, 74 and 75 of the Administrative Litigation Law sets no numerical cutoff for a slight delay.
