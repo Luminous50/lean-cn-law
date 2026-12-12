@@ -1761,3 +1761,14 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 549 条：债务人向受让人的抵销依据（先于/同时到期或同一合同）、到期比较悬崖、抵销金额守恒 | `SetoffWindow`, `canAssertSetoffAgainstAssignee`, `setoffExtinguishedAmount`, `remainingDebtorClaim`, `remainingAssignedDebt` | `art549_earlier_or_same_due_allows_setoff`, `art549_same_contract_allows_later_due_setoff`, `art549_later_due_without_same_contract_bars_setoff`, `art549_setoff_gate_iff`, `art549_setoff_concrete_threestate`, `art549_setoff_amount_conserved`, `art549_no_setoff_without_eligibility`, `art549_setoff_amount_concrete` |
 
 **建模边界：**期间按自然整日序数近似（与 `CivilTimeLimits.lean`、`DivorceCoolingOff.lean` 口径一致），"通知到达日当日即发生清偿对象切换"为本模块口径；转让通知的形式与到达认定（第 137 条）、债权转让合同自身效力、部分/多重转让顺位、第 550 条履行费用负担及抵销权行使方式（第 568 条第 2 款）属外部核定。与同批 `StatutoryOffset.lean`（第 568–569 条一般抵销）分工：第 549 条为转让场景特别抵销权，两模块条文不重叠；与既有 `AssignedClaimSetoff.lean`（第 549 条证据待核式依据判断）接口不同、结论一致、互为补充；`MortgagePriority.lean`/`SuretyshipContract.lean` 中"债权转让"为负面范围声明。
+## 《工伤保险条例》第20条　工伤认定决定期限（`CnLaw/Semantics/WorkInjuryDecisionPeriod.lean`）
+
+沿用仓内[第17条节录](../corpus/work_injury_regulation_article_17.md)和[第35条节录](../corpus/work_injury_regulation_article_35.md)的版本（国务院令第586号修订，2011年1月1日起施行）。第20条原文另据[国家行政法规库](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610)核对，见模块开头。
+
+| 条款 | 核验规则 | 定理 |
+|---|---|---|
+| 第1、2款 | 社会保险行政部门自受理起一般有60日作出决定。事实清楚且权利义务明确时为15日。无中止且经过16日仍未决定，仅后一类超期。 | `limit_cases`、`day_sixteen` |
+| 第3款 | 必须以司法机关或有关行政主管部门的结论为依据时，仅扣除该结论尚未作出期间。扣除后恰满15日或60日仍在期内，再过一个计入期限的日子即超期。 | `overdue_eq`、`last_day`、`next_day`、`fully_suspended` |
+| 第1至3款的输入校验 | 任一明确性判断、计时终点或中止情况未知，或中止日数超过经过日数，`overdue` 返回 `none`（待核）。 | `pending_review_iff` |
+
+`Endpoint` 记录受理至核验日（未决定）或实际决定日的经过日数。`Suspension` 由外部核实，汇总截至该终点已结束和仍在持续的法定中止期间，重叠日只计一次。模型不推算日历起讫、节假日顺延，也不核验第17条申请期限或第20条第1款的书面通知义务。

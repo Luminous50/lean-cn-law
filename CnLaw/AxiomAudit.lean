@@ -2781,3 +2781,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+-- 《工伤保险条例》第二十条
+#print axioms CnLaw.Semantics.WorkInjuryDecisionPeriod.limit_cases
+#print axioms CnLaw.Semantics.WorkInjuryDecisionPeriod.pending_review_iff
+#print axioms CnLaw.Semantics.WorkInjuryDecisionPeriod.overdue_eq
+#print axioms CnLaw.Semantics.WorkInjuryDecisionPeriod.last_day
+#print axioms CnLaw.Semantics.WorkInjuryDecisionPeriod.next_day
+#print axioms CnLaw.Semantics.WorkInjuryDecisionPeriod.fully_suspended
+#print axioms CnLaw.Semantics.WorkInjuryDecisionPeriod.day_sixteen
