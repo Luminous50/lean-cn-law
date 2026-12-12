@@ -1067,6 +1067,10 @@ For the same approved award in continuous payment, the foundation pension method
 
 With a provincial benchmark of RMB 40,000, exactly 4,000,000 fen of qualifying catalogue payments in the 12 months before application does not meet this ground. A total of 4,000,001 fen does. A total of 3,999,999 eligible fen plus 2 fen outside the catalogue still does not meet it. Missing material facts require review. This verifies the rule without finding a legislative defect or deciding other grounds. [Provision, model and checked examples](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/legal-mapping.md#personal-pension-withdrawals-on-the-medical-expense-ground)
 
+## Direct suits after termination of labor payment order proceedings
+
+Consider CNY 20,000 in wage arrears after a court ruling terminates payment order proceedings. If the worker applied under the Labor Contract Law and sues directly over the dispute, the court must advise arbitration first. If the worker applied with a mediation agreement after the employer missed its deadline and sues directly on that agreement, the court must accept the suit. Missing facts require review. [Provisions and proofs](legal-mapping.md#direct-suits-after-termination-of-labor-payment-order-proceedings)
+
 ## Labor Arbitration Finality Uses a Per-Item Cap
 
 This verifies the existing rule. At a local monthly minimum wage of CNY 2,000, awards of CNY 24,000 in wages and CNY 18,000 in economic compensation both meet the finality amount condition, despite totaling CNY 42,000. An individual item one fen above CNY 24,000 fails the amount condition. [Provisions, proofs and scope](legal-mapping.md#per-item-amount-cap-for-final-labor-arbitration-awards)

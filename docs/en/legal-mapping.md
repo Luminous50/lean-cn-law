@@ -1527,6 +1527,17 @@ The pinned edition was issued on 13 July 2025. The corpus runs from the document
 
 **Checked examples.** Assume a provincial benchmark of RMB 40,000 (4,000,000 fen). Qualifying personal payments of 4,000,000 fen do not meet this ground. An extra fen brings the total to 4,000,001 and meets it. With 3,999,999 eligible fen and 2 fen outside the catalogue, this ground is not met even though the amounts together exceed the benchmark. This verifies the stated rule and does not add a legislative defect or decide other grounds, such as unemployment benefits or minimum living assistance, or final approval. [Lean model and examples](../../CnLaw/Semantics/PersonalPensionMedicalExpenses.lean) · [Issue #319](https://github.com/lean-cn-law/lean-cn-law/issues/319)
 
+## Direct suits after termination of labor payment order proceedings
+
+Article 13(2)–(3) of the [SPC Labor Dispute Interpretation (I)](../../corpus/labor_dispute_interp1.md) (Fa Shi [2020] No. 26, effective 1 January 2021) requires a court ruling terminating the payment order proceedings followed by a direct suit by the worker. The [Lean model](../../CnLaw/Semantics/LaborPaymentOrder.lean) distinguishes the actual grounds for the application.
+
+| Grounds for the payment order application | Basis of suit and court response | Necessary and sufficient conditions |
+|---|---|---|
+| [Labor Contract Law](../../corpus/labor_contract_law.md) (2012 revision), Art. 30(2), unpaid or underpaid remuneration | For a suit over the labor dispute, the court must tell the worker to apply to a labor dispute arbitration body first. | `arbitration_iff` |
+| [Labor Dispute Mediation and Arbitration Law](../../corpus/labor_arbitration_law.md) (effective 1 May 2008), Art. 16, where the worker presented a mediation agreement covering wage arrears, work injury medical expenses, economic compensation or damages after the employer failed to perform by the agreed deadline | The court must accept a suit based on that same agreement. | `acceptance_iff` |
+
+`pending_iff` leaves missing or unmet conditions for review, including a lapsed order without confirmation of the termination ruling or a suit on a different agreement. This implies no refusal to hear the case. The model requires a positive amount and flags zero for review (`zero_pending`). Amounts from one fen upward give the same result for fixed facts (`positive_amount_irrelevant`). See `same_wage_arrears_20000` for both routes at CNY 20,000 (2,000,000 fen). The model excludes acceptance of the initial application under paragraph 1, grounds for termination and the merits.
+
 ## Per-Item Amount Cap for Final Labor Arbitration Awards
 
 The Labor Dispute Mediation and Arbitration Law was promulgated by Presidential Order No. 80 and took effect on May 1, 2008. This contribution reuses the existing corpus. MOHRSS Order No. 33 was promulgated on May 8, 2017, and took effect on July 1, 2017, repealing Order No. 2 on that date. All 81 articles of Order No. 33 are included, using the Shanghai human resources bureau's official reprint cross-checked against the ministry's China Employment Network reprint. [Statutory corpus](../../corpus/labor_arbitration_law.md) · [Arbitration rules corpus](../../corpus/labor_arbitration_case_rules.md) · [Shanghai reprint](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388307.html) · [Ministry reprint](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356204.shtml)
