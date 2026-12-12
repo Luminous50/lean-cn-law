@@ -1148,6 +1148,18 @@ The 2012 revision of the Labor Contract Law took effect on July 1, 2013. Article
 | Interim Provisions Art. 27 | Workers presented as contractors or outsourced staff but found to be used in the form of labor dispatch count in both numerator and denominator. Genuine outsourcing counts in neither. The model does not classify the work arrangement. Unverified evidence or headcount is not treated as zero. | `Counts.dispatched`, `art27_counts_both`, `genuine_outsourcing_irrelevant`, `ordinary_needs_counts` |
 
 With 90 direct hires and 10 dispatched workers, `10/100 = 10%` is within the cap. One more dispatched worker, including a nominally outsourced worker found to be dispatched, gives `11/101 > 10%`. One more genuinely outsourced worker leaves the ratio at `10/100`. The theorem `at_cap_then_one_more` proves that at any positive workforce exactly at the cap, one further worker counted under Article 27 breaches it if direct headcount stays fixed. Article 25 also addresses temporary, auxiliary and substitute positions. The model checks only the ratio, not job classification, contracts, sanctions or case-specific liability. This verifies existing rules and adds neither a defect finding nor a proposed amendment. [Lean model](../../CnLaw/Semantics/LaborDispatchRatio.lean) · [MOHRSS Labor Relations Department Q&A](https://rst.ln.gov.cn/rst/zxzx/ldgx/2C16CCA86098493D85AE5710378542C6/index.shtml) · [Issue #304](https://github.com/lean-cn-law/lean-cn-law/issues/304)
+
+---
+
+## May the agency terminate the contract if a returned worker refuses a new assignment?
+
+Article 15 of the [Interim Provisions on Labor Dispatch](../../corpus/labor_dispatch_interim_rules.md) ([MOHRSS Order No. 22](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229555505969637.pdf), promulgated January 24, 2014, effective March 1, 2014) requires a return under Article 12. The [model](../../CnLaw/Semantics/LaborRedispatch.lean) assumes the Provisions apply, the contract remains in force and the agency has offered a new assignment. First establish whether the return was lawful, including Article 13 protections, how the offer compares with the agreed contract terms as a whole and what the worker communicated. Leave unresolved facts for review.
+
+- Without a lawful Article 12 return or without refusal, Article 15 gives no determination (`outside_iff`).
+- Following such a return and refusal, paragraph 1 allows the agency to terminate if the terms are maintained or improved (`may_iff`). If terms are reduced, paragraph 2 bars termination on this ground (`prohibition_iff`) unless the worker requests termination (`exception_iff`). Refusal alone does not constitute a request. The exception removes this bar. It establishes neither unilateral authority for the agency nor actual termination.
+
+With all other terms unchanged, assume a lawful Article 12 return and refusal without a termination request. A monthly pay cut from CNY 6000 to 5999 bars termination on this ground. Maintaining CNY 6000 or raising pay to CNY 6000.01 permits it. The exception applies if the worker refuses the CNY 5999 offer and requests termination. `pay_boundary` covers all positive monthly amounts in integer fen and `acceptance` checks these four cases. Other grounds, Article 14 notice and Article 17 economic compensation require separate assessment. [Issue #676](https://github.com/lean-cn-law/lean-cn-law/issues/676)
+
 ---
 
 ## Civil Code Co-Ownership Disposal & Preemptive Right Rules (`CnLaw/Semantics/CoOwnershipPreemption.lean`)

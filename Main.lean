@@ -48,6 +48,18 @@ private def showEmployeePensionPaymentMonths : IO Unit := do
       | throw (IO.userError "职工个人账户养老金算例应命中计发月数表")
     IO.println s!"    - 账户储存额 139,000 元，已核定 {years} 周岁：计发月数 {r.paymentMonths}，月标准 {formatExactFen r.balanceFen r.paymentMonths}。"
 
+open CnLaw.Semantics.LaborRedispatch in
+private def showRedispatch : IO Unit := do
+  let describe := fun (result : Outcome) => match result with
+    | .outsideArt15 => "不适用第15条"
+    | .agencyMayTerminate => "派遣单位可以据此解除"
+    | .agencyMayNotTerminate => "派遣单位不得据此解除"
+    | .workerRequestException => "适用第二款但书"
+  let checkPay := payOnly ⟨600000, by decide⟩
+  IO.println "《劳务派遣暂行规定》第15条：依第12条合法退回后拒绝重新派遣，原月薪6000元，其他条件不变"
+  IO.println s!"    - 劳动者未提出解除，降至5999元：{describe (checkPay ⟨599900, by decide⟩ false)}；维持6000元：{describe (checkPay ⟨600000, by decide⟩ false)}；提高至6000.01元：{describe (checkPay ⟨600001, by decide⟩ false)}"
+  IO.println s!"    - 降至5999元且劳动者提出解除：{describe (checkPay ⟨599900, by decide⟩ true)}"
+
 open CnLaw.Semantics.LaborDispatchRatio in
 private def showDispatchRatio : IO Unit := do
   let atCap : Counts := ⟨90, 10, 0, 0⟩
@@ -609,6 +621,7 @@ def main : IO Unit := do
 
   showEmployeePensionPaymentMonths
   showDispatchRatio
+  showRedispatch
   IO.println "《民法典》第301/305-306条按份共有处分门槛与优先购买权分层期限"
   IO.println s!"    - 100份中66份 vs 67份处分: {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 66, 100, 0, 0⟩} vs {CnLaw.Semantics.CoOwnershipPreemption.isDisposalApproved ⟨.byShares, false, false, 67, 100, 0, 0⟩}"
   IO.println s!"    - 第306条二人竞合按40:20比例分30份: {repr (CnLaw.Semantics.CoOwnershipPreemption.allocateCompetingPreemption 30 40 20)}"

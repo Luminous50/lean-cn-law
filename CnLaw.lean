@@ -179,6 +179,7 @@ import CnLaw.Semantics.LaborContract
 import CnLaw.Semantics.LaborDispatchRatio
 import CnLaw.Semantics.LaborDispute
 import CnLaw.Semantics.LaborOvertime
+import CnLaw.Semantics.LaborRedispatch
 import CnLaw.Semantics.LandAppreciationTail
 import CnLaw.Semantics.LeaseTerms
 import CnLaw.Semantics.LegacyAcceptance

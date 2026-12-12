@@ -1148,6 +1148,18 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 | 暂行规定第 27 条 | 以承揽、外包等名义但已查明按派遣用工形式使用的人员，同时计入分子和分母。真正外包人员不计入。模型不认定外包性质，证据或人数未核定时不把未知人数当作零。 | `Counts.dispatched`、`art27_counts_both`、`genuine_outsourcing_irrelevant`、`ordinary_needs_counts` |
 
 90 名直签加 10 名派遣为 `10/100 = 10%`，未超限。增 1 名派遣（包括另 1 名已查明实为派遣的名义外包人员）是 `11/101 > 10%`。如额外 1 人属于真正外包，仍为 `10/100`。`at_cap_then_one_more` 证明任何正用工总量恰达上限时，同一单位直签人数不变，增加 1 名按第 27 条计入的派遣人员即超限。第 25 条也涉及岗位“三性”限制，但模型仅核验比例，不判断岗位、合同、处罚或个案责任。这是现行规则核验，不新增缺陷或修法建议。 [Lean 模型](../CnLaw/Semantics/LaborDispatchRatio.lean) · [人社部劳动关系司答记者问](https://rst.ln.gov.cn/rst/zxzx/ldgx/2C16CCA86098493D85AE5710378542C6/index.shtml) · [议题 #304](https://github.com/lean-cn-law/lean-cn-law/issues/304)
+
+---
+
+## 退回后拒绝重新派遣，派遣单位能否解除劳动合同？
+
+[《劳务派遣暂行规定》](../corpus/labor_dispatch_interim_rules.md)（[人社部令第 22 号](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229555505969637.pdf)，2014 年 1 月 24 日公布，3 月 1 日起施行）第 15 条以第 12 条退回为前提。[模型](../CnLaw/Semantics/LaborRedispatch.lean)限于本规定适用、劳动合同仍有效且已有重新派遣方案的情形。须先核定退回合法性（含第 13 条保护限制）、方案与劳动合同约定条件的整体比较及劳动者意思。事实未明时暂不输入。
+
+- 不属于第 12 条规定的合法退回，或劳动者未拒绝方案，第 15 条不提供判断依据（`outside_iff`）。
+- 依第 12 条合法退回且劳动者拒绝时，条件维持或提高，派遣单位依第一款可以解除（`may_iff`）。条件降低，依第二款不得据此解除（`prohibition_iff`），但劳动者提出解除的除外（`exception_iff`）。拒绝本身不等于提出解除。但书只排除该款禁止，不能据此推导派遣单位有单方解除权或合同已解除。
+
+其他条件不变，依第 12 条合法退回后拒绝重新派遣且劳动者未提出解除，原月薪 6000 元降至 5999 元时不得据此解除，维持 6000 元或提高至 6000.01 元时可以解除。降至 5999 元且劳动者拒绝并提出解除时适用但书。`pay_boundary` 覆盖任意正整数分月薪，`acceptance` 核对上述四例。其他解除依据、第 14 条通知和第 17 条经济补偿另行判断。[议题 #676](https://github.com/lean-cn-law/lean-cn-law/issues/676)
+
 ---
 
 ## 《民法典》按份共有处分与优先购买权分层规则（`CnLaw/Semantics/CoOwnershipPreemption.lean`）

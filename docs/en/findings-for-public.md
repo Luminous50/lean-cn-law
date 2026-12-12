@@ -1021,6 +1021,13 @@ In the hypothetical 75-day delay, the same 27 March declaration has opposite out
 
 This verifies the existing rule. With 90 direct hires and 10 dispatched workers, the ratio is exactly 10%. Adding one dispatched worker raises it to 11/101, above the cap. Nominally outsourced staff found to be dispatched count in both numerator and denominator. Genuine outsourcing is excluded, and statutory ratio exemptions are treated separately. [Provisions, proofs and scope](legal-mapping.md#labor-dispatch-10-cap-and-article-25-exemptions)
 
+---
+
+## Does refusing a new assignment amount to requesting termination?
+
+Establish the two facts separately. After a lawful return under Article 12 of the [Interim Provisions on Labor Dispatch](../../corpus/labor_dispatch_interim_rules.md), suppose the worker refuses a new assignment without requesting termination. With all other terms unchanged, a monthly pay cut from CNY 6000 to 5999 bars the agency from terminating on this ground under Article 15(2). Maintaining CNY 6000 or raising pay to CNY 6000.01 permits termination under Article 15(1). If the worker refuses the CNY 5999 offer and requests termination, the paragraph 2 exception applies. This alone gives the agency no unilateral authority. When several terms change, assess the overall terms first. [Model and proofs](../../CnLaw/Semantics/LaborRedispatch.lean)
+
+
 ## Construction Interpretation (II), Article 10: recalculating the price in Typical Case 3
 
 Fa Shi [2026] No. 12 gives the court discretion to use proportional pricing after a fixed-total-price contract is terminated, where the completed work meets the quality requirements and the parties have no applicable pricing terms and have been unable to agree. The Supreme People's Court's summary of Typical Case 3 reports a fixed contract total of RMB 89 million and an adopted ratio of 83.5%, giving a completed-work price of RMB 74.315 million. The appraisal values were published as approximations, so the replay uses the adopted ratio. The public summary gives no first-instance acceptance date or specific amounts for outstanding principal, prior payments or interest. A separate synthetic example checks the effective-date cutoff. [Official Interpretation](https://www.court.gov.cn/fabu/xiangqing/504221.html) · [SPC Typical Case 3](https://www.court.gov.cn/zixun/xiangqing/504211.html) · [Replay script](../../scripts/judgments/construction_termination_price.lean)

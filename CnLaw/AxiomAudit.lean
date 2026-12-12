@@ -379,6 +379,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborDispatchRatio.at_cap_then_one_more
 #print axioms CnLaw.Semantics.LaborDispatchRatio.acceptance
 
+#print axioms CnLaw.Semantics.LaborRedispatch.outside_iff
+#print axioms CnLaw.Semantics.LaborRedispatch.may_iff
+#print axioms CnLaw.Semantics.LaborRedispatch.prohibition_iff
+#print axioms CnLaw.Semantics.LaborRedispatch.exception_iff
+#print axioms CnLaw.Semantics.LaborRedispatch.pay_boundary
+#print axioms CnLaw.Semantics.LaborRedispatch.acceptance
+
 -- Standard-hours overtime (Labor Law Art. 44 and MOHRSS Notice [2025] No. 2)
 #print axioms CnLaw.Semantics.LaborOvertime.notice_divisors
 #print axioms CnLaw.Semantics.LaborOvertime.unavailable_iff
