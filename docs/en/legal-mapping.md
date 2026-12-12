@@ -5413,3 +5413,18 @@ Corpus source: `corpus/civil_code_family.md` (Art. 1087, lines 227 and 229; quot
 | `Option Nat` isolation and 1-fen-precision concrete examples | `DivorceDivisionCase` | `art1087_total_none_undetermined`, `art1087_agreement_missing_shares_undetermined`, `art1087_judgment_missing_shares_undetermined`, `art1087_agreement_and_conservation_concrete`, `art1087_court_tilt_and_land_right_concrete` |
 
 **Scope boundaries:** Orthogonal to `HiddenCommonPropertyPenalty.lean` (Art. 1092) and `SpousalProperty.lean` (Arts. 1062/1063/1065). Not modeled: discretionary tilt percentages, revocation of divorce property agreements (Family Interp 1 Art. 70), or valuation methods for rural land contract management rights.
+
+---
+
+## Civil Code Family Interpretation (I): Child-Support Increase Grounds (`CnLaw/Semantics/CivilCommercial/Family/CustodySupportModification.lean`)
+
+Corpus source: `corpus/civil_code_family_interp1.md` (Art. 58, lines 211, 213, 215, and 217; quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 58 lead-in: ability-to-pay prerequisite, strict increase requirement, and necessary conditions for support | `evalSupportModification` | `art58_lacks_ability_not_supported`, `art58_non_increase_rejected`, `art58_supported_implies_ability_and_increase` |
+| Art. 58(1)-(3): disjunctive sufficiency of three statutory grounds, exact-equality non-trigger, and event-flag requirement | `ground1Met`, `ground2Met` | `art58_ground1_sufficient`, `art58_ground2_sufficient`, `art58_ground3_sufficient`, `art58_no_ground_not_supported`, `art58_illness_flag_false_blocks_ground2`, `art58_ground1_exact_equality_insufficient` |
+| Increase-delta conservation and local living shortfall conservation invariants | `increaseDeltaFen`, `livingShortfallFen` | `art58_increase_delta_conserved`, `art58_living_shortfall_conserved` |
+| `Option` isolation and 1-fen-precision concrete examples | `SupportModCase`, `SupportModVerdict` | `art58_ability_none_undetermined`, `art58_original_none_undetermined`, `art58_requested_none_undetermined`, `art58_ground1_and_ground2_concrete`, `art58_ability_ground3_and_none_concrete` |
+
+**Scope boundaries:** Orthogonal to `ChildSupportRatio.lean` (Art. 49). Not modeled: asset verification of parental ability to pay, case-by-case determination of other justified reasons under Art. 58(3), or discretionary sizing of the increase amount.
