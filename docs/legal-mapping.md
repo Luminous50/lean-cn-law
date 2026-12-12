@@ -528,6 +528,16 @@
 
 <!-- phase:v0.3 -->
 
+## 未满16周岁招用禁令与文体例外
+
+[《禁止使用童工规定》](https://xzfg.moj.gov.cn/front/law/detail?LawID=604)（国务院令第364号，2002年12月1日起施行）[官本快照](../corpus/child_labor_prohibition.md) · [ChildLaborHiring.assess](../CnLaw/Semantics/ChildLaborHiring.lean)
+
+- 第2条第1款。限已确认的用人单位招用行为。招用时周岁未知待核，已满16周岁仅退出本项核验（`age_unknown`、`age_at_least_sixteen`）。
+- 第13条第1款第一句。未满16周岁时，文艺或体育单位、专业文艺工作者或运动员、父母或者其他监护人同意三项中任一明确不成立，招用即受禁令约束（`underage_prohibited_iff`）。单位、岗位及同意事实由外部核定。
+- 第13条第1款第二句。例外成立后，身心健康、接受义务教育的权利均获保障才通过本项核验。任一明确未落实，单列保障义务违反（`compliant_iff`、`safeguards_breached_iff`）。各阶段无已知否定且必要事实不齐时待核（`underage_pending_iff`）。餐厅服务员与专业运动员对照见 `restaurant_and_athlete`。
+
+不判断介绍就业、个体经营、具体招用办法、第13条第2款教育实践与培训或处罚。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

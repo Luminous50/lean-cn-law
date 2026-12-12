@@ -2615,6 +2615,8 @@ import CnLaw
 -- Integrated from PR #381
 #print axioms CnLaw.Generated.women_workers_protection_numbering_ok
 #print axioms CnLaw.Generated.women_workers_protection_increasing_ok
+#print axioms CnLaw.Generated.child_labor_prohibition_numbering_ok
+#print axioms CnLaw.Generated.child_labor_prohibition_increasing_ok
 #print axioms CnLaw.Semantics.BreastfeedingProtection.unknown_worker_needs_review
 #print axioms CnLaw.Semantics.BreastfeedingProtection.unknown_nursing_facts_need_review
 #print axioms CnLaw.Semantics.BreastfeedingProtection.outside_scope
@@ -2781,3 +2783,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+#print axioms CnLaw.Semantics.ChildLaborHiring.age_unknown
+#print axioms CnLaw.Semantics.ChildLaborHiring.age_at_least_sixteen
+#print axioms CnLaw.Semantics.ChildLaborHiring.underage_prohibited_iff
+#print axioms CnLaw.Semantics.ChildLaborHiring.compliant_iff
+#print axioms CnLaw.Semantics.ChildLaborHiring.safeguards_breached_iff
+#print axioms CnLaw.Semantics.ChildLaborHiring.underage_pending_iff
+#print axioms CnLaw.Semantics.ChildLaborHiring.restaurant_and_athlete

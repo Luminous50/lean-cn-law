@@ -1892,6 +1892,25 @@
       "bytes": 7120,
       "lines": 107,
       "document_number": "中华人民共和国国务院令第619号"
+    },
+    {
+      "id": "child_labor_prohibition",
+      "local_file": "corpus/child_labor_prohibition.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=604",
+      "title_zh": "禁止使用童工规定",
+      "title_en": "Provisions on the Prohibition of Child Labor",
+      "norm_level": "adminRegulation",
+      "enacted_date": "2002-09-18",
+      "amended_date": "2002-10-01",
+      "effective_date": "2002-12-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "7929bfd2a46ff2e937fb247ff6d322c2a2f8a66f5b55ffe151e2a83de34d2cf0",
+      "bytes": 6531,
+      "lines": 61,
+      "document_number": "中华人民共和国国务院令第364号"
     }
   ],
   "historical_editions": [

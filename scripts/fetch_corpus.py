@@ -1330,6 +1330,27 @@ SPECS.extend([
         ),
         document_number="中华人民共和国国务院令第619号",
     ),
+    CorpusSpec(
+        id="child_labor_prohibition",
+        local_file="child_labor_prohibition.md",
+        lawrefbook_path="",
+        china_law_path="",
+        title_zh="禁止使用童工规定",
+        title_en="Provisions on the Prohibition of Child Labor",
+        norm_level="adminRegulation",
+        enacted_date="2002-09-18",
+        amended_date="2002-10-01",
+        effective_date="2002-12-01",
+        expected_start_article=1,
+        official_source=OfficialSource(
+            url="https://xzfg.moj.gov.cn/front/law/detail?LawID=604",
+            body_selector="class:law-chapter",
+            start_marker="(2002年9月18日",
+            end_marker="第十四条",
+            expected_text_sha256="e7cf4d959f060139d766985c3914f1145cab5c7a5bfc806455694b01945006d3",
+        ),
+        document_number="中华人民共和国国务院令第364号",
+    ),
 ])
 
 

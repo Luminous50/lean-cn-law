@@ -17,6 +17,7 @@ import CnLaw.Generated.BankruptcyPendingCases
 import CnLaw.Generated.BeneficialOwnershipMeasures
 import CnLaw.Generated.BoundaryWitnesses
 import CnLaw.Generated.BridePriceRules
+import CnLaw.Generated.ChildLaborProhibition
 import CnLaw.Generated.CivilCodeContractGeneralInterp
 import CnLaw.Generated.CivilCodeContracts
 import CnLaw.Generated.CivilCodeFamily
@@ -118,6 +119,7 @@ import CnLaw.Semantics.BankruptcyDraft20260828
 import CnLaw.Semantics.BeneficialOwnership
 import CnLaw.Semantics.BreastfeedingProtection
 import CnLaw.Semantics.BusinessEntertainmentAdjustment
+import CnLaw.Semantics.ChildLaborHiring
 import CnLaw.Semantics.CivilCodeSupplement
 import CnLaw.Semantics.CivilProcedureAndCompensation
 import CnLaw.Semantics.CivilTimeLimits

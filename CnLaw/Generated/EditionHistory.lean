@@ -14,6 +14,7 @@ def versions : List Version := [
   ⟨"bankruptcy_pending_cases", "bankruptcy_pending_cases", "182da7523f5f69d0093002308d2dfc002185d92d6abaef13770adbaeef5e9de7", 20070601, none⟩,
   ⟨"beneficial_ownership_measures", "beneficial_ownership_measures", "38cc3aafbfa4605f6e1b92bf10385f4864b54e90ae259eca4cb19eccfe6fb425", 20241101, none⟩,
   ⟨"bride_price_rules", "bride_price_rules", "f36d2b6017fba3b17f2946870a7e9348947f01425528120204aa45bb61590067", 20240201, none⟩,
+  ⟨"child_labor_prohibition", "child_labor_prohibition", "7929bfd2a46ff2e937fb247ff6d322c2a2f8a66f5b55ffe151e2a83de34d2cf0", 20021201, none⟩,
   ⟨"civil_code_contract_general_interp", "civil_code_contract_general_interp", "9a15da3cb76ee45cdd967d18c28cf3222a7fec0cf07752fb5486e3a29249e7d8", 20231205, none⟩,
   ⟨"civil_code_contracts", "civil_code_contracts", "364c933616570b699df229b796c8f6aa85d89587c9963d4c97fba6b80aa97363", 20210101, none⟩,
   ⟨"civil_code_family", "civil_code_family", "ad1407cfa0907d6dce6ffe3e2b5d56a5bcfdd6f73c8c6b6dd9e911c3682e378c", 20210101, none⟩,

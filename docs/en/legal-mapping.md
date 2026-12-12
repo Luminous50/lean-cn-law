@@ -528,6 +528,16 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Hiring under age 16 and the arts and sports exception
+
+[Provisions on the Prohibition of Child Labor](https://xzfg.moj.gov.cn/front/law/detail?LawID=604) (State Council Order No. 364, effective 1 December 2002) · [Official text](../../corpus/child_labor_prohibition.md) · [ChildLaborHiring.assess](../../CnLaw/Semantics/ChildLaborHiring.lean)
+
+- Article 2(1). The model assumes hiring by a covered employer. Unknown age at hiring requires review. From the 16th birthday, this check is out of scope (`age_unknown`, `age_at_least_sixteen`).
+- Article 13(1), first sentence. For a person under 16, hiring is prohibited if any of three conditions is known to fail. The employer must be an arts or sports organization, the role must be that of a professional artist or athlete, and a parent or other guardian must consent. These facts are assessed externally (`underage_prohibited_iff`).
+- Article 13(1), second sentence. Once the exception applies, the employer must protect both physical and mental health and the right to compulsory education. A known failure of either duty is reported separately (`compliant_iff`, `safeguards_breached_iff`). At each stage, missing facts require review if no condition at that stage is known to fail (`underage_pending_iff`). See `restaurant_and_athlete` for the comparison.
+
+The model excludes job placement, self-employment, detailed hiring procedures, educational practice and training under Article 13(2), and penalties.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

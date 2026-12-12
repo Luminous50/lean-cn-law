@@ -76,6 +76,7 @@ MODULE_NAMES: Dict[str, str] = {
     "enterprise_annuity_measures": "EnterpriseAnnuityMeasures",
     "annual_leave_regulation": "AnnualLeaveRegulation",
     "women_workers_protection": "WomenWorkersProtection",
+    "child_labor_prohibition": "ChildLaborProhibition",
     "annual_leave_measures": "AnnualLeaveMeasures",
     "medical_leave_regulation": "MedicalLeaveRegulation",
     "gradual_retirement_decision": "GradualRetirementDecision",

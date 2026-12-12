@@ -114,6 +114,7 @@ class LaborSnapshotTests(unittest.TestCase):
         "public_institution_personnel_interp": 3,
         "enterprise_annuity_measures": 32,
         "women_workers_protection": 16,
+        "child_labor_prohibition": 14,
     }
 
     def test_occupational_annuity_paragraph_boundaries_and_dates(self):
