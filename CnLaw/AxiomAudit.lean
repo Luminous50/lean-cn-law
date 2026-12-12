@@ -2592,6 +2592,22 @@ import CnLaw
 #print axioms CnLaw.Semantics.EmployeePensionPaymentMonths.schedule_endpoints
 #print axioms CnLaw.Semantics.EmployeePensionPaymentMonths.same_balance_examples
 
+-- Social Insurance Law, Article 30.
+#print axioms CnLaw.Semantics.MedicalAdvance.scope_iff
+#print axioms CnLaw.Semantics.MedicalAdvance.excluded
+#print axioms CnLaw.Semantics.MedicalAdvance.no_duplicate
+#print axioms CnLaw.Semantics.MedicalAdvance.self_payment_irrelevant
+#print axioms CnLaw.Semantics.MedicalAdvance.unpaid_branches
+#print axioms CnLaw.Semantics.MedicalAdvance.review_iff
+#print axioms CnLaw.Semantics.MedicalAdvance.advance_iff
+#print axioms CnLaw.Semantics.MedicalAdvance.zero_assessment
+#print axioms CnLaw.Semantics.MedicalAdvance.zero_and_one_fen
+#print axioms CnLaw.Semantics.MedicalAdvance.actual_boundary
+#print axioms CnLaw.Semantics.MedicalAdvance.demand_iff
+#print axioms CnLaw.Semantics.MedicalAdvance.after_payment
+#print axioms CnLaw.Semantics.MedicalAdvance.provisions_pinned
+#print axioms CnLaw.Semantics.MedicalAdvance.acceptance
+
 -- Integrated from PR #380
 #print axioms CnLaw.Generated.social_insurance_fund_advance_measures_numbering_ok
 #print axioms CnLaw.Generated.social_insurance_fund_advance_measures_increasing_ok

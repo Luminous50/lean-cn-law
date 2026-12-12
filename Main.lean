@@ -140,6 +140,7 @@ private def showBreastfeedingProtection : IO Unit := do
 
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
+  CnLaw.Semantics.MedicalAdvance.demoOutput
   IO.println ""
   IO.println "======================================================================"
   IO.println "  lean-cn-law 中国法律 Lean 4 形式化核验与立法漏洞审计报告"

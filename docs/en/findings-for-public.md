@@ -829,6 +829,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Basic medical insurance advances after a third-party tort
+
+For eligible domestic care after a non-work injury, the third party refuses to pay its entire CNY 3,000 share. With no other exclusions, procedures complete and the local assessment also CNY 3,000, the fund advances CNY 3,000 even if the patient paid upfront. After disbursement, with full liability established and the patient still uncompensated, the agency demands CNY 3,000 from the third party. Prior full payment by that party leaves no advance due. [Lean](../../CnLaw/Semantics/MedicalAdvance.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
