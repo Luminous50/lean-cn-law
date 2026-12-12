@@ -68,8 +68,8 @@ import Init
   债权转让通知作为对债务人的意思表示，其到达后的生效时点即依本模块第 137 条非对话到达规则与数据电文
   规则判定。两模块条文不重叠、接口互补：转让通知是否到达、以何种形式作出属事实认定（`DebtAssignmentNotice.lean`
   以 `noticeArrivalDay : Option Nat` 承载），到达之后何时生效由本模块提供总则规则。
-- **vs `ContractPayment.lean` / `ContractTermination.lean`**：`ContractPayment.lean` 核验第 560–561 条
-  还款抵充，`ContractTermination.lean` 核验第 563–566 条解除权行使期限、通知解除与解除后果——均属合同
+- **vs `Contracts/Payment.lean` / `Contracts/Termination.lean`**：`Contracts/Payment.lean` 核验第 560–561 条
+  还款抵充，`Contracts/Termination.lean` 核验第 563–566 条解除权行使期限、通知解除与解除后果——均属合同
   履行与终止层规则，与本模块第 137 条（总则编意思表示生效时点）条文不重叠。第 565 条通知解除的到达生效
   以本模块到达规则为总则基座，两层各建其法、互不侵界。
 - **vs 同批 offer-withdrawal-priority（第 141 条）**：第 141 条撤回要求撤回通知在意思表示到达相对人前

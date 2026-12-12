@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Criminal.Sentencing.CriminalCommutationParole
+import CnLaw.Semantics.Criminal.Sentencing.CommutationParole
 
 /-!
 《刑法》（2023 年修正）第 65、66、99 条。见 corpus/criminal_law_general.md

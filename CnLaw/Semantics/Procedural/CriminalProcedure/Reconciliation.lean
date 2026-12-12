@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Criminal.GeneralProvisions.CriminalApplicability
+import CnLaw.Semantics.Criminal.GeneralProvisions.Applicability
 
 /-! 《刑事诉讼法》第288–290条与法释〔2021〕1号第587、590条。
 限公诉案件、本人参与、事实输入已核定的情形。 -/
