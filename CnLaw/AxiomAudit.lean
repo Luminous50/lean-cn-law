@@ -2853,3 +2853,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+
+-- 基本养老保险基金投资管理办法第41至43条
+#print axioms CnLaw.Semantics.BasicPensionFees.cap_iff
+#print axioms CnLaw.Semantics.BasicPensionFees.withinCaps_iff
+#print axioms CnLaw.Semantics.BasicPensionFees.zero_nav
+#print axioms CnLaw.Semantics.BasicPensionFees.zero_rate
+#print axioms CnLaw.Semantics.BasicPensionFees.at_caps
+#print axioms CnLaw.Semantics.BasicPensionFees.rejected_iff
+#print axioms CnLaw.Semantics.BasicPensionFees.total_at_limit
+#print axioms CnLaw.Semantics.BasicPensionFees.issued_caps
+#print axioms CnLaw.Semantics.BasicPensionFees.one_yuan_over

@@ -1837,3 +1837,9 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 137 条整体：四种形式规则互斥、同一表示不产生两个生效时点、生效时点锚定事实日、`none` 永不生效 | `effectiveDay`, `effectiveOn` | `art137_rule_isolation_concrete`, `art137_missing_fact_never_effective`, `art137_no_dual_effective_point`, `art137_effective_day_among_fact_days`, `art137_effective_on_iff` |
 
 **建模边界：**知道或者应当知道的个案认定、到达的具体认定标准（信箱投入、代收、领取等）、同一日内时分秒粒度的时点先后均属事实认定，由审理者核定，本模块以整日粒度近似并显式声明；第 138 条无相对人意思表示（表示完成时生效）与第 139 条公告方式（公告发布时生效）属相邻条文，不在本模块建模；第 141 条撤回时序由同批 offer-withdrawal-priority 专题核验；第 490–492 条合同成立方式与时点属备选池 formation-modes 专题；本模块只判定生效事件时点、不计算期间，知道之日作为第 152 条等期间起算事实与 `CivilTimeLimits.lean` 衔接；第 137 条位于总则编，语料为 `corpus/civil_code_general.md`，`DebtAssignmentNotice.lean` 头部列为未建模范围的转让通知到达时点认定由本模块补洞。
+
+## 基本养老保险基金托管费与投资管理费（`CnLaw/Semantics/BasicPensionFees.lean`）
+
+[《基本养老保险基金投资管理办法》](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201508/t20150824_1431696.htm)（国发〔2015〕48号，依第72条自2015年8月17日印发之日起施行）第41条以托管养老基金资产净值为基数，第42条以投资管理养老基金资产净值为基数。`asIssued` 分别取 1/2000 和 1/200。第43条允许国务院有关主管部门适时调整费率，`Rates` 接收外部核实的两项适用上限。
+
+限全年各自净值与费率恒定的情形。`withinCaps_iff` 证明每项均须满足「费用（分）× 正分母 ≤ 对应净值（分）× 分子」。`cap` 是满足该式的最大整分金额。零净值或零费率对应零金额上限。`rejected_iff` 证明任一项超过自身上限即不通过，不能以另一项节余抵销。这是分项规定的推论，不涉及变动净值计提、舍入政策或立法缺陷认定。

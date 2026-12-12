@@ -1128,3 +1128,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Can savings on one basic pension fund fee offset an excess on the other?
+
+Each fee must pass its own test. Under [Articles 41–43 of the Basic Pension Insurance Fund Investment Management Measures](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201508/t20150824_1431696.htm) as issued, assume the assets under custody and those under investment management each have a constant net value of CNY 100 million throughout the year. At annual ceilings of 0.05% and 0.5%, the limits are CNY 50,000 and CNY 500,000 respectively. Fees of CNY 50,001 and CNY 499,999 total exactly CNY 550,000, yet the custody fee exceeds its limit by CNY 1. Recalculate using the applicable ceilings after any adjustment by the competent authorities.
