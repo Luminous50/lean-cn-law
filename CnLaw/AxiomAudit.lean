@@ -2653,6 +2653,21 @@ import CnLaw
 #print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_adult_unqualified_none
 #print axioms CnLaw.Semantics.PersonalInjuryDamages.interp17_dependent_amounts_concrete
 
+-- 行政处罚当场决定与当场收缴
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.sources_live
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.deferred_iff
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.fine_iff
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.warning_iff
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.no_collection
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.collection_deferred_iff
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.art57_iff
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.art51_collection_iff
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.separation_iff
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.small_fine
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.enforcement_exception
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.refusal_iff
+#print axioms CnLaw.Semantics.AdministrativeOnSiteFine.citizen_101
+
 -- 《行政处罚法》追责时效分档、一事不再罚款与从旧兼从轻（第 29、36、37 条）
 #print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art36_two_year_discovery_cliff_concrete
 #print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art36_five_year_tier_discovery_cliff_concrete

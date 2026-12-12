@@ -908,6 +908,12 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Can an officer collect an RMB 101 fine on the spot?
+
+Under Articles 51, 53 and 67–70 of the [Administrative Penalty Law](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html) (2021 revision, effective 15 July 2021), assume conclusive facts, a statutory basis, no overriding law and a lawful on-site decision. If later enforcement poses no difficulty and the regional exception in Article 69 does not apply, the decision may be made on site while neither the deciding agency nor its officers may collect the fine themselves. This holds for fines above RMB 100 up to and including RMB 200 for citizens or RMB 3,000 for legal persons and other organizations (`separation_iff`).
+
+A citizen fined RMB 101 on site normally pays at a designated bank or electronically within fifteen days of receiving the written decision. If later enforcement would be difficult without immediate collection, the officer may collect on site (`citizen_101`) and must issue the prescribed special receipt. Without it the party may refuse payment on site. The fine remains due. These distinct powers reflect the separation of decision and collection.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

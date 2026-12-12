@@ -1661,6 +1661,15 @@ Corpus source: `corpus/personal_injury_interp.md` (Arts. 12, 14, 15, 16, 17). Po
 **Scope boundaries:** Income, consumption expenditure and monthly average wage standards are government statistics per Art. 22 and are supplied as explicit parameters; Art. 12(2) discretionary adjustments, Art. 17(2) support shares and annual caps, Art. 18 residence-based standard selection, the fact-finding point for age assessment, and Arts. 19-21 continued payment and periodic payment remain external determinations.
 ---
 
+## On-the-spot administrative decisions and fine collection (`CnLaw/Semantics/AdministrativeOnSiteFine.lean`)
+
+The [Administrative Penalty Law of the PRC](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html) was revised on 22 January 2021 and took effect on 15 July 2021 under Article 86. `sources_live` checks the recorded status of the provisions and both item paths in Article 68. The model covers a single warning or fine, measured in fen for fines.
+
+- Under Article 51, `mayDecide` requires conclusive facts and a statutory basis. It defers to other applicable statutory provisions. A warning carries no fine and zero is excluded. The ceiling is RMB 200 for a citizen and RMB 3,000 for a legal person or other organization.
+- Under Articles 53 and 67–69, `mayCollect` distinguishes eligibility from the procedure actually used. Collection requires a decision. Article 68 authorizes only enforcement officers following an actual Article 51 decision, for a lawful fine of up to RMB 100 or where later enforcement would be difficult without immediate collection. The Article 51 fine route returns `none` when another law provides otherwise. Other procedural requirements are checked externally.
+- Article 69 allows the agency and its officers to collect after an Article 51 or 57 fine decision if all three conditions hold. The area must be remote, on the water or difficult to reach, the party must face genuine difficulty paying at a designated bank or through an electronic payment system, and the party must request on-site collection. The Article 57 input assumes a lawful fine decision independent of Article 51 eligibility. Both forms of difficulty are external findings.
+- Under Article 70, `mayRefuseForReceipt` independently checks whether the collector issues the prescribed special receipt uniformly issued by the finance department of the State Council or of a provincial, autonomous region or directly administered municipal government. A receipt cannot confer collection authority. Payment deadlines and other grounds for refusal are outside the model.
+
 ## Administrative Penalty Law Limitation Tiers, One-Violation-One-Fine, and Old-New Leniency (`CnLaw/Semantics/AdministrativePenaltyLimitation.lean`)
 
 Corpus source: `corpus/administrative_penalty_law` (Arts. 29, 36, 37; 2021 revision). Positive rule verification (10 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
