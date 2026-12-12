@@ -2938,3 +2938,16 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_none_not_zero
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective
+
+-- Housing Provident Fund Regulations, Articles 16–18 (employee contributions).
+#print axioms CnLaw.HousingFund.regular_base
+#print axioms CnLaw.HousingFund.first_job
+#print axioms CnLaw.HousingFund.transfer_payday
+#print axioms CnLaw.HousingFund.transfer_earlier_iff
+#print axioms CnLaw.HousingFund.same_month_and_base_iff
+#print axioms CnLaw.HousingFund.amount_none_iff
+#print axioms CnLaw.HousingFund.amount_some_iff
+#print axioms CnLaw.HousingFund.endpoints
+#print axioms CnLaw.HousingFund.zero_base
+#print axioms CnLaw.HousingFund.one_fen
+#print axioms CnLaw.HousingFund.march_example
