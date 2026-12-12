@@ -2871,3 +2871,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_before_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_simultaneous_iff
 #print axioms CnLaw.Semantics.OfferWithdrawalPriority.art141_class_after_iff
+
+-- 港澳台受雇人员参保（两部门令第41号）
+#print axioms CnLaw.Semantics.HmtEmployeeInsurance.excluded
+#print axioms CnLaw.Semantics.HmtEmployeeInsurance.scope_pending
+#print axioms CnLaw.Semantics.HmtEmployeeInsurance.arrangement_priority
+#print axioms CnLaw.Semantics.HmtEmployeeInsurance.mayOmit_iff
+#print axioms CnLaw.Semantics.HmtEmployeeInsurance.three_required
+#print axioms CnLaw.Semantics.HmtEmployeeInsurance.all_required
+#print axioms CnLaw.Semantics.HmtEmployeeInsurance.terminated
+#print axioms CnLaw.Semantics.HmtEmployeeInsurance.election_pending

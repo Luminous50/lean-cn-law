@@ -1125,6 +1125,10 @@ Rule verification. With the schedule confirmed to apply and the same RMB 139,000
 
 This verifies the existing rule. An employer must provide two hours within working time each day for a worker breastfeeding both ten-month-old twins and must not extend her working hours or schedule night work. Breastfeeding one infant under one gives one hour. The model no longer triggers Article 9 protection once the infant turns one and no other infant qualifies. [Provisions, proofs and scope](legal-mapping.md#breastfeeding-work-schedules-and-time-for-multiple-births)
 
+## Employee insurance for residents of Hong Kong, Macao and Taiwan
+
+A Hong Kong resident who is a Chinese citizen is lawfully hired by a lawfully registered mainland employer. Assume no specific arrangement applies. If the employee keeps local social insurance in force, holds the relevant authorized body’s certificate and elects to forgo both schemes, only basic pension and unemployment insurance may be omitted. Employee basic medical, work injury and maternity coverage remain mandatory. A record of a terminated relationship alone leaves all five mandatory. [Order No. 41, Articles 1, 2(1), 11 and 12](https://www.nhsa.gov.cn/art/2019/11/30/art_104_6466.html) · [Lean example](../../CnLaw/Semantics/HmtEmployeeInsurance.lean)
+
 ## Ten Newly Proved Findings from the 300-Statute National Semantic Sweep
 
 During Stage III's multi-model semantic sweep across all 300 live PRC national laws (23,257 articles), followed by deterministic verbatim quotation checks and cross-model adversarial screening, ten representative statutory issues—every one independently surfaced by both reasoning models and confirmed as high-priority in blind adversarial screening—have been formally verified with Lean 4.36.0 counterexample and amendment-patch proofs (27 public theorems, zero `sorry`, standard axioms only):
