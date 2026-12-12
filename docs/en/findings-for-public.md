@@ -1220,3 +1220,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## What changes from age 17 to 18 with the same partial impairment?
+
+Under Articles 30–31 of the Administrative Penalty Law (2021 revision), consider a person with an intellectual disability whose ability to recognize their conduct was partly impaired but whose control was intact at the time of the violation. Assume all other penalty prerequisites are met and no special rules or independent grounds apply. At 17, a lighter or mitigated penalty is mandatory. Discretion under Article 31 cannot displace Article 30. At 18, the same relief is discretionary under these articles. Complete loss of control rules out a penalty at either age. Anyone under 14 is also exempt. This verifies a reading of the two rules together.

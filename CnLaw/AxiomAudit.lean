@@ -2665,6 +2665,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art29_single_fine_conservation
 #print axioms CnLaw.Semantics.AdministrativePenaltyLimitation.art37_apply_new_iff
 
+-- Administrative Penalty Law, Articles 30–31
+#print axioms CnLaw.Semantics.AdministrativePenaltyCapacity.noPenalty_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyCapacity.mustLessen_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyCapacity.mayLessen_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyCapacity.mustPenalize_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyCapacity.noRule_iff
+#print axioms CnLaw.Semantics.AdministrativePenaltyCapacity.age_capacity_boundaries
+
 -- 《工伤保险条例》第十五条第一款第（一）项48小时视同工伤悬崖与第十四条第（六）项上下班途中三要素（含第十六条第（一）项故意犯罪排除及法释〔2014〕9号第一条、第六条）
 #print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.forty_eight_hour_boundary_anchors
 #print axioms CnLaw.Semantics.WorkInjuryFortyEightHours.deemed_within_window_iff

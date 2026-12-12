@@ -1947,3 +1947,17 @@ Corpus source: `corpus/civil_code_contracts.md` (Art. 591; actual location line 
 | Art. 591(2): reasonable mitigation costs borne by the breaching party, `Option Nat` fallback, and breacher-burden conservation | `breacherMitigationCostFen`, `breacherTotalBurdenFen` | `art591_cost_some_passthrough`, `art591_cost_none_zero`, `art591_total_burden_conserved` |
 
 **Scope boundaries:** The determination of what counts as appropriate measures, the proof and finding of causation between the omission and the expansion, the factual fixing of loss and expansion amounts, and the reasonableness and amount of mitigation costs remain external factual determinations not modeled here. Division of labor with the same-batch `UnforeseeableDamagesCap` (Art. 584 foreseeability cap): Art. 584 sets the ceiling of the breaching party's liability, and this module performs the mitigation split within that ceiling; the two are sequential and do not overlap. Division of labor with the existing `ContractTermination` (Arts. 563-566): termination-right formation and consequences are modeled elsewhere, while this module presupposes that a breach has occurred and does not model termination. Art. 592 (both parties in breach / victim fault) is likewise outside this module. Amounts are in fen; dates are natural-day ordinals; Art. 591 contains no period rule, the period convention follows `CivilTimeLimits.lean` (Art. 201 next-day start, closed interval), and the Arts. 200-204 end-day rules are parameterized there as a `Calendar` input with no overlap here.
+
+## Age and capacity under Articles 30–31 of the Administrative Penalty Law
+
+`CnLaw/Semantics/AdministrativePenaltyCapacity.lean` follows the [2021 revision](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html), effective 15 July 2021 under Article 86. For an established violation, `assess` takes completed years of age and the established `State` at the time of conduct. Other prerequisites for a penalty are assumed satisfied. Special rules and independent grounds such as those in Articles 32–33 are excluded. Capacity grades apply only to persons with mental illness or intellectual disability. A lucid interval in intermittent mental illness has its own branch.
+
+| Provision | Combined effect | Necessary and sufficient conditions |
+| --- | --- | --- |
+| Art. 30, first part and Art. 31, sentence 1 | No penalty below 14 or if a covered person cannot recognize or control their conduct | `noPenalty_iff` |
+| Art. 30, second part | From 14 to below 18, a lighter or mitigated penalty is mandatory unless exempt above | `mustLessen_iff` |
+| Art. 31, sentence 3 | From 18, a lighter or mitigated penalty is discretionary for a covered person with at least one partially impaired capacity and neither entirely lost | `mayLessen_iff` |
+| Art. 31, sentence 2 | From 18, a penalty is required during a lucid interval in intermittent mental illness | `mustPenalize_iff` |
+| Limits of both articles | For other adults outside Article 31 or with both capacities intact outside the lucid interval branch, these articles leave the outcome open | `noRule_iff` |
+
+The articles do not expressly order overlapping grounds. The model tests exemptions before severity and subjects the lucid interval rule to age limits. `age_capacity_boundaries` checks ages 13, 14, 17 and 18. Orders to guardians concerning discipline, supervision and treatment, and the precise penalty are outside scope.
