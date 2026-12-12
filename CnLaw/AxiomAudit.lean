@@ -2938,3 +2938,20 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_none_not_zero
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective
+
+-- 国家医疗保障局令第2号第8、9条
+#print axioms CnLaw.Semantics.MedicalDesignation.excluded_refused
+#print axioms CnLaw.Semantics.MedicalDesignation.immediate
+#print axioms CnLaw.Semantics.MedicalDesignation.notice_iff
+#print axioms CnLaw.Semantics.MedicalDesignation.invalid_iff
+#print axioms CnLaw.Semantics.MedicalDesignation.net_iff
+#print axioms CnLaw.Semantics.MedicalDesignation.timely_iff
+#print axioms CnLaw.Semantics.MedicalDesignation.overdue_iff
+#print axioms CnLaw.Semantics.MedicalDesignation.exact_limit
+#print axioms CnLaw.Semantics.MedicalDesignation.reassess_iff
+#print axioms CnLaw.Semantics.MedicalDesignation.initial_no_bar
+#print axioms CnLaw.Semantics.MedicalDesignation.premature_iff
+#print axioms CnLaw.Semantics.MedicalDesignation.pass_iff
+#print axioms CnLaw.Semantics.MedicalDesignation.barred_iff
+#print axioms CnLaw.Semantics.MedicalDesignation.expired_iff
+#print axioms CnLaw.Semantics.MedicalDesignation.bar_boundary

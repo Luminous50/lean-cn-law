@@ -1181,3 +1181,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Must a medical institution wait a year after failing its first designation assessment?
+
+Exactly four months pass between acceptance of an application for health insurance designation and completion of the assessment. The institution spends one of those months supplying additional materials. With exactly subtractable whole months, the assessment takes three months, right at the limit. The agency cannot deduct its own review time as time the institution spent supplying materials.
+
+Under [Articles 8 and 9 of the Interim Measures for the Administration of Medical Institution Designation for Healthcare Security](https://www.nhsa.gov.cn/art/2021/1/8/art_37_4243.html) (NHSA Order No. 2, effective 1 February 2021), the agency must explain a failed assessment and recommend corrective action. It may reassess after three months of corrective action counted from service of the result notice. Only a second failure triggers this one-year bar on reapplication. It still applies eleven months from the verified start. Even after a year, Article 12 and other acceptance conditions require separate checks.

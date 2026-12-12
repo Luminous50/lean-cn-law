@@ -747,6 +747,7 @@ def main : IO Unit := do
   CnLaw.Semantics.ContractFormationTiming.demoOutput
   CnLaw.Semantics.OfferWithdrawalPriority.demoOutput
   CnLaw.Semantics.ShamContractHiddenAct.demoOutput
+  CnLaw.Semantics.MedicalDesignation.demoOutput
   CnLaw.Semantics.DuressRevocableWindow.demoOutput
   CnLaw.Semantics.ConditionsFabricated.demoOutput
   IO.println "======================================================================"
