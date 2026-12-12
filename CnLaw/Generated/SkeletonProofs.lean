@@ -21,7 +21,7 @@ import CnLaw.Generated.CivilCodeContracts
 import CnLaw.Generated.CivilCodeSuccession
 import CnLaw.Generated.CivilCodeSuccessionInterp1
 import CnLaw.Generated.EnterpriseBankruptcyLaw
-import CnLaw.Generated.CompanyLaw
+import CnLaw.Generated.CivilCommercial.CompanyLaw
 import CnLaw.Generated.LaborDisputeInterp1
 import CnLaw.Generated.LaborDisputeInterp2
 import CnLaw.Generated.PublicInstitutionServiceReply
@@ -56,7 +56,7 @@ import CnLaw.Generated.PrivateLendingInterp
 import CnLaw.Generated.CondominiumOwnershipInterp
 import CnLaw.Generated.PropertyServiceInterp
 import CnLaw.Generated.TrafficAccidentInterp1
-import CnLaw.Generated.CriminalLawGeneral
+import CnLaw.Generated.Criminal.CriminalLawGeneral
 import CnLaw.Generated.BeneficialOwnershipMeasures
 import CnLaw.Generated.BankruptcyInterp2
 import CnLaw.Generated.BankruptcyPendingCases
