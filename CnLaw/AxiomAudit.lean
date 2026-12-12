@@ -2612,6 +2612,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.WorkInjuryFundAdvance.target_provisions_pinned
 #print axioms CnLaw.Semantics.WorkInjuryFundAdvance.acceptance_examples
 
+-- 支付令分项异议与申请执行
+#print axioms CnLaw.Semantics.PaymentOrderClaims.neutral_prepend
+#print axioms CnLaw.Semantics.PaymentOrderClaims.other_claims
+#print axioms CnLaw.Semantics.PaymentOrderClaims.late
+#print axioms CnLaw.Semantics.PaymentOrderClaims.ineffective
+#print axioms CnLaw.Semantics.PaymentOrderClaims.last_day
+#print axioms CnLaw.Semantics.PaymentOrderClaims.lapsed_iff
+#print axioms CnLaw.Semantics.PaymentOrderClaims.may_apply_iff
+#print axioms CnLaw.Semantics.PaymentOrderClaims.complement
+#print axioms CnLaw.Semantics.PaymentOrderClaims.before_expiry
+#print axioms CnLaw.Semantics.PaymentOrderClaims.empty
+#print axioms CnLaw.Semantics.PaymentOrderClaims.two_claims
+
 -- Integrated from PR #381
 #print axioms CnLaw.Generated.women_workers_protection_numbering_ok
 #print axioms CnLaw.Generated.women_workers_protection_increasing_ok

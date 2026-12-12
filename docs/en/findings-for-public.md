@@ -1188,6 +1188,10 @@ This verifies the current local rule in Parts III–V of Hu Ren She Gui [2026] N
 
 Rule verification. With the schedule confirmed to apply and the same RMB 139,000 balance, approved age 60 yields a divisor of 139 months and RMB 1,000 per month. Approved age 62 yields a divisor of 125 months and RMB 1,112 per month. The number of months is a divisor, not the payment duration. [Provisions, proofs and scope](legal-mapping.md#employee-personal-account-pension-payment-months)
 
+## What happens when an objection succeeds on only one payment claim?
+
+One debtor receives a payment order covering two unpaid claims. On day 15 the debtor files a written objection with the court. Formal review leaves the court with reasonable doubt about the conditions for issuing the order on claim A. The court terminates the order procedure for A. The debtor acknowledges B and asks only for more time. The court dismisses that objection. With no extension or ground affecting the entire order, on day 16 the order has lapsed for A and the creditor may apply to enforce B. If review of A is still pending, the model leaves A unresolved. This example checks the existing rule for separate claims. [Civil Procedure Law, Arts. 227–228](https://ipc.court.gov.cn/zh-cn/news/view-6231.html) · [SPC Interpretation, Arts. 432, 435–436](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)
+
 ## Breastfeeding work schedules and time
 
 This verifies the existing rule. An employer must provide two hours within working time each day for a worker breastfeeding both ten-month-old twins and must not extend her working hours or schedule night work. Breastfeeding one infant under one gives one hour. The model no longer triggers Article 9 protection once the infant turns one and no other infant qualifies. [Provisions, proofs and scope](legal-mapping.md#breastfeeding-work-schedules-and-time-for-multiple-births)
