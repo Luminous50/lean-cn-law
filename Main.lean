@@ -179,6 +179,9 @@ def main : IO Unit := do
   IO.println s!"    - 调解仲裁法第27条欠薪算例（在职、终止满一年截止前、次日）：{repr wages}"
   IO.println s!"    - 同条普通争议算例（期内中断、中止92天、届满后才主张）：{repr adjustments}"
 
+  let minimumSeats := Semantics.EnterpriseAnnuity.Council.minimumWorkers
+  let meetsSeats := Semantics.EnterpriseAnnuity.Council.meetsComposition
+  IO.println s!"    - 企业年金第26条第1款：企业代表4人、职工代表3人，外聘理事从2人增至3人。9席至少{minimumSeats 9}名职工代表，达标 {meetsSeats ⟨4, 3, 2⟩}；10席至少{minimumSeats 10}名，达标 {meetsSeats ⟨4, 3, 3⟩}。"
   let plan := CnLaw.Semantics.EnterpriseAnnuity.VestingPlan.exampleEightYears
   let annuity := CnLaw.Semantics.EnterpriseAnnuity.exampleBalances
   let resigned := CnLaw.Semantics.EnterpriseAnnuity.settle plan 72 [] annuity

@@ -990,6 +990,16 @@ Related administration rules checked through December 11, 2026 include Art. 69 o
 
 This is a check of existing rules, not a reported legislative defect.
 
+## Employee seats on an enterprise annuity council
+
+[Measures for Enterprise Annuities](https://zhrsj.zhuhai.gov.cn/gkmlpt/content/2/2714/mmpost_2714680.html), Order No. 36 of 18 December 2017, Articles 5 and 26(1). The check covers an enterprise that establishes a council as trustee. Corporate trustees, application by reference under Article 31 and the one-year adjustment of existing inconsistent plans under Article 32 fall outside it. The Measures took effect on 1 February 2018 and repealed the 2004 trial measures that day.
+
+Under [Articles 16–18 of the fund management measures](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229553899666697.pdf#page=5) (Order No. 11, revised in 2015), employee representatives and outside professionals on the council are democratically elected. The enterprise appoints its own representatives. Selection and qualifications are assumed verified. We read the fraction as a share of the entire membership. Count each member once in one of the three roles, excluding non-member advisers and staff. Attendance and resolution voting under Article 20 are separate.
+
+Both employer and employee representatives must be present on the roster. Outside members are optional. For a fixed size N, the minimum is ⌈N/3⌉. For every N ≥ 2 it is attainable and one fewer fails. Adding one outside member to a compliant council causes failure exactly when employees held exactly one third of the original seats.
+
+Four employer representatives, three employee representatives and two outside professionals serving as members fill nine seats. Three employee representatives meet the minimum exactly. Adding a third outside member raises the minimum to four for ten seats. At ten seats, a split of 4, 4 and 2 meets the rule. [Art. 26(1)](../../corpus/enterprise_annuity_measures.md#L133) · [Lean](../../CnLaw/Semantics/EnterpriseAnnuity.lean)
+
 ## Labor arbitration limitation period under Article 27
 
 The Labor Dispute Mediation and Arbitration Law took effect on 1 May 2008. This contribution adds all 54 articles to the corpus and models only Article 27, read with Articles 26–28 of the ministry's arbitration rules. Whether a limitation defense can be raised in court remains a separate question, covered by the existing model of Article 20 of SPC Interpretation II. [Statutory corpus](../../corpus/labor_arbitration_law.md) · [State Bureau for Letters and Calls reproduction](https://www.gjxfj.gov.cn/gjxfj/fgwj/flfg/webinfo/2014/05/1601761496835395.htm) · [Ministry rules](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211229545889175624.pdf) · [SPC Interpretation II](../../corpus/labor_dispute_interp2.md)

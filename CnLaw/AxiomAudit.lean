@@ -2075,6 +2075,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.EnterpriseAnnuity.account_handling_preserves_worker_equity
 #print axioms CnLaw.Semantics.EnterpriseAnnuity.six_year_resignation_vs_employer_termination
 #print axioms CnLaw.Semantics.EnterpriseAnnuity.illustrative_vesting_deadline_boundary
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Council.minimum_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Council.minimum_tight
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Council.meets_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Council.fails_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Council.minimum_attainable
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Council.extra_outside_breaks_iff
+#print axioms CnLaw.Semantics.EnterpriseAnnuity.Council.nine_to_ten
 
 -- 《民法典》第 301、305–306 条及《物权编解释（一）》第 9、11–13 条按份共有处分与优先购买权
 #print axioms CnLaw.Semantics.CoOwnershipPreemption.art301_two_thirds_and_joint_concrete
