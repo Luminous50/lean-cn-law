@@ -2981,3 +2981,25 @@ import CnLaw
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
+-- Company Law (2023), Articles 84–85.
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.ordinary_waiver_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.qualified_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.incomplete_notice
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.silence_before_expiry
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.enforcement_waiver_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.enforcement_open
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.enforcement_timely
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.charter_controls
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.blocked
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.nonbuyer_irrelevant
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.internal_default
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.single_buyer
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.no_buyer
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.negotiation_first
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.proportional
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.zero_weight
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.conserved
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.notice_complete_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.court_notice_iff
+#print axioms CnLaw.Semantics.CompanyLaw.Equity.court_qualified_iff

@@ -1934,3 +1934,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 两维四象限悬崖锚与追认锚（同意/未同意 × 自己/双方；第 30 日追认） | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
 
 **建模边界：**本模块不建模被代理人同意或追认的意思表示形式与到达时点、双方代理中各方被代理人的认定、交易对价与合同履行的事实核算，以及经同意或追认后行为的撤销事由（第 147–151 条撤销权簇另行核验）。本条不涉期间计算，无起算与末日规则；期间的日历调整（第 200–204 条）由 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，与本模块无重叠。与同批 `unauthorized-agency-triple`（第 171 条无权代理）分工互补——本模块处理第 168 条禁止及例外，不处理无权代理；与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠。
+
+### 有限责任公司股权转让中的优先购买权
+
+[《公司法》第八十四、八十五条](https://jiangsu.chinatax.gov.cn/art/2023/12/29/art_23636_979.html)（2023 年修订，2024 年 7 月 1 日起施行） · [库内原文](../corpus/company_law.md#L469) · [Lean 模型](../CnLaw/Semantics/CompanyEquityPreemption.lean)
+
+| 场景 | 模型如何处理 | 证明 |
+|---|---|---|
+| 股东之间转让全部或部分股权 | 默认允许。内部或自愿对外转让有适用的章程特约时，转按章程处理 | `internal_default`、`charter_controls` |
+| 自愿对外转让，适用法定规则 | 逐人核实书面通知载明数量、价格、支付方式、期限等事项及接收事实。同等条件下期内行权才纳入分配。自接到书面通知之日起，满 30 日仍未答复才视为放弃 | `notice_complete_iff`、`incomplete_notice`、`qualified_iff`、`silence_before_expiry`、`ordinary_waiver_iff` |
+| 法院依法强制执行转股 | 核对法院通知公司和全体股东。自法院通知之日起满 20 日未在同等条件下行权，视为放弃。仅答复不足以行权。模型只判定个人状态 | `court_notice_iff`、`court_qualified_iff`、`enforcement_open`、`enforcement_timely`、`enforcement_waiver_iff` |
+
+普通对外转让中，假定交易继续、行权人愿按同等条件承购全部待转股权。仅一人行权时可买全部。多人先协商，协商不成时，每人可买数量等于转让数量乘以本人转让时出资额，再除以全体行权人当时的出资总额。转让 90 份，两人出资比为 1 比 2，均及时行权且协商不成时分别可买 30、60 份。若第二人全期未答复，第一人可买 90 份。`proportional`、`conserved` 和 `nonbuyer_irrelevant` 分别证明该比例、精确有理数总量守恒及任一未行权人出资变化不影响结果。
+
+输入按完整的其他股东名册一人一项，输出按行权人在册顺序排列。日数为已届满的法定日数，答复和行权记录仅含截至观察时点的期内事实。送达、期间计算、同等条件和出资口径由外部核定。通知待核、尚可答复、答复含义未明或尝试行权条件不符时，普通分配暂缓。零转让量或比例分配中有零权重也暂停计算（`blocked`、`zero_weight`）。这些保护措施不判定权利消灭或交易效力。
