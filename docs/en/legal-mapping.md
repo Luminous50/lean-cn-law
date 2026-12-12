@@ -5276,3 +5276,20 @@ Corpus source: `corpus/traffic_accident_interp1.md` (Arts. 12, 14, 15, lines 49-
 | Arts. 12, 14, 15: concrete `decide` examples | `evalArt12PropertyLoss`, `evalArt14`, `evalArt15` | `art12_art14_concrete_examples`, `art15_concrete_three_misconducts_and_subrogation` |
 
 **Scope boundaries:** Amounts are in integer fen and compulsory insurance limits are externalized inputs. Not modeled: disability grading, traffic fault ratios, reasonableness discretion for downtime or substitute transport, or limitation suspension/interruption. Orthogonal and complementary to `TrafficCompensationOrder.lean`, `TrafficRecovery.lean`, and `TrafficVictimReservation.lean`.
+
+---
+
+## Ecological Tort Punitive Damages: Elements, 2x Cap, and Execution Priority (`CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean`)
+
+Corpus sources: `corpus/civil_code_tort.md` (Art. 1232, line 215) and `corpus/ecological_punitive_interp.md` (Arts. 3, 4, 8–11, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Interp. Art. 3(2): subsequent suit inadmissible after original judgment | `PunitiveElements`, `evaluatePunitive` | `art3_subsequent_suit_inadmissible` |
+| Civil Code Art. 1232 & Interp. Art. 4: unlawfulness, intent, serious consequences | `elementsSatisfied`, `evaluatePunitive` | `art4_all_three_elements_required`, `art4_missing_any_element_not_eligible` |
+| Interp. Arts. 8(1), 11: private vs. public-interest bases and `Option Nat` preservation | `ClaimTrack`, `BaseLoss`, `calcBaseFen` | `art8_private_base_exact`, `art8_private_missing_loss_pending`, `art11_public_interest_base_exact` |
+| Interp. Art. 9(1)–(2): 2x general cap and non-exemption by administrative/criminal fines | `generalCapFen`, `withinGeneralCap`, `adminOrCriminalFineExempts`, `canConsiderPriorFine` | `art9_general_cap_is_double_base`, `art9_fine_never_exempts_punitive`, `art9_fine_recorded_for_consideration` |
+| Interp. Art. 10(1)–(2): three-tier execution waterfall and exact fen conservation | `WaterfallResult`, `allocateExecutionAssets` | `art10_waterfall_asset_conservation`, `art10_other_civil_priority_over_punitive`, `art10_civil_priority_over_admin_criminal`, `art10_waterfall_no_overpayment`, `art10_sufficient_assets_full_satisfaction` |
+| Interp. Arts. 3–4, 8–10: concrete `decide` examples for 2x cap boundary, fine non-exemption, and waterfall priority | `evaluatePunitive`, `allocateExecutionAssets` | `art9_cap_and_fine_concrete`, `art10_waterfall_priority_concrete` |
+
+**Scope boundaries:** Not modeled: ecological restoration cost appraisal and forensic assessment; Art. 5 statutory/regulatory norm retrieval; Arts. 6–7 multi-factor factual assessment of intent and serious consequences; Art. 9 discretionary multiplier sizing and fine-offset weight; and Art. 12 marine ecological tort rules.

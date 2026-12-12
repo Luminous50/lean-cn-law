@@ -5300,3 +5300,20 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 12、14、15 条：具体算例 | `evalArt12PropertyLoss`, `evalArt14`, `evalArt15` | `art12_art14_concrete_examples`, `art15_concrete_three_misconducts_and_subrogation` |
 
 **建模边界：**金额统一以整数分计量，交强险责任限额为外置参数；本模块不建模伤残等级评定、交警事故责任比例认定、合理停运损失或替代交通费数额裁量及诉讼时效中止中断。与既有 `TrafficCompensationOrder.lean`、`TrafficRecovery.lean`、`TrafficVictimReservation.lean` 条文不重叠、分工互补。
+
+---
+
+## 生态环境侵权惩罚性赔偿构成要件、二倍一般上限与清偿顺位（`CnLaw/Semantics/CivilCommercial/Tort/EcologicalPunitiveDamages.lean`）
+
+语料依据：`corpus/civil_code_tort.md`（第一千二百三十二条，第 215 行）及 `corpus/ecological_punitive_interp.md`（第三条、第四条、第八条至第十一条，逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 解释第 3 条第 2 款：前案未提请求诉讼终结后另行起诉不予受理 | `PunitiveElements`, `evaluatePunitive` | `art3_subsequent_suit_inadmissible` |
+| 民法典第 1232 条、解释第 4 条：违法、故意、严重后果三项要件齐备性 | `elementsSatisfied`, `evaluatePunitive` | `art4_all_three_elements_required`, `art4_missing_any_element_not_eligible` |
+| 解释第 8 条第 1 款、第 11 条：私益与公益双轨计算基数及未核定 `Option Nat` 保留 | `ClaimTrack`, `BaseLoss`, `calcBaseFen` | `art8_private_base_exact`, `art8_private_missing_loss_pending`, `art11_public_interest_base_exact` |
+| 解释第 9 条第 1 款、第 2 款：二倍一般上限及行政罚款、刑事罚金不免责但可综合考虑 | `generalCapFen`, `withinGeneralCap`, `adminOrCriminalFineExempts`, `canConsiderPriorFine` | `art9_general_cap_is_double_base`, `art9_fine_never_exempts_punitive`, `art9_fine_recorded_for_consideration` |
+| 解释第 10 条第 1 款、第 2 款：财产不足时“其他民事责任 → 惩罚性赔偿 → 行政刑事责任”顺位与金额守恒 | `WaterfallResult`, `allocateExecutionAssets` | `art10_waterfall_asset_conservation`, `art10_other_civil_priority_over_punitive`, `art10_civil_priority_over_admin_criminal`, `art10_waterfall_no_overpayment`, `art10_sufficient_assets_full_satisfaction` |
+| 解释第 3–4、8–10 条：二倍上限两侧 1 分分化、罚款不免责及三段清偿顺位具体算例 | `evaluatePunitive`, `allocateExecutionAssets` | `art9_cap_and_fine_concrete`, `art10_waterfall_priority_concrete` |
+
+**建模边界：**本模块不建模生态环境修复费用评估与鉴定事实，不建模解释第 5 条法律、法规与规章的规范检索、第 6 条故意与第 7 条严重后果的综合事实判断、第 9 条二倍一般上限以内的酌定倍数与罚金综合考量幅度，亦不建模第 12 条海洋生态环境侵权另行规定。
