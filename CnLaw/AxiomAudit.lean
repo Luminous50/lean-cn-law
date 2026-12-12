@@ -701,6 +701,14 @@ import CnLaw
 #print axioms CnLaw.Semantics.LaborDispute.limitation_new_evidence_always_supported_in_trial
 #print axioms CnLaw.Semantics.LaborDispute.limitation_new_evidence_changes_trial_rule
 #print axioms CnLaw.Semantics.LaborDispute.limitation_retrial_has_no_automatic_new_evidence_exception
+#print axioms CnLaw.Semantics.LaborArbitrationHearing.deadline_spacing
+#print axioms CnLaw.Semantics.LaborArbitrationHearing.notified_iff
+#print axioms CnLaw.Semantics.LaborArbitrationHearing.both_iff
+#print axioms CnLaw.Semantics.LaborArbitrationHearing.either_missing
+#print axioms CnLaw.Semantics.LaborArbitrationHearing.either_late
+#print axioms CnLaw.Semantics.LaborArbitrationHearing.request_iff
+#print axioms CnLaw.Semantics.LaborArbitrationHearing.decision_preserved
+#print axioms CnLaw.Semantics.LaborArbitrationHearing.boundary_cases
 #print axioms CnLaw.Semantics.LaborArbitrationLimitation.ordinary_without_events
 #print axioms CnLaw.Semantics.LaborArbitrationLimitation.no_initial_year
 #print axioms CnLaw.Semantics.LaborArbitrationLimitation.wage_exception_iff
