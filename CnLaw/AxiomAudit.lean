@@ -2962,3 +2962,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_shares_conserved
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_bad_faith_bars_good_faith_relief
 #print axioms CnLaw.Semantics.UnauthorizedAgencyTriple.art171_fault_liability_iff
+
+-- Guangdong work injury insurance, Articles 31–33 and 64.
+#print axioms CnLaw.Semantics.GuangdongInjuryExit.article31
+#print axioms CnLaw.Semantics.GuangdongInjuryExit.article32
+#print axioms CnLaw.Semantics.GuangdongInjuryExit.higher_city
+#print axioms CnLaw.Semantics.GuangdongInjuryExit.province_applies
+#print axioms CnLaw.Semantics.GuangdongInjuryExit.floor_inclusive
+#print axioms CnLaw.Semantics.GuangdongInjuryExit.inside_inclusive
+#print axioms CnLaw.Semantics.GuangdongInjuryExit.cap_inclusive
+#print axioms CnLaw.Semantics.GuangdongInjuryExit.keep_personal
+#print axioms CnLaw.Semantics.GuangdongInjuryExit.use_departure
+#print axioms CnLaw.Semantics.GuangdongInjuryExit.settle_iff
+#print axioms CnLaw.Semantics.GuangdongInjuryExit.no_settlement_iff
+#print axioms CnLaw.Semantics.GuangdongInjuryExit.invalid_window_iff
+#print axioms CnLaw.Semantics.GuangdongInjuryExit.exclusion
+#print axioms CnLaw.Semantics.GuangdongInjuryExit.grade_eight_payments

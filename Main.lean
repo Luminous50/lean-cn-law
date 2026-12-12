@@ -104,6 +104,17 @@ private def showConstructionWageAdvance : IO Unit := do
     | throw (IO.userError "已核定的分包欠薪算例应可计算")
   IO.println s!"    - 如查明为分包单位拖欠其招用的农民工工资：总包先行清偿 {formatFen due}，再依法追偿。"
 
+private def showWorkInjuryPayments : IO Unit := do
+  let some gd := CnLaw.Semantics.GuangdongInjuryExit.gradeEight false
+    | throw (IO.userError "广东八级工伤离职算例应适用两项补助")
+  IO.println s!"    - 广东八级工伤离职：基金医疗补助 {gd.fundMedicalFen} 分，单位就业补助 {gd.employerEmploymentFen} 分"
+  let allowance := 500_000
+  for pension in [420_000, 500_000, 550_000] do
+    let .applies payment := CnLaw.Semantics.WorkInjuryRetirementSupplement.assess
+        ⟨some .one, some true, some allowance, some pension⟩
+      | throw (IO.userError "已核实工伤伤残等级和退休待遇的算例应适用第三十五条第（三）项")
+    IO.println s!"    - 工伤保险条例第35条第（三）项：原月伤残津贴 {formatFen allowance}，月基本养老金 {formatFen payment.basicPensionFen}。原津贴停发后支付 {formatFen payment.continuingAllowanceFen}，基金补差 {formatFen payment.fundSupplementFen}，合计 {formatFen payment.totalFen}。"
+
 open CnLaw.Semantics.MedicalLeave in
 private def showMedicalLeave : IO Unit := do
   let audit := assess (some true) (some exampleService) (some exampleWindow)
@@ -703,12 +714,7 @@ def main : IO Unit := do
   IO.println ""
   showArbitrationFinality
   showConstructionWageAdvance
-  let allowance := 500_000
-  for pension in [420_000, 500_000, 550_000] do
-    let .applies payment := CnLaw.Semantics.WorkInjuryRetirementSupplement.assess
-        ⟨some .one, some true, some allowance, some pension⟩
-      | throw (IO.userError "已核实工伤伤残等级和退休待遇的算例应适用第三十五条第（三）项")
-    IO.println s!"    - 工伤保险条例第35条第（三）项：原月伤残津贴 {formatFen allowance}，月基本养老金 {formatFen payment.basicPensionFen}。原津贴停发后支付 {formatFen payment.continuingAllowanceFen}，基金补差 {formatFen payment.fundSupplementFen}，合计 {formatFen payment.totalFen}。"
+  showWorkInjuryPayments
   showMedicalLeave
   showShanghaiTransitionalPension
   showBreastfeedingProtection
