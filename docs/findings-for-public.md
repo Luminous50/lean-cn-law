@@ -907,6 +907,20 @@
 - **第 171 条第 3 款赔偿上限**：以履行利益 1,000,000 分（10,000 元）为上限，请求 800,000 分全额支持、1,200,000 分仅支持 1,000,000 分；任一输入缺省返回缺省值而不静默归零，并全称证明可支持赔偿额不超过履行利益（[`art171_damages_cap_concrete`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_recoverable_damages_capped`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_recoverable_none_when_expected_none`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_recoverable_none_when_claimed_none`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)）。
 - **第 171 条第 4 款过错分担守恒**：相对人知道或者应当知道行为人无权代理的，相对人和行为人按各自过错承担责任；相对人过错份额与行为人份额之和恒等于 100%，且非善意相对人同时丧失第 3 款的履行/赔偿选择资格（[`art171_fault_shares_conserved`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_bad_faith_bars_good_faith_relief`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)、[`art171_fault_liability_iff`](../CnLaw/Semantics/UnauthorizedAgencyTriple.lean)）。
 
+
+---
+
+### 《民法典》总则编增补核验：自己代理与双方代理的同意/追认除外与效力布尔悬崖（第 168 条）
+
+本专题在 `CnLaw/Semantics/SelfDealingAgency.lean` 中对《民法典》第一百六十八条进行 Lean 4 正面核验（17 条公开定理，不新增立法缺陷记录）。语料为 `corpus/civil_code_general.md` 第 615–617 行（第 168 条属总则编代理节；第四批菜单将该条标注为 `civil_code_contracts` 系卷册归属笔误，实际收录以语料为准，已在模块头、PR 正文与本映射三处声明）。与同批 `unauthorized-agency-triple`（第 171 条无权代理的三十日催告期、追认前善意撤销与赔偿上限）分工互补——本模块处理第 168 条自己代理与双方代理的禁止及例外，不处理无权代理；与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠——本模块的效力判定是代理行为本身的生效要件，并非合同解除权。
+
+- **第 168 条第 1 款自己代理的禁止与例外**：代理人不得以被代理人的名义与自己实施民事法律行为，但是被代理人同意或者追认的除外。证明未经同意或追认的自己代理行为不生效（[`art168_self_prohibited_without_approval`](../CnLaw/Semantics/SelfDealingAgency.lean)），且行为生效当且仅当被代理人事先同意或事后追认（[`art168_self_consent_exception_iff`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
+- **第 168 条第 2 款双方代理的禁止与例外**：代理人不得以被代理人的名义与自己同时代理的其他人实施民事法律行为，但是被代理的双方同意或者追认的除外。证明须双方均经同意或追认方生效（[`art168_dual_both_required_iff`](../CnLaw/Semantics/SelfDealingAgency.lean)），仅一方同意或追认的仍不生效（[`art168_dual_one_sided_ineffective`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
+- **同意与追认等值及 `Option Nat` 兜底**：事先同意与事后追认在取消禁止上完全等值，任一单独即足使行为生效，二者并存不产生额外效果（[`art168_consent_ratification_equivalent`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_consent_alone_sufficient`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_ratification_alone_sufficient`](../CnLaw/Semantics/SelfDealingAgency.lean)）；追认日以 `Option Nat` 承载，`none` 不构成批准而 `some d` 构成批准（[`art168_ratification_none_not_approval`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_ratification_some_is_approval`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
+- **效力与对价的独立性**：同一 500,000 分（5,000 元）交易，效力仅由代理形态与批准状态决定，对价记载与否及数额均不改变结论，缺省（`none`）不静默归零（[`art168_consideration_independent`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_consideration_independence_concrete`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
+- **效力二态穷尽、互斥与批准数守恒**：任一案件终局效力恰为生效或不生效二者之一且互斥（[`art168_effect_trichotomy`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_effect_mutex`](../CnLaw/Semantics/SelfDealingAgency.lean)）；行为生效当且仅当已获批准的当事方数恰好等于法定必需方数（自己代理 1 方、双方代理 2 方）（[`art168_effect_iff_approval_count_conserved`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
+- **两维四象限悬崖锚**：以同意/未同意 × 自己代理/双方代理两维四象限核验，同一 500,000 分交易——自己代理经同意生效、未同意不生效；双方代理双方均同意生效，仅一方同意或双方均未同意均不生效；第 30 日追认亦使交易生效（[`art168_self_dealing_quadrant_cliffs_concrete`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_dual_agency_quadrant_cliffs_concrete`](../CnLaw/Semantics/SelfDealingAgency.lean)、[`art168_ratification_suffices_concrete`](../CnLaw/Semantics/SelfDealingAgency.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
