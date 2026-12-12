@@ -2538,6 +2538,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConstructionWageAdvance.art30_clears_full_wages
 #print axioms CnLaw.Semantics.ConstructionWageAdvance.acceptance
 
+-- Work Injury Insurance Regulations, Article 41 and referral to Article 39
+#print axioms CnLaw.Generated.work_injury_regulation_articles_39_41_numbering_ok
+#print axioms CnLaw.Generated.work_injury_regulation_articles_39_41_increasing_ok
+#print axioms CnLaw.Semantics.WorkInjuryMissing.source_paths
+#print axioms CnLaw.Semantics.WorkInjuryMissing.pending_iff
+#print axioms CnLaw.Semantics.WorkInjuryMissing.outside_iff
+#print axioms CnLaw.Semantics.WorkInjuryMissing.court_referral_iff
+#print axioms CnLaw.Semantics.WorkInjuryMissing.wage_window
+#print axioms CnLaw.Semantics.WorkInjuryMissing.from_fourth_month
+#print axioms CnLaw.Semantics.WorkInjuryMissing.hardship_conditions
+#print axioms CnLaw.Semantics.WorkInjuryMissing.november_boundary
+#print axioms CnLaw.Semantics.WorkInjuryMissing.november_example
+
 -- Integrated from PR #353
 #print axioms CnLaw.Generated.work_injury_regulation_article_35_numbering_ok
 #print axioms CnLaw.Generated.work_injury_regulation_article_35_increasing_ok

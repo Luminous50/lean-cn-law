@@ -709,6 +709,16 @@ def main : IO Unit := do
         ⟨some .one, some true, some allowance, some pension⟩
       | throw (IO.userError "已核实工伤伤残等级和退休待遇的算例应适用第三十五条第（三）项")
     IO.println s!"    - 工伤保险条例第35条第（三）项：原月伤残津贴 {formatFen allowance}，月基本养老金 {formatFen payment.basicPensionFen}。原津贴停发后支付 {formatFen payment.continuingAllowanceFen}，基金补差 {formatFen payment.fundSupplementFen}，合计 {formatFen payment.totalFen}。"
+  for month in [202611, 202612, 202701, 202702] do
+    let result := CnLaw.Semantics.WorkInjuryMissing.assess
+      ⟨some .accidentOnDutyTrip, some 20261130, some month, some .stillMissing,
+       some true, some true⟩
+    let description ← match result with
+      | .missing .continueWages _ => pure "照发工资"
+      | .missing (.stopWages (some true)) .mayAdvanceHalf =>
+        pure "停发工资，基金按月支付供养亲属抚恤金，生活困难可预支一次性工亡补助金的50%"
+      | _ => throw (IO.userError "工伤保险条例第41条跨年算例未得到预期待遇")
+    IO.println s!"    - 2026年11月30日因工外出发生事故下落不明，{month} 月份{description}。"
   showMedicalLeave
   showShanghaiTransitionalPension
   showBreastfeedingProtection

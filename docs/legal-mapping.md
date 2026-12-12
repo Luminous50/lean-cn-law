@@ -528,6 +528,16 @@
 
 <!-- phase:v0.3 -->
 
+## 《工伤保险条例》第41条　下落不明期间的工资和待遇
+
+[国家行政法规库](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610) · [第39至41条节录](../corpus/work_injury_regulation_articles_39_41.md) · [WorkInjuryMissing.assess](../CnLaw/Semantics/WorkInjuryMissing.lean)
+
+模型限于国务院令第586号修订文本自2011年1月1日起施行后发生的事故。职工因工外出期间发生事故或者在抢险救灾中下落不明，且查询月仍下落不明时，事故当月计作第1个月。以2026年11月30日为例，11月、12月和次年1月照发工资，2027年2月起停发。此时基金向符合条件的供养亲属按月支付供养亲属抚恤金。某位亲属的资格待核时，仅其抚恤金待核（`wage_window`、`from_fourth_month`、`november_example`）。
+
+第2句以生活有困难为可预支一次性工亡补助金50%的条件。条文未单列预支起月，模型独立标记此项条件，困难事实不明则该项待核，不推断实际支付时间、次数或金额（`hardship_conditions`）。查询月已适用人民法院宣告死亡的，直接转第39条，不叠加下落不明期间的待遇判断（`court_referral_iff`）。不核算第39条待遇或抵扣。
+
+事故情形、事故日期、查询年月或当期状态缺失，日期无效、早于本版范围或查询月早于事故月，均返回待核（`pending_iff`）。已核实不属两类情形或已生还的，退出本模型。事实认定、月内状态变化的处理及供养亲属资格由外部核定。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

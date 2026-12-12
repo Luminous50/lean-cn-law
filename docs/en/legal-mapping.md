@@ -528,6 +528,16 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Work Injury Insurance Regulations, Article 41 — Wages and benefits while a worker is missing
+
+[National Database of Administrative Regulations](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=610) · [Articles 39–41](../../corpus/work_injury_regulation_articles_39_41.md) · [WorkInjuryMissing.assess](../../CnLaw/Semantics/WorkInjuryMissing.lean)
+
+The model covers accidents on or after 1 January 2011 under the revision by State Council Order No. 586. It applies when a worker goes missing following an accident on a work trip or during emergency rescue or disaster relief. While the worker remains missing, the accident month counts as month one. For an accident on 30 November 2026, wages continue for November, December and January. From February 2027, wages stop and the work injury insurance fund pays a monthly pension to each eligible dependent. Unconfirmed eligibility leaves only that person's pension pending (`wage_window`, `from_fourth_month`, `november_example`).
+
+Under the second sentence, financial hardship permits an advance of 50% of the lump-sum work-related death benefit. The text gives no separate start month for the advance. The model tracks hardship independently and leaves this question pending if the evidence is missing. It does not determine the date, number or amount of payments (`hardship_conditions`). When a people's court declaration of death applies to the month under review, the model refers the case directly to Article 39 without combining the two regimes (`court_referral_iff`). Article 39 calculations and offsets are outside scope.
+
+Missing circumstances, accident date, query month or status, invalid dates, accidents before this revision took effect and months before the accident yield a pending result (`pending_iff`). Other confirmed circumstances and workers found alive fall outside the model. Fact-finding, changes of status within a month and dependent eligibility require external assessment.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`
