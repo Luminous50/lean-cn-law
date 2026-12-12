@@ -528,6 +528,14 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Provisional assessment and reconciliation under Article 62 of the Social Insurance Law
+
+The [corpus](../../corpus/social_insurance_law.md) matches the [SAMR text](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html) as amended and effective on 29 December 2018. The [Lean model](../../CnLaw/Semantics/SocialInsuranceAssessment.lean) covers one employer and one contribution period (`source_valid`).
+
+- The first clause requires failure to declare the amount due as prescribed. Arrears alone do not establish this fact. Before the filing is completed, the previous month’s contribution of p fen yields a provisional amount of 11p tenths of a fen, with no assumed rounding rule (`provisional_exact`, `zero_and_one_fen`).
+- Under the second clause the collection agency reconciles the account as prescribed after the employer completes the filing. The amount paid plus any shortfall equals the assessed liability plus any excess. At most one difference is positive. Refund or credit describes the direction of an adjustment. Its legal basis and procedure require separate verification (`settlement_exact`, `settlement_balance`, `settlement_boundaries`, `overpaid_500_yuan`).
+- A confirmed absence of the filing failure puts the case outside scope. Unknown filing facts or missing amounts required at the current stage trigger review. A missing prior record cannot be treated as zero. Reconciliation does not require the provisional amount (`outside_iff`, `review_iff`).
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

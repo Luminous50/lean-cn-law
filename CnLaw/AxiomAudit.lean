@@ -2781,3 +2781,13 @@ import CnLaw
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_conserved
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_no_setoff_without_eligibility
 #print axioms CnLaw.Semantics.DebtAssignmentNotice.art549_setoff_amount_concrete
+
+#print axioms CnLaw.Semantics.SocialInsuranceAssessment.source_valid
+#print axioms CnLaw.Semantics.SocialInsuranceAssessment.review_iff
+#print axioms CnLaw.Semantics.SocialInsuranceAssessment.outside_iff
+#print axioms CnLaw.Semantics.SocialInsuranceAssessment.provisional_exact
+#print axioms CnLaw.Semantics.SocialInsuranceAssessment.zero_and_one_fen
+#print axioms CnLaw.Semantics.SocialInsuranceAssessment.settlement_exact
+#print axioms CnLaw.Semantics.SocialInsuranceAssessment.settlement_balance
+#print axioms CnLaw.Semantics.SocialInsuranceAssessment.settlement_boundaries
+#print axioms CnLaw.Semantics.SocialInsuranceAssessment.overpaid_500_yuan

@@ -528,6 +528,14 @@
 
 <!-- phase:v0.3 -->
 
+## 社会保险法第 62 条的暂定应缴额与补报结算
+
+[入库条文](../corpus/social_insurance_law.md)与[市场监管总局公布文本](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_e81d115419b4463ebb59ec46467fb136.html)核对一致，采用 2018 年 12 月 29 日修正生效版本。[Lean 模型](../CnLaw/Semantics/SocialInsuranceAssessment.lean)以同一用人单位、同一缴费期为限（`source_valid`）。
+
+- 前段要求用人单位未按规定申报应缴社会保险费数额。单凭欠缴不能推定漏报。尚未补办时，上月缴费额为 p 分，暂定应缴额为 11p 个十分之一分，保留精度，不指定舍入方式（`provisional_exact`、`zero_and_one_fen`）。
+- 后段要求缴费单位补办申报后由社会保险费征收机构按照规定结算。模型比较本期实缴与核定应缴，实缴加应补等于核定应缴加多缴，两个差额不能同时为正。多缴只标记可供核对的退还或抵扣方向，具体处理依据另核（`settlement_exact`、`settlement_balance`、`settlement_boundaries`、`overpaid_500_yuan`）。
+- 确认未触发漏报条件则不适用。触发事实、补办状态或当前阶段所需金额未知则待核。没有上月记录不能填零，补报结算无需重建暂定额（`outside_iff`、`review_iff`）。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

@@ -817,6 +817,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## How much remains due after a missed social insurance declaration?
+
+Under Article 62 of the Social Insurance Law, an employer that paid 10,000 yuan last month and failed to declare this month’s amount as prescribed faces a provisional assessment of 11,000 yuan. Suppose the employer completes the filing and the assessed liability is 10,500 yuan. Paying the full provisional amount leaves a 500 yuan excess. Paying only 10,000 yuan leaves a 500 yuan shortfall. The collection agency reconciles the account under the applicable rules. Any refund or credit procedure requires separate verification. [Model and proofs](../../CnLaw/Semantics/SocialInsuranceAssessment.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
