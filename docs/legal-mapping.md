@@ -4796,3 +4796,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 损失分担守恒与有偿无偿比较不变量 | `uncompensatedLossFen`, `totalClaimedLossFen` | `art933_loss_allocation_conserved`, `art933_paid_ge_gratuitous`, `art933_paid_vs_gratuitous_gap` |
 
 **建模边界：**本模块不建模不可归责事由的个案事实认定、无偿委托解除时间是否不当的个案裁量、直接损失与履行利益的举证核算、第 584 条可预见性规则、第 591 条减损规则以及商事委托限制任意解除权的司法裁判路径。本模块与既有 `CnLaw/Semantics/CivilCommercial/Contracts/Termination.lean`（第 562–566 条）分工互补。
+
+---
+
+## 《民法典》业主共同决定解聘物业服务人与退出移交（`CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean`）
+
+语料依据：`corpus/civil_code_contracts.md`（第 946 条，第 1613–1615 行；第 949 条，第 1625–1627 行）及 `corpus/civil_code_general.md`（第 201 条第 1 款，逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 946 条第 1 款：法定默认 60 日与合同另有约定优先（`Option Nat`） | `statutoryNoticeDays`, `effectiveNoticeDays` | `art946_default_notice_days_none`, `art946_contractual_notice_days_override` |
+| 第 946 条第 1 款、第 201 条第 1 款：法定程序共同决定、书面通知与次日起算充要条件及两侧算例 | `noticePeriodSatisfied`, `canTerminateProperly` | `art946_no_written_notice_fails`, `art946_without_joint_decision_fails`, `art946_termination_iff`, `art946_sixty_day_notice_concrete`, `art946_contractual_override_concrete` |
+| 第 946 条第 2 款：解聘后损失赔偿、不可归责于业主免责与损失分担守恒 | `ownerCompensationDueFen`, `providerSelfBorneLossFen` | `art946_non_attributable_exempts_owners`, `art946_attributable_owners_compensate`, `art946_none_provider_loss_zero`, `art946_provider_loss_conserved` |
+| 第 949 条第 2 款：违反退出移交义务丧失终止后物业费请求权、触发业主损失赔偿与金额守恒 | `postTerminationFeeAllowedFen`, `forfeitedPostTerminationFeeFen`, `providerBreachDamagesFen` | `art949_breach_bars_post_termination_fee`, `art949_breach_triggers_owner_damages`, `art949_compliant_handover_no_breach_damages`, `art949_post_fee_conserved`, `art946_949_compensation_and_handover_concrete` |
+
+**建模边界：**本模块不重复 `CnLaw/Semantics/CivilCommercial/Property/OwnersVoting.lean` 与 `CnLaw/Semantics/CivilCommercial/Property/OwnersBallots.lean` 对第 278 条业主共同决定参与比例、同意比例与表决票的核验，而是将其结果作为 `statutoryJointDecision` 输入；期间末日遇法定休假日的顺延调整（第 203 条）须另行结合 `CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilTimeLimits.lean` 核定；不建模不可归责事由与合理退出期限的个案事实认定、第 950 条接管前费率核算以及《物业服务司法解释》（法释〔2020〕17 号）第 3 条预收物业费退还账目清算。

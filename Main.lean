@@ -1419,4 +1419,5 @@ def main : IO Unit := do
   CnLaw.Semantics.RentArrearsTermination.demoOutput
   CnLaw.Semantics.LoanInterestStructure.demoOutput
   CnLaw.Semantics.MandateTermination.demoOutput
+  CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.demoOutput
   IO.println "======================================================================"
