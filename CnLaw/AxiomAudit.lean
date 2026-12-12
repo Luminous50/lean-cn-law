@@ -7,6 +7,27 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Social insurance fund reports, MOHRSS Order 49, arts. 7–10 and 20–22.
+#print axioms CnLaw.Semantics.FundReportIntake.deficient_iff
+#print axioms CnLaw.Semantics.FundReportIntake.peer_first
+#print axioms CnLaw.Semantics.FundReportIntake.disputed_route
+#print axioms CnLaw.Semantics.FundReportIntake.refusal_iff
+#print axioms CnLaw.Semantics.FundReportIntake.transfer_iff
+#print axioms CnLaw.Semantics.FundReportIntake.overlap_iff
+#print axioms CnLaw.Semantics.FundReportIntake.accepted_iff
+#print axioms CnLaw.Semantics.FundReportIntake.no_date_iff
+#print axioms CnLaw.Semantics.FundReportIntake.closed_repeat
+#print axioms CnLaw.Semantics.FundReportIntake.pending_repeat
+#print axioms CnLaw.Semantics.FundReportIntake.destination_iff
+#print axioms CnLaw.Semantics.FundReportIntake.decision_iff
+#print axioms CnLaw.Semantics.FundReportIntake.not_assessed_iff
+#print axioms CnLaw.Semantics.FundReportIntake.overdue_iff
+#print axioms CnLaw.Semantics.FundReportIntake.five_day_limits
+#print axioms CnLaw.Semantics.FundReportIntake.dispute_late_iff
+#print axioms CnLaw.Semantics.FundReportIntake.remaining_iff
+#print axioms CnLaw.Semantics.FundReportIntake.late_notice_iff
+#print axioms CnLaw.Semantics.FundReportIntake.pension_boundaries
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff

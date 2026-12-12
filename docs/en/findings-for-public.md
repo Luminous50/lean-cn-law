@@ -908,6 +908,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Does review on working day five extend the notice period for a social insurance fund report?
+
+No. Suppose a beneficiary allegedly concealed a person’s loss of eligibility, failed to give the required notice and continued to collect basic pension payments unlawfully. A verified real-name reporter requests notice on a first report identifying the subject and providing effective leads. Even if the competent authority reviews it on working day five, acceptance dates back to receipt. Counting from receipt, notice of the decision on working day ten is timely and on day eleven is late. If only jurisdiction is lacking, the authority must transfer the report to the competent human resources and social security authority and tell the real-name reporter where it went, even without a request. [Order 49, arts. 7(4), 21–22](https://app.www.gov.cn/govdata/gov/202304/27/500241/article.html) · [Rule check](../../CnLaw/Semantics/FundReportIntake.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
