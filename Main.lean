@@ -138,6 +138,15 @@ private def showBreastfeedingProtection : IO Unit := do
   IO.println s!"    - 已知哺乳两名10个月婴儿，未确认同次多胞胎生育：{describe (assess (some true) (some [10, 10]) none)}"
   IO.println s!"    - 已确认哺乳0和11个月的两名婴儿，均为单胎：{describe (assess (some true) (some [0, 11]) (some false))}"
 
+private def showCommutationAndParole : IO Unit := do
+  IO.println "《刑法》第65、66、78、81、99条减刑、累犯与假释边界"
+  IO.println s!"    - 原判15个月，二分之一为7.5个月；达到底线的第一个整月采样值={CnLaw.Semantics.CriminalCommutationParole.ceilHalfMonths 15}个月, 连减[4,5,6]后锁定={CnLaw.Semantics.CriminalCommutationParole.applyCommutationRounds 15 [4, 5, 6]}个月"
+  IO.println s!"    - 暴力重罪假释10年红线: 119个月(已服60月)={repr (CnLaw.Semantics.CriminalCommutationParole.paroleStatutoryEligible ⟨.fixedTerm 119, some 60, false, true, false⟩)} vs 120个月(已服119月+最高法核准)={repr (CnLaw.Semantics.CriminalCommutationParole.paroleStatutoryEligible ⟨.fixedTerm 120, some 119, false, true, true⟩)}"
+  let pair := CnLaw.Semantics.CriminalRecidivism.ordinaryExample
+  let checkYears := fun t => CnLaw.Semantics.CriminalRecidivism.recidivist pair
+    (CnLaw.Semantics.CriminalRecidivism.fromParole 1 t) 0
+  IO.println s!"    - 普通罪、假释考验期2年，期满后4年再犯={repr (checkYears 6)}，期满后6年再犯={repr (checkYears 8)}"
+
 open CnLaw.Semantics.MixedJointGuarantee in
 def main : IO Unit := do
   IO.println ""
@@ -491,9 +500,7 @@ def main : IO Unit := do
   IO.println s!"      * 第111日(晚1日)登记:   {repr ord11}, 分配={repr (CnLaw.Semantics.SecurityPriority.distributeStrictPriority 100_000_000 60_000_000 80_000_000 ord11)}"
   IO.println s!"    - 留置权 vs 第110日超级优先权: {repr (CnLaw.Semantics.SecurityPriority.pairwisePriority .lien spDay10)}"
   IO.println ""
-  IO.println "《刑法》第78、81条减刑与假释最低实际执行刑期及禁止假释边界"
-  IO.println s!"    - 原判15个月，二分之一为7.5个月；达到底线的第一个整月采样值={CnLaw.Semantics.CriminalCommutationParole.ceilHalfMonths 15}个月, 连减[4,5,6]后锁定={CnLaw.Semantics.CriminalCommutationParole.applyCommutationRounds 15 [4, 5, 6]}个月"
-  IO.println s!"    - 暴力重罪假释10年红线: 119个月(已服60月)={repr (CnLaw.Semantics.CriminalCommutationParole.paroleStatutoryEligible ⟨.fixedTerm 119, some 60, false, true, false⟩)} vs 120个月(已服119月+最高法核准)={repr (CnLaw.Semantics.CriminalCommutationParole.paroleStatutoryEligible ⟨.fixedTerm 120, some 119, false, true, true⟩)}"
+  showCommutationAndParole
   IO.println ""
   IO.println "《民法典》第585–588条：同一合同下，裁决金额怎样影响救济选择"
   let ld : CnLaw.Semantics.LiquidatedDamagesAdjustment.LdAdjustmentInput :=

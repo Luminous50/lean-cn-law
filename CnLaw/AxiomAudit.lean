@@ -2981,3 +2981,17 @@ import CnLaw
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
+-- Criminal Law, Articles 65–66, 81, 85 and 99.
+#print axioms CnLaw.Semantics.CriminalRecidivism.general_iff
+#print axioms CnLaw.Semantics.CriminalRecidivism.unfinished_excludes_both
+#print axioms CnLaw.Semantics.CriminalRecidivism.before_expiry
+#print axioms CnLaw.Semantics.CriminalRecidivism.parole_window
+#print axioms CnLaw.Semantics.CriminalRecidivism.five_year_boundary
+#print axioms CnLaw.Semantics.CriminalRecidivism.listed_pair
+#print axioms CnLaw.Semantics.CriminalRecidivism.unresolved_iff
+#print axioms CnLaw.Semantics.CriminalRecidivism.recidivist_iff
+#print axioms CnLaw.Semantics.CriminalRecidivism.ordinary_after_five
+#print axioms CnLaw.Semantics.CriminalRecidivism.parole_bar
+#print axioms CnLaw.Semantics.CriminalRecidivism.parole_none_iff
+#print axioms CnLaw.Semantics.CriminalRecidivism.parole_examples

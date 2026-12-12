@@ -922,6 +922,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## Has the five-year period ended six years after release on parole?
+
+If two years of parole supervision ended successfully, only four years have elapsed since expiry. Assume two ordinary intentional offenses committed in adulthood, with at least fixed-term imprisonment imposed for the first and warranted for the second. General recidivism applies. If the second ordinary offense occurs six years after expiry, the pair does not qualify. If both intentional adult offenses fall within Article 66, the five-year limit does not apply even across categories. Prior completion or pardon remains necessary.
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)
