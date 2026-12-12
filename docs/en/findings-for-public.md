@@ -1181,3 +1181,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## When can the term be chosen and when must terms be added?
+
+For active non-managerial staff covered by the substantive rules in the [Provisions on Disciplinary Sanctions for Staff of Public Institutions](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html), both paragraphs of Article 8 impose a 48-month ceiling. If three kinds of conduct each warrant a 24-month reduction in post grade at the same time, the authority may set a term of 24 to 48 months, inclusive. If a new 24-month sanction is imposed with 30 months left to serve, the sum of 54 months is capped at 48. The first case permits discretion. In the second, the two established terms determine a single result.

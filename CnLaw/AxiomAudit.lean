@@ -2938,3 +2938,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_none_not_zero
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_realized_benefit_some_iff
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_preserved_when_effective
+
+-- 事业单位工作人员处分规定第2、5、8、43条
+#print axioms CnLaw.Semantics.PublicInstitutionDiscipline.simultaneous_none_iff
+#print axioms CnLaw.Semantics.PublicInstitutionDiscipline.same_kind
+#print axioms CnLaw.Semantics.PublicInstitutionDiscipline.interval_bounds
+#print axioms CnLaw.Semantics.PublicInstitutionDiscipline.repeated_downgrade
+#print axioms CnLaw.Semantics.PublicInstitutionDiscipline.three_downgrades
+#print axioms CnLaw.Semantics.PublicInstitutionDiscipline.dismissal_controls
+#print axioms CnLaw.Semantics.PublicInstitutionDiscipline.mixed
+#print axioms CnLaw.Semantics.PublicInstitutionDiscipline.subsequent_none_iff
+#print axioms CnLaw.Semantics.PublicInstitutionDiscipline.subsequent_exact
+#print axioms CnLaw.Semantics.PublicInstitutionDiscipline.thirty_plus_downgrade
