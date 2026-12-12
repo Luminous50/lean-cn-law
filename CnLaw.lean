@@ -292,6 +292,7 @@ import CnLaw.Semantics.CivilCommercial.Succession.LegacyAcceptance
 import CnLaw.Semantics.CivilCommercial.Succession.ReservedShareHeirs
 import CnLaw.Semantics.CivilCommercial.Succession.WillFormalityRequirements
 import CnLaw.Semantics.CivilCommercial.Tort.EmployerLiabilityMatrix
+import CnLaw.Semantics.CivilCommercial.Tort.EnvironmentalThreeImmunities
 import CnLaw.Semantics.CivilCommercial.Tort.GuardianLiabilityStructure
 import CnLaw.Semantics.CivilCommercial.Tort.LiabilityBoundaries
 import CnLaw.Semantics.CivilCommercial.Tort.MedicalThreeImmunities

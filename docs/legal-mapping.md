@@ -5037,3 +5037,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 1222 条与第 1224 条：200,000 元损害三类免责边界、40% 相应责任与推定过错具体算例 | `evaluateMedicalLiability`, `payableCompensationFen`, `patientBorneLossFen` | `art1222_art1224_immunity_boundaries_concrete`, `art1222_presumed_fault_and_none_concrete` |
 
 **建模边界：**本模块不建模诊疗规范的具体专业标准、病历资料与纠纷关联性的事实认定、紧急抢救合理诊疗义务与当时医疗水平的鉴定标准、以及第 1224 条第 2 款相应赔偿责任的具体比例裁量。与既有 `LiabilityBoundaries.lean`、`PersonalInjuryDamages.lean` 及同批 `SchoolLiabilityDualTrack`、`EnvironmentalThreeImmunities` 条文不重叠、分工互补。
+
+---
+
+## 《民法典》环境污染与生态破坏举证责任倒置及第三人过错追偿权（`CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean`）
+
+语料依据：`corpus/civil_code_tort.md`（第一千二百三十条第 211 行、第一千二百三十三条第 217 行，全条逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1230 条：行为人举证责任倒置三类抗辩项编号、计数守恒、举证不能担责、无因果关系/法定免责、仅减责、三态穷尽与损害分担守恒 | `EnvironmentalDefenseProof`, `DefenseProofProfile`, `EnvironmentalDisputeCase`, `evaluateEnvironmentalLiability`, `actorPayableFen`, `unborneLossFen` | `art1230_three_defenses_conserved`, `art1230_defense_partition_conserved`, `art1230_no_proof_full_liability`, `art1230_proved_no_causation_exempt`, `art1230_proved_statutory_exemption_exempt`, `art1230_proved_mitigation_only_mitigated`, `art1230_outcome_exhaustive`, `art1230_loss_allocation_conserved`, `art1230_unspecified_loss_preserved_none` |
+| 第 1233 条：因第三人过错污染环境、破坏生态的对外双选请求权、赔付后追偿权、无赔付无追偿、终局责任守恒与 `Option Nat` 未核定分支 | `ClaimTarget`, `ThirdPartyPollutionCase`, `canVictimClaim`, `tortfeasorRecourseCeilingFen`, `victimRemainingClaimFen`, `hasTortfeasorRecourseRight` | `art1233_third_party_fault_both_targets_claimable`, `art1233_tortfeasor_paid_recourse_exists`, `art1233_no_payment_no_recourse`, `art1233_recourse_and_remaining_conserved`, `art1233_unspecified_damage_or_payment_none` |
+| 第 1230 条与第 1233 条：500,000 元环境损害举证倒置与第三人过错对外选择及追偿具体算例 | `evaluateEnvironmentalLiability`, `actorPayableFen`, `canVictimClaim`, `tortfeasorRecourseCeilingFen` | `art1230_burden_inversion_concrete`, `art1233_third_party_election_and_recourse_concrete` |
+
+**建模边界：**本模块不建模单行环保法中不承担或减轻责任情形的具体清单、因果关系鉴定与证明标准的个案事实认定、减轻责任比例的裁量幅度，以及多侵权人按份分担（第 1231 条）、惩罚性赔偿（第 1232 条）与生态环境修复责任（第 1234–1235 条）。与既有 `LiabilityBoundaries.lean`、`MultipleTortfeasors.lean` 及同批 `SchoolLiabilityDualTrack`、`MedicalThreeImmunities` 条文不重叠、分工互补。
