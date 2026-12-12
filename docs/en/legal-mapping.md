@@ -4923,3 +4923,18 @@ Corpus source: `corpus/civil_code_succession.md` (Art. 1141, line 117, quoted ve
 | Art. 1141: concrete `decide` examples covering eligibility combinations and both sides of the 300,000 yuan necessary share | `effectiveReservedShareFen`, `disposableEstateFen`, `assessWillCompliance`, `mandatorySupplementFen` | `art1141_dual_condition_concrete`, `art1141_reserve_amount_boundary_concrete` |
 
 **Scope boundaries:** Not modeled: case-by-case factual determination of lacking work capacity or lacking livelihood source (including age, disability grade, or minimum subsistence assessment); discretionary quantification of the necessary estate share; changes in an heir's condition between will execution and death; and allocation among multiple reserved-share beneficiaries. Complementary to `Succession/Basic.lean` (Arts. 1125-1128, 1142, 1155) and `EstateDebts.lean` (Arts. 1153, 1159, 1161-1163), and directly fills the Art. 1141 gap left unmodeled by `WillFormalityRequirements.lean` (Arts. 1134-1140).
+
+---
+
+## Civil Code Pre-Partition Separation Order and Conservation (`CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean`)
+
+Corpus source: `corpus/civil_code_succession.md` (Art. 1153, lines 165-167, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1153(1): marital joint property default 1/2 on `none`, agreement override, over-allocation rejection, and fen conservation | `MaritalJointPartitionCase`, `MaritalSplitResult`, `partitionMaritalJoint` | `art1153_marital_none_default_half`, `art1153_marital_even_exact_half`, `art1153_marital_agreed_valid`, `art1153_marital_agreed_exceeds_none`, `art1153_marital_domain_iff`, `art1153_marital_fen_conserved` |
+| Art. 1153(2): family co-owned property carving out others' shares first, over-allocation rejection, zero-estate boundary, and fen conservation | `FamilyCoOwnedPartitionCase`, `FamilySplitResult`, `partitionFamilyCoOwned` | `art1153_family_valid_split`, `art1153_family_exceeds_none`, `art1153_family_domain_iff`, `art1153_family_fen_conserved`, `art1153_family_all_others_zero_estate` |
+| Art. 1153: pre-partition stage ordering and combined three-pool fen conservation | `PrePartitionStage`, `stageOrder`, `CombinedPrePartitionCase`, `PrePartitionSummary`, `computePrePartitionSummary` | `art1153_pre_partition_precedes_distribution`, `art1153_combined_pool_conserved`, `art1153_combined_no_agreement_estate` |
+| Art. 1153: concrete `decide` examples for marital splits, family splits, and combined pre-partition | `partitionMaritalJoint`, `partitionFamilyCoOwned`, `computePrePartitionSummary` | `art1153_marital_default_vs_agreed_concrete`, `art1153_family_and_combined_concrete` |
+
+**Scope boundaries:** Not modeled: ownership classification disputes between separate, marital joint, and family co-owned property; validity or written-form review of spousal property agreements (Art. 1065); discretionary allocation of a 1-fen remainder when halving an odd fen amount; and post-partition debt settlement or succession distribution. Complementary to `Succession/Basic.lean` (post-partition estate distribution) and `EstateDebts.lean` (half-fen debt-settlement pool calculations across Arts. 1153, 1159, 1161-1163).

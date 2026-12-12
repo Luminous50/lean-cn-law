@@ -4947,3 +4947,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 1141 条：四类资格组合及 300,000 元必要份额两侧具体算例 | `effectiveReservedShareFen`, `disposableEstateFen`, `assessWillCompliance`, `mandatorySupplementFen` | `art1141_dual_condition_concrete`, `art1141_reserve_amount_boundary_concrete` |
 
 **建模边界：**本模块不建模“缺乏劳动能力”与“没有生活来源”的个案事实认定（含年龄、伤残等级、最低生活保障核定），不建模“必要的遗产份额”具体数额的个案裁量标准，亦不建模遗嘱生效时点与立遗嘱时点继承人状况变化及多名必留份受益人之间的内部比例分配。与既有 `Succession/Basic.lean`（第 1125–1128、1142、1155 条）及 `EstateDebts.lean`（第 1153、1159、1161–1163 条）分工互补，并填补 `WillFormalityRequirements.lean`（第 1134–1140 条）明确留作未建模范围的第 1141 条遗嘱必留份缺口。
+
+---
+
+## 《民法典》遗产分割前先行析产顺位与份额守恒（`CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionFirst.lean`）
+
+语料依据：`corpus/civil_code_succession.md`（第一千一百五十三条，第 165–167 行，全条逐字引用）。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1153 条第 1 款：夫妻共同财产无约定（`none`）法定一半、约定优先、超额无效与整分守恒 | `MaritalJointPartitionCase`, `MaritalSplitResult`, `partitionMaritalJoint` | `art1153_marital_none_default_half`, `art1153_marital_even_exact_half`, `art1153_marital_agreed_valid`, `art1153_marital_agreed_exceeds_none`, `art1153_marital_domain_iff`, `art1153_marital_fen_conserved` |
+| 第 1153 条第 2 款：家庭共有财产先分出他人财产、超额无效、全归他人零遗产与整分守恒 | `FamilyCoOwnedPartitionCase`, `FamilySplitResult`, `partitionFamilyCoOwned` | `art1153_family_valid_split`, `art1153_family_exceeds_none`, `art1153_family_domain_iff`, `art1153_family_fen_conserved`, `art1153_family_all_others_zero_estate` |
+| 第 1153 条：先析产后继承顺位及个人、夫妻共同、家庭共有三类财产池合并总守恒 | `PrePartitionStage`, `stageOrder`, `CombinedPrePartitionCase`, `PrePartitionSummary`, `computePrePartitionSummary` | `art1153_pre_partition_precedes_distribution`, `art1153_combined_pool_conserved`, `art1153_combined_no_agreement_estate` |
+| 第 1153 条：夫妻共同财产约定两侧与三池合并析产具体算例 | `partitionMaritalJoint`, `partitionFamilyCoOwned`, `computePrePartitionSummary` | `art1153_marital_default_vs_agreed_concrete`, `art1153_family_and_combined_concrete` |
+
+**建模边界：**本模块不建模特定财产属于个人财产、夫妻共同财产还是家庭共有财产的权属争议认定，不建模夫妻财产约定（第 1065 条）的书面形式与效力审查，不建模奇数分财产对半分割时 1 分余数的个案归属裁量，亦不建模析产完成后的遗产清偿与继承分配。与既有 `Succession/Basic.lean`（建模析产确定后的被继承人遗产分配）及 `EstateDebts.lean`（以半分为单位侧重第 1153、1159、1161–1163 条税款债务清偿池核算）分工互补。
