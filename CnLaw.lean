@@ -172,6 +172,7 @@ import CnLaw.Semantics.InsecurityDefense
 import CnLaw.Semantics.InsolvencySetoff
 import CnLaw.Semantics.InstallmentSaleTermination
 import CnLaw.Semantics.LaborArbitrationFinality
+import CnLaw.Semantics.LaborArbitrationJurisdiction
 import CnLaw.Semantics.LaborArbitrationLimitation
 import CnLaw.Semantics.LaborContract
 import CnLaw.Semantics.LaborDispatchRatio

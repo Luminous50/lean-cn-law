@@ -528,6 +528,14 @@
 
 <!-- phase:v0.3 -->
 
+## 多地劳动争议仲裁由哪一地管辖？
+
+[《劳动争议调解仲裁法》](https://chinajob.mohrss.gov.cn/c/2022-07-15/356212.shtml)第21条（2008-05-01施行）与[《劳动人事争议仲裁办案规则》](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388307.html)第8条（人社部令第33号，2017-07-01施行）。输入为同一争议中已按第8条第1款认定并映射到仲裁委的实际工作地和一个单位所在地。单位所在地可取注册、登记地或主要办事机构所在地，未经注册、登记时按出资人、开办单位或主管部门所在地认定。
+
+- `eligible_known` 核验两类地域资格。仅有一个履行地辖区时，双方分别向两地申请，履行地优先（`split_priority`）。没有分别申请时保留两地选择，同一辖区只返回一处。
+- 多个履行地辖区时，模型在履行地仲裁委之间比较完整的受理记录，单位所在地仅凭该身份不参与排序（`multi_priority`、`first_accepted_iff`）。比较受理时间，申请顺序不参与计算。最早时间并列、记录为空、混入域外记录、履行地辖区重复或关键事实缺失均待核（`first_pending_iff`、`pending_iff`）。已认定履行地不明确时归单位所在地（`unclear_fallback`）。
+- 依法受理后，仅地点改变不改变管辖（`jurisdiction_stable`）。不处理移送、指定管辖或诉讼管辖。[Lean 模型](../CnLaw/Semantics/LaborArbitrationJurisdiction.lean) · [认领 #508](https://github.com/lean-cn-law/lean-cn-law/issues/508)
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

@@ -7,6 +7,21 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- 劳动争议调解仲裁法第21条、劳动人事争议仲裁办案规则第8条。
+#print axioms CnLaw.Semantics.LaborArbitrationJurisdiction.eligible_known
+#print axioms CnLaw.Semantics.LaborArbitrationJurisdiction.unclear_only_employer
+#print axioms CnLaw.Semantics.LaborArbitrationJurisdiction.first_accepted_iff
+#print axioms CnLaw.Semantics.LaborArbitrationJurisdiction.first_pending_iff
+#print axioms CnLaw.Semantics.LaborArbitrationJurisdiction.earlier_wins
+#print axioms CnLaw.Semantics.LaborArbitrationJurisdiction.tie_pending
+#print axioms CnLaw.Semantics.LaborArbitrationJurisdiction.unclear_fallback
+#print axioms CnLaw.Semantics.LaborArbitrationJurisdiction.both_available
+#print axioms CnLaw.Semantics.LaborArbitrationJurisdiction.split_priority
+#print axioms CnLaw.Semantics.LaborArbitrationJurisdiction.multi_priority
+#print axioms CnLaw.Semantics.LaborArbitrationJurisdiction.pending_iff
+#print axioms CnLaw.Semantics.LaborArbitrationJurisdiction.jurisdiction_stable
+#print axioms CnLaw.Semantics.LaborArbitrationJurisdiction.beijing_shanghai
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff
