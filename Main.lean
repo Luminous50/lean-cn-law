@@ -745,6 +745,7 @@ def main : IO Unit := do
   CnLaw.Semantics.DebtAssignmentNotice.demoOutput
   CnLaw.Semantics.ThirdPartyFraudVoidable.demoOutput
   CnLaw.Semantics.ContractFormationTiming.demoOutput
+  CnLaw.Semantics.InstitutionDiscipline.demoOutput
   CnLaw.Semantics.OfferWithdrawalPriority.demoOutput
   CnLaw.Semantics.ShamContractHiddenAct.demoOutput
   CnLaw.Semantics.DuressRevocableWindow.demoOutput

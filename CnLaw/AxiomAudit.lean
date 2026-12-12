@@ -7,6 +7,18 @@ import CnLaw
 （如 `propext`、`Classical.choice`、`Quot.sound` 等），绝对不包含 `sorryAx` 或自定义公理。
 -/
 
+-- Public institution discipline, Articles 2 and 5–7.
+#print axioms CnLaw.Semantics.InstitutionDiscipline.term_lengths
+#print axioms CnLaw.Semantics.InstitutionDiscipline.management_route
+#print axioms CnLaw.Semantics.InstitutionDiscipline.dismissal_ends
+#print axioms CnLaw.Semantics.InstitutionDiscipline.warning_effect
+#print axioms CnLaw.Semantics.InstitutionDiscipline.comments_only_iff
+#print axioms CnLaw.Semantics.InstitutionDiscipline.barred_iff
+#print axioms CnLaw.Semantics.InstitutionDiscipline.pending_iff
+#print axioms CnLaw.Semantics.InstitutionDiscipline.decision_day
+#print axioms CnLaw.Semantics.InstitutionDiscipline.next_year_demerit
+#print axioms CnLaw.Semantics.InstitutionDiscipline.december_example
+
 -- Labor Contract Law, Article 41(1): economic layoff headcount and procedure.
 #print axioms CnLaw.Semantics.EconomicLayoff.source_locations_exist
 #print axioms CnLaw.Semantics.EconomicLayoff.threshold_pending_iff

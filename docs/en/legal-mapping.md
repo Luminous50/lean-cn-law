@@ -1443,6 +1443,22 @@ The [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) t
 
 Under [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) art. 30 (paras. 1, 2 and 4) and art. 38 and the [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html) art. 43, inputs are a verified domestic liability date from 2026 onward and an applicable full Gregorian month or quarter already determined by the competent authority. Output is the period endpoints and the unadjusted fifteenth day after it. The model does not determine the basis or liability date, and excludes customs, per-transaction and short cycles, unusual transition periods, holiday extensions and actual filing deadlines. [Lean](../../CnLaw/Semantics/VatFilingBaseline.lean)
 
+## Public institution discipline across calendar years
+
+[Rules on Disciplinary Sanctions for Public Institution Staff](https://zsgx.mohrss.gov.cn/zsgx/htmlDocument/2024-01-10/detail_49961.html), HRSS No. 58 of 2023, issued 6 November 2023 and effective upon release under Article 45. This check covers Articles 2, 4–7 and 43. [Lean model](../../CnLaw/Semantics/InstitutionDiscipline.lean) · [#798](https://github.com/lean-cn-law/lean-cn-law/issues/798)
+
+Assume one sanction governed by this edition. When an appointing authority or public institution disciplines staff performing management duties, Chapters II and III of the Law on Administrative Discipline for Public Officials govern the substance. These Rules still govern procedure and appeals. A technical post alone cannot rule out management duties. Dismissal ends the personnel relationship on the effective date, so the model returns only that date (`management_route`, `dismissal_ends`).
+
+| Sanction | Article 5 term | Annual assessment under Article 6(1) | Article 7 during the term |
+|---|---|---|---|
+| Warning | 6 months | Participate in the decision year, ineligible for Excellent | No bar under this article |
+| Demerit | 12 months | Participate in the decision year with comments only and no rating | Both barred |
+| Reduction in post grade | 24 months | Participate in the decision year and the following year with comments only and no rating | Both barred |
+
+The two activities are professional title review and occupational skill grading for service workers. Article 43 includes demerit itself at the threshold (`term_lengths`, `warning_effect`, `comments_only_iff`, `barred_iff`). The decision takes effect and the term starts on the day it is made. For the last two sanctions the bar starts that day and excludes earlier dates. For later queries it runs until, but excludes, the verified first day outside the term. A missing date or one on or before the decision leaves later queries pending (`decision_day`, `pending_iff`). For reference, `anniversary` adds calendar months and clips to month end if needed. The example assumes verification of that date as the first day outside the term.
+
+`next_year_demerit` and `december_example` separate the assessment year from the participation date. Absence of a restriction guarantees neither a rating nor eligibility. Check absences and unresolved investigations under [Assessment Rules, Articles 41–43](https://chinajob.mohrss.gov.cn/h5/c/2023-03-01/370681.shtml) and application conditions under [Interim Rules on Professional Title Review, Article 13](https://rbj.jiyuan.gov.cn/14194/14381/14392/t823625.html) separately. This rule check excludes appointments, pay, combined sanctions, release, analogous application to government service workers, sector rules and transitional cases (Articles 6(2)–(3), 8, 32 and 40–42).
+
 ## Economic layoff headcount and procedure
 
 The model checks only Article 41(1) of the Labor Contract Law as amended in 2012 (the amended edition took effect on 1 July 2013). It pins the paragraph and items (1)–(4) to the existing corpus and does not infer a statutory ground from case facts. Confirmation means that all facts required by at least one item have been verified. Item (3), for example, requires that the need to reduce staff persists after the labor contracts have been modified. Verified absence of all four grounds is distinct from an unresolved assessment. [Pinned corpus](../../corpus/labor_contract_law.md) · [Official SAMR text](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) · [MOFCOM edition record](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=4545)

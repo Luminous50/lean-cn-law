@@ -951,6 +951,10 @@ When a court dismisses the administrator’s action challenging a creditor-initi
 
 ## Stage III (v0.3) rule checks
 
+### Can a demerit last year still block title review this year?
+
+A technical professional with no management duties at a public institution receives a demerit on 15 December 2026. The 2026 annual assessment records comments without a rating. On 15 June 2027 the twelve-month term still bars professional title review. The demerit alone cannot justify withholding a rating for 2027 because the assessment restriction covers only the decision year. [Articles 2 and 5–7 and model scope](legal-mapping.md#public-institution-discipline-across-calendar-years)
+
 ### Economic layoff headcount threshold
 
 This checks Article 41(1) of the Labor Contract Law. With a confirmed statutory ground, 17 proposed layoffs in a workforce of 180 fall below the threshold, while 18 equal 10% and trigger the procedural check. Twenty proposed layoffs in a workforce of 201 meet the absolute threshold on their own. Falling below the threshold does not authorize direct unilateral termination. [Provision and scope](legal-mapping.md#economic-layoff-headcount-and-procedure) · [#326](https://github.com/lean-cn-law/lean-cn-law/issues/326)
