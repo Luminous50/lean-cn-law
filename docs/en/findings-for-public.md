@@ -934,6 +934,10 @@ Article 65 sets a reference for assessing excessiveness. With a RMB 100,000 loss
 
 <!-- phase:v0.3 -->
 
+## When does the outgoing National Social Security Fund manager step down?
+
+Under [Order No. 117](https://tfs.mof.gov.cn/caizhengbuling/202612/t20261207_4006050.htm), Arts. 28, 29, 35, 36 and 59, from 1 January 2027, suppose the sole basis for replacing a domestic investment manager is the custodian’s well-founded view that replacement benefits the Fund. This ground requires Council consent. Even after consent, designation and complete filing, the outgoing manager waits until the successor takes up duties. Once the designated successor does so, the outgoing manager steps down and outstanding filings remain due. The same handover sequence applies to a change of custodian. [Rule verification](../../CnLaw/Semantics/NssfHandover.lean)
+
 ## When must previously deducted input tax be transferred out?
 
 Suppose two purchased inventory lots have already been credited and the current-period transfers are RMB 0.80 for a verified abnormal loss and RMB 0.50 for a verified conversion of the whole lot to collective welfare. With no other transfers or immediate-refund transfers, general-item 0B04 is RMB 1.30. The transfer can exceed the current-period newly claimed input tax; the model does not cap or prematurely net these cells. It returns no value if relevant facts, amounts or completeness remain unresolved. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean)

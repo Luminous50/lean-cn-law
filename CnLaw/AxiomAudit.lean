@@ -3000,3 +3000,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_total_burden_conserved
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_mitigation_taken_increases_compensable
 #print axioms CnLaw.Semantics.DamageMitigationSplit.art591_cut_equals_expanded_when_omission
+#print axioms CnLaw.Semantics.NssfHandover.outside_iff
+#print axioms CnLaw.Semantics.NssfHandover.common_iff
+#print axioms CnLaw.Semantics.NssfHandover.manager_iff
+#print axioms CnLaw.Semantics.NssfHandover.custodian_iff
+#print axioms CnLaw.Semantics.NssfHandover.consent_changes_iff
+#print axioms CnLaw.Semantics.NssfHandover.no_consent
+#print axioms CnLaw.Semantics.NssfHandover.before_designation
+#print axioms CnLaw.Semantics.NssfHandover.retirement_iff
+#print axioms CnLaw.Semantics.NssfHandover.filing_pending_iff
+#print axioms CnLaw.Semantics.NssfHandover.transition
+#print axioms CnLaw.Semantics.NssfHandover.consent_transition
+#print axioms CnLaw.Semantics.NssfHandover.independent_change
