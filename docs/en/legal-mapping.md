@@ -5013,3 +5013,17 @@ Corpus source: `corpus/civil_code_tort.md` (Art. 1222 lines 175-181, Art. 1224 l
 | Arts. 1222 & 1224: concrete `decide` examples at 200,000 yuan verifying all immunity boundaries, 40% corresponding liability, presumed fault, and `none` preservation | `evaluateMedicalLiability`, `payableCompensationFen`, `patientBorneLossFen` | `art1222_art1224_immunity_boundaries_concrete`, `art1222_presumed_fault_and_none_concrete` |
 
 **Scope boundaries:** Not modeled: clinical standard-of-care adjudication, factual relevance of medical records, expert evaluation of emergency reasonable care or contemporary medical science, or discretionary proportioning under Art. 1224(2). Non-overlapping and complementary to `LiabilityBoundaries.lean`, `PersonalInjuryDamages.lean`, `SchoolLiabilityDualTrack`, and `EnvironmentalThreeImmunities`.
+
+---
+
+## Civil Code Environmental Burden Inversion and Third-Party Recourse (`CnLaw/Semantics/CivilCommercial/Tort/EnvironmentalThreeImmunities.lean`)
+
+Corpus source: `corpus/civil_code_tort.md` (Art. 1230 line 211, Art. 1233 line 217, quoted verbatim). Positive rule verification (16 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1230: three inverted-burden defense proofs, partition conservation, unproved full liability, no-causation/exemption, mitigation-only, exhaustive trichotomy, loss conservation, and `Option Nat` preservation | `EnvironmentalDefenseProof`, `DefenseProofProfile`, `EnvironmentalDisputeCase`, `evaluateEnvironmentalLiability`, `actorPayableFen`, `unborneLossFen` | `art1230_three_defenses_conserved`, `art1230_defense_partition_conserved`, `art1230_no_proof_full_liability`, `art1230_proved_no_causation_exempt`, `art1230_proved_statutory_exemption_exempt`, `art1230_proved_mitigation_only_mitigated`, `art1230_outcome_exhaustive`, `art1230_loss_allocation_conserved`, `art1230_unspecified_loss_preserved_none` |
+| Art. 1233: third-party fault dual claim election, post-payment recourse right, no-payment bar, ultimate liability conservation, and `Option Nat` preservation | `ClaimTarget`, `ThirdPartyPollutionCase`, `canVictimClaim`, `tortfeasorRecourseCeilingFen`, `victimRemainingClaimFen`, `hasTortfeasorRecourseRight` | `art1233_third_party_fault_both_targets_claimable`, `art1233_tortfeasor_paid_recourse_exists`, `art1233_no_payment_no_recourse`, `art1233_recourse_and_remaining_conserved`, `art1233_unspecified_damage_or_payment_none` |
+| Arts. 1230 & 1233: concrete `decide` examples at 500,000 yuan verifying inverted burden of proof, dual election, full/partial recourse, and `none` preservation | `evaluateEnvironmentalLiability`, `actorPayableFen`, `canVictimClaim`, `tortfeasorRecourseCeilingFen` | `art1230_burden_inversion_concrete`, `art1233_third_party_election_and_recourse_concrete` |
+
+**Scope boundaries:** Not modeled: itemized statutory exemption/mitigation catalogs in special environmental statutes, case-by-case causation appraisal and evidentiary standards, discretionary mitigation percentages, multi-polluter apportionment (Art. 1231), punitive damages (Art. 1232), or ecological restoration liability (Arts. 1234-1235). Non-overlapping and complementary to `LiabilityBoundaries.lean`, `MultipleTortfeasors.lean`, `SchoolLiabilityDualTrack`, and `MedicalThreeImmunities`.
