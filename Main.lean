@@ -709,6 +709,9 @@ def main : IO Unit := do
         ⟨some .one, some true, some allowance, some pension⟩
       | throw (IO.userError "已核实工伤伤残等级和退休待遇的算例应适用第三十五条第（三）项")
     IO.println s!"    - 工伤保险条例第35条第（三）项：原月伤残津贴 {formatFen allowance}，月基本养老金 {formatFen payment.basicPensionFen}。原津贴停发后支付 {formatFen payment.continuingAllowanceFen}，基金补差 {formatFen payment.fundSupplementFen}，合计 {formatFen payment.totalFen}。"
+  for remaining in [120, 119] do
+    let duty := CnLaw.Semantics.PublicInstitutionRetirement.mustContract 120 remaining true
+    IO.println s!"事业单位人事管理条例第14条：本单位连续工作120个月，本人请求聘用至退休，距法定退休年龄{remaining}个月，订约义务 {repr duty}"
   showMedicalLeave
   showShanghaiTransitionalPension
   showBreastfeedingProtection

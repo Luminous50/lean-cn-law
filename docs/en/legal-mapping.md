@@ -528,6 +528,14 @@ The text adopted on 28 May 2020 and effective 1 January 2021 was compared agains
 
 <!-- phase:v0.3 -->
 
+## Public institutions and contracts through retirement
+
+[Article 14](https://xzfg.moj.gov.cn/front/law/detail?LawID=414) of the Regulations on Personnel Management in Public Institutions (State Council Order No. 652, promulgated 25 April 2014, effective 1 July 2014) · [Chinese text](../../corpus/public_institution_personnel_article_14.md) · [Lean](../../CnLaw/Semantics/PublicInstitutionRetirement.lean)
+
+For staff covered by this provision, `required_iff` requires at least 120 months of continuous service at the same institution, fewer than 120 months until the applicable statutory retirement age, and the staff member’s request for a contract through retirement. Both intervals must be exact whole months at the same date. Service continuity and statutory age are established externally. At or beyond that age, `outside_iff` returns the case to separate assessment under the retirement rules (see Article 36).
+
+`not_triggered_iff` concerns Article 14 alone. The separate 25-year alternative in the [2002 trial scheme](https://www.moe.gov.cn/jyb_xxgk/xxgk/neirong/fenlei/sxml_jsgz/jsgz_xzgl/xzgl_zgks/201303/t20130315_148715.html) is absent from Article 14. Its applicability is left open. The model does not address subsequent termination under Articles 15–19.
+
 ## Transfer of deducted inventory input tax: VAT Law art. 22(3)–(4) and 0B04
 
 [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), art. 22(3)–(4); [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html), arts. 19 and 24; [SAT Announcement No. 24 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html), Annex 2 main-form item (8) and Schedule II. This slice accepts purchased inventory excluding fixed assets, for one domestic non-natural-person general taxpayer and one applicable period. The positive, fen-exact tax must be known, previously deducted and not already reversed, with the entire tax lot subject to a verified current-period abnormal loss (2B03) or conversion to collective welfare (2B04). General-item 0B04 is 2B00 tax minus 2C02 tax; other 2B rows must each be confirmed zero, and 2C02 must be confirmed zero. The checker detects duplicate canonical tax-lot IDs in the list only; it does not verify facts or past filings. Actual-cost estimation, allocation, long-term assets, negative and other transfers are outside model scope, not declared impermissible. [Lean](../../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`, `accepted_no_duplicates`, `mismatch_rejected`

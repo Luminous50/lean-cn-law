@@ -1892,6 +1892,25 @@
       "bytes": 7120,
       "lines": 107,
       "document_number": "中华人民共和国国务院令第619号"
+    },
+    {
+      "id": "public_institution_personnel_article_14",
+      "local_file": "corpus/public_institution_personnel_article_14.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.mee.gov.cn/zcwj/gwywj/202001/t20200114_759307.shtml",
+      "title_zh": "事业单位人事管理条例（第十四条节录）",
+      "title_en": "Regulations on Personnel Management in Public Institutions (Article 14 excerpt)",
+      "norm_level": "adminRegulation",
+      "enacted_date": "2014-04-25",
+      "amended_date": "2014-04-25",
+      "effective_date": "2014-07-01",
+      "expected_start_article": 14,
+      "parent_law_id": null,
+      "sha256": "65ea07a56fc706ba3c599395cf5c9e3e75aeb79c5e0891864a781b0c7c3aa546",
+      "bytes": 449,
+      "lines": 9,
+      "document_number": "国务院令第652号"
     }
   ],
   "historical_editions": [

@@ -1201,6 +1201,21 @@ SPECS.append(CorpusSpec(
     ),
 ))
 
+SPECS.append(CorpusSpec(
+    id="public_institution_personnel_article_14", local_file="public_institution_personnel_article_14.md",
+    lawrefbook_path="", china_law_path="",
+    title_zh="事业单位人事管理条例（第十四条节录）",
+    title_en="Regulations on Personnel Management in Public Institutions (Article 14 excerpt)",
+    norm_level="adminRegulation", enacted_date="2014-04-25", amended_date="2014-04-25",
+    effective_date="2014-07-01", expected_start_article=14,
+    document_number="国务院令第652号",
+    official_source=OfficialSource(
+        url="https://www.mee.gov.cn/zcwj/gwywj/202001/t20200114_759307.shtml",
+        body_selector="class:TRS_Editor", start_marker="第十四条", end_marker="第十四条",
+        expected_text_sha256="a11a9d383abaf3088e6de59d14176623c0b6c7fd804087bc49547dfe0c752f28",
+    ),
+))
+
 # Consumer fraud: official full-text editions, issue #189.
 SPECS.extend([
     CorpusSpec(

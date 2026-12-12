@@ -528,6 +528,14 @@
 
 <!-- phase:v0.3 -->
 
+## 事业单位订立聘用至退休合同的义务
+
+[《事业单位人事管理条例》第14条](https://xzfg.moj.gov.cn/front/law/detail?LawID=414)（国务院令第652号，2014年4月25日公布，2014年7月1日起施行）· [节录](../corpus/public_institution_personnel_article_14.md) · [Lean](../CnLaw/Semantics/PublicInstitutionRetirement.lean)
+
+限适用本条的工作人员。`required_iff` 核验本单位连续工作至少120个月、距本人法定退休年龄不足120个月、本人提出订立聘用至退休合同的请求三项条件。两个期限须在同一时点精确为整月，不取整。连续性和法定退休年龄由外部查明。到龄或超过该年龄时，`outside_iff` 对应返回空值，退休问题另依第36条等规定判断。
+
+`not_triggered_iff` 仅说明第14条未触发。[国办发〔2002〕35号转发的试行意见](https://www.moe.gov.cn/jyb_xxgk/xxgk/neirong/fenlei/sxml_jsgz/jsgz_xzgl/xzgl_zgks/201303/t20130315_148715.html)另列本单位工作满25年的路径，第14条未列该项。模型不判断该路径的适用性，也不处理第15至19条涉及的后续解聘、终止问题。
+
 ## 已抵扣存货进项税额转出：增值税法第22条第3、4项至主表 0B04
 
 [增值税法](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)第22条第3、4项及[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第19、24条；[税务总局公告2026年第24号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5254020/content.html)附件2主表（八）及附列资料（二）正表。仅处理同一境内非自然人一般纳税人、同一适用所属期的购进存货（不含固定资产），且对应进项税额已抵扣、未转出、可确知、正向整分，整批因已核实的非正常损失（2B03）或全批改用于集体福利（2B04）当期转出。一般项目 0B04 为 2B00 税额减 2C02 税额；本模型要求其余 2B 栏分别确认为零、2C02 确认为零。只在清单内对规范化税额批次编号查重，不判定业务事实、不替代跨期查重或归类。按实际成本计算、分摊、长期资产、负数转出与其他转出情形不在模型范围内；不代表这些情形依法不能填报。[Lean](../CnLaw/Semantics/VatInputTransfer.lean) · `accepted_matches_form`、`accepted_no_duplicates`、`mismatch_rejected`

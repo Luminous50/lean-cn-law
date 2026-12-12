@@ -2820,3 +2820,12 @@ import CnLaw
 #print axioms CnLaw.Semantics.BridePriceRules.art7_before_effective_false
 #print axioms CnLaw.Semantics.BridePriceRules.art7_on_or_after_effective_iff
 
+#print axioms CnLaw.Generated.public_institution_personnel_article_14_numbering_ok
+#print axioms CnLaw.Generated.public_institution_personnel_article_14_increasing_ok
+#print axioms CnLaw.Semantics.PublicInstitutionRetirement.outside_iff
+#print axioms CnLaw.Semantics.PublicInstitutionRetirement.required_iff
+#print axioms CnLaw.Semantics.PublicInstitutionRetirement.not_triggered_iff
+#print axioms CnLaw.Semantics.PublicInstitutionRetirement.ten_years_remaining
+#print axioms CnLaw.Semantics.PublicInstitutionRetirement.short_service
+#print axioms CnLaw.Semantics.PublicInstitutionRetirement.no_request
+#print axioms CnLaw.Semantics.PublicInstitutionRetirement.ten_years_service
