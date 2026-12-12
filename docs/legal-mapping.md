@@ -1837,3 +1837,15 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 137 条整体：四种形式规则互斥、同一表示不产生两个生效时点、生效时点锚定事实日、`none` 永不生效 | `effectiveDay`, `effectiveOn` | `art137_rule_isolation_concrete`, `art137_missing_fact_never_effective`, `art137_no_dual_effective_point`, `art137_effective_day_among_fact_days`, `art137_effective_on_iff` |
 
 **建模边界：**知道或者应当知道的个案认定、到达的具体认定标准（信箱投入、代收、领取等）、同一日内时分秒粒度的时点先后均属事实认定，由审理者核定，本模块以整日粒度近似并显式声明；第 138 条无相对人意思表示（表示完成时生效）与第 139 条公告方式（公告发布时生效）属相邻条文，不在本模块建模；第 141 条撤回时序由同批 offer-withdrawal-priority 专题核验；第 490–492 条合同成立方式与时点属备选池 formation-modes 专题；本模块只判定生效事件时点、不计算期间，知道之日作为第 152 条等期间起算事实与 `CivilTimeLimits.lean` 衔接；第 137 条位于总则编，语料为 `corpus/civil_code_general.md`，`DebtAssignmentNotice.lean` 头部列为未建模范围的转让通知到达时点认定由本模块补洞。
+
+## 委托招聘材料与审查（`CnLaw/Semantics/EntrustedRecruitment.lean`）
+
+[《人力资源市场暂行条例》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d0f9fd2e7dcb4286a55c87b188f38bbc.html)（国务院令第700号，2018年6月29日公布，2018年10月1日起施行）第2、26条。第2条的适用范围、特别规定是否优先、机构是否接受用人单位委托招聘人员均由外部核定。
+
+| 核验问题 | 模型与证明 |
+| --- | --- |
+| 境内通过人力资源市场招聘，无优先适用的法律、行政法规或国务院特别规定，且机构已接受委托时，分别返回机构是否要求提供全套材料、所交种类是否齐全、审查情况。其余情形不作判断。 | `check_iff`、`outside_iff` |
+| 招聘简章、经办人的身份证件、用人单位的委托证明均必需。营业执照与有关部门批准设立的文件至少有一种，可兼有。 | `complete_iff`、`establishment_alternatives`、`no_establishment_evidence`、`missing_mandatory` |
+| 无材料可审时返回空值。清单非空时，逐份检查是否审查真实性和合法性，含同类多份和种类不齐的情形。任何齐全清单都可能有漏审。 | `review_none_iff`、`review_done_iff`、`review_pending_iff`、`complete_without_review` |
+
+材料归类、要求提供的行为和每份材料的审查行为均为输入。已审查不保证材料真实、合法。[《人力资源服务机构管理规定》第16条](https://www.lxs.gov.cn/lxs/zwgk/zjdbmxx/bm/lxsrlzyhshbzj/fdzdgknr/BMWJ/art/2023/art_4983af2c5d3f47919ecbda14d353c848.html)（人社部令第50号，2023年8月1日起施行）亦将两种设立凭据并列为选择项。可依法通过企业银行结算账户等途径确认委托关系，模型不限定证明载体。招聘信息管理制度、存档备核、招聘外国人的特别要求及法律责任另行判断。

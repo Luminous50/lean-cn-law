@@ -1128,3 +1128,9 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## Does a complete recruitment file mean the agency has finished its review?
+
+Under [Article 26 of the Interim Regulations on the Human Resources Market](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d0f9fd2e7dcb4286a55c87b188f38bbc.html) (State Council Order No. 700, effective from 1 October 2018), an employer may submit the competent authority’s establishment approval document without a business license if it also supplies the recruitment notice, the handler’s identity document and proof of the employer’s mandate. Even both establishment documents together cannot replace proof of the mandate.
+
+Within Article 2’s scope, the agency accepting the mandate must request the required materials and review the submitted documents for authenticity and legality. If it checks only authenticity, legality remains to be reviewed even with a complete file. This rule check determines neither genuineness nor liability.

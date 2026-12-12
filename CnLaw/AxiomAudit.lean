@@ -2853,3 +2853,15 @@ import CnLaw
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_day_among_fact_days
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_undesignated_effective_day_is_knowledge_not_entry
 #print axioms CnLaw.Semantics.ContractFormationTiming.art137_effective_on_iff
+
+-- Interim Regulations on the Human Resources Market, Arts. 2 and 26.
+#print axioms CnLaw.Semantics.EntrustedRecruitment.complete_iff
+#print axioms CnLaw.Semantics.EntrustedRecruitment.establishment_alternatives
+#print axioms CnLaw.Semantics.EntrustedRecruitment.no_establishment_evidence
+#print axioms CnLaw.Semantics.EntrustedRecruitment.missing_mandatory
+#print axioms CnLaw.Semantics.EntrustedRecruitment.review_none_iff
+#print axioms CnLaw.Semantics.EntrustedRecruitment.review_done_iff
+#print axioms CnLaw.Semantics.EntrustedRecruitment.review_pending_iff
+#print axioms CnLaw.Semantics.EntrustedRecruitment.outside_iff
+#print axioms CnLaw.Semantics.EntrustedRecruitment.check_iff
+#print axioms CnLaw.Semantics.EntrustedRecruitment.complete_without_review
