@@ -4817,3 +4817,19 @@ Corpus sources: `corpus/civil_code_family.md` (Art. 1053, lines 67-69) and `corp
 | Concrete `decide` examples across start/expiry boundaries and `none`/ground cases | `ConcealedIllnessCase`, `evaluateAnnulment`, `canAnnulMarriage` | `art1053_start_and_end_concrete`, `art1053_ground_and_none_concrete` |
 
 **Scope boundaries:** Not modeled: medical classification of major illness, factual determination of constructive knowledge, burden of proof for pre-registration disclosure, holiday end-day extension (Art. 203) or leap-year calendar adjustments, Art. 1052 coercion annulment, or Art. 1054 property, damages, and child-custody consequences of annulment. Complementary to `CivilTimeLimits.lean` (general Arts. 152, 199), `MarriageInvalidity.lean` (Arts. 1047, 1051), and `DivorceCoolingOff.lean` / `DivorceRegistration.lean` / `DivorceLitigation.lean` (Arts. 1076-1082).
+
+---
+
+## Civil Code Post-Divorce Child Custody Age-Tier Principles (`CnLaw/Semantics/CivilCommercial/Family/CustodyAgePrinciples.lean`)
+
+Corpus source: `corpus/civil_code_family.md` (Art. 1084, lines 211-215, all three paragraphs quoted verbatim). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 1084(1)-(2): invariance of parent-child relationship and upbringing/education/protection rights and duties | `CustodyCase`, `CustodyHolder`, `parentChildRelationPersists`, `bothParentsRetainDuties` | `art1084_relation_invariant_under_divorce_and_custodian` |
+| Art. 1084(3): conservation and biconditionals of the three statutory age tiers (`< 2`, `2..7`, `≥ 8`) | `infantAgeLimit`, `wishRespectAgeLimit`, `AgeTier`, `classifyAgeTier`, `tierIndicatorSum` | `art1084_age_tier_partition_conserved`, `art1084_under_two_iff`, `art1084_two_to_seven_iff`, `art1084_eight_or_older_iff` |
+| Explicit `none` branch when child's age is unknown (`Option Nat`) | `resolveCustodyRule`, `CustodyRule` | `art1084_age_none_unknown` |
+| Art. 1084(3) element biconditionals, disjointness, and combined custody rule resolution | `isMotherDirectPrinciple`, `requiresCourtBestInterest`, `mustRespectChildWish`, `resolveCustodyRule` | `art1084_mother_principle_iff`, `art1084_court_best_interest_iff`, `art1084_respect_wish_iff`, `art1084_mother_principle_and_wish_disjoint`, `art1084_resolve_under_two`, `art1084_resolve_two_to_seven_no_agreement`, `art1084_resolve_eight_or_older_no_agreement` |
+| Concrete `decide` examples at ages 1 vs 2, 7 vs 8, and `none` | `CustodyCase`, `classifyAgeTier`, `resolveCustodyRule` | `art1084_age_one_vs_two_concrete`, `art1084_age_seven_vs_eight_and_none_concrete` |
+
+**Scope boundaries:** Not modeled: statutory exceptions where the mother is unsuitable for direct custody (e.g., Family Interpretation I Art. 44), case-by-case weighing of each parent's circumstances under the best-interest principle, evidentiary procedures for ascertaining the child's true wishes, Art. 1085 child support amounts, and Art. 1086 visitation rights. Complementary to `DivorceRegistration.lean`, `DivorceCoolingOff.lean`, and `DivorceLitigation.lean` (Arts. 1076-1082).

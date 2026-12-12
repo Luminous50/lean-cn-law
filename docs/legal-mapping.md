@@ -4841,3 +4841,19 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 起算与届满两侧及空值分支具体算例 | `ConcealedIllnessCase`, `evaluateAnnulment`, `canAnnulMarriage` | `art1053_start_and_end_concrete`, `art1053_ground_and_none_concrete` |
 
 **建模边界：**本模块不建模重大疾病的医学范围认定、是否属于应当知道的事实认定、婚前如实告知的举证责任、第 203 条法定节假日顺延与自然年闰年对应日核定（个案适用的末日调整须另行核定），亦不建模第 1052 条胁迫撤销及第 1054 条婚姻被撤销后的财产分割、损害赔偿与子女抚养后果。与 `CivilTimeLimits.lean`（一般第 152、199 条）、`MarriageInvalidity.lean`（第 1047、1051 条无效婚姻）及 `DivorceCoolingOff.lean` / `DivorceRegistration.lean` / `DivorceLitigation.lean`（第 1076–1082 条离婚规则）分工互补。
+
+---
+
+## 《民法典》离婚后子女抚养年龄分期原则（`CnLaw/Semantics/CivilCommercial/Family/CustodyAgePrinciples.lean`）
+
+语料依据：`corpus/civil_code_family.md`（第 1084 条，第 211–215 行，全条三款逐字引用）。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1084 条第 1、2 款：父母子女关系与抚养、教育、保护权义不因离婚或直接抚养方改变而消除 | `CustodyCase`, `CustodyHolder`, `parentChildRelationPersists`, `bothParentsRetainDuties` | `art1084_relation_invariant_under_divorce_and_custodian` |
+| 第 1084 条第 3 款：不满两周岁、二至七周岁、已满八周岁三段年龄分期守恒与充要条件 | `infantAgeLimit`, `wishRespectAgeLimit`, `AgeTier`, `classifyAgeTier`, `tierIndicatorSum` | `art1084_age_tier_partition_conserved`, `art1084_under_two_iff`, `art1084_two_to_seven_iff`, `art1084_eight_or_older_iff` |
+| 年龄未查明分支（`Option Nat` 为 `none`） | `resolveCustodyRule`, `CustodyRule` | `art1084_age_none_unknown` |
+| 第 1084 条第 3 款各要件充要条件、互斥关系与综合适用规则 | `isMotherDirectPrinciple`, `requiresCourtBestInterest`, `mustRespectChildWish`, `resolveCustodyRule` | `art1084_mother_principle_iff`, `art1084_court_best_interest_iff`, `art1084_respect_wish_iff`, `art1084_mother_principle_and_wish_disjoint`, `art1084_resolve_under_two`, `art1084_resolve_two_to_seven_no_agreement`, `art1084_resolve_eight_or_older_no_agreement` |
+| 两周岁（1 岁与 2 岁）及八周岁（7 岁与 8 岁）两侧与空值分支具体算例 | `CustodyCase`, `classifyAgeTier`, `resolveCustodyRule` | `art1084_age_one_vs_two_concrete`, `art1084_age_seven_vs_eight_and_none_concrete` |
+
+**建模边界：**本模块不建模母亲存在不宜直接抚养的例外情形（《婚姻家庭编解释（一）》第 44 条等）、双方的具体情况及最有利于未成年子女原则的综合裁量因素、子女真实意愿的查明方式，以及第 1085 条抚养费负担数额与第 1086 条探望权。与 `DivorceRegistration.lean`、`DivorceCoolingOff.lean`、`DivorceLitigation.lean`（第 1076–1082 条离婚程序与离婚请求权）分工互补。
