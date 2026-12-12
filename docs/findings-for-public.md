@@ -867,6 +867,19 @@
 - **隐藏价款 Option Nat 与双分支结构化判定**：隐藏价款以 `Option Nat` 承载，`none` 分支显式返回 `none`，不静默归零；以 `shamValidityBranch` 将交易判定为隐藏行为有效/不生效两分支（[`art146_hidden_price_divergence_iff`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_hidden_price_none_branch`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_hidden_price_divergence_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_branch_iff`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_branch_concrete`](../CnLaw/Semantics/ShamContractHiddenAct.lean)）。
 - **单一评价守恒与合同编通则解释第 14 条规避分支**：证明通谋虚伪场景下有效评价计数恒等于隐藏行为分支计数且至多为一（同一事实不被表面行为与隐藏行为双重评价），并核验表面无效而隐藏可有效可无效的独立性；参照合同编通则解释第 14 条，核验规避强制性规定时隐藏行为效力取决于但书、规避批准手续时取决于是否已批准（[`art146_single_evaluation_invariant`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_effective_act_iff`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_hidden_independent_of_surface`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_evasion_mandatory_branch`](../CnLaw/Semantics/ShamContractHiddenAct.lean)、[`art146_evasion_approval_branch`](../CnLaw/Semantics/ShamContractHiddenAct.lean)）。
 
+
+---
+
+### 《民法典》总则编增补核验：胁迫撤销权的除斥期间起算点悬崖与一年窗口（第 150 条、第 152 条第 1 款第（二）项）
+
+本专题在 `CnLaw/Semantics/DuressRevocableWindow.lean` 中对《民法典》第 150 条胁迫撤销权进行 Lean 4 正面核验（15 条公开定理，不新增立法缺陷记录；与 `CivilTimeLimits.lean`（第 148、152、188、192、195(1)、199 条除斥总伞与 `Calendar` 参数化期间计算）互补——本模块仅建模第 150 条的起算点“自胁迫行为终止之日”，期间长度援引第 152 条一年口径；与同批 `third-party-fraud-voidable`（第 149 条第三人欺诈）条文不重叠）。
+
+- **第 150 条胁迫撤销权构成要件**：以“一方或者第三人”之一为胁迫行为人、且使对方违背真实意思实施民事法律行为为要件，核验“一方”与“第三人”在撤销权成立上的等价性，含未实施胁迫或未违背真意的双向边界（[`art150_duress_ground_cliffs_concrete`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_duress_ground_iff`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_third_party_ground_iff`](../CnLaw/Semantics/DuressRevocableWindow.lean)）。
+- **一年除斥期间的起算点悬崖**：证明届满日仅由胁迫行为终止日决定，与行为实施日、知道日、请求日无关，且不早于以行为日或知道日起算的届满日；以行为第 50 日、知道第 60 日、胁迫第 100 日终止的算例核验：第 420 日请求依行为日起算（届满第 415 日）即告消灭、第 465 日请求依知道日起算（届满第 425 日）即告消灭，而依终止日起算（届满第 465 日）均存续（[`art150_deadline_determined_by_termination`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_correct_anchor_not_earlier`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_act_anchor_wrong_concrete`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_knowledge_anchor_wrong_concrete`](../CnLaw/Semantics/DuressRevocableWindow.lean)）。
+- **一年除斥期间双向悬崖**：终止日第 100 日时，第 464 日、第 465 日请求存续而第 466 日请求消灭；终止日第 0 日时，第 365 日存续而第 366 日消灭（[`art150_one_year_cliff_concrete`](../CnLaw/Semantics/DuressRevocableWindow.lean)）。
+- **撤销权状态三态守恒与一致性**：状态恰为存续、消灭、未起算三者之一且两两互斥，存续与消灭互补，状态判定与届满日判定一致，期间长度守恒（届满日减终止日恒为 365 日）（[`art150_status_trichotomy`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_status_mutex`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_alive_extinguished_conserved`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_status_consistency`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_window_length_conserved`](../CnLaw/Semantics/DuressRevocableWindow.lean)）。
+- **`Option Nat` 终止日兜底**：胁迫尚未终止（`none`）时一年期间尚未起算，状态恒为未起算、撤销权恒存续且不消灭（[`art150_unterminated_alive_iff`](../CnLaw/Semantics/DuressRevocableWindow.lean)、[`art150_unterminated_not_extinguished`](../CnLaw/Semantics/DuressRevocableWindow.lean)）。
+
 ---
 
 **下一步阅读**：请查看我们配套撰写的[《修法与司法解释建议草案对照表》](amendment-proposals.md)——其中量化漏洞与偏序死锁条款已附带 Lean 4 全称补丁消除证明及不同政策选项对比。
