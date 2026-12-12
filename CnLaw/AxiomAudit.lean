@@ -2981,3 +2981,11 @@ import CnLaw
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
+-- Administrative Litigation Law, Article 56.
+#print axioms CnLaw.Semantics.AdministrativeLitigationStay.mustStay_iff
+#print axioms CnLaw.Semantics.AdministrativeLitigationStay.independent_suffices
+#print axioms CnLaw.Semantics.AdministrativeLitigationStay.application_changes_result_iff
+#print axioms CnLaw.Semantics.AdministrativeLitigationStay.noStay_iff
+#print axioms CnLaw.Semantics.AdministrativeLitigationStay.review_iff
+#print axioms CnLaw.Semantics.AdministrativeLitigationStay.no_repeat_review

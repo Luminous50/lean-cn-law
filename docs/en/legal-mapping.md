@@ -1934,3 +1934,18 @@ Corpus source: `corpus/civil_code_general.md` (Art. 168, lines 615-617; both par
 | Two-dimensional four-quadrant cliff anchors and ratification anchor (consent/no-consent x self/dual; day-30 ratification) | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
 
 **Scope boundaries:** Not modeled: the form and arrival of the principal's consent or ratification, identification of the principals in dual agency, factual accounting of consideration and performance, and grounds for revoking an act after consent or ratification (the Arts. 147-151 revocation cluster is verified separately). Art. 168 involves no period computation and no commencement/end-day rules; calendar adjustments for periods (Arts. 200-204) are parameterized by `CivilTimeLimits.lean` as a `Calendar` input and do not overlap with this module. Complementary to the same-batch `unauthorized-agency-triple` (Art. 171) — this module handles the Art. 168 prohibition and its exception, not want of authority; non-overlapping with `ContractTermination.lean` (Arts. 563-566).
+
+## Stay of enforcement during administrative litigation (`CnLaw/Semantics/AdministrativeLitigationStay.lean`)
+
+Under [Article 56(1) of the Administrative Litigation Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_ba3b20d736d14aeeb1ace665f0f51a21.html) (2017 amendment effective July 1, 2017), litigation ordinarily leaves enforcement of the administrative act unaffected. `mustStay_iff` lists four grounds for ordering a stay. They can overlap.
+
+1. The defendant considers a stay necessary.
+2. The plaintiff or an interested person applies, and the court finds that enforcement would cause loss difficult to remedy and that a stay would harm neither state nor public interests.
+3. The court finds that enforcement would seriously harm state or public interests.
+4. An applicable law or regulation requires a stay.
+
+`independent_suffices` proves that any of items 1, 3 and 4 suffices on its own. By `application_changes_result_iff`, moving from no application to an application changes the outcome exactly when all three independent grounds are absent and every judicial finding in item 2 holds. The model accepts these findings as inputs and does not measure harm.
+
+By `noStay_iff`, enforcement continues if only the plaintiff applies and the court foresees loss difficult to remedy, but a stay would harm public interests and no other ground applies. Conversely, even without an application, a finding that enforcement would seriously harm public interests requires a stay.
+
+[Article 101(1)(7) of the Supreme People's Court interpretation](https://www.court.gov.cn/zixun/xiangqing/80342.html) (effective February 8, 2018) specifies a ruling for a stay or dismissal of a stay application. Continuing enforcement by default does not establish that a ruling exists. Under Article 56(2), `review_iff` and `no_repeat_review` allow a party dissatisfied with either a stay or a no-stay ruling to request reconsideration once per party and ruling. The model leaves the outcome and the effect on enforcement during reconsideration open.

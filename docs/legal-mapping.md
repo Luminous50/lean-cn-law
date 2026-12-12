@@ -1934,3 +1934,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 两维四象限悬崖锚与追认锚（同意/未同意 × 自己/双方；第 30 日追认） | `selfCase`, `dualCase`, `resolveEffect` | `art168_self_dealing_quadrant_cliffs_concrete`, `art168_dual_agency_quadrant_cliffs_concrete`, `art168_ratification_suffices_concrete` |
 
 **建模边界：**本模块不建模被代理人同意或追认的意思表示形式与到达时点、双方代理中各方被代理人的认定、交易对价与合同履行的事实核算，以及经同意或追认后行为的撤销事由（第 147–151 条撤销权簇另行核验）。本条不涉期间计算，无起算与末日规则；期间的日历调整（第 200–204 条）由 `CivilTimeLimits.lean` 参数化为 `Calendar` 输入，与本模块无重叠。与同批 `unauthorized-agency-triple`（第 171 条无权代理）分工互补——本模块处理第 168 条禁止及例外，不处理无权代理；与既有 `ContractTermination.lean`（第 563–566 条合同解除权行使期限与解除后果）条文不重叠。
+
+## 行政诉讼期间停止执行（`CnLaw/Semantics/AdministrativeLitigationStay.lean`）
+
+[《中华人民共和国行政诉讼法》第五十六条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_ba3b20d736d14aeeb1ace665f0f51a21.html)（2017 年修正，修正决定自 2017-07-01 施行）第 1 款以诉讼期间不停止行政行为的执行为原则。`mustStay_iff` 列出四项可并存的裁定停执事由。
+
+1. 被告认为需要停止执行。
+2. 原告或利害关系人申请，法院认为执行会造成难以弥补的损失，且停执对国家利益、社会公共利益均无损害。
+3. 法院认为执行会给国家利益或社会公共利益造成重大损害。
+4. 适用的法律或法规规定停止执行。
+
+`independent_suffices` 证明第（一）（三）（四）项中任一项成立即足够。`application_changes_result_iff` 证明从无人申请变为有人申请，恰在其余三项均不成立且第（二）项的法院判断全部具备时改变结果。模型接收这些判断，不衡量损害程度。
+
+依 `noStay_iff`，仅原告申请，法院认为执行会造成难以弥补的损失，但停执损害社会公共利益，且无其他事由时，仍不停止执行。反之，即使无人申请，法院认为执行会给社会公共利益造成重大损害即应裁定停执。
+
+[最高法适用行政诉讼法的解释](https://www.court.gov.cn/zixun/xiangqing/80342.html)（2018-02-08 施行）第 101 条第 1 款第（七）项明确停执或驳回停执申请适用裁定。默认不停止执行不代表已有裁定。依第 56 条第 2 款，`review_iff` 和 `no_repeat_review` 按同一当事人、同一裁定计次，对停执或不停止执行裁定不服均可申请复议一次。模型不推断复议结果或复议期间的执行效力。
