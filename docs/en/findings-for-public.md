@@ -1208,3 +1208,7 @@ During Stage III's multi-model semantic sweep across all 300 live PRC national l
 10. **Special Equipment Safety Law Art. 72 × Arts. 90–91**: Art. 72 establishes four accident tiers (general, larger, major, extraordinary), yet Arts. 90 and 91 list fine brackets only up to major accidents, omitting the extraordinary tier in both provisions (requiring cross-statute recourse to the Work Safety Law in practice).
 
 [Statute-to-theorem mapping and all 27 proofs](legal-mapping.md#ten-newly-proved-findings-from-the-300-statute-national-semantic-sweep) · [Departmental review dossiers from the 300-statute semantic sweep](../../reports/national_300_semantic_audit/README.md)
+
+## What follows one violation during a six-month period?
+
+A juvenile suspected of an offence under Chapter IV of the Specific Provisions of the Criminal Law faces a possible one-year prison term, meets the prosecution criteria and shows remorse. The required views have been heard and recorded. Neither the juvenile nor the legal representative objects. The procuratorate decides on conditional non-prosecution for six months from the decision date. A single supervision violation in the third month causes no serious consequences and is assessed as minor. With no other trigger, non-prosecution is mandatory at expiry. Replace that violation with a new crime and revocation and prosecution become mandatory without waiting for expiry. [Criminal Procedure Law arts. 282–284](../../CnLaw/Semantics/JuvenileConditionalNonprosecution.lean)

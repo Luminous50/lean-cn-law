@@ -2981,3 +2981,19 @@ import CnLaw
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_self_dealing_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_dual_agency_quadrant_cliffs_concrete
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_ratification_suffices_concrete
+
+-- Juvenile conditional non-prosecution, Criminal Procedure Law arts. 282–284.
+#print axioms CnLaw.Semantics.JuvenileConditionalNonprosecution.fixed_iff
+#print axioms CnLaw.Semantics.JuvenileConditionalNonprosecution.permission_iff
+#print axioms CnLaw.Semantics.JuvenileConditionalNonprosecution.objection_iff
+#print axioms CnLaw.Semantics.JuvenileConditionalNonprosecution.innocence
+#print axioms CnLaw.Semantics.JuvenileConditionalNonprosecution.outside_iff
+#print axioms CnLaw.Semantics.JuvenileConditionalNonprosecution.pending_iff
+#print axioms CnLaw.Semantics.JuvenileConditionalNonprosecution.invalid_iff
+#print axioms CnLaw.Semantics.JuvenileConditionalNonprosecution.revoke_iff
+#print axioms CnLaw.Semantics.JuvenileConditionalNonprosecution.expiry_iff
+#print axioms CnLaw.Semantics.JuvenileConditionalNonprosecution.observing_iff
+#print axioms CnLaw.Semantics.JuvenileConditionalNonprosecution.discovery_iff
+#print axioms CnLaw.Semantics.JuvenileConditionalNonprosecution.violation_iff
+#print axioms CnLaw.Semantics.JuvenileConditionalNonprosecution.new_crime_now
+#print axioms CnLaw.Semantics.JuvenileConditionalNonprosecution.single_minor
