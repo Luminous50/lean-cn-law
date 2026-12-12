@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Legislation.Authority
+import CnLaw.Semantics.Constitutional.Legislation.Authority
 
 /-! # 《立法法》第 98–106 条
 

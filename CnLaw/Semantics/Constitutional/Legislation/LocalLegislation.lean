@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Legislation.AdministrativeRegulations
+import CnLaw.Semantics.Constitutional.Legislation.AdministrativeRegulations
 
 /-! Local legislation under Arts. 80–90 of the 2023 PRC Legislation Law. -/
 namespace CnLaw.Semantics.Legislation.LocalLegislation

@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Legislation.Foundations
+import CnLaw.Semantics.Constitutional.Legislation.Foundations
 
 /-! Administrative regulations under Arts. 72–79, PRC Legislation Law (2023). -/
 namespace CnLaw.Semantics.Legislation.AdministrativeRegulations

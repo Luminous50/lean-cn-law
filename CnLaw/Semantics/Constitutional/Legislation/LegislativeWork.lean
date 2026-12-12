@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Legislation.Authority
+import CnLaw.Semantics.Constitutional.Legislation.Authority
 
 /-! Duties in national legislative work (2023 Legislation Law, Arts. 55–71).
 The predicates describe the specified statutory steps. Evidence of adequate

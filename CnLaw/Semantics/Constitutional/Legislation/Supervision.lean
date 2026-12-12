@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Legislation.Conflict
+import CnLaw.Semantics.Constitutional.Legislation.Conflict
 
 /-! Applicability, corrective powers and filing under Arts. 98–109 of the
 2023 Legislation Law. The evidence supplied for a statutory ground is the

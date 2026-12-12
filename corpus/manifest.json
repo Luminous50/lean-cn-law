@@ -399,6 +399,7 @@
     },
     {
       "id": "enterprise_bankruptcy_law",
+      "department": "CivilCommercial",
       "local_file": "corpus/enterprise_bankruptcy_law.md",
       "lawrefbook_path": "民法商法/企业破产法(2006-08-27).md",
       "china_law_path": "法律/企业破产法",
@@ -490,6 +491,7 @@
     },
     {
       "id": "public_institution_service_reply",
+      "department": "Social",
       "local_file": "corpus/public_institution_service_reply.md",
       "lawrefbook_path": "",
       "china_law_path": "司法解释/最高人民法院/最高人民法院关于事业单位工作人员脱产参加全日制学历教育后违反服务期约定有关问题的批复",
@@ -570,6 +572,7 @@
     },
     {
       "id": "public_institution_personnel_interp",
+      "department": "Social",
       "local_file": "corpus/public_institution_personnel_interp.md",
       "lawrefbook_path": "司法解释/最高人民法院关于人民法院审理事业单位人事争议案件若干问题的规定(2003-08-27).md",
       "china_law_path": "司法解释/最高人民法院/最高人民法院关于人民法院审理事业单位人事争议案件若干问题的规定",
@@ -769,6 +772,7 @@
     },
     {
       "id": "civil_criminal_overlap",
+      "department": "Procedural",
       "local_file": "corpus/civil_criminal_overlap.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -788,6 +792,7 @@
     },
     {
       "id": "ecological_tort_interp",
+      "department": "Ecology",
       "local_file": "corpus/ecological_tort_interp.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -807,6 +812,7 @@
     },
     {
       "id": "ecological_punitive_interp",
+      "department": "Ecology",
       "local_file": "corpus/ecological_punitive_interp.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -886,6 +892,7 @@
     },
     {
       "id": "mineral_resources_interp",
+      "department": "CivilCommercial",
       "local_file": "corpus/mineral_resources_interp.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1144,6 +1151,7 @@
     },
     {
       "id": "beneficial_ownership_measures",
+      "department": "Economic",
       "local_file": "corpus/beneficial_ownership_measures.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1163,6 +1171,7 @@
     },
     {
       "id": "bankruptcy_interp2",
+      "department": "CivilCommercial",
       "local_file": "corpus/bankruptcy_interp2.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -1182,6 +1191,7 @@
     },
     {
       "id": "bankruptcy_pending_cases",
+      "department": "CivilCommercial",
       "local_file": "corpus/bankruptcy_pending_cases.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2560,6 +2570,7 @@
     },
     {
       "id": "public_institution_personnel",
+      "department": "Administrative",
       "local_file": "corpus/public_institution_personnel.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2579,6 +2590,7 @@
     },
     {
       "id": "public_institution_personnel_article_14",
+      "department": "Administrative",
       "local_file": "corpus/public_institution_personnel_article_14.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2618,6 +2630,7 @@
     },
     {
       "id": "public_institution_absence",
+      "department": "Administrative",
       "local_file": "corpus/public_institution_absence.md",
       "lawrefbook_path": "",
       "china_law_path": "",
@@ -2637,6 +2650,7 @@
     },
     {
       "id": "public_institution_article_16",
+      "department": "Administrative",
       "local_file": "corpus/public_institution_article_16.md",
       "lawrefbook_path": "",
       "china_law_path": "",

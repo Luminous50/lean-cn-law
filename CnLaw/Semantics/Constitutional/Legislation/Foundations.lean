@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Legislation.Authority
+import CnLaw.Semantics.Constitutional.Legislation.Authority
 
 /-! Articles 2 and 11–15 of the 2023 Legislation Law.
 The inputs describe identified acts, institutions and reports. Whether a bill

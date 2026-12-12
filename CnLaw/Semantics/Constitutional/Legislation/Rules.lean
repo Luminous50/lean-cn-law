@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Legislation.LocalLegislation
+import CnLaw.Semantics.Constitutional.Legislation.LocalLegislation
 
 /-! Departmental and local government rules (Arts. 91–97, 2023 Legislation Law). -/
 namespace CnLaw.Semantics.Legislation.Rules

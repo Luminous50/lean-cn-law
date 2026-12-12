@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Legislation.NpcBills
+import CnLaw.Semantics.Constitutional.Legislation.NpcBills
 
 namespace CnLaw.Semantics.Legislation
 

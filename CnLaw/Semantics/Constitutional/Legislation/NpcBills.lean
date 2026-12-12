@@ -1,4 +1,4 @@
-import CnLaw.Semantics.Legislation.Procedure
+import CnLaw.Semantics.Constitutional.Legislation.Procedure
 
 /-! National legislative procedure in the 2023 Legislation Law.
 The queries concern the specified bill and assembly. Facts such as a major

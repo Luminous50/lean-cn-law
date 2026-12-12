@@ -1,4 +1,4 @@
-import CnLaw.Generated.PublicInstitutionAbsence
+import CnLaw.Generated.Administrative.PublicInstitutionAbsence
 
 /-!
 《事业单位人事管理条例》第十五条（国务院令第652号，自2014年7月1日起施行）。

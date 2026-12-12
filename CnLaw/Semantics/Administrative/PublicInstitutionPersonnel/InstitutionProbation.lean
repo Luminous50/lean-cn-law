@@ -1,4 +1,4 @@
-import CnLaw.Generated.PublicInstitutionPersonnel
+import CnLaw.Generated.Administrative.PublicInstitutionPersonnel
 
 /-!
 《事业单位人事管理条例》第12、13条（国务院令第652号，2014年7月1日起施行）。

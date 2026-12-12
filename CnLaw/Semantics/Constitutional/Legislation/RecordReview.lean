@@ -1,5 +1,5 @@
-import CnLaw.Semantics.Legislation.Supervision
-import CnLaw.Semantics.Legislation.StatutoryInterpretation
+import CnLaw.Semantics.Constitutional.Legislation.Supervision
+import CnLaw.Semantics.Constitutional.Legislation.StatutoryInterpretation
 
 /-! The record-and-review procedures in Arts. 110–116 and the special regimes
 in Arts. 117–120 of the 2023 Legislation Law. Institutional findings, calendar

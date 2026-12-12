@@ -2,7 +2,7 @@ import CnLaw.Generated.CorpusDigests
 import CnLaw.Kernel.TextPosition
 import CnLaw.Generated.Social.LaborDisputeInterp1
 import CnLaw.Generated.Social.LaborDisputeInterp2
-import CnLaw.Generated.PublicInstitutionServiceReply
+import CnLaw.Generated.Social.PublicInstitutionServiceReply
 import CnLaw.Generated.Social.WorkInjuryAdminInterp
 
 /-!
