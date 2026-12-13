@@ -1,0 +1,15 @@
+### Article 24(1): own primary agricultural produce
+
+Checks primary-product status and own production for the same seller and lot. Separates ordinary purchased resale and production or processing from purchased produce from the 2026–2027 route for sales by a duly registered farmers’ professional cooperative of primary agricultural produce grown or produced by its own members. Missing evidence yields no conclusion; agricultural services are outside scope. An item-level match does not establish final exemption or tax due. [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html); [2026 Announcement No. 10](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html) [Lean](../../../../CnLaw/Semantics/Economic/Taxation/VatOwnAgriculturalProducts.lean)
+
+### Article 24(2): medical services
+
+Checks institutional medical qualification and excludes for-profit cosmetic medical institutions. Direct patient services require a nationally listed item and a verified price within the applicable ceiling; public epidemic prevention and health quarantine have a separate route. Does not decide the separate relief for inter-institution commissions. An item-level match does not establish final exemption or tax due. [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html); [2026 Announcement No. 10](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html) [Lean](../../../../CnLaw/Semantics/Economic/Taxation/VatMedicalExemption.lean)
+
+### Article 24(7): care, marriage introduction and funeral services
+
+Checks care by childcare, elder-care and disability-service providers, plus marriage introduction and funeral services. Childcare requires the applicable fee category and standard; funeral services require the applicable service and pricing conditions. Grave-site sales do not establish a qualifying lease. An item-level match does not establish final exemption or tax due. [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html); [2026 Announcement No. 10](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html) [Lean](../../../../CnLaw/Semantics/Economic/Taxation/VatCareAndCivilServices.lean)
+
+### Article 24(9): cultural and religious admission
+
+Checks the listed organizer, event type and attributable first-gate admission. It does not match internal or ancillary charges. Only isolated admission at the organizer’s verified venue is modeled; no taxability is inferred for off-site events. An item-level match does not establish final exemption or tax due. [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html); [2026 Announcement No. 25](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5252024/content.html) [Lean](../../../../CnLaw/Semantics/Economic/Taxation/VatFirstGateAdmission.lean)
