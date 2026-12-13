@@ -1,0 +1,7 @@
+## VAT ten- and fifteen-day periods: prepayment and following-month filing
+
+Sources: [VAT Law, art. 30 para. 2 and arts. 31 and 38](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), effective January 1, 2026. [Regulation arts. 45–46](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html) and the [administrative measures on VAT prepayments](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247497/content.html) identify special cases not calculated here. [Lean](../../../../CnLaw/Semantics/Economic/Taxation/VatShortPeriodPrepayment.lean).
+
+- The input is the established end of the tax period, not the transaction date. This slice covers only confirmed civil-calendar schedules with the 10th, 20th or month-end for ten-day periods, and the 15th or month-end for fifteen-day periods. Unsupported schedules are not declared unlawful.
+- The result separates two unadjusted baselines: prepayment no later than the fifth day after period-end, and filing no later than the 15th of the following month. Calendar validation is reused. For a December 31, 2026 period-end, the baselines are January 5 and January 15, 2027.
+- Special or overlapping rules, unresolved evidence, a mismatched period end or an invalid date yield no ordinary result. This does not waive any obligation. No holiday adjustments, amount, cross-regional special procedure, per-transaction filing or customs deadline is calculated.
