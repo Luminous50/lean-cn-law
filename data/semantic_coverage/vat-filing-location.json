@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_05_067",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFilingLocation",
+    "theorem": "CnLaw.Semantics.VatFilingLocation.ordinary_fixed_place"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFilingLocation",
+    "theorem": "CnLaw.Semantics.VatFilingLocation.cross_county_absent_approval"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFilingLocation",
+    "theorem": "CnLaw.Semantics.VatFilingLocation.assess_aggregation_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFilingLocation",
+    "theorem": "CnLaw.Semantics.VatFilingLocation.no_fixed_place_initial_filing"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFilingLocation",
+    "theorem": "CnLaw.Semantics.VatFilingLocation.no_fixed_place_recovery_is_not_initial_filing"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFilingLocation",
+    "theorem": "CnLaw.Semantics.VatFilingLocation.special_natural_person_locations"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFilingLocation",
+    "theorem": "CnLaw.Semantics.VatFilingLocation.imports_require_confirmed_customs_location"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFilingLocation",
+    "theorem": "CnLaw.Semantics.VatFilingLocation.foreign_withholding_uses_transaction_location"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "29",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatFilingLocation",
+    "theorem": "CnLaw.Semantics.VatFilingLocation.domestic_withholding_uses_own_location"
+  }
+]

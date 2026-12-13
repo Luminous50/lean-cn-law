@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_05_067",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatShortPeriodPrepayment",
+    "theorem": "CnLaw.Semantics.VatShortPeriodPrepayment.accepted_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatShortPeriodPrepayment",
+    "theorem": "CnLaw.Semantics.VatShortPeriodPrepayment.no_default_when_special"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatShortPeriodPrepayment",
+    "theorem": "CnLaw.Semantics.VatShortPeriodPrepayment.month_end_prepaid_day_five"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatShortPeriodPrepayment",
+    "theorem": "CnLaw.Semantics.VatShortPeriodPrepayment.intra_month_prepaid_after_five"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatShortPeriodPrepayment",
+    "theorem": "CnLaw.Semantics.VatShortPeriodPrepayment.december_period_end"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "31",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatShortPeriodPrepayment",
+    "theorem": "CnLaw.Semantics.VatShortPeriodPrepayment.may_not_confuse_payment_and_filing"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "30",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatShortPeriodPrepayment",
+    "theorem": "CnLaw.Semantics.VatShortPeriodPrepayment.filing_baseline_fifteen"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_05_067",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatCollectionAuthority",
+    "theorem": "CnLaw.Semantics.VatCollectionAuthority.confirmed_import_customs"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatCollectionAuthority",
+    "theorem": "CnLaw.Semantics.VatCollectionAuthority.customs_collector_requires_goods_import"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatCollectionAuthority",
+    "theorem": "CnLaw.Semantics.VatCollectionAuthority.accepted_case_preserves_filing_venue"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatCollectionAuthority",
+    "theorem": "CnLaw.Semantics.VatCollectionAuthority.personal_items_use_separate_rules"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatCollectionAuthority",
+    "theorem": "CnLaw.Semantics.VatCollectionAuthority.export_reporting_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatCollectionAuthority",
+    "theorem": "CnLaw.Semantics.VatCollectionAuthority.collection_reporting_iff"
+  }
+]
